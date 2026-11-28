@@ -1681,6 +1681,7 @@ html:has([data-pharmacy-lookup]){overflow:hidden}
 .fd-result{
   display:grid;grid-template-columns:8px minmax(0,1fr);column-gap:var(--fd-space-6);row-gap:2px;align-items:start;width:100%;text-align:left;
   background:none;border:none;cursor:pointer;padding:calc(var(--fd-space-5) + 1px) var(--fd-space-4);border-radius:var(--fd-radius-sm);font:inherit;
+  scroll-margin-block:var(--fd-space-1);
 }
 .fd-result:hover{background:var(--fd-selected)}
 .fd-result.is-first{background:var(--fd-danger-wash)}
