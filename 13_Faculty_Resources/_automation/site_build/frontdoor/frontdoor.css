@@ -3452,6 +3452,31 @@ html:has([data-pharmacy-lookup]){overflow:hidden}
 #elena-visit summary{text-decoration:underline;text-underline-offset:.15em}
 #elena-visit footer{align-items:center;margin:0}
 @container bedside (max-width:660px){#elena-visit .ei-spread{grid-template-columns:minmax(0,1fr)}}
+
+/* Whose agenda is it? The family-meeting script stays readable while the feeling, vote and repair steps open in turn. */
+#whose-agenda .wa-script{display:grid;gap:var(--fd-space-4);margin:var(--fd-space-6) 0 0;padding:0;list-style:none}
+#whose-agenda .wa-script li{display:grid;gap:var(--fd-space-1);padding-inline-start:var(--fd-space-5);border-inline-start:2px solid var(--fd-line-strong)}
+#whose-agenda .wa-beat{color:var(--fd-text-mid)}
+#whose-agenda .wa-pause{margin-top:var(--fd-space-5);font-weight:700;color:var(--fd-teal-deep)}
+#whose-agenda .wa-feel{display:grid;gap:var(--fd-space-3);margin-top:var(--fd-space-5)}
+#whose-agenda .wa-print-note{display:none}
+#whose-agenda .wa-options{display:grid;gap:var(--fd-space-4)}
+#whose-agenda .wa-options button{width:100%;color:var(--fd-text);font-weight:400}
+#whose-agenda .wa-key-list{display:grid;gap:var(--fd-space-4);margin:0}
+#whose-agenda .wa-key-list>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--fd-space-4)}
+#whose-agenda .wa-key-list dt{font-weight:700}
+#whose-agenda .wa-key-list dd{margin:0}
+#whose-agenda [data-picked] dt::after{content:" · your pick";font-weight:400;color:var(--fd-text-mid)}
+#whose-agenda h4[tabindex]:focus-visible{outline:3px solid var(--fd-teal);outline-offset:3px}
+#whose-agenda .wa-close{margin-top:var(--fd-space-5);font-family:Georgia,serif;font-size:calc(var(--fd-font-lg)*var(--fd-reading-scale,1))}
+#whose-agenda footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--fd-space-3);margin-top:var(--fd-space-6)}
+@media print{
+  #whose-agenda{break-inside:auto}
+  #whose-agenda [hidden],#whose-agenda .wa-print-note{display:block!important}
+  #whose-agenda .wa-script li[hidden],#whose-agenda .wa-key-list>div{display:grid!important}
+  #whose-agenda .case-choices,#whose-agenda [data-wa-feedback],#whose-agenda #wa-compare,#whose-agenda #wa-after-vote button,#whose-agenda #wa-replay,#whose-agenda #wa-next,#whose-agenda #wa-reset,#whose-agenda #wa-status{display:none!important}
+  #whose-agenda .wa-options button{border:0;min-height:0;padding:0;box-shadow:none}
+}
 /* Opened accounts stay on the timeline while the learner compares handoffs. */
 #impulse-breakfast .bf-scene{margin-top:var(--fd-space-6);overflow:hidden;border:1px solid var(--fd-line-strong);border-radius:var(--fd-radius-md);background:var(--fd-surface)}
 #impulse-breakfast .bf-scene img{display:block;width:100%;height:auto}

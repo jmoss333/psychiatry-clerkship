@@ -370,6 +370,24 @@
       "pages": [
         "14_Tracks/MS3/Student_Ready_Pack/04_expansion_modules/consult_capacity_delirium_catatonia_withdrawal.md"
       ]
+    },
+    {
+      "id": "kai-whose-agenda",
+      "name": "Kai",
+      "pronouns": "they",
+      "role": "patient",
+      "pages": [
+        "06_Family_and_Relational/family_meeting_playbook_90min.md"
+      ]
+    },
+    {
+      "id": "ada-whose-agenda",
+      "name": "Ada",
+      "pronouns": "she",
+      "role": "Kai's sister",
+      "pages": [
+        "06_Family_and_Relational/family_meeting_playbook_90min.md"
+      ]
     }
   ],
   "ignore": []

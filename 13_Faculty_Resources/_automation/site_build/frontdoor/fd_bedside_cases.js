@@ -29,6 +29,7 @@ function fdMountBedsideCases(body) {
   fdMountReplyThread(body);
   fdMountNicoInterview(body);
   fdMountElenaVisit(body);
+  fdMountWhoseAgenda(body);
 }
 
 function fdMountGriefConsult(body) {
@@ -1440,6 +1441,105 @@ function fdMountElenaVisit(body) {
     art.alt = initialAlt;
     speaker.textContent = line.textContent = status.textContent = '';
     fdBedsideFocus(openings[0]);
+  });
+}
+
+
+function fdMountWhoseAgenda(body) {
+  const card = body.querySelector('#whose-agenda');
+  if (!card || card.dataset.mounted) return;
+  card.dataset.mounted = 'true';
+
+  const find = selector => card.querySelector(selector);
+  const status = find('#wa-status');
+  const vote = find('#wa-vote'), afterVote = find('#wa-after-vote'), key = find('#wa-key');
+  const repair = find('#wa-repair'), rename = find('#wa-rename'), debrief = find('#wa-debrief');
+  const compare = find('#wa-compare'), next = find('#wa-next');
+  const lines = [...repair.querySelectorAll('li')];
+  const choices = card.querySelectorAll('[data-wa-choice]');
+  const named = {};
+  let shown = 1;
+
+  function reveal(section) {
+    section.hidden = false;
+    const heading = section.querySelector('h4');
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:'nearest'});
+  }
+
+  function say(text) { status.textContent = text; }
+
+  for (const group of card.querySelectorAll('[data-wa-person]')) {
+    const person = group.dataset.waPerson;
+    const words = group.querySelectorAll('[data-wa-word]');
+    const feedback = group.querySelector('[data-wa-feedback]');
+    for (const button of words) button.addEventListener('click', () => {
+      for (const other of words) other.setAttribute('aria-pressed', String(other === button));
+      if (button.hasAttribute('data-wa-thought')) {
+        delete named[person];
+        feedback.textContent = 'That’s a thought. What’s the feeling under it?';
+      } else {
+        named[person] = button.dataset.waWord;
+        feedback.textContent = 'You named it: ' + named[person] + '.';
+      }
+      say(feedback.textContent);
+      if (person === 'kai-after') {
+        compare.hidden = !named[person];
+        if (named[person]) {
+          compare.textContent = 'In the first take you named Kai ' + named.kai + '. After the repair, you named Kai ' + named[person] + '.';
+          say(compare.textContent);
+          if (debrief.hidden) reveal(debrief);
+        }
+      } else if (named.kai && named.ada && vote.hidden) {
+        reveal(vote);
+        say(feedback.textContent + ' Now choose what you would say next.');
+      }
+    });
+  }
+
+  for (const button of choices) button.addEventListener('click', () => {
+    for (const other of choices) other.setAttribute('aria-pressed', String(other === button));
+    for (const row of key.querySelectorAll('[data-wa-key]')) row.toggleAttribute('data-picked', row.dataset.waKey === button.dataset.waChoice);
+    afterVote.hidden = false;
+    say('You chose ' + button.dataset.waChoice.toUpperCase() + '. What do you think Kai does next?');
+  });
+
+  find('#wa-show-key').addEventListener('click', () => reveal(key));
+
+  function renderLines() {
+    lines.forEach((line, index) => { line.hidden = index >= shown; });
+    next.hidden = shown >= lines.length;
+  }
+
+  find('#wa-replay').addEventListener('click', () => {
+    shown = 1;
+    renderLines();
+    if (repair.hidden) reveal(repair);
+    else repair.querySelector('h4').focus({preventScroll:true});
+  });
+
+  next.addEventListener('click', () => {
+    if (shown >= lines.length) return;
+    shown++;
+    renderLines();
+    const line = lines[shown - 1];
+    say(line.textContent.replace(/\s+/g, ' ').trim());
+    if (shown >= lines.length) reveal(rename);
+    else next.focus({preventScroll:true});
+  });
+
+  find('#wa-reset').addEventListener('click', () => {
+    for (const person of Object.keys(named)) delete named[person];
+    for (const button of card.querySelectorAll('[aria-pressed]')) button.setAttribute('aria-pressed', 'false');
+    for (const feedback of card.querySelectorAll('[data-wa-feedback]')) feedback.textContent = '';
+    for (const row of key.querySelectorAll('[data-wa-key]')) row.removeAttribute('data-picked');
+    for (const details of card.querySelectorAll('details')) details.open = false;
+    vote.hidden = afterVote.hidden = key.hidden = repair.hidden = rename.hidden = debrief.hidden = compare.hidden = true;
+    compare.textContent = '';
+    shown = 1;
+    renderLines();
+    say('');
+    fdBedsideFocus(card.querySelector('[data-wa-word]'));
   });
 }
 
