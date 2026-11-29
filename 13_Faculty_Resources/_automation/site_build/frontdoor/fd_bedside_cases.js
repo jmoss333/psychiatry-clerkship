@@ -46,6 +46,7 @@ function fdMountGriefConsult(body) {
   const common = card.querySelector('template[data-grief-common]').content;
   const nursePage = field('scene-quote').textContent;
   const nurseLabel = field('scene-speaker').textContent;
+  const recording = field('recording');
   const heard = new Set();
   let script, opening, patientWords;
 
@@ -73,7 +74,24 @@ function fdMountGriefConsult(body) {
     for (const id of ['feedback', 'update', 'debrief']) field(id).hidden = true;
     field('debrief').open = false;
   }
+  function setRecording(source) {
+    if (!recording) return;
+    const old = recording.querySelector('audio');
+    if (old) {
+      old.pause();
+      old.removeAttribute('src');
+      old.load();
+    }
+    recording.replaceChildren();
+    const model = source?.querySelector('[data-grief-player]');
+    if (!model) return;
+    const player = model.cloneNode(true);
+    const audio = player.querySelector('audio');
+    audio.src = 'audio/grief-consult/' + audio.dataset.griefClip + '.mp3';
+    recording.append(player);
+  }
   function clearFollowup() {
+    setRecording();
     heard.clear();
     select(questions, 'ask', null);
     for (const id of ['clue-panel', 'questions', 'answer-panel', 'immediate', 'handoffs']) field(id).hidden = true;
@@ -110,21 +128,25 @@ function fdMountGriefConsult(body) {
     field('repair').hidden = !needsRepair;
     if (needsRepair) field('repair').textContent = line(common, 'repair-' + opening);
     field('meaning').hidden = needsRepair;
+    if (!needsRepair) setRecording(common);
   });
   field('repair').addEventListener('click', () => {
     hear('reaction', line(common, 'repaired-' + opening));
     field('repair').hidden = true;
     field('meaning').hidden = false;
+    setRecording(common);
     field('meaning').focus();
   });
   field('meaning').addEventListener('click', () => {
     hear('clue', line(script.content, 'clue'));
     field('meaning').hidden = true;
+    setRecording(script.content);
     for (const id of ['clue-panel', 'questions', 'handoffs']) field(id).hidden = false;
     refreshChoices();
     field('clue').focus();
   });
   for (const button of questions) button.addEventListener('click', () => {
+    setRecording();
     const key = button.dataset.ask;
     if (!heard.has(key)) clearHandoff();
     heard.add(key);

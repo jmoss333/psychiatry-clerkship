@@ -4024,6 +4024,8 @@ test.describe('Interactive readings', () => {
     await expect(card.locator('xpath=preceding-sibling::*[1]')).toHaveAttribute('id', 'consult-callback');
     await expect(card.locator('xpath=following-sibling::*[1]')).toContainText('Better consult question');
     const update = card.locator('#gc-update');
+    const recording = card.locator('#gc-recording audio');
+    await expect(recording).toHaveCount(0);
     const field = key => card.locator('#gc-' + key);
     const choose = (group, value) => card.locator('[data-' + group + '="' + value + '"]').press('Enter');
     for (const version of ['a', 'b']) {
@@ -4033,9 +4035,12 @@ test.describe('Interactive readings', () => {
         await expect(update).toBeHidden();
         if (opening !== 'presence') {
           await expect(field('meaning')).toBeHidden();
+          await expect(recording).toHaveCount(0);
           await field('repair').press('Enter');
         }
+        await expect(recording).toHaveAttribute('src', 'audio/grief-consult/GC-01.mp3');
         await field('meaning').press('Enter');
+        await expect(recording).toHaveAttribute('src', 'audio/grief-consult/' + (version === 'a' ? 'GC-02.mp3' : 'GC-03.mp3'));
         const handoff = version === 'a' ? 'call' : 'urgent';
         await choose('line', handoff);
         await expect(update).toBeHidden();
@@ -4046,6 +4051,7 @@ test.describe('Interactive readings', () => {
           await expect(update).not.toContainText('denied');
         }
         await choose('ask', 'safety');
+        await expect(recording).toHaveCount(0);
         await expect(update).toBeHidden();
         await choose('line', handoff);
         await expect(update).toContainText(version === 'a' ? 'denied current suicidal thoughts' : 'thinking about suicide now and feels unsafe alone');
@@ -4054,6 +4060,7 @@ test.describe('Interactive readings', () => {
       }
     }
     await field('reset').press('Enter');
+    await expect(recording).toHaveCount(0);
     await expect(card.locator('[data-view="words"]')).toBeDisabled();
     await expect(field('handoffs')).toBeHidden();
     await expect(page.locator('.fd-reader:visible #cc-count')).toHaveText('0 of 3 heard');

@@ -4691,6 +4691,8 @@ html:has(.fd-circuit__timer){scroll-padding-bottom:8rem}
 }
 #grief-consult .voice blockquote {margin-top:var(--fd-space-1);font-size:calc(var(--fd-font-lg) * var(--fd-reading-scale,1))}
 #grief-consult #gc-questions {padding-top:var(--fd-space-7)}
+#gc-recording [data-grief-player] {margin-top:var(--fd-space-5)}
+#gc-recording audio {display:block;width:100%;max-width:24rem;margin-top:var(--fd-space-2)}
 #grief-consult :is(.bedside-action,.feedback) {
   margin-top:var(--fd-space-5);padding:var(--fd-space-5) var(--fd-space-6);
   border-inline-start:3px solid var(--fd-olive);background:var(--fd-olive-wash);color:var(--fd-text);
