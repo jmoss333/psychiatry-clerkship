@@ -4007,6 +4007,7 @@ html:has([data-pharmacy-lookup]){overflow:hidden}
 .visual-practice .vp-reply{border-top:1px solid var(--fd-line)}
 .visual-practice .vp-result{border-inline-start:3px solid var(--fd-teal);background:var(--fd-teal-wash)}
 .visual-practice :is(.vp-reply,.vp-result)>*+*{margin-top:.65em}
+#vp-dayroom .vp-audio audio{display:block;width:100%;max-width:24rem}
 .visual-practice .vp-handoff{margin-top:.65em;padding:var(--fd-space-1) var(--fd-space-6);border-inline-start:2px solid var(--fd-line-strong);background:var(--fd-surface-warm)}
 .visual-practice .vp-handoff>summary{line-height:1.35}
 .visual-practice .vp-handoff[open]{padding-bottom:.65em}

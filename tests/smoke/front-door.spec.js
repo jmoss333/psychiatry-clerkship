@@ -4343,6 +4343,8 @@ test.describe('Interactive readings', () => {
       await expect(activity.locator('.vp-handoff[open]')).toHaveCount(0);
       await expect(panel.locator('blockquote')).toBeVisible();
       await expect(panel.locator('blockquote')).toContainText(reply);
+      const cues = activity.locator('audio[data-ag-clip]');
+      await expect(cues).toHaveCount(place === 'calming' ? 2 : 0);
       const handoff = panel.locator('.vp-handoff');
       await toggleWithKeyboard(handoff);
       await expect(handoff.locator('p')).toBeVisible();
@@ -4362,6 +4364,10 @@ test.describe('Interactive readings', () => {
       ]) {
         const decision = offer.locator('#' + replyId);
         await toggleWithKeyboard(decision);
+        const cue = replyId === 'vp-prn-yes' ? 'AG-09' : 'AG-12';
+        const oppositeCue = replyId === 'vp-prn-yes' ? 'AG-12' : 'AG-09';
+        await expect(decision.locator('audio')).toHaveAttribute('src', 'audio/jules-agitation/' + cue + '.mp3');
+        await expect(activity.locator('audio[data-ag-clip="' + oppositeCue + '"]')).toHaveCount(0);
         await expect(offer.locator('[name="vp-prn-reply"][open]')).toHaveCount(1);
         const report = decision.locator('.vp-handoff');
         await expect(report).toHaveJSProperty('open', false);

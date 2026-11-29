@@ -680,6 +680,37 @@ function fdMountDayroomChoices(body) {
   room.dataset.mounted = 'true';
   const choices = room.querySelectorAll('[data-vp-place]');
   const recheck = room.querySelector('#vp-recheck');
+  const recordings = room.querySelectorAll('template[data-ag-player]');
+  function syncRecordings() {
+    for (const template of recordings) {
+      const current = template.nextElementSibling;
+      const player = current?.matches('.vp-audio') ? current : null;
+      if (template.closest('[hidden], details:not([open])')) {
+        if (player) {
+          const audio = player.querySelector('audio');
+          audio.pause();
+          audio.removeAttribute('src');
+          audio.load();
+          player.remove();
+        }
+      } else if (!player) {
+        const fragment = template.content.cloneNode(true);
+        const audio = fragment.querySelector('audio');
+        audio.src = 'audio/jules-agitation/' + audio.dataset.agClip + '.mp3';
+        template.after(fragment);
+      }
+    }
+  }
+  new MutationObserver(syncRecordings).observe(room, {
+    subtree: true, attributes: true, attributeFilter: ['hidden', 'open']
+  });
+  syncRecordings();
+  room.addEventListener('play', event => {
+    if (!event.target.matches('audio[data-ag-clip]')) return;
+    for (const other of room.querySelectorAll('audio[data-ag-clip]')) {
+      if (other !== event.target && !other.paused) other.pause();
+    }
+  }, true);
   for (const choice of choices) choice.addEventListener('click', () => {
     if (choice.getAttribute('aria-pressed') === 'true') return;
     const selectedPanel = room.querySelector('#' + choice.getAttribute('aria-controls'));
