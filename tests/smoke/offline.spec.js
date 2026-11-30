@@ -153,7 +153,9 @@ async function openReady(page, expected) {
 // offline navigation with the cached shell, so each cached tool rendered Setup inside its frame
 // and the body check stayed green. The oracle reads the tool's <title> from the server
 // (page.request goes around the worker) and has the browser parse it, so entities and
-// whitespace normalise exactly as document.title does.
+// whitespace normalise exactly as document.title does. A tool that retitles itself at runtime
+// (one-patient-six-weeks.html becomes "Jordan — Case Journeys") would fail this closed, not
+// pass it; none of the route tools these tests reach does today (2026-11-29).
 async function servedTitle(page, url) {
   const response = await page.request.get(url);
   expect(response.ok(), url + ' must be served').toBe(true);
