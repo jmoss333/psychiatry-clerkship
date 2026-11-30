@@ -55,10 +55,12 @@ sys.path.insert(0, str(ROOT / "13_Faculty_Resources" / "_automation"))
 
 from attestation_hash import (  # noqa: E402
     HEX40,
+    QUESTION_BANK_PATH,
     AttestationHashError,
     clinical_digest,
     cotw_registry_hash_for_slug,
     digest,
+    source_blob_sha,
     sources_for_slug,
 )
 
@@ -67,6 +69,14 @@ SHIPPED_REL = "13_Faculty_Resources/_automation/site_build/shipped_pages.json"
 TOPIC_META_REL = "topic_meta.json"
 CHECK_NAME = "Sign-offs (advisory)"
 LISTED = 25
+# The faculty console's own deep link (faculty-console/review-model.mjs buildDeepLink): the
+# origin and `?item=<type>:<identity>`, nothing else. The console is a static app, so it
+# answers 200 for any key; whether a key names an item it lists is console_universe()'s job.
+CONSOLE_ORIGIN = "https://clerkship-faculty-attest.netlify.app/"
+# change_type -> what faculty must do. The order is the order of the report.
+CHANGE_TYPES = ("text_changed", "demoted", "cosmetic", "removed", "signed_here", "citations_only",
+                "already_awaiting", "new_item")
+NEEDS_SIGNATURE = ("text_changed", "demoted", "cosmetic")
 API_VERSION = "2022-11-28"
 SAFE_REPOSITORY = re.compile(r"[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]{1,100}")
 SAFE_SHA = re.compile(r"[0-9a-f]{40}")
@@ -184,87 +194,450 @@ def _touched(slug, base_in, head_in, changed):
             or b_meta.get(slug) != h_meta.get(slug) or b_ledger.get(slug) != h_ledger.get(slug))
 
 
+# --------------------------------------------------------------------------------------
+# the radar: one item per attested thing a change reopens, with what faculty must do
+# --------------------------------------------------------------------------------------
+
+
+def console_url(item_id):
+    """The console address of `item_id` (`page:x.md`, `tool:y.html`, `question:qb_z`)."""
+    return CONSOLE_ORIGIN + "?" + urlencode({"item": item_id})
+
+
+def _shipped_slugs(shipped):
+    return {page.get("slug") for page in shipped.get("pages", []) if isinstance(page, dict)} - {None}
+
+
+def _kind(shipped, slug):
+    for page in shipped.get("pages", []):
+        if isinstance(page, dict) and page.get("slug") == slug and page.get("kind") in ("page", "tool"):
+            return page["kind"]
+    return None
+
+
+def _bank(tree):
+    """{id: item} for the questions the console lists at `tree`: every item not retired."""
+    data = tree.blob(QUESTION_BANK_PATH)
+    if data is None:
+        return {}
+    try:
+        doc = json.loads(data.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise CouldNotCheck(f"{QUESTION_BANK_PATH} is unparsable at {tree.sha[:12]}: {exc}") from exc
+    if not isinstance(doc, dict) or not isinstance(doc.get("items"), list):
+        raise CouldNotCheck(f"{QUESTION_BANK_PATH} has the wrong shape at {tree.sha[:12]}")
+    return {item["id"]: item for item in doc["items"]
+            if isinstance(item, dict) and isinstance(item.get("id"), str) and item.get("retired") is not True}
+
+
+def console_universe(tree):
+    """Every key the console lists at `tree`: shipped pages and tools by `kind:slug`, plus every
+    question not retired (attest.mjs filters `retired !== true`). A radar link outside this set
+    would open the console on an item it cannot find."""
+    shipped = tree.json(SHIPPED_REL)
+    keys = {f"{_kind(shipped, slug)}:{slug}" for slug in _shipped_slugs(shipped) if _kind(shipped, slug)}
+    return keys | {f"question:{qid}" for qid in _bank(tree)}
+
+
+def _question_fields(before, after):
+    """Content keys whose values differ; `status` is governance, not content."""
+    return sorted(key for key in set(before) | set(after)
+                  if key not in ("status", "retired", "retiredReason") and before.get(key) != after.get(key))
+
+
+def _question_items(base_tree, head_tree):
+    before, after = _bank(base_tree), _bank(head_tree)
+    items = []
+    for qid in sorted(set(before) | set(after)):
+        old, new = before.get(qid), after.get(qid)
+        if old is None:
+            # Born attested: a promotion the console did not make in this range's own words.
+            items.append((qid, "signed_here" if new.get("status") == "attested" else "new_item", "absent", []))
+        elif old.get("status") != "attested" and new is not None and new.get("status") == "attested":
+            items.append((qid, "signed_here", old.get("status") or "draft", _question_fields(old, new)))
+        elif old.get("status") == "attested":
+            if new is None:
+                items.append((qid, "removed", "attested", []))
+            elif _question_fields(old, new):
+                items.append((qid, "text_changed", "attested", _question_fields(old, new)))
+            elif new.get("status") != "attested":
+                items.append((qid, "demoted", "attested", ["status"]))
+        elif new is not None and new.get("status") != "attested" and _question_fields(old, new):
+            items.append((qid, "already_awaiting", old.get("status") or "draft", _question_fields(old, new)))
+    return items
+
+
+def _record_fields(before, after):
+    before = before if isinstance(before, dict) else {}
+    after = after if isinstance(after, dict) else {}
+    return [f"topic_meta:{key}" for key in sorted(set(before) | set(after))
+            if key != "facultyReview" and before.get(key) != after.get(key)]
+
+
+def _explain(slug, base_tree, head_tree, base_in, head_in):
+    """Why a signature bound at base is unbound at head: (change_type, what changed, detail).
+
+    `cosmetic` only when every changed source passes cosmetic_change() and nothing else that
+    the signature covers moved; anything that cannot be shown cosmetic is `text_changed`."""
+    (_, b_shipped, b_meta), (_, h_shipped, h_meta) = base_in, head_in
+    b_paths, h_paths = sources_for_slug(b_shipped, slug), sources_for_slug(h_shipped, slug)
+    what, labels, textual = [], set(), False
+    for path in sorted(set(b_paths) | set(h_paths)):
+        old, new = base_tree.blob(path), head_tree.blob(path)
+        if path not in b_paths or path not in h_paths or old is None or new is None:
+            what.append(path)
+            textual = True
+            continue
+        if source_blob_sha(path, old) == source_blob_sha(path, new):
+            continue
+        what.append(path)
+        label = cosmetic_change(path, old, new)
+        if label is None:
+            textual = True
+        else:
+            labels.add(label)
+    fields = _record_fields(b_meta.get(slug), h_meta.get(slug))
+    try:
+        cotw_moved = cotw_registry_hash_for_slug(b_shipped, slug) != cotw_registry_hash_for_slug(h_shipped, slug)
+    except AttestationHashError:
+        cotw_moved = True
+    if fields or cotw_moved or textual or not what:
+        return "text_changed", what + fields + (["cotw_registry"] if cotw_moved else []) \
+            or [LEDGER_REL], []
+    return "cosmetic", what, sorted(labels)
+
+
+def _item(kind, identity, change_type, state, what, universe, signed_at=None, detail=()):
+    item_id = f"{kind}:{identity}"
+    return {"item_id": item_id, "kind": kind, "change_type": change_type,
+            "fields_or_sources": list(what), "state_before": state,
+            "console_url": console_url(item_id) if item_id in universe else None,
+            "signedAt": signed_at, "detail": list(detail)}
+
+
 def impact(base, head, root=ROOT):
-    """The sign-offs merging `head` onto `base` reopens. Raises CouldNotCheck."""
+    """The sign-offs merging `head` onto `base` reopens. Raises CouldNotCheck.
+
+    `items` is the radar: one entry per attested page, tool or question whose state this
+    change moves, with its change_type (CHANGE_TYPES) and console link. `reopened`,
+    `citations` and the counts are the page-level summary the Check Run title is built from.
+    """
     base_tree, head_tree = Tree(resolve(base, root), root), Tree(resolve(head, root), root)
     base_in, head_in = _inputs(base_tree), _inputs(head_tree)
     changed = changed_paths(base_tree.sha, head_tree.sha, root)
     b_ledger, b_shipped, b_meta = base_in
     h_ledger, h_shipped, h_meta = head_in
+    universe = console_universe(head_tree)
     result = {"base": base_tree.sha, "head": head_tree.sha, "reopened": [], "citations": [],
-              "signed": 0, "examined": 0, "alreadyAwaiting": 0}
-    for slug in sorted(b_ledger):
-        row = b_ledger[slug]
-        if not isinstance(row, dict) or row.get("status") != "reviewed":
-            continue
-        result["signed"] += 1
+              "questions": [], "items": [], "signed": 0, "examined": 0, "alreadyAwaiting": 0}
+    items = result["items"]
+    slugs = set(b_ledger) | set(h_ledger) | _shipped_slugs(b_shipped) | _shipped_slugs(h_shipped)
+    for slug in sorted(slugs):
+        row = b_ledger.get(slug)
+        reviewed = isinstance(row, dict) and row.get("status") == "reviewed"
+        result["signed"] += reviewed
         if not _touched(slug, base_in, head_in, changed):
+            continue
+        kind = _kind(h_shipped, slug) or _kind(b_shipped, slug) or "page"
+        ships_at_base, ships_at_head = (bool(sources_for_slug(s, slug)) for s in (b_shipped, h_shipped))
+        head_row = h_ledger.get(slug)
+        # A signature that is bound at head but was not bound at base (or was re-hashed) was
+        # written inside this range. Only the console may do that (governance separation
+        # L2-L4 gates it); the radar names it so a promotion never reads as a clean result.
+        head_signed = (isinstance(head_row, dict) and head_row.get("status") == "reviewed"
+                       and binding(head_tree, h_shipped, h_meta, slug, head_row) in ("bound", "clinical"))
+        if not reviewed:
+            if head_signed:
+                state = "pending" if isinstance(row, dict) else ("unsigned" if ships_at_base else "absent")
+                items.append(_item(kind, slug, "signed_here", state, [LEDGER_REL], universe, head_row.get("at")))
+            elif ships_at_head and ships_at_base:
+                state = "pending" if isinstance(row, dict) else "unsigned"
+                items.append(_item(kind, slug, "already_awaiting", state, [], universe))
+            elif ships_at_head:
+                items.append(_item(kind, slug, "new_item", "absent", [], universe))
             continue
         result["examined"] += 1
         before = binding(base_tree, b_shipped, b_meta, slug, row)
         if before not in ("bound", "clinical"):
             result["alreadyAwaiting"] += 1
+            if head_signed and head_row != row:
+                items.append(_item(kind, slug, "signed_here", "drifted", [LEDGER_REL], universe, head_row.get("at")))
+            elif ships_at_head:
+                items.append(_item(kind, slug, "already_awaiting", "drifted", [], universe, row.get("at")))
             continue
         entry = {"slug": slug, "signedAt": row.get("at"), "by": row.get("by")}
-        head_row = h_ledger.get(slug)
         if not isinstance(head_row, dict) or head_row.get("status") != "reviewed":
             result["reopened"].append({**entry, "why": "demoted"})
+            text = binding(head_tree, h_shipped, h_meta, slug, row)
+            if text in ("bound", "clinical"):
+                items.append(_item(kind, slug, "demoted", "signed", [LEDGER_REL], universe, row.get("at")))
+            else:
+                change_type, what, detail = _explain(slug, base_tree, head_tree, base_in, head_in)
+                items.append(_item(kind, slug, "text_changed" if change_type == "text_changed" else "demoted",
+                                   "signed", what, universe, row.get("at"), detail))
             continue
         after = binding(head_tree, h_shipped, h_meta, slug, head_row)
-        if after in ("stale", "malformed"):
+        if after in ("bound", "clinical") and head_row.get("contentHash") != row.get("contentHash"):
+            items.append(_item(kind, slug, "signed_here", "signed", [LEDGER_REL], universe, head_row.get("at")))
+        elif after in ("stale", "malformed"):
             result["reopened"].append({**entry, "why": "reopened"})
+            change_type, what, detail = _explain(slug, base_tree, head_tree, base_in, head_in)
+            items.append(_item(kind, slug, change_type, "signed", what, universe, row.get("at"), detail))
         elif after == "removed":
             result["reopened"].append({**entry, "why": "removed"})
+            items.append(_item(kind, slug, "removed", "signed",
+                               [p for p in sources_for_slug(b_shipped, slug) if head_tree.blob(p) is None],
+                               universe, row.get("at")))
         elif after == "clinical" and before == "bound":
             result["citations"].append(entry)
+            items.append(_item(kind, slug, "citations_only", "signed",
+                               [p for p in sources_for_slug(h_shipped, slug) if p in changed],
+                               universe, row.get("at")))
+    if QUESTION_BANK_PATH in changed:
+        for qid, change_type, state, fields in _question_items(base_tree, head_tree):
+            items.append(_item("question", qid, change_type, state, fields, universe))
+            if change_type in ("text_changed", "demoted", "removed"):
+                result["questions"].append({"id": qid, "why": change_type})
+    items.sort(key=lambda item: (CHANGE_TYPES.index(item["change_type"]), item["item_id"]))
     return result
+
+
+# --------------------------------------------------------------------------------------
+# cosmetic: a change no learner can see, shown rather than assumed
+# --------------------------------------------------------------------------------------
+#
+# Decision A (2026-11-30): a cosmetic edit still voids the signature -- the fingerprint binds
+# bytes, and changing that is a separate governance decision -- but the radar files it apart
+# from the reread list, so faculty can re-sign it in one click. What counts as cosmetic is
+# deliberately narrow; every rule below fails toward "text":
+#
+#   · whitespace between tags of an HTML source (runs collapse to one space, as a browser
+#     renders them), but never inside <script>, <pre> or <textarea>;
+#   · CSS in <style> blocks, `style` attributes and .css sources, when every declaration that
+#     differs is on an ALLOWLIST of properties that cannot hide, move or inject text (colour,
+#     padding, margin, border, font weight and family, spacing, shadows -- _SAFE_PROPERTY) with
+#     a value that cannot either (_UNSAFE_VALUE: transparent or zero-alpha colours, var() and
+#     other values resolved elsewhere, url(), escapes, large negative offsets). Every other
+#     declaration, every at-rule statement (@import) and the ORDER of those declarations is
+#     compared exactly, with its selector and @-rule nesting. An allowlist, not a list of
+#     "hiding" properties: those can always be escaped (2026-11-30 security review);
+#   · JSON sources whose parsed values are equal (key order, indentation);
+#   · line endings, for any text source.
+#
+# Never cosmetic: any `class` change (a class can be hidden by a stylesheet the source does not
+# carry), anything in a <script> (the tools render their teaching text from JS), any HTML
+# comment (the build reads comment markers: `<!-- crisis-block -->` places the crisis block),
+# any other attribute (`hidden`, `aria-hidden`, `href`, `onclick`), and any Markdown edit beyond
+# line endings (two trailing spaces are a line break; indentation is a code block).
+#
+# What the allowlist still cannot see: a colour set equal to its background. A `styles` item is
+# therefore labelled "glance that nothing is hidden", not "nothing to check".
+
+_SPECIAL = re.compile(r"(<script\b[^>]*>.*?</script\s*>|<pre\b[^>]*>.*?</pre\s*>"
+                      r"|<textarea\b[^>]*>.*?</textarea\s*>|<!--.*?-->|<style\b[^>]*>.*?</style\s*>)",
+                      re.IGNORECASE | re.DOTALL)
+_STYLE_BLOCK = re.compile(r"(<style\b[^>]*>)(.*?)(</style\s*>)", re.IGNORECASE | re.DOTALL)
+_TAG = re.compile(r"<[A-Za-z][^<>]*>")
+_STYLE_ATTRS = re.compile(r"""\s(class|style)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)""", re.IGNORECASE)
+_SAFE_PROPERTY = re.compile(
+    r"(?:color|background-color|accent-color|caret-color|fill|stroke|stroke-width"
+    r"|border(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?(?:-(?:color|width|style))?"
+    r"|border(?:-(?:top|bottom|start|end)-(?:left|right|start|end))?-radius"
+    r"|outline(?:-(?:color|width|style|offset))?"
+    r"|(?:padding|margin)(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?"
+    r"|font-weight|font-family|font-style|line-height|letter-spacing|word-spacing"
+    r"|text-decoration(?:-(?:color|line|style|thickness))?|text-underline-offset|text-align"
+    r"|box-shadow|text-shadow|gap|row-gap|column-gap|cursor|transition(?:-[a-z]+)*)")
+_UNSAFE_VALUE = re.compile(
+    r"url\(|\\|expression\(|var\(|env\(|attr\(|calc\(|transparent|currentcolor|inherit|initial|unset"
+    r"|revert|rgba?\((?:[^,)]*,){3}\s*0*\.?0+%?\s*\)|(?:rgba?|hsla?)\([^)]*/\s*0*\.?0+%?\s*\)"
+    r"|hsla?\((?:[^,)]*,){3}\s*0*\.?0+%?\s*\)|#[0-9a-f]{3}0\b|#[0-9a-f]{6}00\b|-\s*[0-9]{3,}",
+    re.IGNORECASE)
+_CSS_PIECE = re.compile(r"[{};]|[^{};]+")
+_SPACE = re.compile(r"\s+")
+
+
+def _safe_declaration(text):
+    name, colon, value = text.partition(":")
+    return (bool(colon) and _SAFE_PROPERTY.fullmatch(name.strip().lower()) is not None
+            and _UNSAFE_VALUE.search(value) is None)
+
+
+def _css_signature(css, inline=False):
+    """CSS reduced to what a restyle may not change: every declaration not on the allowlist, in
+    order, with its selector and @-rule nesting, and every statement outside a block (@import).
+    Allowlisted declarations drop out, so a colour or padding change leaves this unchanged."""
+    stack, kept, pending = (["style"] if inline else []), [], [""]
+
+    def flush():
+        text = _SPACE.sub(" ", pending[0]).strip()
+        pending[0] = ""
+        if text and not (stack and _safe_declaration(text)):
+            kept.append(" > ".join(stack) + " | " + text)
+
+    for piece in _CSS_PIECE.findall(re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)):
+        if piece == "{":
+            stack.append(_SPACE.sub(" ", pending[0]).strip())
+            pending[0] = ""
+        elif piece == "}":
+            flush()
+            if stack and not (inline and len(stack) == 1):
+                stack.pop()
+            else:
+                kept.append("} unbalanced")
+        elif piece == ";":
+            flush()
+        else:
+            pending[0] += piece
+    flush()
+    return "\n".join(kept)
+
+
+def _strip_styling(tag):
+    """A start tag with `class` kept exactly (token order aside) and `style` reduced to its
+    non-allowlisted declarations; an attribute with nothing left is dropped."""
+    def keep(match):
+        name, value = match.group(1).lower(), match.group(2).strip("\"'")
+        kept = " ".join(sorted(value.split())) if name == "class" else _css_signature(value, inline=True)
+        return f' {name}="{kept}"' if kept else ""
+    return _STYLE_ATTRS.sub(keep, tag)
+
+
+def _html_skeleton(text, styling):
+    """The HTML with whitespace collapsed outside the verbatim segments; with `styling` False,
+    CSS is reduced to its hiding signature (see the block comment above)."""
+    out = []
+    for index, part in enumerate(_SPECIAL.split(text)):
+        if index % 2 and not part.lower().startswith("<style"):
+            out.append(part)                      # script / pre / textarea / comment: verbatim
+        elif index % 2:
+            opening, css, closing = _STYLE_BLOCK.match(part).groups()
+            body = _SPACE.sub(" ", css).strip() if styling else _css_signature(css)
+            out.append(_SPACE.sub(" ", opening) + body + closing)
+        else:
+            part = _SPACE.sub(" ", part)
+            out.append(part if styling else _TAG.sub(lambda m: _strip_styling(m.group(0)), part))
+    return "".join(out).strip()
+
+
+def cosmetic_change(path, old, new):
+    """The label of a change no learner can see ('line endings', 'whitespace', 'styles',
+    'json formatting'), or None when it cannot be shown to be cosmetic."""
+    try:
+        old_text, new_text = old.decode("utf-8"), new.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+    old_text, new_text = (t.replace("\r\n", "\n").replace("\r", "\n") for t in (old_text, new_text))
+    if old_text.rstrip("\n") == new_text.rstrip("\n"):
+        return "line endings"
+    lower = path.lower()
+    if lower.endswith(".json"):
+        try:
+            return "json formatting" if json.loads(old_text) == json.loads(new_text) else None
+        except ValueError:
+            return None
+    if lower.endswith((".html", ".htm")):
+        if _html_skeleton(old_text, True) == _html_skeleton(new_text, True):
+            return "whitespace"
+        if _html_skeleton(old_text, False) == _html_skeleton(new_text, False):
+            return "styles"
+        return None
+    if lower.endswith(".css"):
+        if _SPACE.sub(" ", old_text).strip() == _SPACE.sub(" ", new_text).strip():
+            return "whitespace"
+        return "styles" if _css_signature(old_text) == _css_signature(new_text) else None
+    return None
 
 
 # --------------------------------------------------------------------------------------
 # rendering
 # --------------------------------------------------------------------------------------
 
-WHY = {
-    "reopened": "its text changes",
-    "demoted": "this change moves it back to pending",
-    "removed": "a source it covers is removed or the page stops shipping",
-}
+GROUPS = (
+    ("Reread and re-sign", ("text_changed", "demoted")),
+    ("Re-sign without rereading (cosmetic)", ("cosmetic",)),
+    ("Removed", ("removed",)),
+    ("Signed in this change (only the faculty console may sign)", ("signed_here",)),
+    ("Citations changed; the signature holds", ("citations_only",)),
+    ("Already awaiting a signature (not this change's doing)", ("already_awaiting",)),
+    ("New: needs a first signature", ("new_item",)),
+)
+
+
+def why(item):
+    change_type, detail = item["change_type"], item.get("detail") or []
+    if change_type == "text_changed":
+        return "its text changes"
+    if change_type == "demoted":
+        return "this change moves it back to pending"
+    if change_type == "cosmetic":
+        return ("styling only: glance that nothing is hidden" if "styles" in detail
+                else "formatting only (" + ", ".join(detail) + ")")
+    if change_type == "removed":
+        return ("the question is retired or deleted" if item["kind"] == "question"
+                else "a source it covers is removed or the page stops shipping")
+    if change_type == "signed_here":
+        return f"was {item['state_before']}; signed inside this range"
+    if change_type == "citations_only":
+        return "citations changed; clinical text unchanged"
+    if change_type == "already_awaiting":
+        return f"already {item['state_before']} before this change"
+    return "new; nothing signed yet"
 
 
 def _plural(count, word):
     return f"{count} {word}{'' if count == 1 else 's'}"
 
 
+def _reopened_names(result):
+    return [item["slug"] for item in result["reopened"]] + [q["id"] for q in result.get("questions", [])]
+
+
+def _signed_here(result):
+    return [item["item_id"].split(":", 1)[1] for item in result.get("items", [])
+            if item["change_type"] == "signed_here"]
+
+
 def title(result):
-    reopened = result["reopened"]
-    if not reopened:
+    names = _reopened_names(result)
+    if not names and _signed_here(result):
+        signed = _signed_here(result)
+        more = f" +{len(signed) - 3} more" if len(signed) > 3 else ""
+        return f"Reopens no faculty sign-off; signs {_plural(len(signed), 'item')} here: {', '.join(signed[:3])}{more}"
+    if not names:
         return "Reopens no faculty sign-off"
-    names = ", ".join(item["slug"] for item in reopened[:3])
-    more = f" +{len(reopened) - 3} more" if len(reopened) > 3 else ""
-    return f"Reopens {_plural(len(reopened), 'faculty sign-off')}: {names}{more}"
+    more = f" +{len(names) - 3} more" if len(names) > 3 else ""
+    return f"Reopens {_plural(len(names), 'faculty sign-off')}: {', '.join(names[:3])}{more}"
+
+
+def _what(item, limit=3):
+    what = [f"`{entry}`" for entry in item["fields_or_sources"]]
+    return ", ".join(what[:limit]) + (f" +{len(what) - limit} more" if len(what) > limit else "")
 
 
 def render_markdown(result):
     lines = [f"**{title(result)}.**", ""]
-    reopened = result["reopened"]
-    if reopened:
+    if _reopened_names(result):
         lines += [
-            "Once this merges and the release train publishes it, learners see "
-            + ("this page" if len(reopened) == 1 else "these pages")
-            + " as awaiting your re-signature until you re-attest in the faculty console "
-              "(Needs review). If an `attest/pending` sign-off PR is open, land it first.",
+            "Once this merges and the release train publishes it, learners see the items below as "
+            "awaiting your re-signature until you re-attest in the faculty console (Needs review). "
+            "If an `attest/pending` sign-off PR is open, land it first.",
             "",
-            "| Page | Signed | Why |",
-            "| --- | --- | --- |",
         ]
-        for item in reopened[:LISTED]:
-            lines.append(f"| `{item['slug']}` | {item.get('signedAt') or '?'} | {WHY[item['why']]} |")
-        if len(reopened) > LISTED:
-            lines.append(f"| … | | +{len(reopened) - LISTED} more |")
+    items = result.get("items", [])
+    for heading, types in GROUPS:
+        rows = [item for item in items if item["change_type"] in types]
+        if not rows:
+            continue
+        lines += [f"#### {heading}", "", "| Item | Signed | Why | What changed | Console |",
+                  "| --- | --- | --- | --- | --- |"]
+        for item in rows[:LISTED]:
+            identity = item["item_id"].split(":", 1)[1]
+            link = f"[open]({item['console_url']})" if item["console_url"] else "not in the console"
+            lines.append(f"| `{identity}` | {item.get('signedAt') or '—'} | {why(item)} | {_what(item)} | {link} |")
+        if len(rows) > LISTED:
+            lines.append(f"| … | | +{len(rows) - LISTED} more | | |")
         lines.append("")
-    if result["citations"]:
-        names = ", ".join(f"`{item['slug']}`" for item in result["citations"])
-        lines += [f"Citations change under a signature that still holds (clinical text unchanged): {names}.", ""]
     lines.append(
         f"Examined {result['examined']} of {result['signed']} signed rows this change touches"
         + (f"; {result['alreadyAwaiting']} of those were already awaiting re-signature on the base"
@@ -277,10 +650,16 @@ def render_markdown(result):
 
 def render_text(result):
     out = [title(result) + "."]
-    for item in result["reopened"]:
-        out.append(f"  REOPENS {item['slug']} (signed {item.get('signedAt') or '?'}): {WHY[item['why']]}")
-    for item in result["citations"]:
-        out.append(f"  CITATIONS CHANGED {item['slug']} (signature holds)")
+    items = result.get("items", [])
+    for heading, types in GROUPS:
+        rows = [item for item in items if item["change_type"] in types]
+        if rows:
+            out.append(f"{heading.upper()} ({len(rows)})")
+        for item in rows:
+            signed = f" signed {item['signedAt']}" if item.get("signedAt") else ""
+            out.append(f"  {item['item_id']}{signed}: {why(item)}"
+                       + (f" [{', '.join(item['fields_or_sources'])}]" if item["fields_or_sources"] else ""))
+            out.append(f"      {item['console_url'] or 'not listed in the console'}")
     out.append(f"examined {result['examined']} of {result['signed']} signed rows; "
                f"{result['alreadyAwaiting']} already awaiting re-signature on the base "
                f"({result['base'][:12]}..{result['head'][:12]})")
@@ -304,7 +683,8 @@ def check_output(result=None, error=None):
                 "title": "Could not check which sign-offs this change reopens",
                 "summary": f"Could not check: {error}. Nothing is known about sign-offs for this "
                            "head; it is not a clean result."}
-    return {"conclusion": "neutral" if result["reopened"] else "success",
+    # A promotion inside the range is never a clean result: only the console may sign.
+    return {"conclusion": "neutral" if _reopened_names(result) or _signed_here(result) else "success",
             "title": title(result)[:240], "summary": render_markdown(result)[:60000]}
 
 
@@ -329,6 +709,15 @@ def write_check_run(repository, token, head_sha, output, opener=None):
         response.close()
 
 
+def default_base(head, root=ROOT):
+    """merge-base(origin/main, head): what a branch changed, for a run before pushing."""
+    proc = _git(["merge-base", "origin/main", head], root)
+    base = proc.stdout.decode().strip()
+    if proc.returncode != 0 or not base:
+        raise CouldNotCheck("no merge-base with origin/main; pass --base")
+    return base
+
+
 def main(argv=None, stream=None):
     stream = stream or sys.stdout
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -345,13 +734,7 @@ def main(argv=None, stream=None):
     result, error = None, None
     root = Path(args.root)
     try:
-        base = args.base
-        if base is None:
-            proc = _git(["merge-base", "origin/main", args.head], root)
-            base = proc.stdout.decode().strip()
-            if proc.returncode != 0 or not base:
-                raise CouldNotCheck("no merge-base with origin/main; pass --base")
-        result = impact(base, args.head, root)
+        result = impact(args.base or default_base(args.head, root), args.head, root)
     except CouldNotCheck as exc:
         error = str(exc)
 
