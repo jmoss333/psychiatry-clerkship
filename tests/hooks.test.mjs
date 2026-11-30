@@ -600,14 +600,28 @@ test('stop_quick_gate reports a suite that outruns its budget as unfinished, not
   assert.doesNotMatch(r.reason, /is red/);
   assert.ok(fs.existsSync(savedLog(r.reason, 'Partial output')));
   // The test-file process is a grandchild of the gate; killing only `node --test` leaves it
-  // running (and loading the machine) for the rest of its minute.
+  // running (and loading the machine) for the rest of its minute. "Running" is read from ps,
+  // not kill(pid, 0): once its parent dies the killed process is re-parented, and a container
+  // whose PID 1 never reaps (Netlify's build image, 2026-11-30) keeps it as a zombie that
+  // kill(pid, 0) still answers for. A zombie has exited; anything else is a survivor.
   const pid = Number(fs.readFileSync(pidFile, 'utf8'));
-  let alive = true;
-  for (let i = 0; i < 40 && alive; i += 1) {
-    try { process.kill(pid, 0); spawnSync('sleep', ['0.05']); } catch (error) { alive = error.code !== 'ESRCH'; }
+  let state = processState(pid);
+  for (let i = 0; i < 40 && state && !state.startsWith('Z'); i += 1) {
+    spawnSync('sleep', ['0.05']);
+    state = processState(pid);
   }
-  assert.equal(alive, false, `test-file process ${pid} outlived the gate's timeout`);
+  assert.ok(!state || state.startsWith('Z'), `test-file process ${pid} outlived the gate's timeout (ps state ${state})`);
 });
+
+// The ps state of one process ('' once nothing by that PID exists). An unreadable ps is a
+// failure, never "gone" — that is the answer that would let a real survivor through.
+function processState(pid) {
+  const result = spawnSync('ps', ['-o', 'stat=', '-p', String(pid)], { encoding: 'utf8' });
+  assert.ok(!result.error && typeof result.stdout === 'string', `ps failed: ${result.error?.message}`);
+  // No match is a silent exit 1 on both Darwin and procps; anything on stderr is a real error.
+  assert.ok(result.status === 0 || !result.stderr.trim(), `ps failed: ${result.stderr.trim()}`);
+  return result.status === 0 ? result.stdout.trim() : '';
+}
 
 test('stop_quick_gate answers before Claude Code would cancel it, and production uses that default', () => {
   // A Stop hook cancelled at its settings.json timeout counts as "no decision": the stop goes
