@@ -519,6 +519,95 @@ test('stop_quick_gate blocks once on parity drift and respects stop_hook_active'
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
+// A fixture repo whose node suite the gate will run. NODE_TEST_CONTEXT is dropped because this
+// file itself runs under `node --test`, and a nested runner that inherits it reports to its
+// parent instead of printing TAP; the gate never inherits it in a real session.
+function stopGateFixture(files) {
+  const { dir, git } = tmpRepo();
+  fs.mkdirSync(path.join(dir, 'tests'));
+  fs.writeFileSync(path.join(dir, 'tests', 'seed.test.mjs'), "import test from 'node:test';\ntest('seed', () => {});\n");
+  git('add', '.');
+  git('commit', '-q', '-m', 'seed');
+  for (const [name, body] of Object.entries(files)) fs.writeFileSync(path.join(dir, 'tests', name), body);
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'clerkship-stop-gate-tmp-'));
+  const env = { TMPDIR: tmp, NODE_TEST_CONTEXT: undefined };
+  const call = { hook_event_name: 'Stop', cwd: dir, stop_hook_active: false };
+  const cleanup = () => { for (const d of [dir, tmp]) fs.rmSync(d, { recursive: true, force: true }); };
+  return { dir, tmp, env, call, cleanup };
+}
+
+function savedLog(reason, label) {
+  const match = reason.match(new RegExp(`${label}: (\\S+\\.log)`));
+  assert.ok(match, `reason must name the saved log (${label}): ${reason}`);
+  return match[1];
+}
+
+test('stop_quick_gate quotes the failing TAP block and saves the whole suite output', (t) => {
+  // 2026-11-29: the gate kept only `not ok` lines, so the launcher's own stderr — the line that
+  // names the cause of a flake — was discarded and the failure could not be diagnosed.
+  const f = stopGateFixture({
+    'red.test.mjs': "import assert from 'node:assert/strict';\nimport test from 'node:test';\n"
+      + "test('fixture red test', () => { assert.equal('stop-gate-detail-marker', 'other'); });\n",
+  });
+  t.after(f.cleanup);
+  const r = runHook('stop_quick_gate.py', f.call, { cwd: f.dir, env: f.env });
+  assert.equal(r.decision, 'block');
+  assert.match(r.reason, /not ok \d+ - fixture red test/);
+  assert.match(r.reason, /stop-gate-detail-marker/, 'the error detail must reach the agent, not only the test name');
+  assert.match(r.reason, /# fail 1/);
+  const log = savedLog(r.reason, 'Full output');
+  assert.ok(log.startsWith(fs.realpathSync(f.tmp)) || log.startsWith(f.tmp), `log must live under TMPDIR: ${log}`);
+  const text = fs.readFileSync(log, 'utf8');
+  assert.match(text, /TAP version 13/, 'the gate pins the TAP reporter: node 25 defaults to spec even on a pipe');
+  assert.match(text, /# Subtest: seed/, 'the saved log is the whole run, passing tests included');
+  assert.match(text, /stop-gate-detail-marker/);
+});
+
+test('stop_quick_gate reports a suite that outruns its budget as unfinished, not red, and kills it', (t) => {
+  const f = stopGateFixture({
+    'slow.test.mjs': "import fs from 'node:fs';\nimport test from 'node:test';\n"
+      + "test('slow fixture', async () => {\n"
+      + "  fs.writeFileSync(process.env.STOP_GATE_PID_FILE, String(process.pid));\n"
+      + "  await new Promise((resolve) => setTimeout(resolve, 60_000));\n});\n",
+  });
+  t.after(f.cleanup);
+  const pidFile = path.join(f.tmp, 'slow-test.pid');
+  const started = Date.now();
+  const r = runHook('stop_quick_gate.py', f.call, {
+    cwd: f.dir, env: { ...f.env, CLERKSHIP_STOP_GATE_BUDGET_S: '8', STOP_GATE_PID_FILE: pidFile },
+  });
+  assert.ok(Date.now() - started < 30_000, 'the gate must give up at its budget');
+  assert.equal(r.decision, 'block');
+  assert.match(r.reason, /did not finish within \d+s/);
+  assert.match(r.reason, /not a test failure/);
+  assert.doesNotMatch(r.reason, /is red/);
+  assert.ok(fs.existsSync(savedLog(r.reason, 'Partial output')));
+  // The test-file process is a grandchild of the gate; killing only `node --test` leaves it
+  // running (and loading the machine) for the rest of its minute.
+  const pid = Number(fs.readFileSync(pidFile, 'utf8'));
+  let alive = true;
+  for (let i = 0; i < 40 && alive; i += 1) {
+    try { process.kill(pid, 0); spawnSync('sleep', ['0.05']); } catch (error) { alive = error.code !== 'ESRCH'; }
+  }
+  assert.equal(alive, false, `test-file process ${pid} outlived the gate's timeout`);
+});
+
+test('stop_quick_gate answers before Claude Code would cancel it, and production uses that default', () => {
+  // A Stop hook cancelled at its settings.json timeout counts as "no decision": the stop goes
+  // ahead unchecked. So the gate's own budget must end before that timeout. The budget override
+  // exists for the test above; production must still take the default (gates.md, test-only flags).
+  const source = fs.readFileSync(path.join(hooks, 'stop_quick_gate.py'), 'utf8');
+  const settings = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
+  const stopHook = settings.hooks.Stop.flatMap((g) => g.hooks).find((h) => /stop_quick_gate\.py/.test(h.command));
+  const pinned = Number(source.match(/^SETTINGS_STOP_TIMEOUT_S = (\d+)$/m)?.[1]);
+  const margin = Number(source.match(/^HOOK_MARGIN_S = (\d+)$/m)?.[1]);
+  assert.equal(pinned, stopHook.timeout, 'SETTINGS_STOP_TIMEOUT_S must equal the Stop hook timeout in settings.json');
+  assert.ok(margin >= 15 && margin < pinned / 4, `HOOK_MARGIN_S ${margin} must leave room to answer`);
+  assert.match(source, /^DEFAULT_BUDGET_S = SETTINGS_STOP_TIMEOUT_S - HOOK_MARGIN_S$/m);
+  assert.doesNotMatch(stopHook.command, /CLERKSHIP_STOP_GATE_BUDGET_S/, 'production must take the default budget');
+  assert.ok(pinned - margin >= 480, 'a loaded full suite took 252 s on 2026-11-29; keep about 2x headroom');
+});
+
 test('install-hooks.sh installs a pre-commit that calls the gate', () => {
   const text = fs.readFileSync(path.join(repo, 'bin', 'install-hooks.sh'), 'utf8');
   assert.match(text, /HOOK_DIR\/pre-commit/);
