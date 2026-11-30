@@ -1,4 +1,8 @@
-/** Browser proof of the emitted worker and Offline availability on both built sites. */
+/** Browser proof of the emitted worker and Offline availability on both built sites.
+ *  Real property: offline, a page the worker reports as cached opens as itself. A reading opens
+ *  in the reader, and a tool opens as its own document, both in the shell's tool frame and on a
+ *  direct load. Media is never answered from the precache. Inputs: the built site, its sw.js,
+ *  and the shell's FD_CURRICULUM / FD_SITE_MANIFEST projections. */
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { TODAY_TAB } from './landing.js';
@@ -144,6 +148,36 @@ async function openReady(page, expected) {
   return requested;
 }
 
+// What "the tool opened offline" means: the frame shows the tool's own document, not the shell.
+// A non-empty frame body cannot tell them apart. Until 2026-11-29 the worker answered every
+// offline navigation with the cached shell, so each cached tool rendered Setup inside its frame
+// and the body check stayed green. The oracle reads the tool's <title> from the server
+// (page.request goes around the worker) and has the browser parse it, so entities and
+// whitespace normalise exactly as document.title does.
+async function servedTitle(page, url) {
+  const response = await page.request.get(url);
+  expect(response.ok(), url + ' must be served').toBe(true);
+  const html = await response.text();
+  return page.evaluate(source => new DOMParser().parseFromString(source, 'text/html').title, html);
+}
+
+async function toolTitleOracle(page, tool) {
+  const title = await servedTitle(page, tool);
+  expect(title, tool + ' must declare its own <title>').toBeTruthy();
+  expect(title, 'the tool title must differ from the shell title, or it proves nothing')
+    .not.toBe(await servedTitle(page, '/'));
+  return title;
+}
+
+async function expectFrameShowsTool(frame, tool, title) {
+  await expect.poll(async () => {
+    const handle = await frame.elementHandle();
+    const doc = handle && await handle.contentFrame();
+    return doc && { path: new URL(doc.url()).pathname, title: await doc.title() };
+  }, { message: 'offline, the tool frame must render ' + tool + ' itself, not the shell',
+    timeout: 15_000 }).toEqual({ path: tool, title });
+}
+
 async function expectConnectionRequired(page) {
   await expect(entry(page).locator('[data-fd-offline-card]')).toContainText(
     'Connection required: audio and video, live services including the Interview Room, external links, and actual email sending.');
@@ -266,6 +300,7 @@ test('offline readiness: active worker verifies route and cached reading, tool, 
   const { reading, tool } = routeResources(expected);
   expect(cacheState.urls).toContain(reading);
   expect(cacheState.urls).toContain(tool);
+  const toolTitle = await toolTitleOracle(page, tool);
 
   await context.setOffline(true);
   try {
@@ -277,6 +312,14 @@ test('offline readiness: active worker verifies route and cached reading, tool, 
     const frame = page.locator('#content iframe.toolframe');
     await expect(frame).toBeVisible({ timeout: 15_000 });
     await expect(frame.contentFrame().locator('body')).not.toBeEmpty();
+    await expectFrameShowsTool(frame, tool, toolTitle);
+
+    // The same page opened directly. The query string is new to this browser, so its HTTP
+    // cache cannot answer for the worker: the smoke servers send no Cache-Control, and
+    // production sends max-age=0, must-revalidate, so there the worker is the only offline copy.
+    await page.goto(baseURL + tool + '?offline-direct=1', { waitUntil: 'domcontentloaded' });
+    await expect(page, 'offline, a direct load of ' + tool + ' must render the tool, not the shell')
+      .toHaveTitle(toolTitle);
 
     await page.goto(baseURL + '/', { waitUntil: 'domcontentloaded' });
     await page.locator('[data-fd-tab="today"]:visible').first().click();
@@ -520,6 +563,7 @@ for (const bridge of ['pa', 'pmhnp']) {
     expect(cached.key).toBeTruthy();
     expect(cached.paths).toContain(reading);
     expect(cached.paths).toContain(tool);
+    const toolTitle = await toolTitleOracle(page, tool);
 
     await context.setOffline(true);
     try {
@@ -534,8 +578,10 @@ for (const bridge of ['pa', 'pmhnp']) {
       await expect(frame).toBeVisible({ timeout: 15_000 });
       expect(new URL(await frame.getAttribute('src'), baseURL).pathname).toBe(tool);
       await expect(frame.contentFrame().locator('body')).not.toBeEmpty();
+      await expectFrameShowsTool(frame, tool, toolTitle);
       await page.reload({ waitUntil: 'domcontentloaded' });
       await expect(page.locator('#content iframe.toolframe')).toBeVisible();
+      await expectFrameShowsTool(page.locator('#content iframe.toolframe'), tool, toolTitle);
 
       await returnToAppToday(page, bridge);
       await expect(status(page)).toHaveText('Current route cached', { timeout: 10_000 });
