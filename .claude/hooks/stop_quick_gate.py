@@ -30,6 +30,7 @@ import hashlib
 import json
 import os
 import signal
+import stat
 import subprocess
 import sys
 import tempfile
@@ -108,16 +109,34 @@ def _as_text(value: bytes | str | None) -> str:
 
 
 def save_log(root: Path, text: str) -> str | None:
-    """Keep the whole run where the reason can point at it: one file per checkout, overwritten."""
+    """Keep the whole run where the reason can point at it: one file per checkout, overwritten.
+
+    gettempdir() is per-user on macOS but can be a shared /tmp elsewhere (devcontainer, CI),
+    so the directory must be ours and private, and the scratch file is created exclusively —
+    never a name another user could have planted a symlink at.
+    """
     key = hashlib.sha1(str(root).encode("utf-8")).hexdigest()[:10]
     directory = Path(tempfile.gettempdir()) / "clerkship-stop-gate"
     path = directory / ("%s-%s-node-suite.log" % (root.name, key))
-    scratch = directory / ("%s.%d.tmp" % (path.name, os.getpid()))
+    scratch = None
     try:
-        directory.mkdir(exist_ok=True)
-        scratch.write_text(text, encoding="utf-8")
+        try:
+            directory.mkdir(mode=0o700)
+        except FileExistsError:
+            pass
+        info = os.lstat(directory)
+        if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+            return None
+        fd, scratch = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=directory)
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(text)
         os.replace(scratch, path)
     except OSError:
+        if scratch:
+            try:
+                os.unlink(scratch)
+            except OSError:
+                pass
         return None
     return str(path)
 

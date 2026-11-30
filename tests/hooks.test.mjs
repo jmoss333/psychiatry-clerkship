@@ -563,6 +563,23 @@ test('stop_quick_gate quotes the failing TAP block and saves the whole suite out
   assert.match(text, /stop-gate-detail-marker/);
 });
 
+test('stop_quick_gate refuses a log directory it does not own outright, and still blocks', (t) => {
+  // TMPDIR can be a shared /tmp off macOS: a planted symlink must not receive the suite output.
+  const f = stopGateFixture({
+    'red.test.mjs': "import assert from 'node:assert/strict';\nimport test from 'node:test';\n"
+      + "test('fixture red test', () => { assert.equal('stop-gate-detail-marker', 'other'); });\n",
+  });
+  t.after(f.cleanup);
+  const elsewhere = path.join(f.tmp, 'elsewhere');
+  fs.mkdirSync(elsewhere);
+  fs.symlinkSync(elsewhere, path.join(f.tmp, 'clerkship-stop-gate'));
+  const r = runHook('stop_quick_gate.py', f.call, { cwd: f.dir, env: f.env });
+  assert.equal(r.decision, 'block');
+  assert.match(r.reason, /stop-gate-detail-marker/, 'the excerpt still reaches the agent');
+  assert.match(r.reason, /Full output: \(could not be saved\)/);
+  assert.deepEqual(fs.readdirSync(elsewhere), [], 'nothing may be written through the symlink');
+});
+
 test('stop_quick_gate reports a suite that outruns its budget as unfinished, not red, and kills it', (t) => {
   const f = stopGateFixture({
     'slow.test.mjs': "import fs from 'node:fs';\nimport test from 'node:test';\n"
