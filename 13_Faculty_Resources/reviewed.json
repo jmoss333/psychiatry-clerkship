@@ -1334,11 +1334,11 @@
       "kind": "local-policy",
       "level": "high"
     },
-    "at": "2026-09-26",
+    "at": "2026-11-30",
     "by": "Joshua Moss, MD",
     "note": "Resident prototype ships with draft-pending-attestation pack and unresolved LOCAL_POLICY tokens.",
-    "contentHash": "117911a773ba1f4c80bbf640cf770b38af7dd8a0",
-    "clinicalHash": "b7d5ab56b769fc930ab0f555f92b548cdd14d0ae"
+    "contentHash": "d6198dfa9768f440419b40aca1f74af50dea3b48",
+    "clinicalHash": "0731c874059b7d10a58fd254d5e12f766c230bd9"
   },
   "collateral_workflow.md": {
     "status": "reviewed",
