@@ -11,6 +11,7 @@ re-sign lists were worked out by hand when they were reviewed.
 import importlib.util
 import io
 import json
+import re
 import subprocess
 import sys
 import unittest
@@ -111,19 +112,19 @@ class PageAndToolClassTests(unittest.TestCase):
         self.assertEqual(item["detail"], ["whitespace"])
         self.assertEqual(item["console_url"], CONSOLE + "?item=tool%3Atool.html")
 
-    def test_a_restyle_with_safe_properties_is_cosmetic_and_says_styles_changed(self):
-        for edit in (("color: #222", "color: #333; padding: 4px"),
-                     ("<p>", '<p style="font-weight: 600; margin: 0 0 8px">')):
-            with self.subTest(edit=edit):
-                repo = Repo(self)
-                repo.write(TOOL, TOOL_HTML.replace(*edit))
-                item = by_id(repo.radar(repo.commit("restyle")))["tool:tool.html"]
-                self.assertEqual((item["change_type"], item["detail"]), ("cosmetic", ["styles"]))
+    def test_reformatting_a_style_block_is_whitespace(self):
+        repo = Repo(self)
+        repo.write(TOOL, TOOL_HTML.replace(".card { color: #222; }", ".card {\n    color: #222;\n  }"))
+        item = by_id(repo.radar(repo.commit("reformat css")))["tool:tool.html"]
+        self.assertEqual((item["change_type"], item["detail"]), ("cosmetic", ["whitespace"]))
 
-    def test_a_style_that_can_hide_or_inject_text_is_never_cosmetic(self):
-        # Cosmetic CSS is an allowlist (safe property, non-degenerate value, same rule order);
-        # each of these escapes a denylist of "hiding" properties.
-        for edit in (("color: #222", "display: none"),
+    def test_every_css_or_class_edit_is_text_even_a_colour(self):
+        # Three security reviews (2026-11-30) each found a way past a CSS allowlist, and none of
+        # the last 150 merges reopened a signature with a restyle. So no CSS edit is cosmetic.
+        for edit in (("color: #222", "color: #333"),
+                     ("color: #222", "color: #222; padding: 4px"),
+                     ("<p>", '<p style="font-weight: 600">'),
+                     ("color: #222", "display: none"),
                      ("color: #222", "visibility:hidden"),
                      ("color: #222", "content: 'Call 911'"),
                      ("color: #222", "color: transparent"),
@@ -260,19 +261,18 @@ class CosmeticParserTests(unittest.TestCase):
         self.assertIsNone(self.classify("t.html", self.html('.card { font-family: "Inter"; }'),
                                         self.html('.card { font-family: "Lora"; }')))
 
-    def test_allowlisted_values_follow_a_positive_grammar(self):
+    def test_no_css_value_is_cosmetic(self):
         base = self.html(".card { color: #222; }")
-        for safe in ("color: #333333", "color: rgb(10, 20, 30)", "color: rgba(10, 20, 30, 1)",
-                     "color: navy", "padding: 4px 8px", "margin: 0 auto",
-                     "transition: color 0.2s ease", "font-weight: 600", "border: 1px solid #ccc"):
-            with self.subTest(safe=safe):
-                self.assertEqual(self.classify("t.html", base, self.html(".card { %s; }" % safe)), "styles")
-        for unsafe in ("color: canvas", "color: GrayText", "color: rgba(0, 0, 0, 0.5)",
-                       "color: hsl(0 0% 0% / 0.2)", "color: #2224", "letter-spacing: -1px",
-                       "margin-top: 5000px", "margin-left: -2em", "padding: 1e3px",
-                       "transition: color 0.2s cubic-bezier(0, 0, 1, 1)", "color: &#116;ransparent"):
-            with self.subTest(unsafe=unsafe):
-                self.assertIsNone(self.classify("t.html", base, self.html(".card { %s; }" % unsafe)))
+        for value in ("color: #333333", "color: rgb(10, 20, 30)", "color: navy", "padding: 4px 8px",
+                      "margin: 0 auto", "margin-left: 400px", "padding: 50vw", "font-weight: 600",
+                      "color: canvas", "color: rgba(0, 0, 0, 0.5)", "letter-spacing: -1px",
+                      "box-shadow: 0 0 0 9999px white", "outline: 400px solid white",
+                      "color: &#116;ransparent"):
+            with self.subTest(value=value):
+                self.assertIsNone(self.classify("t.html", base, self.html(".card { %s; }" % value)))
+        self.assertIsNone(self.classify("t.css", ".card { color: #222; }", ".card { color: #333; }"))
+        self.assertEqual(self.classify("t.css", ".card { color: #222; }", ".card {\n  color: #222;\n}"),
+                         "whitespace")
 
     def test_class_and_style_inside_another_attribute_value_are_that_attributes_text(self):
         base = self.html(body="<p data-note=' style=\"color:red\"'>Offer oral medication first.</p>")
@@ -281,7 +281,9 @@ class CosmeticParserTests(unittest.TestCase):
         alt = self.html(body='<img alt="a class=x" src="a.png">')
         self.assertIsNone(self.classify("t.html", alt, alt.replace("class=x", "class=y")))
         restyled = self.html(body='<p title="Plan" style="color:#222">Offer oral medication first.</p>')
-        self.assertEqual(self.classify("t.html", restyled, restyled.replace("#222", "#333")), "styles")
+        self.assertIsNone(self.classify("t.html", restyled, restyled.replace("#222", "#333")))
+        self.assertEqual(self.classify("t.html", restyled, restyled.replace('title="Plan" ', 'title="Plan"  ')),
+                         "whitespace")
 
     def test_json_formatting_never_equates_a_bool_and_a_number(self):
         for old, new in (('{"a": true}', '{"a": 1}'), ('{"a": 1}', '{"a": 1.0}'), ('{"a": 0}', '{"a": false}')):
@@ -357,7 +359,7 @@ class OutputTests(unittest.TestCase):
     def test_the_markdown_groups_by_what_faculty_must_do(self):
         repo = Repo(self)
         repo.write(fixtures.PAGE, fixtures.PAGE_TEXT.replace("oral medication", "a quiet room"))
-        repo.write(TOOL, TOOL_HTML.replace("color: #222", "color: #333"))
+        repo.write(TOOL, TOOL_HTML.replace("\n  <div", "\n<div"))
         repo.write(fixtures.OTHER, "# Other, edited\n")
         text = impact_mod.render_markdown(repo.radar(repo.commit("mixed")))
         reread, cosmetic, waiting = (text.index(h) for h in (
@@ -385,6 +387,22 @@ class OutputTests(unittest.TestCase):
         self.assertEqual(len(table), 1)
         self.assertEqual(table[0].count("|"), 6, "the row keeps exactly its five cells")
         self.assertIn("| — |", table[0], "a signedAt that is not a plain date is not printed")
+
+    def test_a_name_shaped_like_a_link_is_never_rendered_where_github_would_autolink_it(self):
+        def row(slug):
+            return {"item_id": f"page:{slug}", "kind": "page", "change_type": "text_changed",
+                    "fields_or_sources": [], "state_before": "signed", "signedAt": "2026-09-26",
+                    "detail": [], "console_url": None}
+        slugs = ["https://example.invalid/phish", "www.example.invalid", "ethics_legal.md"]
+        result = {"base": "a" * 40, "head": "b" * 40, "signed": 3, "examined": 3, "alreadyAwaiting": 0,
+                  "reopened": [{"slug": s, "signedAt": "2026-09-26", "by": "x", "why": "reopened"} for s in slugs],
+                  "citations": [], "questions": [], "items": [row(s) for s in slugs]}
+        markdown = impact_mod.render_markdown(result)
+        outside_code = re.sub(r"`[^`\n]*`", "", markdown)
+        self.assertNotIn("example.invalid", outside_code, "names render only inside code spans")
+        self.assertNotIn("https://example.invalid", markdown, "a name outside the slug grammar is withheld")
+        self.assertIn("`ethics_legal.md`", markdown)
+        self.assertNotIn("https://", impact_mod.check_output(result)["title"])
 
     def test_every_console_link_names_an_item_the_console_lists(self):
         repo = Repo(self)

@@ -408,182 +408,39 @@ def impact(base, head, root=ROOT):
 #
 # Decision A (2026-11-30): a cosmetic edit still voids the signature -- the fingerprint binds
 # bytes, and changing that is a separate governance decision -- but the radar files it apart
-# from the reread list, so faculty can re-sign it in one click. What counts as cosmetic is
-# deliberately narrow; every rule below fails toward "text":
+# from the reread list, so faculty can re-sign it in one click. Cosmetic is deliberately
+# narrow, and everything it does not cover is text:
 #
-#   · whitespace between tags of an HTML source (runs collapse to one space, as a browser
-#     renders them), but never inside <script>, <pre> or <textarea>;
-#   · CSS in <style> blocks, `style` attributes and .css sources, when every declaration that
-#     differs is on an ALLOWLIST of properties that cannot hide, move or inject text (colour,
-#     padding, margin, border, font weight and family, spacing, shadows -- _SAFE_PROPERTY) with
-#     a value in a positive grammar (_safe_value: opaque colours, bounded non-negative
-#     lengths, plain keywords; never var(), url(), calc(), system colours or escapes); CSS
-#     holding a string or a comment is compared whole. Every other
-#     declaration, every at-rule statement (@import) and the ORDER of those declarations is
-#     compared exactly, with its selector and @-rule nesting. An allowlist, not a list of
-#     "hiding" properties: those can always be escaped (2026-11-30 security review);
-#   · JSON sources whose canonical re-serialisations are equal (key order, indentation; a bool
-#     never equals a number);
+#   · whitespace, outside <script>, <pre> and <textarea>: runs collapse to one space, as a
+#     browser renders them (a space added or removed between two tags is still text);
+#   · JSON sources whose canonical re-serialisations are equal (key order, indentation; a
+#     bool never equals a number);
 #   · line endings, for any text source.
 #
-# Never cosmetic: any `class` change (a class can be hidden by a stylesheet the source does not
-# carry), anything in a <script> (the tools render their teaching text from JS), any HTML
-# comment (the build reads comment markers: `<!-- crisis-block -->` places the crisis block),
-# any other attribute (`hidden`, `aria-hidden`, `href`, `onclick`), and any Markdown edit beyond
-# line endings (two trailing spaces are a line break; indentation is a code block).
-#
-# What the allowlist still cannot see: a colour set equal to its background. A `styles` item is
-# therefore labelled "glance that nothing is hidden", not "nothing to check".
+# Never cosmetic: any CSS or `class` edit, even a colour. A restyle can hide, cover or move
+# text (display:none, a colour equal to its background, an outline or shadow drawn over a
+# paragraph, a margin that pushes it off a phone), and three security reviews on 2026-11-30
+# each found a way past a CSS allowlist. Treating CSS as text cost nothing measurable: none of
+# the 150 merges before 2026-11-30 reopened a signature with a restyle. Also never cosmetic:
+# anything in a <script> (the tools render their teaching text from JS), any HTML comment (the
+# build reads comment markers: `<!-- crisis-block -->` places the crisis block), and any
+# Markdown edit beyond line endings (two trailing spaces are a line break; indentation is a
+# code block).
 
-_SPECIAL = re.compile(r"(<script\b[^>]*>.*?</script\s*>|<pre\b[^>]*>.*?</pre\s*>"
-                      r"|<textarea\b[^>]*>.*?</textarea\s*>|<!--.*?-->|<style\b[^>]*>.*?</style\s*>)",
-                      re.IGNORECASE | re.DOTALL)
-_STYLE_BLOCK = re.compile(r"(<style\b[^>]*>)(.*?)(</style\s*>)", re.IGNORECASE | re.DOTALL)
-_TAG = re.compile(r"<[A-Za-z][^<>]*>")
-_TAG_NAME = re.compile(r"<[A-Za-z][^\s/>]*")
-_ATTR = re.compile(r"""\s*([^\s"'=<>/`]+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s"'=<>`]+))?""")
-_SAFE_PROPERTY = re.compile(
-    r"(?:color|background-color|accent-color|caret-color|fill|stroke|stroke-width"
-    r"|border(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?(?:-(?:color|width|style))?"
-    r"|border(?:-(?:top|bottom|start|end)-(?:left|right|start|end))?-radius"
-    r"|outline(?:-(?:color|width|style|offset))?"
-    r"|(?:padding|margin)(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?"
-    r"|font-weight|font-family|font-style|line-height|letter-spacing|word-spacing"
-    r"|text-decoration(?:-(?:color|line|style|thickness))?|text-underline-offset|text-align"
-    r"|box-shadow|text-shadow|gap|row-gap|column-gap|cursor|transition(?:-[a-z]+)*)")
-# A value is safe only when every token is in this positive grammar (second security review,
-# 2026-11-30: a denylist of hiding values can always be escaped): an opaque hex colour (3 or 6
-# digits), rgb()/hsl() with no alpha or alpha 1, a non-negative number with a common unit under
-# a per-unit ceiling, or a plain keyword that is not a system colour or a CSS-wide keyword.
-_SAFE_LENGTH = re.compile(r"([0-9]{1,4}(?:\.[0-9]+)?|\.[0-9]+)(px|pt|em|rem|ch|ex|%|vh|vw|s|ms|deg)?",
-                          re.IGNORECASE)
-_LENGTH_CEILING = {"": 1000, "px": 400, "pt": 300, "em": 25, "rem": 25, "ch": 100, "ex": 50,
-                   "%": 100, "vh": 100, "vw": 100, "s": 10, "ms": 10000, "deg": 360}
-_SAFE_HEX = re.compile(r"#(?:[0-9a-f]{3}|[0-9a-f]{6})", re.IGNORECASE)
-_SAFE_WORD = re.compile(r"[a-z][a-z-]*", re.IGNORECASE)
-_UNSAFE_WORDS = frozenset((
-    "transparent currentcolor inherit initial unset revert revert-layer canvas canvastext field "
-    "fieldtext graytext buttonface buttontext buttonborder highlight highlighttext linktext "
-    "visitedtext activetext mark marktext accentcolor accentcolortext selecteditem "
-    "selecteditemtext").split())
-_CSS_FUNCTION = re.compile(r"([A-Za-z-]+)\(([^()]*)\)")
-
-
-def _safe_length(token):
-    match = _SAFE_LENGTH.fullmatch(token)
-    return bool(match) and float(match.group(1)) <= _LENGTH_CEILING[(match.group(2) or "").lower()]
-
-
-def _safe_value(value):
-    value = re.sub(r"\s*!important\s*$", "", value.strip(), flags=re.IGNORECASE)
-    functions = _CSS_FUNCTION.findall(value)
-    for name, args in functions:
-        parts = [part for part in re.split(r"[\s,/]+", args) if part]
-        opaque = len(parts) == 3 or (len(parts) == 4 and parts[3] in ("1", "1.0", "100%"))
-        if name.lower() not in ("rgb", "rgba", "hsl", "hsla") or not opaque \
-                or not all(_safe_length(part) for part in parts):
-            return False
-    rest = _CSS_FUNCTION.sub(" ", value)
-    if "(" in rest or ")" in rest:
-        return False                                   # nested or unbalanced: not this grammar
-    tokens = [token for token in re.split(r"[\s,/]+", rest) if token]
-    return bool(tokens or functions) and all(
-        _SAFE_HEX.fullmatch(token) or _safe_length(token)
-        or (_SAFE_WORD.fullmatch(token) and token.lower() not in _UNSAFE_WORDS)
-        for token in tokens)
-
-
-_CSS_PIECE = re.compile(r"[{};]|[^{};]+")
+_VERBATIM = re.compile(r"(<script\b[^>]*>.*?</script\s*>|<pre\b[^>]*>.*?</pre\s*>"
+                       r"|<textarea\b[^>]*>.*?</textarea\s*>|<!--.*?-->)", re.IGNORECASE | re.DOTALL)
 _SPACE = re.compile(r"\s+")
 
 
-def _safe_declaration(text):
-    name, colon, value = text.partition(":")
-    return bool(colon) and _SAFE_PROPERTY.fullmatch(name.strip().lower()) is not None and _safe_value(value)
-
-
-def _css_signature(css, inline=False):
-    """CSS reduced to what a restyle may not change: every declaration not on the allowlist, in
-    order, with its selector and @-rule nesting, and every statement outside a block (@import).
-    Allowlisted declarations drop out, so a colour or padding change leaves this unchanged.
-
-    CSS holding a string, a comment or an escape is returned whole: this is a small tokenizer,
-    not a CSS parser, and a "/*" inside a string is where the two would disagree."""
-    if any(marker in css for marker in ('"', "'", "/*", "\\")):
-        return "verbatim | " + _SPACE.sub(" ", css).strip()
-    stack, kept, pending = (["style"] if inline else []), [], [""]
-
-    def flush():
-        text = _SPACE.sub(" ", pending[0]).strip()
-        pending[0] = ""
-        if text and not (stack and _safe_declaration(text)):
-            kept.append(" > ".join(stack) + " | " + text)
-
-    for piece in _CSS_PIECE.findall(css):
-        if piece == "{":
-            stack.append(_SPACE.sub(" ", pending[0]).strip())
-            pending[0] = ""
-        elif piece == "}":
-            flush()
-            if stack and not (inline and len(stack) == 1):
-                stack.pop()
-            else:
-                kept.append("} unbalanced")
-        elif piece == ";":
-            flush()
-        else:
-            pending[0] += piece
-    flush()
-    return "\n".join(kept)
-
-
-def _strip_styling(tag):
-    """A start tag with `class` kept exactly (token order aside) and `style` reduced to its
-    non-allowlisted declarations; an attribute with nothing left is dropped.
-
-    The tag is walked attribute by attribute, so a `style=` inside another attribute's value
-    stays that attribute's text. A tag this walk cannot read is returned whole, which makes
-    any change to it text."""
-    head = _TAG_NAME.match(tag)
-    if head is None or not tag.endswith(">"):
-        return tag
-    out, body, index = [head.group(0)], tag[head.end():-1], 0
-    while body[index:].strip() not in ("", "/"):
-        match = _ATTR.match(body, index)
-        if match is None or match.end() == index:
-            return tag
-        name, value = match.group(1).lower(), match.group(2)
-        if name in ("class", "style") and value is not None:
-            raw = value[1:-1] if value[:1] in ("'", '"') else value
-            kept = " ".join(sorted(raw.split())) if name == "class" else _css_signature(raw, inline=True)
-            if kept:
-                out.append(f' {name}="{kept}"')
-        else:
-            out.append(" " + match.group(0).strip())
-        index = match.end()
-    return "".join(out) + body[index:].strip() + ">"
-
-
-def _html_skeleton(text, styling):
-    """The HTML with whitespace collapsed outside the verbatim segments; with `styling` False,
-    CSS is reduced to its hiding signature (see the block comment above)."""
-    out = []
-    for index, part in enumerate(_SPECIAL.split(text)):
-        if index % 2 and not part.lower().startswith("<style"):
-            out.append(part)                      # script / pre / textarea / comment: verbatim
-        elif index % 2:
-            opening, css, closing = _STYLE_BLOCK.match(part).groups()
-            body = _SPACE.sub(" ", css).strip() if styling else _css_signature(css)
-            out.append(_SPACE.sub(" ", opening) + body + closing)
-        else:
-            part = _SPACE.sub(" ", part)
-            out.append(part if styling else _TAG.sub(lambda m: _strip_styling(m.group(0)), part))
-    return "".join(out).strip()
+def _whitespace_skeleton(text):
+    """The source with whitespace runs collapsed outside the segments a browser keeps verbatim."""
+    parts = _VERBATIM.split(text)
+    return "".join(part if index % 2 else _SPACE.sub(" ", part) for index, part in enumerate(parts)).strip()
 
 
 def cosmetic_change(path, old, new):
-    """The label of a change no learner can see ('line endings', 'whitespace', 'styles',
-    'json formatting'), or None when it cannot be shown to be cosmetic."""
+    """The label of a change no learner can see ('line endings', 'whitespace', 'json
+    formatting'), or None when it cannot be shown to be cosmetic."""
     try:
         old_text, new_text = old.decode("utf-8"), new.decode("utf-8")
     except UnicodeDecodeError:
@@ -600,16 +457,8 @@ def cosmetic_change(path, old, new):
         except ValueError:
             return None
         return "json formatting" if canonical[0] == canonical[1] else None
-    if lower.endswith((".html", ".htm")):
-        if _html_skeleton(old_text, True) == _html_skeleton(new_text, True):
-            return "whitespace"
-        if _html_skeleton(old_text, False) == _html_skeleton(new_text, False):
-            return "styles"
-        return None
-    if lower.endswith(".css"):
-        if _SPACE.sub(" ", old_text).strip() == _SPACE.sub(" ", new_text).strip():
-            return "whitespace"
-        return "styles" if _css_signature(old_text) == _css_signature(new_text) else None
+    if lower.endswith((".html", ".htm", ".css")):
+        return "whitespace" if _whitespace_skeleton(old_text) == _whitespace_skeleton(new_text) else None
     return None
 
 
@@ -635,8 +484,7 @@ def why(item):
     if change_type == "demoted":
         return "this change moves it back to pending"
     if change_type == "cosmetic":
-        return ("styling only: glance that nothing is hidden" if "styles" in detail
-                else "formatting only (" + ", ".join(detail) + ")")
+        return "formatting only (" + ", ".join(detail) + ")"
     if change_type == "removed":
         return ("the question is retired or deleted" if item["kind"] == "question"
                 else "a source it covers is removed or the page stops shipping")
@@ -655,9 +503,14 @@ def _plural(count, word):
 
 # Slugs, ids, paths and dates come from the registries a PR edits. They reach the Check Run's
 # Markdown and the terminal, so each is reduced to plain text: no code-span, table, link or
-# HTML delimiters, no control characters, and a date only when it is a date.
+# HTML delimiters, no control characters, and a date only when it is a date. A name (slug or
+# question id) must also fit the grammar every real one has (checked across main's history,
+# 2026-11-30), so a name shaped like a URL is withheld, and in Markdown every name sits in a
+# code span, where GitHub does not autolink.
 _NOT_PLAIN = re.compile(r"[`|\[\]<>\\\x00-\x1f\x7f]")
 _DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,119}")
+WITHHELD = "(name withheld: not a plain slug)"
 
 
 def _plain(text, limit=160):
@@ -668,26 +521,30 @@ def _date(value):
     return value if isinstance(value, str) and _DATE.fullmatch(value) else None
 
 
+def _name(text):
+    return text if isinstance(text, str) and _NAME.fullmatch(text) else WITHHELD
+
+
 def _reopened_names(result):
-    return [_plain(item["slug"]) for item in result["reopened"]] + \
-        [_plain(q["id"]) for q in result.get("questions", [])]
+    return [_name(item["slug"]) for item in result["reopened"]] + \
+        [_name(q["id"]) for q in result.get("questions", [])]
 
 
 def _signed_here(result):
-    return [_plain(item["item_id"].split(":", 1)[1]) for item in result.get("items", [])
+    return [_name(item["item_id"].split(":", 1)[1]) for item in result.get("items", [])
             if item["change_type"] == "signed_here"]
 
 
-def title(result):
-    names = _reopened_names(result)
-    if not names and _signed_here(result):
-        signed = _signed_here(result)
-        more = f" +{len(signed) - 3} more" if len(signed) > 3 else ""
-        return f"Reopens no faculty sign-off; signs {_plural(len(signed), 'item')} here: {', '.join(signed[:3])}{more}"
+def title(result, markdown=False):
+    def listed(names):
+        shown = [f"`{name}`" if markdown else name for name in names[:3]]
+        return ", ".join(shown) + (f" +{len(names) - 3} more" if len(names) > 3 else "")
+    names, signed = _reopened_names(result), _signed_here(result)
+    if not names and signed:
+        return f"Reopens no faculty sign-off; signs {_plural(len(signed), 'item')} here: {listed(signed)}"
     if not names:
         return "Reopens no faculty sign-off"
-    more = f" +{len(names) - 3} more" if len(names) > 3 else ""
-    return f"Reopens {_plural(len(names), 'faculty sign-off')}: {', '.join(names[:3])}{more}"
+    return f"Reopens {_plural(len(names), 'faculty sign-off')}: {listed(names)}"
 
 
 def _what(item, limit=3):
@@ -696,7 +553,7 @@ def _what(item, limit=3):
 
 
 def render_markdown(result):
-    lines = [f"**{title(result)}.**", ""]
+    lines = [f"**{title(result, markdown=True)}.**", ""]
     if _reopened_names(result):
         lines += [
             "Once this merges and the release train publishes it, learners see the items below as "
@@ -712,7 +569,7 @@ def render_markdown(result):
         lines += [f"#### {heading}", "", "| Item | Signed | Why | What changed | Console |",
                   "| --- | --- | --- | --- | --- |"]
         for item in rows[:LISTED]:
-            identity = _plain(item["item_id"].split(":", 1)[1])
+            identity = _name(item["item_id"].split(":", 1)[1])
             # console_url is built here from CONSOLE_ORIGIN and a urlencoded key, never read from a registry.
             link = f"[open]({item['console_url']})" if item["console_url"] else "not in the console"
             lines.append(f"| `{identity}` | {_date(item.get('signedAt')) or '—'} | {why(item)} "
@@ -740,7 +597,8 @@ def render_text(result):
         for item in rows:
             signed = f" signed {_date(item.get('signedAt'))}" if _date(item.get("signedAt")) else ""
             what = ", ".join(_plain(entry) for entry in item["fields_or_sources"])
-            out.append(f"  {_plain(item['item_id'])}{signed}: {why(item)}" + (f" ({what})" if what else ""))
+            kind, _, identity = item["item_id"].partition(":")
+            out.append(f"  {_plain(kind)}:{_name(identity)}{signed}: {why(item)}" + (f" ({what})" if what else ""))
             out.append(f"      {item['console_url'] or 'not listed in the console'}")
     out.append(f"examined {result['examined']} of {result['signed']} signed rows; "
                f"{result['alreadyAwaiting']} already awaiting re-signature on the base "
