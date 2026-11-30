@@ -4297,6 +4297,42 @@ test.describe('Interactive readings', () => {
     await expect(card.locator('#wa-status')).not.toContainText('undefined');
   });
 
+  test('whose agenda replay closes the second naming and the debrief until the new replay ends', async ({ page }) => {
+    const card = await openActivity(page, 'family_playbook.md', 'whose-agenda', 'The stance that makes it work');
+    const btn = name => card.getByRole('button', { name, exact: true });
+    const repair = card.locator('#wa-repair'), rename = card.locator('#wa-rename');
+    const debrief = card.locator('#wa-debrief'), compare = card.locator('#wa-compare');
+    const hearAll = async () => { for (let shown = 2; shown <= 8; shown++) await btn('Hear the next line').press('Enter'); };
+    await btn('unheard').press('Enter');
+    await btn('scared').press('Enter');
+    await card.locator('[data-wa-choice="c"]').press('Enter');
+    await btn('Replay with the repair').press('Enter');
+    await hearAll();
+    await btn('heard').press('Enter');
+    await expect(debrief).toBeVisible();
+    await debrief.locator('summary').first().click();
+    await expect(debrief.locator('details').first()).toHaveJSProperty('open', true);
+
+    // Replaying starts the repair over: the later steps close and the second naming clears.
+    await btn('Replay with the repair').press('Enter');
+    await expect(repair.locator('li:visible')).toHaveCount(1);
+    for (const hidden of [rename, debrief, compare]) await expect(hidden).toBeHidden();
+    await expect(btn('heard')).toHaveAttribute('aria-pressed', 'false');
+    await expect(card.locator('[data-wa-person="kai-after"] [data-wa-feedback]')).toHaveText('');
+    await expect(debrief.locator('details').first()).toHaveJSProperty('open', false);
+    // The first take's choices stay as the learner left them.
+    await expect(btn('unheard')).toHaveAttribute('aria-pressed', 'true');
+    await expect(card.locator('[data-wa-choice="c"]')).toHaveAttribute('aria-pressed', 'true');
+
+    // Reaching the end again reopens the naming, and the debrief waits for a new word.
+    await hearAll();
+    await expect(rename).toBeVisible();
+    await expect(debrief).toBeHidden();
+    await btn('relieved').press('Enter');
+    await expect(compare).toHaveText('In the first take you named Kai unheard. After the repair, you named Kai relieved.');
+    await expect(debrief).toBeVisible();
+  });
+
   test('interview reply traces an answer, a redirect, or a privacy question', async ({ page }) => {
     const card = await openActivity(page, 'pg_interview.md', 'reply-thread-case', 'MSE Structure');
     const press = selector => card.locator(selector).press('Enter');

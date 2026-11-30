@@ -1513,8 +1513,20 @@ function fdMountWhoseAgenda(body) {
     next.hidden = shown >= lines.length;
   }
 
+  // A replay starts the repair over, so the second naming and the debrief that
+  // follow it close again until the learner reaches the end of the new replay.
+  function clearAfterRepair() {
+    delete named['kai-after'];
+    for (const button of rename.querySelectorAll('[aria-pressed]')) button.setAttribute('aria-pressed', 'false');
+    for (const feedback of rename.querySelectorAll('[data-wa-feedback]')) feedback.textContent = '';
+    for (const details of debrief.querySelectorAll('details')) details.open = false;
+    rename.hidden = debrief.hidden = compare.hidden = true;
+    compare.textContent = '';
+  }
+
   find('#wa-replay').addEventListener('click', () => {
     shown = 1;
+    clearAfterRepair();
     renderLines();
     if (repair.hidden) reveal(repair);
     else repair.querySelector('h4').focus({preventScroll:true});
