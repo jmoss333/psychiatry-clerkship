@@ -99,7 +99,7 @@ test('G2 no shipped page teaches a no-suicide contract as protective, and EXTRIP
 });
 // ---------- A2 and B1: landed after the pharmacy-link fix (#1202) --------------------------------
 test('A2 the antipsychotic boxed mortality warning is never stated without its scope (dementia-related psychosis)', () => {
-  const bad = ALL.flatMap(u => sentences(u.text).filter(s => /(black-?box|boxed)[^.]{0,80}mortality|mortality[^.]{0,40}(black-?box|boxed)/i.test(s) && /antipsychotic/i.test(u.text) && !/dementia/i.test(s)).map(s => `${u.file} ${u.where}: ${s.slice(0, 160)}`));
+  const bad = ALL.flatMap(u => sentences(u.text).filter(s => /(black[- ]?box|boxed)[^.]{0,80}mortality|mortality[^.]{0,40}(black[- ]?box|boxed)/i.test(s) && /antipsychotic/i.test(u.text) && !/dementia/i.test(s)).map(s => `${u.file} ${u.where}: ${s.slice(0, 160)}`));
   assert.deepEqual(bad, [], 'the boxed warning is for older adults with dementia-related psychosis, not for older patients in general');
 });
 test('B1 lithium\'s anti-suicidal evidence is not described as covering acute prevention', () => {
