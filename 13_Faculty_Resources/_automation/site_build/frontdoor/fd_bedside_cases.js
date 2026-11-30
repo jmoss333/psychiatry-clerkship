@@ -1486,7 +1486,9 @@ function fdMountWhoseAgenda(body) {
       if (person === 'kai-after') {
         compare.hidden = !named[person];
         if (named[person]) {
-          compare.textContent = 'In the first take you named Kai ' + named.kai + '. After the repair, you named Kai ' + named[person] + '.';
+          compare.textContent = named.kai
+            ? 'In the first take you named Kai ' + named.kai + '. After the repair, you named Kai ' + named[person] + '.'
+            : 'In the first take you hadn’t settled on a feeling for Kai. After the repair, you named Kai ' + named[person] + '.';
           say(compare.textContent);
           if (debrief.hidden) reveal(debrief);
         }

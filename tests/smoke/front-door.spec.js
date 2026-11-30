@@ -4254,6 +4254,9 @@ test.describe('Interactive readings', () => {
     await expect(card.locator('#wa-compare')).toHaveText('In the first take you named Kai unheard. After the repair, you named Kai heard.');
     await expect(debrief).toBeVisible();
     await expect(debrief).toContainText('whose account shapes it');
+    // Faculty wording picks (Nov 30): the replay opens with option C's own words, and the debrief names the safety plan.
+    await expect(repair.locator('li').nth(1)).toContainText('Kai, if it’s not the texts, what is it?');
+    await expect(debrief).toContainText('the repair changes how they happen, not whether');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
     await btn('Start over').press('Enter');
@@ -4273,6 +4276,25 @@ test.describe('Interactive readings', () => {
     await page.emulateMedia({ media: 'screen' });
     await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     await expect(vote).toBeHidden();
+  });
+
+  test('whose agenda compare line never prints undefined when Kai’s first word is changed to a thought', async ({ page }) => {
+    const card = await openActivity(page, 'family_playbook.md', 'whose-agenda', 'The stance that makes it work');
+    const btn = name => card.getByRole('button', { name, exact: true });
+    await btn('unheard').press('Enter');
+    await btn('scared').press('Enter');
+    await expect(card.locator('#wa-vote')).toBeVisible();
+    // The learner goes back and swaps Kai's feeling for the thought after the vote has opened.
+    await btn('“Ada doesn’t trust me”').press('Enter');
+    await card.locator('[data-wa-choice="c"]').press('Enter');
+    await btn('See what each choice does').press('Enter');
+    await btn('Replay with the repair').press('Enter');
+    for (let shown = 2; shown <= 8; shown++) await btn('Hear the next line').press('Enter');
+    await btn('heard').press('Enter');
+    const compare = card.locator('#wa-compare');
+    await expect(compare).toHaveText('In the first take you hadn’t settled on a feeling for Kai. After the repair, you named Kai heard.');
+    await expect(compare).not.toContainText('undefined');
+    await expect(card.locator('#wa-status')).not.toContainText('undefined');
   });
 
   test('interview reply traces an answer, a redirect, or a privacy question', async ({ page }) => {

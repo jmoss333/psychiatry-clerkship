@@ -68,9 +68,9 @@ Multipartiality over neutrality — you can hold several truths at once. Take th
 <section id="wa-repair" class="step" aria-labelledby="wa-repair-title" hidden><h4 id="wa-repair-title" tabindex="-1">The replay, with the repair</h4>
 <ol class="wa-script" aria-label="The meeting, with the repair">
 <li><span class="case-kicker">Kai</span> “I guess.” <em class="wa-beat">Beat.</em> “It’s not really about the texts.”</li>
-<li hidden><span class="case-kicker">Clinician</span> “Hang on. I went straight to a plan before I heard what you wanted me to understand. Can we back up?” <em class="wa-beat">Wait.</em> “Kai, I’m wondering if the check-ins feel like too much. Am I getting that right?” <em class="wa-beat">Wait.</em></li>
-<li hidden><span class="case-kicker">Kai</span> “Not exactly. I want her to ask. I just don’t want every answer to turn into a meeting about me.”</li>
-<li hidden><span class="case-kicker">Clinician</span> “Okay, I got that wrong. Thanks for correcting me. Let’s leave the schedule alone for a minute. What do you wish Ada would do after she asks?” <em class="wa-beat">Wait.</em></li>
+<li hidden><span class="case-kicker">Clinician</span> “Hang on. I went straight to a plan before I heard what you wanted me to understand. Kai, if it’s not the texts, what is it?” <em class="wa-beat">Wait.</em></li>
+<li hidden><span class="case-kicker">Kai</span> “I want her to ask. I just don’t want every answer to turn into a meeting about me.”</li>
+<li hidden><span class="case-kicker">Clinician</span> “Okay. Thanks for telling me. Let’s leave the schedule alone for a minute. What do you wish Ada would do after she asks?” <em class="wa-beat">Wait.</em></li>
 <li hidden><span class="case-kicker">Kai, to Ada</span> “If I say I had a rough day, can you just hear me out before we decide what to do?”</li>
 <li hidden><span class="case-kicker">Ada</span> “I can try. It’s hard for me not to jump in when I’m scared.”</li>
 <li hidden><span class="case-kicker">Clinician</span> “That’s fair. Ada, what did you just hear Kai ask for?”</li>
@@ -86,7 +86,8 @@ Multipartiality over neutrality — you can hold several truths at once. Take th
 <details><summary>Questions to take further</summary><ul>
 <li>Where did Kai actually get to change what happened next?</li>
 <li>Did we lose the plan? No. Ada still asks. What changes is what happens after she asks.</li>
-<li>What did the repair cost the clinician? About thirty seconds, and being wrong out loud.</li></ul></details>
+<li>What did the repair cost the clinician? About thirty seconds, and being wrong out loud.</li>
+<li>If check-ins are part of Kai’s safety plan, the repair changes how they happen, not whether. Say so out loud, and agree on what Ada does if Kai doesn’t answer.</li></ul></details>
 <details><summary>What to listen for</summary><ul>
 <li>Kai moves from answering the clinician to talking to Ada.</li>
 <li>Ada’s fear gets said instead of acted on.</li>
