@@ -240,6 +240,57 @@ class PageAndToolClassTests(unittest.TestCase):
         self.assertEqual(repo.radar(repo.commit("readme"))["items"], [])
 
 
+class CosmeticParserTests(unittest.TestCase):
+    """cosmetic_change() directly, for inputs built to make a parser see less than a browser."""
+
+    def classify(self, path, old, new):
+        return impact_mod.cosmetic_change(path, old.encode(), new.encode())
+
+    def html(self, style="", body="<p>Offer oral medication first.</p>"):
+        return f"<html><head><style>{style}</style></head><body>{body}</body></html>"
+
+    def test_css_with_a_string_or_comment_is_compared_exactly(self):
+        base = self.html(".card { color: #222; }")
+        # A naive comment strip runs from the "/*" inside the string to the real "*/" and
+        # swallows the display:none between them.
+        swallow = self.html('.card { color: #333; } .a::before { content: "/*"; } .card { display: none; }'
+                            " .b { color: red; /* note */ }")
+        self.assertIsNone(self.classify("t.html", base, swallow))
+        self.assertIsNone(self.classify("t.html", base, self.html(".card { color: #333; /* why */ }")))
+        self.assertIsNone(self.classify("t.html", self.html('.card { font-family: "Inter"; }'),
+                                        self.html('.card { font-family: "Lora"; }')))
+
+    def test_allowlisted_values_follow_a_positive_grammar(self):
+        base = self.html(".card { color: #222; }")
+        for safe in ("color: #333333", "color: rgb(10, 20, 30)", "color: rgba(10, 20, 30, 1)",
+                     "color: navy", "padding: 4px 8px", "margin: 0 auto",
+                     "transition: color 0.2s ease", "font-weight: 600", "border: 1px solid #ccc"):
+            with self.subTest(safe=safe):
+                self.assertEqual(self.classify("t.html", base, self.html(".card { %s; }" % safe)), "styles")
+        for unsafe in ("color: canvas", "color: GrayText", "color: rgba(0, 0, 0, 0.5)",
+                       "color: hsl(0 0% 0% / 0.2)", "color: #2224", "letter-spacing: -1px",
+                       "margin-top: 5000px", "margin-left: -2em", "padding: 1e3px",
+                       "transition: color 0.2s cubic-bezier(0, 0, 1, 1)", "color: &#116;ransparent"):
+            with self.subTest(unsafe=unsafe):
+                self.assertIsNone(self.classify("t.html", base, self.html(".card { %s; }" % unsafe)))
+
+    def test_class_and_style_inside_another_attribute_value_are_that_attributes_text(self):
+        base = self.html(body="<p data-note=' style=\"color:red\"'>Offer oral medication first.</p>")
+        head = self.html(body="<p data-note=' style=\"color:blue\"'>Offer oral medication first.</p>")
+        self.assertIsNone(self.classify("t.html", base, head))
+        alt = self.html(body='<img alt="a class=x" src="a.png">')
+        self.assertIsNone(self.classify("t.html", alt, alt.replace("class=x", "class=y")))
+        restyled = self.html(body='<p title="Plan" style="color:#222">Offer oral medication first.</p>')
+        self.assertEqual(self.classify("t.html", restyled, restyled.replace("#222", "#333")), "styles")
+
+    def test_json_formatting_never_equates_a_bool_and_a_number(self):
+        for old, new in (('{"a": true}', '{"a": 1}'), ('{"a": 1}', '{"a": 1.0}'), ('{"a": 0}', '{"a": false}')):
+            with self.subTest(old=old, new=new):
+                self.assertIsNone(self.classify("t.json", old, new))
+        self.assertEqual(self.classify("t.json", '{"b": 1, "a": [true]}', '{\n  "a": [true],\n  "b": 1\n}'),
+                         "json formatting")
+
+
 class QuestionTests(unittest.TestCase):
     def test_an_attested_question_edited_back_to_draft_names_its_fields(self):
         repo = Repo(self)
@@ -316,6 +367,24 @@ class OutputTests(unittest.TestCase):
         self.assertIn("page.md", text[reread:cosmetic])
         self.assertIn("tool.html", text[cosmetic:waiting])
         self.assertIn("other.md", text[waiting:])
+
+    def test_pr_controlled_names_cannot_write_markdown_into_the_check_run(self):
+        hostile = "x.md|`](https://example.invalid/phish)<img src=y>\n# Approved"
+        item = {"item_id": f"page:{hostile}", "kind": "page", "change_type": "text_changed",
+                "fields_or_sources": [f"01_Core/{hostile}"], "state_before": "signed",
+                "signedAt": "2026-09-26 [re-sign here](https://example.invalid)", "detail": [],
+                "console_url": None}
+        result = {"base": "a" * 40, "head": "b" * 40, "signed": 1, "examined": 1, "alreadyAwaiting": 0,
+                  "reopened": [{"slug": hostile, "signedAt": item["signedAt"], "by": "x", "why": "reopened"}],
+                  "citations": [], "questions": [], "items": [item]}
+        for text in (impact_mod.render_markdown(result), impact_mod.check_output(result)["title"],
+                     impact_mod.render_text(result)):
+            for fragment in ("](https://", "<img", "\n# Approved", "|`]", "[re-sign here]"):
+                self.assertNotIn(fragment, text)
+        table = [line for line in impact_mod.render_markdown(result).splitlines() if line.startswith("| `")]
+        self.assertEqual(len(table), 1)
+        self.assertEqual(table[0].count("|"), 6, "the row keeps exactly its five cells")
+        self.assertIn("| — |", table[0], "a signedAt that is not a plain date is not printed")
 
     def test_every_console_link_names_an_item_the_console_lists(self):
         repo = Repo(self)

@@ -416,12 +416,14 @@ def impact(base, head, root=ROOT):
 #   · CSS in <style> blocks, `style` attributes and .css sources, when every declaration that
 #     differs is on an ALLOWLIST of properties that cannot hide, move or inject text (colour,
 #     padding, margin, border, font weight and family, spacing, shadows -- _SAFE_PROPERTY) with
-#     a value that cannot either (_UNSAFE_VALUE: transparent or zero-alpha colours, var() and
-#     other values resolved elsewhere, url(), escapes, large negative offsets). Every other
+#     a value in a positive grammar (_safe_value: opaque colours, bounded non-negative
+#     lengths, plain keywords; never var(), url(), calc(), system colours or escapes); CSS
+#     holding a string or a comment is compared whole. Every other
 #     declaration, every at-rule statement (@import) and the ORDER of those declarations is
 #     compared exactly, with its selector and @-rule nesting. An allowlist, not a list of
 #     "hiding" properties: those can always be escaped (2026-11-30 security review);
-#   · JSON sources whose parsed values are equal (key order, indentation);
+#   · JSON sources whose canonical re-serialisations are equal (key order, indentation; a bool
+#     never equals a number);
 #   · line endings, for any text source.
 #
 # Never cosmetic: any `class` change (a class can be hidden by a stylesheet the source does not
@@ -438,7 +440,8 @@ _SPECIAL = re.compile(r"(<script\b[^>]*>.*?</script\s*>|<pre\b[^>]*>.*?</pre\s*>
                       re.IGNORECASE | re.DOTALL)
 _STYLE_BLOCK = re.compile(r"(<style\b[^>]*>)(.*?)(</style\s*>)", re.IGNORECASE | re.DOTALL)
 _TAG = re.compile(r"<[A-Za-z][^<>]*>")
-_STYLE_ATTRS = re.compile(r"""\s(class|style)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)""", re.IGNORECASE)
+_TAG_NAME = re.compile(r"<[A-Za-z][^\s/>]*")
+_ATTR = re.compile(r"""\s*([^\s"'=<>/`]+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s"'=<>`]+))?""")
 _SAFE_PROPERTY = re.compile(
     r"(?:color|background-color|accent-color|caret-color|fill|stroke|stroke-width"
     r"|border(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?(?:-(?:color|width|style))?"
@@ -448,25 +451,66 @@ _SAFE_PROPERTY = re.compile(
     r"|font-weight|font-family|font-style|line-height|letter-spacing|word-spacing"
     r"|text-decoration(?:-(?:color|line|style|thickness))?|text-underline-offset|text-align"
     r"|box-shadow|text-shadow|gap|row-gap|column-gap|cursor|transition(?:-[a-z]+)*)")
-_UNSAFE_VALUE = re.compile(
-    r"url\(|\\|expression\(|var\(|env\(|attr\(|calc\(|transparent|currentcolor|inherit|initial|unset"
-    r"|revert|rgba?\((?:[^,)]*,){3}\s*0*\.?0+%?\s*\)|(?:rgba?|hsla?)\([^)]*/\s*0*\.?0+%?\s*\)"
-    r"|hsla?\((?:[^,)]*,){3}\s*0*\.?0+%?\s*\)|#[0-9a-f]{3}0\b|#[0-9a-f]{6}00\b|-\s*[0-9]{3,}",
-    re.IGNORECASE)
+# A value is safe only when every token is in this positive grammar (second security review,
+# 2026-11-30: a denylist of hiding values can always be escaped): an opaque hex colour (3 or 6
+# digits), rgb()/hsl() with no alpha or alpha 1, a non-negative number with a common unit under
+# a per-unit ceiling, or a plain keyword that is not a system colour or a CSS-wide keyword.
+_SAFE_LENGTH = re.compile(r"([0-9]{1,4}(?:\.[0-9]+)?|\.[0-9]+)(px|pt|em|rem|ch|ex|%|vh|vw|s|ms|deg)?",
+                          re.IGNORECASE)
+_LENGTH_CEILING = {"": 1000, "px": 400, "pt": 300, "em": 25, "rem": 25, "ch": 100, "ex": 50,
+                   "%": 100, "vh": 100, "vw": 100, "s": 10, "ms": 10000, "deg": 360}
+_SAFE_HEX = re.compile(r"#(?:[0-9a-f]{3}|[0-9a-f]{6})", re.IGNORECASE)
+_SAFE_WORD = re.compile(r"[a-z][a-z-]*", re.IGNORECASE)
+_UNSAFE_WORDS = frozenset((
+    "transparent currentcolor inherit initial unset revert revert-layer canvas canvastext field "
+    "fieldtext graytext buttonface buttontext buttonborder highlight highlighttext linktext "
+    "visitedtext activetext mark marktext accentcolor accentcolortext selecteditem "
+    "selecteditemtext").split())
+_CSS_FUNCTION = re.compile(r"([A-Za-z-]+)\(([^()]*)\)")
+
+
+def _safe_length(token):
+    match = _SAFE_LENGTH.fullmatch(token)
+    return bool(match) and float(match.group(1)) <= _LENGTH_CEILING[(match.group(2) or "").lower()]
+
+
+def _safe_value(value):
+    value = re.sub(r"\s*!important\s*$", "", value.strip(), flags=re.IGNORECASE)
+    functions = _CSS_FUNCTION.findall(value)
+    for name, args in functions:
+        parts = [part for part in re.split(r"[\s,/]+", args) if part]
+        opaque = len(parts) == 3 or (len(parts) == 4 and parts[3] in ("1", "1.0", "100%"))
+        if name.lower() not in ("rgb", "rgba", "hsl", "hsla") or not opaque \
+                or not all(_safe_length(part) for part in parts):
+            return False
+    rest = _CSS_FUNCTION.sub(" ", value)
+    if "(" in rest or ")" in rest:
+        return False                                   # nested or unbalanced: not this grammar
+    tokens = [token for token in re.split(r"[\s,/]+", rest) if token]
+    return bool(tokens or functions) and all(
+        _SAFE_HEX.fullmatch(token) or _safe_length(token)
+        or (_SAFE_WORD.fullmatch(token) and token.lower() not in _UNSAFE_WORDS)
+        for token in tokens)
+
+
 _CSS_PIECE = re.compile(r"[{};]|[^{};]+")
 _SPACE = re.compile(r"\s+")
 
 
 def _safe_declaration(text):
     name, colon, value = text.partition(":")
-    return (bool(colon) and _SAFE_PROPERTY.fullmatch(name.strip().lower()) is not None
-            and _UNSAFE_VALUE.search(value) is None)
+    return bool(colon) and _SAFE_PROPERTY.fullmatch(name.strip().lower()) is not None and _safe_value(value)
 
 
 def _css_signature(css, inline=False):
     """CSS reduced to what a restyle may not change: every declaration not on the allowlist, in
     order, with its selector and @-rule nesting, and every statement outside a block (@import).
-    Allowlisted declarations drop out, so a colour or padding change leaves this unchanged."""
+    Allowlisted declarations drop out, so a colour or padding change leaves this unchanged.
+
+    CSS holding a string, a comment or an escape is returned whole: this is a small tokenizer,
+    not a CSS parser, and a "/*" inside a string is where the two would disagree."""
+    if any(marker in css for marker in ('"', "'", "/*", "\\")):
+        return "verbatim | " + _SPACE.sub(" ", css).strip()
     stack, kept, pending = (["style"] if inline else []), [], [""]
 
     def flush():
@@ -475,7 +519,7 @@ def _css_signature(css, inline=False):
         if text and not (stack and _safe_declaration(text)):
             kept.append(" > ".join(stack) + " | " + text)
 
-    for piece in _CSS_PIECE.findall(re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)):
+    for piece in _CSS_PIECE.findall(css):
         if piece == "{":
             stack.append(_SPACE.sub(" ", pending[0]).strip())
             pending[0] = ""
@@ -495,12 +539,29 @@ def _css_signature(css, inline=False):
 
 def _strip_styling(tag):
     """A start tag with `class` kept exactly (token order aside) and `style` reduced to its
-    non-allowlisted declarations; an attribute with nothing left is dropped."""
-    def keep(match):
-        name, value = match.group(1).lower(), match.group(2).strip("\"'")
-        kept = " ".join(sorted(value.split())) if name == "class" else _css_signature(value, inline=True)
-        return f' {name}="{kept}"' if kept else ""
-    return _STYLE_ATTRS.sub(keep, tag)
+    non-allowlisted declarations; an attribute with nothing left is dropped.
+
+    The tag is walked attribute by attribute, so a `style=` inside another attribute's value
+    stays that attribute's text. A tag this walk cannot read is returned whole, which makes
+    any change to it text."""
+    head = _TAG_NAME.match(tag)
+    if head is None or not tag.endswith(">"):
+        return tag
+    out, body, index = [head.group(0)], tag[head.end():-1], 0
+    while body[index:].strip() not in ("", "/"):
+        match = _ATTR.match(body, index)
+        if match is None or match.end() == index:
+            return tag
+        name, value = match.group(1).lower(), match.group(2)
+        if name in ("class", "style") and value is not None:
+            raw = value[1:-1] if value[:1] in ("'", '"') else value
+            kept = " ".join(sorted(raw.split())) if name == "class" else _css_signature(raw, inline=True)
+            if kept:
+                out.append(f' {name}="{kept}"')
+        else:
+            out.append(" " + match.group(0).strip())
+        index = match.end()
+    return "".join(out) + body[index:].strip() + ">"
 
 
 def _html_skeleton(text, styling):
@@ -532,10 +593,13 @@ def cosmetic_change(path, old, new):
         return "line endings"
     lower = path.lower()
     if lower.endswith(".json"):
+        # Canonical re-serialisations, not `==`: Python's equality says True == 1 == 1.0.
         try:
-            return "json formatting" if json.loads(old_text) == json.loads(new_text) else None
+            canonical = [json.dumps(json.loads(text), sort_keys=True, ensure_ascii=False)
+                         for text in (old_text, new_text)]
         except ValueError:
             return None
+        return "json formatting" if canonical[0] == canonical[1] else None
     if lower.endswith((".html", ".htm")):
         if _html_skeleton(old_text, True) == _html_skeleton(new_text, True):
             return "whitespace"
@@ -589,12 +653,28 @@ def _plural(count, word):
     return f"{count} {word}{'' if count == 1 else 's'}"
 
 
+# Slugs, ids, paths and dates come from the registries a PR edits. They reach the Check Run's
+# Markdown and the terminal, so each is reduced to plain text: no code-span, table, link or
+# HTML delimiters, no control characters, and a date only when it is a date.
+_NOT_PLAIN = re.compile(r"[`|\[\]<>\\\x00-\x1f\x7f]")
+_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+
+def _plain(text, limit=160):
+    return _NOT_PLAIN.sub("", str(text))[:limit]
+
+
+def _date(value):
+    return value if isinstance(value, str) and _DATE.fullmatch(value) else None
+
+
 def _reopened_names(result):
-    return [item["slug"] for item in result["reopened"]] + [q["id"] for q in result.get("questions", [])]
+    return [_plain(item["slug"]) for item in result["reopened"]] + \
+        [_plain(q["id"]) for q in result.get("questions", [])]
 
 
 def _signed_here(result):
-    return [item["item_id"].split(":", 1)[1] for item in result.get("items", [])
+    return [_plain(item["item_id"].split(":", 1)[1]) for item in result.get("items", [])
             if item["change_type"] == "signed_here"]
 
 
@@ -611,7 +691,7 @@ def title(result):
 
 
 def _what(item, limit=3):
-    what = [f"`{entry}`" for entry in item["fields_or_sources"]]
+    what = [f"`{_plain(entry)}`" for entry in item["fields_or_sources"]]
     return ", ".join(what[:limit]) + (f" +{len(what) - limit} more" if len(what) > limit else "")
 
 
@@ -632,9 +712,11 @@ def render_markdown(result):
         lines += [f"#### {heading}", "", "| Item | Signed | Why | What changed | Console |",
                   "| --- | --- | --- | --- | --- |"]
         for item in rows[:LISTED]:
-            identity = item["item_id"].split(":", 1)[1]
+            identity = _plain(item["item_id"].split(":", 1)[1])
+            # console_url is built here from CONSOLE_ORIGIN and a urlencoded key, never read from a registry.
             link = f"[open]({item['console_url']})" if item["console_url"] else "not in the console"
-            lines.append(f"| `{identity}` | {item.get('signedAt') or '—'} | {why(item)} | {_what(item)} | {link} |")
+            lines.append(f"| `{identity}` | {_date(item.get('signedAt')) or '—'} | {why(item)} "
+                         f"| {_what(item)} | {link} |")
         if len(rows) > LISTED:
             lines.append(f"| … | | +{len(rows) - LISTED} more | | |")
         lines.append("")
@@ -656,9 +738,9 @@ def render_text(result):
         if rows:
             out.append(f"{heading.upper()} ({len(rows)})")
         for item in rows:
-            signed = f" signed {item['signedAt']}" if item.get("signedAt") else ""
-            out.append(f"  {item['item_id']}{signed}: {why(item)}"
-                       + (f" [{', '.join(item['fields_or_sources'])}]" if item["fields_or_sources"] else ""))
+            signed = f" signed {_date(item.get('signedAt'))}" if _date(item.get("signedAt")) else ""
+            what = ", ".join(_plain(entry) for entry in item["fields_or_sources"])
+            out.append(f"  {_plain(item['item_id'])}{signed}: {why(item)}" + (f" ({what})" if what else ""))
             out.append(f"      {item['console_url'] or 'not listed in the console'}")
     out.append(f"examined {result['examined']} of {result['signed']} signed rows; "
                f"{result['alreadyAwaiting']} already awaiting re-signature on the base "
