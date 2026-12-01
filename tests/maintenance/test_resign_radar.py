@@ -112,11 +112,13 @@ class PageAndToolClassTests(unittest.TestCase):
         self.assertEqual(item["detail"], ["whitespace"])
         self.assertEqual(item["console_url"], CONSOLE + "?item=tool%3Atool.html")
 
-    def test_reformatting_a_style_block_is_whitespace(self):
+    def test_reformatting_a_style_block_is_text(self):
+        # Whitespace counts as cosmetic only in text between tags; CSS can hold strings
+        # (`content: "a  b"`) whose spacing renders.
         repo = Repo(self)
         repo.write(TOOL, TOOL_HTML.replace(".card { color: #222; }", ".card {\n    color: #222;\n  }"))
-        item = by_id(repo.radar(repo.commit("reformat css")))["tool:tool.html"]
-        self.assertEqual((item["change_type"], item["detail"]), ("cosmetic", ["whitespace"]))
+        self.assertEqual(by_id(repo.radar(repo.commit("reformat css")))["tool:tool.html"]["change_type"],
+                         "text_changed")
 
     def test_every_css_or_class_edit_is_text_even_a_colour(self):
         # Three security reviews (2026-11-30) each found a way past a CSS allowlist, and none of
@@ -271,8 +273,25 @@ class CosmeticParserTests(unittest.TestCase):
             with self.subTest(value=value):
                 self.assertIsNone(self.classify("t.html", base, self.html(".card { %s; }" % value)))
         self.assertIsNone(self.classify("t.css", ".card { color: #222; }", ".card { color: #333; }"))
-        self.assertEqual(self.classify("t.css", ".card { color: #222; }", ".card {\n  color: #222;\n}"),
+        self.assertIsNone(self.classify("t.css", ".card { content: 'a b'; }", ".card { content: 'a  b'; }"))
+        self.assertEqual(self.classify("t.css", ".card { color: #222; }", ".card { color: #222; }\r\n"),
+                         "line endings")
+
+    def test_whitespace_is_cosmetic_only_in_text_between_tags(self):
+        page = self.html(body="<div>\n  <p>Offer oral medication first.</p>\n</div>")
+        self.assertEqual(self.classify("t.html", page, page.replace("\n  <p>", "\n\t\t<p>")), "whitespace")
+        self.assertEqual(self.classify("t.html", page, page.replace("oral medication", "oral\n   medication")),
                          "whitespace")
+        for old, new in (
+                ('<button onclick="return\nfalse">Go</button>', '<button onclick="return false">Go</button>'),
+                ('<p title="Plan">x</p>', '<p  title="Plan">x</p>'),
+                ('<p title="a b">x</p>', '<p title="a  b">x</p>'),
+                ("<xmp>a  b</xmp>", "<xmp>a b</xmp>"),
+                ("<listing>a  b</listing>", "<listing>a b</listing>"),
+                ("<pre>a  b</pre>", "<pre>a b</pre>"),
+                ("<p>x</p><plaintext>a  b", "<p>x</p><plaintext>a b")):
+            with self.subTest(old=old):
+                self.assertIsNone(self.classify("t.html", self.html(body=old), self.html(body=new)))
 
     def test_class_and_style_inside_another_attribute_value_are_that_attributes_text(self):
         base = self.html(body="<p data-note=' style=\"color:red\"'>Offer oral medication first.</p>")
@@ -282,8 +301,6 @@ class CosmeticParserTests(unittest.TestCase):
         self.assertIsNone(self.classify("t.html", alt, alt.replace("class=x", "class=y")))
         restyled = self.html(body='<p title="Plan" style="color:#222">Offer oral medication first.</p>')
         self.assertIsNone(self.classify("t.html", restyled, restyled.replace("#222", "#333")))
-        self.assertEqual(self.classify("t.html", restyled, restyled.replace('title="Plan" ', 'title="Plan"  ')),
-                         "whitespace")
 
     def test_json_formatting_never_equates_a_bool_and_a_number(self):
         for old, new in (('{"a": true}', '{"a": 1}'), ('{"a": 1}', '{"a": 1.0}'), ('{"a": 0}', '{"a": false}')):
