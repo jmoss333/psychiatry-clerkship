@@ -2,6 +2,15 @@
   "_note": "Case of the Week registry - the single source of truth for the weekly case section. To add a week, PREPEND one object to 'weeks' (newest first) and drop the two source .md files (ms3_src, res_src) into this folder. build_deploy.py (MS3 site) and resident_section.py (resident site) read this file to copy the pages and generate the nav section; no edits to those scripts or to site_manifest.json are needed. Built slugs are derived deterministically: cotw_<YYYYMMDD>_<topic>_ms3.md and cotw_<YYYYMMDD>_<topic>_res.md. Keep 'topic' short, lowercase, and unique per date. OPTIONAL per-week fields, all defaulted so an entry written without them still builds: 'blueprint' (list of shelfBlueprint codes - this is what puts the case on the curriculum crosswalk; vocabulary in CROSSWALK_TAXONOMY.md), 'epa' (AAMC EPA1..EPA13), 'read' (int, estimated read minutes), 'tldr' (one-line summary shown above the prose). These feed cotw_meta.py, which derives each case's topic_meta entry at build time so topic_meta.json never needs a weekly hand-edit.",
   "weeks": [
     {
+      "date": "2026-11-30",
+      "topic": "catatonia",
+      "label": "Catatonia: Overshadowing, ECT & Clozapine (Nov 30)",
+      "ms3_src": "2026-11-30_catatonia-recognition-ect-clozapine_MS3.md",
+      "res_src": "2026-11-30_catatonia-recognition-ect-clozapine_Resident.md",
+      "tldr_ms3": "A new freeze-and-mutism picture in a young man with autism is catatonia until proven otherwise: examine with the BFCRS, work up medical causes, give the lorazepam challenge, hold antipsychotics, and know when ECT comes in.",
+      "tldr_res": "Before calling catatonia ECT-resistant, check the diagnosis, the seizures and the lorazepam timing; recognize abrupt clozapine withdrawal as a precipitant, and plan a monitored rechallenge with the legal decision-maker."
+    },
+    {
       "date": "2026-11-09",
       "topic": "lithium",
       "label": "Lithium: Monitoring, Toxicity & Interactions (Nov 9)",
