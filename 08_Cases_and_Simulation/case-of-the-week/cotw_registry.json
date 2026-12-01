@@ -11,6 +11,15 @@
       "tldr_res": "Chronic toxicity at a “therapeutic-looking” level: grade severity clinically, dismantle the thiazide–ACEi–NDI clearance spiral, argue the dialysis decision beyond the numeric thresholds, and structure the stay-or-stop lithium conversation."
     },
     {
+      "date": "2026-11-02",
+      "topic": "moud",
+      "label": "Opioid Use Disorder & MOUD (Nov 2)",
+      "ms3_src": "2026-11-02_opioid-use-disorder_MS3.md",
+      "res_src": "2026-11-02_opioid-use-disorder_Resident.md",
+      "tldr_ms3": "A naloxone reversal that wakes up in withdrawal is the treatment window: recognize the toxidrome, score it with COWS, start buprenorphine once withdrawal is established, and never discharge without naloxone and a MOUD plan.",
+      "tldr_res": "COWS 11 with waves of sedation means the supply, not the scale: think xylazine, bridge with inpatient methadone, offer low-dose buprenorphine after precipitated withdrawal, and make MOUD part of the admission, not the aftercare."
+    },
+    {
       "date": "2026-10-12",
       "topic": "safety",
       "label": "Suicide Risk & Safety Planning (Oct 12)",

@@ -1618,5 +1618,25 @@
     "by": "Joshua Moss, MD",
     "contentHash": "c55c0ea6c0554e268b90303e25b7218b3f0b029b",
     "clinicalHash": "d335c609a86be8e8e7799e25085b8e3dbbb75b40"
+  },
+  "cotw_20261102_moud_ms3.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New Case of the Week (Opioid use disorder - intoxication, withdrawal, MOUD; MS3) added 2026-11-02; awaiting faculty attestation.",
+    "at": "2026-11-02",
+    "by": "Pending faculty review"
+  },
+  "cotw_20261102_moud_res.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New Case of the Week (Opioid use disorder - intoxication, withdrawal, MOUD; resident) added 2026-11-02; awaiting faculty attestation.",
+    "at": "2026-11-02",
+    "by": "Pending faculty review"
   }
 }
