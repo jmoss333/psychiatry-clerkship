@@ -279,3 +279,19 @@ test('CAP-9 both Maine navigator surfaces map the red flag petition (25 M.R.S. ย
   const bad = SENTENCES.filter(saysOnlyYellowFlag).map(x => `${x.file} ${x.where}: ${x.s.slice(0, 200)}`);
   assert.deepEqual(bad, [], `Maine has had a second route since February 2026 (25 M.R.S. ยง2244)\n  ${bad.join('\n  ')}`);
 });
+
+// ---------- BW-7: lamotrigine and HLA-B*1502 (added to the boxed warning in October 2025) -----------
+// Approved by Joshua Moss, MD, on 2026-11-30: one line on the lamotrigine drug card. The label names
+// the allele as a risk factor for serious rash and does not require testing for it.
+test('BW-7 the lamotrigine card names HLA-B*1502 as a labeled rash risk factor and does not teach mandatory testing', () => {
+  const cards = JSON.parse(fs.readFileSync(path.join(ROOT, 'pharmacy.json'), 'utf8')).records;
+  const card = cards.find(c => c.id === 'lamotrigine');
+  assert.ok(card, 'pharmacy.json has no lamotrigine record');
+  const summary = (card.boxedWarning && card.boxedWarning.summary) || '';
+  assert.match(summary, /HLA-B\*1502/, 'the October 2025 boxed warning lists the HLA-B*1502 allele as a risk factor for serious rash');
+  const text = JSON.stringify({ ...card, provenance: undefined, retrieval: undefined });
+  const mandates = /HLA-B\*1502[^.;]{0,80}\b(?:must|required|mandatory)\b|\b(?:must|required|mandatory)\b[^.;]{0,60}HLA-B\*1502/i;
+  const denies = /does not require|not required|no requirement/i;
+  const bad = text.split(/(?<=[.;!?])\s+/).filter(s => mandates.test(s) && !denies.test(s));
+  assert.deepEqual(bad, [], 'the lamotrigine label does not require HLA-B*1502 testing');
+});
