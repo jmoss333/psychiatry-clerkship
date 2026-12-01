@@ -9,7 +9,7 @@
       "It almost always has a medical cause — find and fix it.",
       "Reorient and mobilize, restore the sleep-wake cycle, and remove tethers and deliriogenic meds."
     ],
-    "cant": "Don't sedate your way past it — benzodiazepines worsen delirium except in alcohol or benzodiazepine withdrawal.",
+    "cant": "Don't sedate your way past it — benzodiazepines worsen delirium; the main exception is alcohol or sedative withdrawal, and seizures, catatonia and some toxidromes are separate indications.",
     "ruleOut": [
       "Infection",
       "Meds / anticholinergics",
@@ -94,7 +94,7 @@
     "clinicalWorkflow": {
       "ask": "Ask baseline cognition, acute onset, fluctuation, sleep-wake reversal, pain, infection, hypoxia, withdrawal, and medication changes.",
       "mse": "Prioritize attention and arousal; note fluctuation, disorientation, perceptual disturbance, psychomotor subtype, and cognition.",
-      "safety": "Treat as medical emergency: remove deliriogenic medications, correct causes, prevent falls, and avoid benzodiazepines except withdrawal.",
+      "safety": "Treat as medical emergency: remove deliriogenic medications, correct causes, prevent falls, and avoid benzodiazepines outside withdrawal or another specific indication (seizure, catatonia, some toxidromes).",
       "say": "This looks like a brain-not-working-right-now problem, often from a medical cause, and it usually fluctuates during the day.",
       "collateral": "Ask family/nursing what is baseline, when it changed, whether it fluctuates, and what helps reorient the patient.",
       "rounds": "Present CAM-style features, likely causes, medication contributors, nonpharmacologic plan, and when medication is needed for dangerous agitation.",
@@ -369,7 +369,7 @@
     "safetySteps": [
       "Verbal de-escalation while someone checks vitals and a fingerstick glucose",
       "Find the driver — hypoglycemia, hypoxia, delirium, withdrawal, akathisia, pain — it changes the treatment",
-      "Offer PO before any IM — not a benzodiazepine in delirium or an older adult unless alcohol/benzo withdrawal",
+      "Offer PO before any IM — not a benzodiazepine in delirium or an older adult unless alcohol/sedative withdrawal or another specific indication (seizure, catatonia, toxidrome)",
       "IM only for imminent danger to self or others",
       "Debrief the patient and the team afterward"
     ],
@@ -530,7 +530,7 @@
           "tone": "danger",
           "act": [
             "Tell the team now. The driver changes the treatment.",
-            "Flag that benzodiazepines can worsen delirium, unless this is alcohol or sedative withdrawal.",
+            "Flag that benzodiazepines can worsen delirium; withdrawal is the main exception, and seizures, catatonia and some toxidromes are separate indications.",
             "Pull recent vitals, labs, the medication and PRN list, and the last drink or dose."
           ],
           "escalate": "now",

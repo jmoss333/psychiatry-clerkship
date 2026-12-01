@@ -49,7 +49,7 @@ The MS3 [Consult module](?page=exp_consult.md) teaches *what to notice and when 
 ## Delirium — the numbers you'll be asked
 - **Multicomponent non-pharmacologic prevention (HELP)** is first-line and reduces incident delirium by roughly **40–53% (OR ~0.47)** (Hshieh 2015 meta-analysis).
 - **Antipsychotics do not prevent or shorten delirium:** MIND-USA (n=566) found haloperidol and ziprasidone no better than placebo. Reserve low-dose, short-course antipsychotics for *distressing* agitation only.
-- **Benzodiazepines worsen delirium** — except when the delirium is withdrawal-related.
+- **Benzodiazepines worsen delirium** — the main exception is withdrawal-related delirium; seizures, catatonia and some toxidromes are separate indications.
 - Dexmedetomidine reduces delirium vs. benzodiazepine sedation in the ICU (context-specific; don't over-generalize to the floor).
 
 ## Decisional capacity — quick epidemiology

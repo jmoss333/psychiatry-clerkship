@@ -1410,7 +1410,7 @@
           "t": "Start a benzodiazepine PRN — GABAergic agents calm delirium-related agitation while the cause is sought.",
           "trap": {
             "name": "The reflexive benzodiazepine",
-            "note": "Benzodiazepines worsen delirium except when the cause is alcohol or sedative withdrawal, where they are the treatment."
+            "note": "Benzodiazepines worsen delirium; the main exception is alcohol or sedative withdrawal, where they are the treatment."
           }
         },
         {
@@ -1422,13 +1422,13 @@
           }
         }
       ],
-      "why": "Agitation = antipsychotic is the most dangerous trap — scheduled antipsychotics are not for delirium prevention and carry a mortality warning in older patients with dementia-related psychosis. The reflexive benzodiazepine deepens delirium unless the cause is alcohol or sedative withdrawal. Non-pharmacologic measures — reorientation, sleep-wake cycle protection, early mobilization, sensory aids, deprescribing — are first-line while the cause is found.",
+      "why": "Agitation = antipsychotic is the most dangerous trap — scheduled antipsychotics are not for delirium prevention and carry a mortality warning in older patients with dementia-related psychosis. The reflexive benzodiazepine deepens delirium; alcohol or sedative withdrawal is the main exception. Non-pharmacologic measures — reorientation, sleep-wake cycle protection, early mobilization, sensory aids, deprescribing — are first-line while the cause is found.",
       "pearl": "Non-pharmacologic measures (ABCDEF bundle, sensory aids, mobility) are first-line for delirium — antipsychotics are for dangerous agitation only, never for prevention.",
       "evidence": "delirium.md 'Management' — Non-pharmacologic measures come first, not as an afterthought: reorient the patient, protect the sleep–wake cycle, mobilize early, restore sensory aids. Antipsychotics are reserved for dangerous agitation only — not for prevention."
     },
     {
       "id": "qb_cog_004",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "neurocog",
       "competency": [
@@ -1443,14 +1443,14 @@
         "label": "Open the Delirium page",
         "href": "?page=delirium.md"
       },
-      "stem": "A 78-year-old woman with mild Alzheimer disease is admitted from her nursing home after 2 days of worsening confusion. A CAM is positive. She is agitated and picking at her IV. The team asks the student to help select an appropriate PRN medication for dangerous agitation. Which of the following is correct?",
+      "stem": "A 78-year-old woman with mild Alzheimer disease is admitted from her nursing home after 2 days of worsening confusion. A CAM is positive. She is agitated and picking at her IV. The team asks the student to help select an appropriate PRN medication for dangerous agitation. Which of the following is the most appropriate approach to medication?",
       "options": [
         {
           "key": "A",
           "t": "A benzodiazepine is the safest first choice — GABAergic agents are better tolerated than antipsychotics in cognitively impaired older patients.",
           "trap": {
             "name": "The reflexive benzodiazepine",
-            "note": "Benzodiazepines worsen delirium and increase fall risk in older patients; they are appropriate only when the cause is alcohol or sedative withdrawal."
+            "note": "Benzodiazepines worsen delirium and increase fall risk in older patients; the main exception is alcohol or sedative withdrawal, and seizures, catatonia and some toxidromes are separate indications."
           }
         },
         {
@@ -1471,13 +1471,13 @@
         },
         {
           "key": "D",
-          "t": "If pharmacotherapy is needed after non-pharmacologic measures fail, use the lowest effective antipsychotic dose time-limited with close monitoring; avoid benzodiazepines unless the cause is alcohol or sedative withdrawal.",
+          "t": "If pharmacotherapy is needed after non-pharmacologic measures fail, use the lowest effective antipsychotic dose time-limited with close monitoring; avoid benzodiazepines unless the cause is alcohol or sedative withdrawal or there is another specific indication.",
           "c": true
         }
       ],
-      "why": "The reflexive benzodiazepine and Agitation = antipsychotic are both active. Benzodiazepines are appropriate only for alcohol and sedative withdrawal — in other delirium they worsen confusion and increase aspiration and fall risk. If pharmacotherapy is needed for dangerous agitation after non-pharmacologic measures, a low-dose antipsychotic time-limited is the choice. Polypharmacy before non-pharmacologic management is never the correct framework.",
-      "pearl": "Benzodiazepines worsen delirium — reserve them for alcohol and sedative withdrawal only; antipsychotics at the lowest effective dose, time-limited, for dangerous agitation.",
-      "evidence": "delirium.md 'Management' — Avoid benzodiazepines, with the single exception of alcohol or sedative withdrawal, where they are the treatment. Antipsychotics are reserved for dangerous agitation only — lowest effective dose, time-limited."
+      "why": "The reflexive benzodiazepine and Agitation = antipsychotic are both active. Benzodiazepines belong mainly to alcohol and sedative withdrawal; seizures, catatonia and some toxidromes are separate indications. In other delirium they worsen confusion and increase aspiration and fall risk. If pharmacotherapy is needed for dangerous agitation after non-pharmacologic measures, a low-dose antipsychotic time-limited is the choice. Polypharmacy before non-pharmacologic management is never the correct framework.",
+      "pearl": "Benzodiazepines worsen delirium — withdrawal is the main exception; antipsychotics at the lowest effective dose, time-limited, for dangerous agitation.",
+      "evidence": "delirium.md 'Management' — Avoid benzodiazepines, with the main exception of alcohol or sedative withdrawal, where they are the treatment; seizures, catatonia and some toxidromes are separate indications the team decides. Antipsychotics are reserved for dangerous agitation only — lowest effective dose, time-limited."
     },
     {
       "id": "qb_cog_005",
