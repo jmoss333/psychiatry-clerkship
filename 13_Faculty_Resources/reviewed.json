@@ -1618,5 +1618,25 @@
     "by": "Joshua Moss, MD",
     "contentHash": "c55c0ea6c0554e268b90303e25b7218b3f0b029b",
     "clinicalHash": "d335c609a86be8e8e7799e25085b8e3dbbb75b40"
+  },
+  "cotw_20261123_bpd_ms3.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New Case of the Week (Borderline personality disorder; MS3) added 2026-11-23; awaiting faculty attestation.",
+    "at": "2026-11-23",
+    "by": "Pending faculty review"
+  },
+  "cotw_20261123_bpd_res.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New Case of the Week (Borderline personality disorder; resident) added 2026-11-23; awaiting faculty attestation.",
+    "at": "2026-11-23",
+    "by": "Pending faculty review"
   }
 }
