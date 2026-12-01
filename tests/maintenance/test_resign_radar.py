@@ -104,13 +104,20 @@ class PageAndToolClassTests(unittest.TestCase):
         item = by_id(repo.radar(repo.commit("record")))["page:page.md"]
         self.assertEqual((item["change_type"], item["fields_or_sources"]), ("text_changed", ["topic_meta:tldr"]))
 
-    def test_reindenting_a_tool_between_its_tags_is_cosmetic(self):
+    def test_converting_a_tools_line_endings_is_cosmetic(self):
+        repo = Repo(self)
+        repo.write(TOOL, TOOL_HTML.replace("\n", "\r\n"))
+        item = by_id(repo.radar(repo.commit("crlf")))["tool:tool.html"]
+        self.assertEqual((item["change_type"], item["detail"]), ("cosmetic", ["line endings"]))
+        self.assertEqual(item["console_url"], CONSOLE + "?item=tool%3Atool.html")
+
+    def test_reindenting_a_tool_is_text(self):
+        # Five security reviews (2026-11-30) each found a way to make an HTML whitespace rule
+        # disagree with a browser; none of the last 150 merges was a reindent. So it is text.
         repo = Repo(self)
         repo.write(TOOL, TOOL_HTML.replace("\n  <div", "\n<div").replace("\n    <p>", "\n\t\t<p>"))
-        item = by_id(repo.radar(repo.commit("reindent")))["tool:tool.html"]
-        self.assertEqual(item["change_type"], "cosmetic")
-        self.assertEqual(item["detail"], ["whitespace"])
-        self.assertEqual(item["console_url"], CONSOLE + "?item=tool%3Atool.html")
+        self.assertEqual(by_id(repo.radar(repo.commit("reindent")))["tool:tool.html"]["change_type"],
+                         "text_changed")
 
     def test_reformatting_a_style_block_is_text(self):
         # Whitespace counts as cosmetic only in text between tags; CSS can hold strings
@@ -277,12 +284,15 @@ class CosmeticParserTests(unittest.TestCase):
         self.assertEqual(self.classify("t.css", ".card { color: #222; }", ".card { color: #222; }\r\n"),
                          "line endings")
 
-    def test_whitespace_is_cosmetic_only_in_text_between_tags(self):
+    def test_no_html_whitespace_edit_is_cosmetic(self):
         page = self.html(body="<div>\n  <p>Offer oral medication first.</p>\n</div>")
-        self.assertEqual(self.classify("t.html", page, page.replace("\n  <p>", "\n\t\t<p>")), "whitespace")
-        self.assertEqual(self.classify("t.html", page, page.replace("oral medication", "oral\n   medication")),
-                         "whitespace")
+        self.assertIsNone(self.classify("t.html", page, page.replace("\n  <p>", "\n\t\t<p>")))
+        self.assertIsNone(self.classify("t.html", page, page.replace("oral medication", "oral\n   medication")))
+        self.assertEqual(self.classify("t.html", page, page.replace("\n", "\r\n") + "\n"), "line endings")
         for old, new in (
+                ("<pre>a  b", "<pre>a b"),                                     # never closed
+                ('<p title=x"y>a  b</p>', '<p title=x"y>a b</p>'),            # a quote mid-value
+                ('<p style="white-space: pre">a  b</p>', '<p style="white-space: pre">a b</p>'),
                 ('<button onclick="return\nfalse">Go</button>', '<button onclick="return false">Go</button>'),
                 ('<p title="Plan">x</p>', '<p  title="Plan">x</p>'),
                 ('<p title="a b">x</p>', '<p title="a  b">x</p>'),
@@ -376,7 +386,7 @@ class OutputTests(unittest.TestCase):
     def test_the_markdown_groups_by_what_faculty_must_do(self):
         repo = Repo(self)
         repo.write(fixtures.PAGE, fixtures.PAGE_TEXT.replace("oral medication", "a quiet room"))
-        repo.write(TOOL, TOOL_HTML.replace("\n  <div", "\n<div"))
+        repo.write(TOOL, TOOL_HTML.replace("\n", "\r\n"))
         repo.write(fixtures.OTHER, "# Other, edited\n")
         text = impact_mod.render_markdown(repo.radar(repo.commit("mixed")))
         reread, cosmetic, waiting = (text.index(h) for h in (

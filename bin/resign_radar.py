@@ -7,8 +7,9 @@ the range moves it names a change_type, what changed, and the item's faculty-con
 
   text_changed      the signed text changed: reread and re-sign
   demoted           the change itself moves the item back to pending: re-sign
-  cosmetic          only whitespace, styling, JSON layout or line endings changed: the site
-                    still shows it pending, so it needs a signature, but no reread
+  cosmetic          only line endings or JSON layout changed: the site still shows it
+                    pending, so it needs a signature, but no reread (everything else,
+                    whitespace and CSS included, is text: see signoff_impact.cosmetic_change)
   removed           the item stops shipping (page) or is retired or deleted (question)
   citations_only    the signature holds (clinicalHash); its citations changed
   already_awaiting  edited here, but it was already unsigned or drifted before the range

@@ -403,60 +403,32 @@ def impact(base, head, root=ROOT):
 
 
 # --------------------------------------------------------------------------------------
-# cosmetic: a change no learner can see, shown rather than assumed
+# cosmetic: a change no learner can see, proven without parsing HTML or CSS
 # --------------------------------------------------------------------------------------
 #
 # Decision A (2026-11-30): a cosmetic edit still voids the signature -- the fingerprint binds
 # bytes, and changing that is a separate governance decision -- but the radar files it apart
-# from the reread list, so faculty can re-sign it in one click. Cosmetic is deliberately
-# narrow, and everything it does not cover is text:
+# from the reread list, so faculty can re-sign it in one click. Cosmetic is exactly two things,
+# both decided without interpreting markup:
 #
-#   · whitespace in the text BETWEEN tags of an HTML source: runs collapse to one space, as a
-#     browser renders them (a space added or removed between two tags is still text). Every
-#     tag and attribute, every comment, <script>, <style>, <pre>, <textarea>, <xmp>, <listing>
-#     and <plaintext>, and every .css source compare exactly (fourth review, 2026-11-30: a
-#     newline inside onclick="return\nfalse" changes the JavaScript);
+#   · line endings, for any text source (CRLF / CR / LF, and newlines at the end of the file);
 #   · JSON sources whose canonical re-serialisations are equal (key order, indentation; a
-#     bool never equals a number);
-#   · line endings, for any text source.
+#     bool never equals a number).
 #
-# Never cosmetic: any CSS or `class` edit, even a colour. A restyle can hide, cover or move
-# text (display:none, a colour equal to its background, an outline or shadow drawn over a
-# paragraph, a margin that pushes it off a phone), and three security reviews on 2026-11-30
-# each found a way past a CSS allowlist. Treating CSS as text cost nothing measurable: none of
-# the 150 merges before 2026-11-30 reopened a signature with a restyle. Also never cosmetic:
-# anything in a <script> (the tools render their teaching text from JS), any HTML comment (the
-# build reads comment markers: `<!-- crisis-block -->` places the crisis block), and any
-# Markdown edit beyond line endings (two trailing spaces are a line break; indentation is a
-# code block).
-
-# Kept byte for byte: every tag (its attributes are code or text: onclick, title, style), every
-# comment, every raw-text or whitespace-preserving element, and <plaintext> to the end.
-_VERBATIM = re.compile(
-    r"<(script|style|pre|textarea|xmp|listing)\b(?:[^<>\"']|\"[^\"]*\"|'[^']*')*>.*?</\1\s*>"
-    r"|<plaintext\b.*"
-    r"|<!--.*?-->"
-    r"|<[A-Za-z/!?](?:[^<>\"']|\"[^\"]*\"|'[^']*')*>",
-    re.IGNORECASE | re.DOTALL)
-_SPACE = re.compile(r"\s+")
-
-
-def _whitespace_skeleton(text):
-    """The HTML with whitespace runs collapsed only in the text between tags. A stretch of text
-    holding a `<` this cannot read as a tag is kept exact, so an unreadable tag fails closed."""
-    out, last = [], 0
-    for match in _VERBATIM.finditer(text):
-        gap = text[last:match.start()]
-        out += [gap if "<" in gap else _SPACE.sub(" ", gap), match.group(0)]
-        last = match.end()
-    gap = text[last:]
-    out.append(gap if "<" in gap else _SPACE.sub(" ", gap))
-    return "".join(out).strip()
+# Everything else is text, including whitespace in HTML, any CSS or `class` edit, anything in
+# a <script>, any HTML comment (the build reads `<!-- crisis-block -->`) and any Markdown edit.
+# WHY SO NARROW: five security reviews on 2026-11-30 each found a way to make a richer rule --
+# a CSS denylist, a CSS allowlist, bounded CSS values, HTML whitespace outside raw elements,
+# whitespace only between tags -- disagree with what a browser renders (an unclosed <pre>, a
+# quote mid-attribute, `white-space: pre`, onclick="return\nfalse"). A rule that has to parse
+# HTML or CSS to call a change invisible will keep disagreeing with a browser somewhere, and
+# the cost of narrowing measured nil: under every one of those rules, none of the 150 merges
+# before 2026-11-30 reopened a signature with a cosmetic-only edit.
 
 
 def cosmetic_change(path, old, new):
-    """The label of a change no learner can see ('line endings', 'whitespace', 'json
-    formatting'), or None when it cannot be shown to be cosmetic."""
+    """The label of a change no learner can see ('line endings' or 'json formatting'), or None
+    when it cannot be shown to be cosmetic."""
     try:
         old_text, new_text = old.decode("utf-8"), new.decode("utf-8")
     except UnicodeDecodeError:
@@ -464,8 +436,7 @@ def cosmetic_change(path, old, new):
     old_text, new_text = (t.replace("\r\n", "\n").replace("\r", "\n") for t in (old_text, new_text))
     if old_text.rstrip("\n") == new_text.rstrip("\n"):
         return "line endings"
-    lower = path.lower()
-    if lower.endswith(".json"):
+    if path.lower().endswith(".json"):
         # Canonical re-serialisations, not `==`: Python's equality says True == 1 == 1.0.
         try:
             canonical = [json.dumps(json.loads(text), sort_keys=True, ensure_ascii=False)
@@ -473,8 +444,6 @@ def cosmetic_change(path, old, new):
         except ValueError:
             return None
         return "json formatting" if canonical[0] == canonical[1] else None
-    if lower.endswith((".html", ".htm")):
-        return "whitespace" if _whitespace_skeleton(old_text) == _whitespace_skeleton(new_text) else None
     return None
 
 
