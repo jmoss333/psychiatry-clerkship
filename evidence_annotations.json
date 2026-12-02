@@ -3467,11 +3467,10 @@
           ]
         },
         {
-          "claimId": "gad7-cutpoint-10-and-change-emerging",
-          "claimText": "A GAD-7 score of 10 or more is the usual cutpoint, and its sensitivity to change is emerging but not yet definitive.",
+          "claimId": "gad7-cutpoint-10",
+          "claimText": "A GAD-7 score of 10 or more is the usual screening cutpoint.",
           "claimTerms": [
-            "> or = 10 on the parent scales",
-            "emerging albeit not yet definitive for the GAD-7"
+            "> or = 10 on the parent scales (PHQ-9 and GAD-7)"
           ],
           "direction": "descriptive",
           "usedBy": [
@@ -3802,18 +3801,22 @@
     {
       "sourceId": "uspstf-2023-anxiety-screening-adults",
       "verifiedAgainst": {
-        "spanType": "abstract",
-        "sourceEndpoint": "https://europepmc.org/article/MED/37338866",
-        "retrievedAt": "2026-11-26",
+        "spanType": "guideline-statement",
+        "sourceEndpoint": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/anxiety-adults-screening (Patient Population Under Consideration) and https://europepmc.org/article/MED/37338866 (published abstract)",
+        "retrievedAt": "2026-12-02",
         "pmid": "37338866",
         "doi": "10.1001/jama.2023.9301",
-        "sourceSpan": "Asymptomatic adults 19 years or older, including pregnant and postpartum persons. Older adults are defined as those 65 years or older.\n\nThe USPSTF concludes with moderate certainty that screening for anxiety disorders in adults, including pregnant and postpartum persons, has a moderate net benefit. The USPSTF concludes that the evidence is insufficient on screening for anxiety disorders in older adults.\n\nThe USPSTF recommends screening for anxiety disorders in adults, including pregnant and postpartum persons. (B recommendation) The USPSTF concludes that the current evidence is insufficient to assess the balance of benefits and harms of screening for anxiety disorders in older adults. (I statement)."
+        "sourceSpan": "who do not have a diagnosed mental health disorder and are not showing recognized signs or symptoms of anxiety disorders.\n\nAsymptomatic adults 19 years or older, including pregnant and postpartum persons. Older adults are defined as those 65 years or older.\n\nThe USPSTF concludes with moderate certainty that screening for anxiety disorders in adults, including pregnant and postpartum persons, has a moderate net benefit. The USPSTF concludes that the evidence is insufficient on screening for anxiety disorders in older adults.\n\nThe USPSTF recommends screening for anxiety disorders in adults, including pregnant and postpartum persons. (B recommendation) The USPSTF concludes that the current evidence is insufficient to assess the balance of benefits and harms of screening for anxiety disorders in older adults. (I statement)."
       },
       "claims": [
         {
           "claimId": "uspstf-anxiety-screen-adults-b-older-i",
-          "claimText": "The USPSTF recommends screening adults for anxiety disorders, including pregnant and postpartum persons (B), and finds the evidence insufficient in adults 65 and older (I).",
+          "claimText": "The USPSTF recommends screening for anxiety disorders in asymptomatic adults aged 19 to under 65 without a diagnosed mental health disorder, including pregnant and postpartum persons (B). Evidence is insufficient to recommend for or against screening in adults 65 and older (I).",
           "claimTerms": [
+            "do not have a diagnosed mental health disorder",
+            "recognized signs or symptoms of anxiety disorders",
+            "Asymptomatic adults 19 years or older",
+            "Older adults are defined as those 65 years or older",
             "recommends screening for anxiety disorders in adults, including pregnant and postpartum persons",
             "insufficient"
           ],
@@ -3869,7 +3872,7 @@
         "retrievedAt": "2026-11-26",
         "pmid": "30712879",
         "doi": "10.1016/S0140-6736(18)31793-8",
-        "sourceSpan": "This analysis is based on 89 trials, which included 25 441 patients randomly assigned to 22 different active drugs or placebo. Duloxetine (MD -3·13, 95% credible interval [CrI] -4·13 to -2·13), pregabalin (MD -2·79, 95% CrI -3·69 to -1·91), venlafaxine (MD -2·69, 95% CrI -3·50 to -1·89), and escitalopram (MD -2·45, 95% CrI -3·27 to -1·63) were more efficacious than placebo with relatively good acceptability. Mirtazapine, sertraline, fluoxetine, buspirone, and agomelatine were also found to be efficacious and well tolerated but these findings were limited by small sample sizes. Quetiapine (MD -3·60 95% CrI -4·83 to -2·39) had the largest effect on HAM-A but it was poorly tolerated (odds ratio 1·44, 95% CrI 1·16-1·80) when compared with placebo. Likewise, paroxetine and benzodiazepines were effective but also poorly tolerated when compared with placebo. Risk of reporting bias was considered low, and when possible all completed studies were included to avoid publication bias.\n\nTo our knowledge, this is the largest contemporary review of pharmacological agents for the treatment of generalised anxiety disorder by use of network analysis. There are several effective treatment choices for generalised anxiety disorder across classes of medication. The failure of initial pharmacological therapy might not be a reason to abandon a pharmacological treatment strategy."
+        "sourceSpan": "Primary outcomes were efficacy (mean difference [MD] in change in Hamilton Anxiety Scale Score) and acceptability (study discontinuations for any cause). We estimated summary mean treatment differences and odds ratios using network meta-analyses with random effects. This study is registered with PROSPERO, number CRD42018087106.\n\nStudies were published between Jan 1, 1994 and Aug 1, 2017, in which 1992 potential studies were screened for inclusion. This analysis is based on 89 trials, which included 25 441 patients randomly assigned to 22 different active drugs or placebo. Duloxetine (MD -3·13, 95% credible interval [CrI] -4·13 to -2·13), pregabalin (MD -2·79, 95% CrI -3·69 to -1·91), venlafaxine (MD -2·69, 95% CrI -3·50 to -1·89), and escitalopram (MD -2·45, 95% CrI -3·27 to -1·63) were more efficacious than placebo with relatively good acceptability. Mirtazapine, sertraline, fluoxetine, buspirone, and agomelatine were also found to be efficacious and well tolerated but these findings were limited by small sample sizes. Quetiapine (MD -3·60 95% CrI -4·83 to -2·39) had the largest effect on HAM-A but it was poorly tolerated (odds ratio 1·44, 95% CrI 1·16-1·80) when compared with placebo. Likewise, paroxetine and benzodiazepines were effective but also poorly tolerated when compared with placebo. Risk of reporting bias was considered low, and when possible all completed studies were included to avoid publication bias.\n\nTo our knowledge, this is the largest contemporary review of pharmacological agents for the treatment of generalised anxiety disorder by use of network analysis. There are several effective treatment choices for generalised anxiety disorder across classes of medication. The failure of initial pharmacological therapy might not be a reason to abandon a pharmacological treatment strategy."
       },
       "claims": [
         {
@@ -3896,10 +3899,11 @@
         },
         {
           "claimId": "gad-quetiapine-largest-effect-poorly-tolerated",
-          "claimText": "Quetiapine had the largest effect on the Hamilton Anxiety Scale but was poorly tolerated (odds ratio 1·44).",
+          "claimText": "Quetiapine had the largest estimated reduction in Hamilton Anxiety Scale scores. All-cause trial discontinuation was more frequent than with placebo (odds ratio 1·44, 95% credible interval 1·16–1·80).",
           "claimTerms": [
             "largest effect on HAM-A",
-            "poorly tolerated (odds ratio 1·44"
+            "acceptability (study discontinuations for any cause)",
+            "odds ratio 1·44, 95% CrI 1·16-1·80) when compared with placebo"
           ],
           "direction": "descriptive",
           "usedBy": [
@@ -3943,10 +3947,12 @@
       "claims": [
         {
           "claimId": "gad-psychotherapy-g076-medication-g038-not-comparable",
-          "claimText": "Psychotherapy had a medium-to-large effect on GAD (g = 0.76) and medication a small one (g = 0.38); the two should not be compared directly because medication trials more often used placebo controls.",
+          "claimText": "In a synthesis of seventy-nine randomized trials, psychotherapy showed a medium-to-large effect on GAD outcomes (g = 0.76) and medication showed a small effect (g = 0.38). Different use of placebo and inactive controls limits direct comparison of the two effect sizes.",
           "claimTerms": [
+            "Seventy-nine randomized controlled trials",
             "g = 0.76",
             "g = 0.38",
+            "more placebo control conditions than inactive conditions",
             "should not be compared directly"
           ],
           "direction": "descriptive",
@@ -3964,15 +3970,17 @@
         "retrievedAt": "2026-11-26",
         "pmid": "19671933",
         "doi": "10.1136/bmj.b2880",
-        "sourceSpan": "For participants with non-psychiatric indications, suicidal behaviour and ideation were extremely rare. For those with psychiatric indications, risk was associated with age. For suicidal behaviour or ideation and for suicidal behaviour only, the respective odds ratios were 1.62 (95% confidence interval 0.97 to 2.71) and 2.30 (1.04 to 5.09) for participants aged <25, 0.79 (0.64 to 0.98) and 0.87 (0.58 to 1.29) for those aged 25-64, and 0.37 (0.18 to 0.76) and 0.06 (0.01 to 0.58) for those aged >or=65."
+        "sourceSpan": "For participants with non-psychiatric indications, suicidal behaviour and ideation were extremely rare. For those with psychiatric indications, risk was associated with age. For suicidal behaviour or ideation and for suicidal behaviour only, the respective odds ratios were 1.62 (95% confidence interval 0.97 to 2.71) and 2.30 (1.04 to 5.09) for participants aged <25, 0.79 (0.64 to 0.98) and 0.87 (0.58 to 1.29) for those aged 25-64, and 0.37 (0.18 to 0.76) and 0.06 (0.01 to 0.58) for those aged >or=65.\n\nCompared with placebo, the increased risk for suicidality and suicidal behaviour among adults under 25 approaches that seen in children and adolescents."
       },
       "claims": [
         {
           "claimId": "antidepressant-suicidal-behaviour-under-25",
-          "claimText": "In FDA-held adult trials, the odds of suicidal behaviour on an antidepressant were raised under age 25 (odds ratio 2.30) and not at older ages.",
+          "claimText": "Among adults under 25 in trials for psychiatric indications, the odds ratio for suicidal behavior on an antidepressant versus placebo was 2.30 (95% confidence interval 1.04 to 5.09).",
           "claimTerms": [
+            "For those with psychiatric indications",
+            "for suicidal behaviour only",
             "2.30 (1.04 to 5.09) for participants aged <25",
-            "risk was associated with age"
+            "Compared with placebo"
           ],
           "direction": "descriptive",
           "usedBy": [
@@ -3984,18 +3992,21 @@
     {
       "sourceId": "batelaan-2017-antidepressant-discontinuation-anxiety",
       "verifiedAgainst": {
-        "spanType": "abstract",
-        "sourceEndpoint": "https://europepmc.org/article/MED/28903922",
-        "retrievedAt": "2026-11-26",
+        "spanType": "fulltext",
+        "sourceEndpoint": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5596392/ (Results: Study characteristics and risk of bias) and https://europepmc.org/article/MED/28903922 (published abstract)",
+        "retrievedAt": "2026-12-02",
         "pmid": "28903922",
         "doi": "10.1136/bmj.j3927",
-        "sourceSpan": "Discontinuation increased the odds of relapse compared with continuing antidepressants (summary odds ratio 3.11, 95% confidence interval 2.48 to 3.89). Subgroup analyses and meta-regression analyses showed no statistical significance. Time to relapse (n=3002) was shorter when antidepressants were discontinued (summary hazard ratio 3.63, 2.58 to 5.10; n=11 studies). Summary relapse prevalences were 36.4% (30.8% to 42.1%; n=28 studies) for the placebo group and 16.4% (12.6% to 20.1%; n=28 studies) for the antidepressant group, but prevalence varied considerably across studies, most likely owing to differences in the length of follow-up. Dropout was higher in the placebo group (summary odds ratio 1.31, 1.06 to 1.63; n=27 studies).Conclusions Up to one year of follow-up, discontinuation of antidepressant treatment results in higher relapse rates among responders compared with treatment continuation. The lack of evidence after a one year period should not be interpreted as explicit advice to discontinue antidepressants after one year."
+        "sourceSpan": "seven on obsessive-compulsive disorder, and four on PTSD. The duration of treatment ranged from eight to 52 weeks, as did the duration of follow-up.\n\nEligible studies included patients with anxiety disorder who responded to antidepressants, randomised patients double blind to either continuing antidepressants or switching to placebo, and compared relapse rates or time to relapse.\n\nDiscontinuation increased the odds of relapse compared with continuing antidepressants (summary odds ratio 3.11, 95% confidence interval 2.48 to 3.89). Subgroup analyses and meta-regression analyses showed no statistical significance. Time to relapse (n=3002) was shorter when antidepressants were discontinued (summary hazard ratio 3.63, 2.58 to 5.10; n=11 studies). Summary relapse prevalences were 36.4% (30.8% to 42.1%; n=28 studies) for the placebo group and 16.4% (12.6% to 20.1%; n=28 studies) for the antidepressant group, but prevalence varied considerably across studies, most likely owing to differences in the length of follow-up. Dropout was higher in the placebo group (summary odds ratio 1.31, 1.06 to 1.63; n=27 studies).Conclusions Up to one year of follow-up, discontinuation of antidepressant treatment results in higher relapse rates among responders compared with treatment continuation. The lack of evidence after a one year period should not be interpreted as explicit advice to discontinue antidepressants after one year."
       },
       "claims": [
         {
           "claimId": "anxiety-antidepressant-discontinuation-relapse",
-          "claimText": "Stopping an antidepressant in responders raised the odds of relapse within a year (odds ratio 3.11; 36.4% vs 16.4%), and the lack of data beyond a year is not advice to stop at a year.",
+          "claimText": "In prior antidepressant responders across anxiety disorders, obsessive-compulsive disorder and post-traumatic stress disorder, pooled relapse was 36.4% after switching to placebo and 16.4% with continuation (odds ratio 3.11). Follow-up ranged from eight to 52 weeks. Lack of evidence after one year is not advice to stop at one year.",
           "claimTerms": [
+            "patients with anxiety disorder who responded to antidepressants",
+            "obsessive-compulsive disorder, and four on PTSD",
+            "eight to 52 weeks, as did the duration of follow-up",
             "summary odds ratio 3.11",
             "36.4%",
             "16.4%",

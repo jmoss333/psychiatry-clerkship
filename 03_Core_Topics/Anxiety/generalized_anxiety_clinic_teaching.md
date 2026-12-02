@@ -9,23 +9,27 @@
 
 ---
 
+This guide covers outpatient assessment and initial treatment of adult anxiety disorders. For acute inpatient assessment, safety, OCD and PTSD, see [Anxiety/Trauma/OCD](?page=t_anxiety.md).
+
 ## Objectives
 
 1. Diagnose generalized anxiety disorder (GAD) and tell it apart from panic disorder, social anxiety disorder, specific phobia and agoraphobia.
 2. Screen an adult for anxiety, and clear the medical and substance mimics.
-3. Offer first-line treatment (psychotherapy, an SSRI or SNRI, or both) by preference and access.
+3. Discuss cognitive behavioral therapy (CBT) and medication as initial options and choose a starting plan with the patient.
 4. Explain why benzodiazepines are not first-line, and why stopping a working antidepressant early invites relapse.
 
 ## In 30 seconds
 
-- **Common, early and outpatient.** In the US National Comorbidity Survey Replication, lifetime prevalence of any anxiety disorder was 28.8%, with a median age of onset of 11 years[^kessler-2005-ncsr-lifetime-prevalence]. Most are treated in clinics, not on a unit.
-- **GAD** is excessive worry about a number of events or activities, more days than not for at least 6 months, that the person finds hard to control, with at least 3 of 6 symptoms: restlessness, easy fatigue, poor concentration, irritability, muscle tension and disturbed sleep[^dsm-5-tr].
-- **Screen.** The USPSTF recommends screening adults for anxiety disorders, including pregnant and postpartum persons (grade B); the evidence is insufficient in adults 65 and older (I statement)[^uspstf-2023-anxiety-screening-adults]. A GAD-7 of 10 or more is the usual cutpoint[^kroenke-2010-phq-gad-review]. A positive screen starts a diagnostic interview; it is not a diagnosis.
+- **Common and early.** In the US National Comorbidity Survey Replication, lifetime prevalence of any anxiety disorder was 28.8%, with a median age of onset of 11 years[^kessler-2005-ncsr-lifetime-prevalence].
+- **GAD.** In adults, look for excessive, hard-to-control worry across several areas of life on most days for at least 6 months, with at least 3 of the 6 associated symptoms and clinically significant distress or impairment[^dsm-5-tr]. The six symptoms are restlessness, easy fatigue, poor concentration, irritability, muscle tension and disturbed sleep. Check for substance, medication, medical, and psychiatric explanations.
+- **Screening.** For adults ages 19–64 without a diagnosed mental health disorder or recognized anxiety symptoms, the USPSTF recommends screening for anxiety disorders, including during pregnancy and postpartum[^uspstf-2023-anxiety-screening-adults]. Evidence is insufficient to recommend for or against routine screening at age 65 or older.
+- **Clinical assessment.** When someone presents with symptoms, proceed to clinical assessment.
+- **GAD-7.** A GAD-7 score of 10 or more can prompt or inform a diagnostic interview[^kroenke-2010-phq-gad-review].
 - **Clear the mimics first:** thyroid, cardiopulmonary, caffeine, stimulants, alcohol or sedative withdrawal, akathisia.
 - **Treat.** Psychotherapy and medication both work. For GAD, duloxetine, venlafaxine and escitalopram beat placebo with relatively good acceptability; benzodiazepines were effective but poorly tolerated[^slee-2019-gad-pharmacotherapy-nma].
-- **Social anxiety:** individual cognitive behavioral therapy (CBT) first, an SSRI if therapy is declined[^mayo-wilson-2014-social-anxiety-nma].
+- **Social anxiety.** Offer individual CBT designed for social anxiety disorder first[^mayo-wilson-2014-social-anxiety-nma]. If the patient prefers medication, offer an SSRI.
 - **Specific phobia:** exposure[^wolitzky-taylor-2008-specific-phobia].
-- **Don't stop too soon.** Responders switched to placebo relapsed more often within a year than those who stayed on their antidepressant (36.4% vs 16.4%)[^batelaan-2017-antidepressant-discontinuation-anxiety].
+- **Relapse after stopping.** Across relapse-prevention trials in prior antidepressant responders with anxiety disorders, OCD or PTSD, relapse occurred in 36.4% of participants switched to placebo and 16.4% of those who continued medication[^batelaan-2017-antidepressant-discontinuation-anxiety]. Follow-up ranged from 8 to 52 weeks.
 
 ## 1 · Which anxiety disorder is it?
 
@@ -34,10 +38,10 @@ Ask what the fear is *about*[^dsm-5-tr]:
 | Disorder | The fear is about | Duration | Discriminating question |
 |---|---|---|---|
 | GAD | Many everyday things: work, health, family, money | At least 6 months | "What do you worry about?" The answer is a list. |
-| Panic disorder | The attacks, which come out of the blue | At least 1 month of worry or avoidance after an attack | "Have you had a sudden surge of fear for no reason?" |
+| Panic disorder | Recurrent unexpected panic attacks | At least one attack followed by a month or more of persistent concern about further attacks or their consequences, or a maladaptive change in behavior | "Have you had more than one unexpected attack? What changed afterward?" |
 | Social anxiety disorder | Being watched, judged or embarrassed | Typically 6 months or more | Note the performance-only specifier. |
 | Specific phobia | One object or situation | Typically 6 months or more | Fear is immediate and out of proportion. |
-| Agoraphobia | Places where escape or help would be hard | Typically 6 months or more | Occurs with or without panic disorder. |
+| Agoraphobia | Fear or avoidance across at least two types of situations where escape or help might be difficult | Typically 6 months or more | It can occur independently of panic disorder. |
 
 Ask about depression in every anxious patient: in the primary care study that built the GAD-7, GAD and depressive symptoms frequently co-occurred, yet behaved as distinct dimensions[^spitzer-2006-gad7].
 
@@ -45,27 +49,33 @@ Ask about depression in every anxious patient: in the primary care study that bu
 
 - **Give the GAD-7 well.** Practise with the official form on the <a href="tools/screeners.html" target="_blank" rel="noopener">Screeners tool</a>, and treat a score of 10 or more as a reason to interview[^kroenke-2010-phq-gad-review].
 - **Take a substance and medication history first:** caffeine, nicotine, stimulants, decongestants, corticosteroids, thyroid hormone, and recent changes in alcohol or benzodiazepine use.
-- **Look for medical causes** when the history points there: new anxiety in later life, or with weight loss, chest pain or neurological signs. The workup is on [Anxiety/Trauma/OCD](?page=t_anxiety.md) and [Medical Workup & Mimics](?page=medical_workup.md).
+- **Look for medical causes.** Use the history and exam to guide testing for medical causes. Evaluate potentially urgent symptoms, such as new chest pain, on their own merits. The workup is on [Anxiety/Trauma/OCD](?page=t_anxiety.md) and [Medical Workup & Mimics](?page=medical_workup.md).
 
 ## 3 · Treating GAD
 
-**Offer both.** In a meta-analysis of 79 randomized trials, psychotherapy had a medium-to-large effect on GAD (g = 0.76) and medication a small one (g = 0.38); the authors warn these cannot be compared directly, because medication trials more often used placebo controls[^carl-2020-gad-psychotherapy-medication].
+Discuss CBT and medication as initial options for GAD. Choose a starting plan with the patient based on severity, preference, access and prior response. If medication is chosen, an SSRI is a usual first choice, with an SNRI as an alternative. Consider combining treatments based on response and preference. See [NICE guidance on GAD](https://www.nice.org.uk/guidance/cg113/chapter/recommendations).
 
-**Medication: an SSRI or SNRI first.** The largest network meta-analysis (89 trials, 25,441 patients) found duloxetine, pregabalin, venlafaxine and escitalopram more effective than placebo with relatively good acceptability[^slee-2019-gad-pharmacotherapy-nma]. Benefit builds over weeks; early jitteriness usually settles. Monitor patients under 25 closely early on: in FDA-held adult trials, the odds of suicidal behavior on an antidepressant were raised under age 25 (odds ratio 2.30) but not at older ages[^stone-2009-antidepressant-suicidality-age].
+In a meta-analysis of 79 randomized trials, psychotherapy had a medium-to-large effect on GAD (g = 0.76) and medication a small one (g = 0.38); the authors warn these cannot be compared directly, because medication trials more often used placebo controls[^carl-2020-gad-psychotherapy-medication].
+
+**Medication evidence.** A 2019 network meta-analysis (89 trials, 25,441 patients) found duloxetine, pregabalin, venlafaxine and escitalopram more effective than placebo with relatively good acceptability[^slee-2019-gad-pharmacotherapy-nma]. Benefit builds over weeks.
+
+**Monitoring.** Arrange early follow-up after starting an antidepressant and reassess after dose changes. Ask about activation, clinical worsening, and new suicidal thoughts or behavior at every age, with closer monitoring for adults under 25. See [US prescribing information](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266db41c-8082-6bec-e063-6394a90ad857).
+
+> **Resident extension: interpreting the antidepressant risk estimate**. In trials for psychiatric indications, the odds ratio for suicidal behavior versus placebo among adults under 25 was 2.30[^stone-2009-antidepressant-suicidality-age].
 
 **Benzodiazepines are not first-line.** They act quickly, but in the network meta-analysis they were poorly tolerated[^slee-2019-gad-pharmacotherapy-nma]; they also carry dependence, falls and sedation. Never stop one abruptly in a patient likely to be physically dependent; plan a taper[^brunner-2025-benzodiazepine-taper].
 
-**Continue what works.** Across anxiety disorders, OCD and PTSD, stopping an antidepressant in responders raised the odds of relapse within a year (odds ratio 3.11); the review says the lack of data beyond a year is not advice to stop at a year[^batelaan-2017-antidepressant-discontinuation-anxiety].
+**Continue what works.** For GAD, discuss continuing an effective medication for at least a year and review it regularly. If the patient chooses to stop, agree on an individualized taper and follow-up for withdrawal symptoms and return of anxiety. See [NICE guidance on continuing GAD treatment](https://www.nice.org.uk/guidance/cg113/ifp/chapter/what-treatments-should-i-be-offered-for-gad).
 
-> **Resident extension: reading the GAD network meta-analysis.** Quetiapine had the largest effect on the Hamilton Anxiety Scale but was poorly tolerated (odds ratio 1.44), as were paroxetine and benzodiazepines. Mirtazapine, sertraline, fluoxetine, buspirone and agomelatine looked efficacious, but on small samples. Failure of a first medicine "might not be a reason to abandon a pharmacological treatment strategy"[^slee-2019-gad-pharmacotherapy-nma]. Before switching, check adherence, dose, duration and whether psychotherapy was offered.
+> **Resident extension: reading the GAD network meta-analysis.** In Slee’s 2019 network meta-analysis, quetiapine had the largest estimated reduction in Hamilton Anxiety Scale scores. All-cause trial discontinuation was more frequent than with placebo (odds ratio 1.44, 95% credible interval 1.16–1.80)[^slee-2019-gad-pharmacotherapy-nma]. Mirtazapine, sertraline, fluoxetine, buspirone and agomelatine looked efficacious, but on small samples. Failure of a first medicine "might not be a reason to abandon a pharmacological treatment strategy"[^slee-2019-gad-pharmacotherapy-nma]. Before switching, check adherence, dose, duration and whether psychotherapy was offered.
 
-> **Resident extension: what the GAD-7 can and cannot do.** In its primary care validation, the chosen cutpoint gave 89% sensitivity and 82% specificity[^spitzer-2006-gad7]. Its sensitivity to change is emerging, not definitive, so track response by interview as well as score[^kroenke-2010-phq-gad-review].
+> **Resident extension: what the GAD-7 can and cannot do.** In its primary care validation, the chosen cutpoint gave 89% sensitivity and 82% specificity[^spitzer-2006-gad7]. Track changes in score alongside the interview and the patient’s functioning.
 
 ## 4 · Social anxiety, phobias and agoraphobia
 
-- **Social anxiety disorder.** In a network meta-analysis, only individual cognitive behavioral therapy and SSRIs/SNRIs beat an appropriate placebo. The authors call it the best initial treatment, with SSRIs for those who decline therapy[^mayo-wilson-2014-social-anxiety-nma]. For performance-only anxiety, see [Anxiety/Trauma/OCD](?page=t_anxiety.md).
+- **Social anxiety disorder.** Offer individual CBT designed for social anxiety disorder first[^mayo-wilson-2014-social-anxiety-nma]. If the patient prefers medication, offer an SSRI. For performance-only anxiety, see [Anxiety/Trauma/OCD](?page=t_anxiety.md).
 - **Specific phobia.** Exposure-based therapy outperformed placebo and other psychotherapies; in vivo exposure beat imagined or virtual exposure at the end of treatment, though not at follow-up[^wolitzky-taylor-2008-specific-phobia].
-- **Panic disorder and agoraphobia.** Cognitive behavioral therapy with interoceptive exposure plus an SSRI or SNRI; see the Panic Disorder Case of the Week (Aug 10).
+- **Panic disorder and agoraphobia.** Discuss panic-focused CBT and medication options according to severity, preference and prior response. CBT can include exposure to feared bodily sensations for panic and gradual exposure to avoided situations for agoraphobia. See the Panic Disorder Case of the Week (Aug 10) and [NICE panic disorder guidance](https://www.nice.org.uk/guidance/cg113/chapter/recommendations).
 
 ## What the student does in clinic
 
@@ -77,19 +87,19 @@ Ask about depression in every anxious patient: in the primary care study that bu
 <details>
 <summary>1. The teacher has a GAD-7 of 13. What next?</summary>
 
-A diagnostic interview, not a prescription: confirm the criteria, ask about depression and substances, and account for the coffee.
+Do a diagnostic interview. Assess duration, control of worry, associated symptoms and impairment. Ask about depression, review substance and medication use, and consider whether caffeine or another cause is contributing.
 </details>
 
 <details>
 <summary>2. She wants "something that works today." What do you offer?</summary>
 
-An SSRI or SNRI, counseling that benefit builds over weeks, plus psychotherapy. A benzodiazepine is quick but poorly tolerated and dependence-forming.
+Discuss cognitive behavioral therapy and medication as initial options. If she chooses medication, an SSRI is a usual first choice, with an SNRI as an alternative. Explain that benefit builds over weeks and arrange early follow-up for adverse effects, activation, clinical worsening, and suicidal thoughts or behavior. A benzodiazepine is quick but can cause sedation and physical dependence.
 </details>
 
 <details>
 <summary>3. Eight months later she feels well and wants to stop. What do you say?</summary>
 
-Stopping raises her relapse risk; weigh it against side effects and her preference. If she stops, taper and follow up.
+Discuss relapse risk, side effects and her preferences. For GAD, discuss continuing an effective medication for at least a year and review it regularly. If she chooses to stop, agree on an individualized taper and follow-up for withdrawal symptoms and return of anxiety.
 </details>
 
 ## Go deeper

@@ -728,7 +728,7 @@
    "review": null,
    "page": "t_gad.md",
    "sourceId": "batelaan-2017-antidepressant-discontinuation-anxiety",
-   "claim": "Don't stop too soon. Responders switched to placebo relapsed more often within a year than those who stayed on their antidepressant (36.4% vs 16.4%).",
+   "claim": "Relapse after stopping. Across relapse-prevention trials in prior antidepressant responders with anxiety disorders, OCD or PTSD, relapse occurred in 36.4% of participants switched to placebo and 16.4% of those who continued medication.",
    "stem": "This claim on t_gad.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
@@ -808,7 +808,7 @@
    "review": null,
    "page": "t_gad.md",
    "sourceId": "carl-2020-gad-psychotherapy-medication",
-   "claim": "Offer both. In a meta-analysis of 79 randomized trials, psychotherapy had a medium-to-large effect on GAD (g = 0.76) and medication a small one (g = 0.38); the authors warn these cannot be compared directly, because medication trials more often used placebo controls.",
+   "claim": "In a meta-analysis of 79 randomized trials, psychotherapy had a medium-to-large effect on GAD (g = 0.76) and medication a small one (g = 0.38); the authors warn these cannot be compared directly, because medication trials more often used placebo controls.",
    "stem": "This claim on t_gad.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
@@ -848,7 +848,7 @@
    "review": null,
    "page": "t_gad.md",
    "sourceId": "dsm-5-tr",
-   "claim": "GAD is excessive worry about a number of events or activities, more days than not for at least 6 months, that the person finds hard to control, with at least 3 of 6 symptoms: restlessness, easy fatigue, poor concentration, irritability, muscle tension and disturbed sleep.",
+   "claim": "GAD. In adults, look for excessive, hard-to-control worry across several areas of life on most days for at least 6 months, with at least 3 of the 6 associated symptoms and clinically significant distress or impairment.",
    "stem": "This claim on t_gad.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
@@ -888,7 +888,7 @@
    "review": null,
    "page": "t_gad.md",
    "sourceId": "kessler-2005-ncsr-lifetime-prevalence",
-   "claim": "Common, early and outpatient. In the US National Comorbidity Survey Replication, lifetime prevalence of any anxiety disorder was 28.8%, with a median age of onset of 11 years.",
+   "claim": "Common and early. In the US National Comorbidity Survey Replication, lifetime prevalence of any anxiety disorder was 28.8%, with a median age of onset of 11 years.",
    "stem": "This claim on t_gad.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
@@ -928,7 +928,7 @@
    "review": null,
    "page": "t_gad.md",
    "sourceId": "kroenke-2010-phq-gad-review",
-   "claim": "A GAD-7 of 10 or more is the usual cutpoint.",
+   "claim": "GAD-7. A GAD-7 score of 10 or more can prompt or inform a diagnostic interview.",
    "stem": "This claim on t_gad.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
@@ -968,7 +968,7 @@
    "review": null,
    "page": "t_gad.md",
    "sourceId": "mayo-wilson-2014-social-anxiety-nma",
-   "claim": "Social anxiety: individual cognitive behavioral therapy (CBT) first, an SSRI if therapy is declined.",
+   "claim": "Social anxiety. Offer individual CBT designed for social anxiety disorder first.",
    "stem": "This claim on t_gad.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
@@ -1088,7 +1088,7 @@
    "review": null,
    "page": "t_gad.md",
    "sourceId": "stone-2009-antidepressant-suicidality-age",
-   "claim": "Monitor patients under 25 closely early on: in FDA-held adult trials, the odds of suicidal behavior on an antidepressant were raised under age 25 (odds ratio 2.30) but not at older ages.",
+   "claim": "In trials for psychiatric indications, the odds ratio for suicidal behavior versus placebo among adults under 25 was 2.30.",
    "stem": "This claim on t_gad.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
@@ -1128,7 +1128,7 @@
    "review": null,
    "page": "t_gad.md",
    "sourceId": "uspstf-2023-anxiety-screening-adults",
-   "claim": "Screen. The USPSTF recommends screening adults for anxiety disorders, including pregnant and postpartum persons (grade B); the evidence is insufficient in adults 65 and older (I statement).",
+   "claim": "Screening. For adults ages 19–64 without a diagnosed mental health disorder or recognized anxiety symptoms, the USPSTF recommends screening for anxiety disorders, including during pregnancy and postpartum.",
    "stem": "This claim on t_gad.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
