@@ -1196,10 +1196,10 @@
       "kind": "general",
       "level": "moderate"
     },
-    "at": "2026-11-17",
+    "at": "2026-12-01",
     "by": "Joshua Moss, MD",
-    "contentHash": "f145682cf0482dffaea1384df82b5817fab1ddd8",
-    "clinicalHash": "2bebea6e72f2e3e4f459881b4083546de2a57031"
+    "contentHash": "8b461a49a7a8ce03c86023f7c44cf9497cb9c5f1",
+    "clinicalHash": "a8f1d8061b30284e11e0ceb37279b03cce4b4225"
   },
   "review.html": {
     "status": "reviewed",
