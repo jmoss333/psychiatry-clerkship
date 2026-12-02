@@ -1092,19 +1092,19 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Lieberman et al. · 2005 · The New England Journal of Medicine",
-     "sourceId": "lieberman-2005-catie",
+     "t": "Links et al. · 2025 · Am J Psychother",
+     "sourceId": "links-ross-2025",
      "key": "A"
+    },
+    {
+     "t": "Löwe et al. · 2004 · Med Care",
+     "sourceId": "lowe-2004-phq9-monitoring",
+     "key": "B"
     },
     {
      "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
      "c": true,
      "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
-     "key": "B"
-    },
-    {
-     "t": "Varese et al. · 2025 · Health Technol Assess",
-     "sourceId": "varese-2025",
      "key": "C"
     },
     {
@@ -1132,24 +1132,24 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Pott et al. · 2022 · J Subst Abuse Treat",
-     "sourceId": "pott-2022",
+     "t": "Miklowitz et al. · 2007 · Arch Gen Psychiatry",
+     "sourceId": "miklowitz-2007-stepbd-psychotherapy",
      "key": "A"
-    },
-    {
-     "t": "Tarrier et al. · 2004 · Behav Res Ther",
-     "sourceId": "tarrier-wykes-2004",
-     "key": "B"
     },
     {
      "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
      "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
-     "key": "C"
+     "key": "B"
     },
     {
      "t": "Wesseloo et al. · 2016 · The American Journal of Psychiatry",
      "c": true,
      "sourceId": "wesseloo-2016-postpartum-relapse",
+     "key": "C"
+    },
+    {
+     "t": "Wienicke et al. · 2023 · Clin Psychol Rev",
+     "sourceId": "wienicke-2023",
      "key": "D"
     }
    ],
