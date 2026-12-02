@@ -11,6 +11,18 @@
       "tldr_res": "Before calling catatonia ECT-resistant, check the diagnosis, the seizures and the lorazepam timing; recognize abrupt clozapine withdrawal as a precipitant, and plan a monitored rechallenge with the legal decision-maker."
     },
     {
+      "date": "2026-11-23",
+      "topic": "bpd",
+      "label": "Borderline Personality Disorder (Nov 23)",
+      "ms3_src": "2026-11-23_borderline-personality-disorder_MS3.md",
+      "res_src": "2026-11-23_borderline-personality-disorder_Resident.md",
+      "tldr_ms3": "Distinguish brief, reactive shifts from sustained mood episodes. Document observed features and diagnostic uncertainty, assess possible trauma alongside other explanations, and reassess risk before deciding on disposition.",
+      "tldr_res": "Reassess the chart’s bipolar label and medication indications. Assess trauma alongside the differential, verify supports before disposition, and avoid a default crisis medication.",
+      "workflow": {
+        "rounds": "For rounds, name one observation, your working differential, and what evidence would change your working formulation."
+      }
+    },
+    {
       "date": "2026-11-09",
       "topic": "lithium",
       "label": "Lithium: Monitoring, Toxicity & Interactions (Nov 9)",
