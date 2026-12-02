@@ -1485,12 +1485,12 @@
       "id": "t_sud-pearl3",
       "source": "03_Core_Topics/SUD_Withdrawal/substance_use_inpatient_teaching.md",
       "kind": "pearl",
-      "excerpt": "Thiamine before (or with) glucose in withdrawal and refeeding — but never delay dextrose for documented hypoglycemia; give the sugar immediately and the thiamine as soon as it is in hand.",
+      "excerpt": "Treat hypoglycemia immediately. Give thiamine promptly when indicated.",
       "targets": [
         {
           "id": "t_sud-pearl3:1",
-          "text": "Thiamine",
-          "contentRevision": 1
+          "text": "immediately",
+          "contentRevision": 2
         }
       ]
     },
