@@ -23,6 +23,15 @@
       }
     },
     {
+      "date": "2026-11-16",
+      "topic": "panic",
+      "label": "Panic Attacks & Late-Onset Panic (Nov 16)",
+      "ms3_src": "2026-11-16_panic-disorder-inpatient-late-onset_MS3.md",
+      "res_src": "2026-11-16_panic-disorder-inpatient-late-onset_Resident.md",
+      "tldr_ms3": "A 2 a.m. “heart attack” on the unit: check vitals, glucose and an ECG, then name the panic attack, separate it from panic disorder, treat with an SSRI and CBT, and skip the reflex PRN benzodiazepine.",
+      "tldr_res": "First panic at seventy raises the bar: correct the thyroid, inhaler and benzodiazepine contributors before committing to panic disorder, taper the alprazolam, and treat on a thin older-adult evidence base with CBT in a format she can reach."
+    },
+    {
       "date": "2026-11-09",
       "topic": "lithium",
       "label": "Lithium: Monitoring, Toxicity & Interactions (Nov 9)",

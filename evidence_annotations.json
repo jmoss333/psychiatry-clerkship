@@ -3603,6 +3603,90 @@
       ]
     },
     {
+      "sourceId": "papola-2023-cbt-formats-panic",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:pubmed:37132646",
+        "retrievedAt": "2026-12-02",
+        "pmid": "37132646",
+        "doi": "10.1017/S0033291722003683",
+        "sourceSpan": "We found a total of 74 trials with 6699 participants. Evidence suggests that face-to-face group [standardised mean differences (s.m.d.) -0.47, 95% confidence interval (CI) -0.87 to -0.07; CINeMA = moderate], face-to-face individual (s.m.d. -0.43, 95% CI -0.70 to -0.15; CINeMA = Moderate), and guided self-help (SMD -0.42, 95% CI -0.77 to -0.07; CINeMA = low), are superior to treatment as usual in terms of efficacy, whilst unguided self-help is not (SMD -0.21, 95% CI -0.58 to -0.16; CINeMA = low). In terms of acceptability (i.e. all-cause discontinuation from the trial) CBT delivery formats did not differ significantly from each other. Our findings are clear in that there are no efficacy differences between CBT delivered as guided self-help, or in the face-to-face individual or group format in the treatment of panic disorder. No CBT delivery format provided high confidence in the evidence at the CINeMA evaluation."
+      },
+      "claims": [
+        {
+          "claimId": "cbt-formats-panic-equivalence",
+          "claimText": "In a network meta-analysis of 74 trials of CBT for panic disorder, face-to-face individual, face-to-face group and guided self-help formats were each superior to treatment as usual and did not differ from each other in efficacy, while unguided self-help was not superior; no format provided high confidence in the evidence.",
+          "claimTerms": [
+            "superior to treatment as usual",
+            "unguided self-help is not",
+            "no efficacy differences",
+            "guided self-help",
+            "No CBT delivery format provided high confidence"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "cotw_20261116_panic_ms3",
+            "cotw_20261116_panic_res"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "caldirola-2023-panic-older-adults",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:pubmed:37676054",
+        "retrievedAt": "2026-12-02",
+        "pmid": "37676054",
+        "doi": "10.1080/14737175.2023.2254938",
+        "sourceSpan": "A database search of studies involving patients with PD with/without agoraphobia aged ≥ 60 years was carried out using PubMed, PsycINFO, Embase, and Clinical Trials.gov, from their inception dates to 1 March 2023. Only four (published from 2002 to 2010) of the 1292 records screened were included. A risk of bias assessment was provided. This systematic review was performed using The Preferred Reporting Items for Systematic reviews and Meta-Analyses (PRISMA). RESULTS: Two studies were randomized clinical trials, whereas two were open-label, including paroxetine, citalopram, escitalopram, and sertraline; three studies reported short-term evaluations, whereas one study included a 26-week follow-up. Medications provided benefits, with good tolerability. Preliminary results suggested greater benefits of paroxetine in reducing panic attacks vs. cognitive - behavioral therapy, and an earlier decrease in PAs with escitalopram vs. citalopram. Risk of bias was considerable. CONCLUSIONS: The pharmacological management of PD in older patients has received no attention. Findings are scant, dated, and affected by methodological flaws; thus, they do not provide significant advances."
+      },
+      "claims": [
+        {
+          "claimId": "panic-older-adults-pharmacotherapy-evidence",
+          "claimText": "A systematic review of drug treatment for panic disorder in people aged 60 or older included only four studies, published from 2002 to 2010, of paroxetine, citalopram, escitalopram and sertraline; medications provided benefits with good tolerability, but risk of bias was considerable and the findings are scant and dated.",
+          "claimTerms": [
+            "Only four",
+            "paroxetine, citalopram, escitalopram, and sertraline",
+            "Medications provided benefits, with good tolerability",
+            "Risk of bias was considerable",
+            "scant, dated"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "cotw_20261116_panic_res"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "szuhany-2022-anxiety-review",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:pubmed:36573969",
+        "retrievedAt": "2026-12-02",
+        "pmid": "36573969",
+        "doi": "10.1001/jama.2022.22744",
+        "sourceSpan": "Selective serotonin reuptake inhibitors (SSRIs, eg, sertraline) and serotonin-norepinephrine reuptake inhibitors (SNRIs, eg, venlafaxine extended release) remain first-line pharmacotherapy for generalized anxiety disorder, social anxiety disorder, and panic disorder. Meta-analyses suggest that SSRIs and SNRIs are associated with small to medium effect sizes compared with placebo (eg, generalized anxiety disorder: standardized mean difference [SMD], -0.55 [95% CI, -0.64 to -0.46]; social anxiety disorder: SMD, -0.67 [95% CI, -0.76 to -0.58]; panic disorder: SMD, -0.30 [95% CI, -0.37 to -0.23])."
+      },
+      "claims": [
+        {
+          "claimId": "ssri-snri-panic-effect-size",
+          "claimText": "SSRIs such as sertraline and SNRIs such as venlafaxine extended release are first-line pharmacotherapy for panic disorder, with small to medium effect sizes compared with placebo; for panic disorder the pooled SMD was -0.30.",
+          "claimTerms": [
+            "first-line pharmacotherapy",
+            "small to medium effect sizes",
+            "panic disorder: SMD, -0.30"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "cotw_20261116_panic_ms3",
+            "cotw_20261116_panic_res"
+          ]
+        }
+      ]
+    },
+    {
       "sourceId": "saini-2024-clozapine-catatonia",
       "verifiedAgainst": {
         "spanType": "abstract",
