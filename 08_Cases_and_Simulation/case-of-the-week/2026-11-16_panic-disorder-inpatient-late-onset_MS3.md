@@ -38,6 +38,8 @@ The next morning he tells you this is "maybe the fifteenth" episode in a year. T
 
 → *Teaching point:* Depression and anxiety disorders often occur together: half to two-thirds of adults with anxiety disorders also have major depressive disorder [3]. When they co-occur, illness tends to be more severe, more chronic, and associated with more suicidality [3]. Ask directly about suicidal thoughts again now that you know about the panic, and make sure the discharge plan treats both conditions.
 
+<!-- crisis-block -->
+
 **Q5. What are the first-line treatments for panic disorder?**
 
 → *Teaching point:* First-line treatments are cognitive behavioral therapy (CBT) and an SSRI (for example, sertraline) or an SNRI (for example, venlafaxine extended release) [1]. Explaining the diagnosis is itself a first step in treatment [1]. His sertraline therefore treats both conditions. Tell him that SSRIs take 2–4 weeks to work, that people with anxiety are often more sensitive to side effects, and that the team will "start low and go slow" [3]. Early jitteriness can occur and usually settles [2,4].

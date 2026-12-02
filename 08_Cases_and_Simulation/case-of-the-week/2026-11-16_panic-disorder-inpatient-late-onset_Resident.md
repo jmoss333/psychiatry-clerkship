@@ -42,6 +42,8 @@ She has never had psychiatric treatment. Medical history: COPD (albuterol inhale
 
 → *Teaching point:* Major depressive disorder is the most common comorbidity of anxiety disorders and is associated with higher severity, suicidality, disability and chronicity; it needs more intensive treatment and, in psychotherapy, cognitive behavioral therapy aimed at the depression rather than only the anxiety [1]. Complete a structured suicide risk assessment, including access to means, gather collateral from her daughter, and set the observation level. Address isolation: she has lost driving, church and family visits to avoidance.
 
+<!-- crisis-block -->
+
 **Q7. She lives in a rural area with a long wait for a therapist. How do you deliver the therapy?**
 
 → *Teaching point:* Cognitive behavioral therapy is efficacious for anxiety disorders in late life as well as in younger adults [2]. Format matters less than you might think: in a network meta-analysis of 74 trials, face-to-face individual, face-to-face group and guided self-help formats each outperformed treatment as usual for panic disorder and did not differ from each other in efficacy, while unguided self-help did not clearly outperform it; no comparison reached high confidence [6]. Options for her include guided self-help with a clinician checking in, individual telehealth sessions, or a group program. Exposure is central, including interoceptive exercises for fear of bodily sensations and real-life exposure such as driving [2]. Adapt interoceptive exercises to her COPD with her pulmonologist's input.
