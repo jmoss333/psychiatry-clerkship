@@ -623,7 +623,9 @@ async function completeSelfAssessment(page, suffix = '') {
 async function expectLocalSpokenDebrief(page, learnerLine) {
   await expect(page.getByRole('heading', { name: 'Your read, then the room’s' })).toBeVisible();
   const exchanges = page.locator('#exchange-review');
-  await exchanges.getByText('Review learner and patient exchanges (1)', { exact: true }).click();
+  const summary = exchanges.locator('summary');
+  await expect(summary).toHaveText('Review learner and patient exchanges (1)');
+  await summary.click();
   await expect(exchanges.locator('ol > li > p')).toHaveText([
     `Learner: ${learnerLine}`,
     `Patient: ${PATIENT_REPLY}`,
@@ -1288,6 +1290,7 @@ test('a supervisor can unlock Dana speech for the page while typed setup uses th
   await enterSpokenRoom(page);
   await learnerSays(page, LEARNER_LINE);
   await expect(page.locator('.msg.pt').filter({ hasText: PATIENT_REPLY })).toBeVisible();
+  await expect(page.locator('.audiostatus')).toContainText(/Listening/i);
   await page.getByRole('button', { name: 'End encounter' }).click();
   await completeSelfAssessment(page);
   await page.getByRole('button', { name: /show the debrief/i }).click();
