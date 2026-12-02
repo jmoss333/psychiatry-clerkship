@@ -33,6 +33,12 @@ test('the prior-seizure / DTs caveat is on the view', () => {
   assert.match(view, /prior withdrawal seizure or delirium tremens is a reason to treat proactively/);
 });
 
+test('the view routes delirium and unreliable reporting to the treating team', () => {
+  assert.match(view, /only when the patient can reliably report symptoms/);
+  assert.match(view, /delirious or cannot report symptoms reliably.*contact the treating team.*monitoring pathway/);
+  assert.doesNotMatch(view, /scheduled or front-loaded/);
+});
+
 test('the view points to the unit form and the withdrawal card, labelled for the CIWA-Ar', () => {
   assert.match(view, /approved CIWA-Ar form/);
   assert.match(view, /href:"\.\/withdrawal\.html"/);

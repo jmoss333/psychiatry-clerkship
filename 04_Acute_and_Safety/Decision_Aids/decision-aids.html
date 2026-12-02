@@ -381,7 +381,7 @@ function App(){
     );
     if(view==="ciwa") return e("div",{className:"card"},
       e("h2",null,"CIWA-Ar: score from your unit's form"),
-      e("div",{className:"cap"},"Symptom-triggered dosing keyed to the total score — less total benzodiazepine than fixed schedules. Valid only when the patient can report symptoms: not in delirium, where dosing is scheduled or front-loaded."),
+      e("div",{className:"cap"},"Use CIWA-Ar only when the patient can reliably report symptoms. If the patient is delirious or cannot report symptoms reliably, contact the treating team and use the unit’s monitoring pathway."),
       e("div",{className:"bands"},
         e("div",{className:"band s3"}, e("span",{className:"bk"},"Treat early"), e("span",null,"A prior withdrawal seizure or delirium tremens is a reason to treat proactively rather than wait for the score, whatever the CIWA-Ar total."))),
       e("div",{className:"note"},"This page does not give CIWA-Ar score cut-offs. The thresholds, doses and how often to reassess come from your unit's alcohol-withdrawal protocol and its approved CIWA-Ar form. ",
