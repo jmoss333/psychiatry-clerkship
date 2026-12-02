@@ -1,5 +1,6 @@
 """Pin the credential and artifact boundaries on read-only baseline collection."""
 
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -33,18 +34,39 @@ class RefreshBaselinesPins(unittest.TestCase):
             self.assertNotIn(forbidden, self.source)
         self.assertEqual(self.job["runs-on"], "ubuntu-latest")
 
-    def test_dispatch_checks_a_full_commit_before_checking_out(self):
+    def test_dispatch_builds_only_its_protected_main_commit(self):
         triggers = self.workflow.get("on", self.workflow.get(True))
-        self.assertEqual(set(triggers), {"workflow_dispatch"})
-        required = triggers["workflow_dispatch"]["inputs"]["head_sha"]["required"]
-        self.assertIs(required, True)
+        self.assertEqual(triggers, {"workflow_dispatch": None})
         self.assertEqual(
-            self.job["if"], "github.ref == format('refs/heads/{0}', github.event.repository.default_branch)"
+            self.job["if"], "github.ref == 'refs/heads/main' && github.ref_protected"
         )
-        self.assertIn("^[0-9a-f]{40}$", self.steps[0]["run"])
-        self.assertEqual(self.steps[0]["env"]["TARGET_SHA"], "${{ inputs.head_sha }}")
-        self.assertEqual(self.steps[1]["with"]["ref"], "${{ inputs.head_sha }}")
-        self.assertIs(self.steps[1]["with"]["persist-credentials"], False)
+        checkouts = [
+            step for step in self.steps if step.get("uses", "").startswith("actions/checkout@")
+        ]
+        self.assertEqual(checkouts, [self.steps[1]])
+        self.assertEqual(checkouts[0]["with"], {
+            "ref": "${{ github.sha }}",
+            "lfs": False,
+            "persist-credentials": False,
+        })
+
+    def test_guard_checks_the_exact_protected_branch_before_checkout(self):
+        for ref, protected, allowed in (
+            ("refs/heads/main", "true", True),
+            ("refs/heads/main", "false", False),
+            ("refs/heads/Main", "true", False),
+            ("refs/heads/feature", "true", False),
+            ("refs/tags/main", "true", False),
+        ):
+            with self.subTest(ref=ref, protected=protected):
+                result = subprocess.run(
+                    ["/bin/bash", "-e", "-c", self.steps[0]["run"]],
+                    env={"GITHUB_REF": ref, "GITHUB_REF_PROTECTED": protected},
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertEqual(result.returncode == 0, allowed, result.stdout + result.stderr)
 
     def test_only_pngs_leave_the_runner_in_a_sha_labeled_artifact(self):
         uploads = [step for step in self.steps if step.get("uses", "").startswith("actions/upload-artifact@")]
@@ -52,7 +74,7 @@ class RefreshBaselinesPins(unittest.TestCase):
         self.assertIs(uploads[0], self.steps[-1])
         config = uploads[0]["with"]
         self.assertEqual(config["path"], "tests/smoke/baseline/**/*.png")
-        self.assertEqual(config["name"], "visual-baselines-${{ inputs.head_sha }}")
+        self.assertEqual(config["name"], "visual-baselines-${{ github.sha }}")
         self.assertEqual(config["if-no-files-found"], "error")
 
     def test_every_action_is_pinned_to_an_approved_sha(self):

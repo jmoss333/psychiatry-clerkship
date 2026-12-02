@@ -202,17 +202,11 @@ week pages and the smoke job went green, which is how the gap surfaced.
 row covers, and give its `settle()` an assertion that the machinery actually ran — otherwise a
 regression is silently re-baselined as the new normal on the next refresh.
 
-Baselines are Ubuntu/Chromium artifacts. Use **Collect visual baselines** after publishing and
-reviewing the branch.
+Baselines are Ubuntu/Chromium artifacts. Use **Collect visual baselines** from protected
+`main` to capture the commit selected by the dispatch. Confirm that the run's commit SHA
+matches the `visual-baselines-<sha>` artifact before reviewing its PNGs.
 
-1. In GitHub Actions, dispatch the workflow from the default branch and enter the full PR head SHA.
-2. Verify the run's workflow ref and input SHA, then confirm the PR is still at that head.
-3. Download the matching artifact. Open the expected PNGs for visual review and compare their
-   names and dimensions with the existing baseline inventory before copying them. The artifact
-   comes from a runner that executes PR code, so treat everything in it as untrusted input.
-4. Commit only the approved PNGs under `tests/smoke/baseline/` to the feature branch. Run the
-   usual branch guard and wait for the PR's own checks on the new commit. Use a commit message
-   that allows CI and both deploy previews to run.
-
-The visual project is expected to remain red while the new semantic baselines are absent. That
-handoff is separate from the functional projects, which must be green first.
+For an unmerged PR, use the Ubuntu/Chromium comparison images in the PR's smoke-test artifact.
+Review the actual and expected captures, and check the names and dimensions before committing
+any approved baseline PNGs under `tests/smoke/baseline/`. Run the usual PR checks on the
+updated commit.
