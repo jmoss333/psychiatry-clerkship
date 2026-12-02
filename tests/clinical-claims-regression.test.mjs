@@ -46,7 +46,8 @@ assert.ok(SHIPPED.length > 100 && ALL.length > 5000, `shipped universe looks emp
 const hits = (re, also) => ALL.filter(u => re.test(u.text) && (!also || also(u))).map(u => `${u.file} ${u.where}: ${u.text.slice(0, 160)}`);
 const none = (re, msg, also) => { const h = hits(re, also); assert.equal(h.length, 0, `${msg}\n  ${h.join('\n  ')}`); };
 const sentences = t => t.split(/(?<=[.;!?])\s+/);
-const QB = JSON.parse(read('question_bank.json')).items.filter(i => i.retired !== true);
+const AUTHORED_QUESTIONS = JSON.parse(read('question_bank.json')).items;
+const QB = AUTHORED_QUESTIONS.filter(i => i.retired !== true);
 
 // ---------- Group A: factual errors -------------------------------------------------------------
 test('A1 no question keys lethal-means COUNSELLING as the intervention with the strongest evidence for fewer suicide deaths', () => {
@@ -116,8 +117,9 @@ test('B2 no question bank item teaches lithium as having the "strongest anti-sui
 test('J1 the questions test prompt thiamine, with immediate treatment for hypoglycemia', () => {
   const bad = QB.filter(i => /thiamine/i.test(JSON.stringify(i.options)) && /must occur before the glucose|most important step before administering the glucose/i.test(i.stem)).map(i => i.id);
   assert.deepEqual(bad, [], 'ASAM 2020 allows either order or both together');
+  // These assertions check the authored wording even if faculty retire either item.
   for (const id of ['qb_sud_002', 'qb_sud_003']) {
-    const item = QB.find(i => i.id === id);
+    const item = AUTHORED_QUESTIONS.find(i => i.id === id);
     assert.ok(item, id);
     assert.match(item.options.find(o => o.c).t, /thiamine promptly/);
     assert.match(item.pearl, /If glucose is urgently needed, give it immediately/);
