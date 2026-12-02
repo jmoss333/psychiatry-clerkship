@@ -620,6 +620,17 @@ async function completeSelfAssessment(page, suffix = '') {
   await page.getByLabel(/one-line problem representation/i).fill(`A fictional formulation ${suffix}`.trim());
 }
 
+async function expectLocalSpokenDebrief(page, learnerLine) {
+  await expect(page.getByRole('heading', { name: 'Your read, then the room’s' })).toBeVisible();
+  const exchanges = page.locator('#exchange-review');
+  await exchanges.getByText('Review learner and patient exchanges (1)', { exact: true }).click();
+  await expect(exchanges.locator('ol > li > p')).toHaveText([
+    `Learner: ${learnerLine}`,
+    `Patient: ${PATIENT_REPLY}`,
+  ]);
+  expect((await log(page)).fetches.filter(({ body }) => body?.mode === 'evaluate')).toHaveLength(0);
+}
+
 async function beginTyped(page) {
   await supportedButton(page).click();
   await expect(page.locator('.msg.pt').filter({ hasText: OPENING })).toBeVisible();
@@ -831,7 +842,7 @@ test('a spoken encounter: the opening is spoken from a Director brief, learner s
   expect(everything).not.toContain(PATIENT_REPLY);
   expect(Object.keys(stored.local).every((key) => key.startsWith('cw_'))).toBe(true);
 
-  // Ending hangs the call up exactly once, then the debrief evaluates the recorded turns.
+  // Ending hangs the call up exactly once. The learner reviews the recorded exchange locally.
   await page.getByRole('button', { name: 'End encounter' }).click();
   await expect(page.getByLabel(/most afraid/i)).toBeFocused();
   captured = await log(page);
@@ -842,12 +853,8 @@ test('a spoken encounter: the opening is spoken from a Director brief, learner s
   expect(captured.events).toContain('pc:close');
   await completeSelfAssessment(page);
   await page.getByRole('button', { name: /show the debrief/i }).click();
-  await expect(page.getByText('Your read, then the room’s')).toBeVisible();
-  captured = await log(page);
-  const evaluation = captured.fetches.find(({ body }) => body?.mode === 'evaluate');
-  expect(evaluation.body.encounterId).toBe(start.body.encounterId);
-  expect(evaluation.body.turns).toEqual([{ me: LEARNER_LINE, pt: PATIENT_REPLY }]);
-  expect(realtimeCalls(captured, 'end')).toHaveLength(1);
+  await expectLocalSpokenDebrief(page, LEARNER_LINE);
+  expect(realtimeCalls(await log(page), 'end')).toHaveLength(1);
 });
 
 test('sustained learner speech takes the floor in order — cancel, clear, truncate — and the cut reply is recorded as uncertain, never as heard text', async ({ page }) => {
@@ -881,15 +888,12 @@ test('sustained learner speech takes the floor in order — cancel, clear, trunc
   expect(turn.body.items.map(({ text }) => text)).toEqual(['Sorry — what keeps you going?']);
   expect(turn.body.lastPatient).toEqual({ itemId: expect.stringMatching(/^item_/), status: 'interrupted' });
 
-  // The debrief carries the marker for the cut reply, not the words the learner may not have heard.
+  // The exchange review shows the completed reply. The interruption is marked in the room above.
   await page.evaluate(() => window.__rtFake.finishPatientAudio());
   await page.getByRole('button', { name: 'End encounter' }).click();
   await completeSelfAssessment(page);
   await page.getByRole('button', { name: /show the debrief/i }).click();
-  captured = await log(page);
-  const evaluation = captured.fetches.find(({ body }) => body?.mode === 'evaluate');
-  expect(evaluation.body.turns).toEqual([{ me: 'Sorry — what keeps you going?', pt: PATIENT_REPLY }]);
-  expect(JSON.stringify(evaluation.body.turns)).not.toContain(OPENING);
+  await expectLocalSpokenDebrief(page, 'Sorry — what keeps you going?');
 });
 
 test('Stop marks the reply uncertain and Say that again repeats it in full from a repeat brief; the repeat replaces the marker', async ({ page }) => {
@@ -926,9 +930,7 @@ test('Stop marks the reply uncertain and Say that again repeats it in full from 
   await page.getByRole('button', { name: 'End encounter' }).click();
   await completeSelfAssessment(page);
   await page.getByRole('button', { name: /show the debrief/i }).click();
-  captured = await log(page);
-  const evaluation = captured.fetches.find(({ body }) => body?.mode === 'evaluate');
-  expect(evaluation.body.turns).toEqual([{ me: LEARNER_LINE, pt: PATIENT_REPLY }]);
+  await expectLocalSpokenDebrief(page, LEARNER_LINE);
 });
 
 test('a short backchannel while the patient speaks never cancels the reply or posts a turn', async ({ page }) => {
@@ -969,8 +971,7 @@ test('blocked autoplay is surfaced as sound off; a reply that never played is ma
   await page.getByRole('button', { name: 'End encounter' }).click();
   await completeSelfAssessment(page);
   await page.getByRole('button', { name: /show the debrief/i }).click();
-  const evaluation = (await log(page)).fetches.find(({ body }) => body?.mode === 'evaluate');
-  expect(evaluation.body.turns).toEqual([{ me: LEARNER_LINE, pt: PATIENT_REPLY }]);
+  await expectLocalSpokenDebrief(page, LEARNER_LINE);
 });
 
 test('typing inside the spoken room is a learner turn, and a possible real-patient detail is held before it leaves the browser', async ({ page }) => {
@@ -1069,7 +1070,7 @@ test('a dropped connection offers reconnect and offline typing with the existing
   expect(realtimeCalls(captured, 'end')).toHaveLength(2);
   await composer.fill('Thank you for telling me.');
   await page.getByRole('button', { name: 'Say it' }).click();
-  await expect(page.getByText('Offline simulation', { exact: true })).toBeVisible();
+  await expect(page.locator('.roomtools').getByText('Offline simulation', { exact: true })).toBeVisible();
   await expect(page.locator('.msg.pt')).toHaveCount(3);
   await expect(page.locator('.msg.pt').filter({ hasText: PATIENT_REPLY })).toHaveCount(1);
   captured = await log(page);
@@ -1274,7 +1275,7 @@ test('the speakers choice reaches the proxy as far-field audio setup', async ({ 
   expect((await storageSnapshot(page)).local.cw_sp_audio_setup_v1).toBe('speakers');
 });
 
-test('a supervisor can unlock Dana speech for the page while typed setup and feedback use the learner passcode', async ({ page }) => {
+test('a supervisor can unlock Dana speech for the page while typed setup uses the learner passcode and the debrief stays local', async ({ page }) => {
   await openRoom(page, { consented: true, pilotCode: PILOT_CODE });
   await expect(supportedButton(page)).toBeDisabled();
   await page.getByRole('button', { name: /setup/i }).click();
@@ -1290,7 +1291,7 @@ test('a supervisor can unlock Dana speech for the page while typed setup and fee
   await page.getByRole('button', { name: 'End encounter' }).click();
   await completeSelfAssessment(page);
   await page.getByRole('button', { name: /show the debrief/i }).click();
-  await expect(page.getByText('Your read, then the room’s')).toBeVisible();
+  await expectLocalSpokenDebrief(page, LEARNER_LINE);
 
   const captured = await log(page);
   for (const op of [null, 'start', 'turn', 'end']) {
@@ -1301,7 +1302,6 @@ test('a supervisor can unlock Dana speech for the page while typed setup and fee
   }
   const typedRequests = captured.fetches.filter(({ url }) => url === '/api/sp');
   expect(typedRequests.some(({ method }) => method === 'GET')).toBe(true);
-  expect(typedRequests.some(({ body }) => body?.mode === 'evaluate')).toBe(true);
   for (const { headers } of typedRequests) expect(headers['x-student-key']).toBe('student-test-key');
   for (const { url, body } of captured.fetches) {
     expect(url).not.toContain(PILOT_CODE);
