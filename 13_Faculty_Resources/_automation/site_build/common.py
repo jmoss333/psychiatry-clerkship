@@ -107,7 +107,9 @@ def tok(text):
 # Groups that were present on the MS3 build.
 _GROUPS_MS3 = [
     ["bpd", "borderline", "borderline personality", "emotionally unstable", "eupd"],
-    ["anxiety", "panic", "panic attack", "generalized anxiety", "gad", "worry"],
+    # Keep broad anxiety searches from being dominated by panic case transcripts.
+    ["anxiety", "generalized anxiety", "gad", "worry"],
+    ["panic", "panic attack"],
     ["depression", "depressed", "mdd", "major depressive", "low mood", "hopeless"],
     ["bipolar", "manic", "mania", "bipolar disorder", "mood stabilizer"],
     ["ptsd", "trauma", "post traumatic", "complex trauma", "cptsd"],

@@ -1186,6 +1186,99 @@
       "lastReviewed": "2026-08-08"
     }
   },
+  "t_gad.md": {
+    "read": 5,
+    "tldr": "In adults, GAD involves at least 6 months of hard-to-control worry, at least 3 of 6 symptoms, and clinically significant distress or impairment. Discuss CBT and medication as initial options.",
+    "points": [
+      "Offer routine screening to adults ages 19–64 without a diagnosed mental health disorder or recognized anxiety symptoms, including during pregnancy and postpartum. Evidence is insufficient for routine screening at age 65 or older. Assess patients who present with symptoms.",
+      "A GAD-7 score of 10 or more can prompt or inform a diagnostic interview.",
+      "Ask what the fear is about: many things (GAD), recurrent unexpected attacks (panic), scrutiny (social anxiety), one object or situation (specific phobia), or two or more kinds of situations where escape or help may be difficult (agoraphobia).",
+      "For GAD, discuss continuing an effective medication for at least a year and review it regularly. If stopping, agree on an individualized taper and follow-up."
+    ],
+    "cant": "Don't start a standing benzodiazepine as first-line treatment for GAD: it works quickly but is poorly tolerated and dependence-forming.",
+    "ruleOut": [
+      "Hyperthyroidism",
+      "Cardiopulmonary causes (arrhythmia, PE)",
+      "Caffeine or stimulant use",
+      "Alcohol or sedative withdrawal",
+      "Akathisia",
+      "Major depression"
+    ],
+    "firstMove": "Assess distress and impairment, mood, and possible medical, substance, or medication causes. Discuss CBT and medication as initial options and choose a plan based on severity, preference, access and prior response.",
+    "quiz": {
+      "q": "A 34-year-old with confirmed GAD prefers to start medication. What is a usual first choice?",
+      "o": [
+        {
+          "t": "A scheduled benzodiazepine"
+        },
+        {
+          "t": "An SSRI",
+          "c": true
+        },
+        {
+          "t": "Low-dose quetiapine"
+        },
+        {
+          "t": "A PRN beta-blocker"
+        }
+      ],
+      "why": "An SSRI is a usual first choice when medication is preferred, with an SNRI as an alternative. Discuss CBT and medication as initial options. Beta-blockers are not first-line treatment for GAD."
+    },
+    "cta": {
+      "label": "Open the Screeners (PHQ-9 / GAD-7)",
+      "href": "?tool=screeners.html"
+    },
+    "workflowStages": [
+      "diagnosis",
+      "treatment",
+      "communication",
+      "exam"
+    ],
+    "workflowModes": [
+      "5min",
+      "shelf"
+    ],
+    "relatedTools": [
+      "screeners.html"
+    ],
+    "clinicalWorkflow": {
+      "ask": "Ask what the worry is about, how long it has lasted, whether it can be controlled, which of the six symptoms are present, and how it affects functioning.",
+      "safety": "Ask about depression, suicidal thoughts, alcohol, cannabis, sedatives and benzodiazepine use. Reassess activation, clinical worsening, and suicidal thoughts or behavior after starting an antidepressant and after dose changes, with closer monitoring for adults under 25.",
+      "say": "Many people with this much worry get real relief; we can start with therapy, a medicine, or both.",
+      "exam": "Adult GAD: at least 6 months, 3 of 6 symptoms, and clinically significant distress or impairment. Discuss CBT and medication as initial options. Social anxiety: individual CBT first. Specific phobia: exposure.",
+      "actions": [
+        {
+          "label": "Open screeners",
+          "href": "?tool=screeners.html"
+        }
+      ]
+    },
+    "shelfBlueprint": [
+      "anxiety"
+    ],
+    "epa": [
+      "EPA1",
+      "EPA2"
+    ],
+    "safetyLevel": "moderate",
+    "evidenceIds": [
+      "kessler-2005-ncsr-lifetime-prevalence",
+      "dsm-5-tr",
+      "uspstf-2023-anxiety-screening-adults",
+      "kroenke-2010-phq-gad-review",
+      "spitzer-2006-gad7",
+      "slee-2019-gad-pharmacotherapy-nma",
+      "carl-2020-gad-psychotherapy-medication",
+      "stone-2009-antidepressant-suicidality-age",
+      "brunner-2025-benzodiazepine-taper",
+      "batelaan-2017-antidepressant-discontinuation-anxiety",
+      "mayo-wilson-2014-social-anxiety-nma",
+      "wolitzky-taylor-2008-specific-phobia"
+    ],
+    "facultyReview": {
+      "status": "pending"
+    }
+  },
   "t_sud.md": {
     "read": 4,
     "hy": true,
