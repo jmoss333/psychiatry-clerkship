@@ -1092,13 +1092,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Brown et al. · 1972 · The British Journal of Psychiatry",
-     "sourceId": "brown-1972-expressed-emotion",
+     "t": "Bohus et al. · 2021 · Lancet",
+     "sourceId": "bohus-lancet-2021",
      "key": "A"
     },
     {
-     "t": "Linehan et al. · 2006 · Arch Gen Psychiatry",
-     "sourceId": "linehan-2006-dbt-vs-experts",
+     "t": "Huggett et al. · 2024 · Clin Psychol Rev",
+     "sourceId": "huggett-2024",
      "key": "B"
     },
     {
@@ -1132,24 +1132,24 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Brodsky et al. · 2025 · Am J Psychiatry",
-     "sourceId": "brodsky-2025",
+     "t": "National Institute for Health and Care Excellence · 2015",
+     "sourceId": "nice-violence-aggression-ng10",
      "key": "A"
-    },
-    {
-     "t": "Strawn et al. · 2007 · The American Journal of Psychiatry",
-     "sourceId": "strawn-2007-neuroleptic-malignant-syndrome",
-     "key": "B"
     },
     {
      "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
      "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
-     "key": "C"
+     "key": "B"
     },
     {
      "t": "Wesseloo et al. · 2016 · The American Journal of Psychiatry",
      "c": true,
      "sourceId": "wesseloo-2016-postpartum-relapse",
+     "key": "C"
+    },
+    {
+     "t": "Williams et al. · 2022 · Cochrane Database Syst Rev",
+     "sourceId": "williams-2022-cochrane-ptsd-pharmacotherapy",
      "key": "D"
     }
    ],

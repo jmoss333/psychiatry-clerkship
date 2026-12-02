@@ -1,6 +1,6 @@
 {
   "_note": "Resolved citation metadata, written by bin/refresh_citation_attribution_cache.py and read by bin/check_citation_attribution.py, which never touches the network. Keyed by lowercased DOI and by PMID. status 'not-found' is a verdict (the service answered and there is no such paper) and FAILS the gate; an identifier absent from this file also fails, because a gate that skips what it cannot resolve rebuilds the hole PR #672 walked through. Refresh is a deliberate human act, never a CI step.",
-  "refreshedAt": "2026-11-26",
+  "refreshedAt": "2026-11-30",
   "dois": {
     "10.1001/archinte.166.10.1092": {
       "title": "A Brief Measure for Assessing Generalized Anxiety Disorder",
@@ -1718,6 +1718,24 @@
       "resolvedAt": "2026-09-27",
       "pmid": "31420089"
     },
+    "10.1016/j.chc.2018.07.007": {
+      "title": "Electroconvulsive Therapy for Catatonia in Children and Adolescents",
+      "container": "Child and Adolescent Psychiatric Clinics of North America",
+      "containerAlt": [
+        "Child Adolesc Psychiatr Clin N Am",
+        "Child and Adolescent Psychiatric Clinics of North America",
+        "Child and adolescent psychiatric clinics of North America"
+      ],
+      "year": 2019,
+      "authors": [
+        "Dhossche",
+        "Withane"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-11-30",
+      "pmid": "30389071"
+    },
     "10.1016/j.chc.2019.08.010": {
       "title": "First Episode Psychosis Medical Workup",
       "container": "Child and Adolescent Psychiatric Clinics of North America",
@@ -2045,6 +2063,24 @@
       "resolvedAt": "2026-09-27",
       "pmid": "39837259"
     },
+    "10.1016/j.jaclp.2022.07.003": {
+      "title": "Electroconvulsive Therapy-Resistant Catatonia: Case Report and Literature Review",
+      "container": "Journal of the Academy of Consultation-Liaison Psychiatry",
+      "containerAlt": [
+        "J Acad Consult Liaison Psychiatry",
+        "Journal of the Academy of Consultation-Liaison Psychiatry"
+      ],
+      "year": 2022,
+      "authors": [
+        "Hasoglu",
+        "Francis",
+        "Mormando"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-11-30",
+      "pmid": "35842127"
+    },
     "10.1016/j.jaclp.2024.10.004": {
       "title": "Zolpidem for the Management of Catatonia: A Systematic Review",
       "container": "Journal of the Academy of Consultation-Liaison Psychiatry",
@@ -2062,6 +2098,40 @@
       "status": "resolved",
       "resolvedAt": "2026-09-27",
       "pmid": "39522949"
+    },
+    "10.1016/j.jaclp.2025.05.001": {
+      "title": "Catatonia: American Psychiatric Association Resource Document",
+      "container": "Journal of the Academy of Consultation-Liaison Psychiatry",
+      "containerAlt": [
+        "J Acad Consult Liaison Psychiatry",
+        "Journal of the Academy of Consultation-Liaison Psychiatry"
+      ],
+      "year": 2025,
+      "authors": [
+        "Wilson",
+        "Oldham",
+        "Francis",
+        "Perkey",
+        "Kramer",
+        "Jiang",
+        "Yoon",
+        "Beach",
+        "Fricchione",
+        "Gunther",
+        "Ha",
+        "Luccarelli",
+        "Rosen",
+        "Hamlin",
+        "Dragonetti",
+        "Gerstenblith",
+        "Stewart",
+        "Sole",
+        "Bourgeois"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-11-30",
+      "pmid": "40368005"
     },
     "10.1016/j.jad.2021.12.134": {
       "title": "Augmentation strategies for treatment resistant major depression: A systematic review and network meta-analysis",
@@ -2263,6 +2333,32 @@
       "status": "resolved",
       "resolvedAt": "2026-09-27",
       "pmid": "38924903"
+    },
+    "10.1016/j.schres.2022.09.021": {
+      "title": "Clozapine as a treatment for catatonia: A systematic review",
+      "container": "Schizophrenia Research",
+      "containerAlt": [
+        "Schizophr Res",
+        "Schizophrenia Research",
+        "Schizophrenia research"
+      ],
+      "year": 2024,
+      "authors": [
+        "Saini",
+        "Begum",
+        "Matti",
+        "Ghanem",
+        "Fripp",
+        "Pollak",
+        "Zandi",
+        "David",
+        "Lewis",
+        "Rogers"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-11-30",
+      "pmid": "36117082"
     },
     "10.1016/s0140-6736(11)60873-8": {
       "title": "Comparative efficacy and acceptability of antimanic drugs in acute mania: a multiple-treatments meta-analysis",

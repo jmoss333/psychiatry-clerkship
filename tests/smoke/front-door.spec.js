@@ -3684,19 +3684,29 @@ test.describe('Interactive readings', () => {
       [['wish'], 'I’ll give Sam some privacy. About what time is their sister calling?'],
       [['time'], 'I’ve got the time. Does Sam want me there for the call, or would they rather I stop by afterward?'],
       [['owner'], 'Maya has the check-in. What did Sam say would help them around the call?'],
-      [['wish', 'time'], 'Around seven, and Sam would like privacy. Who’s agreed to check in with them afterward?'],
+      [['wish', 'time'], 'Around seven, and Sam would like privacy. Who’s agreed to check in with them afterward?', 'SAM-07.mp3'],
       [['wish', 'owner'], 'Maya’s checking in afterward. When is Sam expecting their sister to call?'],
       [['time', 'owner'], 'I’ve got the time, and Maya has the check-in. Does Sam want company during the call, or would they rather talk afterward?'],
-      [['wish', 'time', 'owner'], readback],
+      [['wish', 'time', 'owner'], readback, 'SAM-08.mp3'],
     ];
-    for (const [selected, reply] of cases) {
+    const audio = activity.locator('#ns-recording audio');
+    for (const [selected, reply, clip] of cases) {
       for (const key of selected) await pick(key).click();
       await expectCard(selected);
+      await expect(audio).toHaveCount(0);
       await send.click();
       await expect(question).toBeVisible();
       await expect(question).toContainText(reply);
+      if (clip) {
+        await expect(audio).toHaveAttribute('src', 'audio/sam-evening-signout/' + clip);
+        await expect(audio).toBeVisible();
+        await expect(audio).toHaveJSProperty('paused', true);
+      } else {
+        await expect(audio).toHaveCount(0);
+      }
       await expectCard(selected);
       await reset.click();
+      await expect(audio).toHaveCount(0);
       await expectCard([]);
       await expect(activity.locator('[aria-pressed=true]')).toHaveCount(0);
       await expect(question).toBeEmpty();
@@ -4333,6 +4343,8 @@ test.describe('Interactive readings', () => {
       await expect(activity.locator('.vp-handoff[open]')).toHaveCount(0);
       await expect(panel.locator('blockquote')).toBeVisible();
       await expect(panel.locator('blockquote')).toContainText(reply);
+      const cues = activity.locator('audio[data-ag-clip]');
+      await expect(cues).toHaveCount(place === 'calming' ? 2 : 0);
       const handoff = panel.locator('.vp-handoff');
       await toggleWithKeyboard(handoff);
       await expect(handoff.locator('p')).toBeVisible();
@@ -4352,6 +4364,10 @@ test.describe('Interactive readings', () => {
       ]) {
         const decision = offer.locator('#' + replyId);
         await toggleWithKeyboard(decision);
+        const cue = replyId === 'vp-prn-yes' ? 'AG-09' : 'AG-12';
+        const oppositeCue = replyId === 'vp-prn-yes' ? 'AG-12' : 'AG-09';
+        await expect(decision.locator('audio')).toHaveAttribute('src', 'audio/jules-agitation/' + cue + '.mp3');
+        await expect(activity.locator('audio[data-ag-clip="' + oppositeCue + '"]')).toHaveCount(0);
         await expect(offer.locator('[name="vp-prn-reply"][open]')).toHaveCount(1);
         const report = decision.locator('.vp-handoff');
         await expect(report).toHaveJSProperty('open', false);
@@ -4872,6 +4888,9 @@ test.describe('Clinical field guide', () => {
     const reply = card.locator('[data-reply-text]');
     const sample = card.locator('[data-note-copy]');
     const worked = card.locator('[data-note]');
+    const clip = cue => card.locator('audio[data-ren-clip="' + cue + '"]');
+    await expect(clip('REN-01')).toBeVisible();
+    await expect(clip('REN-16')).toHaveCount(0);
     const cases = [
       { quote: 'Nobody ever asked', coach: ['Ask the question Ren was missing', 'You heard the discharge preference', 'Check where Ren wants to go next'], handoff: 'previous visits focused on the voices' },
       { quote: 'tell them I said yes', coach: ['Answer the concern about today’s rounds', 'Check the words you will carry into rounds', 'Check your understanding first'], handoff: 'clear on rounds that they have not agreed' },
@@ -4888,12 +4907,17 @@ test.describe('Clinical field guide', () => {
       await expect(reply).toBeEmpty();
       await card.locator('[data-reveal]').press('Enter');
       for (const current of cases) {
+        const correction = current === cases[1];
         await expect(reply).toContainText(current.quote);
+        await expect(clip('REN-05')).toHaveCount(correction ? 1 : 0);
+        await expect(clip('REN-16')).toHaveCount(0);
         await expect(card.locator('[data-coach]')).toBeHidden();
         await expect(worked).toBeHidden();
         for (const [i, move] of ['evoke','repair','plan'].entries()) {
           await card.locator('[data-move="' + move + '"]').click();
           await expect(card.locator('[data-coach] h6')).toHaveText(current.coach[i]);
+          await expect(clip('REN-09')).toHaveCount(move === 'repair' ? 1 : 0);
+          await expect(clip('REN-16')).toHaveCount(correction && move === 'repair' ? 1 : 0);
           await expect(sample).toBeEmpty();
           await worked.locator('summary').press('Enter');
           await expect(sample).toBeVisible();
@@ -6976,6 +7000,24 @@ test('Today announces the newest Case of the Week only in the week it ships, as 
   await expectHealthy(page);
 });
 
+test('Nov 23 case keeps rendered learner guidance aligned and faculty notes private', async ({ page }, testInfo) => {
+  const resident = isResidentProject(testInfo.project.name);
+  const slug = `cotw_20261123_bpd_${resident ? 'res' : 'ms3'}.md`;
+  await seedApp(page, testInfo);
+  for (const viewport of [PHONE, DESKTOP]) {
+    await page.setViewportSize(viewport);
+    await page.goto(`/?page=${slug}`);
+    await expect(page.locator('.fd-article__h1')).toBeVisible();
+    const body = page.locator('.fd-article__body');
+    await expect(body).toContainText('no statistically significant sex difference');
+    await expect(body).toContainText('what evidence would change your working formulation');
+    await expect(body).not.toContainText(/facilitator notes|not for learner distribution|assess trauma first|men carry this pattern as often as women|is not bipolar disorder/i);
+    if (resident) {
+      await expect(body).toContainText('Decreased need for sleep can support hypomania but is not required.');
+    }
+  }
+});
+
 test('One Thing First D2: the Today shortcuts are unchanged with a primary present', async ({ page }, testInfo) => {
   await seedApp(page, testInfo, { storage: { cw_srs_v1: OTF.srs } });
   await page.goto('/');
@@ -8338,8 +8380,8 @@ test.describe('Essentials Phase 2', () => {
     await page.reload();
     await expect(filterField(page)).toHaveValue('');
     await expect(libraryStatus(page)).toHaveText(`Showing all ${audience(info).libraryCount} pages.`);
-    // Opening the reading above recorded cw_last (an existing store) and the page's text
-    // fingerprint in cw_page_seen_v1 (fd_page_changed.js, keyed by ref); nothing else changed,
+    // Opening the reading above recorded cw_last (an existing store) and the page's content-updated
+    // marker and open day in cw_page_seen_v1 (fd_page_changed.js, keyed by ref); nothing else changed,
     // and no stored value ever carried the query.
     const after = await page.evaluate(shellMemory);
     // (The ref itself may contain the query's word, e.g. t_mood.md; the store holds only refs.)
