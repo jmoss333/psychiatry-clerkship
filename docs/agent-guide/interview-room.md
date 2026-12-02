@@ -21,3 +21,15 @@ Every rule below is tagged with what enforces it: `[gate: …]` names the check 
   live proof, a summary on the rotation issue). **The owner runs it on the Mac**; dry run by
   default, `--apply` to change anything. It never touches the learner passcode (decision
   `passcode-fixed`) and never prints a credential; an agent must not run `--apply` unasked.
+
+### Practice routes (tutor, family room, faculty view) live beside the Interview Room, not inside it — [judgment]
+- The trainee Practice routes are designed in
+  `docs/superpowers/specs/2026-12-01-trainee-practice-build-spec.md` and governed by the
+  `practice-*` decisions in `decisions.json` (2026-12-01). Their code goes in one folder,
+  `sp-proxy/netlify/functions/_shared/practice/`, plus thin route functions on the same proxy
+  site (decision `practice-lives-in-library`). They sign in with personal practice codes, not
+  the shared learner passcode (`practice-trainee-codes`); that passcode and every Interview Room
+  route, pin, cap and consent stay exactly as they are (`practice-new-pins-only`). Practice
+  transcripts are stored only on the trainee's per-session opt-in and the Interview Room stays
+  content-free (`practice-transcripts-opt-in`). Every Practice route is off by default behind its
+  own `PRACTICE_*_ENABLED` flag, honoured only in production; turning one on is the owner's call.
