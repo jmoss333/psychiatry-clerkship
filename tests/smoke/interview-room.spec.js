@@ -1023,7 +1023,7 @@ test('the turn cap closes the room with the final reply visible and one route ou
   expect(realtimeCalls(await log(page), 'end')).toHaveLength(1);
 });
 
-test('a dropped connection offers Reconnect and Continue typing; continuing keeps the encounter and its turns', async ({ page }) => {
+test('a dropped connection offers reconnect and offline typing with the existing conversation', async ({ page }) => {
   await openRoom(page, { consented: true });
   await enterSpokenRoom(page);
   await learnerSays(page, LEARNER_LINE);
@@ -1069,12 +1069,11 @@ test('a dropped connection offers Reconnect and Continue typing; continuing keep
   expect(realtimeCalls(captured, 'end')).toHaveLength(2);
   await composer.fill('Thank you for telling me.');
   await page.getByRole('button', { name: 'Say it' }).click();
-  await expect(page.locator('.msg.pt').filter({ hasText: PATIENT_REPLY })).toHaveCount(2);
+  await expect(page.getByText('Offline simulation', { exact: true })).toBeVisible();
+  await expect(page.locator('.msg.pt')).toHaveCount(3);
+  await expect(page.locator('.msg.pt').filter({ hasText: PATIENT_REPLY })).toHaveCount(1);
   captured = await log(page);
-  const converse = captured.fetches.find(({ body }) => body?.mode === 'converse');
-  expect(converse.body.encounterId).toBe(startBody.encounterId);
-  expect(converse.body.turns).toEqual([{ me: LEARNER_LINE, pt: PATIENT_REPLY }]);
-  expect(converse.body.turnId).toBe(2);
+  expect(captured.fetches.filter(({ body }) => body?.mode === 'converse')).toHaveLength(0);
   expect(realtimeCalls(captured, 'start')).toHaveLength(2);
 });
 
