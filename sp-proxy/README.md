@@ -331,6 +331,9 @@ source, screenshots, tickets, browser settings, test fixtures, logs, or the rele
 | `SP_REALTIME_STARTS_PER_DAY` | Spoken-session starts per UTC day (default 40) |
 | `SP_REALTIME_STARTS_PER_HALF_HOUR` | Spoken-session starts per rolling half hour (default 8) |
 | `PRACTICE_CODE_PEPPER` | Server-only secret (32+ characters) that keys the hash of each personal practice code; the roster script needs the same value. Practice routes only (decision `practice-trainee-codes`) |
+| `PRACTICE_TRANSCRIPTS_ENABLED` | Kill switch for the Practice faculty view; honoured only in production, `false` by default (decision `practice-transcripts-opt-in`) |
+| `PRACTICE_FACULTY_KEY` | Faculty-only credential (24+ characters) for `/api/practice/faculty` and `practice/faculty.html`; must differ from every learner and operations credential |
+| `PRACTICE_TRANSCRIPT_KEY` | 32 random bytes, base64; encrypts shared Practice transcripts at rest. Rotating it makes older shared transcripts unreadable, which is a deletion |
 
 ## Retention and deletion
 
