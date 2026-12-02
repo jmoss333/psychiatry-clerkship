@@ -39,6 +39,31 @@ test('A1: a record holds only pseudonym, keyed hash, block, role, revoked, issue
   assert.ok(validateRecord({ ...record, pseudonym: 'jdoe' }).length > 0);
 });
 
+test('A3: a failed registration never leaves a live code that revoke cannot reach', async () => {
+  const { store } = createFakeBlobStore();
+  const dir = createTraineeDirectory({ store, pepper: PEPPER });
+  const first = issueCode({ pseudonym: 'B27-01', block: 'B27', pepper: PEPPER, randomBytes: fixedBytes(3) });
+  const second = issueCode({ pseudonym: 'B27-01', block: 'B27', pepper: PEPPER, randomBytes: fixedBytes(4) });
+  await dir.register(first.record);
+  await assert.rejects(dir.register(second.record), /already has a code/);
+  assert.equal(await dir.lookup(second.code), null, 'the rejected code does not authenticate');
+  assert.equal(await dir.revoke({ block: 'B27', pseudonym: 'B27-01' }), true);
+  assert.equal(await dir.lookup(first.code), null);
+  assert.equal(await dir.lookup(second.code), null);
+
+  // An orphan hash record (for example a write that landed while its pointer did not) is refused.
+  const orphan = issueCode({ pseudonym: 'B27-02', block: 'B27', pepper: PEPPER, randomBytes: fixedBytes(5) });
+  await store.set(`practice/trainee/by-hash/${orphan.record.codeHash}`, JSON.stringify(orphan.record), { onlyIfNew: true });
+  assert.equal(await dir.lookup(orphan.code), null, 'a code without its pseudonym pointer is not live');
+
+  // If the second write fails after the pointer is claimed, no code is live.
+  const failing = { ...store, set: async (key, value, opts) => (key.includes('/by-hash/') ? { modified: false } : store.set(key, value, opts)) };
+  const dir2 = createTraineeDirectory({ store: failing, pepper: PEPPER });
+  const third = issueCode({ pseudonym: 'B27-03', block: 'B27', pepper: PEPPER, randomBytes: fixedBytes(6) });
+  await assert.rejects(dir2.register(third.record));
+  assert.equal(await dir.lookup(third.code), null);
+});
+
 test('A1-A3: register, look up, revoke one code without touching the others', async () => {
   const { store, calls } = createFakeBlobStore();
   const dir = createTraineeDirectory({ store, pepper: PEPPER });

@@ -99,17 +99,22 @@ export function createTraineeDirectory({ store, pepper }) {
   requirePepper(pepper);
   if (!store) throw new Error('store is required');
 
+  // The pseudonym pointer is the commit record: it is claimed first, and lookup() accepts a
+  // code only when the pointer names that code's hash. A registration that fails part way can
+  // therefore never leave a code that authenticates but cannot be revoked.
   async function register(record) {
     const errors = validateRecord(record);
     if (errors.length) throw new Error(`invalid practice code record: ${errors.join('; ')}`);
-    const byHash = await store.set(hashKey(record.codeHash), JSON.stringify(record), { onlyIfNew: true });
-    if (!byHash?.modified) throw new Error('a record with this code already exists');
+    const existing = await store.getWithMetadata(hashKey(record.codeHash), READ);
+    if (existing?.data) throw new Error('a record with this code already exists');
     const byName = await store.set(
       pseudonymKey(record.block, record.pseudonym),
       JSON.stringify({ codeHash: record.codeHash }),
       { onlyIfNew: true },
     );
     if (!byName?.modified) throw new Error(`pseudonym ${record.pseudonym} already has a code in block ${record.block}`);
+    const byHash = await store.set(hashKey(record.codeHash), JSON.stringify(record), { onlyIfNew: true });
+    if (!byHash?.modified) throw new Error('a record with this code already exists');
     return record;
   }
 
@@ -124,6 +129,8 @@ export function createTraineeDirectory({ store, pepper }) {
     const b = Buffer.from(hash, 'hex');
     if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
     if (record.revoked) return null;
+    const pointer = await store.getWithMetadata(pseudonymKey(record.block, record.pseudonym), READ);
+    if (pointer?.data?.codeHash !== hash) return null; // not the committed code for this pseudonym
     return { pseudonym: record.pseudonym, block: record.block, role: record.role };
   }
 
