@@ -412,6 +412,10 @@ ALL_SOURCE_IDS |= {
 }
 # Primary study cited in Alex's prednisone timeline debrief.
 ALL_SOURCE_IDS.add("brown-2002-prednisone-mood")
+# CBT delivery formats, late-life panic pharmacotherapy and the JAMA anxiety review in the 2026-11-16 case.
+ALL_SOURCE_IDS |= {"papola-2023-cbt-formats-panic", "caldirola-2023-panic-older-adults", "szuhany-2022-anxiety-review"}
+# Clozapine-for-catatonia and ECT-resistant catatonia reviews in the 2026-11-30 resident case.
+ALL_SOURCE_IDS |= {"saini-2024-clozapine-catatonia", "hasoglu-2022-ect-resistant-catatonia"}
 # Clinic anxiety page (t_gad.md, 2026-11-26): GAD, social anxiety and phobias.
 GAD_CLINIC_PAGE_2026_11_IDS = {
     "kessler-2005-ncsr-lifetime-prevalence", "uspstf-2023-anxiety-screening-adults",

@@ -532,7 +532,7 @@ const REAL_PAIRINGS = readJson('../pairings.json');
 const REAL_SHIPPED = readJson('../13_Faculty_Resources/_automation/site_build/shipped_pages.json');
 const REAL_IDX = F.fdBuildIndex(REAL_CUR, REAL_META, REAL_TOOLS, REAL_MAN);
 
-test('the canonical curriculum places 89 pages across five columns and Everything renders each once', () => {
+test('the canonical curriculum places 90 pages across five columns and Everything renders each once', () => {
   const expected = (REAL_CUR.libraryColumns || []).reduce((n, c) => n + c.refs.length, 0);
   // 83 = 81 + the two 2026-08-21 therapy-curriculum pages (therapy_on_the_unit.md,
   // therapy_reading_room.md). 84 = 83 + pharmacy.html (2026-09-30, Interactive tools).
@@ -663,8 +663,11 @@ print(json.dumps(out))
 // +2 full and +2 shipped on both sites (2026-10-27): maine_law.md and maine-law-navigator.html;
 // +1 full and +1 shipped on both sites (2026-10-27): family-meeting-sim.html.
 // +1 shipped per site (2026-11-09): the lithium CotW week (search-only, so full is unchanged).
+// +1 shipped per site (2026-11-23): the borderline personality disorder CotW week (search-only, so full is unchanged).
+// +1 shipped per site (2026-11-16): the panic CotW week (search-only, so full is unchanged).
+// +1 shipped per site (2026-11-30): the catatonia CotW week (search-only, so full is unchanged).
 // +1 full and +1 shipped on both sites (2026-11-26): t_gad.md.
-const SITES = { ms3: { kit: 31, full: 91, shipped: 117 }, res: { kit: 35, full: 96, shipped: 126 } };
+const SITES = { ms3: { kit: 31, full: 91, shipped: 120 }, res: { kit: 35, full: 96, shipped: 129 } };
 
 for (const site of ['ms3', 'res']) {
   const payload = projected[site];

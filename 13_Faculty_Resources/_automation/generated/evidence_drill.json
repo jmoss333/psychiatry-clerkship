@@ -1572,13 +1572,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Links et al. · 2025 · Am J Psychother",
-     "sourceId": "links-ross-2025",
+     "t": "Carl et al. · 2020 · Cogn Behav Ther",
+     "sourceId": "carl-2020-gad-psychotherapy-medication",
      "key": "A"
     },
     {
-     "t": "Schünemann et al. · 2025 · Clin Psychol Eur",
-     "sourceId": "schunemann-2025",
+     "t": "Nasreddine et al. · 2005 · Journal of the American Geriatrics Society",
+     "sourceId": "nasreddine-2005-moca",
      "key": "B"
     },
     {
@@ -1612,13 +1612,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Cipriani et al. · 2018 · Lancet",
-     "sourceId": "cipriani-2018-antidepressant-nma",
+     "t": "Hatcher et al. · 2011 · Br J Psychiatry",
+     "sourceId": "hatcher-2011-pst-self-harm",
      "key": "A"
     },
     {
-     "t": "Doupnik et al. · 2020 · JAMA Psychiatry",
-     "sourceId": "doupnik-2020-acute-care-suicide-prevention",
+     "t": "Miklowitz et al. · 2021 · JAMA Psychiatry",
+     "sourceId": "miklowitz-2021-bipolar-psychotherapy-nma",
      "key": "B"
     },
     {

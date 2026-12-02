@@ -985,7 +985,7 @@ Resources opened from the ordinary navigation retain their tab return control.
 | `#dinner-map` | Three patient answers add stops to the evening map. The nurse’s callback updates the unit pin and determines whether the handoff can confirm a meal is ready for pickup. |
 | `#therapy-chain` | Two illustrated ward observations bracket the patient’s account. Eliciting and recording both links opens three offers. The team update reflects the selected offer and the patient’s reply. |
 | `#coach-line` | Select a transcript and a student line, invite self-assessment, then rehearse feedback and a next attempt. The transcript and coaching panel stack on narrow screens. |
-| `.visual-practice` | In-reading room choices, paired observation frames, evidence cards, parent accounts and selectable trend charts. Named disclosures keep each answer with its source. The two catatonia frames open independently so learners can compare both observations. |
+| `.visual-practice` | In-reading room choices, paired observation frames, evidence cards, parent accounts and selectable trend charts. Jules’s Agitation case places a labeled native audio control beside each unlocked line. Named disclosures keep each answer with its source. The two catatonia frames open independently so learners can compare both observations. |
 | `.bedside-case` | Paired bedside and rounds exercises in Collateral, Adjustment Disorders, ECT and Somatic Symptom Disorders. Choices update the observation log, symptom timeline, patient-specific counseling or return visit card. Each worked handoff uses the current choices and opens on request. |
 | `.al-case` | Neurodevelopmental Disorders. The conversation in `#alex-lunch` unlocks the handoff edit in `#al-res`. The learner opens the worked handoff and its interpretation after identifying the unsupported appetite claim. Changing Alex’s reply clears both. |
 | `.aw-case` | Psychotic Disorders. In `#ari-weeks`, the two rows share an eight-week scale and the learner fills weeks 4–6 from Ari’s reply. A matching mark opens the handoff in `#aw-handoff`. Its disclosure combines that history with the selected record. The case clears the previous sentence when the reply, mark or record changes. |
@@ -1083,6 +1083,7 @@ preview. Full behavior and content-preservation contract:
 | `.fd-guide-find` | Page-scoped finder form. The narrow desktop margin stacks its field and action; the wider mobile flow pairs them. The label spans all form columns; input shrinks safely and action remains visible. |
 | `.fd-guide-results` | Finder feedback/results. Result buttons fill their container and wrap text. |
 | `#elena-visit` | Two illustrated views from Elena’s chair show whom the student addresses. Replaying an opening controls the dialogue and repair. Each resident question supplies its own answer and rounds sentence. |
+| `#impulse-breakfast` | The morning timeline expands each interview in place. The rounds handoff draws facts only from accounts opened in the selected history. |
 | `#grief-consult` | A second medicine page pairs the bedside illustration with the nurse’s page or the patient’s latest words. A handoff becomes available after the learner clarifies his request or hears his safety disclosure. |
 | `#consult-callback` | In Consult Psychiatry the pager, three interviews and callback stay together. The consult question follows the sources heard, and trying a callback can reopen a missing interview. |
 | `#night-witness` | Nico’s collateral call under Bring It Back to the Team. Three overnight dials track reports from Luz and the selected follow-up. The learner’s interpretation controls coaching. Opening the rounds sample combines only the selected accounts. |
@@ -1540,10 +1541,11 @@ middle of the screen and focuses it. One selector:
 
 ### "Updated since you last opened it" (2026-11-25)
 
-`fd_page_changed.js` keeps a fingerprint of each reading's text on the device (`cw_page_seen_v1`,
-ref → `{h, at}`, capped at 400 pages) each time the reader opens it. When a page the learner marked
-read is opened and its fingerprint changed, one status line goes directly after the page's `h1`,
-once; the next open is silent. Learner reader only, never the faculty preview.
+`fd_page_changed.js` keeps the page's author-set `<!-- content-updated: YYYY-MM-DD -->` marker and the
+day it was opened on the device (`cw_page_seen_v1`, ref → `{v, at}`, capped at 400 pages) each time
+the reader opens it. When a page the learner marked read is opened with a marker other than the one
+the device last saw, one status line goes directly after the page's `h1`, once; the next open is
+silent. An unmarked edit (a typo fix) never shows it. Learner reader only, never the faculty preview.
 
 | Class | Element | Notes |
 |---|---|---|

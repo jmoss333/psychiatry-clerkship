@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "owner": "Joshua Moss, MD",
   "usageNotice": "Educational metadata only; faculty review remains required for clinical recommendations.",
-  "updated": "2026-11-26",
+  "updated": "2026-12-02",
   "surveillance": {
     "version": 1,
     "updated": "2026-07-08",
@@ -12387,6 +12387,367 @@
             "date": "2026-11-23",
             "note": "This prospective study followed 32 outpatients with asthma during prednisone bursts. It supports the first-week change in mania-rating scores cited in Alex’s debrief. It cannot determine whether prednisone caused an individual patient’s symptoms.",
             "reason": "Document the evidence supporting the reviewed exercise."
+          }
+        ]
+      }
+    },
+    {
+      "id": "papola-2023-cbt-formats-panic",
+      "type": "systematic-review",
+      "citation": {
+        "title": "CBT treatment delivery formats for panic disorder: a systematic review and network meta-analysis of randomised controlled trials",
+        "authors": [
+          {
+            "family": "Papola",
+            "given": "D"
+          },
+          {
+            "family": "Ostuzzi",
+            "given": "G"
+          },
+          {
+            "family": "Tedeschi",
+            "given": "F"
+          },
+          {
+            "family": "Gastaldon",
+            "given": "C"
+          },
+          {
+            "family": "Purgato",
+            "given": "M"
+          },
+          {
+            "family": "Del Giovane",
+            "given": "C"
+          },
+          {
+            "family": "Pompoli",
+            "given": "A"
+          },
+          {
+            "family": "Pauley",
+            "given": "D"
+          },
+          {
+            "family": "Karyotaki",
+            "given": "E"
+          },
+          {
+            "family": "Sijbrandij",
+            "given": "M"
+          },
+          {
+            "family": "Furukawa",
+            "given": "TA"
+          },
+          {
+            "family": "Cuijpers",
+            "given": "P"
+          },
+          {
+            "family": "Barbui",
+            "given": "C"
+          }
+        ],
+        "year": 2023,
+        "journal": "Psychol Med",
+        "volume": "53",
+        "pages": "614-624",
+        "doi": "10.1017/S0033291722003683",
+        "pmid": "37132646",
+        "url": "https://doi.org/10.1017/S0033291722003683",
+        "organization": ""
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 37132646 confirms the citation.",
+        "verifiedAt": "2026-12-02",
+        "note": "Network meta-analysis of 74 trials comparing CBT delivery formats for panic disorder. It supports the case's point that face-to-face individual, group and guided self-help CBT are each better than treatment as usual and do not differ from each other, at moderate to low confidence."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "Systematic review and network meta-analysis of randomized trials",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-02",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "anxiety",
+          "psychotherapy"
+        ],
+        "clerkshipRelevance": "Offer guided self-help or group CBT when a therapist wait is long.",
+        "noteHistory": [
+          {
+            "date": "2026-12-02",
+            "note": "Network meta-analysis of 74 trials comparing CBT delivery formats for panic disorder. It supports the case's point that face-to-face individual, group and guided self-help CBT are each better than treatment as usual and do not differ from each other, at moderate to low confidence.",
+            "reason": "Document the evidence supporting the 2026-11-16 panic Case of the Week."
+          }
+        ]
+      }
+    },
+    {
+      "id": "caldirola-2023-panic-older-adults",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Pharmacological approaches to the management of panic disorder in older patients: a systematic review",
+        "authors": [
+          {
+            "family": "Caldirola",
+            "given": "D"
+          },
+          {
+            "family": "De Donatis",
+            "given": "D"
+          },
+          {
+            "family": "Alciati",
+            "given": "A"
+          },
+          {
+            "family": "Daccò",
+            "given": "S"
+          },
+          {
+            "family": "Perna",
+            "given": "G"
+          }
+        ],
+        "year": 2023,
+        "journal": "Expert Rev Neurother",
+        "volume": "23",
+        "pages": "1013-1029",
+        "doi": "10.1080/14737175.2023.2254938",
+        "pmid": "37676054",
+        "url": "https://doi.org/10.1080/14737175.2023.2254938",
+        "organization": ""
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 37676054 confirms the citation.",
+        "verifiedAt": "2026-12-02",
+        "note": "Systematic review of drug treatment for panic disorder in people aged 60 or older; only four small, dated studies qualified. It supports the resident case's point that trial evidence for choosing an SSRI after 60 is thin."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "Systematic review (four studies)",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-02",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "anxiety",
+          "pharmacology",
+          "geriatric"
+        ],
+        "clerkshipRelevance": "Choose an antidepressant for late-life panic on safety and interactions, since trial evidence is scant.",
+        "noteHistory": [
+          {
+            "date": "2026-12-02",
+            "note": "Systematic review of drug treatment for panic disorder in people aged 60 or older; only four small, dated studies qualified. It supports the resident case's point that trial evidence for choosing an SSRI after 60 is thin.",
+            "reason": "Document the evidence supporting the 2026-11-16 panic Case of the Week."
+          }
+        ]
+      }
+    },
+    {
+      "id": "szuhany-2022-anxiety-review",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "Anxiety Disorders: A Review",
+        "authors": [
+          {
+            "family": "Szuhany",
+            "given": "KL"
+          },
+          {
+            "family": "Simon",
+            "given": "NM"
+          }
+        ],
+        "year": 2022,
+        "journal": "JAMA",
+        "volume": "328",
+        "pages": "2431-2445",
+        "doi": "10.1001/jama.2022.22744",
+        "pmid": "36573969",
+        "url": "https://doi.org/10.1001/jama.2022.22744",
+        "organization": ""
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 36573969 confirms the citation.",
+        "verifiedAt": "2026-12-02",
+        "note": "JAMA clinical review of anxiety disorders. It supports the cases' first-line treatment statements and the pooled SSRI/SNRI effect size for panic disorder quoted in the resident case."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "Narrative clinical review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-02",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "anxiety",
+          "pharmacology",
+          "psychotherapy"
+        ],
+        "clerkshipRelevance": "Name first-line treatments for panic disorder and the size of the medication effect.",
+        "noteHistory": [
+          {
+            "date": "2026-12-02",
+            "note": "JAMA clinical review of anxiety disorders. It supports the cases' first-line treatment statements and the pooled SSRI/SNRI effect size for panic disorder quoted in the resident case.",
+            "reason": "Document the evidence supporting the 2026-11-16 panic Case of the Week."
+          }
+        ]
+      }
+    },
+    {
+      "id": "saini-2024-clozapine-catatonia",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Clozapine as a treatment for catatonia: A systematic review",
+        "authors": [
+          {
+            "family": "Saini",
+            "given": "A"
+          },
+          {
+            "family": "Begum",
+            "given": "N"
+          },
+          {
+            "family": "Matti",
+            "given": "J"
+          },
+          {
+            "family": "Ghanem",
+            "given": "DA"
+          },
+          {
+            "family": "Fripp",
+            "given": "L"
+          },
+          {
+            "family": "Pollak",
+            "given": "TA"
+          },
+          {
+            "family": "Zandi",
+            "given": "MS"
+          },
+          {
+            "family": "David",
+            "given": "A"
+          },
+          {
+            "family": "Lewis",
+            "given": "G"
+          },
+          {
+            "family": "Rogers",
+            "given": "J"
+          }
+        ],
+        "year": 2024,
+        "journal": "Schizophr Res",
+        "volume": "263",
+        "pages": "275-281",
+        "doi": "10.1016/j.schres.2022.09.021",
+        "pmid": "36117082",
+        "url": "https://doi.org/10.1016/j.schres.2022.09.021",
+        "organization": ""
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 36117082 confirms the citation.",
+        "verifiedAt": "2026-12-02",
+        "note": "This systematic review pooled 182 patients with catatonia treated with clozapine, mostly from case reports and small cohorts. It supports the partial-remission and clozapine-withdrawal figures in the resident case and cannot establish efficacy."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "Systematic review of case reports, case series and cohort studies",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-02",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "catatonia",
+          "psychosis",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "Weigh clozapine rechallenge when catatonia follows abrupt clozapine withdrawal.",
+        "noteHistory": [
+          {
+            "date": "2026-12-02",
+            "note": "This systematic review pooled 182 patients with catatonia treated with clozapine, mostly from case reports and small cohorts. It supports the partial-remission and clozapine-withdrawal figures in the resident case and cannot establish efficacy.",
+            "reason": "Document the evidence supporting the 2026-11-30 catatonia Case of the Week (resident)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hasoglu-2022-ect-resistant-catatonia",
+      "type": "primary-study",
+      "citation": {
+        "title": "Electroconvulsive Therapy-Resistant Catatonia: Case Report and Literature Review",
+        "authors": [
+          {
+            "family": "Hasoglu",
+            "given": "T"
+          },
+          {
+            "family": "Francis",
+            "given": "A"
+          },
+          {
+            "family": "Mormando",
+            "given": "C"
+          }
+        ],
+        "year": 2022,
+        "journal": "J Acad Consult Liaison Psychiatry",
+        "volume": "63",
+        "pages": "607-618",
+        "doi": "10.1016/j.jaclp.2022.07.003",
+        "pmid": "35842127",
+        "url": "https://doi.org/10.1016/j.jaclp.2022.07.003",
+        "organization": ""
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 35842127 confirms the citation.",
+        "verifiedAt": "2026-12-02",
+        "note": "A case report with a literature review of 17 patients whose catatonia did not fully respond to ECT. It supports the resident case's steps of reconsidering the diagnosis, optimizing ECT and case-level adjuncts; it is not trial evidence."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "Case report with literature review (17 patients in 12 case reports)",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-02",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "catatonia",
+          "neuromodulation",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "Approach partial response to ECT in catatonia before calling it treatment-resistant.",
+        "noteHistory": [
+          {
+            "date": "2026-12-02",
+            "note": "A case report with a literature review of 17 patients whose catatonia did not fully respond to ECT. It supports the resident case's steps of reconsidering the diagnosis, optimizing ECT and case-level adjuncts; it is not trial evidence.",
+            "reason": "Document the evidence supporting the 2026-11-30 catatonia Case of the Week (resident)."
           }
         ]
       }

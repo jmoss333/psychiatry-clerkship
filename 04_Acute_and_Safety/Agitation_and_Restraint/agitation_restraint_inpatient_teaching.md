@@ -40,25 +40,34 @@ Climb in order, and document why you moved up.
 <div id="vp-voices" class="vp-result" hidden><p class="vp-time">The team agrees that the nurse will speak</p><blockquote>“Okay, I can follow you. That game on TV is still getting to me, though.”</blockquote><p><strong>MS3</strong> How would you check what Jules wants done about the TV?</p>
 <span data-vp-opening hidden>The nurse took over as the one person speaking with Jules.</span>
 <details class="vp-handoff"><summary>Compare a next step on rounds</summary><p>“Jules said one speaker was easier to follow. The TV still bothers them. I’d ask whether they want it turned down and have the nurse check back.”</p></details></div>
-<div id="vp-calming" class="vp-result" hidden><p class="vp-time">You offer the unit’s calming room</p><p><strong>You</strong> “There’s a quieter room just over there. Would you like to sit there with the nurse, or would you rather stay here?”</p><blockquote>“I’d rather stay here. Could you turn the TV down instead?”</blockquote><p><strong>MS3</strong> How would you respond while respecting Jules’s choice to stay?</p>
+<div id="vp-calming" class="vp-result" hidden><p class="vp-time">You offer the unit’s calming room</p><p id="vp-line-ag-04"><strong>You</strong> “There’s a quieter room just over there. Would you like to sit there with the nurse, or would you rather stay here?”</p>
+<template data-ag-player><div class="vp-audio"><span class="vp-time">You · Josh’s synthetic voice</span><audio controls preload="none" data-ag-clip="AG-04" aria-label="You · Josh’s synthetic voice" aria-describedby="vp-line-ag-04"></audio></div></template>
+<blockquote id="vp-line-ag-05">“I’d rather stay here. Could you turn the TV down instead?”</blockquote>
+<template data-ag-player><div class="vp-audio"><span class="vp-time">Jules · Synthetic voice</span><audio controls preload="none" data-ag-clip="AG-05" aria-label="Jules · Synthetic voice" aria-describedby="vp-line-ag-05"></audio></div></template>
+<p><strong>MS3</strong> How would you respond while respecting Jules’s choice to stay?</p>
 <span data-vp-opening hidden>Jules chose to stay in the dayroom when we offered the calming room.</span>
 <details class="vp-handoff"><summary>Compare a next step on rounds</summary><p>“I offered the calming room. Jules wants to stay here and asked us to lower the volume. I’d honor that request and ask how the room feels afterward. We haven’t heard whether it helped yet.”</p></details></div>
 <details class="vp-handoff" id="vp-recheck" hidden><summary>Check back with Jules</summary>
-<p><strong>Nurse</strong> “We’ve turned the TV down. I’ll be the one talking with you. How is it feeling now?”</p>
-<blockquote>“I can hear you better. I’m still so wound up. I don’t know how to get it to stop.”</blockquote>
+<p id="vp-line-ag-06"><strong>Nurse</strong> “We’ve turned the TV down. I’ll be the one talking with you. How is it feeling now?”</p>
+<template data-ag-player><div class="vp-audio"><span class="vp-time">Nurse · Synthetic voice</span><audio controls preload="none" data-ag-clip="AG-06" aria-label="Nurse · Synthetic voice" aria-describedby="vp-line-ag-06"></audio></div></template>
+<blockquote id="vp-line-ag-07">“I can hear you better. I’m still so wound up. I don’t know how to get it to stop.”</blockquote>
+<template data-ag-player><div class="vp-audio"><span class="vp-time">Jules · Synthetic voice</span><audio controls preload="none" data-ag-clip="AG-07" aria-label="Jules · Synthetic voice" aria-describedby="vp-line-ag-07"></audio></div></template>
 <p>The nurse listens and gives Jules time. Jules is still distressed and can participate in the conversation. The nurse and resident reassess the cause and immediate safety. For this episode, they confirm that Jules can safely take medication by mouth and that an appropriate as-needed order is available.</p>
 <h4>How would you offer an oral PRN?</h4>
 <p><strong>MS3</strong> With the nurse beside you, explain the choice in one or two sentences. Leave room for Jules to say what has helped before.</p>
 <details class="vp-handoff" id="vp-prn-offer"><summary>Compare an offer and hear Jules’s reply</summary>
-<p><strong>You</strong> “It still feels pretty intense. There’s a medicine you can take by mouth when it gets like this. How did it feel the last time you took it? We can talk through what to expect, and you can decide.”</p>
+<p id="vp-line-ag-08"><strong>You</strong> “It still feels pretty intense. There’s a medicine you can take by mouth when it gets like this. How did it feel the last time you took it? We can talk through what to expect, and you can decide.”</p>
+<template data-ag-player><div class="vp-audio"><span class="vp-time">You · Josh’s synthetic voice</span><audio controls preload="none" data-ag-clip="AG-08" aria-label="You · Josh’s synthetic voice" aria-describedby="vp-line-ag-08"></audio></div></template>
 <p>The nurse names the prescribed medicine and explains its expected benefit and relevant side effects. Try each version of Jules’s reply.</p>
 <div class="vp-options">
-<details class="vp-card" name="vp-prn-reply" id="vp-prn-yes"><summary><span class="vp-time">Jules accepts</span>“Yeah, I’d like to try it. Can you stay for a bit?”</summary>
+<details class="vp-card" name="vp-prn-reply" id="vp-prn-yes"><summary id="vp-line-ag-09"><span class="vp-time">Jules accepts</span>“Yeah, I’d like to try it. Can you stay for a bit?”</summary>
+<template data-ag-player><div class="vp-audio"><span class="vp-time">Jules · Synthetic voice</span><audio controls preload="none" data-ag-clip="AG-09" aria-label="Jules · Synthetic voice" aria-describedby="vp-line-ag-09"></audio></div></template>
 <div class="vp-reply"><p><strong>Nurse</strong> “Yes. I’ll stay with you while we get it, and I’ll check back to see how you feel.” The nurse verifies the order, allergies and recent doses, then administers the prescribed oral PRN with Jules’s agreement.</p>
 <details class="vp-handoff"><summary>Reassess and give the resident handoff</summary>
 <p>At the planned check after administration, Jules says, “I can sit and talk now.” They are awake and answer the nurse. The team checks alertness, breathing, vital signs and other effects as appropriate for the medicine and local protocol.</p>
 <p><strong>On rounds</strong> “<span data-vp-first-step></span> Jules still felt wound up after talking with the nurse. They chose the oral PRN and received it. At recheck they said they could sit and talk and were awake and answering. We’ll document the response and continue monitoring.”</p></details></div></details>
-<details class="vp-card" name="vp-prn-reply" id="vp-prn-no"><summary><span class="vp-time">Jules declines</span>“I don’t want it right now. Last time I felt groggy.”</summary>
+<details class="vp-card" name="vp-prn-reply" id="vp-prn-no"><summary id="vp-line-ag-12"><span class="vp-time">Jules declines</span>“I don’t want it right now. Last time I felt groggy.”</summary>
+<template data-ag-player><div class="vp-audio"><span class="vp-time">Jules · Synthetic voice</span><audio controls preload="none" data-ag-clip="AG-12" aria-label="Jules · Synthetic voice" aria-describedby="vp-line-ag-12"></audio></div></template>
 <div class="vp-reply"><p><strong>Nurse</strong> “Thanks for telling me. We can hold off. Would you like me to sit here?” Jules nods. The nurse stays, keeps the room quiet and agrees on a time to check back.</p>
 <details class="vp-handoff"><summary>Reassess and give the resident handoff</summary>
 <p>At the agreed check, Jules is still tense and talking with the nurse. The team reassesses distress, possible causes and safety with Jules. A change in safety brings the team back immediately.</p>
