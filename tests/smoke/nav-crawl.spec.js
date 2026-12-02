@@ -98,7 +98,7 @@ test('nav items: exact inventory + HTTP 200 + non-empty content', async ({ reque
   // +1 MS3 on 2026-10-03: prepare-for-tomorrow.html.
   // +2 both on 2026-10-27: maine_law.md and maine-law-navigator.html (Assess Safety and Acuity).
   // +1 both on 2026-10-27: family-meeting-sim.html (Work with Family and Systems).
-  expect(items).toHaveLength((isResidentProject(testInfo.project.name) ? 107 : 98) + COTW_WEEKS);
+  expect(items).toHaveLength((isResidentProject(testInfo.project.name) ? 108 : 99) + COTW_WEEKS);
   expect(items.filter(item => item.f === 'rotation-curator.html').map(({
     t, f, k, hidden,
   }) => ({ t, f, k, hidden }))).toEqual([{

@@ -1294,6 +1294,16 @@
     "contentHash": "5496f2b1858f14162913a063fb23753a698b489a",
     "clinicalHash": "a01969f13e1f6f41258397f9af261b4c913d7434"
   },
+  "family-listening-lab.html": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New fictional communication exercise; awaiting faculty attestation.",
+    "at": "2026-12-02",
+    "by": "Pending faculty review"
+  },
   "family-meeting-sim.html": {
     "status": "reviewed",
     "risk": {
