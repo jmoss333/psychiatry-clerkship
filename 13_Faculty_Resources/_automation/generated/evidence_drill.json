@@ -1092,13 +1092,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Brown et al. · 1972 · The British Journal of Psychiatry",
-     "sourceId": "brown-1972-expressed-emotion",
+     "t": "British Association for Psychopharmacology · 2023",
+     "sourceId": "bap-catatonia-2023",
      "key": "A"
     },
     {
-     "t": "Linehan et al. · 2006 · Arch Gen Psychiatry",
-     "sourceId": "linehan-2006-dbt-vs-experts",
+     "t": "Uphoff et al. · 2020 · Cochrane Database Syst Rev",
+     "sourceId": "uphoff-2020-behavioural-activation",
      "key": "B"
     },
     {
@@ -1132,13 +1132,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Brodsky et al. · 2025 · Am J Psychiatry",
-     "sourceId": "brodsky-2025",
+     "t": "U.S. Food and Drug Administration · 2025",
+     "sourceId": "clozapine-rems",
      "key": "A"
     },
     {
-     "t": "Strawn et al. · 2007 · The American Journal of Psychiatry",
-     "sourceId": "strawn-2007-neuroleptic-malignant-syndrome",
+     "t": "Gunturu et al. · 2026",
+     "sourceId": "statpearls-mcp-2026",
      "key": "B"
     },
     {

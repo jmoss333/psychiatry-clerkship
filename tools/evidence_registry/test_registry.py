@@ -412,6 +412,8 @@ ALL_SOURCE_IDS |= {
 }
 # Primary study cited in Alex's prednisone timeline debrief.
 ALL_SOURCE_IDS.add("brown-2002-prednisone-mood")
+# CBT delivery formats, late-life panic pharmacotherapy and the JAMA anxiety review in the 2026-11-16 case.
+ALL_SOURCE_IDS |= {"papola-2023-cbt-formats-panic", "caldirola-2023-panic-older-adults", "szuhany-2022-anxiety-review"}
 # Published corrections are described in each identity note; these sources remain
 # pending faculty review. None changes the general claim used by the primer.
 PSYCHOPHARM_PRIMER_CORRECTED_IDS = {
