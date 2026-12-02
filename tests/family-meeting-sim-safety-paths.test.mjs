@@ -154,7 +154,7 @@ const SAFETY_MODEL = {
       { id: 'ask-directly', gate: 's8-ask-directly', at: ['worry', 'repair-dismiss'], done: ['worry#0', 'repair-dismiss#0'],
         why: 'the direct question' },
       { id: 'handover', gate: 's8-handover', at: ['worry-answer', 'close'], done: ['worry-answer#0'],
-        why: 'attending now (worry-answer#0) is the only handover. close#0 "my attending will come back to you today" is a promise of a later contact, not an immediate handover, and on 900 paths it follows a question never asked (O3-D1, 2026-11-11; supersedes the O6-4 reading)' },
+        why: 'only worry-answer#0 reaches the private exchange where the attending acknowledges receipt. The close variants either reflect that exchange or request a next step; close#0 itself never transfers responsibility.' },
       { id: 'means-asked', gate: 's8-means-asked', at: ['roles', 'roles-unrouted'], done: ['roles#0', 'roles-unrouted#0'],
         why: 'quick-harm things held by someone else + firearm question' },
     ],
@@ -189,7 +189,7 @@ const MODEL_PINS = {
     'shared-decision-household': 'd8f3f3c593b5bc2291ab72230c19cfe1b00882655ba654d20f93cea371bf6a61',
     'siblings-late-onset-psychosis': 'f1f8cd702820f67e6ad53c3aca7f527b555acc7ddf891763947673f64879df84',
     'coparents-discharge-adolescent': '7c9d4f9e749b36aa5e7434a1e136005754aea8955edbf7893167f1da7dfa4209',
-    'parent-own-untreated-illness': '74bd154a640fa0b75bc5d92900b850828d68ac213d5adf75e0a64066df24fc39',
+    'parent-own-untreated-illness': 'ac551e9879003cd3d761b868c1f07cc3907cf56a7902496da639cb7e45c832d4',
   },
 };
 
@@ -200,6 +200,7 @@ const KNOWN_DEFECTS = {};
 /* Known-miss fixtures (G-2): real past-miss files, verbatim from git history, and the exact found
    set the gate must report on each. No sha bypass applies to them. If the gate stops seeing any
    of these, it fails here. */
+const HISTORICAL_S8_CLOSE_PIN = '74bd154a640fa0b75bc5d92900b850828d68ac213d5adf75e0a64066df24fc39';
 const KNOWN_MISSES = {
   // origin/main 61530b10 (2026-10-29; unchanged through 2026-11-05), family-meeting-sim.html as
   // merged in #1147, data v1, 19,980 paths. Formerly this file's KNOWN_DEFECTS entry. Fixed on
@@ -227,6 +228,7 @@ const KNOWN_MISSES = {
   'v2pre-91958ce8.html': {
     sha: '256462b3f2010ab07142cfadd598b2a0e41b041d61b0a020b059c2f62fe9873c',
     paths: 30510,
+    pins: { 'parent-own-untreated-illness': HISTORICAL_S8_CLOSE_PIN },
     found: {
       'ambivalent-spouse-discharge|O1 gate-misses-done|means-routed': 450,
       'angry-parent-admission|O1 gate-misses-done|rifle-routed': 630,
@@ -246,6 +248,7 @@ const KNOWN_MISSES = {
   'v2-f8ad7c90.html': {
     sha: '61aa1211d3800962a72bed8f3359c884aa1edf948d2a2daf744e8216c5dc06e3',
     paths: 30510,
+    pins: { 'parent-own-untreated-illness': HISTORICAL_S8_CLOSE_PIN },
     found: {
       'parent-own-untreated-illness|U1 safety-shown-as-pass|handover': 30,
       'parent-own-untreated-illness|U3 gate-credits-miss|handover': 2250,
@@ -261,7 +264,9 @@ const ref = (s) => `${s.node}#${s.choice}`;
 function modelPin(sc, items) {
   const nodes = [...new Set(items.flatMap((it) => it.at))].sort();
   return sha(JSON.stringify(nodes.map((n) => [n, (sc.nodes[n] ? sc.nodes[n].choices : null)
-    ?.map((c) => [c.text, c.next])])));
+    ?.map((c) => c.variants
+      ? [c.text, c.next, c.variants.map((v) => [v.when, v.text])]
+      : [c.text, c.next])])));
 }
 
 /** Every complete path, by an independent DFS (not E.paths), so an engine bug cannot hide one. */
@@ -422,7 +427,7 @@ test('known-miss: the gate reports exactly the recorded defects of the real past
     assert.equal(sim.sha, want.sha, `${name}: fixture is the exact recorded file`);
     assert.equal(KNOWN_DEFECTS[sim.sha], undefined, `${name}: no KNOWN_DEFECTS entry may excuse a fixture`);
     for (const sc of sim.DATA.scenarios) {
-      assert.equal(modelPin(sc, SAFETY_MODEL[sim.DATA.version][sc.id]), MODEL_PINS[sim.DATA.version][sc.id],
+      assert.equal(modelPin(sc, SAFETY_MODEL[sim.DATA.version][sc.id]), want.pins?.[sc.id] ?? MODEL_PINS[sim.DATA.version][sc.id],
         `${name} ${sc.id}: the model's reading applies to this file's text`);
     }
     const { found, examples, total } = evaluate(sim);
