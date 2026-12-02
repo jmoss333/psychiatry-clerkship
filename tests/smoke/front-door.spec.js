@@ -4306,6 +4306,7 @@ test.describe('Interactive readings', () => {
     await btn('unheard').press('Enter');
     await btn('scared').press('Enter');
     await card.locator('[data-wa-choice="c"]').press('Enter');
+    await btn('See what each choice does').press('Enter');
     await btn('Replay with the repair').press('Enter');
     await hearAll();
     await btn('heard').press('Enter');
