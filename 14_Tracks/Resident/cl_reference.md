@@ -35,9 +35,9 @@ The MS3 [Consult module](?page=exp_consult.md) teaches *what to notice and when 
 - Recheck levels after dialysis — **rebound** from tissue redistribution is expected.
 
 ## Alcohol withdrawal (CIWA-Ar)
-- **ASAM 2020 bands:** under 10 mild; 10–18 moderate; 19 or above severe. Protocols differ on the cut-offs — confirm your unit's.
-- **Not valid in delirium** or in a patient who cannot report symptoms; there, dosing is scheduled or front-loaded and titrated to light sedation.
-- A low score does not withhold treatment after a prior withdrawal seizure or delirium tremens.
+- **ASAM 2020 severity examples for interpretable CIWA-Ar scores:** <10 mild, 10–18 moderate, and ≥19 severe. Use your unit’s protocol and the full clinical picture for management.
+- **Use CIWA-Ar only when the patient can reliably report symptoms.** If they cannot, use the treating team’s monitoring pathway. For alcohol withdrawal delirium, the treating team selects an appropriate objective monitoring scale and manages dosing under the unit’s protocol.
+- A prior withdrawal seizure or delirium tremens warrants early assessment and treatment planning even when the score is low.
 
 ## QTc / torsades de pointes
 - **Act at QTc ≥500 ms, or an increase ≥60 ms** from baseline.

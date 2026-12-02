@@ -117,11 +117,27 @@ test('J1 no question tests the thiamine-glucose ORDER as a must', () => {
   const bad = QB.filter(i => /thiamine/i.test(JSON.stringify(i.options)) && /must occur before the glucose|most important step before administering the glucose/i.test(i.stem)).map(i => i.id);
   assert.deepEqual(bad, [], 'the order rests on case reports and ASAM 2020 accepts either; test that thiamine accompanies the glucose');
 });
-test('J2 the MS3 decision aid carries no numeric CIWA-Ar cut-offs, and resident surfaces use the ASAM 2020 bands', () => {
+test('J2 the shared CIWA-Ar surfaces defer to the unit and only the resident reference teaches example bands', () => {
   const aid = read('04_Acute_and_Safety/Decision_Aids/decision-aids.html');
-  assert.doesNotMatch(aid, /className:"bk"\},"(≤ ?8|9–19|≥ ?20)"/, 'three different band sets shipped; the decision aid now defers to the unit protocol');
-  assert.match(aid, /A low score does not withhold treatment after a prior withdrawal seizure/);
-  none(/Scores <8–10: mild; 8–18: moderate/, 'rounds questions use the ASAM 2020 bands (<10, 10–18, ≥19)');
+  const rounds = read('07_Evidence_and_Reading/Rounds_Questions/rounds_questions.md');
+  const reference = read('14_Tracks/Resident/cl_reference.md');
+  const aidStart = aid.indexOf('if(view==="ciwa")');
+  const aidEnd = aid.indexOf('\n    );', aidStart);
+  const questionStart = rounds.indexOf('**46. What is the CIWA-Ar');
+  const questionEnd = rounds.indexOf('**47.', questionStart);
+  assert.ok(aidStart >= 0 && aidEnd > aidStart, 'CIWA-Ar decision aid view is present');
+  assert.ok(questionStart >= 0 && questionEnd > questionStart, 'rounds question 46 is present');
+  const view = aid.slice(aidStart, aidEnd);
+  const question = rounds.slice(questionStart, questionEnd);
+  assert.doesNotMatch(view, /className:"meter"/);
+  assert.match(view, /prior withdrawal seizure or delirium tremens/);
+  for (const text of [view, question]) {
+    assert.match(text, /approved CIWA-Ar form/);
+    assert.match(text, /cannot report symptoms reliably.*monitoring pathway/);
+    assert.doesNotMatch(text, /[<>≤≥]\s*\d|\d+\s*[-–]\s*\d+/);
+  }
+  assert.match(reference, /ASAM 2020 severity examples.*<10 mild, 10–18 moderate, and ≥19 severe/);
+  assert.match(reference, /For alcohol withdrawal delirium, the treating team selects an appropriate objective monitoring scale/);
 });
 test('J5 benzodiazepines in delirium: withdrawal is the main exception, not the single one', () => {
   none(/single exception of alcohol or sedative withdrawal/i, 'the library itself teaches benzodiazepines for seizures, catatonia and some toxidromes', u => !u.file.endsWith('question_bank.json'));
