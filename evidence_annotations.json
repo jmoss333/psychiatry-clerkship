@@ -4215,6 +4215,71 @@
           ]
         }
       ]
+    },
+    {
+      "sourceId": "saini-2024-clozapine-catatonia",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:pubmed:36117082",
+        "retrievedAt": "2026-12-02",
+        "pmid": "36117082",
+        "doi": "10.1016/j.schres.2022.09.021",
+        "sourceSpan": "182 patients were included, 81 from cohort studies and 101 from case reports or case series. 119/182 patients (65 %) had a specified underlying diagnosis of schizophrenia. Over 80 % of reported patients with catatonia had at least partial remission following treatment with clozapine across both cohort studies and case reports and case series. Among the case reports and series, 24/101 patients (23.8 %) followed clozapine withdrawal. Overall, 25 studies were of low quality, 60 of moderate quality and 8 of high quality. Our findings should be interpreted with caution, as the reliance on case reports, case series and small cohort studies is susceptible to reporting biases, regression to the mean and confounding by other treatments."
+      },
+      "claims": [
+        {
+          "claimId": "clozapine-catatonia-remission-and-withdrawal",
+          "claimText": "In a systematic review of 182 patients with catatonia treated with clozapine, over 80% had at least partial remission, and in 24 of 101 patients from case reports and series (23.8%) the catatonia followed clozapine withdrawal; the evidence rests mainly on case reports and small cohorts, with 25 studies of low, 60 of moderate and 8 of high quality.",
+          "claimTerms": [
+            "at least partial remission",
+            "followed clozapine withdrawal",
+            "case reports, case series and small cohort studies"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "cotw_20261130_catatonia_res"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "hasoglu-2022-ect-resistant-catatonia",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:pubmed:35842127",
+        "retrievedAt": "2026-12-02",
+        "pmid": "35842127",
+        "doi": "10.1016/j.jaclp.2022.07.003",
+        "sourceSpan": "We present a case of a 52-year-old male with schizophrenia where catatonia did not respond to lorazepam and robust ECT but resolved after memantine titration. METHODS: A literature review was performed using Medline/PubMed with the following keywords: treatment-resistant, catatonia, electroconvulsive therapy. References in eligible articles and most recent systematic reviews on catatonia treatment were reviewed. RESULTS: Seventeen patients in 12 case reports were identified where the treatment of catatonia was described after failed ECT trials. Most had chronic catatonia and a diagnosis of schizophrenia. ECT parameters and ictal outcome measures were not consistently reported. Treatment modalities for ECT-resistant catatonia included amantadine, memantine, lorazepam augmentation to ECT, and antiepileptic and antipsychotic medications such as aripiprazole and clozapine. CONCLUSIONS: The literature review and new case suggest reconsideration of catatonia diagnosis, optimizing ECT treatments, cautious use of antipsychotics, consideration of lorazepam augmentation to ECT treatments, and/or use of N-methyl-D-aspartate receptor antagonists."
+      },
+      "claims": [
+        {
+          "claimId": "ect-resistant-catatonia-review",
+          "claimText": "A review of ECT-resistant catatonia identified seventeen patients in 12 case reports, most with chronic catatonia and schizophrenia, with ECT parameters inconsistently reported; reported treatments included amantadine, memantine, lorazepam augmentation to ECT, antiepileptic drugs, aripiprazole and clozapine, and the authors suggest reconsidering the diagnosis, optimizing ECT and considering NMDA-receptor antagonists.",
+          "claimTerms": [
+            "Seventeen patients in 12 case reports",
+            "reconsideration of catatonia diagnosis",
+            "optimizing ECT treatments",
+            "lorazepam augmentation to ECT"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "cotw_20261130_catatonia_res"
+          ]
+        },
+        {
+          "claimId": "ect-resistant-catatonia-index-case",
+          "claimText": "The review's index case was a 52-year-old man with schizophrenia whose catatonia did not respond to lorazepam and robust ECT but resolved after memantine titration.",
+          "claimTerms": [
+            "52-year-old male with schizophrenia",
+            "resolved after memantine titration"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "cotw_20261130_catatonia_res"
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1658,5 +1658,25 @@
     "reason": "New Case of the Week (Late-onset panic, medical contributors, benzodiazepine harm; resident) added 2026-11-16; awaiting faculty attestation.",
     "at": "2026-11-16",
     "by": "Pending faculty review"
+  },
+  "cotw_20261130_catatonia_ms3.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New Case of the Week (Catatonia - overshadowing in autism, lorazepam, ECT; MS3) added 2026-11-30; awaiting faculty attestation.",
+    "at": "2026-11-30",
+    "by": "Pending faculty review"
+  },
+  "cotw_20261130_catatonia_res.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New Case of the Week (Catatonia - ECT-resistant catatonia, clozapine withdrawal; resident) added 2026-11-30; awaiting faculty attestation.",
+    "at": "2026-11-30",
+    "by": "Pending faculty review"
   }
 }
