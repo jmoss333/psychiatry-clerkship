@@ -414,6 +414,8 @@ ALL_SOURCE_IDS |= {
 ALL_SOURCE_IDS.add("brown-2002-prednisone-mood")
 # CBT delivery formats, late-life panic pharmacotherapy and the JAMA anxiety review in the 2026-11-16 case.
 ALL_SOURCE_IDS |= {"papola-2023-cbt-formats-panic", "caldirola-2023-panic-older-adults", "szuhany-2022-anxiety-review"}
+# Clozapine-for-catatonia and ECT-resistant catatonia reviews in the 2026-11-30 resident case.
+ALL_SOURCE_IDS |= {"saini-2024-clozapine-catatonia", "hasoglu-2022-ect-resistant-catatonia"}
 # Published corrections are described in each identity note; these sources remain
 # pending faculty review. None changes the general claim used by the primer.
 PSYCHOPHARM_PRIMER_CORRECTED_IDS = {

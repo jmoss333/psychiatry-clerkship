@@ -1092,13 +1092,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "British Association for Psychopharmacology · 2023",
-     "sourceId": "bap-catatonia-2023",
+     "t": "Bohus et al. · 2021 · Lancet",
+     "sourceId": "bohus-lancet-2021",
      "key": "A"
     },
     {
-     "t": "Uphoff et al. · 2020 · Cochrane Database Syst Rev",
-     "sourceId": "uphoff-2020-behavioural-activation",
+     "t": "Huggett et al. · 2024 · Clin Psychol Rev",
+     "sourceId": "huggett-2024",
      "key": "B"
     },
     {
@@ -1132,24 +1132,24 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "U.S. Food and Drug Administration · 2025",
-     "sourceId": "clozapine-rems",
+     "t": "National Institute for Health and Care Excellence · 2015",
+     "sourceId": "nice-violence-aggression-ng10",
      "key": "A"
-    },
-    {
-     "t": "Gunturu et al. · 2026",
-     "sourceId": "statpearls-mcp-2026",
-     "key": "B"
     },
     {
      "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
      "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
-     "key": "C"
+     "key": "B"
     },
     {
      "t": "Wesseloo et al. · 2016 · The American Journal of Psychiatry",
      "c": true,
      "sourceId": "wesseloo-2016-postpartum-relapse",
+     "key": "C"
+    },
+    {
+     "t": "Williams et al. · 2022 · Cochrane Database Syst Rev",
+     "sourceId": "williams-2022-cochrane-ptsd-pharmacotherapy",
      "key": "D"
     }
    ],
