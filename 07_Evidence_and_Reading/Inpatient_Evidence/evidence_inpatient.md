@@ -145,7 +145,7 @@ The **Confusion Assessment Method (CAM)** remains the gold standard for delirium
 
 - Reserve antipsychotics for severe hyperactive delirium with behavioral disturbance refractory to non-pharmacological measures
 
-- Use benzodiazepines only for alcohol/benzodiazepine withdrawal delirium
+- Avoid benzodiazepines for routine delirium management. They can worsen confusion and sedation. The treating team may use them for a specific indication such as alcohol or sedative withdrawal, an active seizure, catatonia, or a specific toxidrome.
 
 - Prefer dexmedetomidine over benzodiazepines for ICU sedation
 
