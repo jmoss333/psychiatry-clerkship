@@ -2698,10 +2698,11 @@ for (const layout of ['desktop', 'phone']) {
       await fulfillJson(route, 409, { error: { code: 'content.preview_changed', message: 'Review the current preview.' } });
     });
     const frame = page.locator(layout === 'phone' ? '#learner-frame' : '#learner-preview-frame');
+    const acknowledgements = layout === 'phone' ? ['#ack-complete', '#ack-accuracy', '#ack-interactions']
+      : ['#review-complete-item', '#review-content-accuracy', '#review-content-interactions'];
     async function sign() {
       if (layout === 'phone') await page.getByRole('button', { name: 'Attest', exact: true }).click();
-      for (const selector of layout === 'phone' ? ['#ack-complete', '#ack-accuracy', '#ack-interactions']
-        : ['#review-complete-item', '#review-content-accuracy', '#review-content-interactions']) {
+      for (const selector of acknowledgements) {
         await page.locator(selector).check();
       }
       return (layout === 'phone' ? page.getByRole('button', { name: 'Sign', exact: true })
@@ -2714,6 +2715,7 @@ for (const layout of ['desktop', 'phone']) {
     await sign();
     const staleNotice = layout === 'phone' ? page : page.locator('#content-action-result');
     await expect(staleNotice.getByText(/Review the current preview/)).toBeVisible();
+    if (layout === 'desktop') await expect(page.locator('#attest-current-item')).toBeDisabled();
     await page.getByRole('button', { name: layout === 'phone' ? 'Retry' : 'Retry preview', exact: true }).click();
     await expect(frame).toHaveAttribute('src', new RegExp(next.deployId));
     await expect(page.getByText(/Published revision d{12}/)).toBeVisible();
@@ -2721,10 +2723,16 @@ for (const layout of ['desktop', 'phone']) {
       await page.getByRole('button', { name: 'Attest', exact: true }).click();
       await expect(page.getByRole('button', { name: 'Sign', exact: true })).toBeDisabled();
       await page.getByRole('button', { name: 'Close', exact: true }).click();
+      await sign();
     } else {
-      await expect(page.locator('#attest-current-item')).toBeDisabled();
+      for (const selector of acknowledgements) {
+        await expect(page.locator(selector)).toBeChecked({ checked: false });
+      }
+      expect(submitted).toHaveLength(1);
+      const attest = page.locator('#attest-current-item');
+      await expect(attest).toHaveText(/^Attest this page — reviewed · accurate for .+ · links tested$/);
+      await attest.click();
     }
-    await sign();
     await expect.poll(() => submitted.length).toBe(2);
     expect(submitted).toEqual([first, next].map(({ url, ...proof }) => proof));
   });
