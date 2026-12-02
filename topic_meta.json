@@ -9,7 +9,7 @@
       "It almost always has a medical cause — find and fix it.",
       "Reorient and mobilize, restore the sleep-wake cycle, and remove tethers and deliriogenic meds."
     ],
-    "cant": "Don't sedate your way past it — benzodiazepines worsen delirium; the main exception is alcohol or sedative withdrawal, and seizures, catatonia and some toxidromes are separate indications.",
+    "cant": "Avoid benzodiazepines for routine delirium management. They can worsen confusion and sedation. The treating team may use them for a specific indication such as alcohol or sedative withdrawal, an active seizure, catatonia, or a specific toxidrome.",
     "ruleOut": [
       "Infection",
       "Meds / anticholinergics",
@@ -36,7 +36,7 @@
           "t": "Reassure the family and observe"
         }
       ],
-      "why": "This is delirium; the priority is finding the cause and removing contributors (opioids + anticholinergic). Benzodiazepines worsen non-withdrawal delirium."
+      "why": "This is delirium; the priority is finding the cause and removing contributors (opioids + anticholinergic). Avoid benzodiazepines for routine delirium management. This vignette gives no separate indication identified by the treating team."
     },
     "cta": [
       {
@@ -94,11 +94,11 @@
     "clinicalWorkflow": {
       "ask": "Ask baseline cognition, acute onset, fluctuation, sleep-wake reversal, pain, infection, hypoxia, withdrawal, and medication changes.",
       "mse": "Prioritize attention and arousal; note fluctuation, disorientation, perceptual disturbance, psychomotor subtype, and cognition.",
-      "safety": "Treat as medical emergency: remove deliriogenic medications, correct causes, prevent falls, and avoid benzodiazepines outside withdrawal or another specific indication (seizure, catatonia, some toxidromes).",
+      "safety": "Treat as a medical emergency. Remove deliriogenic medications, correct causes, and prevent falls. Avoid benzodiazepines for routine delirium management. Use them only for a specific indication identified by the treating team. Examples include alcohol or sedative withdrawal, an active seizure, catatonia, or a specific toxidrome.",
       "say": "This looks like a brain-not-working-right-now problem, often from a medical cause, and it usually fluctuates during the day.",
       "collateral": "Ask family/nursing what is baseline, when it changed, whether it fluctuates, and what helps reorient the patient.",
       "rounds": "Present CAM-style features, likely causes, medication contributors, nonpharmacologic plan, and when medication is needed for dangerous agitation.",
-      "exam": "Delirium is acute/fluctuating inattention; benzodiazepines usually worsen it unless withdrawal is the cause.",
+      "exam": "Delirium is acute, fluctuating inattention. Avoid benzodiazepines for routine delirium management. Use them only for a specific indication identified by the treating team. Examples include alcohol or sedative withdrawal, an active seizure, catatonia, or a specific toxidrome.",
       "actions": [
         {
           "label": "Open decision aids",
@@ -369,7 +369,7 @@
     "safetySteps": [
       "Verbal de-escalation while someone checks vitals and a fingerstick glucose",
       "Find the driver — hypoglycemia, hypoxia, delirium, withdrawal, akathisia, pain — it changes the treatment",
-      "Offer PO before any IM — not a benzodiazepine in delirium or an older adult unless alcohol/sedative withdrawal or another specific indication (seizure, catatonia, toxidrome)",
+      "Offer PO before any IM. In older adults, confirm any benzodiazepine indication with the treating team. Avoid benzodiazepines for routine delirium management. Use them only for a specific indication identified by the treating team. Examples include alcohol or sedative withdrawal, an active seizure, catatonia, or a specific toxidrome.",
       "IM only for imminent danger to self or others",
       "Debrief the patient and the team afterward"
     ],
@@ -530,7 +530,8 @@
           "tone": "danger",
           "act": [
             "Tell the team now. The driver changes the treatment.",
-            "Flag that benzodiazepines can worsen delirium; withdrawal is the main exception, and seizures, catatonia and some toxidromes are separate indications.",
+            "Avoid benzodiazepines for routine delirium management. They can worsen confusion and sedation.",
+            "Consult the team about specific indications such as alcohol or sedative withdrawal, an active seizure, catatonia, or a specific toxidrome.",
             "Pull recent vitals, labs, the medication and PRN list, and the last drink or dose."
           ],
           "escalate": "now",

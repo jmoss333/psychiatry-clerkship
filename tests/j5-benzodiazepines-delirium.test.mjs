@@ -1,7 +1,8 @@
 // J5 guard: benzodiazepines in delirium are never taught as "withdrawal only".
 //
 // Decision by Joshua Moss, MD (2026-11-10): alcohol or sedative withdrawal is the MAIN exception;
-// seizures, catatonia and some toxidromes are separate indications. Batch 2 changed the Delirium
+// seizures, catatonia and some toxidromes are separate indications. The December 2 wording
+// states the routine-management rule and names the distinct indications. Batch 2 changed the Delirium
 // page; on 2026-11-30 he chose the "bedside and tested" scope for the rest: the two page summaries,
 // Decision Aids, Shelf Mode, the Inpatient Evidence page, the C-L reference and the questions that
 // teach from the Delirium page. Case narratives and the rapid-review line are outside that scope
@@ -39,8 +40,9 @@ const CARVES_EXCEPTION = /\b(?:except|unless|only|outside|single exception)\b/i;
 const KEEPS_IT_OPEN = /main exception|another specific indication|separate indications?|seizure|catatonia|toxidrome|usually/i;
 const DELIRIUM_CONTEXT = /deliri/i;
 
-const isSubject = s => NAMES_BENZO.test(s) && NAMES_WITHDRAWAL.test(s);
-const saysWithdrawalOnly = s => isSubject(s) && CARVES_EXCEPTION.test(s) && !KEEPS_IT_OPEN.test(s);
+const isSubject = s => NAMES_BENZO.test(s);
+const saysWithdrawalOnly = s => isSubject(s) && NAMES_WITHDRAWAL.test(s)
+  && CARVES_EXCEPTION.test(s) && !KEEPS_IT_OPEN.test(s);
 
 function strings(node, out = []) {
   if (typeof node === 'string') out.push(node);
@@ -96,20 +98,15 @@ const STALE = [
   'Avoid benzodiazepines, with the single exception of alcohol or sedative withdrawal, where they are the treatment.',
 ];
 
-// The same sentences as they read now, plus the one left alone because it says "usually".
+const APPROVED_FULL = 'Avoid benzodiazepines for routine delirium management. They can worsen confusion and sedation. '
+  + 'The treating team may use them for a specific indication such as alcohol or sedative withdrawal, '
+  + 'an active seizure, catatonia, or a specific toxidrome.';
+const APPROVED_SHORT = 'Avoid benzodiazepines for routine delirium management. '
+  + 'Use them only for a specific indication identified by the treating team.';
+
 const CURRENT = [
-  "Don't sedate your way past it — benzodiazepines worsen delirium; the main exception is alcohol or sedative withdrawal, and seizures, catatonia and some toxidromes are separate indications.",
-  'Treat as medical emergency: remove deliriogenic medications, correct causes, prevent falls, and avoid benzodiazepines outside withdrawal or another specific indication (seizure, catatonia, some toxidromes).',
-  'Offer PO before any IM — not a benzodiazepine in delirium or an older adult unless alcohol/sedative withdrawal or another specific indication (seizure, catatonia, toxidrome)',
-  'Flag that benzodiazepines can worsen delirium; withdrawal is the main exception, and seizures, catatonia and some toxidromes are separate indications.',
-  'Avoid benzodiazepines unless withdrawal-related or the team is treating a seizure, catatonia or a specific toxidrome.',
-  'Benzodiazepines worsen delirium (alcohol or sedative withdrawal is the main exception) and increase fall risk.',
-  'In delirium, reserve benzodiazepines for alcohol or sedative withdrawal (the main exception) or another specific indication: seizure, catatonia, some toxidromes',
-  '**Benzodiazepines worsen delirium** — the main exception is withdrawal-related delirium; seizures, catatonia and some toxidromes are separate indications.',
-  'The reflexive benzodiazepine deepens delirium; alcohol or sedative withdrawal is the main exception.',
-  'avoid benzodiazepines unless the cause is alcohol or sedative withdrawal or there is another specific indication.',
-  'Benzodiazepines belong mainly to alcohol and sedative withdrawal; seizures, catatonia and some toxidromes are separate indications.',
-  'Avoid benzodiazepines, with the main exception of alcohol or sedative withdrawal, where they are the treatment; seizures, catatonia and some toxidromes are separate indications the team decides.',
+  ...sentences(APPROVED_FULL),
+  ...sentences(APPROVED_SHORT),
   'Delirium is acute/fluctuating inattention; benzodiazepines usually worsen it unless withdrawal is the cause.',
   'Benzodiazepines worsen non-withdrawal delirium.',
 ];
@@ -127,13 +124,35 @@ test('J5 fixtures: the approved wording, and the "usually" sentence, pass', () =
 test('J5 the guard is reading real text on every chosen surface', () => {
   const subjects = units().filter(u => isSubject(u.s));
   const surfaces = new Set(subjects.map(u => u.where.split(' › ')[0]));
-  assert.ok(subjects.length >= 10, `only ${subjects.length} benzodiazepine-and-withdrawal sentences found; the surfaces moved or the splitter broke`);
+  assert.ok(subjects.length >= 10, `only ${subjects.length} benzodiazepine sentences found; the surfaces moved or the splitter broke`);
   for (const expected of [...FILES, 'topic_meta.json', 'question_bank.json']) {
-    assert.ok(surfaces.has(expected), `no benzodiazepine-and-withdrawal sentence found in ${expected}; the guard would pass vacuously there`);
+    assert.ok(surfaces.has(expected), `no benzodiazepine sentence found in ${expected}; the guard would pass vacuously there`);
   }
 });
 
 test('J5 no bedside or tested surface teaches benzodiazepines in delirium as withdrawal-only', () => {
   const bad = units().filter(u => saysWithdrawalOnly(u.s)).map(u => `${u.where}: ${u.s.slice(0, 200)}`);
   assert.deepEqual(bad, [], 'withdrawal is the main exception; seizures, catatonia and some toxidromes are separate indications (J5)');
+});
+
+test('J5 the bedside guidance and keyed delirium question use the approved wording', () => {
+  const bank = JSON.parse(read('question_bank.json'));
+  const item = bank.items.find(question => question.id === 'qb_cog_004');
+  assert.ok(item, 'the tested delirium-management vignette must exist');
+  const answer = item.options.find(option => option.c);
+  assert.equal(answer?.key, 'D', 'the correct management answer stays keyed');
+  assert.ok(answer.t.includes(APPROVED_SHORT), 'the keyed option must name the routine-delirium rule');
+  assert.ok(item.why.includes(APPROVED_FULL), 'the rationale must give the specific indications');
+  assert.ok(item.evidence.includes(APPROVED_FULL), 'the linked management quote must use the reviewed language');
+
+  const summaries = JSON.parse(read('topic_meta.json'));
+  assert.equal(summaries['delirium.md'].cant, APPROVED_FULL);
+  assert.ok(read('04_Acute_and_Safety/Decision_Aids/decision-aids.html').includes(APPROVED_SHORT));
+  for (const file of [
+    '07_Evidence_and_Reading/Inpatient_Evidence/evidence_inpatient.md',
+    '07_Evidence_and_Reading/Landmark_Trials/shelf-mode.html',
+    '14_Tracks/Resident/cl_reference.md',
+  ]) {
+    assert.ok(read(file).includes(APPROVED_FULL), `${file} must name the specific indications`);
+  }
 });
