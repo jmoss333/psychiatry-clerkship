@@ -23,7 +23,8 @@
 - **Screen.** The USPSTF recommends screening adults for anxiety disorders, including pregnant and postpartum persons (grade B); the evidence is insufficient in adults 65 and older (I statement)[^uspstf-2023-anxiety-screening-adults]. A GAD-7 of 10 or more is the usual cutpoint[^kroenke-2010-phq-gad-review]. A positive screen starts a diagnostic interview; it is not a diagnosis.
 - **Clear the mimics first:** thyroid, cardiopulmonary, caffeine, stimulants, alcohol or sedative withdrawal, akathisia.
 - **Treat.** Psychotherapy and medication both work. For GAD, duloxetine, venlafaxine and escitalopram beat placebo with relatively good acceptability; benzodiazepines were effective but poorly tolerated[^slee-2019-gad-pharmacotherapy-nma].
-- **Social anxiety:** individual cognitive behavioral therapy (CBT) first, an SSRI if therapy is declined[^mayo-wilson-2014-social-anxiety-nma]. **Specific phobia:** exposure[^wolitzky-taylor-2008-specific-phobia].
+- **Social anxiety:** individual cognitive behavioral therapy (CBT) first, an SSRI if therapy is declined[^mayo-wilson-2014-social-anxiety-nma].
+- **Specific phobia:** exposure[^wolitzky-taylor-2008-specific-phobia].
 - **Don't stop too soon.** Responders switched to placebo relapsed more often within a year than those who stayed on their antidepressant (36.4% vs 16.4%)[^batelaan-2017-antidepressant-discontinuation-anxiety].
 
 ## 1 · Which anxiety disorder is it?
