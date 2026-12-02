@@ -113,9 +113,16 @@ test('B2 no question bank item teaches lithium as having the "strongest anti-sui
   assert.deepEqual(bad, [], 'say "a meaningful, if uncertain, anti-suicidal signal", matching t_mood.md and the primer');
 });
 // ---------- Batch 2: the judgment calls Joshua Moss, MD, decided on 2026-11-10 (J1, J2, J5) -----
-test('J1 no question tests the thiamine-glucose ORDER as a must', () => {
+test('J1 the questions test prompt thiamine, with immediate treatment for hypoglycemia', () => {
   const bad = QB.filter(i => /thiamine/i.test(JSON.stringify(i.options)) && /must occur before the glucose|most important step before administering the glucose/i.test(i.stem)).map(i => i.id);
-  assert.deepEqual(bad, [], 'the order rests on case reports and ASAM 2020 accepts either; test that thiamine accompanies the glucose');
+  assert.deepEqual(bad, [], 'ASAM 2020 allows either order or both together');
+  for (const id of ['qb_sud_002', 'qb_sud_003']) {
+    const item = QB.find(i => i.id === id);
+    assert.ok(item, id);
+    assert.match(item.options.find(o => o.c).t, /thiamine promptly/);
+    assert.match(item.pearl, /If glucose is urgently needed, give it immediately/);
+    assert.match(item.pearl, /in either order or together/);
+  }
 });
 test('J2 the shared CIWA-Ar surfaces defer to the unit and only the resident reference teaches example bands', () => {
   const aid = read('04_Acute_and_Safety/Decision_Aids/decision-aids.html');
@@ -139,6 +146,9 @@ test('J2 the shared CIWA-Ar surfaces defer to the unit and only the resident ref
   assert.match(reference, /ASAM 2020 severity examples.*<10 mild, 10–18 moderate, and ≥19 severe/);
   assert.match(reference, /For alcohol withdrawal delirium, the treating team selects an appropriate objective monitoring scale/);
 });
-test('J5 benzodiazepines in delirium: withdrawal is the main exception, not the single one', () => {
+test('J5 delirium teaching reserves benzodiazepines for specific indications', () => {
+  const delirium = read('04_Acute_and_Safety/Delirium/delirium_inpatient_teaching.md');
+  assert.match(delirium, /Avoid benzodiazepines for routine delirium management/);
+  assert.match(delirium, /withdrawal, an active seizure, catatonia, or a specific toxidrome/);
   none(/single exception of alcohol or sedative withdrawal/i, 'the library itself teaches benzodiazepines for seizures, catatonia and some toxidromes', u => !u.file.endsWith('question_bank.json'));
 });

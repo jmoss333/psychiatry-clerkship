@@ -541,7 +541,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Key paper:** Haber, NEJM 2025.
 
-- **Pearl:** Give **thiamine before or with glucose** in suspected alcohol use disorder — glucose metabolism consumes thiamine and can precipitate Wernicke's encephalopathy. The one thing this rule never licenses is withholding emergency dextrose from a hypoglycemic patient while thiamine is located. The "thiamine first" order rests on case reports, and ASAM 2020 accepts either order or both together; what matters is that an at-risk patient is not given carbohydrate without thiamine.
+- **Pearl:** Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together.
 
 **48. What is delirium tremens and when does it occur?**
 

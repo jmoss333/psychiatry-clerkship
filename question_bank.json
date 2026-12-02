@@ -547,14 +547,14 @@
         "label": "Withdrawal recognition card (COWS)",
         "href": "tools/withdrawal.html"
       },
-      "stem": "A 52-year-old man with a history of heavy daily alcohol use is admitted in early withdrawal — tremulous and tachycardic. A nurse is about to start an IV dextrose infusion for a fingerstick glucose in the low-normal range. Which step should accompany the glucose?",
+      "stem": "A 52-year-old man with heavy daily alcohol use is admitted in early withdrawal with tremor and tachycardia. He has documented hypoglycemia, and the nurse is treating it with IV dextrose. Which additional treatment should be given promptly?",
       "options": [
         {
           "key": "A",
           "t": "Obtain a CIWA-Ar score to guide benzodiazepine dosing before starting any IV fluids",
           "trap": {
             "name": "Sequence error",
-            "note": "CIWA-Ar scoring is essential for withdrawal management but does not address the thiamine question — both are needed, and thiamine is the specific safety step that accompanies glucose administration."
+            "note": "The withdrawal assessment guides treatment of withdrawal. Thiamine addresses the separate risk of Wernicke encephalopathy."
           }
         },
         {
@@ -562,12 +562,12 @@
           "t": "Confirm his blood alcohol level has cleared to zero before giving glucose-containing fluids",
           "trap": {
             "name": "It's just withdrawal",
-            "note": "Waiting for alcohol clearance before glucose misses the danger — the risk is Wernicke encephalopathy from carbohydrate loading in a thiamine-depleted brain, not from residual alcohol."
+            "note": "Documented hypoglycemia needs immediate treatment regardless of the blood alcohol level. This patient also needs prompt thiamine."
           }
         },
         {
           "key": "C",
-          "t": "Administer thiamine before or with the glucose to prevent Wernicke encephalopathy",
+          "t": "Give thiamine promptly to reduce the risk of Wernicke encephalopathy",
           "c": true
         },
         {
@@ -579,9 +579,9 @@
           }
         }
       ],
-      "why": "Sequence error and It's just withdrawal are the traps. Administering carbohydrate to a thiamine-depleted patient can precipitate Wernicke encephalopathy — a preventable neurologic emergency. Thiamine goes before or with the glucose, and it does not require a prior history of encephalopathy. The rule governs planned and maintenance carbohydrate, as here: it is not a licence to withhold emergency dextrose from a hypoglycemic patient while thiamine is located.",
-      "pearl": "Thiamine before or with glucose in a thiamine-depleted patient — carbohydrate loading can precipitate Wernicke encephalopathy. Never delay emergency dextrose for documented hypoglycemia — give the sugar immediately and the thiamine alongside it.",
-      "evidence": "t_sud.md 'Acute inpatient management' — Give thiamine before or with glucose; administering carbohydrate to a thiamine-depleted patient can precipitate Wernicke encephalopathy. The sequencing governs maintenance and repletion fluids and never justifies delaying dextrose in documented hypoglycemia."
+      "why": "Thiamine reduces the risk of Wernicke encephalopathy in a patient with heavy alcohol use. Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together.",
+      "pearl": "Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together.",
+      "evidence": "t_sud.md 'Acute inpatient management' — Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together."
     },
     {
       "id": "qb_cog_002",
@@ -2755,14 +2755,14 @@
         "label": "Open the Substance Use page",
         "href": "?page=t_sud.md"
       },
-      "stem": "A 57-year-old man with severe alcohol use disorder is admitted through the ED with altered mental status. The nurse establishes IV access and is preparing to infuse D5W. He appears malnourished and confused. Which step should accompany the glucose infusion?",
+      "stem": "A 57-year-old man with severe alcohol use disorder is admitted through the ED with altered mental status. He appears malnourished and confused. The nurse establishes IV access. Which treatment should the team give promptly for suspected Wernicke encephalopathy?",
       "options": [
         {
           "key": "A",
           "t": "Start a CIWA-Ar protocol — the altered mental status indicates active alcohol withdrawal requiring immediate benzodiazepine dosing.",
           "trap": {
             "name": "It's just withdrawal",
-            "note": "Starting symptom-triggered withdrawal treatment is appropriate, but thiamine should go in before or with the glucose — carbohydrate loading in a thiamine-depleted patient can precipitate Wernicke encephalopathy."
+            "note": "Altered mental status has multiple causes, and CIWA-Ar depends on reliable symptom reporting. Treat suspected Wernicke encephalopathy promptly."
           }
         },
         {
@@ -2770,12 +2770,12 @@
           "t": "Obtain a CT head to exclude intracranial pathology before administering any fluids.",
           "trap": {
             "name": "Imaging before treatment",
-            "note": "Imaging may be appropriate if there are focal deficits, but the immediate priority is empiric treatment — thiamine before or with the glucose — which cannot wait for CT."
+            "note": "Imaging may be appropriate if there are focal deficits. Treat suspected Wernicke encephalopathy without waiting for a scan."
           }
         },
         {
           "key": "C",
-          "t": "Administer IV thiamine before or together with the glucose-containing fluids — carbohydrate loading in a thiamine-depleted patient can precipitate Wernicke encephalopathy.",
+          "t": "Administer IV thiamine promptly for suspected Wernicke encephalopathy",
           "c": true
         },
         {
@@ -2783,13 +2783,13 @@
           "t": "Confirm blood alcohol level — management depends on whether the AMS is from intoxication or withdrawal.",
           "trap": {
             "name": "Labs before treatment",
-            "note": "A BAL may guide management but does not change the immediate thiamine requirement — carbohydrate loading without thiamine in a depleted patient is what precipitates Wernicke."
+            "note": "A blood alcohol level may guide the workup. Suspected Wernicke encephalopathy warrants prompt parenteral thiamine."
           }
         }
       ],
-      "why": "It's just withdrawal and Imaging before treatment both bypass the cheap, time-critical intervention: thiamine given before or together with the glucose. Wernicke encephalopathy — confusion, ophthalmoplegia, ataxia — can be precipitated when carbohydrate is infused into a thiamine-depleted nervous system. Here the D5W is routine maintenance and nothing is lost by giving thiamine with it. Read the rule correctly, though: in symptomatic hypoglycemia the dextrose goes in immediately and the thiamine goes in with it, because delayed correction of hypoglycemia causes its own neuronal injury.",
-      "pearl": "Thiamine before or with glucose in any malnourished or alcohol-dependent patient — but never delay emergent dextrose for documented hypoglycemia; give thiamine alongside.",
-      "evidence": "t_sud.md — Give thiamine before or with glucose; administering carbohydrate to a thiamine-depleted patient can precipitate Wernicke encephalopathy, and the sequencing never justifies withholding emergency dextrose."
+      "why": "Malnutrition and confusion warrant prompt parenteral thiamine when Wernicke encephalopathy is suspected. Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together.",
+      "pearl": "Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together.",
+      "evidence": "t_sud.md 'Acute inpatient management' — Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together."
     },
     {
       "id": "qb_sud_004",
