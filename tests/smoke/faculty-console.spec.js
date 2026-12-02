@@ -2712,7 +2712,8 @@ for (const layout of ['desktop', 'phone']) {
     await expect(frame).toHaveAttribute('src', new RegExp(first.deployId));
     await expect(page.getByText(/Published revision c{12}/)).toBeVisible();
     await sign();
-    await expect(page.getByText(/Review the current preview/)).toBeVisible();
+    const staleNotice = layout === 'phone' ? page : page.locator('#content-action-result');
+    await expect(staleNotice.getByText(/Review the current preview/)).toBeVisible();
     await page.getByRole('button', { name: layout === 'phone' ? 'Retry' : 'Retry preview', exact: true }).click();
     await expect(frame).toHaveAttribute('src', new RegExp(next.deployId));
     await expect(page.getByText(/Published revision d{12}/)).toBeVisible();
