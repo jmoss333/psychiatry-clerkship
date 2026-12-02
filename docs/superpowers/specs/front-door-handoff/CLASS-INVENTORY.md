@@ -5,7 +5,7 @@ The complete contract between `frontdoor.css` and the markup that tasks 3–9 em
 **Normative (2026-10-03):** this inventory and `frontdoor.css` are the source of truth for visual values; the hi-fi prototype is history (see the handoff README).
 
 **Source of truth:** `13_Faculty_Resources/_automation/site_build/frontdoor/frontdoor.css`
-(860 distinct `fd-*` selector names, 36 `is-*` state classes). Every class below has a rule in that file unless
+(879 distinct `fd-*` selector names, 36 `is-*` state classes). Every class below has a rule in that file unless
 marked *(no rule)*.
 
 **One-thread redesign, Phase 3 (2026-10-05)** — focused reading: one status line, the reviewed
@@ -279,6 +279,11 @@ concept-count status line when nothing is due), `caseWeek`):
           .fd-newcase <button data-fd-open>            the Case-of-the-Week announcement, only in the week it ships (fdNewCase)
             .fd-newcase__kicker / .fd-newcase__title / .fd-newcase__action
       .fd-purpose        <details>                    5. the preparation chooser (shell-owned open state)
+        .fd-prep                                       (only while "Before rounds" is the active purpose) "Presenting tomorrow" (F4)
+          .fd-prep__prompt <p> / .fd-prep__syndromes [role=group] button[data-today-prep] ×N / .fd-prep__phases [role=group] button[data-today-prep-phase] ×3
+          .fd-prep__card[data-prep-ref][data-prep-phase]   (once a syndrome is picked)
+            .fd-prep__title <h3> / .fd-prep__lead <p> / .fd-prep__lines <dl> > .fd-prep__line (dt label, dd attested text) ×N
+            .fd-prep__links <ul> > li > .fd-btn.fd-btn--ghost (data-fd-open for a page, href for a query-bearing drill/tool) / .fd-prep__epa <p> (resident build)
         .fd-prepare                                    the Prepare-for-tomorrow line + ghost button (sites shipping the tool)
       .fd-today__exam    <div>                        exam-date nudge: exam path only, until a date is stored
         .fd-today__examtext <p> / .fd-today__examcta <button data-fd-settings>
@@ -330,6 +335,7 @@ Removed from Today (2026-10-04): `.fd-consistency` (D2 — it now opens Learning
 | `.fd-quicktool` (label) | `fdQuickToolLabel` shows the title before its ` — ` subtitle ("The Interview Room"), and the full title rides on the button as `title` (2026-10-01). |
 | `.fd-list` | Flat rows separated by `.fd-row`'s own hairline (gap 0 since 2026-10-04). |
 | `.fd-consistency` | Seven-day activity strip (2026-09-02, not in the prototype). Derived at render time by `fdActivityDays` from the timestamps every tool already stores; nothing new is persisted. Since 2026-10-04 (owner decision D2) it renders at the top of **Learning activity & review** (`fdProgressMarkup`), not on Today. |
+| `.fd-prep`, `.fd-prep__prompt`, `.fd-prep__syndromes`, `.fd-prep__phases`, `.fd-prep__card`, `.fd-prep__title`, `.fd-prep__lead`, `.fd-prep__lines`, `.fd-prep__line`, `.fd-prep__links`, `.fd-prep__epa` | "Presenting tomorrow" (F4, 2026-10-18; `fdPrepPicker` / `fdPrepCard`, `fd_today.js`), rendered inside the purpose chooser only while *Before rounds* is active: syndrome pills (the topic hubs that carry a `clinicalWorkflow` block and ship on the site, from the build-injected `FD_PRESENTING`, minus any hub whose governance triplet is not `reviewed` — `fdPrepBound`, 2026-11-10: a drifted hub gets no pill and no card), hospital-day pills (Admission · Day 2–3 · presenting · Pre-discharge), then one card with a 3px teal left rule: `h3` "Topic · Phase", the phase's lead, the syndrome's own attested `clinicalWorkflow` / `firstMove` / `ruleOut` lines as `dt`/`dd` (label 12/700 uppercase dim, text 15/1.5), ghost links (guide → `data-fd-open`; Case of the Week → `data-fd-open`; drill / family scenario / tool → real `href`, since the Front Door action drops query parameters; a destination awaiting review carries `.fd-kit__pending` inside the link, as `.fd-newcase` does), and on the resident build the record's EPA codes. Every label is payload data (`presenting_tomorrow.json`); every line is the record's. `presenting_tomorrow.py` fails the build if any syndrome × phase cell renders fewer than 3 items. |
 | `.fd-prepare`, `.fd-prepare__title`, `.fd-prepare__copy` | Optional preparation invitation, emitted only for the resolved known tool item — INSIDE the preparation chooser (`fdTodayPurpose`) since 2026-10-04: a hairline-topped line (title in bold, the 5/15-minute sentence, the compact governance badge) plus one `.fd-btn--ghost[data-fd-open]`. No primary rule, durable state or nested scrolling. |
 | `.fd-offline` | One in-flow cache receipt after Today's actual primary card, or immediately after the APP's marked primary resource inside its starting-route resources or selected task's Prepare links. The Care entry stays in flow at ≤640px; the five-item dock is unchanged. State classes `.is-checking`, `.is-ready`, `.is-update`, and `.is-not-ready` change border shape/color and surface wash while visible text carries the meaning. It uses the existing warm palette tokens in light and dark themes; all controls meet `--fd-target-touch`. |
 | `.fd-today__exam` | Today's exam-date nudge, after the primary action (and the offline availability receipt when present), before the week list. Rendered only on the path that ends in an exam and only until a parseable date is stored (`fdExamDatePrompt`, `fd_state.js`). The date has exactly one home, the settings panel's Pacing field (`.fd-set__date`, `fd_sheet.js`) — this nudge carries no field of its own. `.fd-today__examcta` reopens Settings via the SAME `data-fd-settings` action the gear exposes: a second *trigger* for one action, not a second action. It does not disappear on its own — closing the field's `change` handler only sets `baseStale` (`fd_wire.js`); Today's base render, this nudge included, is rebuilt the next time `absorbStaleBase` finds that flag set, which is exactly when the panel closes (`data-fd-close-sheet` always touches `sheet`, a base-triggering settlement). That render destroys the CTA along with the rest of the stale Today markup, so `restoreInvoker` finds it disconnected and falls back to `equivalentControl` — any live control sharing the same action attribute and value, i.e. the gear — needing no bespoke focus-restore code of its own. (2026-09-26 — previously this duplicated the panel's own `<input type=date>` inline and deliberately avoided `data-fd-settings` for this same reason, before this settle-on-close path was confirmed to cover it.) |
@@ -853,6 +859,10 @@ the Library.
 
 ## 6. Reader (reading / tool pane)
 
+In reading text, a dotted underline on a medication name opens its reviewed Pharmacy card.
+The inline button inherits the surrounding type and prints as ordinary text. Closing the
+card returns focus to the same word and preserves the reading position.
+
 When a resource opens from Search, the top `.fd-reader__back` button becomes “Back to search results.”
 It restores the query, expansion, selected action and results scroll from the current visit.
 The saved result order survives a delayed page-text load. Editing or starting a new search uses
@@ -975,7 +985,7 @@ Resources opened from the ordinary navigation retain their tab return control.
 | `#dinner-map` | Three patient answers add stops to the evening map. The nurse’s callback updates the unit pin and determines whether the handoff can confirm a meal is ready for pickup. |
 | `#therapy-chain` | Two illustrated ward observations bracket the patient’s account. Eliciting and recording both links opens three offers. The team update reflects the selected offer and the patient’s reply. |
 | `#coach-line` | Select a transcript and a student line, invite self-assessment, then rehearse feedback and a next attempt. The transcript and coaching panel stack on narrow screens. |
-| `.visual-practice` | In-reading room choices, paired observation frames, evidence cards, parent accounts and selectable trend charts. Named disclosures keep each answer with its source. The two catatonia frames open independently so learners can compare both observations. |
+| `.visual-practice` | In-reading room choices, paired observation frames, evidence cards, parent accounts and selectable trend charts. Jules’s Agitation case places a labeled native audio control beside each unlocked line. Named disclosures keep each answer with its source. The two catatonia frames open independently so learners can compare both observations. |
 | `.bedside-case` | Paired bedside and rounds exercises in Collateral, Adjustment Disorders, ECT and Somatic Symptom Disorders. Choices update the observation log, symptom timeline, patient-specific counseling or return visit card. Each worked handoff uses the current choices and opens on request. |
 | `.al-case` | Neurodevelopmental Disorders. The conversation in `#alex-lunch` unlocks the handoff edit in `#al-res`. The learner opens the worked handoff and its interpretation after identifying the unsupported appetite claim. Changing Alex’s reply clears both. |
 | `.aw-case` | Psychotic Disorders. In `#ari-weeks`, the two rows share an eight-week scale and the learner fills weeks 4–6 from Ari’s reply. A matching mark opens the handoff in `#aw-handoff`. Its disclosure combines that history with the selected record. The case clears the previous sentence when the reply, mark or record changes. |
@@ -1073,6 +1083,9 @@ preview. Full behavior and content-preservation contract:
 | `.fd-guide-find` | Page-scoped finder form. The narrow desktop margin stacks its field and action; the wider mobile flow pairs them. The label spans all form columns; input shrinks safely and action remains visible. |
 | `.fd-guide-results` | Finder feedback/results. Result buttons fill their container and wrap text. |
 | `#elena-visit` | Two illustrated views from Elena’s chair show whom the student addresses. Replaying an opening controls the dialogue and repair. Each resident question supplies its own answer and rounds sentence. |
+| `#impulse-breakfast` | The morning timeline expands each interview in place. The rounds handoff draws facts only from accounts opened in the selected history. |
+| `#grief-consult` | A second medicine page pairs the bedside illustration with the nurse’s page or the patient’s latest words. A handoff becomes available after the learner clarifies his request or hears his safety disclosure. |
+| `#consult-callback` | In Consult Psychiatry the pager, three interviews and callback stay together. The consult question follows the sources heard, and trying a callback can reopen a missing interview. |
 | `#night-witness` | Nico’s collateral call under Bring It Back to the Team. Three overnight dials track reports from Luz and the selected follow-up. The learner’s interpretation controls coaching. Opening the rounds sample combines only the selected accounts. |
 | `.cultural-chart` | Cultural Formulation interview and note-writing disclosure in their authored sections. Native question disclosures share visit-local evidence with the worked note. Phrase buttons trace to exact patient quotations. Source opening through guide search counts, print expansion does not. |
 | `#referral-call` | Eating Disorders exercise within Medical instability. The three source disclosures, lead-selection buttons and sample handoff share visit-local state. The compact vitals table fits the phone reading column. |
@@ -1189,6 +1202,7 @@ patient information, or an attestation, and it never turns a website action into
           .fd-result__title
           governanceBadge
           .fd-result__meta
+          .fd-result__excerpt       (optional complete source sentence; matching words in <mark>)
       .fd-searchpanel__empty          (no-results state; long pasted words wrap within the panel)
       .fd-searchpanel__related        (up to three curated equivalent-query buttons after results)
       .fd-searchpanel__recovery       (zero matches: suggested spelling when available / Edit search / Browse Library / blank Capture)
@@ -1212,10 +1226,12 @@ reference its existing "reference · not reproduced" line. On phones the panel s
 | `.fd-searchpanel__related` | Up to three alternatives from the same curated synonym groups used for matching; no suggestions for unknown terms. Appears after results, preserving safety priority. Buttons wrap at phone widths with 44px targets, update the transient query, reset expansion and focus the input; nothing is saved. |
 | `.fd-searchpanel__recovery` | Zero-match actions stack with at least 44px targets. A known misspelling offers “Did you mean …?” when the correction has results on this site. Tapping it searches for the corrected term. Edit search focuses the existing query. Browse opens the current audience's Library. Capture closes Search and opens a blank editor; Cancel/Escape restores the transient query and input focus. Only explicit Save stores the learner's question. Faculty preview omits Capture; APP omits the Library route. |
 | `.fd-searchpanel[data-pharmacy-lookup]` | A reviewed medication opens in an embedded Pharmacy card between Back to search results and the return control. The originating surface stays mounted. |
-| `.fd-searchpanel__body` | `max-height:46vh` + scroll. The scroll container. |
+| `.fd-searchpanel__body` | `max-height:46vh` + scroll. The scroll container. Native scroll anchoring is disabled because hydration/return explicitly restore the selected row and scroll; late updates reserve room for the selected row's focus outline. |
 | `.fd-searchpanel__summary` | Wrapping count/action row inside the scroll container. A typed query reports the complete match count; >8 matches offer a stable toggle with `aria-expanded` and `aria-controls="fd-search-results"`. Expansion reveals the remaining matches without changing rank or the first result. It resets on input, search opening/closing, and history navigation; never persisted. Empty-query suggestions stay capped at 8. |
 | `.fd-searchpanel__group` | 12px/700 group label, `--fd-text-mid`; `.is-safety` in `--fd-danger-dark`; `.is-care` olive-deep. |
 | `.fd-result` | A `8px | 1fr` grid at every width (title, badge and meta stack in column 2). `.is-first`: `--fd-danger-wash` background, 700 title. |
+| `.fd-guide-passage-review` | A guide opened from a matching search result shows its current high-risk review warning immediately before the selected paragraph. The warning receives focus and returns to its normal location above the title when the learner leaves the passage or prints. |
+| `.fd-result__excerpt` | Optional source sentence in column 2, up to 240 characters, wrapping without clipping. Literal query words (or the existing five-character prefix rule) are highlighted with escaped `<mark>` text. More distinct matching words wins; ties keep source order. A content-addressed prose file loads once after a nonempty search, outside the offline precache budget. Missing/offline prose and unmatched passages omit the excerpt. Late prose preserves focus and row visibility. Excerpts never change ranking, and the return-to-search snapshot preserves them alongside rows and scroll. |
 | `.fd-result__dot` | Default: outlined 1.5px `--fd-text-dim` ring (a page); `.is-tool` teal fill; `.is-safety` danger fill; `.is-care` olive-deep fill. |
 | `.fd-result.is-care` | Static external ReConnect result rendered as an anchor. `data-care-resource` pairs the visible first result with the controller's Enter shortcut, so keyboard activation clicks that exact fixed anchor. Curated search terms are matched locally; the learner's query is never added to the URL or sent to ReConnect. Explicit safety results still sort first. |
 
@@ -1496,3 +1512,42 @@ Both circuits label the current case with `.fd-circuit__case`. The facilitator u
 During “Repeat the handoff,” the timer caption displays the observer’s selected feedback focus. The observer can share a link or QR code that opens the facilitator timer with that focus selected.
 
 When the repeat ends, the primary timer button takes the facilitator to the receiver read-back. On phones up to 430px wide, a selected feedback focus shares the first row with the countdown. The controls sit on a separate row so switching from Start to Read-back leaves the focus and time readable.
+
+### Reference excerpts — "In the paper's own words" (2026-11-25)
+
+`fd_ref_evidence.js` appends one collapsed `<details class="fd-ref-evidence">` to the end of a
+reading's list item (`li`) when the item cites a PMID or DOI that `evidence_excerpts.json` knows.
+Four selectors, no new colour, no state class:
+
+| Class | Element | Notes |
+|---|---|---|
+| `.fd-ref-evidence` | `details` | Sits inside the citing `li`, after the citation text. Scales with `--fd-reading-scale`. |
+| `.fd-ref-evidence__toggle` | `summary` | "In the paper's own words"; a 44px touch target with the shared 3px focus ring. |
+| `.fd-ref-evidence__quote` | `blockquote` | The verbatim span. Upright, not italic: it is a quotation, not emphasis. |
+| `.fd-ref-evidence__meta` | `p` | Span kind and the date it was checked against the source. |
+
+⚠ trap: the excerpt lives inside the `li`, so any rule that styles `li > *` in a reading also
+reaches it. It carries text only: no links, buttons or storage.
+
+**Tappable citations.** `fdRefCiteMarkup` gives each entry of the page's closing References list
+`id="fd-ref-N"` and `tabindex="-1"`, and turns each bracketed number in the text above it that
+names an entry into `<button type="button" class="fd-cite">N</button>` (the brackets stay text).
+A tap opens a collapsed `.sec-c` section if the entry sits in one, scrolls the entry to the
+middle of the screen and focuses it. One selector:
+
+| Class | Element | Notes |
+|---|---|---|
+| `.fd-cite` | `button` | Inline, inherits the sentence's font; underlined teal like a link. Never inside a link, code, a heading or another button. |
+
+### "Updated since you last opened it" (2026-11-25)
+
+`fd_page_changed.js` keeps the page's author-set `<!-- content-updated: YYYY-MM-DD -->` marker and the
+day it was opened on the device (`cw_page_seen_v1`, ref → `{v, at}`, capped at 400 pages) each time
+the reader opens it. When a page the learner marked read is opened with a marker other than the one
+the device last saw, one status line goes directly after the page's `h1`, once; the next open is
+silent. An unmarked edit (a typo fix) never shows it. Learner reader only, never the faculty preview.
+
+| Class | Element | Notes |
+|---|---|---|
+| `.fd-page-changed` | `p[role=status]` | Olive wash and rule (information, not danger). Scales with `--fd-reading-scale`. |
+
