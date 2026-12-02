@@ -202,19 +202,17 @@ week pages and the smoke job went green, which is how the gap surfaced.
 row covers, and give its `settle()` an assertion that the machinery actually ran — otherwise a
 regression is silently re-baselined as the new normal on the next refresh.
 
-Baselines are Ubuntu/Chromium artifacts. Do not generate or commit replacements from macOS.
-Refresh them only after publishing an authorized branch:
+Baselines are Ubuntu/Chromium artifacts. Use **Collect visual baselines** after publishing and
+reviewing the branch.
 
-1. Open GitHub Actions → **Refresh visual baselines**.
-2. Run the workflow for that branch.
-3. Inspect the workflow's baseline commit. It may touch `tests/smoke/baseline/` and nothing
-   else, and it carries no CI-skip token.
-4. Wait for the PR's own **pull_request** CI run on that commit, and merge on its result.
-   With the baseline GitHub App configured (the Setup note at the top of
-   `.github/workflows/refresh-baselines.yml`) that run starts by itself. Without it, GitHub
-   holds the run for a maintainer: PR → Checks → the CI run → **Approve and run**. A
-   `workflow_dispatch` run of CI on the same commit does not count toward the PR's required
-   checks, even when it is green (#839).
+1. In GitHub Actions, dispatch the workflow from the default branch and enter the full PR head SHA.
+2. Verify the run's workflow ref and input SHA, then confirm the PR is still at that head.
+3. Download the matching artifact. Open the expected PNGs for visual review and compare their
+   names and dimensions with the existing baseline inventory before copying them. The artifact
+   comes from a runner that executes PR code, so treat everything in it as untrusted input.
+4. Commit only the approved PNGs under `tests/smoke/baseline/` to the feature branch. Run the
+   usual branch guard and wait for the PR's own checks on the new commit. Use a commit message
+   that allows CI and both deploy previews to run.
 
 The visual project is expected to remain red while the new semantic baselines are absent. That
 handoff is separate from the functional projects, which must be green first.
