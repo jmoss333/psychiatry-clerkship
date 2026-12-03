@@ -166,8 +166,8 @@ test('Front Door Library exactly matches the projected placed refs', async ({ pa
   const rendered = await page.locator('.fd-collink[data-fd-open]').evaluateAll(controls => (
     controls.map(control => control.getAttribute('data-fd-open')).sort()
   ));
-  // +1 MS3 on 2026-10-03: the preparation guide is placed in its Library overlay.
-  const expectedCount = isResidentProject(testInfo.project.name) ? 95 : 90;  // +1 both: how-we-know.html (2026-11-10); +1 both: scale-chooser.html (2026-11-05); +1 both: family-meeting-sim.html (2026-10-27); +2 both: Maine law page + navigator (2026-10-27);  // res 94 -> 90 (C2): 4 MS3-track pages excluded;  // +2, WP-T3; res +1 rp-post-event-huddle.html (2026-09-04); +1 both pharmacy.html (2026-09-30)
+  // The shared family listening lab adds exactly one placement in each edition.
+  const expectedCount = isResidentProject(testInfo.project.name) ? 96 : 91;
 
   expect(new Set(expected).size).toBe(expectedCount);
   expect(new Set(rendered).size).toBe(expectedCount);
