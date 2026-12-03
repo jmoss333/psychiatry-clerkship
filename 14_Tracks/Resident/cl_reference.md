@@ -34,6 +34,11 @@ The MS3 [Consult module](?page=exp_consult.md) teaches *what to notice and when 
 - **Activated charcoal does not bind lithium** — consider whole-bowel irrigation for sustained-release ingestions.
 - Recheck levels after dialysis — **rebound** from tissue redistribution is expected.
 
+## Alcohol withdrawal (CIWA-Ar)
+- **ASAM 2020 severity examples for interpretable CIWA-Ar scores:** <10 mild, 10–18 moderate, and ≥19 severe. Use your unit’s protocol and the full clinical picture for management.
+- **Use CIWA-Ar only when the patient can reliably report symptoms.** If they cannot, use the treating team’s monitoring pathway. For alcohol withdrawal delirium, the treating team selects an appropriate objective monitoring scale and manages dosing under the unit’s protocol.
+- A prior withdrawal seizure or delirium tremens warrants early assessment and treatment planning even when the score is low.
+
 ## QTc / torsades de pointes
 - **Act at QTc ≥500 ms, or an increase ≥60 ms** from baseline.
 - Replete **K⁺ >4.0 mEq/L** and **Mg²⁺ >2.0 mg/dL**; reconcile every QT-prolonging drug and interaction.
@@ -44,7 +49,7 @@ The MS3 [Consult module](?page=exp_consult.md) teaches *what to notice and when 
 ## Delirium — the numbers you'll be asked
 - **Multicomponent non-pharmacologic prevention (HELP)** is first-line and reduces incident delirium by roughly **40–53% (OR ~0.47)** (Hshieh 2015 meta-analysis).
 - **Antipsychotics do not prevent or shorten delirium:** MIND-USA (n=566) found haloperidol and ziprasidone no better than placebo. Reserve low-dose, short-course antipsychotics for *distressing* agitation only.
-- **Benzodiazepines worsen delirium** — except when the delirium is withdrawal-related.
+- **Benzodiazepines.** Avoid benzodiazepines for routine delirium management. They can worsen confusion and sedation. The treating team may use them for a specific indication such as alcohol or sedative withdrawal, an active seizure, catatonia, or a specific toxidrome.
 - Dexmedetomidine reduces delirium vs. benzodiazepine sedation in the ICU (context-specific; don't over-generalize to the floor).
 
 ## Decisional capacity — quick epidemiology
