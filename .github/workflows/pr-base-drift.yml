@@ -3,8 +3,7 @@ name: PR base drift advisory
 # GitHub already computes mergeability when a PR opens. This workflow covers the
 # missed transition: main moves later and an existing PR becomes conflicted or its
 # tests no longer describe the same tree as its branch-head preview. It runs only
-# trusted code from main and writes a neutral/success Check Run; it never modifies
-# a PR branch, posts comments, or acts as a required gate.
+# trusted code from main and reports each PR in the workflow summary.
 on:
   push:
     branches: [main]
@@ -13,7 +12,6 @@ on:
 permissions:
   contents: read
   pull-requests: read
-  checks: write
 
 concurrency:
   group: pr-base-drift-advisory
@@ -43,8 +41,9 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Refresh advisory checks for every open PR
+      - name: Report base drift for open PRs
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 13_Faculty_Resources/_automation/maintenance/pr_base_drift.py
+        run: |
+          python3 13_Faculty_Resources/_automation/maintenance/pr_base_drift.py >> "$GITHUB_STEP_SUMMARY"
