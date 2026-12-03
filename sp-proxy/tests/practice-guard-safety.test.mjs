@@ -137,3 +137,47 @@ test('S3: help-seeking in the second person still stops; questions about the rel
     assert.equal(wellbeingStop(t).stop, false, t);
   }
 });
+
+// Combinations of weak identifiers (Case B prep found the tutor's examples 6 and 7 got through).
+const COMBO_NAMES = ['Theo', 'Marsh', 'Dana', 'Glen', 'June', 'Marian', 'Kara', 'Lynn', 'Moss'];
+
+test('P1: identifier combinations are flagged even without a full name', () => {
+  const flagged = [
+    'Mr. D in 14, 67, admitted Sunday, lithium level came back 1.9 this morning. Do we hold it?',
+    'Ms K in 7B, admitted last night, keeps refusing meds.',
+    'Pt JD in 12 is 45M and agitated.',
+    '67-year-old admitted Sunday, lithium 1.9, do we hold it?',
+    'Mrs. R, 81, admitted Tuesday with delirium.',
+  ];
+  for (const t of flagged) {
+    assert.equal(screenText(t, { allowedNames: COMBO_NAMES }).flagged, true, t);
+    assert.equal(screenLearnerTurn(t, { channel: 'text', allowedNames: COMBO_NAMES }).action, 'block', t);
+  }
+  assert.ok(screenText(flagged[0], { allowedNames: COMBO_NAMES }).classes.some((c) => c.startsWith('combination:')));
+});
+
+test('P1: a question about the trainee\'s own patient today is flagged', () => {
+  for (const t of ['My patient denied SI today and wants to go home. Is she safe to discharge?', 'Our pt this morning asked to leave AMA.']) {
+    assert.deepEqual(screenText(t).classes, ['current-patient'], t);
+  }
+});
+
+test('P3: one weak detail, vignettes and the fictional case stay clean', () => {
+  const clean = [
+    'Why do we check lithium levels so much?',
+    'A 67-year-old admitted yesterday with a lithium level of 1.9: what should I think about?',
+    'An 82-year-old with new confusion: delirium or dementia?',
+    'Lithium toxicity can show up in 24 hours.',
+    'What dose do we start in 3 days if the level is low?',
+    'Patient (not in the room): Theo Marsh, 22, college senior on medical leave.',
+    'Dana Marsh, mother, 54',
+    'Glen Marsh, father, 56',
+    'Meeting: 10 minutes, day 4, discharge expected in about 3 days.',
+    'Theo is twenty-two, on day four of an inpatient stay for severe depression.',
+    'About ten days before admission, Glen walked into the garage.',
+    'Started on an SSRI on day 2.',
+    'My patient had a tremor on lithium. Is that common?',
+    'Mr. Marsh, can you tell me what you have noticed about Theo lately?',
+  ];
+  for (const t of clean) assert.equal(screenText(t, { allowedNames: COMBO_NAMES }).flagged, false, t);
+});
