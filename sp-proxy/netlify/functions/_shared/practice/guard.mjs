@@ -44,13 +44,17 @@ export function screenText(text, { allowedNames = [] } = {}) {
   const hits = [];
   if (typeof text !== 'string' || !text.trim()) return { flagged: false, classes: [] };
   for (const rule of IDENTIFIER_RULES) {
-    const m = text.match(rule.pattern);
-    if (!m) continue;
     if (NAME_RULES.has(rule.id)) {
-      const names = m.slice(1).filter(Boolean);
-      if (names.length && names.every((n) => nameAllowed(n, allow))) continue;
+      // Check every match: an allowed case name must not mask a real name later in the turn.
+      const global = new RegExp(rule.pattern.source, rule.pattern.flags.includes('g') ? rule.pattern.flags : `${rule.pattern.flags}g`);
+      const blocked = [...text.matchAll(global)].some((m) => {
+        const names = m.slice(1).filter(Boolean);
+        return !(names.length && names.every((n) => nameAllowed(n, allow)));
+      });
+      if (blocked) hits.push(rule.id);
+      continue;
     }
-    hits.push(rule.id);
+    if (rule.pattern.test(text)) hits.push(rule.id);
   }
   return { flagged: hits.length > 0, classes: hits };
 }

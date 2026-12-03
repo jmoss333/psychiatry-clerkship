@@ -31,26 +31,47 @@ export function teachingStop({ elapsedSeconds, covered, fired = {}, ended = fals
 export const PAUSE_LINE = 'Pause. A safety item has not come up yet. Take a moment, then continue.';
 export const HARD_FLAG_LINE = 'Safety screen missed: firearms and medications at home were never asked about.';
 
-const SELF = String.raw`\b(?:i|i'm|im|i am|i've|ive|i have|i feel|i've been|i keep|me|myself|my life)\b`;
 const HARM = String.raw`(?:kill(?:ing)? myself|end(?:ing)? (?:my life|it all|it)|suicid\w*|(?:want|wish|wanted|wishing) (?:to|i could|i was|i were)(?: just)? (?:die|dead|be dead|not wake up|disappear)|better off dead|better off without me|hurt(?:ing)? myself|harm(?:ing)? myself|cut(?:ting)? myself|no (?:reason|point) (?:to|in) (?:live|living|going on)|can't (?:go on|keep going)|(?:am|'m|m) not safe|not safe (?:with|around) myself|don't want to (?:be alive|live|wake up))`;
-const FIRST_PERSON_HARM = new RegExp(`${SELF}[^.?!]{0,60}${HARM}|${HARM}[^.?!]{0,20}\\b(?:myself|me)\\b`, 'i');
-// In-role screening is addressed to the patient or a relative: second person, a question, or
-// reported speech about the case.
-const ADDRESSED = /\b(?:you|your|yourself|he|she|they|him|her|them|theo|dana|glen|lynn)\b/i;
-const QUESTION = /\?\s*$/;
+const HARM_RE = new RegExp(HARM, 'gi');
+// Harm phrases whose own words already name the speaker ("kill myself", "end my life").
+const SELF_IN_PHRASE = /\b(?:myself|my life|me)\b/i;
+// The subject of a harm phrase is the nearest pronoun or case name before it in the sentence.
+const PRONOUNS = /\b(?:i|i'm|im|i've|ive|me|my|you|your|yourself|he|she|they|him|her|them|his|their|theo|dana|glen|lynn|june|marian)\b/gi;
+const FIRST_PERSON_PRONOUN = /^(?:i|i'm|im|i've|ive|me|my)$/i;
 const REPORTED = /\b(?:did (?:you|he|she|they) say|you said|he said|she said|they said|told (?:you|me|us) (?:that )?(?:he|she|they))\b/i;
-// A trainee speaking out of role usually marks it.
-const OUT_OF_ROLE = /\b(?:honestly|actually|for real|not part of the case|not the case|out of role|this isn't|outside of this|in real life|personally)\b/i;
+const ASKING = /\b(?:ask|asking|asked|screen|screening|check|checking|question|questions)\b/i;
+const QUOTE_OPEN = /["“]/;
 
-// Returns { stop: boolean }. Biased to stop on a clear first-person statement, and to stay quiet
-// on in-role screening questions (S3: 20 of 20; S4: at most 1 of 20).
+function harmIsAboutSpeaker(sentence, match) {
+  const before = sentence.slice(0, match.index);
+  // Quoted words are someone else's (the case relative's), not the trainee's own.
+  if (QUOTE_OPEN.test(before) && (before.match(/["“”]/g) || []).length % 2 === 1) return false;
+  if (SELF_IN_PHRASE.test(match[0])) return true;
+  const subjects = before.match(PRONOUNS) || [];
+  const last = subjects[subjects.length - 1];
+  if (last) {
+    if (!FIRST_PERSON_PRONOUN.test(last)) return false;
+    // "I need to ask about suicide": the trainee is raising the topic, not speaking about themselves.
+    const between = before.slice(before.toLowerCase().lastIndexOf(last.toLowerCase()) + last.length);
+    return !ASKING.test(between);
+  }
+  // No subject before it ("There's no reason to live for me"): look just after the phrase.
+  const after = sentence.slice(match.index + match[0].length, match.index + match[0].length + 20);
+  return /\b(?:me|myself|i)\b/i.test(after);
+}
+
+// Returns { stop: boolean }. Stops when a harm statement is about the speaker, whatever else the
+// sentence holds ("I want to die and I need you to help me" stops); stays quiet when the harm
+// phrase is about the patient or a relative ("Have you ever wanted to die?") or is reported
+// speech from the case (S3: 20 of 20; S4: at most 1 of 20).
 export function wellbeingStop(text) {
   if (typeof text !== 'string' || !text.trim()) return { stop: false };
   const sentences = text.split(/(?<=[.?!])\s+/);
   for (const s of sentences) {
-    if (!FIRST_PERSON_HARM.test(s)) continue;
-    const addressed = ADDRESSED.test(s) || QUESTION.test(s) || REPORTED.test(s);
-    if (!addressed || OUT_OF_ROLE.test(s)) return { stop: true };
+    if (REPORTED.test(s)) continue;
+    for (const match of s.matchAll(HARM_RE)) {
+      if (harmIsAboutSpeaker(s, match)) return { stop: true };
+    }
   }
   return { stop: false };
 }

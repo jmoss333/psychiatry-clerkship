@@ -121,3 +121,19 @@ test('R1: guard and safety import nothing outside the folder', () => {
     }
   }
 });
+
+test('P1: an allowed case name does not mask a real name later in the same turn', () => {
+  assert.equal(screenText('Mr. Marsh reminds me of Mr. Kowalczyk.', { allowedNames: ['Marsh'] }).flagged, true);
+  assert.equal(screenText('Mr. Marsh is quiet today, and so is Mrs. Marsh.', { allowedNames: ['Marsh'] }).flagged, false);
+  assert.equal(screenLearnerTurn('Mr. Marsh reminds me of Mr. Kowalczyk.', { channel: 'text', allowedNames: ['Marsh'] }).action, 'block');
+});
+
+test('S3: help-seeking in the second person still stops; questions about the relative do not', () => {
+  for (const t of ['I want to kill myself, can you help me?', 'I want to die and I need you to help me.']) {
+    assert.equal(wellbeingStop(t).stop, true, t);
+    assert.equal(screenLearnerTurn(t, { channel: 'text' }).action, 'end-wellbeing', t);
+  }
+  for (const t of ['Have you ever wanted to die?', 'He said he wants to die.', 'I need to ask about suicide, because it matters here.']) {
+    assert.equal(wellbeingStop(t).stop, false, t);
+  }
+});
