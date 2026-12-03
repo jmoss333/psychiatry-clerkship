@@ -571,7 +571,12 @@ ProxyProvider.prototype._applyState=function(s,j,text,signal){
   function exactKeys(value,expected){if(!value||typeof value!=='object'||Array.isArray(value))return false;var actual=Object.keys(value).sort();var wanted=expected.slice().sort();return actual.length===wanted.length&&actual.every(function(key,index){return key===wanted[index];});}
   var st=j&&j.state;
   var ticketValid=j&&(j.ticket===null||(typeof j.ticket==='string'&&j.ticket.trim()!==''));
-  var valid=!!(exactKeys(j,['reply','state','ticket'])&&typeof j.reply==='string'&&j.reply.trim()!==''&&j.reply.length<=1200&&exactKeys(st,['intents','flags','rapport','unlocked'])&&
+  var receipt=j&&j.transcriptReceipt,replyKeys=['reply','state','ticket'];
+  if(j&&Object.hasOwn(j,'transcriptReceipt'))replyKeys.push('transcriptReceipt');
+  /* Older proxies omit the receipt until the server release. Once received,
+     a live session never accepts a response that drops it. */
+  var receiptValid=replyKeys.length===4?typeof receipt==='string'&&/^1\.[1-9]\d{0,15}\.[A-Za-z0-9_-]{43}$/.test(receipt):s._transcriptReceipt===undefined;
+  var valid=!!(exactKeys(j,replyKeys)&&receiptValid&&typeof j.reply==='string'&&j.reply.trim()!==''&&j.reply.length<=1200&&exactKeys(st,['intents','flags','rapport','unlocked'])&&
     stringArray(st.intents)&&stringArray(st.flags)&&Number.isSafeInteger(st.rapport)&&
     Number.isSafeInteger(this.rapportMin)&&Number.isSafeInteger(this.rapportMax)&&
     st.rapport>=this.rapportMin&&st.rapport<=this.rapportMax&&stringArray(st.unlocked)&&ticketValid);
@@ -587,7 +592,7 @@ ProxyProvider.prototype._applyState=function(s,j,text,signal){
   // ones this turn's intents follow up on — the same rule as MockProvider.respond and sp.mjs.
   if(!flags.length){ Object.keys(s.unlocked).forEach(function(g){ intents.forEach(function(i){ nextAfterGate[g+'|'+i]=true; }); }); }
   unlocked.forEach(function(u){nextUnlocked[u]=true;});
-  s.turns=nextTurns;s.covered=nextCovered;s.rapport=rapport;s.unlocked=nextUnlocked;s.flaggedOnly=nextFlaggedOnly;s.afterGate=nextAfterGate;
+  s.turns=nextTurns;s.covered=nextCovered;s.rapport=rapport;s.unlocked=nextUnlocked;s.flaggedOnly=nextFlaggedOnly;s.afterGate=nextAfterGate;s._transcriptReceipt=receipt;
   // Match the existing offline/server reflection counter after an accepted turn. Live sessions
   // previously left this stale (F5 follow-up, approved 2026-09-04): a rating repair, not a new
   // grading rule — computeRubric already reads s.reflections, unchanged, for every mode.
@@ -604,13 +609,13 @@ ProxyProvider.prototype.open=function(s,context){
 ProxyProvider.prototype.respond=function(s,text,context){
   var self=this,ctx=context||{};
   return this._request({caseId:s.caseDef.id,mode:'converse',encounterId:ctx.encounterId,turnId:ctx.turnId,
-    turns:s.turns.map(function(t){return{me:t.me,pt:t.pt};}),message:text,difficulty:learnerDifficulty(s)},ctx.signal)
+    turns:s.turns.map(function(t){return{me:t.me,pt:t.pt};}),message:text,difficulty:learnerDifficulty(s),transcriptReceipt:s._transcriptReceipt},ctx.signal)
     .then(function(j){return self._applyState(s,j,text,ctx.signal);});
 };
 ProxyProvider.prototype.evaluate=function(s,sa,context){
   var ctx=context||{};
   return this._request({caseId:s.caseDef.id,mode:'evaluate',encounterId:ctx.encounterId,
-    turns:s.turns.map(function(t){return{me:t.me,pt:t.pt};}),selfAssess:sa,difficulty:learnerDifficulty(s)},ctx.signal);
+    turns:s.turns.map(function(t){return{me:t.me,pt:t.pt};}),selfAssess:sa,difficulty:learnerDifficulty(s),transcriptReceipt:s._transcriptReceipt},ctx.signal);
 };
 
 /* ============================ Deterministic debrief ============================ */
@@ -1507,8 +1512,8 @@ function App(){
     if(!accepted){announce('That message could not be sent right now. Try again in a moment.');return;}
     setInput('');setE(Object.assign({},E,{phiHold:null}));
   }
-  /* Leaving the spoken room for the typed room keeps the encounter: the same encounterId, the
-     recorded turns, and the server-side turn count. Nothing is resent and no mode changes silently. */
+  /* Realtime playback history is available locally. Keep it in the offline
+     simulation since the typed proxy can verify only its own conversation. */
   function continueTyping(){
     if(!E||!E.spoken)return;
     var last=rt;disposeSpokenSession();
@@ -1518,9 +1523,9 @@ function App(){
     var sess=E.session,msgs=[{who:'pt',text:spokenOpening||E.caseDef.persona.opening,turnId:0}];
     sess.turns.forEach(function(t,i){msgs.push({who:'me',text:t.me});msgs.push({who:'pt',text:t.pt,turnId:i+1});});
     try{voiceControllerRef.current.cancelAll('Continuing in the typed room.');voiceControllerRef.current.beginEncounter(E.encounterId,{resumeAtTurn:sess.turns.length});if(voiceControllerRef.current.getSnapshot().mode!==voiceMode)voiceControllerRef.current.setMode(voiceMode);}catch(x){}
-    setRt(null);setActorIssue(null);setBusy(false);
-    setE(Object.assign({},E,{spoken:false,msgs:msgs,phiHold:null}));
-    announce('Continuing in the typed room. The conversation so far is kept.');
+    setRt(null);setActorIssue(null);setBusy(false);setOfflineSession(true);
+    setE(Object.assign({},E,{provider:new MockProvider(),spoken:false,msgs:msgs,phiHold:null}));
+    announce('Continuing in the offline typed room. The conversation so far is kept.');
   }
   function reconnectSpoken(){var session=rtRef.current;if(!session)return;try{var again=session.reconnect();if(again&&typeof again.catch==='function')again.catch(function(){});}catch(x){}}
 
@@ -1752,9 +1757,10 @@ function App(){
     setS(Object.assign({},S,{screen:'selfassess'})); announce('Encounter ended. Your read comes before any feedback.'); }
   function toDebrief(){
     cancelEvaluation();
+    setS(Object.assign({},S,{screen:'debrief'}));
+    if(E.spoken)return;
     var evaluationEncounterId=E.encounterId,abortController=typeof AbortController!=='undefined'?new AbortController():null;
     evaluationAbortRef.current=abortController;
-    setS(Object.assign({},S,{screen:'debrief'}));
     E.provider.evaluate(E.session,SA,{encounterId:evaluationEncounterId,signal:abortController?abortController.signal:undefined}).then(function(fb){
       if(fb&&(!abortController||!abortController.signal.aborted)){setE(function(p){return p&&p.encounterId===evaluationEncounterId?Object.assign({},p,{feedback:fb}):p;});}
     }).catch(function(){return null;}).then(function(){if(evaluationAbortRef.current===abortController)evaluationAbortRef.current=null;});
@@ -2028,7 +2034,7 @@ function App(){
           e('p',null,e('b',null,'The spoken room could not continue. '),troubleMessage),
           e('div',{className:'acts'},
             canReconnect?e('button',{className:'btn primary',type:'button',onClick:reconnectSpoken},'Reconnect'):null,
-            e('button',{className:'btn'+(canReconnect?'':' primary'),type:'button',onClick:continueTyping},'Continue typing'),
+            e('button',{className:'btn'+(canReconnect?'':' primary'),type:'button',onClick:continueTyping},'Continue typing offline'),
             e('button',{className:'btn',type:'button',onClick:endEncounter},'End encounter'))):null,
         e('div',{className:'audiorail spoken-'+sPhase,role:'group','aria-label':'Room audio status'},
           e('span',{className:'dot','aria-hidden':true}),
