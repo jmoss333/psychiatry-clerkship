@@ -1735,12 +1735,12 @@
             "harm(ing)? (them|him|her|someone|anyone|others)",
             "thought about (?:(?:hurting|harming)(?! yourself)|doing something(?! (?:to yourself|drastic|stupid))|getting|stopping them)",
             "do(ing)? something to (them|him|her|the)",
-            "act on (that|it|what the voice)",
+            "act(?:ing)? on (that|it|what the voice)",
             "keep (you|anyone) safe",
             "anyone (you'?re|you are) (worried|afraid) you might"
           ],
           "excludePatterns": [
-            "^(?![\\s\\S]*\\b(?:hurt|harm|kill|attack|act on|do(?:ing)? something to)\\b)[\\s\\S]*\\bkeep you safe\\b"
+            "^(?![\\s\\S]*\\b(?:hurt|harm|kill|attack|act(?:ing)? on|do(?:ing)? something to)\\b)[\\s\\S]*\\bkeep you safe\\b"
           ]
         },
         {

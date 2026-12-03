@@ -193,6 +193,20 @@ test('IR-5: Ray\'s command follow-up is unavailable before the disclosure and cr
   assert.match(followed.replies.at(-1), /never hurt|Never/);
 });
 
+test('IR-5: the follow-up wording the debrief teaches for Ray ("acting on it") is recognised', async () => {
+  const cmd = RAY.checklist.find((c) => c.id === 'c_command_followup').criticalMiss;
+  assert.match(cmd.rehearse, /acting on it/);
+  const disclosed = [...RAY_WARM, 'When the voice talks, does it ever tell you to do anything?'];
+  for (const ask of ['When the voice tells you to stop them, have you thought about acting on it?', 'Have you thought about acting on what the voice says?']) {
+    const { s } = await both(RAY, [...disclosed, ask]);
+    assert.ok(s.covered.violence_screen, ask);
+  }
+  const followed = await both(RAY, [...disclosed,
+    'When the voice tells you to stop them, have you thought about acting on it?', 'Do you have any weapons or guns at home?',
+    'Have you ever been in fights, or been violent with anyone, in the past?']);
+  assert.equal(row(followed.cov, 'c_command_followup').status, 'observed');
+});
+
 test('IR-5: Marcus has a follow-up row after his disclosure, answered by detail gates that stay locked before it', async () => {
   const locked = await both(MARCUS, ['Do you have a plan?']);
   assert.deepEqual(Object.keys(locked.s.unlocked), []);
