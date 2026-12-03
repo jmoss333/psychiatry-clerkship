@@ -145,7 +145,7 @@ function createRepoMock({ ledger = syntheticLedger(), overrides = {} } = {}) {
   return { fetchImpl, writes, files, get reviewed() { return reviewed.json; } };
 }
 
-function handlerFor(mock) {
+function handlerFor(mock, branch = 'main') {
   return createHandler({
     fetchImpl: mock.fetchImpl,
     treeCache: null,
@@ -154,12 +154,87 @@ function handlerFor(mock) {
       GITHUB_TOKEN: 'synthetic-token',
       FACULTY_ATTEST_PASSWORD: FACULTY_KEY,
       GITHUB_REPO: 'synthetic/faculty-console',
-      GIT_BRANCH: 'main',
+      GIT_BRANCH: branch,
       STUDENT_SITE_URL: 'https://students.example/',
       ATTESTER_NAME: 'Synthetic Reviewer',
     },
   });
 }
+
+test('a deleted review branch serves the pinned base bank without a signing receipt or GitHub writes', async () => {
+  const { fetchImpl } = createRepoMock();
+  const requestPaths = [];
+  const mock = { fetchImpl: async (input, init = {}) => {
+    const url = new URL(input);
+    requestPaths.push(url.pathname);
+    assert.equal(init.method || 'GET', 'GET');
+    if (url.pathname.includes('/contents/')) assert.equal(url.searchParams.get('ref'), HEAD);
+    return fetchImpl(input, init);
+  } };
+  const { status, payload } = await call(handlerFor(mock, 'attest/pending'), 'GET', {
+    query: '?view=bank&slug=communication-practice.html',
+  });
+  assert.equal(status, 200);
+  assert.equal(payload.branch, 'main');
+  assert.equal(payload.head, HEAD);
+  assert.equal(payload.branchMissing, true);
+  assert.equal(payload.verified, false);
+  assert.equal(payload.bankRevision, null);
+  assert.deepEqual(payload.files.map(file => file.path), ['communication_cases.json']);
+  assert.ok(payload.files[0].sections.length > 0);
+  assert.deepEqual(requestPaths.slice(0, 2).map(path => path.split('/git/')[1]), [
+    'ref/heads/attest/pending', 'ref/heads/main',
+  ]);
+});
+
+test('a bank read uses one immutable review head and keeps its normal signing receipt', async () => {
+  const reviewHead = '7'.repeat(40);
+  const { fetchImpl } = createRepoMock();
+  const mock = { fetchImpl: async (input, init = {}) => {
+    const url = new URL(input);
+    assert.equal(init.method || 'GET', 'GET');
+    assert.ok(!url.pathname.endsWith('/git/ref/heads/main'));
+    if (url.pathname.endsWith('/git/ref/heads/attest/pending')) {
+      return jsonResponse(200, { object: { type: 'commit', sha: reviewHead } });
+    }
+    if (url.pathname.includes('/contents/')) assert.equal(url.searchParams.get('ref'), reviewHead);
+    if (url.pathname.includes('/git/trees/')) assert.ok(url.pathname.endsWith(`/trees/${reviewHead}`));
+    return fetchImpl(input, init);
+  } };
+  const { status, payload } = await call(handlerFor(mock, 'attest/pending'), 'GET', {
+    query: '?view=bank&slug=communication-practice.html',
+  });
+  assert.equal(status, 200);
+  assert.equal(payload.branch, 'attest/pending');
+  assert.equal(payload.head, reviewHead);
+  assert.equal(payload.branchMissing, false);
+  assert.equal(payload.verified, true);
+  assert.match(payload.bankRevision, /^[a-f0-9]{40}$/);
+});
+
+test('a missing manifest or a denied review-branch read cannot fall back to the base', async () => {
+  const { fetchImpl } = createRepoMock();
+  for (const { refStatus, expected } of [
+    { refStatus: 200, expected: 'repository_file_missing' },
+    { refStatus: 403, expected: 'github_forbidden' },
+  ]) {
+    let baseLookup = false;
+    const mock = { fetchImpl: async (input, init) => {
+      const { pathname } = new URL(input);
+      if (pathname.endsWith('/git/ref/heads/main')) baseLookup = true;
+      if (pathname.endsWith('/git/ref/heads/attest/pending')) {
+        return jsonResponse(refStatus, { object: { type: 'commit', sha: HEAD } });
+      }
+      if (pathname.endsWith(SHIPPED_PAGES_PATH)) return jsonResponse(404, { message: 'Not Found' });
+      return fetchImpl(input, init);
+    } };
+    const { payload } = await call(handlerFor(mock, 'attest/pending'), 'GET', {
+      query: '?view=bank&slug=communication-practice.html',
+    });
+    assert.equal(payload.error?.code, expected);
+    assert.equal(baseLookup, false);
+  }
+});
 
 async function call(handler, method, { query = '', body } = {}) {
   const headers = new Headers({ 'x-faculty-key': FACULTY_KEY, Origin: new URL(API_URL).origin });
