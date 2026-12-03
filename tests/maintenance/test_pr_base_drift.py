@@ -1,11 +1,15 @@
 """Pins the read-only PR base-drift advisory and its least-privilege workflow."""
 
 import importlib
+import io
+import os
 import json
 import subprocess
 import sys
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 import yaml
 
@@ -59,7 +63,7 @@ class DecisionTests(unittest.TestCase):
         self.assertIsNotNone(drift, "the base-drift advisory module must exist")
 
     def test_conflict_is_neutral_and_explicitly_advisory(self):
-        output = drift.build_check_output(report("DIVERGENT", conflicts=True, behind=4))
+        output = drift.build_report_output(report("DIVERGENT", conflicts=True, behind=4))
         self.assertEqual(output["conclusion"], "neutral")
         self.assertEqual(output["title"], "Merge conflict with main")
         self.assertIn("advisory", output["summary"].lower())
@@ -67,7 +71,7 @@ class DecisionTests(unittest.TestCase):
 
     def test_clean_material_drift_is_neutral_and_names_bounded_paths(self):
         paths = [f"tests/file-{n}.test.mjs" for n in range(20)]
-        output = drift.build_check_output(report("DIVERGENT", behind=2, material=paths))
+        output = drift.build_report_output(report("DIVERGENT", behind=2, material=paths))
         self.assertEqual(output["conclusion"], "neutral")
         self.assertEqual(output["title"], "Base drift touches this PR's files or tests")
         self.assertIn("tests/file-0.test.mjs", output["text"])
@@ -75,21 +79,21 @@ class DecisionTests(unittest.TestCase):
         self.assertIn("more", output["text"])
 
     def test_stale_without_material_overlap_stays_successful(self):
-        output = drift.build_check_output(report("STALE", behind=7))
+        output = drift.build_report_output(report("STALE", behind=7))
         self.assertEqual(output["conclusion"], "success")
         self.assertEqual(output["title"], "Mergeable; 7 commits behind main")
         self.assertNotIn("safe to merge", output["summary"].lower())
 
     def test_current_is_success_and_superseded_is_neutral(self):
-        current = drift.build_check_output(report("CURRENT"))
-        superseded = drift.build_check_output(report("SUPERSEDED", behind=3))
+        current = drift.build_report_output(report("CURRENT"))
+        superseded = drift.build_report_output(report("SUPERSEDED", behind=3))
         self.assertEqual(current["conclusion"], "success")
         self.assertEqual(current["title"], "Current with main")
         self.assertEqual(superseded["conclusion"], "neutral")
         self.assertEqual(superseded["title"], "Changes may already be on main")
 
     def test_untrusted_paths_cannot_inject_markdown_or_control_characters(self):
-        output = drift.build_check_output(
+        output = drift.build_report_output(
             report("DIVERGENT", material=["bad\n## forged", "tick`path", "x" * 400])
         )
         self.assertNotIn("\n## forged", output["text"])
@@ -136,40 +140,31 @@ class APITests(unittest.TestCase):
                 "owner/repo", "token", opener=Opener(Response(full), Response(full), Response([full[0]]))
             )
 
-    def test_upsert_updates_latest_matching_check_without_comments(self):
-        existing = Response({"total_count": 1, "check_runs": [{"id": 42, "name": drift.CHECK_NAME}]})
-        updated = Response({"id": 42})
-        opener = Opener(existing, updated)
-        drift.upsert_check(
-            "owner/repo", "a" * 40, 7,
-            {"conclusion": "neutral", "title": "Merge conflict with main",
-             "summary": "Advisory only.", "text": "Update the branch."},
-            "token", opener=opener, completed_at="2026-09-27T12:00:00Z",
-        )
-        first, second = [request for request, _ in opener.requests]
-        self.assertEqual(first.get_method(), "GET")
-        self.assertIn("/commits/", first.full_url)
-        self.assertEqual(second.get_method(), "PATCH")
-        self.assertTrue(second.full_url.endswith("/check-runs/42"))
-        self.assertNotIn("comments", second.full_url)
-        body = json.loads(second.data)
-        self.assertEqual(body["conclusion"], "neutral")
-        self.assertEqual(body["external_id"], "pr-base-drift:7")
+    def test_summary_reports_both_success_and_missing_evidence_using_get_only(self):
+        revision = "c" * 40
+        heads = ["a" * 40, "b" * 40]
+        inventory = [
+            {"number": number, "state": "open", "base": {"ref": "main"}, "head": {"sha": head}}
+            for number, head in enumerate(heads, start=1)
+        ]
+        opener = Opener(Response(inventory))
+        output = io.StringIO()
+        errors = io.StringIO()
+        with patch.dict(os.environ, {"GITHUB_REPOSITORY": "owner/repo", "GITHUB_TOKEN": "test-token"}), \
+                patch.object(drift, "_git_fetch"), patch.object(drift, "git", return_value=revision), \
+                patch.object(drift, "_analyse_pull", side_effect=[
+                    (heads[0], report("CURRENT")), drift.DriftError("second PR could not be read"),
+                ]), redirect_stdout(output), redirect_stderr(errors):
+            self.assertEqual(drift.main(["--repo-root", str(ROOT)], opener=opener), 2)
 
-    def test_upsert_creates_when_no_prior_check_exists(self):
-        opener = Opener(Response({"total_count": 0, "check_runs": []}), Response({"id": 99}))
-        drift.upsert_check(
-            "owner/repo", "b" * 40, 8,
-            {"conclusion": "success", "title": "Current with main",
-             "summary": "No drift.", "text": ""},
-            "token", opener=opener, completed_at="2026-09-27T12:00:00Z",
-        )
-        create = opener.requests[1][0]
-        self.assertEqual(create.get_method(), "POST")
-        self.assertTrue(create.full_url.endswith("/check-runs"))
-        body = json.loads(create.data)
-        self.assertEqual(body["head_sha"], "b" * 40)
-        self.assertEqual(body["name"], drift.CHECK_NAME)
+        self.assertEqual(len(opener.requests), 1)
+        request, _ = opener.requests[0]
+        self.assertEqual(request.get_method(), "GET")
+        self.assertIsNone(request.data)
+        self.assertIn(f"main `{revision}`", output.getvalue())
+        self.assertIn("[PR #1](https://github.com/owner/repo/pull/1) · Current with main", output.getvalue())
+        self.assertIn("[PR #2](https://github.com/owner/repo/pull/2) · Base-drift evidence unavailable", output.getvalue())
+        self.assertIn("incomplete for PR(s): #2", errors.getvalue())
 
 
 class WorkflowTests(unittest.TestCase):
@@ -184,10 +179,10 @@ class WorkflowTests(unittest.TestCase):
             "workflow_dispatch": None,
         })
 
-    def test_permissions_are_read_only_except_advisory_checks(self):
+    def test_permissions_are_read_only(self):
         self.assertEqual(
             self.document["permissions"],
-            {"contents": "read", "pull-requests": "read", "checks": "write"},
+            {"contents": "read", "pull-requests": "read"},
         )
 
     def test_exact_protected_main_is_required_before_checkout(self):
@@ -223,8 +218,8 @@ class WorkflowTests(unittest.TestCase):
             "persist-credentials": False,
         })
         run = "\n".join(str(step.get("run", "")) for step in steps)
-        self.assertIn("maintenance/pr_base_drift.py", run)
-        for forbidden in ("git push", "git rebase", "gh pr comment", "/comments"):
+        self.assertIn('maintenance/pr_base_drift.py >> "$GITHUB_STEP_SUMMARY"', run)
+        for forbidden in ("git push", "git rebase", "gh pr comment", "/comments", "check-runs"):
             self.assertNotIn(forbidden, run)
 
     def test_every_action_is_pinned_to_the_repository_approved_sha(self):
@@ -236,10 +231,10 @@ class WorkflowTests(unittest.TestCase):
             action, _, revision = uses.partition("@")
             self.assertEqual(PINNED_ACTIONS.get(action), revision)
 
-    def test_reporter_source_contains_no_branch_or_comment_mutation(self):
+    def test_reporter_source_contains_no_check_branch_or_comment_mutation(self):
         source = (ROOT / "13_Faculty_Resources" / "_automation" / "maintenance"
                   / "pr_base_drift.py").read_text(encoding="utf-8")
-        for forbidden in ("git push", "git rebase", "gh pr comment", "/comments"):
+        for forbidden in ("git push", "git rebase", "gh pr comment", "/comments", "check-runs"):
             self.assertNotIn(forbidden, source)
 
 
