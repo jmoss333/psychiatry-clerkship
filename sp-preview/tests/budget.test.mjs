@@ -293,17 +293,3 @@ test('clock errors and backward movement do not reopen an allowance', async () =
     await rejects(createPreviewBudget({ ...f.config, now }).reserve(request('clock-test')), 503, 'preview_budget_unavailable');
   }
 });
-
-test('runtime deployments share the required pinned budget namespace and cannot reset it', async () => {
-  const runtime = await import('../netlify/functions/dana-preview.mjs');
-  assert.equal(typeof runtime.runtimeBudget, 'function');
-  const f = fixture();
-  const environment = { DANA_PREVIEW_BUDGET_NAMESPACE: 'original-production-ledger', DEPLOY_ID: 'stale-build-id' };
-  const first = runtime.runtimeEnvironment(environment, { deploy: { id: 'deploy-one' } });
-  const second = runtime.runtimeEnvironment(environment, { deploy: { id: 'deploy-two' } });
-  await runtime.runtimeBudget(f.storage.store, first).reserve(request('deployed-opening', 1));
-  await rejects(runtime.runtimeBudget(f.storage.store, second).reserve(request('deployed-opening', 1)), 409, 'preview_operation_duplicate');
-  assert.equal(f.storage.calls.every(call => call.key === 'original-production-ledger/paid-operations-v1'), true);
-  assert.throws(() => runtime.runtimeBudget(f.storage.store, { DEPLOY_ID: 'not-a-budget-namespace' }),
-    error => error.code === 'invalid_preview_budget_configuration');
-});

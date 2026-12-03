@@ -12,6 +12,7 @@ import {
 } from '../faculty-console/netlify/functions/attest.mjs';
 import { clinicalMarkdown } from '../faculty-console/attestation-hash.mjs';
 import { itemRevision } from '../faculty-console/netlify/functions/qbank-actions.mjs';
+import { fixtureContentPreviewBody, fixtureContentPreviewSites } from './_faculty-console-preview.mjs';
 
 const API_URL = 'https://faculty.example/api/attest';
 const API_ORIGIN = new URL(API_URL).origin;
@@ -466,7 +467,7 @@ function createGithubMock({
       const body = JSON.parse(String(init.body));
       blobBodies.push(body);
       const sha = blobBodies.length === 1 ? FIRST_WRITE_SHA : SECOND_WRITE_SHA;
-      blobs.set(sha, JSON.parse(Buffer.from(body.content, 'base64').toString('utf8')));
+      blobs.set(sha, { content: body.content, json: JSON.parse(Buffer.from(body.content, 'base64').toString('utf8')) });
       return jsonResponse(201, { sha });
     }
 
@@ -477,6 +478,7 @@ function createGithubMock({
       trees.set(sha, {
         baseTree: body.base_tree,
         blob: body.tree?.[0]?.sha,
+        path: body.tree?.[0]?.path,
       });
       return jsonResponse(201, { sha });
     }
@@ -490,11 +492,14 @@ function createGithubMock({
         parent: body.parents?.[0],
         blob: tree?.blob,
         tree: body.tree,
+        path: tree?.path,
+        message: body.message,
+        committer: body.committer,
       });
       commitTrees.set(sha, body.tree);
       return jsonResponse(201, {
         sha,
-        html_url: `https://github.example/commit/${sha}`,
+        html_url: `https://github.example/commit/${tree?.path === REVIEWED_PATH ? commitBodies.length : sha}`,
       });
     }
 
@@ -516,12 +521,19 @@ function createGithubMock({
       if (!proposed || body.force !== false || proposed.parent !== branchHead) {
         return jsonResponse(422, { message: 'Synthetic non-fast-forward ref update.' });
       }
-      const bank = blobs.get(proposed.blob);
-      files[QBANK_PATH].json = clone(bank);
-      files[QBANK_PATH].sha = proposed.blob;
+      const written = blobs.get(proposed.blob);
+      const target = files[proposed.path];
+      if (proposed.path === REVIEWED_PATH) {
+        putBodies.push({ path: proposed.path, body: {
+          content: written.content,
+          message: proposed.message, committer: proposed.committer, sha: target.sha, branch: 'main',
+        } });
+      }
+      target.json = clone(written.json);
+      target.sha = proposed.blob;
       branchHead = body.sha;
       snapshots.set(branchHead, fileSnapshot(files));
-      effectiveWrites.push({ path: QBANK_PATH, sha: proposed.blob, head: branchHead });
+      effectiveWrites.push({ path: proposed.path, sha: proposed.blob, head: branchHead });
       const overriddenResponse = await afterRefUpdate?.({
         attempt: refAttempt,
         call,
@@ -614,6 +626,7 @@ function createGithubMock({
 function handlerWith(mock, envOverrides = {}, options = {}) {
   return createHandler({
     fetchImpl: mock.fetchImpl,
+    getContentPreviewSites: async () => fixtureContentPreviewSites(BRANCH_HEAD_SHA),
     ...options,
     env: {
       GITHUB_TOKEN: TOKEN,
@@ -640,7 +653,7 @@ function apiRequest(method, {
   let requestBody;
   if (body !== undefined) {
     requestHeaders.set('Content-Type', 'application/json');
-    requestBody = typeof body === 'string' ? body : JSON.stringify(body);
+    requestBody = typeof body === 'string' ? body : JSON.stringify(fixtureContentPreviewBody(body, BRANCH_HEAD_SHA));
   }
   return new Request(url, { method, headers: requestHeaders, body: requestBody });
 }
@@ -2387,11 +2400,11 @@ test('qbank and content no-op requests perform no commit', async () => {
       .filter(call => call.method === 'GET')
       .map(call => call.path || call.git),
     [
+      'ref/heads/main',
       REVIEWED_PATH,
       SHIPPED_PAGES_PATH,
-      'ref/heads/main',
-      `trees/${BRANCH_HEAD_SHA}`,
       TOPIC_META_PATH,
+      `trees/${BRANCH_HEAD_SHA}`,
     ],
   );
 });
@@ -2553,6 +2566,45 @@ test('attesting a pending item preserves risk, note, and hash fields exactly and
     ['at', 'by', 'claimsHash', 'clinicalHash', 'contentHash', 'evidenceHash', 'evidenceThrough', 'note',
       'risk', 'status'],
   );
+});
+
+test('content attestation reads and writes against the same parent and rejects a source change during a branch race', async () => {
+  const sources = defaultSources();
+  const mock = createGithubMock({ sources, onRefUpdate({ advanceBranch }) {
+    sources['04_Assessment/mse.html'] = Buffer.from('<p>Updated fixture text.</p>');
+    advanceBranch();
+  } });
+  const response = await handlerWith(mock)(apiRequest('POST', {
+    body: { target: 'content', changes: { 'mse-tool': true } },
+  }));
+
+  await expectError(response, { status: 409, code: 'content.review_changed' });
+  assert.deepEqual(mock.commitBodies.map(({ parents }) => parents), [[BRANCH_HEAD_SHA]]);
+  for (const path of [REVIEWED_PATH, SHIPPED_PAGES_PATH, TOPIC_META_PATH]) {
+    assert.deepEqual(mock.calls.filter(call => call.path === path).map(call => new URL(call.url).searchParams.get('ref')),
+      [BRANCH_HEAD_SHA, MANIFEST_RACE_HEAD_SHA]);
+  }
+  assert.deepEqual(mock.effectiveWrites, []);
+  assert.deepEqual(mock.putBodies, []);
+});
+
+test('content attestation can retry an unrelated branch change without replacing a newer ledger row', async () => {
+  const mock = createGithubMock({ onRefUpdate({ attempt, advanceBranch }) {
+    if (attempt !== 1) return;
+    advanceBranch(files => {
+      files[REVIEWED_PATH].json['t_mood.md'].note = 'Concurrent fixture note.';
+      files[REVIEWED_PATH].sha = UNRELATED_REVIEWED_SHA;
+    });
+  } });
+  const response = await handlerWith(mock)(apiRequest('POST', {
+    body: { target: 'content', changes: { 'mse-tool': true } },
+  }));
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(mock.commitBodies.map(({ parents }) => parents), [[BRANCH_HEAD_SHA], [MANIFEST_RACE_HEAD_SHA]]);
+  assert.equal(mock.effectiveWrites.length, 1);
+  assert.equal(mock.files[REVIEWED_PATH].json['mse-tool'].status, 'reviewed');
+  assert.equal(mock.files[REVIEWED_PATH].json['t_mood.md'].note, 'Concurrent fixture note.');
 });
 
 test('reopening a reviewed item preserves risk, note, and hash fields, sets the pending reviewer, and stores the supplied reason', async () => {
@@ -3300,26 +3352,34 @@ test('a branch in sync reports no lag', async () => {
    dropped as "nothing to do": `updated: 0`, no commit, and the browser reporting "This
    content review was not saved." over an item it was showing as needing review. */
 
-test('a drifted row re-attests, and the press that repairs it is not dropped as a no-op', async () => {
+test('a drifted row re-attests only after the matching learner deployment is reviewed', async () => {
   const files = boundFiles();
   const boundAt = files[REVIEWED_PATH].json['t_mood.md'].contentHash;
   const mock = createGithubMock({ files });
-  const handler = handlerWith(mock);
+  let learnerRevision = BRANCH_HEAD_SHA;
+  const handler = handlerWith(mock, {}, { getContentPreviewSites: async () => fixtureContentPreviewSites(learnerRevision) });
 
   const before = await (await handler(apiRequest('GET'))).json();
   assert.equal(before.items.find(item => item.slug === 't_mood.md').status, 'reviewed');
 
   // Editing a page is a new commit, so the head moves with the bytes.
   mock.sources['01_Core/t_mood.md'] = DRIFTED_MOOD_SOURCE;
-  mock.advanceBranch();
+  const nextRelease = 'ab'.repeat(20);
+  mock.advanceBranch(undefined, nextRelease);
 
   const drifted = (await (await handler(apiRequest('GET'))).json())
     .items.find(item => item.slug === 't_mood.md');
   assert.equal(drifted.status, 'unreviewed');
   assert.equal(drifted.stale, true);
 
+  const stale = await handler(apiRequest('POST', { body: { target: 'content', changes: { 't_mood.md': true } } }));
+  await expectError(stale, { status: 409, code: 'content.preview_changed' });
+  assert.deepEqual(mock.effectiveWrites, []);
+
+  learnerRevision = nextRelease;
+
   const response = await handler(apiRequest('POST', {
-    body: { target: 'content', changes: { 't_mood.md': true } },
+    body: fixtureContentPreviewBody({ target: 'content', changes: { 't_mood.md': true } }, learnerRevision),
   }));
   const payload = await response.json();
   assert.equal(response.status, 200);
@@ -3708,7 +3768,7 @@ function batchMock({ files = defaultFiles(), sources = defaultSources(), ...opti
 }
 
 function batchPress(body) {
-  return apiRequest('POST', { body: { target: 'content', ...body } });
+  return apiRequest('POST', { body: { target: 'content', contentHead: BRANCH_HEAD_SHA, ...body } });
 }
 
 function savedJson(mock, index) {
@@ -3746,7 +3806,21 @@ test('a baseline press signs every item that needs a signature, in one commit, b
   }
   assert.deepEqual(saved['mse-tool'].risk, { kind: 'general', level: 'low' }, 'everything else on the row is kept');
   assert.equal(Object.hasOwn(payload, 'questions'), false, 'questions: false leaves the bank alone');
-  assertNoQbankWrite({ ...mock, putBodies: [] });
+  assert.deepEqual(mock.effectiveWrites.map(write => write.path), [REVIEWED_PATH]);
+});
+
+test('a baseline press refuses a content edit made after the faculty preview', async () => {
+  const mock = batchMock();
+  const handler = handlerWith(mock);
+  const preview = await (await handler(viewRequest({ view: 'batch', mode: 'baseline' }))).json();
+  assert.equal(preview.contentHead, BRANCH_HEAD_SHA);
+  mock.advanceBranch(files => {
+    files[TOPIC_META_PATH].json['t_mood.md'] = { tldr: 'Updated synthetic teaching text.' };
+  });
+  await expectError(await handler(batchPress({
+    mode: 'baseline', statement: BASELINE_STATEMENT, questions: false, contentHead: preview.contentHead,
+  })), { status: 409, code: 'content.preview_changed' });
+  assertNoQbankWrite(mock);
 });
 
 test('a many-page press needs its statement verbatim, and a malformed one reads and writes nothing', async () => {
@@ -3960,7 +4034,7 @@ test('an explicitly empty baseline question snapshot never sweeps in current dra
   assert.equal(response.status, 200, JSON.stringify(payload));
   assert.equal(payload.questions.updated, 0);
   assert.deepEqual(payload.questions.signed, []);
-  assert.equal(mock.blobBodies.length, 0);
+  assert.deepEqual(mock.effectiveWrites.map(write => write.path), [REVIEWED_PATH]);
   assert.equal(mock.files[QBANK_PATH].json.items[0].status, 'draft');
 });
 
@@ -3968,7 +4042,7 @@ test('a baseline question retry never renews approval after the selected draft c
   const mock = batchMock({
     files: defaultFiles(uncuedBank()),
     onRefUpdate: ({ attempt, advanceBranch }) => {
-      if (attempt !== 1) return;
+      if (attempt !== 2) return;
       advanceBranch(files => { files[QBANK_PATH].json.items[0].pearl = 'A concurrent edit.'; });
       return jsonResponse(422, { message: 'Synthetic non-fast-forward ref update.' });
     },
@@ -3981,7 +4055,7 @@ test('a baseline question retry never renews approval after the selected draft c
   assert.equal(response.status, 200, JSON.stringify(payload));
   assert.equal(payload.questions.updated, 0);
   assert.equal(payload.questions.error.code, 'qbank.conflict');
-  assert.equal(mock.effectiveWrites.length, 0);
+  assert.deepEqual(mock.effectiveWrites.map(write => write.path), [REVIEWED_PATH]);
   assert.equal(mock.files[QBANK_PATH].json.items[0].status, 'draft');
 });
 
@@ -4015,7 +4089,7 @@ test('a baseline attests the structurally ready draft questions in the same pres
   assert.deepEqual(payload.questions.excluded.map(item => item.id), ['qb_moo_903', 'qb_moo_904']);
   assert.match(payload.questions.excluded[0].reason, /quality warning: Review the negative wording/);
   assert.match(payload.questions.excluded[1].reason, /correct answer is the longest option/);
-  const bank = atomicBank(mock);
+  const bank = atomicBank(mock, 1);
   assert.equal(bank.items.find(item => item.id === 'qb_moo_900').status, 'attested');
   assert.equal(bank.items.find(item => item.id === 'qb_moo_903').status, 'draft', 'a warned question is never swept in');
   assert.equal(bank.items.find(item => item.id === 'qb_moo_904').status, 'draft', 'a length-cued question is never swept in');
@@ -4034,7 +4108,7 @@ test('a tie for longest is not a length cue (the ratchet counts only a UNIQUELY 
 test('a question half that fails is reported beside the signed pages, never as a failed press', async () => {
   const mock = batchMock({
     files: defaultFiles(uncuedBank()),
-    onRefUpdate: () => jsonResponse(500, { message: 'Synthetic ref failure.' }),
+    onRefUpdate: ({ attempt }) => attempt === 2 ? jsonResponse(500, { message: 'Synthetic ref failure.' }) : undefined,
   });
   const questionSnapshot = await baselineQuestionSnapshot(mock);
   const response = await handlerWith(mock)(batchPress({ mode: 'baseline', statement: BASELINE_STATEMENT, questionSnapshot }));
