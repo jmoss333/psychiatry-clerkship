@@ -4,9 +4,14 @@ import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 
 const source = new URL('../08_Cases_and_Simulation/family-listening-lab.html', import.meta.url);
-const load = () => readFileSync(source, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+const load = () => readFileSync(source, 'utf8');
+// Scope text assertions to the leaf exercise markup, not the head or replay script.
+const exercise = (html) => {
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
+  assert.ok(main, 'the lesson should have a main landmark');
+  return main;
+};
 const words = (html) => html
-  .replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
   .replace(/<[^>]+>/g, ' ')
   .replace(/&(?:rsquo|apos|#39|#8217);/gi, '’')
   .replace(/&nbsp;/gi, ' ')
@@ -14,7 +19,7 @@ const words = (html) => html
   .trim();
 
 test('three native, initially closed choices each reveal a distinct exchange', () => {
-  const html = load();
+  const html = exercise(load());
   const details = [...html.matchAll(/<details\b([^>]*)>([\s\S]*?)<\/details\s*>/gi)];
   const branches = details.flatMap(([, attrs, inner]) => {
     const id = attrs.match(/(?:^|\s)id\s*=\s*["'](offer|follow|repair)["']/i)?.[1];
@@ -33,7 +38,7 @@ test('three native, initially closed choices each reveal a distinct exchange', (
 });
 
 test('the patient’s correction comes before the first choice, with example and faculty guidance', () => {
-  const html = load();
+  const html = exercise(load());
   const firstBranch = html.search(/<details\b[^>]*\bid\s*=\s*["']offer["']/i);
   assert.ok(firstBranch >= 0);
   const setup = words(html.slice(0, firstBranch));
