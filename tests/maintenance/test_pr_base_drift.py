@@ -2,6 +2,7 @@
 
 import importlib
 import json
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -178,9 +179,10 @@ class WorkflowTests(unittest.TestCase):
         self.triggers = self.document.get("on", self.document.get(True))
 
     def test_main_moves_and_manual_refresh_are_the_only_triggers(self):
-        self.assertEqual(set(self.triggers), {"push", "workflow_dispatch"})
-        self.assertEqual(self.triggers["push"]["branches"], ["main"])
-        self.assertNotIn("pull_request_target", self.triggers)
+        self.assertEqual(self.triggers, {
+            "push": {"branches": ["main"]},
+            "workflow_dispatch": None,
+        })
 
     def test_permissions_are_read_only_except_advisory_checks(self):
         self.assertEqual(
@@ -188,11 +190,38 @@ class WorkflowTests(unittest.TestCase):
             {"contents": "read", "pull-requests": "read", "checks": "write"},
         )
 
+    def test_exact_protected_main_is_required_before_checkout(self):
+        job = self.document["jobs"]["base-drift"]
+        self.assertEqual(job.get("if"), "github.ref == 'refs/heads/main' && github.ref_protected")
+        guard = job["steps"][0]["run"]
+        for ref, protected, allowed in (
+            ("refs/heads/main", "true", True),
+            ("refs/heads/main", "false", False),
+            ("refs/heads/Main", "true", False),
+            ("refs/heads/feature", "true", False),
+            ("refs/tags/main", "true", False),
+            ("", "", False),
+        ):
+            with self.subTest(ref=ref, protected=protected):
+                result = subprocess.run(
+                    ["/bin/bash", "-e", "-c", guard],
+                    env={"GITHUB_REF": ref, "GITHUB_REF_PROTECTED": protected},
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertEqual(result.returncode == 0, allowed, result.stdout + result.stderr)
+
     def test_workflow_runs_the_trusted_reporter_without_branch_mutation(self):
         steps = self.document["jobs"]["base-drift"]["steps"]
         checkout = [step for step in steps if str(step.get("uses", "")).startswith("actions/checkout@")]
-        self.assertEqual(len(checkout), 1)
-        self.assertEqual(checkout[0]["with"].get("fetch-depth"), 0)
+        self.assertEqual(checkout, [steps[1]])
+        self.assertEqual(checkout[0]["with"], {
+            "ref": "${{ github.sha }}",
+            "fetch-depth": 0,
+            "lfs": False,
+            "persist-credentials": False,
+        })
         run = "\n".join(str(step.get("run", "")) for step in steps)
         self.assertIn("maintenance/pr_base_drift.py", run)
         for forbidden in ("git push", "git rebase", "gh pr comment", "/comments"):
