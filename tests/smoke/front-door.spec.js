@@ -4318,7 +4318,8 @@ test.describe('Interactive readings', () => {
     await btn('Replay with the repair').press('Enter');
     await expect(repair.locator('li:visible')).toHaveCount(1);
     for (const hidden of [rename, debrief, compare]) await expect(hidden).toBeHidden();
-    await expect(btn('heard')).toHaveAttribute('aria-pressed', 'false');
+    // The rename step is hidden now, so reach its word by attribute: role queries skip hidden buttons.
+    await expect(rename.locator('[data-wa-word="heard"]')).toHaveAttribute('aria-pressed', 'false');
     await expect(card.locator('[data-wa-person="kai-after"] [data-wa-feedback]')).toHaveText('');
     await expect(debrief.locator('details').first()).toHaveJSProperty('open', false);
     // The first take's choices stay as the learner left them.
