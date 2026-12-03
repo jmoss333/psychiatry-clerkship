@@ -1431,7 +1431,16 @@ def assert_page_contract(out_dir, label=""):
 
 SW_EXCLUDE_PREFIXES = ("audio/", "audio_oe/", "media/", "anki/")
 SW_EXCLUDE_EXTS = (".mp4", ".vtt", ".m4a", ".mp3", ".wav")
-SW_EXCLUDE_NAMES = {"sw.js", "robots.txt", "404.html", "tool-governance.json"}
+# The last two names are files no learner opens, kept out of the offline cache by the owner's
+# decision of 2026-11-29 (D-2026-11-29-01). They were 829,748 bytes of the resident precache.
+# - tools/rotation-curator.html: the faculty edition builder (audience="faculty", hidden in
+#   nav, in libraryExclude and searchExclude). Its "offline by contract" (NO_NETWORK_PAGES)
+#   means the page itself makes no network requests. It says nothing about precaching.
+# - og-card.png: the social-preview image. Only the shell's og:image tag names it.
+SW_EXCLUDE_NAMES = {
+    "sw.js", "robots.txt", "404.html", "tool-governance.json",
+    "tools/rotation-curator.html", "og-card.png",
+}
 # Netlify control files at the publish root are CONSUMED by Netlify at deploy time and
 # never served: a GET for /_headers or /_redirects returns 404. One unservable PRECACHE
 # entry makes `cache.addAll()` reject, so the install event fails and the worker never

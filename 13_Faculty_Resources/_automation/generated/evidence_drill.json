@@ -1092,19 +1092,19 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Schneider et al. · 2005 · JAMA",
-     "sourceId": "schneider-2005-antipsychotic-dementia-mortality",
+     "t": "The Columbia Lighthouse Project · 2011",
+     "sourceId": "cssrs-columbia-lighthouse",
      "key": "A"
+    },
+    {
+     "t": "Keramatian et al. · 2023 · Focus (Am Psychiatr Publ)",
+     "sourceId": "keramatian-2023-canmat-bipolar",
+     "key": "B"
     },
     {
      "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
      "c": true,
      "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
-     "key": "B"
-    },
-    {
-     "t": "Varese et al. · 2025 · Health Technol Assess",
-     "sourceId": "varese-2025",
      "key": "C"
     },
     {
@@ -1132,13 +1132,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Cuijpers et al. · 2007 · Clin Psychol Rev",
-     "sourceId": "cuijpers-2007",
+     "t": "Bastos et al. · 2025 · J Dual Diagn",
+     "sourceId": "bastos-maia-2025",
      "key": "A"
     },
     {
-     "t": "U.S. Preventive Services Task Force · 2026",
-     "sourceId": "uspstf-mental-health",
+     "t": "Tarrier et al. · 2004 · Behav Res Ther",
+     "sourceId": "tarrier-wykes-2004",
      "key": "B"
     },
     {

@@ -3524,7 +3524,7 @@
     },
     {
       "id": "qb_pha_005",
-      "status": "draft",
+      "status": "attested",
       "type": "two-tier",
       "category": "pharm",
       "competency": [
@@ -4940,7 +4940,7 @@
     },
     {
       "id": "qb_mood_016",
-      "status": "draft",
+      "status": "attested",
       "type": "two-tier",
       "category": "mood",
       "competency": [
@@ -5693,7 +5693,7 @@
     },
     {
       "id": "qb_anx_003",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "anxiety",
       "competency": [
@@ -6266,7 +6266,7 @@
     },
     {
       "id": "qb_eth_007",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "ethics",
       "competency": [
