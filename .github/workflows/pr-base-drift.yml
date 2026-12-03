@@ -21,12 +21,23 @@ concurrency:
 
 jobs:
   base-drift:
+    if: github.ref == 'refs/heads/main' && github.ref_protected
     runs-on: ubuntu-latest
     steps:
+      # Check the exact case before checkout. GitHub expressions ignore case.
+      - name: Require the exact protected main ref
+        run: |
+          if [[ "$GITHUB_REF" != refs/heads/main || "$GITHUB_REF_PROTECTED" != true ]]; then
+            echo "::error::Run the base-drift advisory from protected main."
+            exit 1
+          fi
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: ${{ github.sha }}
           fetch-depth: 0
           lfs: false
+          persist-credentials: false
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
