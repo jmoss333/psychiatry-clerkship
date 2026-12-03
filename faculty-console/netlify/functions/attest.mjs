@@ -1,14 +1,12 @@
 import {encodeEvidenceResponse} from './evidence-response.mjs';
 import { readEvidencePage, decideEvidence, EvidenceError } from './evidence-review.mjs';
 import { ContentPreviewError, loadContentPreviewSites, previewChanged, previewServes, requireContentPreviews } from './_shared/content-preview.mjs';
+import { bankFilesForSlug, bankRevisionFor, sectionKey } from './_shared/bank-fingerprint.mjs';
 // Faculty attestation — authenticated commit-on-save (Netlify Functions v2, ESM).
 // Secrets remain server-side. The browser supplies only x-faculty-key.
 
-import { createHash } from 'node:crypto';
-
 import {
   STALE_REASON,
-  canonicalJson,
   canonicalTopicMetaRecord,
   clinicalManifestForSlug,
   clinicalSourceSha,
@@ -1444,34 +1442,6 @@ async function readDigestInputs(repository, shipped, branch) {
 // source. Deliberately derived, never listed by hand: a tool that gains an extraSource is
 // bank-bearing on the next load, with nothing here to remember.
 
-/** The files a slug's signature covers beyond its own source(s): its banks. [] when none. */
-function bankFilesForSlug(shipped, slug) {
-  const pages = isRecord(shipped) && Array.isArray(shipped.pages) ? shipped.pages : [];
-  const primary = new Set(pages
-    .filter(page => isRecord(page) && page.slug === slug && typeof page.source === 'string')
-    .map(page => page.source));
-  return sourcesForSlug(shipped, slug).filter(path => !primary.has(path));
-}
-
-/**
- * The revision of a slug's banks at one tree: a sha1 over `path <fingerprint line>` for every
- * bank file, sorted. It is the receipt a single-slug signature must carry (requireBankReceipts):
- * the bank the reviewer opened is the bank being signed. It uses the SAME per-file value as the
- * content hash (the tree's blob sha; the question bank's canonical sha), so a question's status
- * flip moves neither. Null when a bank file is missing from the tree.
- */
-function bankRevisionFor(slug, inputs) {
-  const files = bankFilesForSlug(inputs.shipped, slug);
-  if (!files.length) return null;
-  const lines = [];
-  for (const path of [...files].sort()) {
-    const value = inputs.tree.get(path);
-    if (!value) return null;
-    lines.push(`${path} ${value}`);
-  }
-  return createHash('sha1').update(`${lines.join('\n')}\n`, 'utf8').digest('hex');
-}
-
 const BANK_RECEIPT = /^[a-f0-9]{40}$/;
 const MAX_BANK_VIEW_FILE_BYTES = 4 * 1024 * 1024;
 
@@ -1502,25 +1472,24 @@ function requireBankReceipts(body, slugs, inputs) {
   }
 }
 
-function sectionKey(path, section) {
-  const content = typeof section.text === 'string'
-    ? section.text
-    : canonicalJson(Object.hasOwn(section, 'record') ? section.record
-      : Object.hasOwn(section, 'records') ? section.records : section.value);
-  // Identity is visible review content too; a renamed section must be opened again.
-  return createHash('sha1').update(canonicalJson([path, section.id, section.title, section.unit, content]), 'utf8').digest('hex');
-}
-
 /**
  * GET ?view=bank&slug=<slug> — read-only. Every bank file the slug's signature covers, read at
- * the attestation branch's head (the same ref and the same tree a signature binds), each one
- * checked against that tree before it is shown: its bytes must be the blob the tree names AND
- * must re-derive the exact fingerprint line the content hash uses. Then the whole signature is
- * re-derived from those bytes, so `verified` says "what you see is what a signature here binds".
+ * a single commit. Check every displayed bank file against its tree and fingerprint line.
+ * If the review branch was deleted after a merge, read from the base for display only.
  */
 async function buildBankView(repository, settings, slug) {
   if (!VIEW_SLUG.test(slug)) throw new HttpError('bank.invalid_slug', 400, 'Choose a page or tool.');
-  const inputs = await readMutationDigestInputs(repository, settings.branch);
+  let branch = settings.branch;
+  let head;
+  try {
+    head = await repository.head();
+  } catch (error) {
+    if (!settings.isolated || !(error instanceof GithubError && error.notFound)) throw error;
+    branch = settings.baseBranch;
+    head = await repository.headOf(branch);
+  }
+  const branchMissing = branch !== settings.branch;
+  const inputs = await readDigestInputsAt(repository, head, branch);
   const files = bankFilesForSlug(inputs.shipped, slug);
   if (!files.length) {
     throw new HttpError('bank.none', 404,
@@ -1529,7 +1498,7 @@ async function buildBankView(repository, settings, slug) {
   const listed = await repository.readTree(inputs.head);
   const read = await mapLimit(files, SOURCE_CHECK_CONCURRENCY, async (path) => {
     if (!listed.has(path)) {
-      throw new HttpError('bank.missing_file', 502, `\`${path}\` is missing from the attestation branch.`);
+      throw new HttpError('bank.missing_file', 502, `\`${path}\` is missing from the selected revision.`);
     }
     const raw = await repository.readRaw(path, { ref: inputs.head, maxBytes: MAX_BANK_VIEW_FILE_BYTES });
     const bytes = Buffer.from(raw.bytes);
@@ -1558,13 +1527,13 @@ async function buildBankView(repository, settings, slug) {
   });
   // Re-derive the signature's fingerprint from the bytes just read (the bank files) and the
   // tree (the slug's own source, which the live preview shows, and its topic_meta record): it
-  // must equal the digest a signature pressed now would bind.
+  // must equal the digest at the pinned review head. Signing rechecks against the current head.
   const values = {};
   for (const path of sourcesForSlug(inputs.shipped, slug)) values[path] = inputs.tree.get(path);
   files.forEach((path, index) => { values[path] = read[index].line; });
   const record = isRecord(inputs.topicMeta) && Object.hasOwn(inputs.topicMeta, slug) ? inputs.topicMeta[slug] : null;
   const digest = digestForSlug(slug, inputs);
-  const verified = Boolean(digest) && Object.values(values).every(Boolean)
+  const verified = !branchMissing && Boolean(digest) && Object.values(values).every(Boolean)
     && digestFromManifest(manifestForSlug(
       slug, values, record, cotwRegistryHashForSlug(inputs.shipped, slug),
     )) === digest;
@@ -1575,9 +1544,10 @@ async function buildBankView(repository, settings, slug) {
     slug,
     title: typeof page.title === 'string' ? page.title : slug,
     kind: typeof page.kind === 'string' ? page.kind : '',
-    branch: settings.branch,
-    head: inputs.head,
-    bankRevision: bankRevisionFor(slug, inputs),
+    branch,
+    head,
+    branchMissing,
+    bankRevision: branchMissing ? null : bankRevisionFor(slug, inputs),
     verified,
     // The slug's own source(s): what the live preview shows, and the rest of the signature.
     primarySources: sourcesForSlug(inputs.shipped, slug).filter(path => !files.includes(path)),
@@ -3186,7 +3156,7 @@ const HASH40 = /^[0-9a-f]{40}$/;
 const SIGN_OFF_FILES = new Set([REVIEWED_PATH, TOPIC_META_PATH, QBANK_PATH]);
 const forecastRowKey = row => (isRecord(row) ? `${row.status ?? ''}\u0000${row.contentHash ?? ''}` : null);
 
-/** The digest inputs at one commit of the base branch: listing, tree and topic_meta together. */
+/** The digest inputs at one commit: listing, tree and topic_meta together. */
 async function readDigestInputsAt(repository, head, branch) {
   const [shippedFile, metaFile, listed] = await Promise.all([
     readRequired(repository, SHIPPED_PAGES_PATH, branch, { ref: head }),

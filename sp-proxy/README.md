@@ -342,6 +342,7 @@ source, screenshots, tickets, browser settings, test fixtures, logs, or the rele
 | `SP_REALTIME_ROTATION_CAP_USD` | Planning ceiling reserved-plus-spent per rotation for spoken sessions (default 20; accounting, not enforcement) |
 | `SP_REALTIME_STARTS_PER_DAY` | Spoken-session starts per UTC day (default 40) |
 | `SP_REALTIME_STARTS_PER_HALF_HOUR` | Spoken-session starts per rolling half hour (default 8) |
+| `PRACTICE_CODE_PEPPER` | Server-only secret (32+ characters) that keys the hash of each personal practice code; the roster script needs the same value. Practice routes only (decision `practice-trainee-codes`) |
 
 ## Retention and deletion
 
