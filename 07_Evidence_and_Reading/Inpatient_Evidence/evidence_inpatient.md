@@ -95,7 +95,7 @@ The **TREC trials** established haloperidol + promethazine as superior to halope
 
 - Midazolam 5 mg IM is the fastest-acting agent but carries respiratory depression risk
 
-- In acute psychiatric agitation, avoid haloperidol monotherapy — it is the least effective option with the highest EPS risk. This does not apply to delirium: there, use a low-dose antipsychotic alone if one is needed, and avoid benzodiazepines outside alcohol or sedative withdrawal (see §6)
+- In acute psychiatric agitation, avoid haloperidol monotherapy — it is the least effective option with the highest EPS risk. This does not apply to delirium: there, use a low-dose antipsychotic alone if one is needed, and avoid benzodiazepines for routine delirium management. Use them only for a specific indication identified by the treating team (see §6).
 
 ---
 
@@ -145,7 +145,7 @@ The **Confusion Assessment Method (CAM)** remains the gold standard for delirium
 
 - Reserve antipsychotics for severe hyperactive delirium with behavioral disturbance refractory to non-pharmacological measures
 
-- Use benzodiazepines only for alcohol/benzodiazepine withdrawal delirium
+- Avoid benzodiazepines for routine delirium management. They can worsen confusion and sedation. The treating team may use them for a specific indication such as alcohol or sedative withdrawal, an active seizure, catatonia, or a specific toxidrome.
 
 - Prefer dexmedetomidine over benzodiazepines for ICU sedation
 

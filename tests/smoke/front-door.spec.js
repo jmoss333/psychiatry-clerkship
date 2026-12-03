@@ -78,6 +78,287 @@ async function openHeaderSearch(page) {
   expect(await page.evaluate(() => window.scrollY)).toBe(before);
 }
 
+test.describe('matching search excerpts on a touch phone', () => {
+  test.use({ hasTouch: true });
+
+  for (const scenario of ['reviewed', 'another matching paragraph', 'pending high', 'pending high without excerpts']) {
+    test('grief vs depression opens the authored Mood passage and returns to the same result · ' + scenario, async ({ page }, testInfo) => {
+      const query = 'grief vs depression';
+      await page.setViewportSize(PHONE);
+      await seedApp(page, testInfo);
+      const pending = scenario.startsWith('pending high');
+      await pinGovernance(page, READING_REF, pending ? { status: 'pending', riskLevel: 'high' } : { status: 'reviewed', riskLevel: 'low' });
+      if (scenario === 'another matching paragraph') {
+        // The index points at the authored sentence, even if the reader has another keyword hit first.
+        await page.route('**/content/t_mood.md', async route => {
+          const response = await routeFetchWithRetry(route);
+          const text = (await response.text()).replace('**Grief vs depression anchor**',
+            'Grief vs depression also appears in the sample discussion.\n\n**Grief vs depression anchor**');
+          await route.fulfill({ response, body: text });
+        });
+      }
+      const hasExcerpts = scenario !== 'pending high without excerpts';
+      if (!hasExcerpts) await page.route('**/search-passages-*.json', route => route.fulfill({ json: { version: 1, docs: {} } }));
+      await page.goto('/?tab=library');
+      await openHeaderSearch(page);
+      const search = page.getByRole('dialog', { name: 'Search', exact: true });
+      const input = search.getByRole('textbox', { name: 'Search resources', exact: true });
+      await input.fill(query);
+      const mood = search.getByRole('button', { name: /^Mood\b/i }).and(search.locator('[data-fd-open="t_mood.md"]'));
+      if (hasExcerpts) await expect(mood.locator('.fd-result__excerpt')).toContainText('Grief vs depression anchor');
+
+      const reader = page.locator('.fd-reader:visible .fd-article[data-ref="t_mood.md"]');
+      const passage = reader.locator('.fd-article__body p').filter({ hasText: /^Grief vs depression anchor\b/ });
+      const focusTarget = pending ? page.locator('.fd-reader .governance-notice.pending-high') : passage;
+      async function expectPassageArrival() {
+        await expect(focusTarget).toBeFocused();
+        await passage.evaluate(async el => {
+          await document.fonts.ready;
+          const animations = [];
+          for (let node = el; node; node = node.parentElement) animations.push(...node.getAnimations());
+          await Promise.all(animations.filter(a => Number.isFinite(a.effect?.getComputedTiming().endTime)).map(a => a.finished.catch(() => null)));
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        });
+        await expect(focusTarget).toBeFocused();
+        if (pending) await expect(focusTarget).toBeInViewport({ ratio: 1 });
+        const lead = passage.getByText('Grief vs depression anchor', { exact: true });
+        expect(await lead.evaluate(el => {
+          const firstLine = el.getClientRects()[0];
+          const x = firstLine.left + 1;
+          return [firstLine.top + 1, firstLine.bottom - 1].every(y => el.contains(document.elementFromPoint(x, y)));
+        }), 'the first line of the passage is on screen and clear of the sticky header and dock').toBe(true);
+      }
+
+      await mood.tap();
+      await expectPassageArrival();
+      await page.getByRole('button', { name: 'Back to search results', exact: true }).tap();
+      await expect(input).toHaveValue(query);
+      await expect(mood).toBeFocused();
+      await expect(mood).toBeInViewport({ ratio: 1 });
+      await page.keyboard.press('Enter');
+      await expectPassageArrival();
+      if (pending) {
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+        await expect(page.locator('.fd-guide-passage-review')).toHaveCount(0);
+        await expect(focusTarget).toHaveCount(1);
+        const heading = reader.locator('.fd-article__h1').or(page.locator('.fd-guide-header .fd-article__h1'));
+        expect(await focusTarget.evaluate((notice, title) =>
+          Boolean(notice.compareDocumentPosition(title) & Node.DOCUMENT_POSITION_FOLLOWING), await heading.elementHandle())).toBe(true);
+      }
+      await expectHealthy(page);
+    });
+  }
+
+  test('landscape keeps the focused review warning beside the passage until both leave view', async ({ page }, testInfo) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await seedApp(page, testInfo);
+    await pinGovernance(page, READING_REF, {
+      status: 'pending', riskLevel: 'high', riskKind: 'clinical',
+      warning: 'This teaching page is awaiting faculty review. Verify clinical decisions with your supervising clinician.',
+      reason: 'The teaching content has changed since the previous review and requires a new faculty attestation.',
+    });
+    await page.goto('/?tab=library');
+    await openHeaderSearch(page);
+    await page.getByRole('textbox', { name: 'Search resources' }).fill('grief vs depression');
+    const mood = page.locator('.fd-result[data-fd-open="t_mood.md"]');
+    await expect(mood.locator('.fd-result__excerpt')).toContainText('Grief vs depression anchor');
+    await mood.tap();
+
+    const warning = page.locator('.fd-guide-passage-review .governance-notice.pending-high');
+    const passage = page.locator('.fd-article[data-ref="t_mood.md"] p.fd-guide-match');
+    await expect(passage).toContainText('Grief vs depression anchor');
+    await passage.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+    });
+    await expect(warning).toBeFocused();
+    await expect(warning).toBeInViewport();
+    expect(await warning.locator('.governance-title').evaluate(title => {
+      const box = title.getBoundingClientRect();
+      return title.contains(document.elementFromPoint(box.left + 3, box.top + box.height / 2));
+    })).toBe(true);
+
+    await passage.evaluate(node => node.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    await expect(passage).toBeInViewport();
+    await expect(warning).toHaveCount(1);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await expect(warning).toHaveCount(0);
+    await expect(page.locator('.fd-reader .governance-notice.pending-high')).toBeInViewport();
+  });
+
+  test('search excerpts keep the hidden Anxiety case clue behind its reveal control', async ({ page }, testInfo) => {
+    await page.setViewportSize(PHONE);
+    await seedApp(page, testInfo);
+    await page.goto('/?tab=library');
+    await page.evaluate(() => window.cwSearchIndexPromise);
+    await openHeaderSearch(page);
+    const search = page.getByRole('dialog', { name: 'Search', exact: true });
+    await search.getByRole('textbox', { name: 'Search resources' }).fill('antipsychotic dose increased yesterday');
+    const more = search.getByRole('button', { name: 'Show all matches' });
+    if (await more.count()) await more.tap();
+    const anxiety = search.locator('.fd-result[data-fd-open="t_anxiety.md"]');
+    const clue = 'The antipsychotic dose was increased yesterday.';
+    await expect(search.locator('.fd-result__excerpt').first()).toBeVisible();
+    await expect(anxiety).toBeVisible();
+    await expect(anxiety).not.toContainText(clue);
+    await anxiety.tap();
+    const details = page.locator('.fd-bedside-case details').filter({ hasText: clue });
+    await expect(details.getByText(clue, { exact: true })).toBeHidden();
+    await details.locator('summary').tap();
+    await expect(details.getByText(clue, { exact: true })).toBeVisible();
+  });
+
+  for (const status of ['reviewed', 'pending']) {
+    test('late ' + status + ' review status preserves the search passage landing', async ({ page }, testInfo) => {
+      const ledger = await (await requestGetWithRetry(page.request, '/governance.json')).json();
+      Object.assign(ledger.items[READING_REF], { status, riskLevel: 'high' });
+      let release;
+      const held = new Promise(resolve => { release = resolve; });
+      await page.route('**/governance.json', async route => {
+        await held;
+        await route.fulfill({ json: ledger });
+      });
+      try {
+        await page.setViewportSize(PHONE);
+        await seedApp(page, testInfo);
+        await page.goto('/?tab=library', { waitUntil: 'domcontentloaded' });
+        await openHeaderSearch(page);
+        await page.getByRole('textbox', { name: 'Search resources' }).fill('grief vs depression');
+        const row = page.locator('.fd-result[data-fd-open="t_mood.md"]');
+        await expect(row.locator('.fd-result__excerpt')).toContainText('Grief vs depression anchor');
+        await row.tap();
+        const passage = page.locator('.fd-guide-match').filter({ hasText: /^Grief vs depression anchor/ });
+        await expect(passage).toBeFocused();
+        release();
+        const receipt = page.locator('.fd-reader .governance-notice.' + (status === 'pending' ? 'pending-high' : 'reviewed-receipt'));
+        await expect(receipt).toBeVisible();
+        if (status === 'pending') await expect(receipt).toBeFocused();
+        else await expect(passage).toBeFocused();
+        await expect(passage.locator('strong').first()).toBeInViewport();
+      } finally {
+        release();
+      }
+    });
+  }
+
+  test('late excerpts keep the keyboard-selected row visible and Enter opens it', async ({ page }, testInfo) => {
+    await page.setViewportSize(PHONE);
+    let release, requests = 0;
+    const held = new Promise(resolve => { release = resolve; });
+    await page.route('**/search-passages-*.json', async route => {
+      requests++;
+      await held;
+      await route.continue();
+    });
+    try {
+      await seedApp(page, testInfo);
+      await page.goto('/?tab=library');
+      await page.evaluate(async () => { await window.cwSearchIndexPromise; });
+      expect(requests).toBe(0);
+      await openHeaderSearch(page);
+      const search = page.getByRole('dialog', { name: 'Search', exact: true });
+      await search.getByRole('textbox', { name: 'Search resources', exact: true }).fill('treatment');
+      await search.getByRole('button', { name: 'Show all matches', exact: true }).tap();
+      const selected = search.locator('.fd-result[data-fd-open$=".md"]').last();
+      const ref = await selected.getAttribute('data-fd-open');
+      await selected.scrollIntoViewIfNeeded();
+      await selected.focus();
+      await expect(search.locator('.fd-result__excerpt')).toHaveCount(0);
+      release();
+      await expect.poll(() => search.locator('.fd-result__excerpt').count()).toBeGreaterThan(0);
+      await expect(selected).toBeFocused();
+      await expect(selected).toBeInViewport({ ratio: 1 });
+      expect(requests).toBe(1);
+      await page.keyboard.press('Enter');
+      await expect(page.locator('.fd-reader .fd-article')).toHaveAttribute('data-ref', ref);
+      await expectHealthy(page);
+    } finally {
+      release();
+    }
+  });
+
+  test('unavailable optional excerpts leave ordinary results usable', async ({ page }, testInfo) => {
+    await page.setViewportSize(PHONE);
+    let requests = 0;
+    await page.route('**/search-passages-*.json', route => {
+      requests++;
+      return route.fulfill({ status: 503, contentType: 'application/json', body: '{}' });
+    });
+    await seedApp(page, testInfo);
+    await page.goto('/?tab=library');
+    await page.evaluate(async () => { await window.cwSearchIndexPromise; });
+    await openHeaderSearch(page);
+    const search = page.getByRole('dialog', { name: 'Search', exact: true });
+    const input = search.getByRole('textbox', { name: 'Search resources', exact: true });
+    await input.fill('QTc');
+    await expect.poll(() => requests).toBe(1);
+    await input.fill('mood');
+    await expect(input).toBeFocused();
+    await expect(search.locator('.fd-result__excerpt')).toHaveCount(0);
+    const row = search.locator('.fd-result[data-fd-open="t_mood.md"]');
+    await row.tap();
+    await expect(page.locator('.fd-reader .fd-article')).toHaveAttribute('data-ref', 't_mood.md');
+    expect(requests).toBe(1);
+    // Chromium reports the intentionally injected HTTP error; no application errors are allowed.
+    await expect.poll(() => runtimeErrors.get(page)).toEqual([
+      'console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)',
+    ]);
+    runtimeErrors.get(page).splice(0);
+    await expectHealthy(page);
+  });
+
+  for (const width of [320, 390]) {
+    test(`${width}px: source excerpt survives return and another result opens with Enter`, async ({ page }, testInfo) => {
+      await page.setViewportSize({ width, height: 844 });
+      await seedApp(page, testInfo);
+      await page.goto('/?tab=library');
+      await page.evaluate(async () => { await window.cwSearchIndexPromise; });
+      await openHeaderSearch(page);
+      const search = page.getByRole('dialog', { name: 'Search', exact: true });
+      const input = search.getByRole('textbox', { name: 'Search resources', exact: true });
+      await input.fill('QTc');
+      const expand = search.getByRole('button', { name: 'Show all matches', exact: true });
+      if (await expand.count()) await expand.tap();
+      const readings = search.locator('.fd-result[data-fd-open$=".md"]').filter({ has: page.locator('.fd-result__excerpt') });
+      await expect.poll(() => readings.count()).toBeGreaterThan(1);
+      const first = readings.first();
+      const ref = await first.getAttribute('data-fd-open');
+      const excerpt = first.locator('.fd-result__excerpt');
+      const text = await excerpt.innerText();
+      expect(text.length).toBeLessThanOrEqual(240);
+      await expect(excerpt.locator('mark').first()).toHaveText(/^QTc$/i);
+      const source = await page.evaluate(async ref => {
+        const index = await window.cwSearchIndexPromise;
+        return index.docs.find(doc => doc.f === ref).passages;
+      }, ref);
+      expect(source.some(passage => passage.includes(text)), 'the excerpt is an unchanged source sentence').toBe(true);
+      const before = await search.locator('.fd-result__excerpt').allTextContents();
+      await first.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await expect(first).toBeInViewport({ ratio: 1 });
+      expect(await excerpt.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+      await testInfo.attach('matching-excerpt-phone', { body: await page.screenshot(), contentType: 'image/png' });
+      const body = search.locator('.fd-searchpanel__body');
+      const scrollTop = await body.evaluate(el => el.scrollTop);
+      await first.tap();
+      await expect(page.locator('.fd-reader .fd-article')).toHaveAttribute('data-ref', ref);
+      await page.getByRole('button', { name: 'Back to search results', exact: true }).tap();
+      await expect(input).toHaveValue('QTc');
+      expect(await search.locator('.fd-result__excerpt').allTextContents()).toEqual(before);
+      await expect(first).toBeFocused();
+      await expect(first).toBeInViewport({ ratio: 1 });
+      await expect.poll(async () => Math.abs(await body.evaluate(el => el.scrollTop) - scrollTop)).toBeLessThanOrEqual(2);
+      const second = readings.nth(1);
+      const secondRef = await second.getAttribute('data-fd-open');
+      expect(secondRef).not.toBe(ref);
+      await second.focus();
+      await second.press('Enter');
+      await expect(page.locator('.fd-reader .fd-article')).toHaveAttribute('data-ref', secondRef);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await expectHealthy(page);
+    });
+  }
+});
+
 test.describe('reviewed Pharmacy card lookup', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
@@ -297,6 +578,77 @@ test.describe('reviewed Pharmacy card lookup', () => {
 
 test.describe('Back to search results on a touch phone', () => {
   test.use({ viewport: PHONE, hasTouch: true });
+
+  test('collateral task choices open the exact rehearsal and the family call workflow', async ({ page }, testInfo) => {
+    await seedApp(page, testInfo);
+    await page.goto('/?tab=library');
+    await page.evaluate(async () => { await window.cwSearchIndexPromise; });
+    await openHeaderSearch(page);
+    const search = page.getByRole('dialog', { name: 'Search', exact: true });
+    const input = search.getByRole('textbox', { name: 'Search resources' });
+    const call = search.getByRole('button', { name: /^Make a family call/i });
+    const practice = search.getByRole('button', { name: /^Practice the conversation/i });
+    const back = page.getByRole('button', { name: 'Back to search results', exact: true });
+
+    await input.fill('collateral');
+    await expect(call).toBeInViewport();
+    await expect(practice).toBeInViewport();
+    await practice.tap();
+    const frame = page.frameLocator('iframe.toolframe');
+    await expect(frame.getByRole('heading', { name: 'Ask Better Collateral Questions', exact: true })).toBeVisible();
+    await expect(frame.getByText(/You call a patient's sister for collateral/)).toBeVisible();
+    await expect(frame.getByRole('button', { name: 'Start 20-second response' })).toBeVisible();
+    const practiceRoute = new URL(page.url()).searchParams;
+    expect(practiceRoute.get('tool')).toBe('communication-practice.html');
+    expect(practiceRoute.get('case')).toBe('collateral_questions_001');
+    await back.tap();
+    await expect(input).toHaveValue('collateral');
+    await expect(practice).toBeFocused();
+
+    await call.tap();
+    const reader = page.locator('.fd-reader .fd-article');
+    await expect(reader).toHaveAttribute('data-ref', 'collateral_workflow.md');
+    await expect(page.locator('.fd-guide-contents > summary')).toHaveText('On this page');
+    await expect(page.locator('.fd-reader .fd-article__h1')).toBeInViewport();
+    const workflowRoute = new URL(page.url()).searchParams;
+    expect(workflowRoute.get('page')).toBe('collateral_workflow.md');
+    expect(workflowRoute.has('guideFind')).toBe(false);
+    expect(workflowRoute.has('guideSection')).toBe(false);
+    expect(workflowRoute.has('case')).toBe(false);
+    await back.tap();
+    await expect(input).toHaveValue('collateral');
+    await expect(call).toBeFocused();
+    await expect(practice).toBeVisible();
+
+    await input.fill('collateral call');
+    await expect(call).toHaveCount(0);
+    await expect(practice).toHaveCount(0);
+    await expectHealthy(page);
+  });
+
+  test('collateral task choices leave the first tap and Enter on a mixed safety query with the safety card', async ({ page }, testInfo) => {
+    await seedApp(page, testInfo);
+    await page.goto('/?tab=library');
+    await page.evaluate(async () => { await window.cwSearchIndexPromise; });
+    await openHeaderSearch(page);
+    const search = page.getByRole('dialog', { name: 'Search', exact: true });
+    const input = search.getByRole('textbox', { name: 'Search resources' });
+    const query = 'call family about suicidal thoughts';
+    await input.fill(query);
+    const first = search.locator('.fd-result').first();
+    await expect(first).toHaveAttribute('data-fd-safety', 'pg_suicide.md');
+    await expect(search.getByRole('button', { name: /^Make a family call/i })).toHaveCount(0);
+    await expect(search.getByRole('button', { name: /^Practice the conversation/i })).toHaveCount(0);
+    await first.tap();
+    const safety = page.getByRole('dialog', { name: 'Suicide Risk & Safety', exact: true });
+    await expect(safety).toBeVisible();
+    await safety.getByRole('button', { name: 'Back to search results', exact: true }).tap();
+    await expect(input).toHaveValue(query);
+    await expect(first).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(safety).toBeVisible();
+    await expectHealthy(page);
+  });
 
   async function expandedSearch(page, testInfo) {
     await seedApp(page, testInfo);
@@ -3332,19 +3684,29 @@ test.describe('Interactive readings', () => {
       [['wish'], 'I’ll give Sam some privacy. About what time is their sister calling?'],
       [['time'], 'I’ve got the time. Does Sam want me there for the call, or would they rather I stop by afterward?'],
       [['owner'], 'Maya has the check-in. What did Sam say would help them around the call?'],
-      [['wish', 'time'], 'Around seven, and Sam would like privacy. Who’s agreed to check in with them afterward?'],
+      [['wish', 'time'], 'Around seven, and Sam would like privacy. Who’s agreed to check in with them afterward?', 'SAM-07.mp3'],
       [['wish', 'owner'], 'Maya’s checking in afterward. When is Sam expecting their sister to call?'],
       [['time', 'owner'], 'I’ve got the time, and Maya has the check-in. Does Sam want company during the call, or would they rather talk afterward?'],
-      [['wish', 'time', 'owner'], readback],
+      [['wish', 'time', 'owner'], readback, 'SAM-08.mp3'],
     ];
-    for (const [selected, reply] of cases) {
+    const audio = activity.locator('#ns-recording audio');
+    for (const [selected, reply, clip] of cases) {
       for (const key of selected) await pick(key).click();
       await expectCard(selected);
+      await expect(audio).toHaveCount(0);
       await send.click();
       await expect(question).toBeVisible();
       await expect(question).toContainText(reply);
+      if (clip) {
+        await expect(audio).toHaveAttribute('src', 'audio/sam-evening-signout/' + clip);
+        await expect(audio).toBeVisible();
+        await expect(audio).toHaveJSProperty('paused', true);
+      } else {
+        await expect(audio).toHaveCount(0);
+      }
       await expectCard(selected);
       await reset.click();
+      await expect(audio).toHaveCount(0);
       await expectCard([]);
       await expect(activity.locator('[aria-pressed=true]')).toHaveCount(0);
       await expect(question).toBeEmpty();
@@ -3981,6 +4343,8 @@ test.describe('Interactive readings', () => {
       await expect(activity.locator('.vp-handoff[open]')).toHaveCount(0);
       await expect(panel.locator('blockquote')).toBeVisible();
       await expect(panel.locator('blockquote')).toContainText(reply);
+      const cues = activity.locator('audio[data-ag-clip]');
+      await expect(cues).toHaveCount(place === 'calming' ? 2 : 0);
       const handoff = panel.locator('.vp-handoff');
       await toggleWithKeyboard(handoff);
       await expect(handoff.locator('p')).toBeVisible();
@@ -4000,6 +4364,10 @@ test.describe('Interactive readings', () => {
       ]) {
         const decision = offer.locator('#' + replyId);
         await toggleWithKeyboard(decision);
+        const cue = replyId === 'vp-prn-yes' ? 'AG-09' : 'AG-12';
+        const oppositeCue = replyId === 'vp-prn-yes' ? 'AG-12' : 'AG-09';
+        await expect(decision.locator('audio')).toHaveAttribute('src', 'audio/jules-agitation/' + cue + '.mp3');
+        await expect(activity.locator('audio[data-ag-clip="' + oppositeCue + '"]')).toHaveCount(0);
         await expect(offer.locator('[name="vp-prn-reply"][open]')).toHaveCount(1);
         const report = decision.locator('.vp-handoff');
         await expect(report).toHaveJSProperty('open', false);
@@ -4520,6 +4888,9 @@ test.describe('Clinical field guide', () => {
     const reply = card.locator('[data-reply-text]');
     const sample = card.locator('[data-note-copy]');
     const worked = card.locator('[data-note]');
+    const clip = cue => card.locator('audio[data-ren-clip="' + cue + '"]');
+    await expect(clip('REN-01')).toBeVisible();
+    await expect(clip('REN-16')).toHaveCount(0);
     const cases = [
       { quote: 'Nobody ever asked', coach: ['Ask the question Ren was missing', 'You heard the discharge preference', 'Check where Ren wants to go next'], handoff: 'previous visits focused on the voices' },
       { quote: 'tell them I said yes', coach: ['Answer the concern about today’s rounds', 'Check the words you will carry into rounds', 'Check your understanding first'], handoff: 'clear on rounds that they have not agreed' },
@@ -4536,12 +4907,17 @@ test.describe('Clinical field guide', () => {
       await expect(reply).toBeEmpty();
       await card.locator('[data-reveal]').press('Enter');
       for (const current of cases) {
+        const correction = current === cases[1];
         await expect(reply).toContainText(current.quote);
+        await expect(clip('REN-05')).toHaveCount(correction ? 1 : 0);
+        await expect(clip('REN-16')).toHaveCount(0);
         await expect(card.locator('[data-coach]')).toBeHidden();
         await expect(worked).toBeHidden();
         for (const [i, move] of ['evoke','repair','plan'].entries()) {
           await card.locator('[data-move="' + move + '"]').click();
           await expect(card.locator('[data-coach] h6')).toHaveText(current.coach[i]);
+          await expect(clip('REN-09')).toHaveCount(move === 'repair' ? 1 : 0);
+          await expect(clip('REN-16')).toHaveCount(correction && move === 'repair' ? 1 : 0);
           await expect(sample).toBeEmpty();
           await worked.locator('summary').press('Enter');
           await expect(sample).toBeVisible();
@@ -4559,30 +4935,36 @@ test.describe('Clinical field guide', () => {
     await expectHealthy(page);
   });
 
-  test('resource aliases and dated titles arrive honestly when no passage matches', async ({ page }, testInfo) => {
-    const resident = isResidentProject(testInfo.project.name);
-    const cases = [
-      ['ask family for collateral', 'collateral_workflow.md'],
-      [`First-Episode Psychosis [Sep 7] — ${resident ? 'Resident' : 'MS3'}?`, `cotw_20260907_fep_${resident ? 'res' : 'ms3'}.md`],
-    ];
-    await seedApp(page, testInfo);
-    for (const [query, ref] of cases) {
-      await page.goto('/');
-      await page.locator('.fd-searchbtn[data-fd-search]:visible').click();
-      await page.getByRole('textbox', { name: 'Search resources', exact: true }).fill(query);
-      const result = page.locator(`.fd-result[data-fd-open="${ref}"]`);
-      await expect(result).toHaveCount(1);
-      await result.press('Enter');
-      await expect(page.locator('.fd-reader--guide')).toBeVisible();
-      await expect(page.locator('.fd-reader .fd-article')).toHaveAttribute('data-ref', ref);
-      expect(new URL(page.url()).searchParams.get('guideFind')).toBe(query);
-      await expect(page.locator('.fd-guide-arrival')).toContainText('No matching passage in this guide.');
-      await expect(page.locator('.fd-guide-match')).toHaveCount(0);
-      await expect(page.locator('.fd-article__h1')).toBeVisible();
-      await expect(page.getByRole('navigation', { name: 'On this page', exact: true })).toBeVisible();
-      await expectHealthy(page);
-    }
-  });
+  for (const viewport of [DESKTOP, PHONE]) {
+    test(`resource aliases and dated titles arrive honestly when no passage matches at ${viewport.width}px`, async ({ page }, testInfo) => {
+      const resident = isResidentProject(testInfo.project.name);
+      const cases = [
+        ['ask family for collateral', 'collateral_workflow.md'],
+        [`First-Episode Psychosis [Sep 7] — ${resident ? 'Resident' : 'MS3'}?`, `cotw_20260907_fep_${resident ? 'res' : 'ms3'}.md`],
+      ];
+      await page.setViewportSize(viewport);
+      await seedApp(page, testInfo);
+      for (const [query, ref] of cases) {
+        await page.goto('/');
+        await page.locator('.fd-searchbtn[data-fd-search]:visible').click();
+        await page.getByRole('textbox', { name: 'Search resources', exact: true }).fill(query);
+        const result = page.locator(`.fd-result[data-fd-open="${ref}"]`);
+        // A partial source excerpt may arrive after the resource is already selectable.
+        await expect(result.locator('.fd-result__excerpt')).toBeVisible();
+        await result.press('Enter');
+        await expect(page.locator('.fd-reader--guide')).toBeVisible();
+        await expect(page.locator('.fd-reader .fd-article')).toHaveAttribute('data-ref', ref);
+        expect(new URL(page.url()).searchParams.get('guideFind')).toBe(query);
+        await expect(page.locator('.fd-guide-arrival')).toContainText('No matching passage in this guide.');
+        await expect(page.getByRole('button', { name: 'Go to matching passage', exact: true })).toHaveCount(0);
+        await expect(page.locator('.fd-guide-match')).toHaveCount(0);
+        await expect(page.locator('.fd-article__h1')).toBeVisible();
+        if (viewport === PHONE) await page.locator('.fd-guide-contents > summary').click();
+        await expect(page.getByRole('navigation', { name: 'On this page', exact: true })).toBeVisible();
+        await expectHealthy(page);
+      }
+    });
+  }
 
   test('global search hands a literal phrase to the guide and clears it for a practice tool', async ({ page }, testInfo) => {
     await seedApp(page, testInfo);
@@ -6618,6 +7000,24 @@ test('Today announces the newest Case of the Week only in the week it ships, as 
   await expectHealthy(page);
 });
 
+test('Nov 23 case keeps rendered learner guidance aligned and faculty notes private', async ({ page }, testInfo) => {
+  const resident = isResidentProject(testInfo.project.name);
+  const slug = `cotw_20261123_bpd_${resident ? 'res' : 'ms3'}.md`;
+  await seedApp(page, testInfo);
+  for (const viewport of [PHONE, DESKTOP]) {
+    await page.setViewportSize(viewport);
+    await page.goto(`/?page=${slug}`);
+    await expect(page.locator('.fd-article__h1')).toBeVisible();
+    const body = page.locator('.fd-article__body');
+    await expect(body).toContainText('no statistically significant sex difference');
+    await expect(body).toContainText('what evidence would change your working formulation');
+    await expect(body).not.toContainText(/facilitator notes|not for learner distribution|assess trauma first|men carry this pattern as often as women|is not bipolar disorder/i);
+    if (resident) {
+      await expect(body).toContainText('Decreased need for sleep can support hypomania but is not required.');
+    }
+  }
+});
+
 test('One Thing First D2: the Today shortcuts are unchanged with a primary present', async ({ page }, testInfo) => {
   await seedApp(page, testInfo, { storage: { cw_srs_v1: OTF.srs } });
   await page.goto('/');
@@ -7980,8 +8380,8 @@ test.describe('Essentials Phase 2', () => {
     await page.reload();
     await expect(filterField(page)).toHaveValue('');
     await expect(libraryStatus(page)).toHaveText(`Showing all ${audience(info).libraryCount} pages.`);
-    // Opening the reading above recorded cw_last (an existing store) and the page's text
-    // fingerprint in cw_page_seen_v1 (fd_page_changed.js, keyed by ref); nothing else changed,
+    // Opening the reading above recorded cw_last (an existing store) and the page's content-updated
+    // marker and open day in cw_page_seen_v1 (fd_page_changed.js, keyed by ref); nothing else changed,
     // and no stored value ever carried the query.
     const after = await page.evaluate(shellMemory);
     // (The ref itself may contain the query's word, e.g. t_mood.md; the store holds only refs.)

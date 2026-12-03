@@ -14,6 +14,7 @@ import {
 } from './_shared/sp-http.mjs';
 import { createPackLoader } from './_shared/sp-pack.mjs';
 import { createTicketCodec } from './_shared/sp-speech-ticket.mjs';
+import { createTranscriptReceiptCodec } from './_shared/sp-transcript-receipt.mjs';
 
 const ANTHROPIC_URL = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_VERSION = '2023-06-01';
@@ -538,6 +539,9 @@ function learnerDifficulty(body) {
 function withDifficultyKey(body, keys) {
   return Object.hasOwn(body, 'difficulty') ? [...keys, 'difficulty'] : keys;
 }
+function withReceiptKey(body, keys) {
+  return Object.hasOwn(body, 'transcriptReceipt') ? [...keys, 'transcriptReceipt'] : keys;
+}
 function validateLearnerBody(body, pack) {
   const maximumTurns = pack?.engine?.maxTurns;
   if (!Number.isSafeInteger(maximumTurns) || maximumTurns <= 0) throw invalidConfiguration();
@@ -558,7 +562,7 @@ function validateLearnerBody(body, pack) {
     });
   }
   if (body.mode === 'converse') {
-    if (!exactKeys(body, withDifficultyKey(body, ['caseId', 'encounterId', 'message', 'mode', 'turnId', 'turns']))) {
+    if (!exactKeys(body, withReceiptKey(body, withDifficultyKey(body, ['caseId', 'encounterId', 'message', 'mode', 'turnId', 'turns'])))) {
       throw invalidRequest();
     }
     const turns = validateTurns(body.turns, maximumTurns);
@@ -578,10 +582,11 @@ function validateLearnerBody(body, pack) {
       turnId: body.turnId,
       turns: Object.freeze(turns),
       message: body.message,
+      transcriptReceipt: body.transcriptReceipt,
     });
   }
   if (body.mode === 'evaluate') {
-    if (!exactKeys(body, withDifficultyKey(body, ['caseId', 'encounterId', 'mode', 'selfAssess', 'turns']))) {
+    if (!exactKeys(body, withReceiptKey(body, withDifficultyKey(body, ['caseId', 'encounterId', 'mode', 'selfAssess', 'turns'])))) {
       throw invalidRequest();
     }
     const turns = validateTurns(body.turns, maximumTurns, { evaluation: true });
@@ -601,6 +606,7 @@ function validateLearnerBody(body, pack) {
       encounterId: body.encounterId,
       turns: Object.freeze(turns),
       selfAssess: Object.freeze({ ...body.selfAssess }),
+      transcriptReceipt: body.transcriptReceipt,
     });
   }
   throw invalidRequest();
@@ -1507,6 +1513,7 @@ export function createSpHandler({
   budget,
   anthropic,
   ticketCodec = null,
+  transcriptCodec = null,
   logger = null,
   config: runtime,
 } = {}) {
@@ -1556,6 +1563,9 @@ export function createSpHandler({
         input.caseId,
         runtime.now,
       );
+      if (!transcriptCodec) throw invalidConfiguration();
+      const binding = [runtime.rotationId, snapshot.packHash, input.caseId, origin,
+        input.encounterId, input.difficulty, request.headers.get('x-student-key')];
 
       if (input.mode === 'open') {
         const reply = caseDef?.persona?.opening;
@@ -1564,6 +1574,7 @@ export function createSpHandler({
         return http.json({
           reply,
           state: publicState(state, snapshot.pack.engine),
+          transcriptReceipt: transcriptCodec.issue({ binding, turns: input.turns }),
           ticket: issueTicket({
             snapshot,
             caseDef,
@@ -1578,6 +1589,7 @@ export function createSpHandler({
         }, { origin });
       }
 
+      const expiresAt = transcriptCodec.verify(input.transcriptReceipt, { binding, turns: input.turns });
       const outbound = assembleOutbound(input, caseDef, contract, snapshot.pack.engine);
       const result = await executeBudgeted({
         request,
@@ -1593,6 +1605,10 @@ export function createSpHandler({
         runtime,
         logger,
       });
+      if (input.mode === 'converse') {
+        const turns = [...input.turns, { me: input.message, pt: result.reply }];
+        return http.json({ ...result, transcriptReceipt: transcriptCodec.issue({ binding, turns }, expiresAt) }, { origin });
+      }
       return http.json(result, { origin });
     } catch (error) {
       return errorResponse(http, error, origin);
@@ -1673,6 +1689,10 @@ function createProductionSpHandler() {
     issue: (input) => codec().issue(input),
     issueStableOpening: (input) => codec().issueStableOpening(input),
   });
+  let transcriptCodec;
+  function transcriptReceipts() {
+    return transcriptCodec ??= createTranscriptReceiptCodec({ secret: readEnv('SP_SPEECH_TICKET_SECRET'), clock: now });
+  }
 
   return createSpHandler({
     http,
@@ -1681,6 +1701,10 @@ function createProductionSpHandler() {
     budget,
     anthropic,
     ticketCodec: lazyTicketCodec,
+    transcriptCodec: Object.freeze({
+      issue: (...args) => transcriptReceipts().issue(...args),
+      verify: (...args) => transcriptReceipts().verify(...args),
+    }),
     logger(event) { console.info(JSON.stringify(event)); },
     config: runtime,
   });
