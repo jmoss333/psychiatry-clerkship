@@ -27,6 +27,7 @@ import {
 } from '../faculty-console/bank-review.mjs';
 import { createHandler } from '../faculty-console/netlify/functions/attest.mjs';
 import { deriveAttestationEligibility, normalizeReviewItems } from '../faculty-console/review-model.mjs';
+import { fixtureContentPreviewBody, fixtureContentPreviewSites } from './_faculty-console-preview.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const API_URL = 'https://faculty.example/api/attest';
@@ -96,6 +97,7 @@ function createRepoMock({ ledger = syntheticLedger(), overrides = {} } = {}) {
   for (const relative of REGISTRY_FILES) add(relative);
   for (const [relative, bytes] of Object.entries(overrides)) files.set(relative, Buffer.from(bytes));
   let reviewed = { json: ledger, sha: 'a'.repeat(40) };
+  let pending;
   const writes = [];
   const fetchImpl = async (input, init = {}) => {
     const url = new URL(String(input));
@@ -103,6 +105,18 @@ function createRepoMock({ ledger = syntheticLedger(), overrides = {} } = {}) {
     const contents = url.pathname.split('/contents/')[1];
     const git = url.pathname.split('/git/')[1];
     if (method === 'GET' && git === 'ref/heads/main') return jsonResponse(200, { object: { type: 'commit', sha: HEAD } });
+    if (method === 'GET' && git === `commits/${HEAD}`) return jsonResponse(200, { sha: HEAD, tree: { sha: 'c'.repeat(40) } });
+    if (method === 'POST' && git === 'blobs') {
+      pending = JSON.parse(Buffer.from(JSON.parse(init.body).content, 'base64'));
+      return jsonResponse(201, { sha: 'd'.repeat(40) });
+    }
+    if (method === 'POST' && git === 'trees') return jsonResponse(201, { sha: 'e'.repeat(40) });
+    if (method === 'POST' && git === 'commits') return jsonResponse(201, { sha: 'f'.repeat(40), html_url: 'https://github.example/commit/1' });
+    if (method === 'PATCH' && git === 'refs/heads/main') {
+      reviewed = { json: pending, sha: 'd'.repeat(40) };
+      writes.push(reviewed.json);
+      return jsonResponse(200, { object: { type: 'commit', sha: 'f'.repeat(40) } });
+    }
     if (method === 'GET' && git?.startsWith('trees/')) {
       return jsonResponse(200, {
         sha: 't'.repeat(40),
@@ -135,6 +149,7 @@ function handlerFor(mock) {
   return createHandler({
     fetchImpl: mock.fetchImpl,
     treeCache: null,
+    getContentPreviewSites: async () => fixtureContentPreviewSites(HEAD),
     env: {
       GITHUB_TOKEN: 'synthetic-token',
       FACULTY_ATTEST_PASSWORD: FACULTY_KEY,
@@ -150,7 +165,7 @@ async function call(handler, method, { query = '', body } = {}) {
   const headers = new Headers({ 'x-faculty-key': FACULTY_KEY, Origin: new URL(API_URL).origin });
   if (body !== undefined) headers.set('Content-Type', 'application/json');
   const response = await handler(new Request(`${API_URL}${query}`, {
-    method, headers, body: body === undefined ? undefined : JSON.stringify(body),
+    method, headers, body: body === undefined ? undefined : JSON.stringify(fixtureContentPreviewBody(body, HEAD)),
   }));
   return { status: response.status, payload: await response.json() };
 }
@@ -397,7 +412,8 @@ test('the baseline press leaves every bank-bearing item out, with the reason, an
   }
   const mock = createRepoMock();
   const press = await call(handlerFor(mock), 'POST', {
-    body: { target: 'content', mode: 'baseline', questions: false, statement: preview.payload.statement },
+    body: { target: 'content', mode: 'baseline', questions: false, statement: preview.payload.statement,
+      contentHead: preview.payload.contentHead },
   });
   assert.equal(press.status, 200, JSON.stringify(press.payload).slice(0, 300));
   assert.equal(mock.reviewed[PLAIN_TOOL].status, 'reviewed');

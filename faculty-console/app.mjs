@@ -25,6 +25,7 @@ import {
   audienceShortLabel,
   normalizeStudentBase,
   parseDeepLink,
+  readyContentPreview,
   reviewedRevisionMatches,
   twinOf,
 } from './review-model.mjs';
@@ -1182,6 +1183,7 @@ export function startFacultyConsole({
     const request = buildPreviewRequest({
       studentBase: state.server.student,
       residentBase: residentBase(),
+      contentPreviewSites: state.server.contentPreviewSites,
       item,
       reviewToken: tokenFactory(),
     });
@@ -2000,9 +2002,24 @@ export function startFacultyConsole({
     );
   }
 
-  function retryPreview() {
+  async function retryPreview() {
     const item = currentReviewItem();
     if (!item || state.pending) return;
+    if (item.type !== 'question' && state.server?.contentPreviewSites !== undefined) {
+      try {
+        const response = await fetchImpl(`${API}?view=content-preview-sites`, { headers: apiHeaders() });
+        const sites = await responseJson(response);
+        if (!response.ok || !sites || !Object.hasOwn(sites, 'ms3') || !Object.hasOwn(sites, 'res')) {
+          announce('Unable to verify the published preview. Try again.');
+          return;
+        }
+        if (!state.server || currentReviewItem()?.key !== item.key || state.pending) return;
+        state.server.contentPreviewSites = sites;
+      } catch {
+        announce('Unable to verify the published preview. Try again.');
+        return;
+      }
+    }
     cancelPreviewTimer();
     state.preview = null;
     clearReviewAcknowledgements({ clearApprovals: true });
@@ -2016,6 +2033,7 @@ export function startFacultyConsole({
     const url = buildExternalReviewUrl({
       studentBase: state.server.student,
       residentBase: residentBase(),
+      contentPreviewSites: state.server.contentPreviewSites,
       item,
     });
     openExternal(url, '_blank', 'noopener,noreferrer');
@@ -2065,6 +2083,8 @@ export function startFacultyConsole({
       : statuses[status] || statuses.frame_failure;
     const failed = PREVIEW_FAILURES.has(status) || !state.preview;
     const learnerSurfaceAvailable = item && ['page', 'tool'].includes(item.type);
+    const proof = readyContentPreview(item, state.preview);
+    const needsProof = learnerSurfaceAvailable && state.server?.contentPreviewSites !== undefined && !proof;
     return el('div', { id: 'preview-status-slot', class: 'preview-status' }, [
       el('section', {
         id: 'preview-status',
@@ -2076,9 +2096,11 @@ export function startFacultyConsole({
         el('span', {}, [
           el('strong', { id: 'preview-status-label' }, [meta.label]),
           meta.detail,
+          proof ? ` Published revision ${proof.revision.slice(0, 12)}.` : null,
+          needsProof && status !== 'loading' ? ' Open a verified published preview before signing.' : null,
         ]),
         failed || learnerSurfaceAvailable ? el('div', { class: 'preview-actions' }, [
-          failed ? el('button', {
+          failed || (needsProof && status !== 'loading') ? el('button', {
             id: 'retry-preview',
             type: 'button',
             disabled: state.pending,
@@ -2867,6 +2889,8 @@ export function startFacultyConsole({
       assessment,
       dirty,
       previewStatus: state.preview?.status,
+      contentPreviewVerified: state.server?.contentPreviewSites === undefined
+        ? undefined : Boolean(readyContentPreview(item, state.preview)),
       retryAttempted: (state.preview?.attempt || 0) > 1,
       completeItemReviewed: assume(state.reviewChecks.completeItemReviewed),
       liveReviewed: state.reviewChecks.liveReviewed,
@@ -3638,7 +3662,7 @@ export function startFacultyConsole({
         class: 'primary',
         disabled: state.pending,
         onClick: () => void pressManyPages(
-          { mode: 'correction', statement, corrections: named },
+          { mode: 'correction', statement, corrections: named, contentHead: data.contentHead },
           { signedCorrection: group.id },
         ),
       }, [covered.length
@@ -3986,6 +4010,7 @@ export function startFacultyConsole({
         disabled: !total || state.pending || view.status === 'loading',
         onClick: () => void pressManyPages({
           mode: 'baseline',
+          contentHead: data.contentHead,
           statement: text(data.statement),
           exclude: list(data.sign).map(item => text(item.slug)).filter(slug => state.baselineLeftOut.has(slug)),
           questionSnapshot: {
@@ -5824,6 +5849,7 @@ export function startFacultyConsole({
     // opened; the server refuses one without it, or over a bank that has changed since.
     const bank = reviewed && hasBank(item) && bankReviewState(item)?.complete === true
       ? readyBankView(item) : null;
+    const contentPreview = reviewed ? readyContentPreview(item, state.preview) : null;
     return freezeSnapshot({
       key: item.key,
       reviewed,
@@ -5831,6 +5857,7 @@ export function startFacultyConsole({
         target: 'content',
         changes: { [item.identity]: reviewed },
         reasons: reviewed ? {} : { [item.identity]: state.reopenReason.trim() },
+        ...(contentPreview ? { contentPreviews: { [item.identity]: contentPreview } } : {}),
         ...(bank ? { bankReviews: { [item.identity]: text(bank.bankRevision) } } : {}),
       },
     });
@@ -5879,6 +5906,10 @@ export function startFacultyConsole({
         // Sections whose text is unchanged stay opened (their keys are content-addressed).
         if (payload?.error?.code === 'content.bank_changed') {
           for (const slug of Object.keys(snapshot.body.changes || {})) state.bankViews.delete(slug);
+        }
+        if (['content.preview_changed', 'content.review_changed'].includes(payload?.error?.code)
+            && state.preview?.request.key === snapshot.key) {
+          recordPreviewFrameFailure(state.preview, 'The reviewed version changed. Retry the preview before signing.');
         }
         throw new Error(responseMessage(payload, 'This content review was not saved.'));
       }

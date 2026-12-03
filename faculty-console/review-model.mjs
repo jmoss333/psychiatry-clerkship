@@ -226,7 +226,29 @@ function baseForItem({ studentBase, residentBase, item }) {
   return item?.site === 'res' && residentBase ? residentBase : studentBase;
 }
 
-export function buildPreviewRequest({ studentBase, residentBase, item, reviewToken }) {
+const LEARNER_DEPLOY_HOSTS = Object.freeze({
+  ms3: 'une-ms3-psychiatry.netlify.app',
+  res: 'mmc-psychiatry-residents-sanford.netlify.app',
+});
+
+function pinnedContentPreview(item, sites) {
+  if (item.type !== 'page' && item.type !== 'tool') return null;
+  const site = item.site === 'res' ? 'res' : 'ms3';
+  const record = sites?.[site];
+  if (record?.site !== site || typeof record.deployId !== 'string' || !/^[a-f0-9]{24}$/.test(record.deployId)
+      || typeof record.revision !== 'string' || !/^[a-f0-9]{40}$/.test(record.revision)) return null;
+  const url = `https://${record.deployId}--${LEARNER_DEPLOY_HOSTS[site]}/`;
+  if (record.url !== url && record.url !== url.slice(0, -1)) return null;
+  return { url, proof: Object.freeze({ site, deployId: record.deployId, revision: record.revision }) };
+}
+
+export function readyContentPreview(item, preview) {
+  const request = preview?.request;
+  if (!item || !request || preview.status !== 'ready' || request.key !== item.key) return null;
+  return request.contentProof || null;
+}
+
+export function buildPreviewRequest({ studentBase, residentBase, item, reviewToken, contentPreviewSites }) {
   const identity = clean(item?.identity);
   if (!item || !Object.hasOwn(TYPE_ORDER, item.type) || !identity
       || item.identity !== identity
@@ -235,7 +257,8 @@ export function buildPreviewRequest({ studentBase, residentBase, item, reviewTok
       || !TOKEN_PATTERN.test(reviewToken)) {
     throw new TypeError('Invalid preview request.');
   }
-  const base = normalizeStudentBase(baseForItem({ studentBase, residentBase, item }));
+  const pinned = pinnedContentPreview(item, contentPreviewSites);
+  const base = normalizeStudentBase(pinned?.url || baseForItem({ studentBase, residentBase, item }));
   const url = new URL(base.href);
   if (item.type === 'page') url.searchParams.set('page', item.identity);
   if (item.type === 'tool') url.searchParams.set('tool', item.identity);
@@ -248,17 +271,19 @@ export function buildPreviewRequest({ studentBase, residentBase, item, reviewTok
   return Object.freeze({
     url: url.href, origin: url.origin, key: item.key,
     token: reviewToken, surface: item.type,
+    ...(pinned ? { contentProof: pinned.proof } : {}),
   });
 }
 
-export function buildExternalReviewUrl({ studentBase, residentBase, item }) {
+export function buildExternalReviewUrl({ studentBase, residentBase, item, contentPreviewSites }) {
   const identity = clean(item?.identity);
   if (!item || !['page', 'tool'].includes(item.type)
       || !identity || item.identity !== identity
       || item.key !== `${item.type}:${identity}`) {
     throw new TypeError('External review is available only for a valid page or tool.');
   }
-  const base = normalizeStudentBase(baseForItem({ studentBase, residentBase, item }));
+  const base = normalizeStudentBase(pinnedContentPreview(item, contentPreviewSites)?.url
+    || baseForItem({ studentBase, residentBase, item }));
   const url = new URL(base.href);
   url.searchParams.set(item.type, item.identity);
   return url.href;
@@ -418,6 +443,7 @@ export function deriveAttestationEligibility(context = {}) {
         || context.confirmations?.originalityAndNoPhi !== true) blockers.push('question.confirmations_required');
   } else {
     if (item.savedStatus !== 'unreviewed') blockers.push('content.status_not_attestable');
+    if (context.contentPreviewVerified === false) blockers.push('review.immutable_content_preview_required');
     // Evidence of having looked, like a question's saved-revision receipt: never presumed by a
     // one-click press. A bank-bearing item's signature covers its bank files, so every section
     // of Review bank contents must have been opened (bank-review.mjs bankProgress) at the bank
