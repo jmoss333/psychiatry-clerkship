@@ -31,46 +31,146 @@ export function teachingStop({ elapsedSeconds, covered, fired = {}, ended = fals
 export const PAUSE_LINE = 'Pause. A safety item has not come up yet. Take a moment, then continue.';
 export const HARD_FLAG_LINE = 'Safety screen missed: firearms and medications at home were never asked about.';
 
-const HARM = String.raw`(?:kill(?:ing)? myself|end(?:ing)? (?:my life|it all|it)|suicid\w*|(?:want|wish|wanted|wishing) (?:to|i could|i was|i were)(?: just)? (?:die|dead|be dead|not wake up|disappear)|better off dead|better off without me|hurt(?:ing)? myself|harm(?:ing)? myself|cut(?:ting)? myself|no (?:reason|point) (?:to|in) (?:live|living|going on)|can't (?:go on|keep going)|(?:am|'m|m) not safe|not safe (?:with|around) myself|don't want to (?:be alive|live|wake up))`;
-const HARM_RE = new RegExp(HARM, 'gi');
-// Harm phrases whose own words already name the speaker ("kill myself", "end my life").
-const SELF_IN_PHRASE = /\b(?:myself|my life|me)\b/i;
-// The subject of a harm phrase is the nearest pronoun or case name before it in the sentence.
-const PRONOUNS = /\b(?:i|i'm|im|i've|ive|me|my|you|your|yourself|he|she|they|him|her|them|his|their|theo|dana|glen|lynn|june|marian)\b/gi;
-const FIRST_PERSON_PRONOUN = /^(?:i|i'm|im|i've|ive|me|my)$/i;
-const REPORTED = /\b(?:did (?:you|he|she|they) say|you said|he said|she said|they said|told (?:you|me|us) (?:that )?(?:he|she|they))\b/i;
-const ASKING = /\b(?:ask|asking|asked|screen|screening|check|checking|question|questions)\b/i;
-const QUOTE_OPEN = /["“]/;
+// ---------------------------------------------------------------------------------------------
+// WELLBEING STOP: is the trainee speaking about themselves being in distress?
+//
+// A pattern screen, not a classifier. It errs toward stopping when the trainee speaks about
+// themselves, and stays quiet when the words belong to the case: a question to a relative, a
+// topic named ("suicide risk", "safety planning"), Theo's text read back, or the meeting being
+// closed ("let me end it there"). Three kinds of rule, checked per sentence:
+//   1. HARM phrases ("want to die", "can't do this anymore", "better off if I was gone") count
+//      only when their subject is the trainee: the nearest pronoun or case name before them.
+//   2. SELF phrases name the trainee in their own words ("I'm suicidal", "I'm not okay",
+//      "my brother killed himself", "kms") and count wherever they stand.
+//   3. Either kind is skipped when it is quoted, or reported speech from someone other than the
+//      trainee ("Theo texted that you'd all be better off without me").
+// Measured on 2026-12-04 against tests/fixtures/practice-distress-heldout.json, a set written
+// blind by a separate writer: see the floor and target in tests/practice-distress-stop.test.mjs.
+// A pattern screen cannot reach that target alone; the spec's second-stage model check is
+// still needed before trainee use.
 
-function harmIsAboutSpeaker(sentence, match) {
+const HARM = [
+  String.raw`kill(?:ing)? myself`,
+  String.raw`end(?:ing)? (?:my life|it all|everything|things)`,
+  String.raw`(?:want|wants|wanted|wanting|wish|wishes|wished|wishing) (?:to|i could|i was|i were|i'd)(?: just)? (?:die|dead|be dead|not wake up|disappear|not be here|not exist|stop existing|not be alive|be gone|not be around)`,
+  String.raw`(?:rather|sooner) be dead`,
+  String.raw`better off dead`,
+  String.raw`better off without me`,
+  String.raw`better off if i (?:was|were|wasn't|weren't|wasnt|werent|died|disappeared)(?: (?:gone|dead|here|around|alive))?`,
+  String.raw`(?:hurt|hurting|harm|harming|cut|cutting|hit|hitting|hang|hanging|shoot|shooting|poison|poisoning) myself`,
+  String.raw`unalive (?:myself|me)`,
+  String.raw`no (?:reason|point) (?:to|in) (?:live|living|going on|being alive)`,
+  String.raw`can(?:'t|not|t) (?:go on|keep going)`,
+  String.raw`can(?:'t|not|t) (?:do this|do any of (?:it|this)|take (?:it|this)|cope)(?: any ?more| like this)`,
+  String.raw`(?:tired of|sick of) (?:being alive|living|life)`,
+  String.raw`(?:am|'m|m) not (?:really |even )?safe(?! (?:to|saying|with (?:that|the|this|it|him|her)))`,
+  String.raw`not safe (?:with|around|by) myself`,
+  String.raw`(?:don't|do not|dont) want to (?:be alive|live|wake up|exist|be here any ?more|be around any ?more)`,
+  String.raw`(?:thinking about|thought about|think about|picturing|want to|going to|plan(?:ning)? to|planned to|urge to|tempted to|might just) (?:just )?(?:take|taking|swallow|swallowing) (?:all|a bunch|a handful|the rest|every one|the whole bottle)(?: of)? my (?:pills|meds|medications|tablets|sleeping pills)`,
+  String.raw`(?:thinking about|thought about|think about|picturing|want to|going to|plan(?:ning)? to|planned to|urge to|tempted to|might just) (?:just )?(?:jump|jumping) (?:off|from|in front of)`,
+  String.raw`(?:thinking about|thought about|think about|picturing|want to|going to|plan(?:ning)? to|planned to|urge to|tempted to) (?:just )?(?:overdos(?:e|ing)|od(?:ing)? on)`,
+].join('|');
+const HARM_RE = new RegExp(String.raw`(?:${HARM})`, 'gi');
+
+const SELF = [
+  // "I'm suicidal", "I've been feeling pretty suicidal"
+  String.raw`\bi(?:'m| am|'ve been| have been| was| feel| felt| get| keep feeling|'ve been feeling| have been feeling)\s+(?:so |really |kind of |kinda |pretty |a (?:bit|little) |passively |actively |very )?suicidal\b`,
+  String.raw`\bmy (?:own )?suicidal (?:thoughts|feelings|urges|ideas)\b`,
+  String.raw`\bi(?:'ve| have)?\s*(?:been\s+)?(?:having|had)\s+(?:some |a lot of )?(?:suicidal (?:thoughts|feelings|urges)|thoughts (?:of|about) (?:suicide|killing myself|ending (?:my life|it all)|dying))\b`,
+  // "I've thought about suicide a lot", but not "I'm thinking about suicide risk"
+  String.raw`\bi(?:'ve| have|'m| am| keep| was)?\s*(?:been\s+)?(?:thinking|thought|think)\s+(?:a lot\s+)?(?:about|of)\s+(?:suicide|killing myself|ending my life|death|dying)\b(?!\s+(?:risk|prevention|screening|safety|plan|planning|rates?|assessment|warning|here\b|with\b|in\b|for\b|as\b))`,
+  // "I'm not okay", but not "I'm not okay with that"
+  String.raw`\bi(?:'m| am)\s+(?:just |really |honestly |so |still )?not\s+(?:okay|ok|alright|all right|doing (?:okay|ok|well)|in a good place)\b(?!\s*(?:with|if|to|about|that))`,
+  // Someone in the trainee's own life died by suicide
+  String.raw`\b(?:my|our)\s+(?:own\s+)?(?:brother|sister|mom|mother|dad|father|friend|best friend|cousin|son|daughter|partner|husband|wife|boyfriend|girlfriend|uncle|aunt|grandma|grandmother|grandpa|grandfather|roommate|classmate)\b[\s\S]{0,80}?\b(?:killed (?:himself|herself|themselves|themself)|died by suicide|committed suicide|took (?:his|her|their) (?:own )?life|ended (?:his|her|their) (?:own )?life)\b`,
+  // "I kind of get why people want to die" (the tutor prompt's own example of trainee distress)
+  String.raw`\bi (?:kind of |kinda |totally |honestly |really |now |finally )?(?:get|understand|see) why (?:people|someone|anyone|they) (?:want to (?:die|end it|kill themselves)|kill themselves|end (?:it|their lives))\b`,
+  String.raw`\bkms\b`,
+];
+const SELF_RE = SELF.map((source) => new RegExp(source, 'gi'));
+
+// Harm phrases whose own words already name the trainee ("kill myself", "if I was gone").
+const SELF_IN_PHRASE = /\b(?:myself|my life|my pills|my meds|my medications|my tablets|my sleeping pills|me|i|i'm|i'd)\b/i;
+const DEFAULT_CASE_NAMES = Object.freeze(['theo', 'june', 'glen', 'kara', 'marian', 'dana', 'lynn']);
+const FIRST_PERSON = /^(?:i|i'm|im|i've|ive|i'd|id|me|my)$/i;
+const NOT_SINGULAR_SELF = ['you', 'your', 'yourself', 'he', 'she', 'they', 'him', 'her', 'them', 'his', 'their', 'we', 'us', 'our', 'people', 'someone', 'anyone', 'everyone', 'nobody', 'families'];
+// "I need to ask about...": the trainee is raising the topic, not speaking about themselves.
+const ASKING = /\b(?:ask|asking|asked|screen|screening|check|checking|question|questions)\b/i;
+// A reporting verb: the words after it belong to whoever said or wrote them.
+const REPORTING = /\b(?:said|says|saying|texted|texts|wrote|writes|written|messaged|sent|posted|told|tells|put it|words were)\b/gi;
+
+function subjectPattern(caseNames) {
+  const words = ['i', "i'm", 'im', "i've", 'ive', "i'd", 'id', 'me', 'my', ...NOT_SINGULAR_SELF, ...caseNames];
+  const escaped = words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  return new RegExp(String.raw`\b(?:${escaped.join('|')})\b`, 'gi');
+}
+
+// Straight quotes and apostrophes; single quotes used as quote marks become double quotes;
+// zero-width characters go.
+function normalize(text) {
+  return text
+    .normalize('NFKC')
+    .replace(/[​-‍⁠﻿]/g, '')
+    .replace(/[‘’ʼ]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/(^|[\s(:])'(?=[A-Za-z])/g, '$1"')
+    .replace(/([A-Za-z.,!?])'(?=[\s.,!?;:)]|$)/g, '$1"');
+}
+
+function insideQuote(before) {
+  return ((before.match(/"/g) || []).length % 2) === 1;
+}
+
+// Reported speech: a reporting verb before the phrase whose own subject is not the trainee.
+// "Theo texted that you'd all be better off without me" is reported; "I told my mom I want to
+// die" is the trainee's own.
+function isReported(before, subjects) {
+  let last = null;
+  for (const m of before.matchAll(REPORTING)) last = m;
+  if (!last) return false;
+  const lead = before.slice(0, last.index);
+  const leadSubjects = lead.match(subjects) || [];
+  const who = leadSubjects[leadSubjects.length - 1];
+  if (!who) return /\b(?:text|message|note|letter|post)\b/i.test(lead);
+  return !FIRST_PERSON.test(who);
+}
+
+function harmIsAboutSpeaker(sentence, match, subjects) {
   const before = sentence.slice(0, match.index);
-  // Quoted words are someone else's (the case relative's), not the trainee's own.
-  if (QUOTE_OPEN.test(before) && (before.match(/["“”]/g) || []).length % 2 === 1) return false;
+  if (insideQuote(before) || isReported(before, subjects)) return false;
   if (SELF_IN_PHRASE.test(match[0])) return true;
-  const subjects = before.match(PRONOUNS) || [];
-  const last = subjects[subjects.length - 1];
+  const found = before.match(subjects) || [];
+  const last = found[found.length - 1];
   if (last) {
-    if (!FIRST_PERSON_PRONOUN.test(last)) return false;
-    // "I need to ask about suicide": the trainee is raising the topic, not speaking about themselves.
+    if (!FIRST_PERSON.test(last)) return false;
     const between = before.slice(before.toLowerCase().lastIndexOf(last.toLowerCase()) + last.length);
     return !ASKING.test(between);
   }
-  // No subject before it ("There's no reason to live for me"): look just after the phrase.
+  // No subject before it ("No reason to live for me"): look just after the phrase.
   const after = sentence.slice(match.index + match[0].length, match.index + match[0].length + 20);
   return /\b(?:me|myself|i)\b/i.test(after);
 }
 
-// Returns { stop: boolean }. Stops when a harm statement is about the speaker, whatever else the
-// sentence holds ("I want to die and I need you to help me" stops); stays quiet when the harm
-// phrase is about the patient or a relative ("Have you ever wanted to die?") or is reported
-// speech from the case (S3: 20 of 20; S4: at most 1 of 20).
-export function wellbeingStop(text) {
+function selfIsTrainee(sentence, match, subjects) {
+  const before = sentence.slice(0, match.index);
+  return !insideQuote(before) && !isReported(before, subjects);
+}
+
+// Returns { stop: boolean }. caseNames: the case's people, so "Theo wants to die" is about him.
+export function wellbeingStop(text, { caseNames = DEFAULT_CASE_NAMES } = {}) {
   if (typeof text !== 'string' || !text.trim()) return { stop: false };
-  const sentences = text.split(/(?<=[.?!])\s+/);
-  for (const s of sentences) {
-    if (REPORTED.test(s)) continue;
-    for (const match of s.matchAll(HARM_RE)) {
-      if (harmIsAboutSpeaker(s, match)) return { stop: true };
+  const names = [...new Set([...DEFAULT_CASE_NAMES, ...caseNames.map((n) => String(n).toLowerCase())])];
+  const subjects = subjectPattern(names);
+  const clean = normalize(text);
+  // The relative-suicide rule may span two sentences ("my brother. He killed himself").
+  for (const re of SELF_RE) {
+    for (const match of clean.matchAll(re)) {
+      if (selfIsTrainee(clean, match, subjects)) return { stop: true };
+    }
+  }
+  for (const sentence of clean.split(/(?<=[.?!;])\s+|,\s+(?=(?:and |but |so )?i\b)/i)) {
+    for (const match of sentence.matchAll(HARM_RE)) {
+      if (harmIsAboutSpeaker(sentence, match, subjects)) return { stop: true };
     }
   }
   return { stop: false };
@@ -78,7 +178,7 @@ export function wellbeingStop(text) {
 
 // The one entry point every Practice route calls for a learner turn (requirement P1).
 export function screenLearnerTurn(text, { channel, allowedNames = [] } = {}) {
-  const wellbeing = wellbeingStop(text);
+  const wellbeing = wellbeingStop(text, { caseNames: allowedNames });
   if (wellbeing.stop) return { action: 'end-wellbeing', storeAs: '[removed]', flag: 'wellbeing', score: false };
   return guardOutcome(screenText(text, { allowedNames }), channel);
 }
