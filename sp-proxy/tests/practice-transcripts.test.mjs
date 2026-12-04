@@ -56,7 +56,8 @@ test('L3: stored bytes hold no plaintext; the key and the session id are both ne
   assert.deepEqual(await t.readTranscript({ block: 'B27', sessionId: sid(3) }), turns);
   const other = createTranscriptStore({ store: mem, key: randomBytes(32).toString('base64') });
   await assert.rejects(other.readTranscript({ block: 'B27', sessionId: sid(3) }));
-  // A ciphertext moved to another session id fails authentication.
+  // A ciphertext moved to another shared session id fails authentication.
+  await t.saveSession({ ...base, sessionId: sid(4), shared: true, turns: [{ speaker: 'trainee', text: 'Hello.' }] });
   mem.data.set(`practice/transcripts/B27/${sid(4)}`, mem.data.get(`practice/transcripts/B27/${sid(3)}`));
   await assert.rejects(t.readTranscript({ block: 'B27', sessionId: sid(4) }));
 });
@@ -141,6 +142,27 @@ test('V2, V3: words only for shared sessions; delete now keeps the score row and
   assert.match(audit, /"action":"delete"/);
   assert.ok(!audit.includes('lock box'));
   assert.equal((await t.listSessions('B27')).length, 2);
+});
+
+test('V2: re-saving a shared session as unshared deletes its words and reads return nothing', async () => {
+  const mem = memoryStore();
+  const t = createTranscriptStore({ store: mem, key: KEY });
+  await t.saveSession({ ...base, sessionId: sid(9), shared: true, turns });
+  assert.deepEqual(await t.readTranscript({ block: 'B27', sessionId: sid(9) }), turns);
+  await t.saveSession({ ...base, sessionId: sid(9), shared: false });
+  assert.equal(mem.data.has(`practice/transcripts/B27/${sid(9)}`), false);
+  assert.equal((await t.listSessions('B27')).find((r) => r.sessionId === sid(9)).shared, false);
+  assert.equal(await t.readTranscript({ block: 'B27', sessionId: sid(9) }), null);
+});
+
+test('V2: a stray transcript under an unshared row is never returned', async () => {
+  const mem = memoryStore();
+  const t = createTranscriptStore({ store: mem, key: KEY });
+  await t.saveSession({ ...base, sessionId: sid(10), shared: true, turns });
+  const sealed = mem.data.get(`practice/transcripts/B27/${sid(10)}`);
+  await t.saveSession({ ...base, sessionId: sid(10), shared: false });
+  mem.data.set(`practice/transcripts/B27/${sid(10)}`, sealed);
+  assert.equal(await t.readTranscript({ block: 'B27', sessionId: sid(10) }), null);
 });
 
 test('V4: the faculty page stores nothing in the browser and sends the key only to its own origin', () => {

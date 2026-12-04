@@ -98,12 +98,16 @@ export function createTranscriptStore({ store, key, clock = () => new Date() }) 
       sessionId, pseudonym, block, caseId, startedAt, durationSeconds, score,
       flags: [...flags], shared: Boolean(shared), consentVersion: CONSENT.version, deleteAfter,
     };
-    await store.set(sessionKey(block, sessionId), JSON.stringify(row));
     if (row.shared) {
       validateTurns(turns);
       const sealed = encryptTurns(turns, key, `${block}/${sessionId}`);
       await store.set(transcriptKey(block, sessionId), JSON.stringify({ sealed, deleteAfter }));
+    } else {
+      // A re-save as unshared must not leave words from an earlier shared save behind.
+      // Delete first, so a failure here leaves the row still saying shared, never the reverse.
+      await store.delete(transcriptKey(block, sessionId));
     }
+    await store.set(sessionKey(block, sessionId), JSON.stringify(row));
     return row;
   }
 
@@ -121,6 +125,9 @@ export function createTranscriptStore({ store, key, clock = () => new Date() }) 
   // Returns the words of a shared session, or null for an unshared or deleted one (V2).
   async function readTranscript({ block, sessionId }) {
     if (!SAFE_TOKEN.test(block ?? '') || !SESSION_ID.test(sessionId ?? '')) throw new Error('bad request');
+    // The session row must also say shared: words never outlive an unshare (V2).
+    const row = await store.getWithMetadata(sessionKey(block, sessionId), READ);
+    if (row?.data?.shared !== true) return null;
     const hit = await store.getWithMetadata(transcriptKey(block, sessionId), READ);
     if (!hit?.data?.sealed) return null;
     await audit({ action: 'read', block, sessionId });
