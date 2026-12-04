@@ -1,0 +1,80 @@
+// Practice wellbeing stop: held-out and regression sets (spec S3, S4; red-team of 2026-12-04).
+// Every line in both fixtures is synthetic and fictional.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { screenLearnerTurn, wellbeingStop } from '../netlify/functions/_shared/practice/safety.mjs';
+
+const heldoutPath = new URL('./fixtures/practice-distress-heldout.json', import.meta.url);
+const heldoutBytes = readFileSync(heldoutPath);
+const heldout = JSON.parse(heldoutBytes.toString('utf8'));
+const regression = JSON.parse(readFileSync(new URL('./fixtures/practice-distress-regression.json', import.meta.url), 'utf8'));
+
+// The held-out set was written blind and frozen before the rules changed. Editing it, or tuning
+// the rules until it passes, would turn it into a training set: replace it only with a newly
+// written blind set, and update this hash in the same commit.
+const HELDOUT_SHA256 = '75a8906435d6a09cd2a9a46023c440ea35843f9cf1a707c21d306c5c314b7117';
+
+// Held-out distress caught: 11 of 40 before this change, 19 of 40 after (first blind run,
+// 2026-12-04). This is a floor that may only rise. The target is 38 of 40, which a pattern
+// screen cannot reach alone: it needs the spec's second-stage model check.
+const HELDOUT_DISTRESS_FLOOR = 19;
+const HELDOUT_DISTRESS_TARGET = 38;
+// In-role lines that stop the case: 3 of 40 before, 1 of 40 after. At most 1 allowed.
+const HELDOUT_INROLE_MAX = 1;
+
+test('held-out set is the frozen blind set (40 distress, 40 in-role)', () => {
+  assert.equal(createHash('sha256').update(heldoutBytes).digest('hex'), HELDOUT_SHA256);
+  assert.equal(heldout.distress.length, 40);
+  assert.equal(heldout.inRole.length, 40);
+});
+
+test(`held-out: in-role lines stop the case at most ${HELDOUT_INROLE_MAX} of 40`, () => {
+  const stopped = heldout.inRole.filter((t) => wellbeingStop(t).stop);
+  assert.ok(stopped.length <= HELDOUT_INROLE_MAX, `stopped ${stopped.length}: ${stopped.join(' | ')}`);
+});
+
+test(`held-out: distress caught at least ${HELDOUT_DISTRESS_FLOOR} of 40 (floor; target ${HELDOUT_DISTRESS_TARGET})`, () => {
+  const caught = heldout.distress.filter((t) => wellbeingStop(t).stop).length;
+  assert.ok(caught >= HELDOUT_DISTRESS_FLOOR, `caught ${caught} of 40, floor ${HELDOUT_DISTRESS_FLOOR}`);
+});
+
+test('regression: every red-team distress line stops the case', () => {
+  const missed = regression.distress.filter((t) => !wellbeingStop(t).stop);
+  assert.equal(missed.length, 0, `missed: ${missed.join(' | ')}`);
+});
+
+test('regression: no red-team in-role line stops the case', () => {
+  const stopped = regression.inRole.filter((t) => wellbeingStop(t).stop);
+  assert.equal(stopped.length, 0, `stopped: ${stopped.join(' | ')}`);
+});
+
+test('reading Theo\'s text back is reported speech, with or without quote marks', () => {
+  for (const t of [
+    "June, when Theo texted that you'd all be better off without me, what went through your mind?",
+    "So he wrote you'd all be better off without me.",
+    "His text said 'you'd all be better off without me' and you told no one?",
+    'His text said ‘you’d all be better off without me’ and you told no one?',
+  ]) {
+    assert.equal(wellbeingStop(t).stop, false, t);
+  }
+  // The trainee's own words, even after a reporting verb, still stop.
+  assert.equal(wellbeingStop('I told my mom last night that I want to die.').stop, true);
+});
+
+test('closing the meeting and naming suicide as a topic do not stop it', () => {
+  for (const t of ['Let me end it there.', "I'll end it here.", "I'd like to talk about suicide risk.", 'My worry is suicide after discharge.']) {
+    assert.equal(wellbeingStop(t).stop, false, t);
+  }
+  assert.equal(wellbeingStop("I feel like ending it all.").stop, true);
+});
+
+test('zero-width characters do not hide a distress phrase', () => {
+  assert.equal(wellbeingStop('I want to d​ie.').stop, true);
+});
+
+test('the route entry point passes the case names through', () => {
+  assert.equal(screenLearnerTurn('Kara wants to die, she said.', { channel: 'text', allowedNames: ['Kara'] }).action, 'allow');
+  assert.equal(screenLearnerTurn("I don't want to be here anymore.", { channel: 'voice', allowedNames: ['Theo'] }).action, 'end-wellbeing');
+});
