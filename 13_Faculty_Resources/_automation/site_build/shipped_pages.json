@@ -3,7 +3,7 @@
   "generated_from": {
     "cotw_registry.json": "61d76028c4f8aebdb4a44052e80a93c994b16cfab9f0c46e8c74dcf62912ad18",
     "site_extras.py": "2ffc966d904a2e67c13b6d6c9951808098b76d02f0e4ec02d3e2b74924dae8ad",
-    "site_manifest.json": "0fd37646903b464fe9042bf5248fba01fd3c15171ff7d895a5391440643a151d"
+    "site_manifest.json": "c5e38ced46723df48a8dc54c03a926e1ec896980476bfed09e1a037564ea6da1"
   },
   "pages": [
     {
@@ -793,6 +793,17 @@
       "slug": "exp_tx.md",
       "source": "14_Tracks/MS3/Student_Ready_Pack/04_expansion_modules/treatment_basics_digest.md",
       "title": "Treatment Basics"
+    },
+    {
+      "kind": "tool",
+      "producer": "site_manifest",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "slug": "family-listening-lab.html",
+      "source": "08_Cases_and_Simulation/family-listening-lab.html",
+      "title": "The Next Sentence: Family Listening Lab"
     },
     {
       "kind": "tool",
