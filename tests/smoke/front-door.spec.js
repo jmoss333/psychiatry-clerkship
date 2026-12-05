@@ -1391,11 +1391,25 @@ test('reading place: APP practice choices never enter the Front Door store', asy
   await expectHealthy(page);
 });
 
+const librarySource = JSON.parse(readFileSync(new URL('../../curriculum.json', import.meta.url), 'utf8'));
+
+// The authored placement is independent of the served curriculum and DOM. Keep the count
+// exact without making every intentional Library addition update a second count table.
+function expectedLibraryRefs(testInfo) {
+  const edition = isResidentProject(testInfo.project.name) ? 'resident' : 'ms3';
+  const { additions, exclusions } = librarySource.siteLibrary[edition];
+  const excluded = new Set(exclusions);
+  return [
+    ...librarySource.libraryColumns.flatMap(column => column.refs),
+    ...additions.flatMap(addition => addition.refs),
+  ].filter(ref => !excluded.has(ref));
+}
+
 function audience(testInfo) {
   const resident = isResidentProject(testInfo.project.name);
   return {
     role: resident ? 'pgy1' : 'student',
-    libraryCount: resident ? 95 : 90,  // +1 both: how-we-know.html (2026-11-10); +1 both: scale-chooser.html (2026-11-05); +1 both: family-meeting-sim.html (2026-10-27); +2 both: maine_law.md, maine-law-navigator.html (2026-10-27); res -4 (C2, 2026-10-17): MS3-track pages excluded; +therapy_on_the_unit.md, +therapy_reading_room.md (WP-T3); res +rp-post-event-huddle.html (2026-09-04); +pharmacy.html both (2026-09-30)
+    libraryCount: expectedLibraryRefs(testInfo).length,
     residentRef: resident ? 'rp-agitation.html' : null,
     weekCount: resident ? 4 : 6,
     pathHeading: resident ? 'Your 4-week path' : 'Suggested learning plan',
@@ -1979,8 +1993,7 @@ test('first run reaches the landing (FD_LANDING_VIEW); browse mode exposes the e
   const refs = await page.locator('.fd-collink[data-fd-open]').evaluateAll(controls => (
     controls.map(control => control.getAttribute('data-fd-open'))
   ));
-  expect(refs).toHaveLength(site.libraryCount);
-  expect(new Set(refs).size).toBe(site.libraryCount);
+  expect(refs.sort()).toEqual(expectedLibraryRefs(testInfo).sort());
   expect(refs.includes('rp-agitation.html')).toBe(Boolean(site.residentRef));
   await expectHealthy(page);
 });
@@ -8245,7 +8258,7 @@ test.describe('Essentials Phase 2', () => {
     const excluded = new Set((served.libraryExclude || []).map(e => e.ref));
     const searchOnly = new Set((served.searchResources || []).filter(ref => !placed.has(ref)));
     const refs = await everythingResourceRefs(page);
-    expect(refs).toHaveLength(audience(info).libraryCount);
+    expect([...refs].sort(), 'rendered refs match authored audience placement').toEqual(expectedLibraryRefs(info).sort());
     const audit = auditEverything(refs, { shipped, excluded, searchOnly });
     expect(audit.duplicates, 'each page exactly once').toEqual([]);
     expect(audit.notShipped, 'nothing in Everything that does not ship here').toEqual([]);
