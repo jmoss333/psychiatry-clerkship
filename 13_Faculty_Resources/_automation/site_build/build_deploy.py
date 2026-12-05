@@ -807,6 +807,16 @@ if _spa_t.count(_cotw_newest_needle)!=1:
     print("BUILD ABORTED — FD_COTW_NEWEST needle missing or duplicated in spa_index.html")
     raise SystemExit(1)
 _spa_t=_spa_t.replace(_cotw_newest_needle,"var FD_COTW_NEWEST=%s;"%frontdoor_catalog._inline_json(_archive.newest(_archive_data,"ms3")))
+# Today's "Updated since you read it" rows (fd_today.js fdUpdatedReads): every built reading that
+# carries an author's content-updated marker, newest first (content_updates.py). Read from the
+# BUILT pages, so it lists exactly what ships; refs and dates only, no text. Inlined like
+# FD_COTW_NEWEST; the resident build swaps in its own list by matching this exact value.
+import content_updates as _content_updates
+if _spa_t.count(_content_updates.NEEDLE)!=1:
+    print("BUILD ABORTED — FD_CONTENT_UPDATES needle missing or duplicated in spa_index.html")
+    raise SystemExit(1)
+_spa_t=_spa_t.replace(_content_updates.NEEDLE,_content_updates.inline(OUT+"/content"))
+print("content updates (ms3): %d marked page(s)"%len(_content_updates.derive(OUT+"/content")))
 # "Presenting tomorrow" (F4, 2026-10-18): which fields and links each hospital phase shows, and
 # the syndromes that qualify on this site (presenting_tomorrow.py over topic_hubs.json, topic_meta
 # and the case registries). Validated here -- a syndrome x phase cell that would render fewer than

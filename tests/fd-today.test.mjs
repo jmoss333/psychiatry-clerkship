@@ -29,7 +29,9 @@ const make = (governanceBadge) => new Function('governanceBadge', `
            fdUnitWeek: fdUnitWeek, fdAlsoRow: fdAlsoRow, fdPilotFeedback: fdPilotFeedback,
            fdTodayPurpose: fdTodayPurpose, fdConsistency: fdConsistency, fdSetupCta: fdSetupCta,
            FD_QUICKTOOLS_PREFERRED: FD_QUICKTOOLS_PREFERRED, fdNewCase: fdNewCase,
-           fdNewCaseRow: fdNewCaseRow, FD_NEWCASE_WINDOW_DAYS: FD_NEWCASE_WINDOW_DAYS };
+           fdNewCaseRow: fdNewCaseRow, FD_NEWCASE_WINDOW_DAYS: FD_NEWCASE_WINDOW_DAYS,
+           fdUpdatedReads: fdUpdatedReads, fdUpdatedReadRow: fdUpdatedReadRow,
+           FD_UPDATED_READS_MAX: FD_UPDATED_READS_MAX };
 `)(governanceBadge || function(){return "";});
 const F = make();
 
@@ -1232,4 +1234,102 @@ test('Today case excerpt preserves the source tool review badge', () => {
     assert.equal(step.learnerTask, CASE.weeks[0].learnerTask);
     assert.equal(step.handoff, CASE.weeks[0].handoff);
   }
+});
+
+// ---- "Updated since you read it": readings corrected after the learner read them -------------------
+// FD_CONTENT_UPDATES ([{ref, updated}], content_updates.py) arrives as state.contentUpdates; the
+// progress store as state.progressRaw; the reader's cw_page_seen_v1 map as state.pageSeen.
+
+const UPD = [{ ref: 'b.md', updated: '2026-11-24' }, { ref: 'a.md', updated: '2026-11-20' }];
+const readOn = (day) => ({ done: true, at: day });
+const rowFaces = (html) => [...html.matchAll(/<div class="fd-also__row" data-fd-mark="([a-z]+)"[^>]*><[a-z]+ [^>]*?class="([a-z-]+(?: [a-z-]+)?)"/g)].map((m) => `${m[1]}:${m[2]}`);
+
+test('fdUpdatedReads: a reading shows only when it is done and not reopened since the marker', () => {
+  const seenOld = { 'b.md': { v: '', at: '2026-11-10' } };
+  // Done, and the reader last saw no marker on it: updated since read.
+  assert.deepEqual(F.fdUpdatedReads(UPD, IDX, { 'b.md': readOn('2026-11-10') }, seenOld).map((u) => u.ref), ['b.md']);
+  // The reader has seen this marker (the learner reopened it after the update): nothing.
+  assert.deepEqual(F.fdUpdatedReads(UPD, IDX, { 'b.md': readOn('2026-11-10') }, { 'b.md': { v: '2026-11-24', at: '2026-11-25' } }), []);
+  // An older marker seen, a newer one now: shows again.
+  assert.deepEqual(F.fdUpdatedReads(UPD, IDX, { 'b.md': readOn('2026-11-10') }, { 'b.md': { v: '2026-11-01', at: '2026-11-02' } }).map((u) => u.ref), ['b.md']);
+  // A first-version reader row ({h, at}) recorded no marker: read as "no marker seen".
+  assert.deepEqual(F.fdUpdatedReads(UPD, IDX, { 'b.md': readOn('2026-11-10') }, { 'b.md': { h: 'deadbeef', at: '2026-11-10' } }).map((u) => u.ref), ['b.md']);
+  // Not done: a learner who never read the page is not told it changed.
+  assert.deepEqual(F.fdUpdatedReads(UPD, IDX, {}, seenOld), []);
+  assert.deepEqual(F.fdUpdatedReads(UPD, IDX, { 'b.md': { done: false, at: '2026-11-10' } }, seenOld), []);
+});
+
+test('fdUpdatedReads: with no reader record, the done date decides, and only strictly before the marker', () => {
+  assert.deepEqual(F.fdUpdatedReads(UPD, IDX, { 'b.md': readOn('2026-11-23') }, {}).map((u) => u.ref), ['b.md'], 'read the day before');
+  assert.deepEqual(F.fdUpdatedReads(UPD, IDX, { 'b.md': readOn('2026-11-24') }, {}), [], 'read on the marked day: assumed current');
+  assert.deepEqual(F.fdUpdatedReads(UPD, IDX, { 'b.md': readOn('2026-11-30') }, {}), [], 'read after');
+  assert.deepEqual(F.fdUpdatedReads(UPD, IDX, { 'b.md': { done: true } }, {}), [], 'no done date: no claim');
+  assert.deepEqual(F.fdUpdatedReads(UPD, IDX, { 'b.md': { done: true, at: 'yesterday' } }, {}), []);
+});
+
+test('fdUpdatedReads: only readings this index knows, newest first, each once, with the index title', () => {
+  const prog = { 'a.md': readOn('2026-11-01'), 'b.md': readOn('2026-11-01'), 't.html': readOn('2026-11-01'), 'gone.md': readOn('2026-11-01') };
+  const list = [{ ref: 'a.md', updated: '2026-11-20' }, { ref: 't.html', updated: '2026-11-30' },
+    { ref: 'gone.md', updated: '2026-11-29' }, { ref: 'b.md', updated: '2026-11-24' }, { ref: 'b.md', updated: '2026-11-24' }];
+  const got = F.fdUpdatedReads(list, IDX, prog, {});
+  assert.deepEqual(got.map((u) => [u.ref, u.updated, u.title]), [['b.md', '2026-11-24', 'Page B'], ['a.md', '2026-11-20', 'Page A']],
+    'a tool and a page this site does not ship are skipped; a duplicate counts once; sorted newest first');
+});
+
+test('fdUpdatedReads: anything malformed renders nothing rather than throwing', () => {
+  const prog = { 'b.md': readOn('2026-11-01') };
+  for (const bad of [null, undefined, {}, 'b.md', 7]) assert.deepEqual(F.fdUpdatedReads(bad, IDX, prog, {}), []);
+  for (const row of [null, {}, { ref: 'b.md' }, { ref: 'b.md', updated: '20261124' }, { ref: '', updated: '2026-11-24' }, { ref: 7, updated: '2026-11-24' }]) {
+    assert.deepEqual(F.fdUpdatedReads([row], IDX, prog, {}), []);
+  }
+  assert.deepEqual(F.fdUpdatedReads(UPD, null, prog, {}), []);
+  assert.deepEqual(F.fdUpdatedReads(UPD, IDX, null, {}), []);
+  assert.deepEqual(F.fdUpdatedReads(UPD, IDX, prog, null).map((u) => u.ref), ['b.md'], 'no reader store: the done date decides');
+  assert.deepEqual(F.fdUpdatedReads(UPD, IDX, prog, []).map((u) => u.ref), ['b.md']);
+  assert.equal(F.fdUpdatedReadRow(null, 1, 1), '');
+});
+
+test('the updated row is one data-fd-open button: kicker with date, escaped title, Reread -- audience-neutral', () => {
+  const row = F.fdUpdatedReadRow({ ref: 'x"y.md', title: 'T <b> & "q"', updated: '2026-11-24' }, 1, 1);
+  assert.equal(row,
+    '<button type="button" class="fd-newcase fd-newcase--updated" data-fd-open="x&quot;y.md">' +
+    '<span class="fd-newcase__kicker">Updated since you read it · 2026-11-24</span>' +
+    '<span class="fd-newcase__title">T &lt;b&gt; &amp; &quot;q&quot;</span>' +
+    '<span class="fd-newcase__action">Reread →</span></button>');
+  assert.match(F.fdUpdatedReadRow({ ref: 'a.md', title: 't', updated: '2026-11-24' }, 2, 5), /Updated since you read it · 2 of 5 · 2026-11-24/);
+  assert.doesNotMatch(row, AUDIENCE_TOKEN_RE);
+  assert.doesNotMatch(row, /data-fd-(?!open)/, 'no new action attribute: data-fd-open already routes a page');
+  const badge = (t, o) => (t && t.status === 'pending' ? `<span class="fd-kit__pending"${o && o.compact ? ' data-compact' : ''}></span>` : '');
+  const P = make(badge);
+  assert.match(P.fdUpdatedReadRow({ ref: 'a.md', title: 't', updated: '2026-11-24', governance: { status: 'pending' } }, 1, 1),
+    /<\/span><span class="fd-kit__pending" data-compact><\/span><span class="fd-newcase__action">/);
+});
+
+test('updated readings join Also today after the case row and before saved questions, at most three', () => {
+  const prog = { 'a.md': readOn('2026-11-01'), 'b.md': readOn('2026-11-01') };
+  const alone = F.fdToday(IDX, s({ contentUpdates: UPD, progressRaw: prog, pageSeen: {} }));
+  assert.deepEqual(rowFaces(alone), ['ring:fd-newcase fd-newcase--updated', 'ring:fd-newcase fd-newcase--updated']);
+  assert.ok(alone.indexOf('data-fd-open="b.md"') < alone.indexOf('data-fd-open="a.md">'), 'newest first');
+  assert.match(alone, /<div class="fd-today__main"><div class="fd-now fd-now--week">/, 'never the Now card');
+  const rows = [
+    { kind: 'due', mark: 'due', count: 2, html: '<a class="fd-due" href="#d">due</a>' },
+    { kind: 'capture', mark: 'plus', count: 3, html: '<section class="fd-capture">c</section>' },
+  ];
+  const html = F.fdToday(IDX, s({ primaryKind: 'block', nowHtml: '<section class="fd-block">b</section>', alsoRows: rows,
+    newCase: NEWEST, contentUpdates: UPD, progressRaw: prog, pageSeen: {} }));
+  assert.deepEqual(rowFaces(html), ['due:fd-due', 'progress:fd-continue is-secondary', 'ring:fd-newcase',
+    'ring:fd-newcase fd-newcase--updated', 'ring:fd-newcase fd-newcase--updated', 'plus:fd-capture']);
+  // Past the cap the rows stop at three and the kicker says how many are waiting.
+  assert.equal(F.FD_UPDATED_READS_MAX, 3);
+  const many = ['m1', 'm2', 'm3', 'm4', 'm5'];
+  const manyIdx = F.fdBuildIndex(Object.assign({}, FIX_CUR, { libraryColumns: [{ name: 'Col', accent: 'topic', refs: many.map((r) => `${r}.md`) }] }),
+    FIX_META, FIX_TOOLS, Object.assign({}, FIX_MAN, { md: many.map((r) => [`src/${r}.md`, `${r}.md`, `Page ${r}`]) }));
+  const manyHtml = F.fdToday(manyIdx, s({ contentUpdates: many.map((r, i) => ({ ref: `${r}.md`, updated: `2026-11-2${i}` })),
+    progressRaw: Object.fromEntries(many.map((r) => [`${r}.md`, readOn('2026-11-01')])), pageSeen: {} }));
+  assert.equal((manyHtml.match(/fd-newcase--updated/g) || []).length, 3);
+  assert.match(manyHtml, /1 of 5 · 2026-11-24<\/span><span class="fd-newcase__title">Page m5/);
+  // Nothing to announce: no row, and no empty list.
+  assert.doesNotMatch(F.fdToday(IDX, s({ contentUpdates: [], progressRaw: prog })), /fd-newcase--updated|fd-alsolist/);
+  assert.doesNotMatch(F.fdToday(IDX, s({ contentUpdates: null })), /fd-newcase--updated/);
+  assert.doesNotMatch(F.fdToday(IDX, s({})), /fd-newcase--updated/);
 });

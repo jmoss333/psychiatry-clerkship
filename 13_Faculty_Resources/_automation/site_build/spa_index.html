@@ -726,6 +726,11 @@
      resident build swaps in its own edition. {slug, title, date}: the renderer shows it only for
      the week after `date`, so null, a malformed value or an older edition renders nothing. */
   var FD_COTW_NEWEST=null;
+  /* Every reading this site ships that carries an author's content-updated marker, newest first:
+     [{ref, updated}] (content_updates.py over the built pages), READ-ONLY, for Today's "Updated
+     since you read it" rows (fd_today.js fdUpdatedReads). Same verified-needle injection as
+     FD_COTW_NEWEST; the resident build swaps in its own list. Null or [] renders nothing. */
+  var FD_CONTENT_UPDATES=null;
   /* "Presenting tomorrow" (presenting_tomorrow.py, F4): which attested fields and which links each
      hospital phase shows, and the syndromes that qualify on this site. Same verified-needle
      injection as FD_MEDIA; the resident build swaps in its own value. The clinical lines come from
@@ -3672,6 +3677,10 @@
        registry date whether Today announces it this week. Build data, not a device store, so it
        is shown in a faculty preview too. */
     live.newCase=FD_COTW_NEWEST;
+    /* Pages the learner marked read that an author has since marked updated. Device data (the
+       progress store and the reader's cw_page_seen_v1), so a faculty preview hands in nothing. */
+    live.contentUpdates=facultyPreviewRequest?null:FD_CONTENT_UPDATES;
+    live.pageSeen=facultyPreviewRequest?{}:fdPageSeenLoad(fdPageSeenStore());
     return fdToday(FD_INDEX,live);
   }
 
