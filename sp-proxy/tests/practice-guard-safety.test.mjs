@@ -148,6 +148,11 @@ test('P1: identifier combinations are flagged even without a full name', () => {
     'Pt JD in 12 is 45M and agitated.',
     '67-year-old admitted Sunday, lithium 1.9, do we hold it?',
     'Mrs. R, 81, admitted Tuesday with delirium.',
+    // Without an article it is chart shorthand, however it is worded.
+    'Mr. D, 67-year-old admitted Sunday, refusing labs.',
+    'Previously healthy 67-year-old admitted Sunday, lithium 1.9.',
+    // A capital "In" still reads a room.
+    'In 7B, Ms K keeps refusing meds.',
   ];
   for (const t of flagged) {
     assert.equal(screenText(t, { allowedNames: COMBO_NAMES }).flagged, true, t);
@@ -191,6 +196,13 @@ test('P3: one weak detail, vignettes and the fictional case stay clean', () => {
     'Admitted yesterday; recheck in 24-48 hours.',
     'Admitted yesterday; expect a response in 2 to 3 days.',
     'Admitted yesterday; this happens in 25% of patients.',
+    // A vignette keeps its exemption with modifiers between the article and the age.
+    'A previously healthy 67-year-old admitted Sunday: what should I ask?',
+    'An otherwise well, retired 72-year-old admitted yesterday with confusion.',
+    'A previously healthy 67-year-old admitted yesterday with confusion: what is the differential?',
+    // Units in capitals, and a decimal after a comma, are durations, not rooms or ages.
+    'Admitted yesterday; recheck in 24 HOURS.',
+    'Admitted yesterday, 24.5 hours since the last lithium dose: when should a level be drawn?',
     // Sentence boundaries still separate a patient from a later time word.
     'My patient had a tremor. Today we talk about lithium.',
   ];

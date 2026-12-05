@@ -45,9 +45,11 @@ export const WEAK_IDENTIFIER_RULES = Object.freeze([
   // A bare room or bed number after "in": "in 14", "in 7B".
   // Quantities are not rooms: decimals, fractions, ranges and percentages ("in 2.5 hours",
   // "in 1/2 hour", "in 24-48 hours", "in 2 to 3 days", "in 25% of patients") never count.
-  { id: 'location', pattern: new RegExp(String.raw`\bin\s+#?\d{1,3}[A-Za-z]?\b(?![.,/]\d)(?!\s*(?:[-\u2013]|to\b|or\b)\s*\d)(?!\s*%)${UNIT_AFTER}`) },
+  { id: 'location', pattern: new RegExp(String.raw`\bin\s+#?\d{1,3}[A-Za-z]?\b(?![.,/]\d)(?!\s*(?:[-\u2013]|to\b|or\b)\s*\d)(?!\s*%)${UNIT_AFTER}`, 'i') },
   // An exact age written as chart shorthand, not as a vignette: ", 67," "67M" "67yo".
-  { id: 'exact-age', pattern: new RegExp(String.raw`,\s*(?:1[89]|[2-8]\d)\s*(?:,|\.|$)|\b(?:1[89]|[2-8]\d)\s?(?:[MF]\b|yo\b|y\/o\b|y\.o\.)|(?<!\b(?:[Aa]n?|[Tt]he|[Tt]his|[Tt]hat|[Ee]very)\s(?:\w+\s)?)\b(?:1[89]|[2-8]\d)[-\s]year[-\s]old\b`) },
+  // "A previously healthy 67-year-old" is a vignette: up to four words may sit between the
+  // article and the age.
+  { id: 'exact-age', pattern: new RegExp(String.raw`,\s*(?:1[89]|[2-8]\d)\s*(?:,|\.(?!\d)|$)|\b(?:1[89]|[2-8]\d)\s?(?:[MF]\b|yo\b|y\/o\b|y\.o\.)|(?<!\b(?:[Aa]n?|[Tt]he|[Tt]his|[Tt]hat|[Ee]very)\s(?:[\w'-]+,?\s){0,4})\b(?:1[89]|[2-8]\d)[-\s]year[-\s]old\b`) },
   // When the admission happened: "admitted Sunday", "admitted last night", "hospital day 3".
   { id: 'admission-day', pattern: new RegExp(String.raw`\badmitted\s+(?:on\s+)?(?:${DAYS}|yesterday|today|last night|this morning|overnight)\b|\b${DAYS}'?s? admission\b|\b(?:hospital day|HD)\s*#?\d|\badmission date\b`, 'i') },
 ]);
