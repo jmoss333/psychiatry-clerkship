@@ -1,6 +1,8 @@
 # Case of the Week — MS3 Edition
 ## Lithium: Monitoring, Toxicity, and Drug Interactions
 
+<!-- content-updated: 2026-12-03 -->
+
 **Date:** 2026-08-03
 **Learner level:** MS3 (inpatient/consult psychiatry clerkship) — USMLE Step 2 CK framing
 **Format:** ~20–30 min small-group discussion. No required pre-reading.
