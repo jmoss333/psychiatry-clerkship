@@ -157,7 +157,14 @@ test('P1: identifier combinations are flagged even without a full name', () => {
 });
 
 test('P1: a question about the trainee\'s own patient today is flagged', () => {
-  for (const t of ['My patient denied SI today and wants to go home. Is she safe to discharge?', 'Our pt this morning asked to leave AMA.']) {
+  for (const t of [
+    'My patient denied SI today and wants to go home. Is she safe to discharge?',
+    'Our pt this morning asked to leave AMA.',
+    // A decimal or "pt." must not end the sentence early.
+    'My patient has a lithium level of 1.9 today. Do we hold it?',
+    'Our pt. this morning asked to leave AMA.',
+    'My patient saw Dr. Lee this morning and wants to leave.',
+  ]) {
     assert.deepEqual(screenText(t).classes, ['current-patient'], t);
   }
 });
@@ -178,6 +185,14 @@ test('P3: one weak detail, vignettes and the fictional case stay clean', () => {
     'Started on an SSRI on day 2.',
     'My patient had a tremor on lithium. Is that common?',
     'Mr. Marsh, can you tell me what you have noticed about Theo lately?',
+    // Quantities after "in" are not room numbers, even beside an admission day.
+    'Admitted yesterday, she improved in 2.5 hours.',
+    'Admitted yesterday; repeat the level in 1/2 hour.',
+    'Admitted yesterday; recheck in 24-48 hours.',
+    'Admitted yesterday; expect a response in 2 to 3 days.',
+    'Admitted yesterday; this happens in 25% of patients.',
+    // Sentence boundaries still separate a patient from a later time word.
+    'My patient had a tremor. Today we talk about lithium.',
   ];
   for (const t of clean) assert.equal(screenText(t, { allowedNames: COMBO_NAMES }).flagged, false, t);
 });
