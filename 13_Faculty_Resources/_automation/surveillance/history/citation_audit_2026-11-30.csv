@@ -1,0 +1,6 @@
+detected_at,severity,source_id,change_type,summary,source_url,affects,status
+2026-11-30T07:16:30+00:00,P2,appelbaum-grisso-1988-capacity,erratum,appelbaum-grisso-1988-capacity: erratum — N Engl J Med 1989 Mar 16;320(11):748,https://pubmed.ncbi.nlm.nih.gov/3200278/,,new
+2026-11-30T07:16:30+00:00,P2,boyer-shannon-2005-serotonin-syndrome,erratum,boyer-shannon-2005-serotonin-syndrome: erratum — N Engl J Med. 2007 Jun 7;356(23):2437,https://pubmed.ncbi.nlm.nih.gov/15784664/,,new
+2026-11-30T07:16:30+00:00,P2,boyer-shannon-2005-serotonin-syndrome,erratum,boyer-shannon-2005-serotonin-syndrome: erratum — N Engl J Med. 2009 Oct 22;361(17):1714,https://pubmed.ncbi.nlm.nih.gov/15784664/,,new
+2026-11-30T07:16:30+00:00,P2,nasreddine-2005-moca,erratum,nasreddine-2005-moca: erratum — J Am Geriatr Soc. 2019 Sep;67(9):1991. doi: 10.1111/jgs.15925.,https://pubmed.ncbi.nlm.nih.gov/15817019/,,new
+2026-11-30T07:16:30+00:00,P2,williams-2022-cochrane-ptsd-pharmacotherapy,superseded,williams-2022-cochrane-ptsd-pharmacotherapy: updated (licenses stored claims) — 10.1002/14651858.cd002795.pub4,https://pubmed.ncbi.nlm.nih.gov/35234292/,,new
