@@ -737,12 +737,31 @@ function fdMountCatatoniaFrames(body) {
   caseCard.dataset.mounted = 'true';
   const frames = Array.from(caseCard.querySelectorAll('[data-vp-frame]'));
   const compare = caseCard.querySelector('[data-vp-compare]');
-  for (const frame of frames) frame.addEventListener('toggle', () => {
-    const bothOpen = frames.every(item => item.open);
+  const hint = caseCard.querySelector('[data-vp-compare-hint]');
+  const frameGroup = frames[0]?.parentElement;
+  if (!frameGroup || frames.length !== 2 || !compare || !hint) return;
+
+  frameGroup.id = 'vp-catatonia-moments';
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'vp-frame-compare';
+  toggle.setAttribute('aria-controls', frameGroup.id);
+  frameGroup.before(toggle);
+
+  function syncFrames() {
+    const bothOpen = frames.every(frame => frame.open);
+    toggle.textContent = bothOpen ? 'Close both moments' : 'Compare both moments';
     compare.hidden = !bothOpen;
-    caseCard.querySelector('[data-vp-compare-hint]').hidden = bothOpen;
-    if (!bothOpen) compare.querySelector('details').open = false;
+    hint.hidden = bothOpen;
+    if (!bothOpen) for (const answer of compare.querySelectorAll('details')) answer.open = false;
+  }
+  toggle.addEventListener('click', () => {
+    const open = !frames.every(frame => frame.open);
+    for (const frame of frames) frame.open = open;
+    syncFrames();
   });
+  for (const frame of frames) frame.addEventListener('toggle', syncFrames);
+  syncFrames();
 }
 
 function fdBedsideFocus(control) {

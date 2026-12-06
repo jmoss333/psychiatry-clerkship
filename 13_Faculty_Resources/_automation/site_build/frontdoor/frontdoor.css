@@ -4143,6 +4143,8 @@ html:has([data-pharmacy-lookup]){overflow:hidden}
 .vp-room-controls button[aria-pressed=true] span{background:var(--fd-teal-deep);color:var(--fd-surface)}
 .vp-room-controls .vp-changed,.vp-room-controls [aria-pressed=true] .vp-before{display:none}
 .vp-room-controls [aria-pressed=true] .vp-changed{display:inline}
+#vp-catatonia .vp-frame-compare{display:inline-block;margin-bottom:var(--fd-space-4);min-height:var(--fd-target-touch);padding:var(--fd-space-2) var(--fd-space-4);border:1px solid var(--fd-teal-deep);border-radius:var(--fd-radius-xs);background:var(--fd-surface);color:var(--fd-teal-deep);font:inherit;font-weight:600;cursor:pointer}
+#vp-catatonia .vp-frame-compare:focus-visible{outline:2px solid var(--fd-teal-deep);outline-offset:3px}
 .vp-frames summary img{border-radius:var(--fd-radius-xs);margin-bottom:.6em}
 .vp-frames .vp-card>summary,.vp-trends .vp-card>summary{display:block;position:relative}
 .vp-frames summary::after,.vp-trends summary::after{content:"+";position:absolute;inset:auto .4em .35em auto;font-family:monospace;color:var(--fd-teal-deep)}

@@ -4424,6 +4424,32 @@ test.describe('Interactive readings', () => {
     await expect(handoff.locator('p')).toBeHidden();
   });
 
+  test('Kit’s compare button opens both illustrated moments and resets the sample by keyboard', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const activity = await openActivity(page, 'catatonia.md', 'vp-catatonia', 'How it presents on the unit');
+    const button = activity.getByRole('button', { name: 'Compare both moments' });
+    const frames = activity.locator('#vp-catatonia-moments details[data-vp-frame]');
+    const compare = activity.locator('[data-vp-compare]');
+    await expect(frames).toHaveCount(2);
+    await expect(compare).toBeHidden();
+    await button.focus();
+    await button.press('Enter');
+    await expect(frames.locator('.vp-reply').first()).toBeVisible();
+    await expect(frames.locator('.vp-reply').last()).toBeVisible();
+    await expect.poll(() => frames.locator('img').evaluateAll(imgs => imgs.map(img => img.naturalWidth))).toEqual([512, 512]);
+    const handoff = compare.locator('.vp-handoff');
+    await expect(handoff).toBeVisible();
+    await expect(handoff).toHaveJSProperty('open', false);
+    await toggleWithKeyboard(handoff);
+    const close = activity.getByRole('button', { name: 'Close both moments' });
+    await close.focus();
+    await close.press('Space');
+    await expect(compare).toBeHidden();
+    await expect(handoff).toHaveJSProperty('open', false);
+    await expect(frames.locator('.vp-reply').first()).toBeHidden();
+    await expect(button).toBeFocused();
+  });
+
   test('medical workup distinguishes copied text, firsthand findings and the opening line', async ({ page }) => {
     const activity = await openActivity(page, 'medical_workup.md', 'vp-workup', 'When to suspect a medical cause');
     await expect(activity.locator('.vp-safety')).toBeVisible();
