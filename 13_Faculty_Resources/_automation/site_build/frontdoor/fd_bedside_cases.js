@@ -674,10 +674,75 @@ function fdMountPerinatalComparison(body) {
   }
 }
 
+function fdMountDayroomHandoff(room) {
+  const practice = room.querySelector('#vp-refusal-practice');
+  if (!practice) return;
+  const choices = practice.querySelectorAll('[data-vp-handoff-choice]');
+  const feedback = practice.querySelector('[data-vp-handoff-feedback]');
+  const worked = practice.querySelector('[data-vp-handoff-worked]');
+  const replay = practice.querySelector('[data-vp-handoff-replay]');
+  const status = practice.querySelector('[data-vp-audio-status]');
+  const replyAudio = () => room.querySelector('audio[data-ag-clip="AG-12"]');
+
+  function clearAnswer() {
+    const audio = replyAudio();
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+    replay.textContent = 'Replay Jules’s words';
+    status.textContent = '';
+    for (const choice of choices) choice.setAttribute('aria-pressed', 'false');
+    for (const answer of feedback.querySelectorAll('[data-vp-answer]')) answer.hidden = true;
+    feedback.hidden = true;
+    worked.hidden = true;
+  }
+
+  for (const choice of choices) choice.addEventListener('click', () => {
+    clearAnswer();
+    const selection = choice.dataset.vpHandoffChoice;
+    const answer = feedback.querySelector('[data-vp-answer="' + selection + '"]');
+    choice.setAttribute('aria-pressed', 'true');
+    answer.hidden = false;
+    worked.hidden = selection !== 'account';
+    feedback.hidden = false;
+    answer.querySelector('h4').focus();
+  });
+  practice.querySelector('[data-vp-handoff-reset]').addEventListener('click', () => {
+    clearAnswer();
+    choices[0].focus();
+  });
+
+  replay.addEventListener('click', async () => {
+    const audio = replyAudio();
+    if (!audio) return;
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+    try {
+      status.textContent = '';
+      audio.currentTime = 0;
+      await audio.play();
+    } catch (error) {
+      if (error.name !== 'AbortError') status.textContent = 'Audio is unavailable. Jules’s words are printed above.';
+    }
+  });
+  for (const type of ['play', 'pause', 'ended']) room.addEventListener(type, event => {
+    if (event.target === replyAudio()) {
+      replay.textContent = event.target.paused ? 'Replay Jules’s words' : 'Pause Jules’s reply';
+    }
+  }, true);
+  room.addEventListener('toggle', () => {
+    if (!feedback.hidden && practice.closest('details:not([open])')) clearAnswer();
+  }, true);
+}
+
 function fdMountDayroomChoices(body) {
   const room = body.querySelector('#vp-dayroom');
   if (!room || room.dataset.mounted) return;
   room.dataset.mounted = 'true';
+  fdMountDayroomHandoff(room);
   const choices = room.querySelectorAll('[data-vp-place]');
   const recheck = room.querySelector('#vp-recheck');
   const recordings = room.querySelectorAll('template[data-ag-player]');

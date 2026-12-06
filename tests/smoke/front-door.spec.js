@@ -4385,7 +4385,9 @@ test.describe('Interactive readings', () => {
         const report = decision.locator('.vp-handoff');
         await expect(report).toHaveJSProperty('open', false);
         await toggleWithKeyboard(report);
-        const spoken = report.locator('p').last();
+        const declined = replyId === 'vp-prn-no';
+        if (declined) await report.locator('[data-vp-handoff-choice="account"]').press('Enter');
+        const spoken = declined ? report.locator('[data-vp-handoff-worked]') : report.locator('p').last();
         await expect(spoken).toBeVisible();
         await expect(spoken).toContainText(firstStep);
         await expect(spoken).toContainText(outcome);
@@ -4399,6 +4401,61 @@ test.describe('Interactive readings', () => {
       await page.mouse.click(box.x + x * box.width, box.y + 0.45 * box.height);
       await expect(activity.locator('[data-vp-place="' + place + '"]')).toHaveAttribute('aria-pressed', 'true');
     }
+  });
+
+  test('Jules refusal handoff teaches timing and preference and lets the learner retry', async ({ page }) => {
+    await page.route('**/audio/jules-agitation/AG-12.mp3', route => route.abort());
+    const activity = await openActivity(page, 'agitation.md', 'vp-dayroom', 'The least-restrictive ladder');
+    await activity.locator('[data-vp-place="calming"]').press('Enter');
+    const refusal = activity.locator('#vp-prn-no');
+    const practice = refusal.locator('.vp-handoff');
+    for (const details of [activity.locator('#vp-recheck'), activity.locator('#vp-prn-offer'), refusal, practice]) {
+      await toggleWithKeyboard(details);
+    }
+    const choices = practice.locator('[data-vp-handoff-choice]');
+    const selected = practice.locator('[data-vp-handoff-choice][aria-pressed="true"]');
+    const feedback = practice.locator('[data-vp-handoff-feedback]');
+    const worked = practice.locator('[data-vp-handoff-worked]');
+    const replay = feedback.locator('[data-vp-handoff-replay]');
+    await expect(choices).toHaveText([
+      '“Jules felt groggy at the check-back, so we held the oral PRN.”',
+      '“Jules declined the oral PRN for now and said they felt groggy last time.”',
+      '“Jules asked the nurse to stay while they decided whether to take the oral PRN.”',
+    ]);
+    await expect(feedback).toBeHidden();
+    for (const [key, title] of [
+      ['timing', 'When did Jules feel groggy?'],
+      ['account', 'That line preserves Jules’s reason.'],
+      ['preference', 'Who offered to stay?'],
+    ]) {
+      const option = practice.locator('[data-vp-handoff-choice="' + key + '"]');
+      await option.press('Enter');
+      await expect(option).toHaveAttribute('aria-pressed', 'true');
+      await expect(selected).toHaveCount(1);
+      await expect(feedback.getByRole('heading', { name: title, exact: true })).toBeFocused();
+      await expect(replay).toBeVisible();
+      if (key === 'timing') {
+        await replay.press('Enter');
+        await expect(feedback.getByRole('status')).toContainText('Jules’s words are printed above');
+        await expect(refusal.locator(':scope > summary')).toContainText('Last time I felt groggy.');
+      }
+      if (key === 'account') {
+        await expect(worked).toBeVisible();
+        await expect(worked).toContainText('Jules declined the oral PRN because they remembered feeling groggy last time. No dose was given. The nurse stayed with them. At recheck, Jules was still tense and talking with the nurse.');
+      } else {
+        await expect(worked).toBeHidden();
+      }
+    }
+    await feedback.locator('[data-vp-handoff-reset]').press('Enter');
+    await expect(feedback).toBeHidden();
+    await expect(choices.first()).toBeFocused();
+    await expect(selected).toHaveCount(0);
+
+    await practice.locator('[data-vp-handoff-choice="account"]').press('Enter');
+    await toggleWithKeyboard(activity.locator('#vp-prn-yes'));
+    await expect(activity.locator('[data-vp-handoff-choice]:visible')).toHaveCount(0);
+    await expect(refusal.locator('audio[data-ag-clip="AG-12"]')).toHaveCount(0);
+    await expect(selected).toHaveCount(0);
   });
 
   test('catatonia comparison requires both moments and clears the sample on close', async ({ page }) => {
@@ -4432,6 +4489,9 @@ test.describe('Interactive readings', () => {
     const compare = activity.locator('[data-vp-compare]');
     await expect(frames).toHaveCount(2);
     await expect(compare).toBeHidden();
+    await toggleWithKeyboard(frames.first());
+    await expect(frames.last().locator('.vp-reply')).toBeHidden();
+    await expect(compare).toBeHidden();
     await button.focus();
     await button.press('Enter');
     await expect(frames.locator('.vp-reply').first()).toBeVisible();
@@ -4441,6 +4501,13 @@ test.describe('Interactive readings', () => {
     await expect(handoff).toBeVisible();
     await expect(handoff).toHaveJSProperty('open', false);
     await toggleWithKeyboard(handoff);
+    await toggleWithKeyboard(frames.last());
+    await expect(compare).toBeHidden();
+    await expect(handoff).toHaveJSProperty('open', false);
+    await expect(button).toBeVisible();
+    await button.press('Enter');
+    await expect(compare).toBeVisible();
+    await expect(handoff).toHaveJSProperty('open', false);
     const close = activity.getByRole('button', { name: 'Close both moments' });
     await close.focus();
     await close.press('Space');
