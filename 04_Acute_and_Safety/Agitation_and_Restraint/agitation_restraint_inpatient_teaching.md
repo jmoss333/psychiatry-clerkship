@@ -69,9 +69,25 @@ Climb in order, and document why you moved up.
 <details class="vp-card" name="vp-prn-reply" id="vp-prn-no"><summary id="vp-line-ag-12"><span class="vp-time">Jules declines</span>“I don’t want it right now. Last time I felt groggy.”</summary>
 <template data-ag-player><div class="vp-audio"><span class="vp-time">Jules · Synthetic voice</span><audio controls preload="none" data-ag-clip="AG-12" aria-label="Jules · Synthetic voice" aria-describedby="vp-line-ag-12"></audio></div></template>
 <div class="vp-reply"><p><strong>Nurse</strong> “Thanks for telling me. We can hold off. Would you like me to sit here?” Jules nods. The nurse stays, keeps the room quiet and agrees on a time to check back.</p>
-<details class="vp-handoff"><summary>Reassess and give the resident handoff</summary>
-<p>At the agreed check, Jules is still tense and talking with the nurse. The team reassesses distress, possible causes and safety with Jules. A change in safety brings the team back immediately.</p>
-<p><strong>On rounds</strong> “<span data-vp-first-step></span> Jules still felt wound up and declined the oral PRN because they remembered feeling groggy. No dose was given. They wanted the nurse to stay. They’re still tense at recheck, so we’re reassessing together.”</p></details></div></details>
+<details class="vp-handoff" id="vp-refusal-practice"><summary>What would you lead with on rounds?</summary>
+<p>The resident joins you in the dayroom. “What happened when you offered Jules the oral PRN?”</p>
+<p><strong>The nurse’s check-back</strong> At the agreed check, Jules is still tense and talking with the nurse. No dose was given. The team reassesses distress, possible causes and safety with Jules. A change in safety brings the team back immediately.</p>
+<h4 id="vp-first-sentence">Choose your first sentence</h4>
+<div class="case-choices vp-sentences" role="group" aria-labelledby="vp-first-sentence">
+<button type="button" data-vp-handoff-choice="timing" aria-pressed="false">“Jules felt groggy at the check-back, so we held the oral PRN.”</button>
+<button type="button" data-vp-handoff-choice="account" aria-pressed="false">“Jules declined the oral PRN for now and said they felt groggy last time.”</button>
+<button type="button" data-vp-handoff-choice="preference" aria-pressed="false">“Jules asked the nurse to stay while they decided whether to take the oral PRN.”</button>
+</div>
+<div data-vp-handoff-feedback class="vp-note" hidden>
+<div data-vp-answer="timing" hidden><h4 tabindex="-1">When did Jules feel groggy?</h4><p>Jules said “last time.” At today’s check the nurse observed tension and conversation. The case gives you no current report of grogginess.</p></div>
+<div data-vp-answer="account" hidden><h4 tabindex="-1">That line preserves Jules’s reason.</h4><p>You reported a decision for now and tied it to Jules’s experience with a previous dose. The next sentence can tell the team whether a dose was given.</p></div>
+<div data-vp-answer="preference" hidden><h4 tabindex="-1">Who offered to stay?</h4><p>Jules had already declined the medication. The nurse offered to sit with them, and Jules nodded. Saying they were still deciding changes the handoff.</p></div>
+<button type="button" data-vp-handoff-replay class="case-link">Replay Jules’s words</button>
+<span data-vp-audio-status role="status"></span>
+<div data-vp-handoff-worked hidden><p><strong>Your first step</strong> <span data-vp-first-step></span></p>
+<p><strong>On rounds</strong> “Jules declined the oral PRN because they remembered feeling groggy last time. No dose was given. The nurse stayed with them. At recheck, Jules was still tense and talking with the nurse.”</p></div>
+<button type="button" data-vp-handoff-reset class="case-link">Try again</button>
+</div></details></div></details>
 </div></details></details>
 <p class="vp-safety">The nurse continues to assess what is driving the distress. If Jules or anyone else becomes unsafe, get the unit team’s help immediately.</p>
 </section>
