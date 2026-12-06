@@ -2537,12 +2537,16 @@ test('GET treats a malformed risk value as absent rather than failing the whole 
 test('attesting a pending item preserves risk, note, and hash fields exactly and removes its reason', async () => {
   const files = governedFiles();
   const mock = createGithubMock({ files });
-  const response = await handlerWith(mock)(apiRequest('POST', {
+  const response = await handlerWith(mock, { ATTESTER_EMAIL: 'configured-console@example.invalid' })(apiRequest('POST', {
     body: { target: 'content', changes: { 'mse-tool': true } },
   }));
 
   assert.equal(response.status, 200);
   assert.equal(mock.putBodies.length, 1);
+  assert.equal(mock.commitBodies.length, 1, 'the reviewed row is written via the Git Data API');
+  const consoleIdentity = { name: 'Faculty Attestation Console', email: 'configured-console@example.invalid' };
+  assert.deepEqual(mock.commitBodies[0].author, consoleIdentity);
+  assert.deepEqual(mock.commitBodies[0].committer, consoleIdentity);
   const saved = JSON.parse(Buffer.from(mock.putBodies[0].body.content, 'base64').toString('utf8'));
   const record = saved['mse-tool'];
   assert.equal(record.status, 'reviewed');
@@ -2693,7 +2697,14 @@ test('a reopen reason at exactly the 240-character limit is accepted and stored 
     },
   }));
   assert.equal(response.status, 200);
-  const saved = JSON.parse(Buffer.from(mock.putBodies[0].body.content, 'base64').toString('utf8'));
+  const writes = mock.calls.filter(call => call.method === 'PUT' && call.path === REVIEWED_PATH);
+  assert.equal(writes.length, 1, 'a reopen is written via the Contents API');
+  assert.equal(mock.commitBodies.length, 0);
+  const { author, committer, content } = mock.putBodies[0].body;
+  const consoleIdentity = { name: 'Faculty Attestation Console', email: 'faculty@clerkship.local' };
+  assert.deepEqual(author, consoleIdentity);
+  assert.deepEqual(committer, consoleIdentity);
+  const saved = JSON.parse(Buffer.from(content, 'base64').toString('utf8'));
   assert.equal(saved['t_mood.md'].reason, reason);
   assert.equal(reason.length, 240);
 });

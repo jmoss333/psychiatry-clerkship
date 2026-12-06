@@ -472,6 +472,12 @@ function parseRepositoryJson(bytes) {
 }
 
 function createRepositoryGateway({ settings, fetchImpl, treeCache }) {
+  // The governance check requires the configured console identity in both Git fields.
+  const consoleIdentity = {
+    name: 'Faculty Attestation Console',
+    email: settings.attesterEmail,
+  };
+
   // The cross-request tree memo, or `null` for none. Injectable for two honest reasons: a
   // test cannot otherwise count how many times readTree is INVOKED (with a memo on, a correct
   // implementation and one that hashes per item both make exactly one network call), and a
@@ -548,10 +554,8 @@ function createRepositoryGateway({ settings, fetchImpl, treeCache }) {
           content: bytes.toString('base64'),
           sha: submittedSha,
           branch: settings.branch,
-          committer: {
-            name: 'Faculty Attestation Console',
-            email: settings.attesterEmail,
-          },
+          author: consoleIdentity,
+          committer: consoleIdentity,
         }),
       },
     );
@@ -914,10 +918,8 @@ function createRepositoryGateway({ settings, fetchImpl, treeCache }) {
           message,
           tree: treeSha,
           parents: [submittedParentHead],
-          committer: {
-            name: 'Faculty Attestation Console',
-            email: settings.attesterEmail,
-          },
+          author: consoleIdentity,
+          committer: consoleIdentity,
         }),
       },
     );
