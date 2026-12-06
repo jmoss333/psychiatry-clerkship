@@ -1,6 +1,6 @@
 // Scheduled reaper for real-time (speech-to-speech) encounters.
 //
-// Every thirty minutes: hang up every active call past its deadline and mark it
+// Every five minutes: hang up every active call past its deadline and mark it
 // reaped. This is one of the wall-clock stops the design relies on (the others
 // are the receipt deadline, the hangup on every proxy touch of an expired
 // receipt, and op=end). It is deliberately independent of SP_REALTIME_ENABLED:
@@ -130,4 +130,4 @@ export default async function handler(request) {
   return defaultHandler(request);
 }
 
-export const config = { schedule: '*/30 * * * *' };
+export const config = { schedule: '*/5 * * * *' };

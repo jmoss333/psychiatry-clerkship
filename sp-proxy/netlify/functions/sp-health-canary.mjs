@@ -481,4 +481,4 @@ export default async function handler(request) {
   return canary(request);
 }
 
-export const config = { schedule: '0 */12 * * *' };
+export const config = { schedule: '0 */6 * * *' };
