@@ -6,6 +6,8 @@
 // It looks for the shapes real patient details take: record numbers, dates of birth, phone
 // numbers, emails, social security numbers, room and bed numbers, ages of 90 and over, and a
 // person named with a title or as "my patient". Names that belong to the case are allowed (P5).
+// It also flags two or more weaker details together (an initial, a bare room number, a chart-style
+// age, the admission day), and a question about the trainee's own patient today.
 // It is a pattern screen, not a classifier: tuned to flag at least 45 of 50 synthetic identifier
 // messages and at most 5 of 50 clean ones (P2, P3).
 //
@@ -32,6 +34,37 @@ export const IDENTIFIER_RULES = Object.freeze([
 
 const NAME_RULES = new Set(['titled-name', 'my-patient-name']);
 
+// Weak identifiers: each is harmless alone (case vignettes use them), but two or more in one
+// turn point to a real person, as in "Mr. D in 14, 67, admitted Sunday". Ages written as a
+// vignette ("a 67-year-old") and counts ("in 14 days") do not count.
+const DAYS = '(?:mon|tues|wednes|thurs|fri|satur|sun)day';
+const UNIT_AFTER = String.raw`(?!\s*(?:days?|weeks?|hours?|hrs?|minutes?|mins?|months?|years?|yrs?|mg|mcg|g|ml|mmol|%|percent|patients?|people|cases|of)\b)`;
+export const WEAK_IDENTIFIER_RULES = Object.freeze([
+  // An initial standing in for a name: "Mr. D", "Ms K.", "pt JD", "J.D."
+  { id: 'initial', pattern: /\b(?:[Mm]rs?|[Mm]s|[Mm]iss|[Mm]x)\.?\s+[A-Z]\b(?!['a-z])|\b(?:[Pp]t|[Pp]atient)\s+[A-Z]{1,3}\b(?![a-z'])|\b[A-Z]\.\s?[A-Z]\.(?!\w)/ },
+  // A bare room or bed number after "in": "in 14", "in 7B".
+  // Quantities are not rooms: decimals, fractions, ranges and percentages ("in 2.5 hours",
+  // "in 1/2 hour", "in 24-48 hours", "in 2 to 3 days", "in 25% of patients") never count.
+  { id: 'location', pattern: new RegExp(String.raw`\bin\s+#?\d{1,3}[A-Za-z]?\b(?![.,/]\d)(?!\s*(?:[-\u2013]|to\b|or\b)\s*\d)(?!\s*%)${UNIT_AFTER}`, 'i') },
+  // An exact age written as chart shorthand, not as a vignette: ", 67," "67M" "67yo".
+  // "A previously healthy 67-year-old" is a vignette: up to four words may sit between the
+  // article and the age.
+  { id: 'exact-age', pattern: new RegExp(String.raw`,\s*(?:1[89]|[2-8]\d)\s*(?:,|\.(?!\d)|$)|\b(?:1[89]|[2-8]\d)\s?(?:[MF]\b|yo\b|y\/o\b|y\.o\.)|(?<!\b(?:[Aa]n?|[Tt]he|[Tt]his|[Tt]hat|[Ee]very)\s(?:[\w'-]+,?\s){0,4})\b(?:1[89]|[2-8]\d)[-\s]year[-\s]old\b`) },
+  // When the admission happened: "admitted Sunday", "admitted last night", "hospital day 3".
+  { id: 'admission-day', pattern: new RegExp(String.raw`\badmitted\s+(?:on\s+)?(?:${DAYS}|yesterday|today|last night|this morning|overnight)\b|\b${DAYS}'?s? admission\b|\b(?:hospital day|HD)\s*#?\d|\badmission date\b`, 'i') },
+]);
+
+// A question about the trainee's own patient right now: "My patient denied SI today ...".
+// Flagged on its own even with no identifier, because it is a real, current person.
+// Within one sentence: a period inside a number ("1.9") or after a short title ("pt.", "Dr.")
+// does not end the sentence.
+const SAME_SENTENCE = String.raw`(?:[^.?!]|\.(?=\d)|(?<=\b(?:pt|dr|mrs?|ms|vs))\.)`;
+const NOW = '(?:today|this morning|tonight|overnight|right now|last night|yesterday)';
+const CURRENT_PATIENT = new RegExp(
+  String.raw`\b(?:my|our)\s+(?:patient|pt)\b${SAME_SENTENCE}{0,100}\b${NOW}\b|\b${NOW}\b${SAME_SENTENCE}{0,60}\b(?:my|our)\s+(?:patient|pt)\b`,
+  'i',
+);
+
 function nameAllowed(name, allowedNames) {
   if (!name) return true;
   return allowedNames.has(name.toLowerCase());
@@ -56,6 +89,9 @@ export function screenText(text, { allowedNames = [] } = {}) {
     }
     if (rule.pattern.test(text)) hits.push(rule.id);
   }
+  const weak = WEAK_IDENTIFIER_RULES.filter((rule) => rule.pattern.test(text)).map((rule) => rule.id);
+  if (weak.length >= 2) hits.push(`combination:${weak.join('+')}`);
+  if (CURRENT_PATIENT.test(text)) hits.push('current-patient');
   return { flagged: hits.length > 0, classes: hits };
 }
 
