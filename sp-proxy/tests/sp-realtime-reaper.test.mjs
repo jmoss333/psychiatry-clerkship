@@ -59,7 +59,7 @@ function statuses(fake) {
 
 test('the reaper hangs up exactly the active calls past their deadline and marks them reaped; the live call is untouched', async () => {
   assert.equal(reapExpired, routeReapExpired, 'one implementation, exported from both entry points');
-  assert.deepEqual(reaperConfig, { schedule: '*/5 * * * *' });
+  assert.deepEqual(reaperConfig, { schedule: '*/30 * * * *' });
   assert.equal(REAP_LIMIT, 25);
 
   const fake = createFakeBlobStore();

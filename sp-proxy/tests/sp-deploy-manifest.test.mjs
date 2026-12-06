@@ -38,7 +38,7 @@ test('Netlify 14.5.4 manifest schedules the private canary and the realtime reap
   const voice = byName('sp-voice');
 
   assert.equal(canary?.runtimeVersion, 'nodejs20.x');
-  assert.equal(canary?.schedule, '0 */6 * * *');
+  assert.equal(canary?.schedule, '0 */12 * * *');
   assert.deepEqual(canary?.routes ?? [], []);
   assert.equal(status?.runtimeVersion, 'nodejs20.x');
   assert.equal(status?.schedule, undefined);
@@ -48,10 +48,10 @@ test('Netlify 14.5.4 manifest schedules the private canary and the realtime reap
   const purge = byName('practice-transcript-purge');
   assert.equal(purge?.schedule, '17 8 * * *');
   assert.deepEqual(purge?.routes ?? [], []);
-  // The reaper is the other scheduled function: every five minutes, so a
+  // The reaper is the other scheduled function: every thirty minutes, so a
   // call past its deadline is hung up within one cycle.
   assert.equal(reaper?.runtimeVersion, 'nodejs20.x');
-  assert.equal(reaper?.schedule, '*/5 * * * *');
+  assert.equal(reaper?.schedule, '*/30 * * * *');
   assert.deepEqual(reaper?.routes ?? [], []);
   // The route itself is reached through the TOML rewrite, exactly like sp-voice.
   assert.equal(realtime?.runtimeVersion, 'nodejs20.x');

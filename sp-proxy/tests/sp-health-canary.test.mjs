@@ -172,7 +172,7 @@ async function statusResponse(receipt, {
 
 test('exports the scheduled config and leaves public status route ownership to TOML', async () => {
   const { canary, status } = await healthModules();
-  assert.deepEqual(canary.config, { schedule: '0 */6 * * *' });
+  assert.deepEqual(canary.config, { schedule: '0 */12 * * *' });
   assert.equal('config' in status, false);
 });
 

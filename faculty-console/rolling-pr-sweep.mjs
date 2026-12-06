@@ -8,7 +8,7 @@
 // Interview Room sat on the branch with no PR, and both learner sites went on showing the
 // room as "pending faculty review" on the first day of a rotation until someone noticed.
 //
-// This module is the backstop. Scheduled every 15 minutes (faculty-console/netlify.toml),
+// This module is the backstop. Scheduled every hour (faculty-console/netlify.toml),
 // it asks one question -- does `attest/pending` carry signatures `main` does not? -- and if
 // so makes sure the rolling PR exists, reopening it under the console's own title if it was
 // closed, and arms GitHub's auto-merge (merge commit, never squash: L4 reads the console's
