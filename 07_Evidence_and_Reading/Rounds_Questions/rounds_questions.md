@@ -561,7 +561,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Key paper:** McPheeters et al., JAMA 2023.
 
-- **Pearl:** Naltrexone is a μ-opioid antagonist — it is **contraindicated** in patients currently using opioids (precipitates withdrawal) and in acute hepatitis. Acamprosate is safe in liver disease but contraindicated in severe renal impairment.
+- **Pearl:** Naltrexone is a μ-opioid antagonist — it is **contraindicated** in patients currently using or dependent on opioids (precipitates withdrawal). The oral label warns about liver injury; acute hepatitis is a reason to avoid it, not a labeled contraindication. Acamprosate is safe in liver disease but contraindicated in severe renal impairment.
 
 **50. What is the COWS scale?**
 
