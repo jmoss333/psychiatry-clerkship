@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "capturedAt": "2026-11-09T08:03:39+00:00",
+  "capturedAt": "2026-12-07T08:03:36+00:00",
   "issues": [
     {
       "number": 8,
@@ -1787,6 +1787,90 @@
       "labels": [
         "P1",
         "link-source-monitor",
+        "surveillance"
+      ]
+    },
+    {
+      "number": 1224,
+      "url": "https://github.com/jmoss333/psychiatry-clerkship/issues/1224",
+      "state": "OPEN",
+      "closedAt": null,
+      "fingerprint": "openfda:diazepam::modified::75e75c4de0360212",
+      "labels": [
+        "P0",
+        "evidence-watch",
+        "surveillance"
+      ]
+    },
+    {
+      "number": 1225,
+      "url": "https://github.com/jmoss333/psychiatry-clerkship/issues/1225",
+      "state": "OPEN",
+      "closedAt": null,
+      "fingerprint": "openfda:olanzapine::modified::adc00248dce50626",
+      "labels": [
+        "P0",
+        "evidence-watch",
+        "surveillance"
+      ]
+    },
+    {
+      "number": 1287,
+      "url": "https://github.com/jmoss333/psychiatry-clerkship/issues/1287",
+      "state": "OPEN",
+      "closedAt": null,
+      "fingerprint": "link:www.safetyandquality.gov.au::broken-link::215e331192bca362",
+      "labels": [
+        "P0",
+        "link-source-monitor",
+        "surveillance"
+      ]
+    },
+    {
+      "number": 1346,
+      "url": "https://github.com/jmoss333/psychiatry-clerkship/issues/1346",
+      "state": "OPEN",
+      "closedAt": null,
+      "fingerprint": "fda-drug-safety::modified::a21856ff6d75558f",
+      "labels": [
+        "P0",
+        "guideline-surveillance",
+        "surveillance"
+      ]
+    },
+    {
+      "number": 1347,
+      "url": "https://github.com/jmoss333/psychiatry-clerkship/issues/1347",
+      "state": "OPEN",
+      "closedAt": null,
+      "fingerprint": "apa-practice-guidelines::modified::5be43876e482638d",
+      "labels": [
+        "P0",
+        "guideline-surveillance",
+        "surveillance"
+      ]
+    },
+    {
+      "number": 1384,
+      "url": "https://github.com/jmoss333/psychiatry-clerkship/issues/1384",
+      "state": "OPEN",
+      "closedAt": null,
+      "fingerprint": "spravato-rems::broken-link::3a341a08a35556b0",
+      "labels": [
+        "P1",
+        "link-source-monitor",
+        "surveillance"
+      ]
+    },
+    {
+      "number": 1385,
+      "url": "https://github.com/jmoss333/psychiatry-clerkship/issues/1385",
+      "state": "OPEN",
+      "closedAt": null,
+      "fingerprint": "rodolico-2022-family-nma::erratum::d278374ad59cf2d4",
+      "labels": [
+        "P1",
+        "source-integrity",
         "surveillance"
       ]
     }
