@@ -2,7 +2,7 @@
 // stops at its ceiling. The fake provider here returns stub outputs; no real call is made.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -61,8 +61,9 @@ test('--live refuses to start without a key, a ceiling and an output folder', as
   await assert.rejects(main(['--live', '--max-usd', '1'], { ANTHROPIC_API_KEY: 'k' }, () => {}), /--out/);
 });
 
-test('the paid loop writes verdicts the scorer reads and stops at its ceiling', async () => {
+test('the paid loop writes verdicts the scorer reads and stops at its ceiling', async (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'distress-run-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
   let calls = 0;
   const fakeFetch = async () => {
     calls += 1;
