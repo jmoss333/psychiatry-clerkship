@@ -3991,13 +3991,13 @@ html:has([data-pharmacy-lookup]){overflow:hidden}
 #supportive-call .sc-bed{position:absolute;top:32%;left:4%;width:25%;height:43%;border:2px solid var(--fd-line-strong);border-radius:var(--fd-radius-sm);background:var(--fd-olive-wash);display:grid;align-items:end;text-align:center;font-size:var(--fd-font-sm)}
 #supportive-call .sc-bed::before{content:"";position:absolute;inset:7% 9% 62%;background:var(--fd-surface);border:1px solid var(--fd-line-strong);border-radius:var(--fd-radius-xs)}
 #supportive-call .sc-hall{position:absolute;inset:0 0 0 71%;border-inline-start:3px solid var(--fd-line-strong);background:repeating-linear-gradient(135deg,var(--fd-olive-wash) 0 9px,var(--fd-line) 9px 10px)}
-#supportive-call .sc-door{position:absolute;top:18%;left:71%;width:1.7rem;height:1.7rem;border-radius:0 100% 0 0;border:1px solid var(--fd-line-strong);border-width:1px 1px 0 0;background:var(--fd-olive-wash)}
-#supportive-call .sc-floor button{position:absolute;display:grid;justify-items:center;align-content:center;gap:.2em;min-height:var(--fd-target-touch);height:44%;padding:.2em;text-align:center;font-size:var(--fd-font-sm);line-height:1.15}
+#supportive-call .sc-door{position:absolute;top:18%;left:71%;width:1.7rem;height:1.7rem;border-radius:0 var(--fd-radius-pill) 0 0;border:1px solid var(--fd-line-strong);border-width:1px 1px 0 0;background:var(--fd-olive-wash)}
+#supportive-call .sc-floor button{position:absolute;display:grid;justify-items:center;align-content:center;gap:var(--fd-space-1);min-height:var(--fd-target-touch);height:44%;padding:var(--fd-space-1);text-align:center;font-size:var(--fd-font-sm);line-height:1.15}
 #supportive-call [data-sc-place=chair]{inset:30% 33% auto 32%}
 #supportive-call [data-sc-place=hall]{inset:51% 1% auto 72%}
 #supportive-call .sc-floor button:disabled{color:var(--fd-text-mid);border-style:dashed;cursor:default}
-#supportive-call .sc-floor i{font-size:1.25em;line-height:1;font-style:normal}
-#supportive-call .sc-chair{width:1.1em;height:1.05em;border:2px solid currentColor;border-bottom-width:4px;border-radius:4px}
+#supportive-call .sc-floor i{font-size:var(--fd-glyph-sm);line-height:1;font-style:normal}
+#supportive-call .sc-chair{width:1.1em;height:1.05em;border:2px solid currentColor;border-bottom-width:4px;border-radius:var(--fd-radius-2xs)}
 @container bedside (min-width:43em){#supportive-call .sc-visit{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}}
 #quieter-on-unit fieldset{min-inline-size:0;margin:0;padding:0;border:0}
 #quieter-on-unit .qt-lenses{display:flex;gap:var(--fd-space-4);flex-wrap:wrap}
