@@ -15,6 +15,7 @@ function fdMountBedsideCases(body) {
   fdMountTherapyChain(body);
   fdMountEctMemory(body);
   fdMountRaeReturnVisit(body);
+  fdMountSupportiveCall(body);
   fdMountTreatmentRationale(body);
   fdMountFollowupStudy(body);
   fdMountLangCulture(body);
@@ -1640,6 +1641,106 @@ function fdMountRaeReturnVisit(body) {
       : copy(morning, 'progress') + ' ' + nextStep;
     sample.textContent = '“' + report + '”';
   });
+}
+
+function fdMountSupportiveCall(body) {
+  const card = body.querySelector('#supportive-call');
+  if (!card || card.dataset.mounted) return;
+  card.dataset.mounted = 'true';
+  const field = name => card.querySelector('#sc-' + name);
+  const buttons = action => card.querySelectorAll('[data-sc-' + action + ']');
+  const player = card.querySelector('[data-sc-reply-player]');
+  const message = name => field('messages').content.querySelector('[data-' + name + ']').textContent;
+  let visit;
+
+  function select(action, selected) {
+    for (const button of buttons(action)) button.setAttribute('aria-pressed', String(button === selected));
+  }
+
+  function clearPlayer() {
+    const audio = player.querySelector('audio');
+    if (audio) {
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      audio.remove();
+    }
+    player.hidden = true;
+  }
+
+  function clearHandoff() {
+    select('report', null);
+    field('report-feedback').textContent = '';
+    field('debrief').hidden = true;
+    field('detail').textContent = '';
+  }
+
+  function resetQuestion() {
+    for (const audio of card.querySelectorAll('audio')) audio.pause();
+    clearPlayer();
+    clearHandoff();
+    select('place', null);
+    for (const button of buttons('place')) button.disabled = true;
+    field('handoff').hidden = field('heard').hidden = field('map-open').hidden = true;
+    field('map-locked').hidden = false;
+    for (const name of ['preference', 'ask-feedback', 'position-feedback']) field(name).textContent = '';
+  }
+
+  function start(button) {
+    resetQuestion();
+    visit = card.querySelector('template[data-sc-visit="' + button.dataset.scVersion + '"]');
+    select('version', button);
+    select('ask', null);
+  }
+
+  for (const button of buttons('version')) button.addEventListener('click', () => {
+    start(button);
+    field('ask').focus();
+  });
+  for (const button of buttons('ask')) button.addEventListener('click', () => {
+    resetQuestion();
+    select('ask', button);
+    const question = button.dataset.scAsk;
+    if (question !== 'offer') {
+      field('ask-feedback').textContent = message(question);
+      return;
+    }
+    field('preference').textContent = visit.content.querySelector('[data-quote]').textContent;
+    const audio = document.createElement('audio');
+    audio.controls = true;
+    audio.preload = 'none';
+    audio.setAttribute('aria-label', 'Hear his preference for Visit ' + visit.dataset.scVisit.toUpperCase());
+    audio.setAttribute('aria-describedby', 'sc-preference');
+    audio.src = visit.dataset.recording;
+    player.append(audio);
+    player.hidden = field('heard').hidden = field('map-open').hidden = false;
+    field('map-locked').hidden = true;
+    for (const place of buttons('place')) place.disabled = false;
+    field('preference').focus();
+  });
+  for (const button of buttons('place')) button.addEventListener('click', () => {
+    clearPlayer();
+    clearHandoff();
+    select('place', button);
+    const matched = button.dataset.scPlace === visit.dataset.place;
+    field('handoff').hidden = !matched;
+    field('position-feedback').textContent = matched ? '' : visit.content.querySelector('[data-hint]').textContent;
+    if (matched) field('report-title').focus();
+  });
+  for (const button of buttons('report')) button.addEventListener('click', () => {
+    select('report', button);
+    const answer = button.dataset.scReport;
+    const matched = answer === visit.dataset.report;
+    field('report-feedback').textContent = matched ? '' : message(answer === 'completed' ? 'completed' : 'mismatch');
+    field('detail').textContent = matched ? visit.content.querySelector('[data-detail]').textContent : '';
+    field('debrief').hidden = !matched;
+    if (matched) field('debrief').querySelector('h4').focus();
+  });
+  card.addEventListener('play', event => {
+    for (const audio of card.querySelectorAll('audio')) if (audio !== event.target) audio.pause();
+  }, true);
+  field('other').addEventListener('click', () => card.querySelector('[data-sc-version][aria-pressed="false"]').click());
+  start(card.querySelector('[data-sc-version="a"]'));
 }
 
 function fdMountTreatmentRationale(body) {

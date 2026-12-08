@@ -3747,6 +3747,67 @@ test.describe('Interactive readings', () => {
     await expect(question).not.toContainText('around seven');
   });
 
+  test('Supportive call reveals only the current patient preference before choosing a position', async ({ page }) => {
+    await page.goto('/?page=exp_tx.md&guideSection=supportive-psychotherapy-basics');
+    const section = page.locator('.fd-article__body section').filter({
+      has: page.locator(':scope > #guide-supportive-psychotherapy-basics'),
+    });
+    const card = section.locator('#supportive-call');
+    const choice = (step, value) => card.locator(`[data-sc-${step}="${value}"]`);
+    const player = card.locator('[data-sc-reply-player]');
+    const audio = player.locator('audio');
+    const transcript = card.locator('#sc-preference');
+    const reports = card.locator('[data-sc-report]:visible');
+    const visits = {
+      a: { words: 'Would you sit here while I call my son?', place: 'chair', report: 'company' },
+      b: { words: 'Could you give me five minutes and come back?', place: 'hall', report: 'privacy' },
+    };
+
+    async function expectWaitingForOffer() {
+      await expect(audio).toHaveCount(0);
+      await expect(player).toBeHidden();
+      await expect(choice('place', 'chair')).toBeDisabled();
+      await expect(choice('place', 'hall')).toBeDisabled();
+      await expect(reports).toHaveCount(0);
+    }
+
+    async function offer(visit) {
+      await choice('ask', 'offer').press('Enter');
+      await expect(transcript).toBeVisible();
+      await expect(transcript).toContainText(visits[visit].words);
+      await expect(audio).toBeVisible();
+      await expect(audio).toHaveAttribute('src', new RegExp(`(?:^|/)visit-${visit}\\.mp3$`));
+      await expect(audio).toHaveJSProperty('controls', true);
+      await expect(audio).toHaveJSProperty('paused', true);
+      await expect(choice('place', visits[visit].place)).toBeEnabled();
+      await expect(reports).toHaveCount(0);
+    }
+
+    await expect(card).toBeVisible();
+    await expectWaitingForOffer();
+    for (const ask of ['call', 'wait']) {
+      await choice('ask', ask).click();
+      await expectWaitingForOffer();
+    }
+    await offer('a');
+    await choice('version', 'b').click();
+    await expectWaitingForOffer();
+    await offer('b');
+    await choice('place', 'chair').click();
+    await expect(audio).toHaveCount(0);
+    await expect(reports).toHaveCount(0);
+
+    for (const [visit, { place, report }] of Object.entries(visits)) {
+      await choice('version', visit).click();
+      await expectWaitingForOffer();
+      await offer(visit);
+      await choice('place', place).press('Enter');
+      await expect(audio).toHaveCount(0);
+      await expect(choice('report', report)).toBeVisible();
+      await choice('report', report).press('Enter');
+    }
+  });
+
   test('Quieter on the unit compares the same functional goal across both shifts', async ({ page }) => {
     await page.goto('/?page=exp_tx.md&guideSection=how-to-present-a-treatment-rationale');
     const card = page.locator('.fd-article__body #quieter-on-unit');
