@@ -18,6 +18,7 @@ const API_URL = 'https://faculty.example/api/attest';
 const API_ORIGIN = new URL(API_URL).origin;
 const FACULTY_KEY = 'synthetic-faculty-key';
 const TOKEN = 'synthetic-github-token';
+const TOKEN_USER = { name: 'jmoss333', email: '208358262+jmoss333@users.noreply.github.com' };
 const MAX_BANK_BYTES = 4 * 1024 * 1024;
 const REVIEWED_SHA = 'a'.repeat(40);
 const MANIFEST_SHA = 'b'.repeat(40);
@@ -494,6 +495,8 @@ function createGithubMock({
         tree: body.tree,
         path: tree?.path,
         message: body.message,
+        // As GitHub does: a commit POSTed without an author is authored by the token's user.
+        author: body.author ?? TOKEN_USER,
         committer: body.committer,
       });
       commitTrees.set(sha, body.tree);
@@ -526,7 +529,7 @@ function createGithubMock({
       if (proposed.path === REVIEWED_PATH) {
         putBodies.push({ path: proposed.path, body: {
           content: written.content,
-          message: proposed.message, committer: proposed.committer, sha: target.sha, branch: 'main',
+          message: proposed.message, author: proposed.author, committer: proposed.committer, sha: target.sha, branch: 'main',
         } });
       }
       target.json = clone(written.json);
@@ -847,6 +850,25 @@ test('a Case-of-the-Week page attests through the ordinary single-slug write pat
   assert.equal(saved['cotw_20260831_catatonia_res.md'].status, 'reviewed');
   assert.equal(saved['cotw_20260831_catatonia_res.md'].by, 'Synthetic Reviewer');
   assert.equal(saved['cotw_20260831_catatonia_res.md'].at, '2026-09-01');
+});
+
+test('a bound content sign-off is authored AND committed by the console identity (gate L4)', async () => {
+  // 2026-12-02 to the fix: the bound path wrote through the Git Data API with a committer
+  // only, GitHub filled the author in as the token's user, and L4 failed every content
+  // sign-off on attest/pending (#1375) — so the rolling PR's armed auto-merge never fired.
+  const mock = createGithubMock({ files: cotwFiles(), sources: cotwSources() });
+  const response = await handlerWith(mock)(apiRequest('POST', {
+    body: { target: 'content', changes: { 'cotw_20260831_catatonia_ms3.md': true } },
+  }));
+  assert.equal(response.status, 200);
+  const signed = mock.putBodies.filter(({ path }) => path === REVIEWED_PATH);
+  assert.equal(signed.length, 1);
+  assert.equal(signed[0].body.author?.email, 'faculty@clerkship.local');
+  assert.equal(signed[0].body.committer?.email, 'faculty@clerkship.local');
+  for (const body of mock.commitBodies) {
+    assert.deepEqual(body.author, body.committer);
+    assert.equal(body.author.email, 'faculty@clerkship.local');
+  }
 });
 
 test('a malformed or missing shipped_pages.json fails closed, never a short queue', async () => {
