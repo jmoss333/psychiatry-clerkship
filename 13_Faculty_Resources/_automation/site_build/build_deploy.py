@@ -602,6 +602,12 @@ for cue in ("AG-04", "AG-05", "AG-06", "AG-07", "AG-08", "AG-09", "AG-12"):
     recording = os.path.join(dayroom_audio, cue + ".mp3")
     _copy_required(os.path.join(LIB, "04_Acute_and_Safety", "Agitation_and_Restraint", recording),
                    os.path.join(OUT, recording), _missing_req)
+call_audio = os.path.join("audio", "grief-consult")
+call_reading = os.path.join(LIB, "14_Tracks", "MS3", "Student_Ready_Pack", "04_expansion_modules")
+os.makedirs(os.path.join(OUT, call_audio), exist_ok=True)
+for recording in ("GC-01.mp3", "GC-02.mp3", "visit-a.mp3", "visit-b.mp3"):
+    _copy_required(os.path.join(call_reading, call_audio, recording),
+                   os.path.join(OUT, call_audio, recording), _missing_req)
 signout_audio = os.path.join("audio", "sam-evening-signout")
 signout_reading = os.path.join(LIB, "14_Tracks", "MS3", "Student_Ready_Pack", "05_documentation_oral_presentation")
 os.makedirs(os.path.join(OUT, signout_audio), exist_ok=True)
