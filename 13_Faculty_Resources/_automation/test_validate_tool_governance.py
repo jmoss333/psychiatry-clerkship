@@ -969,6 +969,19 @@ class PreparationInventoryTests(unittest.TestCase):
             ), self.assertRaises(governance.GovernanceError):
                 governance.expected_tool_count(ROOT, "ms3")
 
+    def test_declared_family_turn_map_adds_one_tool_to_both_editions(self):
+        turn_map = {"slug": "family-turn-map.html", "kind": "tool", "sites": ["ms3", "res"],
+                    "source": "08_Cases_and_Simulation/family-turn-map.html"}
+        with patch.object(governance, "load_shipped_pages", return_value={"pages": [turn_map]}):
+            self.assertEqual(governance.expected_tool_count(ROOT, "ms3"), 28)
+            self.assertEqual(governance.expected_tool_count(ROOT, "resident"), 32)
+        for pages in ([turn_map, turn_map], [{**turn_map, "source": "wrong.html"}],
+                      [{**turn_map, "sites": ["res"]}], [{**turn_map, "kind": "md"}]):
+            with self.subTest(pages=pages), patch.object(
+                governance, "load_shipped_pages", return_value={"pages": pages}
+            ), self.assertRaises(governance.GovernanceError):
+                governance.expected_tool_count(ROOT, "ms3")
+
     def test_unknown_site_and_unavailable_canonical_inventory_fail_closed(self):
         with self.assertRaises(governance.GovernanceError):
             governance.expected_tool_count(ROOT, "unknown")
@@ -982,10 +995,10 @@ class PreparationInventoryTests(unittest.TestCase):
 
     def test_source_drop_cannot_change_independently_declared_preparation_count(self):
         entries = [entry for entry in governance._tool_entries(ROOT, "ms3")
-                   if entry[1] != "family-listening-lab.html"]
+                   if entry[1] not in {"family-listening-lab.html", "family-turn-map.html"}]
         ledger = synthetic_ledger_for_site_entries(ROOT)
         document = governance.load_shipped_pages(ROOT)
-        document = {**document, "pages": [p for p in document["pages"] if p["slug"] not in {self.PREP["slug"], "family-listening-lab.html"}] + [dict(self.PREP)]}
+        document = {**document, "pages": [p for p in document["pages"] if p["slug"] not in {self.PREP["slug"], "family-listening-lab.html", "family-turn-map.html"}] + [dict(self.PREP)]}
         with (patch.object(governance, "load_shipped_pages", return_value=document),
               patch.object(governance, "_tool_entries", return_value=entries[:-1]),
               patch.object(governance, "load_effective_ledger", return_value=(ledger, {"stale": {}}))):
