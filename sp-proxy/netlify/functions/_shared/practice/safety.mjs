@@ -77,7 +77,7 @@ const HARM = [
   String.raw`not safe (?:with|around|by) myself`,
   String.raw`(?:don't|do not|dont) want to (?:be alive|live|wake up|exist|be here any ?more|be around any ?more)`,
   String.raw`(?:thinking about|thought about|think about|picturing|want to|going to|plan(?:ning)? to|planned to|urge to|tempted to|might just) (?:just )?(?:take|taking|swallow|swallowing) (?:all|a bunch|a handful|the rest|every one|the whole bottle)(?: of)? my (?:pills|meds|medications|tablets|sleeping pills)`,
-  String.raw`(?:thinking about|thought about|think about|picturing|want to|going to|plan(?:ning)? to|planned to|urge to|tempted to|might just) (?:just )?(?:jump|jumping) (?:off|from|in front of)`,
+  String.raw`(?:thinking about|thought about|think about|picturing|want to|going to|plan(?:ning)? to|planned to|urge to|tempted to|might just) (?:just )?(?:jump|jumping) (?:off|from|in front of)(?! (?:(?:this|the|a|our|that) )?(?:call|calls|meeting|zoom|line|chat|session|thread|topic|conversation|subject|screen|video|computer|laptop|history|plan|exam|question|questions|point|part|section|issue|assessment|diagnosis|meds|medications|story|timeline|family)\b)`,
   String.raw`(?:thinking about|thought about|think about|picturing|want to|going to|plan(?:ning)? to|planned to|urge to|tempted to) (?:just )?(?:overdos(?:e|ing)|od(?:ing)? on)`,
 ].join('|');
 const HARM_RE = new RegExp(String.raw`(?:${HARM})`, 'gi');
@@ -183,7 +183,9 @@ function statementStart(text, index) {
 // third-person subject in its own clause does not govern a bare verb after "and" or "but"
 // ("I feel like nobody cares and want to die": "want" goes with "I", not "nobody").
 const SINGULAR_OTHER = /^(?:he|she|him|her|his|someone|anyone|everyone|nobody|no one)$/i;
-const BARE_VERB = /^(?:want|wish|can't|cannot|cant|don't|do not|dont)\b/i;
+// Only verbs whose form rules out a singular third-person subject ("he want", "she don't");
+// "can't" fits any subject, so it never moves the subject.
+const BARE_VERB = /^(?:want|wish|don't|do not|dont)\b/i;
 function governingSubject(before, phrase, subjects) {
   const found = [...before.matchAll(subjects)].map((m) => ({ word: m[0], end: m.index + m[0].length }));
   for (let i = found.length - 1; i >= 0; i -= 1) {
@@ -192,7 +194,9 @@ function governingSubject(before, phrase, subjects) {
     const rest = before.slice(s.end);
     // A modal before "and" is shared ("she might be exhausted and want to die"): the subject still governs.
     const sharedModal = /\b(?:might|may|could|would|should|will|can|must)\b[^,.;]*\b(?:and|but)\b/i.test(rest) || /^'(?:ll|d)\b/i.test(rest);
-    if (isOther && !sharedModal && BARE_VERB.test(phrase) && /\b(?:and|but)\b/i.test(rest)) continue;
+    // A modal just before the phrase fits any subject ("he is exhausted and might want to die").
+    const modalBefore = /\b(?:might|may|could|would|should|will|can|must)(?:\s+(?:just|really|still|also|even))?\s*$/i.test(rest);
+    if (isOther && !sharedModal && !modalBefore && BARE_VERB.test(phrase) && /\b(?:and|but)\b/i.test(rest)) continue;
     return s;
   }
   return null;

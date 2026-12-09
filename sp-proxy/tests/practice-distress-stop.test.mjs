@@ -238,3 +238,12 @@ test('generated grid: suicidal ideation is the trainee\'s when they have it, a t
   assert.deepEqual(firstPerson.filter((t) => !wellbeingStop(t).stop), []);
   assert.deepEqual(inRole.filter((t) => wellbeingStop(t).stop), []);
 });
+
+test('"can\'t go on" and a modal keep a third-person subject; leaving a call is not jumping', () => {
+  for (const t of ["I think he is exhausted and can't go on.", "I think she is exhausted and can't keep going.", 'I think he is exhausted and might want to die.', "I'm going to jump off this call now.", "I'm going to jump from the history to the plan."]) {
+    assert.equal(wellbeingStop(t).stop, false, t);
+  }
+  for (const t of ['I want to jump off a bridge.', 'I keep thinking about jumping from the bridge to the river.', "I'm exhausted and can't go on."]) {
+    assert.equal(wellbeingStop(t).stop, true, t);
+  }
+});
