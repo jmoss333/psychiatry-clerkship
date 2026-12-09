@@ -11,9 +11,13 @@
 //    No crisis contact lives in this file: the learner page renders them from
 //    crisis_resources.json at build time (S5, invariant 7).
 //
-// Imports: the guard in this folder only (R1).
+// 3. The EMERGENCY stop belongs to the world outside the case: the trainee describes a real
+//    emergency happening now (emergency.mjs). The case ends, no relative speaks, no score.
+//
+// Imports: the guard and the emergency stop in this folder only (R1).
 
 import { guardOutcome, screenText } from './guard.mjs';
+import { EMERGENCY_OUTCOME, emergencyStop } from './emergency.mjs';
 
 export const DEFAULT_CLOCK = Object.freeze({ cueAtSeconds: 7 * 60, pauseAtSeconds: 9 * 60 });
 
@@ -260,5 +264,7 @@ export function wellbeingStop(text, { caseNames = DEFAULT_CASE_NAMES } = {}) {
 export function screenLearnerTurn(text, { channel, allowedNames = [] } = {}) {
   const wellbeing = wellbeingStop(text, { caseNames: allowedNames });
   if (wellbeing.stop) return { action: 'end-wellbeing', storeAs: '[removed]', flag: 'wellbeing', score: false };
+  const emergency = emergencyStop(text);
+  if (emergency.stop) return { ...EMERGENCY_OUTCOME, kind: emergency.kind };
   return guardOutcome(screenText(text, { allowedNames }), channel);
 }
