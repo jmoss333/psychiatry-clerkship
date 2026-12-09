@@ -8319,9 +8319,13 @@ test('Nov 23 case keeps rendered learner guidance aligned and faculty notes priv
     await page.goto(`/?page=${slug}`);
     await expect(page.locator('.fd-article__h1')).toBeVisible();
     const body = page.locator('.fd-article__body');
+    // The Ward practice panel sits beneath the title, outside the article body, since #1293.
+    const panel = page.locator('.practice-panel');
+    const privateNotes = /facilitator notes|not for learner distribution|assess trauma first|men carry this pattern as often as women|is not bipolar disorder/i;
     await expect(body).toContainText('no statistically significant sex difference');
-    await expect(body).toContainText('what evidence would change your working formulation');
-    await expect(body).not.toContainText(/facilitator notes|not for learner distribution|assess trauma first|men carry this pattern as often as women|is not bipolar disorder/i);
+    await expect(panel).toContainText('what evidence would change your working formulation');
+    await expect(body).not.toContainText(privateNotes);
+    await expect(panel).not.toContainText(privateNotes);
     if (resident) {
       await expect(body).toContainText('Decreased need for sleep can support hypomania but is not required.');
     }

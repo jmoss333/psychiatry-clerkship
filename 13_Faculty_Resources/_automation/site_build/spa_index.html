@@ -4325,8 +4325,6 @@
           if(station)return station;
         }
         var html=fdRefCiteMarkup(marked.parse(markdown),markdown), meta=TOPIC_META&&TOPIC_META[ref];
-        return (meta?buildTpl(meta,ref):'')+html;
-        var html=marked.parse(markdown), meta=TOPIC_META&&TOPIC_META[ref];
         return buildTpl(meta,ref)+html;
       },
       facultyPreviewMatches:facultyPreviewMatchesItem,
