@@ -2911,6 +2911,18 @@
     if(avg<=0 || L<=0) return 1;
     return (1-LEN_NORM_B) + LEN_NORM_B*(L/avg);
   }
+  /* Title bonus, plural-insensitive. The +25 for "the query is in the title" was a bare
+     substring test, so `psychotherapy` missed the overview titled "Psychotherapies at a
+     Glance" and ranked it on body text alone, where it tied t_anxiety.md for third and lost
+     the tie (#1258's CI, 2026-12-09). Whole words, each folded to a crude singular (-ies to
+     -y, a trailing -s dropped except -ss). check_search_quality.py mirrors this exactly. */
+  function singularWords(s){
+    return (String(s).toLowerCase().match(/[a-z0-9]+/g)||[]).map(function(w){
+      if(w.length>4 && /ies$/.test(w)) return w.slice(0,-3)+'y';
+      if(w.length>3 && /s$/.test(w) && !/ss$/.test(w)) return w.slice(0,-1);
+      return w;
+    }).join(' ');
+  }
   function runSearch(q){
     if(!SI) return [];
     var qt=tok(q); if(!qt.length) return [];
@@ -2929,10 +2941,10 @@
       });
       Object.keys(hit).forEach(function(id){ cover[id]=(cover[id]||0)+1; });
     });
-    var ql=q.toLowerCase();
+    var ql=q.toLowerCase(), qs=' '+singularWords(ql)+' ';
     var res=Object.keys(score).map(function(id){
-      var d=SI.docs[id], s=score[id]*(1+0.6*((cover[id]||1)-1));
-      if(d.t.toLowerCase().indexOf(ql)>=0) s+=25;
+      var d=SI.docs[id], s=score[id]*(1+0.6*((cover[id]||1)-1)), tl=d.t.toLowerCase();
+      if(tl.indexOf(ql)>=0 || (qs.length>2 && (' '+singularWords(tl)+' ').indexOf(qs)>=0)) s+=25;
       return {id:id,s:s,d:d};
     });
     res.sort(function(a,b){return b.s-a.s;});
