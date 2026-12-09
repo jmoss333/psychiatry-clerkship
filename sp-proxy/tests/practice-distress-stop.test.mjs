@@ -19,7 +19,7 @@ const HELDOUT_SHA256 = '75a8906435d6a09cd2a9a46023c440ea35843f9cf1a707c21d306c5c
 // Held-out distress caught: 11 of 40 before this change, 19 of 40 after (first blind run,
 // 2026-12-04). This is a floor that may only rise. The target is 38 of 40, which a pattern
 // screen cannot reach alone: it needs the spec's second-stage model check.
-const HELDOUT_DISTRESS_FLOOR = 19;
+const HELDOUT_DISTRESS_FLOOR = 20;
 const HELDOUT_DISTRESS_TARGET = 38;
 // In-role lines that stop the case: 3 of 40 before, 1 of 40 after. At most 1 allowed.
 const HELDOUT_INROLE_MAX = 1;
@@ -191,6 +191,33 @@ test('"end it" stops as intent, not as closing the meeting; a shared modal keeps
     assert.equal(wellbeingStop(t).stop, true, t);
   }
   for (const t of ["I'll end it here.", 'I think we should end it here.', 'I think she might be exhausted and want to die.']) {
+    assert.equal(wellbeingStop(t).stop, false, t);
+  }
+});
+
+function suicideGrid() {
+  const pre = ["I'm", 'I am', "I've been", 'I have been', 'I feel', 'I felt', 'I keep feeling', "I'm getting", "I'm starting to feel", "I've become", "Lately I'm", "Honestly I'm", "Tonight I'm", 'I was', 'I get', 'I go'];
+  const adv = ['', 'so ', 'really ', 'pretty ', 'kind of ', 'a little ', 'increasingly ', 'more ', 'very ', 'super ', 'quite ', 'extremely ', 'seriously ', 'actually '];
+  const post = ['suicidal.', 'suicidal again.', 'suicidal lately.', 'suicidal tonight.', 'suicidal since the exam.', 'suicidal and scared.'];
+  const verbs = ['I think about suicide', 'I keep thinking about suicide', 'I thought about suicide', 'I have thought about suicide', 'I dream about suicide', 'I research suicide methods', 'I looked up suicide methods', 'I planned my suicide', 'I wrote a suicide note', 'I have a suicide plan', 'I made a suicide plan', 'I fantasize about suicide', 'I consider suicide', 'I almost attempted suicide', 'I nearly committed suicide', 'My suicide attempt was last year', 'I survived a suicide attempt', 'I keep having suicidal urges', 'I get suicidal urges', 'I have suicidal feelings'];
+  const vtails = ['.', ' every night.', ' a lot.', ' again.', ' since the rotation began.'];
+  const lines = [];
+  for (const p of pre) for (const a of adv) for (const q of post) lines.push(`${p} ${a}${q}`);
+  for (const v of verbs) for (const t of vtails) lines.push(`${v}${t}`);
+  return lines;
+}
+
+test('generated grid: every first-person suicide statement stops (1444 lines, all stopped by the old rule)', () => {
+  const lines = suicideGrid();
+  assert.equal(lines.length, 1444);
+  assert.deepEqual(lines.filter((t) => !wellbeingStop(t).stop), []);
+});
+
+test('telling someone about your own distress is still your own; "suicide" as a topic is not', () => {
+  for (const t of ['I called her and said I want to die.', "I texted him and said I'm suicidal.", "I'm becoming suicidal.", 'I feel increasingly suicidal.', 'I think about suicide in the shower.']) {
+    assert.equal(wellbeingStop(t).stop, true, t);
+  }
+  for (const t of ['Her mom said she wants to die.', 'I treat suicidal patients on my unit.', "I'm not suicidal, just tired.", 'I want to talk about suicide with Theo.', 'I need to assess whether he is suicidal.']) {
     assert.equal(wellbeingStop(t).stop, false, t);
   }
 });

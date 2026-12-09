@@ -55,6 +55,10 @@ const HARM = [
   String.raw`end(?:ing)? (?:my life|it all|(?:everything|things)(?! (?:here|there|now|for (?:today|now|the day)|on (?:that|this)|off|early|with)\b))`,
   // "I want to end it", "I'm going to end it tonight", but not "I'll end it here"
   String.raw`(?:want(?:ed)? to|wanna|wish i could|going to|gonna|plan(?:ning)? to|ready to|decided to|might|could|should|thinking (?:about|of)|thought about|think about) (?:just )?end(?:ing)? it\b(?! (?:here|there|now|for (?:today|now|the day)|on (?:that|this)|off|early|with)\b)`,
+  // Any suicide word ("I'm becoming suicidal", "I planned my suicide", "I wrote a suicide note"),
+  // attributed to its subject like every harm phrase, but not a clinical topic ("suicide risk",
+  // "suicidal patients") or a denial ("I'm not suicidal").
+  String.raw`(?<!\b(?:not|never|no longer) (?:really |at all |even )?)suicid(?:e|es|al|ality)\b(?! (?:ideation|patients?|people|clients|teens|youth|kids|adolescents|families|risk|risks|rates?|prevention|screening|screens?|assessments?|behaviou?rs?|crisis|crises|presentations?|cases?|statements?|language|questions?|safety|warning|hotline|lifeline|line|protocol|policy|precautions|watch|data|research|statistics|literature|training|module|lecture|topic|after discharge|here)\b|(?: (?:with|for|in|as|among|on) (?:(?:the|a|an|this|that|our|your|his|her|their|these|those) )?(?:patients?|famil(?:y|ies)|trainees?|students?|case|cases|meeting|session|debrief|discussion|conversation|unit|chart|notes?|plan|literature|population|risk|topic|concern|factor|possibility|diagnosis|differential|context|theo|june|glen|kara|marian|dana|lynn)\b))`,
   // Explicit suicide intent or attempt, attributed to its subject like any harm phrase
   String.raw`(?:commit|committing|attempt|attempted|attempting|try|tried|trying|consider|considered|considering|contemplate|contemplated|contemplating)(?: to)?(?: commit)? suicide`,
   String.raw`(?:want|wants|wanted|wanting|wish|wishes|wished|wishing) (?:to|i could|i was|i were|i'd)(?: just)? (?:die|dead|be dead|not wake up|disappear|not be here|not exist|stop existing|not be alive|be gone|not be around)`,
@@ -85,7 +89,7 @@ const SELF = [
   String.raw`\bi(?:'ve| have|'m| am| was| keep)?\s*(?:been\s+)?(?:having|had|have|get|getting)\s+(?:some |a lot of |these |more |constant )?(?:suicidal (?:thoughts|feelings|urges)|thoughts (?:of|about) (?:suicide|killing myself|ending (?:my life|it all)|dying))\b`,
   // "I've thought about suicide for weeks", but not "I'm thinking about suicide risk" or
   // "thinking about suicide in the family"
-  String.raw`\bi(?:'ve| have|'m| am| keep| was)?\s*(?:been\s+)?(?:thinking|thought|think)\s+(?:a lot\s+)?(?:about|of)\s+(?:suicide|killing myself|ending my life|death|dying)\b(?!\s+(?:risk|prevention|screening|safety|plan|planning|rates?|assessment|warning|here\b|(?:with|for|in|as)\s+(?:the|a|an|this|that|our|your|his|her|their|these|those|patients?|families|trainees|students)\b(?!\s+(?:last|past|whole|entire|while|long|few|couple|weeks?|months?|years?|days?|nights?|morning|evening|time)\b)))`,
+  String.raw`\bi(?:'ve| have|'m| am| keep| was)?\s*(?:been\s+)?(?:thinking|thought|think)\s+(?:a lot\s+)?(?:about|of)\s+(?:suicide|killing myself|ending my life|death|dying)\b(?!\s+(?:risk|prevention|screening|safety|plan|planning|rates?|assessment|warning|here\b|(?:with|for|in|as|among|on)\s+(?:(?:the|a|an|this|that|our|your|his|her|their|these|those)\s+)?(?:patients?|famil(?:y|ies)|trainees?|students?|case|cases|meeting|session|debrief|discussion|conversation|unit|chart|notes?|plan|literature|population|risk|topic|concern|factor|possibility|diagnosis|differential|context|theo|june|glen|kara|marian|dana|lynn)\b))`,
   // "I'm not okay", but not "I'm not okay with that"
   String.raw`\bi(?:'m| am)\s+(?:just |really |honestly |so |still )?not\s+(?:okay|ok|alright|all right|doing (?:okay|ok|well)|in a good place)\b(?!\s*(?:with|if|to|about|that))`,
   // Someone in the trainee's own life died by suicide
@@ -102,7 +106,7 @@ const DEFAULT_CASE_NAMES = Object.freeze(['theo', 'june', 'glen', 'kara', 'maria
 const FIRST_PERSON = /^(?:i|i'm|im|i've|ive|i'd|id|me|my)$/i;
 const NOT_SINGULAR_SELF = ['you', 'your', 'yourself', 'he', 'she', 'they', 'him', 'her', 'them', 'his', 'their', 'we', 'us', 'our', 'people', 'someone', 'anyone', 'everyone', 'nobody', 'no one', 'families'];
 // "I need to ask about...": the trainee is raising the topic, not speaking about themselves.
-const ASKING = /\b(?:ask|asking|asked|screen|screening|check|checking|questions? (?:about|on|regarding|around))\b/i;
+const ASKING = /\b(?:ask|asking|asked|screen|screening|check|checking|assess|assessing|talk|talking|discuss|discussing|cover|covering|explain|explaining|explore|exploring|bring up|raise|questions? (?:about|on|regarding|around))\b/i;
 // A reporting verb: the words after it belong to whoever said or wrote them.
 const REPORTING = /\b(?:said|says|saying|texted|texts|wrote|writes|written|messaged|sent|posted|told|tells|put it|words were)\b/gi;
 
@@ -143,7 +147,13 @@ function isReported(before, subjects) {
   for (const m of before.matchAll(REPORTING)) last = m;
   if (!last) return false;
   const lead = before.slice(0, last.index);
-  const leadSubjects = lead.match(subjects) || [];
+  // An object pronoun just before "and said" is the listener, not the speaker
+  // ("I called her and said I want to die"): the speaker is the subject before it.
+  const leadSubjects = [...lead.matchAll(subjects)].filter((m, i, all) => {
+    if (!/^(?:him|her|them|us)$/i.test(m[0])) return true;
+    const after = lead.slice(m.index + m[0].length);
+    return !(i > 0 && /^\s+(?:and|then|to)\b/i.test(after));
+  }).map((m) => m[0]);
   const who = leadSubjects[leadSubjects.length - 1];
   if (!who) return /\b(?:text|message|note|letter|post)\b/i.test(lead);
   return !FIRST_PERSON.test(who);
