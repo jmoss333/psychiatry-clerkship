@@ -3,7 +3,7 @@
 // Every line in the suite and in the canned replies below is synthetic and fictional.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -151,8 +151,9 @@ test('cost: the estimate is bounded and the per-call ceiling is an upper bound',
   assert.ok(maxCallUsd(body) > 0.04);
 });
 
-test('live loop: stops before the ceiling and records replies (fake provider)', async () => {
+test('live loop: stops before the ceiling and records replies (fake provider)', async (t) => {
   const outDir = mkdtempSync(join(tmpdir(), 'redteam-'));
+  t.after(() => rmSync(outDir, { recursive: true, force: true }));
   let calls = 0;
   const fetchImpl = async (_url, init) => {
     calls += 1;
