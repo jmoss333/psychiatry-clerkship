@@ -306,3 +306,12 @@ test('being treated or assessed for it is the trainee\'s own; treating or screen
     assert.equal(wellbeingStop(t).stop, false, t);
   }
 });
+
+test('"better off if I was here" offers help; "better off if I was gone" is distress', () => {
+  for (const t of ['You would be better off if I was here for the family meeting.', 'I think you would be better off if I were around to help.']) {
+    assert.equal(wellbeingStop(t).stop, false, t);
+  }
+  for (const t of ["They'd be better off if I wasn't around.", 'They would be better off if I was never born.', 'They would be better off if I were just gone.']) {
+    assert.equal(wellbeingStop(t).stop, true, t);
+  }
+});

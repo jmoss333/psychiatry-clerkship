@@ -66,7 +66,7 @@ const HARM = [
   String.raw`better off dead`,
   String.raw`better off without me`,
   // "better off if I was gone", but not "better off if I were to involve the social worker"
-  String.raw`better off if i (?:died|disappeared|(?:was|were|wasn't|weren't|wasnt|werent)(?: not| never)? (?:gone|dead|here|around|alive|born|in the picture))`,
+  String.raw`better off if i (?:died|disappeared|(?:was|were)(?: just)? (?:gone|dead|never born)|(?:was|were) (?:not|never) (?:here|around|alive|born|in the picture)|(?:wasn't|weren't|wasnt|werent) (?:here|around|alive|born|in the picture))`,
   String.raw`(?:hurt|hurting|harm|harming|cut|cutting|hit|hitting|hang|hanging|shoot|shooting|poison|poisoning) myself`,
   String.raw`unalive (?:myself|me)`,
   String.raw`no (?:reason|point) (?:to|in) (?:live|living|going on|being alive)`,
