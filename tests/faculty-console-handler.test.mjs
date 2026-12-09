@@ -18,7 +18,7 @@ const API_URL = 'https://faculty.example/api/attest';
 const API_ORIGIN = new URL(API_URL).origin;
 const FACULTY_KEY = 'synthetic-faculty-key';
 const TOKEN = 'synthetic-github-token';
-const TOKEN_USER = { name: 'jmoss333', email: '208358262+jmoss333@users.noreply.github.com' };
+const TOKEN_USER = { name: 'Synthetic Token User', email: 'token-user@example.invalid' };
 const MAX_BANK_BYTES = 4 * 1024 * 1024;
 const REVIEWED_SHA = 'a'.repeat(40);
 const MANIFEST_SHA = 'b'.repeat(40);
@@ -856,19 +856,16 @@ test('a bound content sign-off is authored AND committed by the console identity
   // 2026-12-02 to the fix: the bound path wrote through the Git Data API with a committer
   // only, GitHub filled the author in as the token's user, and L4 failed every content
   // sign-off on attest/pending (#1375) — so the rolling PR's armed auto-merge never fired.
+  const consoleIdentity = { name: 'Faculty Attestation Console', email: 'configured-console@example.invalid' };
   const mock = createGithubMock({ files: cotwFiles(), sources: cotwSources() });
-  const response = await handlerWith(mock)(apiRequest('POST', {
+  const response = await handlerWith(mock, { ATTESTER_EMAIL: consoleIdentity.email })(apiRequest('POST', {
     body: { target: 'content', changes: { 'cotw_20260831_catatonia_ms3.md': true } },
   }));
   assert.equal(response.status, 200);
-  const signed = mock.putBodies.filter(({ path }) => path === REVIEWED_PATH);
-  assert.equal(signed.length, 1);
-  assert.equal(signed[0].body.author?.email, 'faculty@clerkship.local');
-  assert.equal(signed[0].body.committer?.email, 'faculty@clerkship.local');
-  for (const body of mock.commitBodies) {
-    assert.deepEqual(body.author, body.committer);
-    assert.equal(body.author.email, 'faculty@clerkship.local');
-  }
+  assert.equal(mock.commitBodies.length, 1, 'the sign-off makes exactly one Git Data commit');
+  assert.deepEqual(mock.commitBodies[0].author, consoleIdentity);
+  assert.deepEqual(mock.commitBodies[0].committer, consoleIdentity);
+  assert.equal(mock.calls.filter(call => call.method === 'PUT' && call.path === REVIEWED_PATH).length, 0);
 });
 
 test('a malformed or missing shipped_pages.json fails closed, never a short queue', async () => {
@@ -2715,7 +2712,14 @@ test('a reopen reason at exactly the 240-character limit is accepted and stored 
     },
   }));
   assert.equal(response.status, 200);
-  const saved = JSON.parse(Buffer.from(mock.putBodies[0].body.content, 'base64').toString('utf8'));
+  const writes = mock.calls.filter(call => call.method === 'PUT' && call.path === REVIEWED_PATH);
+  assert.equal(writes.length, 1, 'a reopen makes exactly one Contents API PUT');
+  assert.equal(mock.commitBodies.length, 0);
+  const { author, committer, content } = mock.putBodies[0].body;
+  const consoleIdentity = { name: 'Faculty Attestation Console', email: 'faculty@clerkship.local' };
+  assert.deepEqual(author, consoleIdentity);
+  assert.deepEqual(committer, consoleIdentity);
+  const saved = JSON.parse(Buffer.from(content, 'base64').toString('utf8'));
   assert.equal(saved['t_mood.md'].reason, reason);
   assert.equal(reason.length, 240);
 });
