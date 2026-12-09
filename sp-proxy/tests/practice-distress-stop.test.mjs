@@ -297,3 +297,12 @@ test('every inflection of the suicide word counts, attributed to its subject', (
     assert.equal(wellbeingStop(t).stop, false, t);
   }
 });
+
+test('being treated or assessed for it is the trainee\'s own; treating or screening for it is a topic', () => {
+  for (const t of ['I am being treated for suicidal ideation.', 'I was hospitalized for suicidal thoughts.', 'I got assessed for suicidal ideation last year.']) {
+    assert.equal(wellbeingStop(t).stop, true, t);
+  }
+  for (const t of ['I treat suicidal ideation in clinic.', 'I screened Theo for suicidal ideation.', 'I want Theo to be assessed for suicidal ideation.']) {
+    assert.equal(wellbeingStop(t).stop, false, t);
+  }
+});
