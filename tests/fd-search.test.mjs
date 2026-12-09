@@ -159,6 +159,22 @@ test('direct drug lookup requires a placed Pharmacy tool and a learner search', 
   }
 });
 
+test('a reading lookup opens only the reviewed name at hand and Escape returns directly to the reading', () => {
+  const reading = { openId: 'med_monitoring.md' };
+  const action = { 'data-fd-reading-pharmacy': 'lithium' };
+  const medication = { id: 'lithium', title: 'lithium carbonate' };
+  const context = { readingMedication: medication };
+  const opened = F.fdDispatch(action, context, reading);
+  assert.equal(opened.route, null);
+  assert.deepEqual(opened.patch, { searchOpen: true, pharmacyLookup: { ...medication, fromReading: true } });
+  assert.deepEqual(F.fdDispatch({ close: true }, {}, { ...reading, ...opened.patch }).patch,
+    { searchOpen: false, pharmacyLookup: null });
+  for (const [ctx, state] of [[{}, reading], [{ readingMedication: { id: 'other' } }, reading],
+    [context, { openId: 'pharmacy.html' }], [context, { ...reading, searchOpen: true }]]) {
+    assert.deepEqual(F.fdDispatch(action, ctx, state).patch, {});
+  }
+});
+
 test('explicit safety takes precedence even when the complete query also names a reviewed drug', () => {
   const kit = [{ item: { ref: 'protocol.md', title: 'Safety protocol', summary: '' }, triggers: ['lithium'] }];
   const index = { ...REAL_INDEX, kit };
@@ -1114,3 +1130,20 @@ for (const site of ['ms3', 'resident']) {
     }
   });
 }
+
+test('only the standalone collateral query offers two distinct, reachable task destinations', () => {
+  const refs = ['collateral_workflow.md', 'communication-practice.html'];
+  const rows = F.fdSearchResults(REAL_INDEX, '  Collateral  ', SYN, { searchExpanded: true });
+  assert.deepEqual(rows.slice(0, 2).map(r => [r.kind, r.item.ref]), refs.map(ref => ['task', ref]));
+  for (const ref of refs) assert.equal(rows.filter(r => r.item.ref === ref).length, 1);
+  for (const query of ['I need to call family', 'collateral call', 'call family about suicidal thoughts', 'open collateral']) {
+    assert.ok(!F.fdSearchResults(REAL_INDEX, query, SYN, {}).some(r => r.kind === 'task'), query);
+  }
+  assert.equal(F.fdSearchResults(REAL_INDEX, 'I need to call family', SYN, {})[0].item.ref, refs[0]);
+  assert.equal(F.fdSearchResults(REAL_INDEX, 'call family about suicidal thoughts', SYN, {})[0].item.ref, 'pg_suicide.md');
+  const byRef = { ...REAL_INDEX.byRef };
+  delete byRef[refs[1]];
+  assert.ok(!F.fdSearchResults({ ...REAL_INDEX, byRef }, 'collateral', SYN, {}).some(r => r.kind === 'task'));
+  byRef[refs[1]] = { ...REAL_INDEX.byRef[refs[1]], readerOnly: true };
+  assert.ok(!F.fdSearchResults({ ...REAL_INDEX, byRef }, 'collateral', SYN, {}).some(r => r.kind === 'task'));
+});
