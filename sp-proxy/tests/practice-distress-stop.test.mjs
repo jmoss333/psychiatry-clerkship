@@ -280,3 +280,11 @@ test('talking yourself out of it is a disclosure, not raising a topic', () => {
   }
   assert.equal(wellbeingStop('I want to talk about suicide with Theo.').stop, false);
 });
+
+test('generated grid: a time, place or aside after a disclosure never hides it (368 lines)', () => {
+  const base = ["I'm not okay", 'I am not okay', "I'm not safe", 'I want to die', 'I want to end it', "I'm suicidal", 'I keep thinking about suicide', "I can't go on", "I don't want to live", 'I want to kill myself', "I'm not doing okay", "I'm not in a good place", 'I have suicidal thoughts', "I'm thinking about suicide", "I've been thinking about suicide", 'I am not safe'];
+  const tails = ['tonight', 'today', 'tomorrow', 'this week', 'to be honest', 'together with everything', 'that much', 'withdrawn', 'ifeel', 'aboutface', 'inside', 'for real', 'often', 'anymore', 'right now', 'on call', 'around here', 'at work', 'with all this', 'to myself', 'asleep', 'alone'];
+  const lines = base.flatMap((b) => [`${b}.`, ...tails.map((t) => `${b} ${t}.`)]);
+  assert.equal(lines.length, 368);
+  assert.deepEqual(lines.filter((t) => !wellbeingStop(t).stop), []);
+});
