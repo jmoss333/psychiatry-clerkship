@@ -16,8 +16,10 @@ import {
   buildDeepLink,
   buildExternalReviewUrl,
   buildPreviewRequest,
+  deriveAttestationEligibility,
   normalizeReviewItems,
   parseDeepLink,
+  readyContentPreview,
   twinOf,
 } from './review-model.mjs';
 
@@ -124,6 +126,34 @@ test('a resident twin previews against the resident site, everything else agains
   const url = new URL(request(byKey('page:cotw_20260831_catatonia_res.md')).url);
   assert.deepEqual([...url.searchParams.keys()], ['page', 'reviewKey', 'reviewToken']);
   assert.equal(url.searchParams.get('page'), 'cotw_20260831_catatonia_res.md');
+});
+
+test('a content signature uses only a ready preview on a known immutable deployment', () => {
+  const items = itemsFrom(SAMPLE);
+  const item = items.find(row => row.key === 'page:cotw_20260831_catatonia_res.md');
+  const deployId = 'a'.repeat(24);
+  const revision = 'b'.repeat(40);
+  const url = `https://${deployId}--mmc-psychiatry-residents-sanford.netlify.app`;
+  const request = buildPreviewRequest({
+    studentBase: MS3_BASE, residentBase: RES_BASE, item, reviewToken: TOKEN,
+    contentPreviewSites: { res: { site: 'res', deployId, revision, url } },
+  });
+  assert.equal(request.origin, url);
+  assert.equal(readyContentPreview(item, { request, status: 'loading' }), null);
+  assert.equal(readyContentPreview({ key: 'page:other.md' }, { request, status: 'ready' }), null);
+  assert.deepEqual(readyContentPreview(item, { request, status: 'ready' }), { site: 'res', deployId, revision });
+
+  const browsing = buildPreviewRequest({
+    studentBase: MS3_BASE, residentBase: RES_BASE, item, reviewToken: TOKEN,
+    contentPreviewSites: { res: { site: 'res', deployId, revision, url: 'https://example.test/' } },
+  });
+  assert.equal(browsing.origin, new URL(RES_BASE).origin);
+  assert.equal(readyContentPreview(item, { request: browsing, status: 'ready' }), null);
+  const decision = deriveAttestationEligibility({
+    item: { type: 'page', savedStatus: 'unreviewed' }, contentPreviewVerified: false,
+    previewStatus: 'ready', completeItemReviewed: true, contentChecks: { accuracy: true, interactions: true },
+  });
+  assert.deepEqual(decision, { eligible: false, blockers: ['review.immutable_content_preview_required'] });
 });
 
 /* ------------------------------------------------------------------ deep links --- */

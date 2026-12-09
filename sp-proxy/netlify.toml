@@ -4,7 +4,7 @@
 #
 # BUILD ONLY WHEN THIS SITE'S OWN DIRECTORY CHANGES. `ignore` runs
 # netlify_ignore_scoped.sh, which exits 0 ("skip, no production deploy") only when the
-# context is production AND the diff between the last built commit and this one does not
+# context is production AND the diff between the published commit and this one does not
 # touch the path it is given. Deploy previews and branch deploys always build: they are
 # free and they are the PR gate. Anything unexpected -- missing refs, a path that has
 # moved, a non-git checkout -- exits non-zero and BUILDS.
@@ -27,7 +27,7 @@
 [build]
   publish = "."
   command = "npm ci --omit=dev"
-  ignore = 'bash ../13_Faculty_Resources/_automation/site_build/netlify_ignore_scoped.sh sp-proxy'
+  ignore = 'bash ../13_Faculty_Resources/_automation/site_build/netlify_ignore_scoped.sh --published-baseline sp-proxy'
 
 [build.environment]
   NODE_VERSION = "22"
@@ -64,5 +64,11 @@
 [[redirects]]
   from = "/api/sp/health-status"
   to = "/.netlify/functions/sp-health-status"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/practice/faculty"
+  to = "/.netlify/functions/practice-faculty"
   status = 200
   force = true
