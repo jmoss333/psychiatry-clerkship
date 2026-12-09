@@ -106,6 +106,32 @@ function newProvider(hooks) {
   return { provider, session };
 }
 
+test('the live browser advances the receipt together with the exact dialogue and sends it to evaluation', async () => {
+  const requests = [];
+  const openingReceipt = `1.1800000000000.${Buffer.alloc(32, 1).toString('base64url')}`;
+  const turnReceipt = `1.1800000000000.${Buffer.alloc(32, 2).toString('base64url')}`;
+  const state = { intents: [], flags: [], rapport: 0, unlocked: [] };
+  const reply = 'First line.\nSecond line.';
+  const hooks = loadHooks(async (_url, options) => {
+    const body = JSON.parse(options.body);
+    requests.push(body);
+    if (body.mode === 'open') return Response.json({ reply: 'Opening fixture.', state, ticket: null, transcriptReceipt: openingReceipt });
+    if (body.mode === 'evaluate') return Response.json({});
+    return Response.json({ reply, state, ticket: null, transcriptReceipt: turnReceipt });
+  });
+  const { provider, session } = newProvider(hooks);
+  const context = { encounterId: ENCOUNTER_ID };
+  await provider.open(session, context);
+  await provider.respond(session, 'Question fixture.', { ...context, turnId: 1 });
+  await provider.evaluate(session, { a: '', b: '', c: '' }, context);
+
+  assert.equal(requests[0].transcriptReceipt, undefined);
+  assert.equal(requests[1].transcriptReceipt, openingReceipt);
+  assert.deepEqual(requests[1].turns, []);
+  assert.equal(requests[2].transcriptReceipt, turnReceipt);
+  assert.deepEqual(requests[2].turns, [{ me: 'Question fixture.', pt: reply }]);
+});
+
 test('ProxyProvider preserves typed endpoint failures and never silently calls MockProvider', async () => {
   const failures = [
     [401, 'unauthorized', 'offline-only'],

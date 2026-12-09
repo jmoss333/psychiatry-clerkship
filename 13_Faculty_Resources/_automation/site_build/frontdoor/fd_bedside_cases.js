@@ -1,5 +1,6 @@
 /* The clinical text lives with its reading. Each mounted exercise keeps its choices in the DOM. */
 function fdMountBedsideCases(body) {
+  fdMountOcdDrawer(body);
   fdMountHomeDoseHistory(body);
   fdMountMorganExposure(body);
   fdMountFeverExams(body);
@@ -7,16 +8,27 @@ function fdMountBedsideCases(body) {
   fdMountNicoCall(body);
   fdMountLeeTimeline(body);
   fdMountNightSignout(body);
+  fdMountFamilyPause(body);
+  fdMountQuoteMedPass(body);
+  fdMountCeliaCall(body);
   fdMountCoachLine(body);
+  fdMountMarOverlap(body);
   fdMountBreakfastHistory(body);
   fdMountAlexTiming(body);
   fdMountEveningCalls(body);
   fdMountDinnerMap(body);
   fdMountTherapyChain(body);
   fdMountEctMemory(body);
+  fdMountDuartePosture(body);
   fdMountRaeReturnVisit(body);
+  fdMountImaniGrounding(body);
+  fdMountSupportiveCall(body);
   fdMountTreatmentRationale(body);
   fdMountFollowupStudy(body);
+  fdMountRobinTimeline(body);
+  fdMountFernTrial(body);
+  fdMountResidentDischargeMap(body);
+  fdMountBellInterview(body);
   fdMountLangCulture(body);
   fdMountCatieStop(body);
   fdMountDayroomChoices(body);
@@ -29,6 +41,8 @@ function fdMountBedsideCases(body) {
   fdMountReplyThread(body);
   fdMountNicoInterview(body);
   fdMountElenaVisit(body);
+  fdMountNellFamilyMeeting(body);
+  fdMountWhoseAgenda(body);
 }
 
 function fdMountGriefConsult(body) {
@@ -696,12 +710,188 @@ function fdMountPerinatalComparison(body) {
   }
 }
 
+function fdMountBellInterview(body) {
+  const card = body.querySelector('#bell-hearing');
+  if (!card || card.dataset.mounted) return;
+  card.dataset.mounted = 'true';
+  const find = key => card.querySelector('#bell-' + key);
+  const action = key => card.querySelector('[data-action="' + key + '"]');
+  const art = find('illustration');
+  const doorway = {
+    src: art.getAttribute('src'), alt: art.alt, position: find('position').textContent,
+    caption: find('caption').textContent, question: find('student-line').textContent,
+    reply: find('patient-line').textContent, draft: find('note-text').textContent
+  };
+  const noteLabel = find('note-label').textContent;
+  const initialPrompt = find('prompt').textContent;
+  let turn;
+  function field(key) {
+    return turn.content.querySelector('[data-field="' + key + '"]');
+  }
+
+  function interview(stage) {
+    turn = card.querySelector('template[data-bell-stage="' + stage + '"]');
+    const seated = stage === 'chair';
+    const canRevise = seated || stage === 'repeat';
+    const image = seated ? field('art') : null;
+    const src = image ? image.dataset.src : doorway.src;
+    if (art.getAttribute('src') !== src) art.setAttribute('src', src);
+    art.alt = image ? image.textContent : doorway.alt;
+    find('position').textContent = seated ? field('position').textContent : doorway.position;
+    find('caption').textContent = seated ? field('caption').textContent : doorway.caption;
+    find('student-line').textContent = stage === 'ask' ? field('question').textContent : doorway.question;
+    find('patient-line').textContent = turn ? field('reply').textContent : doorway.reply;
+    find('note-label').textContent = noteLabel;
+    find('note-text').textContent = doorway.draft;
+    find('note').classList.remove('bell-revised');
+    find('feedback').hidden = true;
+    find('feedback').textContent = '';
+    find('decision').hidden = false;
+    find('prompt').textContent = canRevise ? 'Revise the rounds note' : stage === 'ask' ? 'Try it her way' : initialPrompt;
+    for (const group of card.querySelectorAll('[data-bell-at]')) {
+      group.hidden = !group.dataset.bellAt.split(' ').includes(stage);
+    }
+    if (canRevise) {
+      const options = Array.from(turn.content.querySelectorAll('[data-field="supported"],[data-field="inference"]'));
+      card.querySelectorAll('[data-bell-option]').forEach((button, i) => {
+        button.dataset.action = options[i].dataset.field;
+        button.textContent = options[i].textContent;
+      });
+    }
+    action('seat').hidden = stage !== 'ask';
+    action('repair').hidden = stage !== 'repeat';
+    action('restart').hidden = stage === 'start';
+    if (seated) find('scene').focus();
+    else if (stage === 'start') find('title').focus();
+    else find('exchange').focus();
+  }
+
+  card.addEventListener('click', event => {
+    const button = event.target.closest('button[data-action]');
+    if (!button || !card.contains(button)) return;
+    switch (button.dataset.action) {
+      case 'repeat': interview('repeat'); break;
+      case 'ask': case 'repair': interview('ask'); break;
+      case 'move': case 'seat': interview('chair'); break;
+      case 'restart': interview('start'); break;
+      case 'inference':
+        find('feedback').textContent = field('feedback').textContent;
+        find('feedback').hidden = false;
+        find('feedback').focus();
+        break;
+      case 'supported':
+        find('note-label').textContent = 'Revised rounds note';
+        find('note-text').textContent = field('note').textContent;
+        find('note').classList.add('bell-revised');
+        find('decision').hidden = true;
+        find('note').focus();
+        break;
+    }
+  });
+}
+
+function fdMountDayroomHandoff(room) {
+  const practice = room.querySelector('#vp-refusal-practice');
+  if (!practice) return;
+  const choices = practice.querySelectorAll('[data-vp-handoff-choice]');
+  const feedback = practice.querySelector('[data-vp-handoff-feedback]');
+  const worked = practice.querySelector('[data-vp-handoff-worked]');
+  const replay = practice.querySelector('[data-vp-handoff-replay]');
+  const status = practice.querySelector('[data-vp-audio-status]');
+  const replyAudio = () => room.querySelector('audio[data-ag-clip="AG-12"]');
+
+  function clearAnswer() {
+    const audio = replyAudio();
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+    replay.textContent = 'Replay Jules’s words';
+    status.textContent = '';
+    for (const choice of choices) choice.setAttribute('aria-pressed', 'false');
+    for (const answer of feedback.querySelectorAll('[data-vp-answer]')) answer.hidden = true;
+    feedback.hidden = true;
+    worked.hidden = true;
+  }
+
+  for (const choice of choices) choice.addEventListener('click', () => {
+    clearAnswer();
+    const selection = choice.dataset.vpHandoffChoice;
+    const answer = feedback.querySelector('[data-vp-answer="' + selection + '"]');
+    choice.setAttribute('aria-pressed', 'true');
+    answer.hidden = false;
+    worked.hidden = selection !== 'account';
+    feedback.hidden = false;
+    answer.querySelector('h4').focus();
+  });
+  practice.querySelector('[data-vp-handoff-reset]').addEventListener('click', () => {
+    clearAnswer();
+    choices[0].focus();
+  });
+
+  replay.addEventListener('click', async () => {
+    const audio = replyAudio();
+    if (!audio) return;
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+    try {
+      status.textContent = '';
+      audio.currentTime = 0;
+      await audio.play();
+    } catch (error) {
+      if (error.name !== 'AbortError') status.textContent = 'Audio is unavailable. Jules’s words are printed above.';
+    }
+  });
+  for (const type of ['play', 'pause', 'ended']) room.addEventListener(type, event => {
+    if (event.target === replyAudio()) {
+      replay.textContent = event.target.paused ? 'Replay Jules’s words' : 'Pause Jules’s reply';
+    }
+  }, true);
+  room.addEventListener('toggle', () => {
+    if (!feedback.hidden && practice.closest('details:not([open])')) clearAnswer();
+  }, true);
+}
+
 function fdMountDayroomChoices(body) {
   const room = body.querySelector('#vp-dayroom');
   if (!room || room.dataset.mounted) return;
   room.dataset.mounted = 'true';
+  fdMountDayroomHandoff(room);
   const choices = room.querySelectorAll('[data-vp-place]');
   const recheck = room.querySelector('#vp-recheck');
+  const recordings = room.querySelectorAll('template[data-ag-player]');
+  function syncRecordings() {
+    for (const template of recordings) {
+      const current = template.nextElementSibling;
+      const player = current?.matches('.vp-audio') ? current : null;
+      if (template.closest('[hidden], details:not([open])')) {
+        if (player) {
+          const audio = player.querySelector('audio');
+          audio.pause();
+          audio.removeAttribute('src');
+          audio.load();
+          player.remove();
+        }
+      } else if (!player) {
+        const fragment = template.content.cloneNode(true);
+        const audio = fragment.querySelector('audio');
+        audio.src = 'audio/jules-agitation/' + audio.dataset.agClip + '.mp3';
+        template.after(fragment);
+      }
+    }
+  }
+  new MutationObserver(syncRecordings).observe(room, {
+    subtree: true, attributes: true, attributeFilter: ['hidden', 'open']
+  });
+  syncRecordings();
+  room.addEventListener('play', event => {
+    if (!event.target.matches('audio[data-ag-clip]')) return;
+    for (const other of room.querySelectorAll('audio[data-ag-clip]')) {
+      if (other !== event.target && !other.paused) other.pause();
+    }
+  }, true);
   for (const choice of choices) choice.addEventListener('click', () => {
     if (choice.getAttribute('aria-pressed') === 'true') return;
     const selectedPanel = room.querySelector('#' + choice.getAttribute('aria-controls'));
@@ -728,12 +918,31 @@ function fdMountCatatoniaFrames(body) {
   caseCard.dataset.mounted = 'true';
   const frames = Array.from(caseCard.querySelectorAll('[data-vp-frame]'));
   const compare = caseCard.querySelector('[data-vp-compare]');
-  for (const frame of frames) frame.addEventListener('toggle', () => {
-    const bothOpen = frames.every(item => item.open);
+  const hint = caseCard.querySelector('[data-vp-compare-hint]');
+  const frameGroup = frames[0]?.parentElement;
+  if (!frameGroup || frames.length !== 2 || !compare || !hint) return;
+
+  frameGroup.id = 'vp-catatonia-moments';
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'vp-frame-compare';
+  toggle.setAttribute('aria-controls', frameGroup.id);
+  frameGroup.before(toggle);
+
+  function syncFrames() {
+    const bothOpen = frames.every(frame => frame.open);
+    toggle.textContent = bothOpen ? 'Close both moments' : 'Compare both moments';
     compare.hidden = !bothOpen;
-    caseCard.querySelector('[data-vp-compare-hint]').hidden = bothOpen;
-    if (!bothOpen) compare.querySelector('details').open = false;
+    hint.hidden = bothOpen;
+    if (!bothOpen) for (const answer of compare.querySelectorAll('details')) answer.open = false;
+  }
+  toggle.addEventListener('click', () => {
+    const open = !frames.every(frame => frame.open);
+    for (const frame of frames) frame.open = open;
+    syncFrames();
   });
+  for (const frame of frames) frame.addEventListener('toggle', syncFrames);
+  syncFrames();
 }
 
 function fdBedsideFocus(control) {
@@ -741,6 +950,176 @@ function fdBedsideFocus(control) {
   if (section && !section.classList.contains('open')) section.querySelector('.sec-h button').click();
   control.focus({preventScroll: true});
   control.scrollIntoView({block: 'center'});
+}
+
+function fdMountOcdDrawer(body) {
+  const card = body.querySelector('[data-ocd-drawer]');
+  if (!card || card.dataset.mounted) return;
+  card.dataset.mounted = 'true';
+
+  const find = name => card.querySelector('#ocd-' + name);
+  const read = (source, key) => source.querySelector('[data-copy="' + key + '"]').textContent;
+  const common = find('copy').content;
+  const accounts = Array.from(card.querySelectorAll('template[data-account]'));
+  const replies = card.querySelectorAll('button[data-story]');
+  const questions = card.querySelectorAll('button[data-question]');
+  const radios = card.querySelectorAll('input[type="radio"]');
+  const drawer = find('drawer');
+  const earlyLabel = drawer.getAttribute('aria-label');
+  const earlyNote = find('scene-note').textContent;
+  const states = new Map();
+  let current;
+
+  function resetMaps() {
+    for (const account of accounts) {
+      states.set(account.dataset.account, { account, before: '', after: '', verified: false, question: '' });
+    }
+  }
+
+  function showMoment(later) {
+    drawer.setAttribute('aria-pressed', String(later));
+    drawer.setAttribute('aria-label', later ? 'Return to the 7:45 breakfast call' : earlyLabel);
+    find('scene-note').textContent = later ? read(common, 'later') : earlyNote;
+    if (later) find('interview').hidden = find('reset').hidden = false;
+  }
+
+  function clearFeedback() {
+    find('map-feedback').hidden = true;
+    find('map-feedback').textContent = '';
+  }
+
+  function followSource(state) {
+    return state.account.content.querySelector('[data-follow="' + state.question + '"]');
+  }
+
+  function renderFollow() {
+    const question = current && current.question;
+    const source = question && followSource(current);
+    find('next').hidden = !current || !current.verified;
+    find('exchange').hidden = find('other').hidden = !source;
+    for (const button of questions) button.setAttribute('aria-pressed', String(button.dataset.question === question));
+    for (const key of ['answer', 'reason', 'handoff']) find(key).textContent = source ? read(source, key) : '';
+    const finished = Array.from(states.values()).every(state => state.verified && state.question);
+    const comparison = find('comparison');
+    comparison.hidden = !finished;
+    if (!finished) comparison.open = false;
+    for (const [key, state] of states) {
+      find('echo-' + key).textContent = finished
+        ? read(common, 'echo-' + state.question) + ' ' + read(followSource(state), 'answer')
+        : '';
+    }
+  }
+
+  function alternate() {
+    return accounts.find(account => account !== current.account).dataset.account;
+  }
+
+  function selectAccount(key) {
+    current = states.get(key);
+    for (const button of replies) {
+      const active = button.dataset.story === key;
+      button.setAttribute('aria-pressed', String(active));
+      if (active) find('reply-label').textContent = button.textContent + ' · Patient';
+    }
+    find('quote').textContent = read(current.account.content, 'quote');
+    find('reply').hidden = find('work').hidden = false;
+    for (const input of radios) input.checked = current[input.name.slice(4)] === input.value;
+    find('other').textContent = read(common, 'other-' + alternate());
+    clearFeedback();
+    renderFollow();
+    fdBedsideFocus(find('quote'));
+  }
+
+  resetMaps();
+  drawer.addEventListener('click', () => showMoment(drawer.getAttribute('aria-pressed') !== 'true'));
+  for (const button of replies) button.addEventListener('click', () => selectAccount(button.dataset.story));
+  for (const input of radios) input.addEventListener('change', () => {
+    current[input.name.slice(4)] = input.value;
+    current.verified = false;
+    current.question = '';
+    clearFeedback();
+    renderFollow();
+  });
+  find('check').addEventListener('click', () => {
+    const { account, before, after } = current;
+    let message;
+    if (!before || !after) message = read(common, 'missing');
+    else if (before !== account.dataset.before) message = read(account.content, 'before-hint');
+    else if (after !== account.dataset.after) message = read(account.content, 'after-hint');
+    current.verified = !message;
+    find('map-feedback').textContent = message || read(common, 'matched');
+    find('map-feedback').hidden = false;
+    renderFollow();
+    if (current.verified) fdBedsideFocus(find('next-title'));
+  });
+  for (const button of questions) button.addEventListener('click', () => {
+    current.question = button.dataset.question;
+    renderFollow();
+    fdBedsideFocus(find('answer'));
+  });
+  find('other').addEventListener('click', () => selectAccount(alternate()));
+  find('reset').addEventListener('click', () => {
+    current = null;
+    resetMaps();
+    showMoment(false);
+    for (const button of replies) button.setAttribute('aria-pressed', 'false');
+    for (const input of radios) input.checked = false;
+    for (const key of ['interview','reply','work','reset']) find(key).hidden = true;
+    for (const key of ['quote','reply-label']) find(key).textContent = '';
+    clearFeedback();
+    renderFollow();
+    fdBedsideFocus(drawer);
+  });
+}
+
+function fdMountImaniGrounding(body) {
+  const bedside = body.querySelector('#imani-grounding');
+  const handoff = body.querySelector('#imani-handoff');
+  if (!bedside || !handoff || bedside.dataset.mounted) return;
+  bedside.dataset.mounted = 'true';
+
+  const choices = bedside.querySelectorAll('[data-preference]');
+  const reports = handoff.querySelectorAll('[data-report]');
+  const listen = bedside.querySelector('[data-listen]');
+  const listenLabel = listen.textContent;
+  const ready = handoff.querySelector('[data-ready]');
+  let branch;
+
+  function selectReport(selected) {
+    for (const report of reports) report.setAttribute('aria-pressed', String(report === selected));
+    const matches = selected && selected.dataset.report === branch.dataset.branch;
+    handoff.querySelector('[data-handoff]').hidden = !matches;
+    handoff.querySelector('[data-sample]').textContent = matches ? branch.content.querySelector('[data-report]').textContent : '';
+    const feedback = handoff.querySelector('[data-feedback]');
+    feedback.textContent = '';
+    if (selected) feedback.textContent = matches ? 'That matches Imani’s words.' : 'Read Imani’s last line again. What did Imani actually tell you?';
+  }
+
+  function showReply(heard) {
+    listen.setAttribute('aria-expanded', String(heard));
+    listen.textContent = heard ? 'Hide Imani’s response' : listenLabel;
+    bedside.querySelector('#imani-after').hidden = !heard;
+    bedside.querySelector('[data-after]').textContent = heard ? branch.content.querySelector('[data-reply]').textContent : '';
+    bedside.querySelector('[data-follow]').textContent = heard ? branch.content.querySelector('[data-follow]').textContent : '';
+    ready.hidden = !heard;
+    handoff.querySelector('[data-locked]').hidden = heard;
+    selectReport(null);
+  }
+
+  for (const choice of choices) choice.addEventListener('click', () => {
+    if (choice.getAttribute('aria-pressed') === 'true') return;
+    for (const option of choices) option.setAttribute('aria-pressed', String(option === choice));
+    branch = bedside.querySelector('template[data-branch="' + choice.dataset.preference + '"]');
+    bedside.querySelector('[data-line]').textContent = branch.content.querySelector('[data-line]').textContent;
+    bedside.querySelector('#imani-turn').hidden = false;
+    showReply(false);
+  });
+  listen.addEventListener('click', () => showReply(listen.getAttribute('aria-expanded') !== 'true'));
+  for (const report of reports) report.addEventListener('click', () => selectReport(report));
+  bedside.querySelector('[data-next]').addEventListener('click', () => fdBedsideFocus(reports[0]));
+  handoff.querySelector('[data-back]').addEventListener('click', () => {
+    fdBedsideFocus(bedside.querySelector('[data-preference][aria-pressed="true"]') || choices[0]);
+  });
 }
 
 function fdMountHomeDoseHistory(body) {
@@ -1465,6 +1844,193 @@ function fdMountElenaVisit(body) {
   });
 }
 
+
+function fdMountDuartePosture(body) {
+  const card = body.querySelector('#duarte-posture');
+  if (!card || card.dataset.mounted) return;
+  card.dataset.mounted = 'true';
+  const find = name => card.querySelector('#dp-' + name);
+  const postures = card.querySelectorAll('[data-posture]');
+  const questions = card.querySelectorAll('[data-question]');
+  const sets = card.querySelectorAll('[data-set]');
+  const handoffs = card.querySelectorAll('[data-handoff]');
+  const feedback = find('feedback');
+  const debrief = find('debrief');
+  const visited = new Set();
+
+  function select(buttons, chosen) {
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button === chosen));
+  }
+  function showPosture(button) {
+    const key = button.dataset.posture;
+    visited.add(key);
+    select(postures, button);
+    const panel = card.querySelector('template[data-moment="' + key + '"]');
+    find('moment').replaceChildren(panel.content.cloneNode(true));
+    find('progress').textContent = visited.size + ' of ' + postures.length + ' viewed';
+    find('instruction').hidden = visited.size === postures.length;
+    find('follow').hidden = visited.size !== postures.length;
+  }
+  function clearHandoff() {
+    select(handoffs, null);
+    feedback.hidden = true;
+    feedback.textContent = '';
+    debrief.open = false;
+    debrief.hidden = true;
+  }
+  function chooseQuestion(button) {
+    clearHandoff();
+    select(questions, button);
+    const key = button.dataset.question;
+    const reply = card.querySelector('template[data-reply="' + key + '"]');
+    find('answer').replaceChildren(reply.content.cloneNode(true));
+    find('answer').hidden = false;
+    for (const set of sets) set.hidden = set.dataset.set !== key;
+    find('handoffs').hidden = false;
+    find('med-ref').hidden = key !== 'medication';
+  }
+  function chooseHandoff(button) {
+    select(handoffs, button);
+    const key = button.dataset.handoff;
+    const set = button.closest('[data-set]');
+    feedback.textContent = set.querySelector('template[data-feedback="' + key + '"]').content.textContent;
+    feedback.hidden = false;
+    debrief.open = false;
+    debrief.hidden = key !== 'supported';
+    feedback.focus();
+  }
+  function reset() {
+    visited.clear();
+    select(questions, null);
+    clearHandoff();
+    find('answer').replaceChildren();
+    find('answer').hidden = true;
+    find('handoffs').hidden = true;
+    for (const set of sets) set.hidden = true;
+    showPosture(postures[0]);
+  }
+  for (const button of postures) button.addEventListener('click', () => showPosture(button));
+  for (const button of questions) button.addEventListener('click', () => chooseQuestion(button));
+  for (const button of handoffs) button.addEventListener('click', () => chooseHandoff(button));
+  card.querySelector('[data-reset]').addEventListener('click', () => {
+    reset();
+    postures[0].focus();
+  });
+  reset();
+}
+
+function fdMountWhoseAgenda(body) {
+  const card = body.querySelector('#whose-agenda');
+  if (!card || card.dataset.mounted) return;
+  card.dataset.mounted = 'true';
+
+  const find = selector => card.querySelector(selector);
+  const status = find('#wa-status');
+  const vote = find('#wa-vote'), afterVote = find('#wa-after-vote'), key = find('#wa-key');
+  const repair = find('#wa-repair'), rename = find('#wa-rename'), debrief = find('#wa-debrief');
+  const compare = find('#wa-compare'), next = find('#wa-next');
+  const lines = [...repair.querySelectorAll('li')];
+  const choices = card.querySelectorAll('[data-wa-choice]');
+  const named = {};
+  let shown = 1;
+
+  function reveal(section) {
+    section.hidden = false;
+    const heading = section.querySelector('h4');
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:'nearest'});
+  }
+
+  function say(text) { status.textContent = text; }
+
+  for (const group of card.querySelectorAll('[data-wa-person]')) {
+    const person = group.dataset.waPerson;
+    const words = group.querySelectorAll('[data-wa-word]');
+    const feedback = group.querySelector('[data-wa-feedback]');
+    for (const button of words) button.addEventListener('click', () => {
+      for (const other of words) other.setAttribute('aria-pressed', String(other === button));
+      if (button.hasAttribute('data-wa-thought')) {
+        delete named[person];
+        feedback.textContent = 'That’s a thought. What’s the feeling under it?';
+      } else {
+        named[person] = button.dataset.waWord;
+        feedback.textContent = 'You named it: ' + named[person] + '.';
+      }
+      say(feedback.textContent);
+      if (person === 'kai-after') {
+        compare.hidden = !named[person];
+        if (named[person]) {
+          compare.textContent = named.kai
+            ? 'In the first take you named Kai ' + named.kai + '. After the repair, you named Kai ' + named[person] + '.'
+            : 'In the first take you hadn’t settled on a feeling for Kai. After the repair, you named Kai ' + named[person] + '.';
+          say(compare.textContent);
+          if (debrief.hidden) reveal(debrief);
+        }
+      } else if (named.kai && named.ada && vote.hidden) {
+        reveal(vote);
+        say(feedback.textContent + ' Now choose what you would say next.');
+      }
+    });
+  }
+
+  for (const button of choices) button.addEventListener('click', () => {
+    for (const other of choices) other.setAttribute('aria-pressed', String(other === button));
+    for (const row of key.querySelectorAll('[data-wa-key]')) row.toggleAttribute('data-picked', row.dataset.waKey === button.dataset.waChoice);
+    afterVote.hidden = false;
+    say('You chose ' + button.dataset.waChoice.toUpperCase() + '. What do you think Kai does next?');
+  });
+
+  find('#wa-show-key').addEventListener('click', () => reveal(key));
+
+  function renderLines() {
+    lines.forEach((line, index) => { line.hidden = index >= shown; });
+    next.hidden = shown >= lines.length;
+  }
+
+  // A replay starts the repair over, so the second naming and the debrief that
+  // follow it close again until the learner reaches the end of the new replay.
+  function clearAfterRepair() {
+    delete named['kai-after'];
+    for (const button of rename.querySelectorAll('[aria-pressed]')) button.setAttribute('aria-pressed', 'false');
+    for (const feedback of rename.querySelectorAll('[data-wa-feedback]')) feedback.textContent = '';
+    for (const details of debrief.querySelectorAll('details')) details.open = false;
+    rename.hidden = debrief.hidden = compare.hidden = true;
+    compare.textContent = '';
+  }
+
+  find('#wa-replay').addEventListener('click', () => {
+    shown = 1;
+    clearAfterRepair();
+    renderLines();
+    if (repair.hidden) reveal(repair);
+    else repair.querySelector('h4').focus({preventScroll:true});
+  });
+
+  next.addEventListener('click', () => {
+    if (shown >= lines.length) return;
+    shown++;
+    renderLines();
+    const line = lines[shown - 1];
+    say(line.textContent.replace(/\s+/g, ' ').trim());
+    if (shown >= lines.length) reveal(rename);
+    else next.focus({preventScroll:true});
+  });
+
+  find('#wa-reset').addEventListener('click', () => {
+    for (const person of Object.keys(named)) delete named[person];
+    for (const button of card.querySelectorAll('[aria-pressed]')) button.setAttribute('aria-pressed', 'false');
+    for (const feedback of card.querySelectorAll('[data-wa-feedback]')) feedback.textContent = '';
+    for (const row of key.querySelectorAll('[data-wa-key]')) row.removeAttribute('data-picked');
+    for (const details of card.querySelectorAll('details')) details.open = false;
+    vote.hidden = afterVote.hidden = key.hidden = repair.hidden = rename.hidden = debrief.hidden = compare.hidden = true;
+    compare.textContent = '';
+    shown = 1;
+    renderLines();
+    say('');
+    fdBedsideFocus(card.querySelector('[data-wa-word]'));
+  });
+}
+
 function fdMountRaeReturnVisit(body) {
   const card = body.querySelector('#rae-visit');
   const handoff = body.querySelector('#rae-handoff');
@@ -1547,6 +2113,273 @@ function fdMountRaeReturnVisit(body) {
       : copy(morning, 'progress') + ' ' + nextStep;
     sample.textContent = '“' + report + '”';
   });
+}
+
+function fdMountRobinTimeline(body) {
+  const card = body.querySelector('#robin-timeline-case');
+  if (!card || card.dataset.mounted) return;
+  card.dataset.mounted = 'true';
+  const find = selector => card.querySelector(selector);
+  const part = id => find('#robin-' + id);
+  const questions = Array.from(card.querySelectorAll('[data-robin-ask]'));
+  const phases = Array.from(part('track').children);
+  const labels = phases.map(phase => phase.querySelector('strong').textContent);
+  const shared = find('[data-robin-shared]').content;
+  const heard = new Set();
+  let version = 'before';
+  let bank;
+  let lastQuestion;
+  let nextStep = '';
+
+  const text = (root, key) => root.querySelector('[data-text="' + key + '"]').textContent;
+  const source = key => bank.querySelector('[data-source="' + key + '"]');
+
+  function updateTimeline() {
+    const facts = phases.map(() => []);
+    for (const key of ['mood', 'baseline', 'timing', 'priority']) {
+      if (!heard.has(key)) continue;
+      for (const fact of source(key).querySelectorAll('[data-slot]')) {
+        facts[Number(fact.dataset.slot)].push(fact.textContent);
+      }
+    }
+    phases.forEach((phase, index) => {
+      const filled = facts[index].length > 0;
+      const descriptions = phase.querySelector('div');
+      descriptions.replaceChildren();
+      phase.classList.toggle('has-facts', filled);
+      for (const line of filled ? facts[index] : ['History still open']) {
+        const p = document.createElement('p');
+        p.textContent = line;
+        descriptions.appendChild(p);
+      }
+      phase.querySelector('strong').textContent = labels[index];
+    });
+    if (heard.has('timing')) {
+      phases[2].querySelector('strong').textContent = text(shared, 'firstDose');
+      phases[3].querySelector('strong').textContent = text(bank, 'afterTiming');
+    }
+    part('count').textContent = heard.size + ' of ' + questions.length + ' asked';
+    const ready = heard.has('baseline') && heard.has('timing');
+    part('hint').hidden = ready;
+    part('assessment').hidden = !ready;
+  }
+
+  function updateHandoff() {
+    const box = part('handoff');
+    box.hidden = !nextStep;
+    if (!nextStep) return;
+    const report = [text(shared, 'start')];
+    for (const key of heard) report.push(source(key).querySelector('[data-report]').textContent);
+    const reasoning = [text(bank, 'decision'), text(bank, 'uncertainty')];
+    if (!heard.has('mood')) reasoning.push(text(shared, 'openMood'));
+    if (!heard.has('priority')) reasoning.push(text(shared, 'openPriority'));
+    box.querySelector('[data-robin-report]').textContent = report.join(' ');
+    box.querySelector('[data-robin-assessment]').textContent = reasoning.join(' ');
+    box.querySelector('[data-robin-next]').textContent = text(shared, nextStep);
+  }
+
+  function updateDebrief() {
+    if (part('results').hidden) return;
+    for (const field of part('debrief').querySelectorAll('[data-robin-field]')) {
+      const key = field.dataset.robinField;
+      field.hidden = key === 'moodInterpretation' && !heard.has('mood');
+      field.textContent = key === 'line' && !heard.has('priority') ? text(shared, 'askPriority') : text(bank, key);
+    }
+    updateHandoff();
+  }
+
+  function clearPlan() {
+    nextStep = '';
+    part('plan-feedback').textContent = '';
+    part('handoff').hidden = true;
+    for (const p of part('handoff').querySelectorAll('[data-robin-report],[data-robin-assessment],[data-robin-next]')) p.textContent = '';
+  }
+
+  function clearAssessment() {
+    part('results').hidden = true;
+    part('reading-feedback').textContent = '';
+    part('plan').reset();
+    clearPlan();
+    for (const details of part('results').querySelectorAll('details[open]')) details.open = false;
+  }
+
+  function reset() {
+    bank = find('[data-robin-history="' + version + '"]').content;
+    lastQuestion = null;
+    heard.clear();
+    part('assessment').reset();
+    clearAssessment();
+    part('opening').hidden = false;
+    part('questions').hidden = part('reason').hidden = part('back').hidden = true;
+    part('interview').textContent = 'Ask permission';
+    for (const button of questions) {
+      button.setAttribute('aria-expanded', 'false');
+      button.querySelector('[data-robin-heard]').hidden = true;
+      const reply = part('reply-' + button.dataset.robinAsk);
+      reply.hidden = true;
+      reply.querySelector('blockquote').textContent = '';
+    }
+    updateTimeline();
+  }
+
+  part('begin').addEventListener('click', () => {
+    part('opening').hidden = true;
+    part('questions').hidden = part('reason').hidden = part('back').hidden = false;
+    part('interview').textContent = 'Ask Robin';
+    fdBedsideFocus(part('interview'));
+  });
+  for (const button of questions) button.addEventListener('click', () => {
+    const key = button.dataset.robinAsk;
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    for (const choice of questions) {
+      const active = open && choice === button;
+      choice.setAttribute('aria-expanded', String(active));
+      part('reply-' + choice.dataset.robinAsk).hidden = !active;
+    }
+    if (!open) return;
+    lastQuestion = button;
+    part('reply-' + key).querySelector('blockquote').textContent = source(key).querySelector('blockquote').textContent;
+    button.querySelector('[data-robin-heard]').hidden = false;
+    heard.add(key);
+    updateTimeline();
+    updateDebrief();
+  });
+  for (const jump of card.querySelectorAll('[data-robin-jump]')) {
+    jump.addEventListener('click', () => fdBedsideFocus(part('timeline')));
+  }
+  part('back').addEventListener('click', () => fdBedsideFocus(lastQuestion || questions[0]));
+  part('assessment').addEventListener('change', clearAssessment);
+  part('assessment').addEventListener('submit', event => {
+    event.preventDefault();
+    const choice = part('assessment').querySelector('input:checked');
+    if (!choice || choice.value !== version) {
+      part('reading-feedback').textContent = choice ? 'Read Robin’s baseline and timing answers together. What was already true on the day of the first dose?' : 'Choose the account you would present on rounds.';
+      return;
+    }
+    part('reading-feedback').textContent = '';
+    part('results').hidden = false;
+    updateDebrief();
+    fdBedsideFocus(part('debrief'));
+  });
+  part('plan').addEventListener('change', clearPlan);
+  part('plan').addEventListener('submit', event => {
+    event.preventDefault();
+    const choice = part('plan').querySelector('input:checked');
+    if (!choice) {
+      part('plan-feedback').textContent = 'Choose the next step you want the team to take.';
+      return;
+    }
+    part('plan-feedback').textContent = '';
+    nextStep = choice.value;
+    updateHandoff();
+    fdBedsideFocus(part('handoff'));
+  });
+  part('replay').addEventListener('click', () => {
+    version = version === 'before' ? 'after' : 'before';
+    reset();
+    fdBedsideFocus(part('title'));
+  });
+  reset();
+}
+
+function fdMountSupportiveCall(body) {
+  const card = body.querySelector('#supportive-call');
+  if (!card || card.dataset.mounted) return;
+  card.dataset.mounted = 'true';
+  const field = name => card.querySelector('#sc-' + name);
+  const buttons = action => card.querySelectorAll('[data-sc-' + action + ']');
+  const player = card.querySelector('[data-sc-reply-player]');
+  const message = name => field('messages').content.querySelector('[data-' + name + ']').textContent;
+  let visit;
+
+  function select(action, selected) {
+    for (const button of buttons(action)) button.setAttribute('aria-pressed', String(button === selected));
+  }
+
+  function clearPlayer() {
+    const audio = player.querySelector('audio');
+    if (audio) {
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      audio.remove();
+    }
+    player.hidden = true;
+  }
+
+  function clearHandoff() {
+    select('report', null);
+    field('report-feedback').textContent = '';
+    field('debrief').hidden = true;
+    field('detail').textContent = '';
+  }
+
+  function resetQuestion() {
+    for (const audio of card.querySelectorAll('audio')) audio.pause();
+    clearPlayer();
+    clearHandoff();
+    select('place', null);
+    for (const button of buttons('place')) button.disabled = true;
+    field('handoff').hidden = field('heard').hidden = field('map-open').hidden = true;
+    field('map-locked').hidden = false;
+    for (const name of ['preference', 'ask-feedback', 'position-feedback']) field(name).textContent = '';
+  }
+
+  function start(button) {
+    resetQuestion();
+    visit = card.querySelector('template[data-sc-visit="' + button.dataset.scVersion + '"]');
+    select('version', button);
+    select('ask', null);
+  }
+
+  for (const button of buttons('version')) button.addEventListener('click', () => {
+    start(button);
+    field('ask').focus();
+  });
+  for (const button of buttons('ask')) button.addEventListener('click', () => {
+    resetQuestion();
+    select('ask', button);
+    const question = button.dataset.scAsk;
+    if (question !== 'offer') {
+      field('ask-feedback').textContent = message(question);
+      return;
+    }
+    field('preference').textContent = visit.content.querySelector('[data-quote]').textContent;
+    const audio = document.createElement('audio');
+    audio.controls = true;
+    audio.preload = 'none';
+    audio.setAttribute('aria-label', 'Hear his preference for Visit ' + visit.dataset.scVisit.toUpperCase());
+    audio.setAttribute('aria-describedby', 'sc-preference');
+    audio.src = visit.dataset.recording;
+    player.append(audio);
+    player.hidden = field('heard').hidden = field('map-open').hidden = false;
+    field('map-locked').hidden = true;
+    for (const place of buttons('place')) place.disabled = false;
+    field('preference').focus();
+  });
+  for (const button of buttons('place')) button.addEventListener('click', () => {
+    clearPlayer();
+    clearHandoff();
+    select('place', button);
+    const matched = button.dataset.scPlace === visit.dataset.place;
+    field('handoff').hidden = !matched;
+    field('position-feedback').textContent = matched ? '' : visit.content.querySelector('[data-hint]').textContent;
+    if (matched) field('report-title').focus();
+  });
+  for (const button of buttons('report')) button.addEventListener('click', () => {
+    select('report', button);
+    const answer = button.dataset.scReport;
+    const matched = answer === visit.dataset.report;
+    field('report-feedback').textContent = matched ? '' : message(answer === 'completed' ? 'completed' : 'mismatch');
+    field('detail').textContent = matched ? visit.content.querySelector('[data-detail]').textContent : '';
+    field('debrief').hidden = !matched;
+    if (matched) field('debrief').querySelector('h4').focus();
+  });
+  card.addEventListener('play', event => {
+    for (const audio of card.querySelectorAll('audio')) if (audio !== event.target) audio.pause();
+  }, true);
+  field('other').addEventListener('click', () => card.querySelector('[data-sc-version][aria-pressed="false"]').click());
+  start(card.querySelector('[data-sc-version="a"]'));
 }
 
 function fdMountTreatmentRationale(body) {
@@ -1650,6 +2483,199 @@ function fdMountTreatmentRationale(body) {
   }
   find('[data-qt-other]').addEventListener('click', () => restart(1 - historyIndex));
   find('[data-qt-reset]').addEventListener('click', () => restart(0));
+}
+
+function fdMountFernTrial(body) {
+  const card = body.querySelector('#fern-trial');
+  if (!card || card.dataset.mounted) return;
+  card.dataset.mounted = 'true';
+
+  const part = id => card.querySelector('#ft-' + id);
+  const courseTemplates = [...card.querySelectorAll('template[data-course]')];
+  const courses = Object.fromEntries(courseTemplates.map(t => [t.dataset.course, t]));
+  const key = card.querySelector('template[data-feedback-key]').content;
+  const medButtons = [...card.querySelectorAll('button[data-med]')];
+  const endButtons = [...card.querySelectorAll('button[data-end]')];
+  const lines = [...card.querySelectorAll('button[data-line]')];
+  const sources = [['note', 'read'], ['words', 'ask']];
+  let active, visits, handoff;
+
+  function selected(buttons, field, choice) {
+    for (const btn of buttons) btn.setAttribute('aria-pressed', String(btn.dataset[field] === choice));
+  }
+  function matched(med) {
+    return visits[med].mark === courses[med].dataset.target;
+  }
+  function otherMed() {
+    return active === 's' ? 'e' : 's';
+  }
+  function render() {
+    const visit = visits[active];
+    const content = courses[active].content;
+    const mark = visit.mark;
+    const total = Object.keys(courses).filter(matched).length;
+    selected(medButtons, 'med', active);
+    part('med-title').textContent = content.querySelector('[data-title]').textContent;
+    for (const [source, button] of sources) {
+      part(source).textContent = content.querySelector('[data-' + source + ']').textContent;
+      part(source).hidden = !visit.open.has(source);
+      part(button).setAttribute('aria-expanded', String(visit.open.has(source)));
+    }
+    for (const [i, bar] of [...part('actual').children].entries()) {
+      bar.classList.toggle('full', mark === 'eight' || (i === 0 && (mark === 'first' || mark === 'partial')));
+      bar.classList.toggle('partial', mark === 'partial' && i === 1);
+    }
+    part('track-state').textContent = mark
+      ? 'Your timeline · ' + key.querySelector('[data-span="' + mark + '"]').textContent
+      : 'Awaiting your reconstruction.';
+    part('rebuild').hidden = visit.seen.size !== sources.length;
+    selected(endButtons, 'end', mark);
+    part('coach').hidden = !mark;
+    part('coach').textContent = mark ? content.querySelector('[data-feedback="' + mark + '"]').textContent : '';
+    part('coach').dataset.fit = String(matched(active));
+    part('progress').textContent = total + ' of 2 timelines matched';
+    part('next').hidden = !matched(active) || total === 2;
+    part('next').textContent = 'Open ' + courses[otherMed()].content.querySelector('[data-title]').textContent.toLowerCase() + ' →';
+    part('handoff').hidden = total !== 2;
+    if (total !== 2) handoff = null;
+    selected(lines, 'line', handoff);
+    part('line-feedback').hidden = !handoff;
+    part('line-feedback').textContent = handoff ? key.querySelector('[data-handoff="' + handoff + '"]').textContent : '';
+    part('line-feedback').dataset.fit = String(handoff === 'one');
+    part('debrief').hidden = handoff !== 'one';
+    if (part('debrief').hidden) part('debrief').open = false;
+  }
+  function visit(med) {
+    active = med;
+    render();
+    part('med-title').focus();
+  }
+  function reset() {
+    active = 's';
+    visits = Object.fromEntries(Object.keys(courses).map(med => [med, { seen: new Set(), open: new Set(), mark: null }]));
+    handoff = null;
+    render();
+  }
+  for (const button of medButtons) button.addEventListener('click', () => visit(button.dataset.med));
+  for (const [source, button] of sources) part(button).addEventListener('click', () => {
+    const {open, seen} = visits[active];
+    if (open.has(source)) open.delete(source);
+    else open.add(source);
+    seen.add(source);
+    render();
+  });
+  for (const button of endButtons) button.addEventListener('click', () => {
+    visits[active].mark = button.dataset.end;
+    render();
+  });
+  part('next').addEventListener('click', () => visit(otherMed()));
+  for (const button of lines) button.addEventListener('click', () => {
+    handoff = button.dataset.line;
+    render();
+  });
+  part('reset').addEventListener('click', () => {
+    reset();
+    medButtons[0].focus();
+  });
+  reset();
+}
+
+function fdMountResidentDischargeMap(body) {
+  const card = body.querySelector('#overnight-discharge-map');
+  if (!card || card.dataset.mounted) return;
+  card.dataset.mounted = 'true';
+
+  const field = name => card.querySelector('#dm-' + name);
+  const tabs = Array.from(card.querySelectorAll('button[data-plan]'));
+  const sources = Array.from(card.querySelectorAll('button[data-node]'));
+  const options = field('lines');
+  const feedback = field('feedback');
+  const compare = field('compare');
+  const night = field('night');
+  const badge = field('night-status');
+  const initialNight = night.textContent;
+  const initialStatus = badge.textContent;
+  const visits = new Map();
+  let account;
+  let visit;
+
+  function render() {
+    const status = account.querySelector('[data-status]');
+    night.textContent = visit.heard.has('callback') ? account.querySelector('[data-result]').textContent
+      : visit.heard.has('patient') ? account.querySelector('[data-proposed]').textContent : initialNight;
+    badge.textContent = visit.heard.has('callback') ? status.textContent
+      : visit.heard.has('patient') ? badge.dataset.expectation : initialStatus;
+    badge.dataset.status = visit.heard.has('callback') ? status.dataset.status : 'pending';
+    for (const button of sources) {
+      const key = button.dataset.node;
+      const answer = account.querySelector('[data-reply="' + key + '"]');
+      const quote = field(key + '-quote');
+      button.textContent = answer.dataset.button;
+      button.setAttribute('aria-expanded', String(visit.open.has(key)));
+      button.disabled = key === 'callback' && !visit.heard.has('patient');
+      quote.hidden = !visit.open.has(key);
+      quote.querySelector('.stamp').textContent = answer.dataset.speaker;
+      quote.querySelector('blockquote').textContent = quote.hidden ? '' : answer.textContent;
+    }
+    field('question').hidden = !visit.heard.has('callback');
+    for (const option of options.children) {
+      option.setAttribute('aria-pressed', String(option.dataset.choice === visit.choice));
+    }
+    feedback.hidden = visit.choice === null;
+    feedback.textContent = feedback.hidden ? '' : account.querySelector('[data-coaching="' + visit.choice + '"]').textContent;
+    feedback.dataset.fit = String(visit.matched);
+    const count = Array.from(visits.values()).filter(item => item.matched).length;
+    field('progress').textContent = count + ' of ' + tabs.length + ' handoffs matched';
+    compare.hidden = count !== tabs.length;
+    if (compare.hidden) compare.open = false;
+  }
+
+  function enter(tab) {
+    const key = tab.dataset.plan;
+    if (!visits.has(key)) visits.set(key, { heard: new Set(), open: new Set(), choice: null, matched: false });
+    visit = visits.get(key);
+    account = card.querySelector('template[data-account="' + key + '"]').content;
+    field('map-title').textContent = account.querySelector('[data-title]').textContent;
+    for (const button of tabs) button.setAttribute('aria-pressed', String(button === tab));
+    options.replaceChildren(...account.querySelector('[data-handoffs]').cloneNode(true).children);
+    render();
+  }
+
+  function showIntake(open) {
+    field('day-source').setAttribute('aria-expanded', String(open));
+    field('day-quote').hidden = !open;
+  }
+
+  function reset() {
+    visits.clear();
+    showIntake(false);
+    enter(tabs[0]);
+  }
+
+  for (const tab of tabs) tab.addEventListener('click', () => {
+    enter(tab);
+    field('map-title').focus();
+  });
+  for (const button of sources) button.addEventListener('click', () => {
+    const key = button.dataset.node;
+    visit.heard.add(key);
+    if (visit.open.has(key)) visit.open.delete(key);
+    else visit.open.add(key);
+    render();
+  });
+  field('day-source').addEventListener('click', () => showIntake(field('day-quote').hidden));
+  options.addEventListener('click', event => {
+    const button = event.target.closest('button[data-choice]');
+    if (!button || !visit.heard.has('callback')) return;
+    visit.choice = button.dataset.choice;
+    visit.matched = button.hasAttribute('data-matched');
+    render();
+  });
+  field('reset').addEventListener('click', () => {
+    reset();
+    tabs[0].focus();
+  });
+  reset();
 }
 
 function fdMountLangCulture(body) {
@@ -2074,6 +3100,87 @@ function fdMountLeeTimeline(body) {
 }
 
 
+function fdMountFamilyPause(body) {
+  const card = body.querySelector('#family-pause');
+  if (!card || card.dataset.mounted) return;
+  card.dataset.mounted = 'true';
+
+  const find = selector => card.querySelector(selector);
+  const voices = Array.from(card.querySelectorAll('[data-fp-ask]'));
+  const frames = card.querySelectorAll('[data-fp-frame]');
+  const captions = card.querySelectorAll('[data-fp-caption]');
+  const stage = find('.fp-stage'), art = find('.fp-art');
+  const lines = card.querySelectorAll('[data-fp-line]');
+  const heard = new Set();
+  const hint = find('#fp-hint'), openingHint = hint.textContent;
+  const responses = find('#fp-lines'), response = find('#fp-response');
+  const dialogue = find('#fp-dialogue'), resident = find('#fp-resident');
+  const notes = find('#fp-notes'), feedback = find('#fp-feedback');
+
+  function markChoice(buttons, chosen) {
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button === chosen));
+  }
+
+  function showFrame(key) {
+    stage.dataset.frame = key;
+    for (const button of frames) button.setAttribute('aria-pressed', String(button.dataset.fpFrame === key));
+    for (const caption of captions) {
+      caption.hidden = caption.dataset.fpCaption !== key;
+      if (!caption.hidden) art.alt = caption.dataset.alt;
+    }
+  }
+  for (const button of frames) button.addEventListener('click', () => showFrame(button.dataset.fpFrame));
+
+  for (const button of voices) button.addEventListener('click', () => {
+    const answer = find('#' + button.getAttribute('aria-controls'));
+    answer.hidden = !answer.hidden;
+    button.setAttribute('aria-expanded', String(!answer.hidden));
+    if (!answer.hidden) {
+      heard.add(button);
+      showFrame('pause');
+    }
+    if (heard.size === voices.length && responses.hidden) {
+      responses.hidden = false;
+      hint.textContent = hint.dataset.readyText;
+    }
+  });
+
+  for (const button of lines) button.addEventListener('click', () => {
+    const branch = find('template[data-fp-branch="' + button.dataset.fpLine + '"]').content;
+    markChoice(lines, button);
+    dialogue.replaceChildren(branch.querySelector('[data-fp-reply]').cloneNode(true));
+    notes.replaceChildren(branch.querySelector('[data-fp-choices]').cloneNode(true));
+    feedback.hidden = true;
+    feedback.textContent = '';
+    response.hidden = resident.hidden = false;
+    fdBedsideFocus(response);
+  });
+
+  notes.addEventListener('click', event => {
+    const choice = event.target.closest('button');
+    if (!choice || !notes.contains(choice)) return;
+    markChoice(notes.querySelectorAll('button'), choice);
+    feedback.hidden = false;
+    feedback.textContent = choice.nextElementSibling.textContent;
+  });
+
+  find('[data-fp-reset]').addEventListener('click', () => {
+    heard.clear();
+    showFrame('first');
+    for (const button of voices) {
+      button.setAttribute('aria-expanded', 'false');
+      find('#' + button.getAttribute('aria-controls')).hidden = true;
+    }
+    markChoice(lines, null);
+    responses.hidden = response.hidden = resident.hidden = feedback.hidden = true;
+    dialogue.replaceChildren();
+    notes.replaceChildren();
+    feedback.textContent = '';
+    hint.textContent = openingHint;
+    fdBedsideFocus(voices[0]);
+  });
+}
+
 function fdMountNightSignout(body) {
   const card = body.querySelector('#night-signout');
   if (!card || card.dataset.mounted) return;
@@ -2162,6 +3269,170 @@ function fdMountNightSignout(body) {
   });
   find('#ns-edit').addEventListener('click', () => edit(false));
   find('#ns-reset').addEventListener('click', () => edit(true));
+}
+
+function fdMountMarOverlap(body) {
+  const card = body.querySelector('[data-mar-case]');
+  if (!card || card.dataset.mounted) return;
+  card.dataset.mounted = 'true';
+
+  const charts = Array.from(card.querySelectorAll('[data-chart]'));
+  const rows = Array.from(card.querySelectorAll('[data-source]'));
+  const opened = new Set();
+  const part = name => card.querySelector('[data-mar-' + name + ']');
+  const record = part('record');
+  const handoff = part('handoff');
+  const options = part('options');
+  const feedback = part('feedback');
+  const debrief = part('debrief');
+  const progress = part('progress');
+  let activeChart;
+  let chartText;
+
+  function setChart(key) {
+    activeChart = key;
+    chartText = card.querySelector('template[data-mar-chart="' + key + '"]').content;
+    opened.clear();
+    for (const button of charts) button.setAttribute('aria-pressed', String(button.dataset.chart === key));
+    for (const row of rows) {
+      for (const cell of row.querySelectorAll('[data-mar-cell]')) cell.remove();
+      row.querySelector('.mar-fold').hidden = false;
+      row.removeAttribute('aria-label');
+      row.setAttribute('aria-pressed', 'false');
+    }
+    record.replaceChildren();
+    feedback.textContent = '';
+    part('lesson').textContent = '';
+    handoff.hidden = record.hidden = feedback.hidden = debrief.hidden = true;
+    debrief.open = false;
+    progress.textContent = '0 of 3 reviewed';
+    options.replaceChildren(...chartText.querySelector('[data-mar-buttons]').cloneNode(true).children);
+  }
+
+  function openSource(row) {
+    const key = row.dataset.source;
+    const documentKey = key === 'plan' ? 'plan-' + activeChart : key;
+    const entry = card.querySelector('template[data-mar-document="' + documentKey + '"]').content;
+    if (!opened.has(key)) {
+      opened.add(key);
+      row.querySelector('.mar-fold').hidden = true;
+      const cells = Array.from(entry.querySelectorAll('[data-mar-cell]'), cell => cell.cloneNode(true));
+      row.append(...cells);
+      const datedEntries = cells.map(cell => cell.getAttribute('aria-label')).join('. ');
+      row.setAttribute('aria-label', row.querySelector('strong').textContent + '. ' + datedEntries);
+    }
+    for (const other of rows) other.setAttribute('aria-pressed', String(other === row));
+    record.replaceChildren(...entry.querySelector('[data-mar-excerpt]').cloneNode(true).children);
+    record.hidden = false;
+    progress.textContent = opened.size + ' of ' + rows.length + ' reviewed';
+    handoff.hidden = opened.size !== rows.length;
+  }
+
+  for (const row of rows) row.addEventListener('click', () => openSource(row));
+  for (const button of charts) button.addEventListener('click', () => setChart(button.dataset.chart));
+  options.addEventListener('click', event => {
+    const button = event.target.closest('button[data-choice]');
+    if (!button || handoff.hidden) return;
+    const key = button.dataset.choice;
+    for (const other of options.children) other.setAttribute('aria-pressed', String(other === button));
+    feedback.textContent = chartText.querySelector('[data-mar-comment="' + key + '"]').textContent;
+    feedback.hidden = false;
+    feedback.dataset.fit = String(key === 'fit');
+    debrief.open = false;
+    debrief.hidden = key !== 'fit';
+    part('lesson').textContent = debrief.hidden ? '' : chartText.querySelector('[data-mar-interpretation]').textContent;
+  });
+  function restart(key) {
+    setChart(key);
+    charts.find(button => button.dataset.chart === key).focus();
+  }
+  card.querySelector('[data-reset]').addEventListener('click', () => restart(activeChart));
+  part('swap').addEventListener('click', () => restart(activeChart === 'a' ? 'b' : 'a'));
+  setChart('a');
+}
+
+function fdMountCeliaCall(body) {
+  const card = body.querySelector('#celia-family-call');
+  if (!card || card.dataset.mounted) return;
+  card.dataset.mounted = 'true';
+  const part = name => card.querySelector('#cf-' + name);
+  const preferences = card.querySelector('.cf-preferences');
+  const phoneOptions = part('phone-choices');
+  const roundsOptions = part('rounds-options');
+  const debrief = part('debrief');
+  let account;
+
+  function select(group, chosen) {
+    for (const button of group.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button === chosen));
+    }
+  }
+  function populate(group, kind) {
+    const options = account.querySelector('[data-options="' + kind + '"]').cloneNode(true);
+    group.replaceChildren(...options.children);
+  }
+  function showFeedback(kind, key, correct) {
+    const feedback = part(kind + '-feedback');
+    feedback.textContent = account.querySelector('[data-comment="' + kind + '-' + key + '"]').textContent;
+    feedback.classList.toggle('cf-supported', correct);
+    feedback.hidden = false;
+  }
+  function clearFeedback(kind) {
+    const feedback = part(kind + '-feedback');
+    feedback.hidden = true;
+    feedback.textContent = '';
+  }
+  function clearCall() {
+    clearFeedback('phone');
+    clearFeedback('handoff');
+    debrief.open = false;
+    debrief.hidden = true;
+    for (const id of ['sister-detail', 'ledger', 'handoffs']) part(id).hidden = true;
+    roundsOptions.replaceChildren();
+    part('outgoing').textContent = '';
+    part('lesson').textContent = '';
+  }
+  preferences.addEventListener('click', event => {
+    const button = event.target.closest('button[data-case]');
+    if (!button) return;
+    select(preferences, button);
+    account = card.querySelector('template[data-account="' + button.dataset.case + '"]').content;
+    clearCall();
+    part('wish-words').textContent = account.querySelector('[data-copy="wish"]').textContent;
+    part('wish').hidden = part('phone').hidden = false;
+    populate(phoneOptions, 'phone');
+  });
+  phoneOptions.addEventListener('click', event => {
+    const button = event.target.closest('button[data-phone]');
+    if (!button) return;
+    clearCall();
+    select(phoneOptions, button);
+    const key = button.dataset.phone;
+    showFeedback('phone', key, key === 'scope');
+    if (key !== 'scope') return;
+    part('outgoing').textContent = account.querySelector('[data-copy="outgoing"]').textContent;
+    part('lesson').textContent = account.querySelector('[data-copy="lesson"]').textContent;
+    populate(roundsOptions, 'handoff');
+    for (const id of ['sister-detail', 'ledger', 'handoffs']) part(id).hidden = false;
+  });
+  roundsOptions.addEventListener('click', event => {
+    const button = event.target.closest('button[data-handoff]');
+    if (!button) return;
+    select(roundsOptions, button);
+    const key = button.dataset.handoff;
+    showFeedback('handoff', key, key === 'supported');
+    debrief.open = false;
+    debrief.hidden = key !== 'supported';
+  });
+  card.querySelector('[data-reset]').addEventListener('click', () => {
+    clearCall();
+    account = null;
+    select(preferences, null);
+    phoneOptions.replaceChildren();
+    part('wish-words').textContent = '';
+    part('wish').hidden = part('phone').hidden = true;
+    preferences.querySelector('button').focus();
+  });
 }
 
 function fdMountCoachLine(body) {
@@ -2339,5 +3610,335 @@ function fdMountEctMemory(body) {
     card.querySelector('[data-em-reply="specific"]').textContent = '';
     fdBedsideFocus(concerns[0]);
     status.textContent = status.dataset.resetMessage;
+  });
+}
+
+function fdMountNellFamilyMeeting(body) {
+  const card = body.querySelector('#nell-family-meeting');
+  if (!card || card.dataset.mounted) return;
+  card.dataset.mounted = 'true';
+  const part = name => card.querySelector('#nell-' + name);
+  const choices = part('choice-panel');
+  const feedback = part('feedback'), next = part('feedback-action');
+  const handoff = part('handoff'), update = handoff.querySelector('blockquote');
+  let stage, selected;
+
+  function respond(choice) {
+    selected = choice;
+    part('said-line').textContent = choice.querySelector('button').textContent;
+    part('reply-speaker').textContent = choice.querySelector('[data-speaker]').textContent;
+    part('reply-line').textContent = choice.querySelector('[data-reply]').textContent;
+    part('coach').textContent = choice.querySelector('[data-coach]').textContent;
+    next.textContent = 'Rehearse another response';
+    if (selected.hasAttribute('data-confirm')) {
+      next.textContent = stage === 'private' ? 'Join Joni in the meeting' : 'Reveal the team update';
+    }
+    choices.hidden = true;
+    feedback.hidden = false;
+    fdBedsideFocus(feedback);
+  }
+
+  function showStage(name) {
+    stage = name;
+    selected = null;
+    const scene = card.querySelector('template[data-nell-stage="' + name + '"]').content;
+    const image = scene.querySelector('img');
+    part('scene-art').src = image.getAttribute('src');
+    part('scene-art').alt = image.alt;
+    part('scene-label').textContent = scene.querySelector('[data-label]').textContent;
+    part('scene-people').textContent = scene.querySelector('[data-people]').textContent;
+    part('speaker').textContent = scene.querySelector('[data-speaker]').textContent;
+    part('scene-quote').textContent = scene.querySelector('[data-quote]').textContent;
+    part('question').textContent = scene.querySelector('[data-question]').textContent;
+    const buttons = Array.from(scene.querySelectorAll('[data-choice]'), choice => {
+      const button = choice.querySelector('button').cloneNode(true);
+      button.addEventListener('click', () => respond(choice));
+      return button;
+    });
+    part('options').replaceChildren(...buttons);
+    choices.hidden = next.hidden = false;
+    feedback.hidden = handoff.hidden = true;
+    update.textContent = '';
+    for (const field of ['said-line', 'reply-speaker', 'reply-line', 'coach']) part(field).textContent = '';
+  }
+
+  next.addEventListener('click', () => {
+    if (!selected || feedback.hidden || next.hidden) return;
+    if (!selected.hasAttribute('data-confirm')) {
+      showStage(stage);
+      fdBedsideFocus(part('question'));
+    } else if (stage === 'private') {
+      showStage('meeting');
+      fdBedsideFocus(part('scene'));
+    } else {
+      update.textContent = card.querySelector('template[data-nell-update]').content.textContent;
+      handoff.hidden = false;
+      next.hidden = true;
+      fdBedsideFocus(part('handoff-title'));
+    }
+  });
+  part('replay').addEventListener('click', () => {
+    showStage('private');
+    fdBedsideFocus(part('scene'));
+  });
+  showStage('private');
+}
+
+function fdMountQuoteMedPass(body) {
+  const card = body.querySelector('#quote-med-pass');
+  if (!card || card.dataset.mounted) return;
+  card.dataset.mounted = 'true';
+  const el = id => card.querySelector('#qp-' + id);
+  const copy = Object.fromEntries(Array.from(el('copy').content.children,
+    line => [line.dataset.line, line.textContent]));
+  const traceAudio = el('trace-audio');
+  const voice = el('voice');
+  const clips = new Map();
+  const heard = new Set();
+  let nurseReviewed = false;
+  let activeClip = null;
+  let playAttempt = 0;
+
+  function focusStage(id) {
+    el(id).focus({preventScroll: true});
+    el(id).scrollIntoView({block: 'start'});
+  }
+  function selectButton(selector, selected) {
+    for (const button of card.querySelectorAll(selector)) {
+      button.setAttribute('aria-pressed', String(button === selected));
+    }
+  }
+  function clearReview() {
+    el('review').hidden = true;
+    el('trace').open = el('detail').open = false;
+    traceAudio.pause();
+    if (traceAudio.hasAttribute('src')) {
+      traceAudio.removeAttribute('src');
+      traceAudio.load();
+    }
+    for (const id of ['revision', 'trace-words', 'sources', 'note-feedback', 'add-feedback', 'addendum']) {
+      el(id).replaceChildren();
+    }
+    el('call').hidden = false;
+    el('call').setAttribute('aria-expanded', 'false');
+    el('callback-body').hidden = el('addendum').hidden = true;
+    selectButton('[data-note], [data-add]', null);
+  }
+  function updateAccess(sourcesChanged = false) {
+    const hasOpening = heard.has('opening');
+    const ready = nurseReviewed && hasOpening && (heard.has('decision') || heard.has('experience'));
+    el('follow').hidden = !hasOpening;
+    el('editor').hidden = !ready;
+    if (ready && sourcesChanged) renderChoices();
+    el('unlock').hidden = ready;
+    el('unlock').textContent = copy[!hasOpening ? 'unlock-opening' : nurseReviewed ? 'unlock-follow' : 'unlock-nurse'];
+  }
+  function reviewSource(key) {
+    if (heard.has(key)) return;
+    heard.add(key);
+    clearReview();
+    updateAccess(true);
+  }
+
+  function paintPhrase() {
+    for (const clip of clips.values()) {
+      const time = clip === activeClip && !voice.paused && !clip.quote.hidden ? voice.currentTime : -1;
+      for (const phrase of clip.phrases) {
+        phrase.classList.toggle('spoken', time >= Number(phrase.dataset.start) && time < Number(phrase.dataset.end));
+      }
+    }
+  }
+  function stopAudio() {
+    playAttempt++;
+    if (activeClip) activeClip.play.textContent = heard.has(activeClip.key) ? 'Replay reply' : 'Play reply';
+    activeClip = null;
+    voice.pause();
+    voice.removeAttribute('src');
+    voice.load();
+    paintPhrase();
+  }
+  async function playReply(clip) {
+    traceAudio.pause();
+    if (activeClip === clip && !voice.paused) {
+      voice.pause();
+      return;
+    }
+    if (activeClip !== clip) {
+      stopAudio();
+      activeClip = clip;
+      voice.src = clip.figure.dataset.audio;
+    }
+    const attempt = ++playAttempt;
+    clip.status.textContent = '';
+    try {
+      await voice.play();
+      if (attempt === playAttempt) clip.play.textContent = 'Pause reply';
+    } catch (error) {
+      if (attempt !== playAttempt || error.name === 'AbortError') return;
+      clip.status.textContent = 'Audio is unavailable. Read the transcript to continue.';
+      clip.play.textContent = 'Try audio again';
+    }
+  }
+  for (const figure of card.querySelectorAll('[data-clip]')) {
+    const key = figure.dataset.clip;
+    const quote = figure.querySelector('blockquote');
+    const clip = {
+      key, figure, quote, phrases: quote.querySelectorAll('[data-start]'),
+      play: figure.querySelector('.play'), read: figure.querySelector('.read'), status: figure.querySelector('[role=status]')
+    };
+    clips.set(key, clip);
+    clip.play.addEventListener('click', () => playReply(clip));
+    clip.read.addEventListener('click', () => {
+      quote.hidden = !quote.hidden;
+      clip.read.setAttribute('aria-expanded', String(!quote.hidden));
+      clip.read.textContent = quote.hidden ? 'Read transcript' : 'Hide transcript';
+      if (!quote.hidden) {
+        clip.status.textContent = '';
+        reviewSource(key);
+      }
+      paintPhrase();
+    });
+  }
+  voice.addEventListener('pause', () => {
+    if (activeClip && voice.paused && !voice.ended) activeClip.play.textContent = 'Resume reply';
+  });
+  voice.addEventListener('ended', () => {
+    if (!activeClip || !voice.ended) return;
+    reviewSource(activeClip.key);
+    activeClip.play.textContent = 'Replay reply';
+    activeClip.status.textContent = 'Reply complete.';
+  });
+  for (const event of ['timeupdate', 'playing', 'pause', 'seeking', 'ended', 'emptied']) {
+    voice.addEventListener(event, paintPhrase);
+  }
+
+  for (const button of card.querySelectorAll('[data-flag]')) {
+    button.addEventListener('click', () => {
+      selectButton('[data-flag]', button);
+      el('lead').textContent = copy['lead-' + button.dataset.flag];
+      el('evidence').hidden = el('reset').hidden = false;
+      updateAccess();
+      focusStage('ev-title');
+    });
+  }
+  el('nurse').addEventListener('toggle', () => {
+    if (!el('nurse').open || nurseReviewed) return;
+    nurseReviewed = true;
+    clearReview();
+    updateAccess(true);
+  });
+  for (const button of card.querySelectorAll('[data-ask]')) {
+    button.addEventListener('click', () => {
+      const key = button.dataset.ask;
+      if (activeClip && activeClip.key !== key) stopAudio();
+      selectButton('[data-ask]', button);
+      for (const clip of clips.values()) clip.figure.hidden = clip.key !== 'opening' && clip.key !== key;
+    });
+  }
+
+  function renderChoices() {
+    const experience = copy[heard.has('experience') ? 'sample-experience' : 'sample-opening'];
+    const decision = copy[heard.has('decision') ? 'sample-decided' : 'sample-pending'];
+    const choices = {
+      source: experience + ' ' + decision,
+      cause: copy['cause-error'] + ' ' + decision,
+      intent: experience + ' ' + copy['intent-error'],
+    };
+    const order = heard.has('decision') ? ['intent', 'source', 'cause'] : ['cause', 'intent', 'source'];
+    el('note-options').replaceChildren(...order.map(key => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'qp-secondary';
+      button.dataset.note = key;
+      button.textContent = choices[key];
+      button.setAttribute('aria-pressed', 'false');
+      return button;
+    }));
+  }
+  function showEvidence() {
+    const sources = el('sources');
+    sources.replaceChildren();
+    function row(label, value) {
+      const line = document.createElement('div');
+      line.className = 'source';
+      const title = document.createElement('strong');
+      title.textContent = label;
+      const detail = document.createElement('span');
+      detail.textContent = value;
+      line.append(title, detail);
+      sources.append(line);
+    }
+    row('You saw', copy.observed);
+    row('Nurse saw', copy.rn);
+    row('Patient said', clips.get('opening').quote.textContent);
+    if (heard.has('experience')) row('Last night', copy['last-night']);
+    if (heard.has('decision')) row('Tonight', copy.tonight);
+    row('Still open', copy[heard.has('decision') ? 'undecided' : 'unasked']);
+  }
+
+  el('note-options').addEventListener('click', event => {
+    const button = event.target.closest('[data-note]');
+    if (!button) return;
+    clearReview();
+    selectButton('[data-note]', button);
+    const key = button.dataset.note;
+    if (key !== 'source') {
+      const feedback = key === 'cause' ? 'caution-cause' : heard.has('decision') ? 'caution-decided' : 'caution-pending';
+      el('note-feedback').textContent = copy[feedback];
+      return;
+    }
+    el('revision').textContent = el('rn-prefix').textContent + ' ' + button.textContent;
+    const clip = clips.get(heard.has('decision') ? 'decision' : 'opening');
+    const quoted = clip.quote.querySelector('[data-note-quote]');
+    for (const phrase of clip.phrases) {
+      const text = document.createElement(phrase === quoted ? 'mark' : 'span');
+      text.textContent = phrase.textContent;
+      el('trace-words').append(text, ' ');
+    }
+    traceAudio.src = clip.figure.dataset.audio;
+    showEvidence();
+    el('review').hidden = false;
+    focusStage('review-title');
+  });
+  traceAudio.addEventListener('play', () => { if (!traceAudio.paused) voice.pause(); });
+  el('trace').addEventListener('toggle', () => { if (!el('trace').open) traceAudio.pause(); });
+  el('edit-again').addEventListener('click', () => {
+    clearReview();
+    el('note-options').querySelector('[data-note]').focus();
+  });
+  el('call').addEventListener('click', () => {
+    el('call').hidden = true;
+    el('call').setAttribute('aria-expanded', 'true');
+    el('callback-body').hidden = false;
+    focusStage('rn-late');
+  });
+  for (const button of card.querySelectorAll('[data-add]')) {
+    button.addEventListener('click', () => {
+      const key = button.dataset.add;
+      selectButton('[data-add]', button);
+      el('add-feedback').textContent = copy['add-' + key];
+      el('addendum').hidden = key !== 'report';
+      el('addendum').textContent = key === 'report' ? copy.addendum : '';
+    });
+  }
+  el('reset').addEventListener('click', () => {
+    stopAudio();
+    nurseReviewed = false;
+    heard.clear();
+    el('note-options').replaceChildren();
+    el('nurse').open = false;
+    for (const clip of clips.values()) {
+      clip.figure.hidden = clip.key !== 'opening';
+      clip.read.setAttribute('aria-expanded', 'false');
+      clip.read.textContent = 'Read transcript';
+      clip.play.textContent = 'Play reply';
+      clip.status.textContent = '';
+      clip.quote.hidden = true;
+    }
+    selectButton('[data-flag], [data-ask]', null);
+    clearReview();
+    updateAccess();
+    el('evidence').hidden = el('reset').hidden = true;
+    card.querySelector('[data-flag]').focus();
   });
 }

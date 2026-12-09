@@ -219,6 +219,7 @@ _TOOLKW_MS3 = {
     "communication-practice.html": "what do you say next communication practice branching dialogue rapid spoken drill say it out loud rehearsal timer 20 second suicide psychosis validation rupture repair medication ambivalence family meeting collateral motivational interviewing relational skills",
     "diagnostic-reasoning.html": "diagnostic reasoning workbench differential diagnosis problem representation illness script bayesian updating diagnostic humility anchoring premature closure syndrome formulation inpatient psychiatry case practice delirium catatonia mania psychosis substance trauma personality",
     "family-systems.html": "family systems practice collateral call family meeting discharge barrier map expressed emotion psychoeducation confidentiality boundaries means safety caregiver support inpatient psychiatry",
+    "family-listening-lab.html": "family meeting listening communication repair clarification patient voice support person student role-play",
     "family-meeting-sim.html": "family meeting simulator simulation rehearsal angry parent ambivalent spouse silent teen adolescent guardian discharge meeting involuntary hold interpreter household co-parents two homes older adult psychosis siblings struggling parent validation agenda safety planning means safety firearm non-blaming repair",
     "one-patient-six-weeks.html": "one patient six weeks longitudinal case arc six week rotation timeline alliance interview mental status exam differential diagnosis medical rule out medication ambivalence family collateral safety suicide discharge handoff reflection",
     # #429 — intent mapping for medication refusal, SUBMITTED FOR FACULTY REVIEW.
@@ -242,7 +243,7 @@ _TOOLKW_MS3 = {
     "how-we-know.html": "how we know evidence provenance verbatim span citation critical appraisal source claim ledger journal club what the paper says",
     "review.html": "daily review spaced repetition srs flashcards sm-2 retention schedule due cards study streak memory test enhanced learning forgetting curve anki",
     "feedback.html": "feedback improve library suggest resource report broken link error confusing helpful rating comment survey suggestion box contact",
-    "decision-aids.html": "algorithms decision aids visual trees flowchart rule out first move escalation ladder agitation restraint nms serotonin syndrome hyperthermia alcohol withdrawal timeline delirium tremens ciwa score bands catatonia psychosis differential dark mode",
+    "decision-aids.html": "algorithms decision aids visual trees flowchart rule out first move escalation ladder agitation restraint nms serotonin syndrome hyperthermia alcohol withdrawal timeline delirium tremens ciwa catatonia psychosis differential dark mode",
     "bfcrs.html": "bush francis catatonia rating scale bfcrs bfcsi catatonia screening immobility stupor mutism posturing catalepsy waxy flexibility negativism mitgehen gegenhalten echopraxia lorazepam challenge severity score",
     "question-bank-practice.html": "practice questions question bank comat shelf exam vignette single best answer sba two-tier confidence calibration trap feedback spaced repetition category filter mood psychosis anxiety substance neurocognitive pharmacology safety personality relational ethics",
 }
@@ -1431,7 +1432,16 @@ def assert_page_contract(out_dir, label=""):
 
 SW_EXCLUDE_PREFIXES = ("audio/", "audio_oe/", "media/", "anki/")
 SW_EXCLUDE_EXTS = (".mp4", ".vtt", ".m4a", ".mp3", ".wav")
-SW_EXCLUDE_NAMES = {"sw.js", "robots.txt", "404.html", "tool-governance.json"}
+# The last two names are files no learner opens, kept out of the offline cache by the owner's
+# decision of 2026-11-29 (D-2026-11-29-01). They were 829,748 bytes of the resident precache.
+# - tools/rotation-curator.html: the faculty edition builder (audience="faculty", hidden in
+#   nav, in libraryExclude and searchExclude). Its "offline by contract" (NO_NETWORK_PAGES)
+#   means the page itself makes no network requests. It says nothing about precaching.
+# - og-card.png: the social-preview image. Only the shell's og:image tag names it.
+SW_EXCLUDE_NAMES = {
+    "sw.js", "robots.txt", "404.html", "tool-governance.json",
+    "tools/rotation-curator.html", "og-card.png",
+}
 # Netlify control files at the publish root are CONSUMED by Netlify at deploy time and
 # never served: a GET for /_headers or /_redirects returns 404. One unservable PRECACHE
 # entry makes `cache.addAll()` reject, so the install event fails and the worker never
