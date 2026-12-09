@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Practice sessions: faculty review</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 16px; }
+  table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #ddd; }
+  pre { white-space: pre-wrap; background: #f6f6f6; padding: 12px; } button { margin-right: 6px; }
+</style>
+</head>
+<body>
+<h1>Practice sessions</h1>
+<p>Faculty only. Sessions are listed by code name. Words appear only for sessions the trainee chose to share; shared words are deleted 30 days after the block ends. Nothing you type here is saved in this browser.</p>
+<form id="f">
+  <label>Faculty key <input id="key" type="password" autocomplete="off" required></label>
+  <label>Block <input id="block" required pattern="[A-Z0-9][A-Z0-9-]{0,15}" placeholder="B27"></label>
+  <button>Show sessions</button>
+</form>
+<table id="t" hidden><thead><tr><th>Code name</th><th>Case</th><th>Started</th><th>Minutes</th><th>Score</th><th>Flags</th><th></th></tr></thead><tbody></tbody></table>
+<pre id="words" hidden></pre>
+<script>
+  const api = '/api/practice/faculty';
+  const $ = (id) => document.getElementById(id);
+  const headers = () => ({ 'x-faculty-key': $('key').value });
+  const cell = (row, text) => { const td = document.createElement('td'); td.textContent = text; row.appendChild(td); return td; };
+  async function list() {
+    const r = await fetch(`${api}?op=sessions&block=${encodeURIComponent($('block').value)}`, { headers: headers() });
+    const body = await r.json();
+    const tbody = $('t').querySelector('tbody');
+    tbody.textContent = '';
+    for (const s of body.sessions || []) {
+      const tr = document.createElement('tr');
+      cell(tr, s.pseudonym); cell(tr, s.caseId); cell(tr, s.startedAt);
+      cell(tr, Math.round((s.durationSeconds || 0) / 60)); cell(tr, s.score ?? ''); cell(tr, (s.flags || []).join(', '));
+      const actions = cell(tr, '');
+      if (s.shared) {
+        const read = document.createElement('button'); read.textContent = 'Read'; read.onclick = () => show(s); actions.appendChild(read);
+        const del = document.createElement('button'); del.textContent = 'Delete now'; del.onclick = () => remove(s); actions.appendChild(del);
+      } else { actions.textContent = 'Not shared'; }
+      tbody.appendChild(tr);
+    }
+    $('t').hidden = false;
+  }
+  async function show(s) {
+    const r = await fetch(`${api}?op=transcript&block=${encodeURIComponent(s.block)}&session=${encodeURIComponent(s.sessionId)}`, { headers: headers() });
+    const body = await r.json();
+    $('words').textContent = (body.turns || []).map((t) => `${t.speaker}: ${t.text}`).join('\n');
+    $('words').hidden = false;
+  }
+  async function remove(s) {
+    if (!window.confirm(`Delete the words of ${s.pseudonym}'s session now? The score row stays.`)) return;
+    await fetch(`${api}?block=${encodeURIComponent(s.block)}&session=${encodeURIComponent(s.sessionId)}`, { method: 'DELETE', headers: headers() });
+    $('words').hidden = true;
+    list();
+  }
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); list(); });
+</script>
+</body>
+</html>
