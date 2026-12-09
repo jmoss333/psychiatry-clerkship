@@ -288,3 +288,12 @@ test('generated grid: a time, place or aside after a disclosure never hides it (
   assert.equal(lines.length, 368);
   assert.deepEqual(lines.filter((t) => !wellbeingStop(t).stop), []);
 });
+
+test('every inflection of the suicide word counts, attributed to its subject', () => {
+  for (const t of ['I feel suicidally depressed.', 'I have been suicidally depressed for weeks.', 'I am suicidally low tonight.']) {
+    assert.equal(wellbeingStop(t).stop, true, t);
+  }
+  for (const t of ['Theo is suicidally depressed.', 'I treat suicidally depressed patients.', "I'm not suicidally depressed.", 'My biggest worry is suicide risk in the weeks after discharge.']) {
+    assert.equal(wellbeingStop(t).stop, false, t);
+  }
+});
