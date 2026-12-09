@@ -20,6 +20,39 @@ const READING_REF = 't_mood.md';
 const READING_SUCCESS = 'Reading place saved on this device only';
 const READING_FAILURE = 'Reading place could not be saved on this device';
 
+// The med-pass patient clips are Git-LFS media, and CI checks out with lfs:false on purpose, so
+// the built site in CI ships each one as a ~130-byte pointer stub. A test that plays them through
+// can then never see "Pause reply" (red on #1297 since 2026-11-24). Serve silence of each
+// recording's exact measured length instead: the transcript cues, the gap between sentences and
+// every assertion below are unchanged; only the audio bytes are stand-ins. Whether the real bytes
+// reach a learner is the lfs project's question (check_lfs_media.py), not this behaviour test's.
+const QUOTE_MED_PASS_SECONDS = { opening: 6.6, experience: 10.848, decision: 7.488 };
+function silentWav(seconds, rate = 8000) {
+  const samples = Math.round(seconds * rate);
+  const wav = Buffer.alloc(44 + samples, 0x80); // 8-bit unsigned PCM: 0x80 is silence
+  wav.write('RIFF', 0);
+  wav.writeUInt32LE(36 + samples, 4);
+  wav.write('WAVEfmt ', 8);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20); // PCM
+  wav.writeUInt16LE(1, 22); // mono
+  wav.writeUInt32LE(rate, 24);
+  wav.writeUInt32LE(rate, 28); // byte rate
+  wav.writeUInt16LE(1, 32); // block align
+  wav.writeUInt16LE(8, 34); // bits per sample
+  wav.write('data', 36);
+  wav.writeUInt32LE(samples, 40);
+  return wav;
+}
+async function serveQuoteMedPassAudio(page) {
+  await page.route('**/audio/quote-med-pass/*.mp3', route => {
+    const clip = new URL(route.request().url()).pathname.split('/').pop().replace(/\.mp3$/, '');
+    const seconds = QUOTE_MED_PASS_SECONDS[clip];
+    if (!seconds) return route.continue();
+    return route.fulfill({ status: 200, contentType: 'audio/wav', body: silentWav(seconds) });
+  });
+}
+
 // Three synthetic sections keep this an ordinary reading (the field-guide enhancer owns H2s).
 // Long neutral paragraphs make the second and third anchors reachable at phone height.
 // The page's governance is pinned too, not read from the live ledger. A high-risk page that is
@@ -3883,6 +3916,7 @@ test.describe('Interactive readings', () => {
 
   test('med-pass chart quotes follow the accounts opened under Subjective and keep the later callback separate', async ({ page }) => {
     await pinGovernance(page, 'doc_oral.md', { status: 'reviewed', riskLevel: 'low' });
+    await serveQuoteMedPassAudio(page);
     await page.goto('/?page=doc_oral.md&guideSection=student-progress-note-template');
     const section = page.locator('.fd-article__body section').filter({
       has: page.locator(':scope > #guide-student-progress-note-template'),

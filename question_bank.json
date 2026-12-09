@@ -7057,7 +7057,7 @@
     },
     {
       "id": "qb_rel_004",
-      "status": "draft",
+      "status": "attested",
       "type": "relational",
       "subtype": "family-system",
       "category": "relational",
@@ -7164,7 +7164,7 @@
     },
     {
       "id": "qb_rel_006",
-      "status": "draft",
+      "status": "attested",
       "type": "relational",
       "subtype": "family-system",
       "category": "relational",
@@ -7378,7 +7378,7 @@
     },
     {
       "id": "qb_rel_010",
-      "status": "draft",
+      "status": "attested",
       "type": "relational",
       "subtype": "family-system",
       "category": "relational",
@@ -7538,7 +7538,7 @@
     },
     {
       "id": "qb_rel_013",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "relational",
       "competency": [
@@ -9512,7 +9512,7 @@
     },
     {
       "id": "qb_rel_014",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "relational",
       "competency": [
