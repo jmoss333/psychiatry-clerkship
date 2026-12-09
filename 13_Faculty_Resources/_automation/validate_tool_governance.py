@@ -390,7 +390,17 @@ def expected_tool_count(root: Path, site: str) -> int:
         or labs[0].get("source") != "08_Cases_and_Simulation/family-listening-lab.html"
     ):
         raise GovernanceError("shipped_pages.json: invalid family listening lab registration")
-    return EXPECTED_TOOL_COUNTS[site] + int(site == "ms3" and bool(additions)) + int(bool(labs))
+    maps = [page for page in pages if page.get("slug") == "family-turn-map.html"]
+    if len(maps) > 1:
+        raise GovernanceError("shipped_pages.json: duplicate family turn map")
+    if maps and (
+        maps[0].get("kind") != "tool"
+        or maps[0].get("sites") != ["ms3", "res"]
+        or maps[0].get("source") != "08_Cases_and_Simulation/family-turn-map.html"
+    ):
+        raise GovernanceError("shipped_pages.json: invalid family turn map registration")
+    return (EXPECTED_TOOL_COUNTS[site] + int(site == "ms3" and bool(additions))
+            + int(bool(labs)) + int(bool(maps)))
 
 
 def validate_expected_tool_count(site: str, item_count: int, *, root: Path = ROOT) -> None:
