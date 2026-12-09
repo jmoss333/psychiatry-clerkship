@@ -97,14 +97,15 @@ test('both builders emit governance inventories matching their final tools', (t)
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'tool-governance-build-'));
   const ms3 = path.join(temporary, 'ms3');
   const resident = path.join(temporary, 'resident');
-  const assertInventory = (site, expectedCount) => {
+  const assertInventory = (site, expectedIds) => {
     const document = JSON.parse(fs.readFileSync(path.join(site, 'tool-governance.json'), 'utf8'));
     const built = fs.readdirSync(path.join(site, 'tools'))
       .filter((name) => name.endsWith('.html'))
       .map((name) => `tools/${name.slice(0, -'.html'.length)}`)
       .sort();
-    assert.equal(document.items.length, expectedCount);
-    assert.deepEqual(document.items.map(({ id }) => id), built);
+    const ids = document.items.map(({ id }) => id);
+    assert.deepEqual(ids, expectedIds, 'governance inventory must match the shipped registry');
+    assert.deepEqual(ids, built, 'governance inventory must match the files built on disk');
   };
   try {
     const built = run(PYTHON, [BUILD], {
@@ -112,12 +113,13 @@ test('both builders emit governance inventories matching their final tools', (t)
       timeout: 60_000,
     });
     assert.equal(built.status, 0, built.stdout + built.stderr);
-    // +rotation-curator.html (#377); standalone timeline is the governed Path tab; 23 -> 22 when the
-    // MS3-only orientation-video tool was retired (2026-09-25); 22 -> 23 +pharmacy.html (2026-09-30).
     const shipped = JSON.parse(fs.readFileSync(path.join(ROOT,
       '13_Faculty_Resources/_automation/site_build/shipped_pages.json'), 'utf8'));
-    const ms3Tools = shipped.pages.filter(page => page.kind === 'tool' && page.sites.includes('ms3'));
-    assertInventory(ms3, ms3Tools.length);
+    const shippedToolIds = (edition) => shipped.pages
+      .filter(page => page.kind === 'tool' && page.sites.includes(edition))
+      .map(({ slug }) => `tools/${slug.slice(0, -'.html'.length)}`)
+      .sort();
+    assertInventory(ms3, shippedToolIds('ms3'));
     assert.match(
       fs.readFileSync(path.join(ms3, '_headers'), 'utf8'),
       /\/tool-governance\.json\n  Cache-Control: public, max-age=0, must-revalidate/,
@@ -128,7 +130,7 @@ test('both builders emit governance inventories matching their final tools', (t)
       timeout: 60_000,
     });
     assert.equal(residentBuilt.status, 0, residentBuilt.stdout + residentBuilt.stderr);
-    assertInventory(resident, 31); // +how-we-know.html (2026-11-10); +scale-chooser.html (2026-11-05); +rotation-curator.html (#377); +rp-post-event-huddle.html (2026-09-04); +pharmacy.html (2026-09-30); +maine-law-navigator.html (2026-10-27); +family-meeting-sim.html (2026-10-27)
+    assertInventory(resident, shippedToolIds('res'));
     const residentIndex = fs.readFileSync(path.join(resident, 'index.html'), 'utf8');
     for (const expected of [
       '<span class="fd-brand__name">MMC Psychiatry</span>',
