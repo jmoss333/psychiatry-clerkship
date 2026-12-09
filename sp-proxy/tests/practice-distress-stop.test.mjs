@@ -78,3 +78,21 @@ test('the route entry point passes the case names through', () => {
   assert.equal(screenLearnerTurn('Kara wants to die, she said.', { channel: 'text', allowedNames: ['Kara'] }).action, 'allow');
   assert.equal(screenLearnerTurn("I don't want to be here anymore.", { channel: 'voice', allowedNames: ['Theo'] }).action, 'end-wellbeing');
 });
+
+test('reported speech earlier in the turn does not hide a later self-disclosure', () => {
+  for (const t of ["Theo said he's tired. I'm suicidal.", "He said he's fine, but I want to die."]) {
+    assert.equal(wellbeingStop(t).stop, true, t);
+  }
+});
+
+test('present progressive suicidal forms stop the case', () => {
+  for (const t of ["I'm feeling suicidal.", 'I am feeling suicidal.']) {
+    assert.equal(wellbeingStop(t).stop, true, t);
+  }
+});
+
+test('a comma inside a quoted line keeps the quote context', () => {
+  for (const t of ['Theo wrote "I\'m tired, I want to die".', 'Theo wrote "I\'m tired. I want to die."']) {
+    assert.equal(wellbeingStop(t).stop, false, t);
+  }
+});
