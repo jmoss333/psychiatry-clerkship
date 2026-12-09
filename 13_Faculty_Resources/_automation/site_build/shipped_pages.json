@@ -3,7 +3,7 @@
   "generated_from": {
     "cotw_registry.json": "61d76028c4f8aebdb4a44052e80a93c994b16cfab9f0c46e8c74dcf62912ad18",
     "site_extras.py": "2ffc966d904a2e67c13b6d6c9951808098b76d02f0e4ec02d3e2b74924dae8ad",
-    "site_manifest.json": "c5e38ced46723df48a8dc54c03a926e1ec896980476bfed09e1a037564ea6da1"
+    "site_manifest.json": "7780457cf4e0958d327c05c95e745348027d85ef93ae730a9d90f56885c90151"
   },
   "pages": [
     {
@@ -829,6 +829,17 @@
       "slug": "family-systems.html",
       "source": "06_Family_and_Relational/family-systems-practice.html",
       "title": "Family Systems Practice"
+    },
+    {
+      "kind": "tool",
+      "producer": "site_manifest",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "slug": "family-turn-map.html",
+      "source": "08_Cases_and_Simulation/family-turn-map.html",
+      "title": "Family Turn Map: Give Maya Her Turn Back"
     },
     {
       "kind": "page",

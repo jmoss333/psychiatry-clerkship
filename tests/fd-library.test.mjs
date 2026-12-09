@@ -532,7 +532,7 @@ const REAL_PAIRINGS = readJson('../pairings.json');
 const REAL_SHIPPED = readJson('../13_Faculty_Resources/_automation/site_build/shipped_pages.json');
 const REAL_IDX = F.fdBuildIndex(REAL_CUR, REAL_META, REAL_TOOLS, REAL_MAN);
 
-test('the canonical curriculum places 90 pages across five columns and Everything renders each once', () => {
+test('the canonical curriculum places 91 pages across five columns and Everything renders each once', () => {
   const expected = (REAL_CUR.libraryColumns || []).reduce((n, c) => n + c.refs.length, 0);
   // 83 = 81 + the two 2026-08-21 therapy-curriculum pages (therapy_on_the_unit.md,
   // therapy_reading_room.md). 84 = 83 + pharmacy.html (2026-09-30, Interactive tools).
@@ -540,12 +540,12 @@ test('the canonical curriculum places 90 pages across five columns and Everythin
   // 87 = 86 + family-meeting-sim.html (2026-10-27).
   // 88 = 87 + scale-chooser.html (2026-11-05).
   // 89 = 88 + how-we-know.html (2026-11-10).
-  assert.equal(expected, 90, 'curriculum.json is expected to place 90 pages across the five columns');
+  assert.equal(expected, 91, 'curriculum.json is expected to place 90 pages across the five columns');
   const html = F.fdLibrary(REAL_IDX);
   const refs = everythingRefs(html);
   assert.equal(refs.length, expected);
-  assert.equal(new Set(refs).size, 90);
-  assert.equal(status(html), 'Showing all 90 pages.');
+  assert.equal(new Set(refs).size, 91);
+  assert.equal(status(html), 'Showing all 91 pages.');
   // The canonical file keys essentials by audience ({ms3, resident}); only a projected payload
   // resolves them, so the canonical render has no Essentials and withholds the segmented control.
   assert.doesNotMatch(html, /data-fd-library-view=/);
@@ -665,7 +665,7 @@ print(json.dumps(out))
 // +1 shipped per site (2026-11-23): the borderline personality disorder CotW week (search-only, so full is unchanged).
 // +1 shipped per site (2026-11-16): the panic CotW week (search-only, so full is unchanged).
 // +1 shipped per site (2026-11-30): the catatonia CotW week (search-only, so full is unchanged).
-const SITES = { ms3: { kit: 31, full: 91, shipped: 120 }, res: { kit: 35, full: 96, shipped: 129 } };
+const SITES = { ms3: { kit: 31, full: 92, shipped: 121 }, res: { kit: 35, full: 97, shipped: 130 } };
 
 for (const site of ['ms3', 'res']) {
   const payload = projected[site];

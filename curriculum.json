@@ -200,7 +200,7 @@
       "refs": [
         "mse.html", "interview-circle.html", "sp-interview.html",
         "communication-practice.html", "diagnostic-reasoning.html",
-        "family-systems.html", "family-meeting-sim.html", "family-listening-lab.html", "one-patient-six-weeks.html", "capacity.html",
+        "family-systems.html", "family-meeting-sim.html", "family-listening-lab.html", "family-turn-map.html", "one-patient-six-weeks.html", "capacity.html",
         "maine-law-navigator.html",
         "oral.html", "violence.html", "screeners.html", "scale-chooser.html",
         "withdrawal.html", "decision-aids.html", "interaction-cards.html",
@@ -211,7 +211,7 @@
         { "name": "Interview & present", "refs": ["mse.html", "interview-circle.html", "sp-interview.html", "communication-practice.html", "oral.html"] },
         { "name": "Assess & decide", "refs": ["diagnostic-reasoning.html", "screeners.html", "scale-chooser.html", "capacity.html", "maine-law-navigator.html", "violence.html", "withdrawal.html"] },
         { "name": "Medications", "refs": ["pharmacy.html", "interaction-cards.html", "decision-aids.html"] },
-        { "name": "Cases & families", "refs": ["one-patient-six-weeks.html", "family-systems.html", "family-meeting-sim.html", "family-listening-lab.html"] },
+        { "name": "Cases & families", "refs": ["one-patient-six-weeks.html", "family-systems.html", "family-meeting-sim.html", "family-listening-lab.html", "family-turn-map.html"] },
         { "name": "Practice & review", "refs": ["shelf-mode.html", "review.html", "question-bank-practice.html", "reflection.html", "how-we-know.html"] }
       ]
     },
@@ -473,6 +473,7 @@
     "communication-practice.html": "Say your first line in a hard clinical moment, then compare it with the authored options.",
     "diagnostic-reasoning.html": "Turn bedside data into a problem representation, a differential, and a supervised next step.",
     "family-systems.html": "Rehearse collateral calls, family meetings, discharge-role mapping, and high-emotion conversations.",
+    "family-turn-map.html": "Try three responses when a family member speaks over the patient and see who gets the next turn.",
     "family-listening-lab.html": "Pause during a fictional family meeting, compare three replies, and practice repairing a misread.",
     "family-meeting-sim.html": "Rehearse eight family conversations, then debrief four conversation skills. Draft, pending faculty review.",
     "one-patient-six-weeks.html": "Follow four patients through psychosis, mood, trauma, delirium, safety, and care transitions.",

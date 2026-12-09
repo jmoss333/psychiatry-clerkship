@@ -1294,6 +1294,16 @@
     "contentHash": "5496f2b1858f14162913a063fb23753a698b489a",
     "clinicalHash": "a01969f13e1f6f41258397f9af261b4c913d7434"
   },
+  "family-turn-map.html": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New fictional speaking-turn exercise; pending faculty review.",
+    "at": "2026-12-09",
+    "by": "Pending faculty review"
+  },
   "family-listening-lab.html": {
     "status": "reviewed",
     "risk": {

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- [CLERKSHIP-META v1] tool="Family Turn Map" version="1.0" built="2026-12-09" category="family-systems" audience="trainee,ms3,resident" settings="inpatient,self-study" time="4min" authorship="ai-assisted" summary="Fictional practice giving the patient back an unfinished speaking turn." -->
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Turn Map | Clerkship Library</title>
+<style>
+:root{color-scheme:light;--paper:#f8f6ef;--ink:#172b29;--muted:#365b55;--line:#a2b6ab;--panel:#fffdf8;--accent:#0c554c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}header,main,footer{max-width:52rem;margin:auto;padding:1rem 1.25rem}header{padding-top:2rem}h1,h2,h3,p{margin:.25rem 0 .75rem}h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.06}h2{font-size:1.34rem}h3{font-size:1.15rem}.kicker{font-weight:750;color:var(--accent);font-size:.87rem;letter-spacing:.04em;text-transform:uppercase}.scene,.result{border:1px solid var(--line);border-radius:.75rem;background:var(--panel);padding:1rem}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;list-style:none;padding:0;margin:.75rem 0 1rem}.board li{border:1px solid var(--line);padding:.75rem;border-radius:.55rem;background:var(--panel)}.board strong,.board span{display:block}.board li[data-active="true"]{border:2px solid var(--accent);background:#e5f2eb}.badge{margin-top:.35rem;font-size:.84rem;font-weight:750;color:var(--accent)}.choices{display:grid;gap:.6rem;margin:.65rem 0 1rem}button{font:inherit;text-align:left;color:var(--ink);background:var(--panel);border:1px solid var(--muted);border-radius:.5rem;padding:.7rem .85rem;min-height:44px;cursor:pointer}button:hover,button[aria-pressed="true"]{background:#e5f2eb}button:focus-visible,[tabindex="-1"]:focus{outline:3px solid #934513;outline-offset:3px}.choices strong,.choices span{display:block}.result{border-left:4px solid var(--accent)}[hidden]{display:none!important}blockquote{margin:.35rem 0 .75rem;font-weight:650}.result button{margin-top:.4rem}footer{font-size:.88rem;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:36rem){header,main,footer{padding-left:1rem;padding-right:1rem}.board{grid-template-columns:1fr;gap:.4rem}.board li{padding:.55rem .7rem}.board span.badge{margin-top:.1rem}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#182320;--ink:#e6efe8;--muted:#afc7ba;--line:#637f73;--panel:#202e29;--accent:#9cdaca}.board li[data-active="true"],button:hover,button[aria-pressed="true"]{background:#304b40}button:focus-visible,[tabindex="-1"]:focus{outline-color:#ffbc7d}}
+</style>
+</head>
+<body>
+<header>
+<p class="kicker">Clerkship Library · Fictional teaching exercise</p>
+<h1>Give Maya her turn back</h1>
+<p>Practice making room for both people without losing the patient’s unfinished answer.</p>
+</header>
+<main>
+<section class="scene" aria-labelledby="scene-heading">
+<h2 id="scene-heading">The moment</h2>
+<p>Maya invites her brother Eli to a family meeting. A student asks Maya what worries her most about going home. Maya starts to answer, but Eli speaks over her: “I’m worried I’ll be the only one there that first night.” Maya looks down and stops mid-sentence.</p>
+</section>
+<section aria-labelledby="map-heading">
+<h2 id="map-heading" style="margin-top:1rem">Turn map</h2>
+<ul class="board" aria-label="Participants">
+<li data-person="Maya"><strong>Maya</strong><span>Her answer is unfinished.</span><span class="badge" hidden>Next speaking turn</span></li>
+<li data-person="Eli"><strong>Eli</strong><span>Has a concern he wants heard.</span><span class="badge" hidden>Next speaking turn</span></li>
+<li data-person="Student"><strong>Student</strong><span>Can decide who gets the floor.</span><span class="badge" hidden>Next speaking turn</span></li>
+</ul>
+</section>
+<section aria-labelledby="choose-heading">
+<h2 id="choose-heading">What would you say next?</h2>
+<p>Try each response. The map shows who gets the next substantive turn, after the student’s line.</p>
+<div class="choices" role="group" aria-label="Choose what to say next">
+<button type="button" data-choice="summary" aria-pressed="false" aria-controls="feedback"><strong>Summarize the shared worry</strong><span>“It sounds like the first night home is the part you’re both worried about.”</span></button>
+<button type="button" data-choice="detail" aria-pressed="false" aria-controls="feedback"><strong>Ask Eli for details, then come back</strong><span>“Eli, tell me what worries you about that first night. Maya, I’ll come back to you.”</span></button>
+<button type="button" data-choice="repair" aria-pressed="false" aria-controls="feedback"><strong>Return the floor to Maya, then invite Eli</strong><span>“Maya, I didn’t make sure you had a chance to finish. What were you about to say? Eli, I’d like to hear your concern after.”</span></button>
+</div>
+<div id="feedback" class="result" hidden>
+<h3 id="result-heading" tabindex="-1"></h3>
+<blockquote id="next-line"></blockquote>
+<p id="analysis"></p>
+<button type="button" id="reset">Reset and try again</button>
+</div>
+</section>
+<noscript><p>JavaScript is off. Maya’s turn is still unfinished; the response that explicitly returns to her and gives Eli a clear turn afterward protects space for both.</p></noscript>
+</main>
+<footer>Fictional teaching exercise, not a clinical protocol. The exercise does not send or save your choices.</footer>
+<script>
+'use strict';
+const responses={
+ summary:{person:'Student', heading:'Next: the student keeps the floor', line:'The student keeps talking: “So let’s start with a plan for that first night.”', explanation:'A summary may help later, but the student has not heard Maya finish. Naming a shared worry now makes a guess sound like agreement. Ask what Maya was going to say before deciding what they have in common.'},
+ detail:{person:'Eli', heading:'Next: Eli continues', line:'Eli: “I don’t know who I’d call if I needed help.”', explanation:'Eli’s concern is legitimate and this invites a useful detail. But Maya’s answer is deferred immediately after she was spoken over. A promise to circle back is not the same as giving her the floor now.'},
+ repair:{person:'Maya', heading:'Next: Maya finishes; Eli has a turn after', line:'Maya: “I was going to say I’m worried people will make plans for me without asking.”', explanation:'The student owns not protecting Maya’s chance to finish, without claiming to have interrupted her. Maya gets the next turn and Eli knows he will be heard next. Success here means the unfinished answer can surface, not that either person agrees or that discharge is settled.'}
+};
+const buttons=[...document.querySelectorAll('[data-choice]')];
+const people=[...document.querySelectorAll('[data-person]')];
+const feedback=document.getElementById('feedback');
+const heading=document.getElementById('result-heading');
+const nextLine=document.getElementById('next-line');
+const analysis=document.getElementById('analysis');
+let previous=null;
+function select(button) {
+ const result=responses[button.dataset.choice];
+ previous=button;
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ people.forEach(person=>{const active=person.dataset.person===result.person;person.dataset.active=String(active);person.querySelector('.badge').hidden=!active;});
+ heading.textContent=result.heading;
+ nextLine.textContent=result.line;
+ analysis.textContent=result.explanation;
+ feedback.hidden=false;
+ heading.focus();
+}
+buttons.forEach(b=>b.addEventListener('click',()=>select(b)));
+document.getElementById('reset').addEventListener('click',()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed','false'));
+ people.forEach(person=>{person.dataset.active='false';person.querySelector('.badge').hidden=true;});
+ feedback.hidden=true;heading.textContent='';nextLine.textContent='';analysis.textContent='';
+ (previous??buttons[0]).focus();previous=null;
+});
+</script>
+</body>
+</html>
