@@ -247,3 +247,12 @@ test('"can\'t go on" and a modal keep a third-person subject; leaving a call is 
     assert.equal(wellbeingStop(t).stop, true, t);
   }
 });
+
+test('"not safe" stops unless it is about a claim or plan; a closed quote ends the statement', () => {
+  for (const t of ["I'm not safe to be alone.", 'I am not safe to go home.', "I'm not safe with the pills here.", 'Theo wrote "I am okay." I want to die.', "Theo said 'I am okay.' I want to die."]) {
+    assert.equal(wellbeingStop(t).stop, true, t);
+  }
+  for (const t of ["I'm not safe to say that.", "I'm not safe to assume that.", 'Theo wrote "I\'m tired. I want to die."']) {
+    assert.equal(wellbeingStop(t).stop, false, t);
+  }
+});
