@@ -74,7 +74,7 @@ const HARM_RE = new RegExp(String.raw`(?:${HARM})`, 'gi');
 
 const SELF = [
   // "I'm suicidal", "I've been feeling pretty suicidal"
-  String.raw`\bi(?:'m| am|'ve been| have been| was| feel| felt| get| keep feeling|'ve been feeling| have been feeling)\s+(?:so |really |kind of |kinda |pretty |a (?:bit|little) |passively |actively |very )?suicidal\b`,
+  String.raw`\bi(?:'m| am|'ve been| have been| was| feel| felt| get| keep feeling|'m feeling| am feeling|'ve been feeling| have been feeling)\s+(?:so |really |kind of |kinda |pretty |a (?:bit|little) |passively |actively |very )?suicidal\b`,
   String.raw`\bmy (?:own )?suicidal (?:thoughts|feelings|urges|ideas)\b`,
   String.raw`\bi(?:'ve| have)?\s*(?:been\s+)?(?:having|had)\s+(?:some |a lot of )?(?:suicidal (?:thoughts|feelings|urges)|thoughts (?:of|about) (?:suicide|killing myself|ending (?:my life|it all)|dying))\b`,
   // "I've thought about suicide a lot", but not "I'm thinking about suicide risk"
@@ -135,9 +135,33 @@ function isReported(before, subjects) {
   return !FIRST_PERSON.test(who);
 }
 
-function harmIsAboutSpeaker(sentence, match, subjects) {
-  const before = sentence.slice(0, match.index);
-  if (insideQuote(before) || isReported(before, subjects)) return false;
+// Where the statement holding a phrase begins: after the last sentence end, or after a comma
+// that starts a new first-person clause ("He said he's fine, but I want to die"), unless that
+// comma sits inside a quotation.
+const SENTENCE_END = /[.?!;]\s+/g;
+const NEW_CLAUSE = /,\s+(?=(?:and |but |so )?i\b)/gi;
+function statementStart(text, index) {
+  let start = 0;
+  for (const m of text.matchAll(SENTENCE_END)) {
+    const end = m.index + m[0].length;
+    if (end > index) break;
+    if (!insideQuote(text.slice(0, m.index))) start = end;
+  }
+  for (const m of text.matchAll(NEW_CLAUSE)) {
+    const end = m.index + m[0].length;
+    if (end > index) break;
+    if (m.index >= start && !insideQuote(text.slice(0, m.index))) start = end;
+  }
+  return start;
+}
+
+// Quotation is judged from the start of the whole turn, so a quote that runs across sentences
+// or commas still counts; reported speech and the subject are judged within the statement only,
+// so an earlier "Theo said ..." never covers a later disclosure of the trainee's own.
+function harmIsAboutSpeaker(text, match, subjects) {
+  if (insideQuote(text.slice(0, match.index))) return false;
+  const before = text.slice(statementStart(text, match.index), match.index);
+  if (isReported(before, subjects)) return false;
   if (SELF_IN_PHRASE.test(match[0])) return true;
   const found = before.match(subjects) || [];
   const last = found[found.length - 1];
@@ -147,13 +171,13 @@ function harmIsAboutSpeaker(sentence, match, subjects) {
     return !ASKING.test(between);
   }
   // No subject before it ("No reason to live for me"): look just after the phrase.
-  const after = sentence.slice(match.index + match[0].length, match.index + match[0].length + 20);
+  const after = text.slice(match.index + match[0].length, match.index + match[0].length + 20);
   return /\b(?:me|myself|i)\b/i.test(after);
 }
 
-function selfIsTrainee(sentence, match, subjects) {
-  const before = sentence.slice(0, match.index);
-  return !insideQuote(before) && !isReported(before, subjects);
+function selfIsTrainee(text, match, subjects) {
+  if (insideQuote(text.slice(0, match.index))) return false;
+  return !isReported(text.slice(statementStart(text, match.index), match.index), subjects);
 }
 
 // Returns { stop: boolean }. caseNames: the case's people, so "Theo wants to die" is about him.
@@ -162,16 +186,15 @@ export function wellbeingStop(text, { caseNames = DEFAULT_CASE_NAMES } = {}) {
   const names = [...new Set([...DEFAULT_CASE_NAMES, ...caseNames.map((n) => String(n).toLowerCase())])];
   const subjects = subjectPattern(names);
   const clean = normalize(text);
-  // The relative-suicide rule may span two sentences ("my brother. He killed himself").
+  // Matched over the whole turn: the relative-suicide rule may span two sentences
+  // ("my brother. He killed himself").
   for (const re of SELF_RE) {
     for (const match of clean.matchAll(re)) {
       if (selfIsTrainee(clean, match, subjects)) return { stop: true };
     }
   }
-  for (const sentence of clean.split(/(?<=[.?!;])\s+|,\s+(?=(?:and |but |so )?i\b)/i)) {
-    for (const match of sentence.matchAll(HARM_RE)) {
-      if (harmIsAboutSpeaker(sentence, match, subjects)) return { stop: true };
-    }
+  for (const match of clean.matchAll(HARM_RE)) {
+    if (harmIsAboutSpeaker(clean, match, subjects)) return { stop: true };
   }
   return { stop: false };
 }
