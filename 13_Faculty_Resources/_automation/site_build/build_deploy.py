@@ -630,8 +630,13 @@ _copy_required(os.path.join(LIB, "03_Core_Topics", "Neurocognitive", "illustrati
                os.path.join(OUT, "illustrations", "mara-kitchen.webp"), _missing_req)
 _copy_required(os.path.join(LIB, "05_Psychopharmacology", "Monitoring_and_Labs", "illustrations", "lithium-night-shift.webp"),
                os.path.join(OUT, "illustrations", "lithium-night-shift.webp"), _missing_req)
-for topic, scene in (("Anxiety", "pacing-hallway.webp"), ("Mood", "mood-breakfast.webp"),
-                     ("Impulse_Control", "impulse-breakfast.avif")):
+for topic, scene in (
+    ("Anxiety", "pacing-hallway.webp"),
+    ("Mood", "mood-breakfast.webp"),
+    ("Impulse_Control", "impulse-breakfast.avif"),
+    ("Anxiety", "ocd-drawer-breakfast.webp"),
+    ("Anxiety", "ocd-drawer-later.webp"),
+):
     _copy_required(os.path.join(LIB, "03_Core_Topics", topic, "illustrations", scene),
                    os.path.join(OUT, "illustrations", scene), _missing_req)
 _copy_required(os.path.join(LIB, "03_Core_Topics", "Psychosis", "illustrations", "ari-between-admissions.webp"),
@@ -645,7 +650,7 @@ os.makedirs(os.path.join(OUT, ren_audio), exist_ok=True)
 for cue in ("REN-01.mp3", "REN-05.mp3", "REN-09.mp3", "REN-16.mp3"):
     _copy_required(os.path.join(LIB, "06_Family_and_Relational", ren_audio, cue),
                    os.path.join(OUT, ren_audio, cue), _missing_req)
-for scene in ("ren-before-rounds.webp", "family-meeting-pause.webp"):
+for scene in ("ren-before-rounds.webp", "family-meeting-pause.webp", "nell-private.avif", "nell-meeting.avif"):
     _copy_required(os.path.join(LIB, "06_Family_and_Relational", "illustrations", scene),
                    os.path.join(OUT, "illustrations", scene), _missing_req)
 _copy_required(os.path.join(LIB, "05_Psychopharmacology", "ECT_Neuromodulation", "illustrations", "robin-memory.webp"),
@@ -657,6 +662,10 @@ _copy_required(os.path.join(LIB, "03_Core_Topics", "Nutrition", "illustrations",
 for scene in ("therapy-chain-phone.avif", "therapy-chain-hall.avif",
               "evening-call-home.avif", "evening-call-unit.avif"):
     _copy_required(os.path.join(LIB, "02_Clinical_Skills", "Psychotherapy", "illustrations", scene),
+                   os.path.join(OUT, "illustrations", scene), _missing_req)
+for posture in ("lying", "sitting", "standing"):
+    scene = f"duarte-{posture}.webp"
+    _copy_required(os.path.join(LIB, "03_Core_Topics", "Geriatric", "illustrations", scene),
                    os.path.join(OUT, "illustrations", scene), _missing_req)
 # The Front Door's self-hosted display face and its licence (frontdoor.css @font-face). The
 # resident build derives from this tree, so this one copy serves both sites.

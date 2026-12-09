@@ -88,6 +88,10 @@ common.copy_required_sources(RES_EXTRA, LIB, OUT+"/content", label="resident con
 common.copy_required_sources(
     [("14_Tracks/Resident/illustrations/evening-med-pass.webp", "evening-med-pass.webp")],
     LIB, OUT+"/illustrations", label="resident MAR exercise")
+common.copy_required_sources(
+    [("14_Tracks/Resident/illustrations/fern-calendar.webp", "fern-calendar.webp")],
+    LIB, OUT+"/illustrations", label="resident illustrations",
+)
 
 # ---- CRISIS-CONTACT BLOCK on resident-only markdown ----------------------------------
 # The pages inherited via the MS3 copytree already carry the RENDERED block, because
