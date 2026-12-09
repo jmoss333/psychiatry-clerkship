@@ -197,7 +197,8 @@ function governingSubject(before, phrase, subjects) {
     // A modal before "and" is shared ("she might be exhausted and want to die"): the subject still governs.
     const sharedModal = /\b(?:might|may|could|would|should|will|can|must)\b[^,.;]*\b(?:and|but)\b/i.test(rest) || /^'(?:ll|d)\b/i.test(rest);
     // A modal just before the phrase fits any subject ("he is exhausted and might want to die").
-    const modalBefore = /\b(?:might|may|could|would|should|will|can|must)(?:\s+(?:just|really|still|also|even))?\s*$/i.test(rest);
+    // So does an auxiliary ("and does want to die", "and did want to die").
+    const modalBefore = /\b(?:might|may|could|would|should|will|can|must|does|did|doesn't|didn't|has|had|is|was|keeps|kept)(?:\s+(?:just|really|still|also|even|not))?\s*$/i.test(rest);
     if (isOther && !sharedModal && !modalBefore && BARE_VERB.test(phrase) && /\b(?:and|but)\b/i.test(rest)) continue;
     return s;
   }
@@ -215,7 +216,11 @@ function harmIsAboutSpeaker(text, match, subjects) {
   const last = governingSubject(before, match[0], subjects);
   if (last) {
     if (!FIRST_PERSON.test(last.word)) return false;
-    return !ASKING.test(before.slice(last.end));
+    // Only the predicate that governs the phrase counts: "I tried talking but still want to die"
+    // is not raising a topic, though "talking" appears earlier.
+    const between = before.slice(last.end);
+    const predicate = between.split(/\b(?:and|but|yet|so|still|though|although)\b|[,;]/i).pop();
+    return !ASKING.test(predicate);
   }
   // No subject before it ("No reason to live for me"): look just after the phrase.
   const after = text.slice(match.index + match[0].length, match.index + match[0].length + 20);
