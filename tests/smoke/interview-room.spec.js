@@ -32,6 +32,7 @@ const ID_PATTERN = /^[A-Za-z0-9_-]{22}$/;
 const CONSENT_VERSION = '2026-09-26-realtime-v1';
 const REALTIME_MODEL = 'test-realtime-model';
 const TRANSCRIPTION_MODEL = 'test-transcription-model';
+const PILOT_CODE = 'supervisor-test-code';
 const ROOM_MODE_KEY = 'cw_sp_room_mode_v1';
 const CONSENT_KEY = 'cw_sp_spoken_consent_v1';
 
@@ -403,11 +404,15 @@ async function installFakes(page, scenario = {}, siteOrigin = '') {
       if (typeof init.body === 'string') {
         try { body = JSON.parse(init.body); } catch (error) { body = init.body; }
       }
-      const record = { url: requestUrl.pathname + requestUrl.search, method, headers, body, keepalive: !!init.keepalive };
+      const record = { origin: requestUrl.origin, url: requestUrl.pathname + requestUrl.search, method, headers, body, keepalive: !!init.keepalive, redirect: init.redirect };
       testLog.fetches.push(record);
 
       if (requestUrl.pathname.endsWith('/sp/realtime')) {
-        if (headers['x-student-key'] !== 'student-test-key') {
+        const pilotCode = window.__voiceScenario.pilotCode;
+        if (pilotCode && headers['x-student-key'] === 'student-test-key' && method === 'GET') {
+          return json({ enabled: false, acceptingSessions: false, cases: [] });
+        }
+        if (headers['x-student-key'] !== (pilotCode || 'student-test-key')) {
           return json({ error: { code: 'unauthorized', message: 'Correct the rotation passcode.' } }, 401);
         }
         if (method === 'GET') {
@@ -613,6 +618,19 @@ async function completeSelfAssessment(page, suffix = '') {
   await page.getByLabel(/most afraid/i).fill(`A fictional concern ${suffix}`.trim());
   await page.getByLabel(/wish you had asked/i).fill(`A fictional follow-up ${suffix}`.trim());
   await page.getByLabel(/one-line problem representation/i).fill(`A fictional formulation ${suffix}`.trim());
+}
+
+async function expectLocalSpokenDebrief(page, learnerLine) {
+  await expect(page.getByRole('heading', { name: 'Your read, then the room’s' })).toBeVisible();
+  const exchanges = page.locator('#exchange-review');
+  const summary = exchanges.locator('summary');
+  await expect(summary).toHaveText('Review learner and patient exchanges (1)');
+  await summary.click();
+  await expect(exchanges.locator('ol > li > p')).toHaveText([
+    `Learner: ${learnerLine}`,
+    `Patient: ${PATIENT_REPLY}`,
+  ]);
+  expect((await log(page)).fetches.filter(({ body }) => body?.mode === 'evaluate')).toHaveLength(0);
 }
 
 async function beginTyped(page) {
@@ -826,7 +844,7 @@ test('a spoken encounter: the opening is spoken from a Director brief, learner s
   expect(everything).not.toContain(PATIENT_REPLY);
   expect(Object.keys(stored.local).every((key) => key.startsWith('cw_'))).toBe(true);
 
-  // Ending hangs the call up exactly once, then the debrief evaluates the recorded turns.
+  // Ending hangs the call up exactly once. The learner reviews the recorded exchange locally.
   await page.getByRole('button', { name: 'End encounter' }).click();
   await expect(page.getByLabel(/most afraid/i)).toBeFocused();
   captured = await log(page);
@@ -837,12 +855,8 @@ test('a spoken encounter: the opening is spoken from a Director brief, learner s
   expect(captured.events).toContain('pc:close');
   await completeSelfAssessment(page);
   await page.getByRole('button', { name: /show the debrief/i }).click();
-  await expect(page.getByText('Your read, then the room’s')).toBeVisible();
-  captured = await log(page);
-  const evaluation = captured.fetches.find(({ body }) => body?.mode === 'evaluate');
-  expect(evaluation.body.encounterId).toBe(start.body.encounterId);
-  expect(evaluation.body.turns).toEqual([{ me: LEARNER_LINE, pt: PATIENT_REPLY }]);
-  expect(realtimeCalls(captured, 'end')).toHaveLength(1);
+  await expectLocalSpokenDebrief(page, LEARNER_LINE);
+  expect(realtimeCalls(await log(page), 'end')).toHaveLength(1);
 });
 
 test('sustained learner speech takes the floor in order — cancel, clear, truncate — and the cut reply is recorded as uncertain, never as heard text', async ({ page }) => {
@@ -876,15 +890,12 @@ test('sustained learner speech takes the floor in order — cancel, clear, trunc
   expect(turn.body.items.map(({ text }) => text)).toEqual(['Sorry — what keeps you going?']);
   expect(turn.body.lastPatient).toEqual({ itemId: expect.stringMatching(/^item_/), status: 'interrupted' });
 
-  // The debrief carries the marker for the cut reply, not the words the learner may not have heard.
+  // The exchange review shows the completed reply. The interruption is marked in the room above.
   await page.evaluate(() => window.__rtFake.finishPatientAudio());
   await page.getByRole('button', { name: 'End encounter' }).click();
   await completeSelfAssessment(page);
   await page.getByRole('button', { name: /show the debrief/i }).click();
-  captured = await log(page);
-  const evaluation = captured.fetches.find(({ body }) => body?.mode === 'evaluate');
-  expect(evaluation.body.turns).toEqual([{ me: 'Sorry — what keeps you going?', pt: PATIENT_REPLY }]);
-  expect(JSON.stringify(evaluation.body.turns)).not.toContain(OPENING);
+  await expectLocalSpokenDebrief(page, 'Sorry — what keeps you going?');
 });
 
 test('Stop marks the reply uncertain and Say that again repeats it in full from a repeat brief; the repeat replaces the marker', async ({ page }) => {
@@ -921,9 +932,7 @@ test('Stop marks the reply uncertain and Say that again repeats it in full from 
   await page.getByRole('button', { name: 'End encounter' }).click();
   await completeSelfAssessment(page);
   await page.getByRole('button', { name: /show the debrief/i }).click();
-  captured = await log(page);
-  const evaluation = captured.fetches.find(({ body }) => body?.mode === 'evaluate');
-  expect(evaluation.body.turns).toEqual([{ me: LEARNER_LINE, pt: PATIENT_REPLY }]);
+  await expectLocalSpokenDebrief(page, LEARNER_LINE);
 });
 
 test('a short backchannel while the patient speaks never cancels the reply or posts a turn', async ({ page }) => {
@@ -964,8 +973,7 @@ test('blocked autoplay is surfaced as sound off; a reply that never played is ma
   await page.getByRole('button', { name: 'End encounter' }).click();
   await completeSelfAssessment(page);
   await page.getByRole('button', { name: /show the debrief/i }).click();
-  const evaluation = (await log(page)).fetches.find(({ body }) => body?.mode === 'evaluate');
-  expect(evaluation.body.turns).toEqual([{ me: LEARNER_LINE, pt: PATIENT_REPLY }]);
+  await expectLocalSpokenDebrief(page, LEARNER_LINE);
 });
 
 test('typing inside the spoken room is a learner turn, and a possible real-patient detail is held before it leaves the browser', async ({ page }) => {
@@ -1018,7 +1026,7 @@ test('the turn cap closes the room with the final reply visible and one route ou
   expect(realtimeCalls(await log(page), 'end')).toHaveLength(1);
 });
 
-test('a dropped connection offers Reconnect and Continue typing; continuing keeps the encounter and its turns', async ({ page }) => {
+test('a dropped connection offers reconnect and offline typing with the existing conversation', async ({ page }) => {
   await openRoom(page, { consented: true });
   await enterSpokenRoom(page);
   await learnerSays(page, LEARNER_LINE);
@@ -1064,12 +1072,11 @@ test('a dropped connection offers Reconnect and Continue typing; continuing keep
   expect(realtimeCalls(captured, 'end')).toHaveLength(2);
   await composer.fill('Thank you for telling me.');
   await page.getByRole('button', { name: 'Say it' }).click();
-  await expect(page.locator('.msg.pt').filter({ hasText: PATIENT_REPLY })).toHaveCount(2);
+  await expect(page.locator('.roomtools').getByText('Offline simulation', { exact: true })).toBeVisible();
+  await expect(page.locator('.msg.pt')).toHaveCount(3);
+  await expect(page.locator('.msg.pt').filter({ hasText: PATIENT_REPLY })).toHaveCount(1);
   captured = await log(page);
-  const converse = captured.fetches.find(({ body }) => body?.mode === 'converse');
-  expect(converse.body.encounterId).toBe(startBody.encounterId);
-  expect(converse.body.turns).toEqual([{ me: LEARNER_LINE, pt: PATIENT_REPLY }]);
-  expect(converse.body.turnId).toBe(2);
+  expect(captured.fetches.filter(({ body }) => body?.mode === 'converse')).toHaveLength(0);
   expect(realtimeCalls(captured, 'start')).toHaveLength(2);
 });
 
@@ -1268,6 +1275,80 @@ test('the speakers choice reaches the proxy as far-field audio setup', async ({ 
   expect(start.body.audioSetup).toBe('speakers');
   await expect(page.getByText('Spoken room · speakers')).toBeVisible();
   expect((await storageSnapshot(page)).local.cw_sp_audio_setup_v1).toBe('speakers');
+});
+
+test('a supervisor can unlock Dana speech for the page while typed setup uses the learner passcode and the debrief stays local', async ({ page }) => {
+  await openRoom(page, { consented: true, pilotCode: PILOT_CODE });
+  await expect(supportedButton(page)).toBeDisabled();
+  await page.getByRole('button', { name: /setup/i }).click();
+  await page.getByText('Supervised voice pilot (optional)').click();
+  const field = page.getByLabel('Supervisor voice pilot code');
+  await field.fill(PILOT_CODE);
+  await page.getByRole('button', { name: 'Save & test connection' }).click();
+  await expect(page.getByText(/Dana’s supervised spoken pilot is unlocked/)).toBeVisible();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
+  await enterSpokenRoom(page);
+  await learnerSays(page, LEARNER_LINE);
+  await expect(page.locator('.msg.pt').filter({ hasText: PATIENT_REPLY })).toBeVisible();
+  await expect(page.locator('.audiostatus')).toContainText(/Listening/i);
+  await page.getByRole('button', { name: 'End encounter' }).click();
+  await completeSelfAssessment(page);
+  await page.getByRole('button', { name: /show the debrief/i }).click();
+  await expectLocalSpokenDebrief(page, LEARNER_LINE);
+
+  const captured = await log(page);
+  for (const op of [null, 'start', 'turn', 'end']) {
+    const calls = realtimeCalls(captured, op);
+    expect(calls.length).toBeGreaterThan(0);
+    expect(calls.at(-1).headers['x-student-key']).toBe(PILOT_CODE);
+    expect(calls.at(-1).redirect).toBe('error');
+  }
+  const typedRequests = captured.fetches.filter(({ url }) => url === '/api/sp');
+  expect(typedRequests.some(({ method }) => method === 'GET')).toBe(true);
+  for (const { headers } of typedRequests) expect(headers['x-student-key']).toBe('student-test-key');
+  for (const { url, body } of captured.fetches) {
+    expect(url).not.toContain(PILOT_CODE);
+    expect(JSON.stringify(body)).not.toContain(PILOT_CODE);
+  }
+  expect(JSON.stringify(await storageSnapshot(page))).not.toContain(PILOT_CODE);
+  expect(page.url()).not.toContain(PILOT_CODE);
+  await page.reload();
+  await expect(supportedButton(page)).toBeDisabled();
+  await expect.poll(async () => realtimeCalls(await log(page)).length).toBeGreaterThan(0);
+  expect(realtimeCalls(await log(page))[0].headers['x-student-key']).toBe('student-test-key');
+});
+
+test('a changed endpoint or cleared setup cannot reuse the supervisor voice code', async ({ page }) => {
+  await openRoom(page, { pilotCode: PILOT_CODE });
+  await page.getByRole('button', { name: /setup/i }).click();
+  await page.getByText('Supervised voice pilot (optional)').click();
+  const field = page.getByLabel('Supervisor voice pilot code');
+  const learner = page.getByLabel('Passcode', { exact: true });
+  const save = page.getByRole('button', { name: 'Save & test connection' });
+  await field.fill('invalid-pilot-code');
+  await save.click();
+  await expect(page.getByText(/supervised spoken pilot could not be opened/)).toBeVisible();
+  await field.fill(PILOT_CODE);
+  await save.click();
+  await expect(page.getByText(/Dana’s supervised spoken pilot is unlocked/)).toBeVisible();
+  await page.getByLabel('Endpoint URL').fill('https://another-site.example/api/sp');
+  await expect(field).toHaveValue('');
+  await save.click();
+  await expect.poll(async () => (await log(page)).fetches.filter(({ origin }) => origin === 'https://another-site.example').length).toBeGreaterThanOrEqual(2);
+  for (const request of (await log(page)).fetches.filter(({ origin }) => origin === 'https://another-site.example')) {
+    expect(request.headers['x-student-key']).toBe('student-test-key');
+  }
+  await page.getByLabel('Endpoint URL').fill('/api/sp');
+  await field.fill(PILOT_CODE);
+  await save.click();
+  await expect(page.getByText(/Dana’s supervised spoken pilot is unlocked/)).toBeVisible();
+  await page.getByRole('button', { name: 'Clear passcode', exact: true }).click();
+  await expect(field).toHaveValue('');
+  await expect(learner).toHaveValue('');
+  await learner.fill('student-test-key');
+  await save.click();
+  await expect.poll(async () => realtimeCalls(await log(page)).at(-1)?.headers['x-student-key']).toBe('student-test-key');
+  await expect(supportedButton(page)).toBeDisabled();
 });
 
 test('setup surfaces a typed server error message without object coercion', async ({ page }) => {

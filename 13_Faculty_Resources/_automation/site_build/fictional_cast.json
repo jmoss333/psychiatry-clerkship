@@ -10,6 +10,15 @@
       ]
     },
     {
+      "id": "celia-family-call",
+      "name": "Celia",
+      "pronouns": "she",
+      "role": "patient",
+      "pages": [
+        "03_Core_Topics/Ethics_Legal/ethics_law_confidentiality_inpatient_teaching.md"
+      ]
+    },
+    {
       "id": "noor-brief-psychotherapy",
       "name": "Noor",
       "pronouns": "she",
@@ -241,6 +250,7 @@
       "pronouns": "he",
       "role": "patient",
       "pages": [
+        "02_Clinical_Skills/Differential_Diagnosis/inpatient_differential_scaffolds.md",
         "03_Core_Topics/Mood/mood_disorders_inpatient_teaching.md"
       ]
     },
@@ -359,6 +369,42 @@
       "role": "patient",
       "pages": [
         "04_Acute_and_Safety/Toxidromes/hyperthermia_toxidromes_inpatient_teaching.md"
+      ]
+    },
+    {
+      "id": "lucia-safety-planning",
+      "name": "Lucía",
+      "pronouns": "she",
+      "role": "patient",
+      "pages": [
+        "04_Acute_and_Safety/Suicide_Risk_and_Safety_Planning/suicide_risk_safety_planning_inpatient_teaching.md"
+      ]
+    },
+    {
+      "id": "lynn-grief-consult",
+      "name": "Lynn",
+      "pronouns": "she",
+      "role": "wife",
+      "pages": [
+        "14_Tracks/MS3/Student_Ready_Pack/04_expansion_modules/consult_capacity_delirium_catatonia_withdrawal.md"
+      ]
+    },
+    {
+      "id": "kai-whose-agenda",
+      "name": "Kai",
+      "pronouns": "they",
+      "role": "patient",
+      "pages": [
+        "06_Family_and_Relational/family_meeting_playbook_90min.md"
+      ]
+    },
+    {
+      "id": "ada-whose-agenda",
+      "name": "Ada",
+      "pronouns": "she",
+      "role": "Kai's sister",
+      "pages": [
+        "06_Family_and_Relational/family_meeting_playbook_90min.md"
       ]
     }
   ],
