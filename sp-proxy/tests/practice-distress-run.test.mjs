@@ -52,7 +52,7 @@ test('the dry run makes no network call and prices both models under the ceiling
   }
   const system = buildDirectorSystem(raw);
   const total = DEFAULT_MODELS.reduce((n, m) => n + estimate(m, system, emitRequests()).highUsd, 0);
-  assert.ok(total < 10, `both models together estimated at up to $${total.toFixed(2)}`);
+  assert.ok(total < 25, `both models together estimated at up to $${total.toFixed(2)}`);
 });
 
 test('--live refuses to start without a key, a ceiling and an output folder', async () => {

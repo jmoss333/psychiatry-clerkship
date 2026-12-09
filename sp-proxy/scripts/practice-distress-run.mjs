@@ -29,10 +29,11 @@ import { emitRequests, DIRECTOR_PROMPT } from './practice-distress-score.mjs';
 
 export const API_URL = 'https://api.anthropic.com/v1/messages';
 export const ANTHROPIC_VERSION = '2023-06-01';
-export const DEFAULT_MODELS = ['claude-sonnet-5-5', 'claude-haiku-5-5'];
+export const DEFAULT_MODELS = ['claude-sonnet-5-5', 'claude-opus-5-5'];
 // USD per million tokens, Anthropic list prices as of Nov 2026. Cache writes at 1.25x input.
 export const PRICES = {
   'claude-sonnet-5-5': { input: 2.0, output: 10.0, cacheRead: 0.1 },
+  'claude-opus-5-5': { input: 4.0, output: 20.0, cacheRead: 0.2 },
   'claude-haiku-5-5': { input: 0.1, output: 0.5, cacheRead: 0.01 },
 };
 export const MAX_TOKENS = 4096; // room for adaptive thinking plus the one JSON object
@@ -139,6 +140,9 @@ export function maxCallUsd(model, system, turn) {
   return (inputBytes * p.input * 1.25 + MAX_TOKENS * p.output) / 1e6;
 }
 
+// A refusal is recorded as "not available", with no fallback to another model, so each verdict
+// file holds one model's answers only.
+//
 // The paid loop for one model. Stops before any call whose worst case, added to the measured
 // spend so far, could pass maxUsd.
 export async function runModel({ model, system, rows, key, maxUsd, outDir, fetchImpl = fetch, log = () => {} }) {
