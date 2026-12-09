@@ -1,6 +1,6 @@
 {
   "_note": "Resolved citation metadata, written by bin/refresh_citation_attribution_cache.py and read by bin/check_citation_attribution.py, which never touches the network. Keyed by lowercased DOI and by PMID. status 'not-found' is a verdict (the service answered and there is no such paper) and FAILS the gate; an identifier absent from this file also fails, because a gate that skips what it cannot resolve rebuilds the hole PR #672 walked through. Refresh is a deliberate human act, never a CI step.",
-  "refreshedAt": "2026-11-30",
+  "refreshedAt": "2026-12-07",
   "dois": {
     "10.1001/archinte.166.10.1092": {
       "title": "A Brief Measure for Assessing Generalized Anxiety Disorder",
@@ -2621,6 +2621,33 @@
       "resolvedAt": "2026-09-27",
       "pmid": "31196794"
     },
+    "10.1016/s2215-0366(22)00304-2": {
+      "title": "The response of subgroups of patients with schizophrenia to different antipsychotic drugs: a systematic review and meta-analysis",
+      "container": "The Lancet Psychiatry",
+      "containerAlt": [
+        "Lancet Psychiatry",
+        "The Lancet Psychiatry",
+        "The lancet. Psychiatry"
+      ],
+      "year": 2022,
+      "authors": [
+        "Leucht",
+        "Chaimani",
+        "Krause",
+        "Schneider-Thoma",
+        "Wang",
+        "Dong",
+        "Samara",
+        "Peter",
+        "Huhn",
+        "Priller",
+        "Davis"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-07",
+      "pmid": "36228647"
+    },
     "10.1016/s2215-0366(23)00095-0": {
       "title": "Buprenorphine versus methadone for the treatment of opioid dependence: a systematic review and meta-analysis of randomised and observational studies",
       "container": "The Lancet Psychiatry",
@@ -2675,6 +2702,97 @@
       "status": "resolved",
       "resolvedAt": "2026-09-27",
       "pmid": "37774723"
+    },
+    "10.1016/s2215-0366(25)00031-8": {
+      "title": "INTEGRATE: international guidelines for the algorithmic treatment of schizophrenia",
+      "container": "The Lancet Psychiatry",
+      "containerAlt": [
+        "Lancet Psychiatry",
+        "The Lancet Psychiatry",
+        "The lancet. Psychiatry"
+      ],
+      "year": 2025,
+      "authors": [
+        "McCutcheon",
+        "Pillinger",
+        "Varvari",
+        "Halstead",
+        "Ayinde",
+        "Crossley",
+        "Correll",
+        "Hahn",
+        "Howes",
+        "Kane",
+        "Kabir",
+        "Konradsson-Geuken",
+        "Lennox",
+        "Hui",
+        "Rossell",
+        "Solmi",
+        "Sommer",
+        "Taipale",
+        "Uchida",
+        "Venkatasubramanian",
+        "Warren",
+        "Agid",
+        "Arango",
+        "de Bartolomeis",
+        "Bittner",
+        "Bressan",
+        "Buchanan",
+        "Cecere",
+        "Chen",
+        "Citrome",
+        "Dollfus",
+        "Dursun",
+        "Ebdrup",
+        "Elkis",
+        "Emsley",
+        "Fernandez-Egea",
+        "Fleischhacker",
+        "Freudenreich",
+        "Gadelha",
+        "Gangadin",
+        "Gaughran",
+        "Hallak",
+        "Hasan",
+        "Homan",
+        "Jauhar",
+        "Kaiser",
+        "Kwon",
+        "Lee",
+        "Leucht",
+        "Libiger",
+        "Leweke",
+        "MacCabe",
+        "Marder",
+        "Marques",
+        "Melle",
+        "Mucci",
+        "Nakajima",
+        "O'Donoghue",
+        "Ojagbemi",
+        "Perry",
+        "Roos",
+        "Rubio",
+        "Rybakowski",
+        "Sachs",
+        "Siu",
+        "Suzuki",
+        "Taylor",
+        "Takeuchi",
+        "Thirthalli",
+        "Thomas",
+        "Üçok",
+        "Varambally",
+        "Vasiliu",
+        "Wagner",
+        "Siskind"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-07",
+      "pmid": "40179920"
     },
     "10.1017/s0033291717002537": {
       "title": "Suicide risk assessment among psychiatric inpatients: a systematic review and meta-analysis of high-risk categories",
@@ -3647,6 +3765,71 @@
       "status": "resolved",
       "resolvedAt": "2026-09-27",
       "pmid": "34013325"
+    },
+    "10.1093/schbul/sbae017": {
+      "title": "Duration of Untreated Psychosis and Outcomes in First-Episode Psychosis: Systematic Review and Meta-analysis of Early Detection and Intervention Strategies",
+      "container": "Schizophrenia Bulletin",
+      "containerAlt": [
+        "Schizophr Bull",
+        "Schizophrenia Bulletin",
+        "Schizophrenia bulletin"
+      ],
+      "year": 2024,
+      "authors": [
+        "Salazar de Pablo",
+        "Guinart",
+        "Armendariz",
+        "Aymerich",
+        "Catalan",
+        "Alameda",
+        "Rogdaki",
+        "Martinez Baringo",
+        "Soler-Vidal",
+        "Oliver",
+        "Rubio",
+        "Arango",
+        "Kane",
+        "Fusar-Poli",
+        "Correll"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-07",
+      "pmid": "38491933"
+    },
+    "10.1093/schbul/sbag023": {
+      "title": "Clinical Practice Guideline on the Choice of First Antipsychotic Medicine for Females Experiencing a First-Episode of Psychosis",
+      "container": "Schizophrenia Bulletin",
+      "containerAlt": [
+        "Schizophr Bull",
+        "Schizophrenia Bulletin",
+        "Schizophrenia bulletin"
+      ],
+      "year": 2026,
+      "authors": [
+        "Hynes-Ryan",
+        "Keating",
+        "Carolan",
+        "Brand",
+        "Dazzan",
+        "Gaughran",
+        "Hahn",
+        "Halstead",
+        "Harrington",
+        "Hartnett",
+        "Kelleher",
+        "Lyne",
+        "McNicholas",
+        "O’Connor",
+        "Perry",
+        "Sadowska",
+        "O’Donoghue",
+        "Sommer"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-07",
+      "pmid": "41793755"
     },
     "10.1093/schbul/sbz038": {
       "title": "Effectiveness of Family Intervention for Preventing Relapse in First-Episode Psychosis Until 24 Months of Follow-up: A Systematic Review With Meta-analysis of Randomized Controlled Trials",
@@ -4733,6 +4916,31 @@
       "resolvedAt": "2026-10-11",
       "pmid": "38695002"
     },
+    "10.1176/appi.ps.201800067": {
+      "title": "Racial-Ethnic Disparities in First-Episode Psychosis Treatment Outcomes From the RAISE-ETP Study",
+      "container": "PS",
+      "containerAlt": [
+        "PS",
+        "Psychiatr Serv",
+        "Psychiatric Services",
+        "Psychiatric services (Washington, D.C.)"
+      ],
+      "year": 2018,
+      "authors": [
+        "Oluwoye",
+        "Stiles",
+        "Monroe-DeVita",
+        "Chwastiak",
+        "McClellan",
+        "Dyck",
+        "Cabassa",
+        "McDonell"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-07",
+      "pmid": "30152275"
+    },
     "10.1176/appi.ps.201900633": {
       "title": "Psychoeducation for Inpatients With First-Episode Psychosis: Results From a Survey of Psychiatry Trainees in New York City",
       "container": "PS",
@@ -4811,6 +5019,44 @@
       "status": "resolved",
       "resolvedAt": "2026-09-28",
       "pmid": "26546499"
+    },
+    "10.1177/0269881119889296": {
+      "title": "Evidence-based guidelines for the pharmacological treatment of schizophrenia: Updated recommendations from the British Association for Psychopharmacology",
+      "container": "J Psychopharmacol",
+      "containerAlt": [
+        "J Psychopharmacol",
+        "Journal of Psychopharmacology",
+        "Journal of psychopharmacology (Oxford, England)"
+      ],
+      "year": 2019,
+      "authors": [
+        "Barnes",
+        "Drake",
+        "Paton",
+        "Cooper",
+        "Deakin",
+        "Ferrier",
+        "Gregory",
+        "Haddad",
+        "Howes",
+        "Jones",
+        "Joyce",
+        "Lewis",
+        "Lingford-Hughes",
+        "MacCabe",
+        "Owens",
+        "Patel",
+        "Sinclair",
+        "Stone",
+        "Talbot",
+        "Upthegrove",
+        "Wieck",
+        "Yung"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-07",
+      "pmid": "31829775"
     },
     "10.1177/02698811221104058": {
       "title": "Systematic review and meta-analysis of augmentation and combination treatments for early-stage treatment-resistant depression",
@@ -5786,6 +6032,21 @@
       "source": "pubmed",
       "status": "resolved",
       "resolvedAt": "2026-11-10"
+    },
+    "38804773": {
+      "title": "Management of First-Episode Psychosis and Schizophrenia: Guidelines From the VA/DoD",
+      "container": "Am Fam Physician",
+      "containerAlt": [
+        "Am Fam Physician",
+        "American family physician"
+      ],
+      "year": 2024,
+      "authors": [
+        "Arnold"
+      ],
+      "source": "pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-07"
     }
   }
 }
