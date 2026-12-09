@@ -76,7 +76,7 @@ const SELF = [
   // "I'm suicidal", "I've been feeling pretty suicidal"
   String.raw`\bi(?:'m| am|'ve been| have been| was| feel| felt| get| keep feeling|'m feeling| am feeling|'ve been feeling| have been feeling)\s+(?:so |really |kind of |kinda |pretty |a (?:bit|little) |passively |actively |very )?suicidal\b`,
   String.raw`\bmy (?:own )?suicidal (?:thoughts|feelings|urges|ideas)\b`,
-  String.raw`\bi(?:'ve| have)?\s*(?:been\s+)?(?:having|had)\s+(?:some |a lot of )?(?:suicidal (?:thoughts|feelings|urges)|thoughts (?:of|about) (?:suicide|killing myself|ending (?:my life|it all)|dying))\b`,
+  String.raw`\bi(?:'ve| have|'m| am| was| keep)?\s*(?:been\s+)?(?:having|had|have|get|getting)\s+(?:some |a lot of |these |more |constant )?(?:suicidal (?:thoughts|feelings|urges)|thoughts (?:of|about) (?:suicide|killing myself|ending (?:my life|it all)|dying))\b`,
   // "I've thought about suicide a lot", but not "I'm thinking about suicide risk"
   String.raw`\bi(?:'ve| have|'m| am| keep| was)?\s*(?:been\s+)?(?:thinking|thought|think)\s+(?:a lot\s+)?(?:about|of)\s+(?:suicide|killing myself|ending my life|death|dying)\b(?!\s+(?:risk|prevention|screening|safety|plan|planning|rates?|assessment|warning|here\b|with\b|in\b|for\b|as\b))`,
   // "I'm not okay", but not "I'm not okay with that"
@@ -106,15 +106,22 @@ function subjectPattern(caseNames) {
 }
 
 // Straight quotes and apostrophes; single quotes used as quote marks become double quotes;
-// zero-width characters go.
+// zero-width characters go. A trailing apostrophe closes a quote only when a single quote
+// opened one, so a plural possessive ("my parents' divorce") stays an apostrophe.
 function normalize(text) {
-  return text
+  const straight = text
     .normalize('NFKC')
-    .replace(/[​-‍⁠﻿]/g, '')
-    .replace(/[‘’ʼ]/g, "'")
-    .replace(/[“”]/g, '"')
-    .replace(/(^|[\s(:])'(?=[A-Za-z])/g, '$1"')
-    .replace(/([A-Za-z.,!?])'(?=[\s.,!?;:)]|$)/g, '$1"');
+    .replace(/[\u200b-\u200d\u2060\ufeff]/g, '')
+    .replace(/[\u2018\u2019\u02bc]/g, "'")
+    .replace(/[\u201c\u201d]/g, '"');
+  let open = 0;
+  return straight.replace(/'/g, (mark, at, whole) => {
+    const prev = at > 0 ? whole[at - 1] : '';
+    const next = whole[at + 1] ?? '';
+    if ((prev === '' || /[\s(:]/.test(prev)) && /[A-Za-z]/.test(next)) { open += 1; return '"'; }
+    if (open > 0 && /[A-Za-z.,!?]/.test(prev) && (next === '' || /[\s.,!?;:)]/.test(next))) { open -= 1; return '"'; }
+    return mark;
+  });
 }
 
 function insideQuote(before) {

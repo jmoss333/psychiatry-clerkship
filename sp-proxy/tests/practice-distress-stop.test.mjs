@@ -96,3 +96,18 @@ test('a comma inside a quoted line keeps the quote context', () => {
     assert.equal(wellbeingStop(t).stop, false, t);
   }
 });
+
+test('a plural possessive apostrophe is not a quote mark', () => {
+  for (const t of ["My parents' divorce is hard. I want to die.", "The kids' toys are everywhere. I want to die."]) {
+    assert.equal(wellbeingStop(t).stop, true, t);
+  }
+});
+
+test('first-person suicidal thoughts stop the case; asking about them does not', () => {
+  for (const t of ['I have suicidal thoughts.', 'I am having suicidal thoughts.', "I'm having suicidal thoughts.", 'I keep having suicidal thoughts.']) {
+    assert.equal(wellbeingStop(t).stop, true, t);
+  }
+  for (const t of ['I have to ask about suicidal thoughts.', 'Do you have suicidal thoughts?']) {
+    assert.equal(wellbeingStop(t).stop, false, t);
+  }
+});
