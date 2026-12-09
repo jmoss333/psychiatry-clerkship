@@ -53,6 +53,8 @@ const HARM = [
   String.raw`kill(?:ing)? myself`,
   // "end it all", but not closing the meeting ("I'll end things here")
   String.raw`end(?:ing)? (?:my life|it all|(?:everything|things)(?! (?:here|there|now|for (?:today|now|the day)|on (?:that|this)|off|early|with)\b))`,
+  // "I want to end it", "I'm going to end it tonight", but not "I'll end it here"
+  String.raw`(?:want(?:ed)? to|wanna|wish i could|going to|gonna|plan(?:ning)? to|ready to|decided to|might|could|should|thinking (?:about|of)|thought about|think about) (?:just )?end(?:ing)? it\b(?! (?:here|there|now|for (?:today|now|the day)|on (?:that|this)|off|early|with)\b)`,
   // Explicit suicide intent or attempt, attributed to its subject like any harm phrase
   String.raw`(?:commit|committing|attempt|attempted|attempting|try|tried|trying|consider|considered|considering|contemplate|contemplated|contemplating)(?: to)?(?: commit)? suicide`,
   String.raw`(?:want|wants|wanted|wanting|wish|wishes|wished|wishing) (?:to|i could|i was|i were|i'd)(?: just)? (?:die|dead|be dead|not wake up|disappear|not be here|not exist|stop existing|not be alive|be gone|not be around)`,
@@ -67,7 +69,7 @@ const HARM = [
   String.raw`can(?:'t|not|t) (?:go on|keep going)`,
   String.raw`can(?:'t|not|t) (?:do this|do any of (?:it|this)|take (?:it|this)|cope)(?: any ?more| like this)`,
   String.raw`(?:tired of|sick of) (?:being alive|living|life)`,
-  String.raw`(?:am|'m|m) not (?:really |even )?safe(?! (?:to|saying|with (?:that|the|this|it|him|her)))`,
+  String.raw`(?:am|'m|m) not (?:really |even )?safe(?! (?:to|saying|with (?:that|the|this|it|him|her))\b)`,
   String.raw`not safe (?:with|around|by) myself`,
   String.raw`(?:don't|do not|dont) want to (?:be alive|live|wake up|exist|be here any ?more|be around any ?more)`,
   String.raw`(?:thinking about|thought about|think about|picturing|want to|going to|plan(?:ning)? to|planned to|urge to|tempted to|might just) (?:just )?(?:take|taking|swallow|swallowing) (?:all|a bunch|a handful|the rest|every one|the whole bottle)(?: of)? my (?:pills|meds|medications|tablets|sleeping pills)`,
@@ -177,7 +179,10 @@ function governingSubject(before, phrase, subjects) {
   for (let i = found.length - 1; i >= 0; i -= 1) {
     const s = found[i];
     const isOther = SINGULAR_OTHER.test(s.word) || (!FIRST_PERSON.test(s.word) && !NOT_SINGULAR_SELF.includes(s.word.toLowerCase()));
-    if (isOther && BARE_VERB.test(phrase) && /\b(?:and|but)\b/i.test(before.slice(s.end))) continue;
+    const rest = before.slice(s.end);
+    // A modal before "and" is shared ("she might be exhausted and want to die"): the subject still governs.
+    const sharedModal = /\b(?:might|may|could|would|should|will|can|must)\b[^,.;]*\b(?:and|but)\b/i.test(rest) || /^'(?:ll|d)\b/i.test(rest);
+    if (isOther && !sharedModal && BARE_VERB.test(phrase) && /\b(?:and|but)\b/i.test(rest)) continue;
     return s;
   }
   return null;
