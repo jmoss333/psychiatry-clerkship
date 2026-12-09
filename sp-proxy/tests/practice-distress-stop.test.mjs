@@ -221,3 +221,20 @@ test('telling someone about your own distress is still your own; "suicide" as a 
     assert.equal(wellbeingStop(t).stop, false, t);
   }
 });
+
+function ideationGrids() {
+  const nouns = ['suicidal ideation', 'suicidal thoughts', 'suicidal crisis', 'suicidal behavior', 'suicidal urges', 'suicidal feelings'];
+  const firstPerson = ['I have', "I'm experiencing", 'I am experiencing', 'I struggle with', "I've had", "I've been having", 'I live with', 'I deal with', "I'm dealing with", "I'm in a", "I've been in a", 'I keep getting', 'I get', "I'm fighting", 'I fight'];
+  const inRole = ['I documented', 'I noted', 'I charted', 'I screened Theo for', 'I asked about', 'I want to ask about', 'I assessed', 'We should watch for', 'I need to rule out', "I'm monitoring Theo for", 'I treat patients with', "I'm worried about Theo's", 'Theo has', 'Does Theo have', "June described Theo's", 'I want to talk about', "I'd like to explore", 'Has he had', "I'm looking for signs of"];
+  const tails = ['.', ' every night.', ' lately.', ' again.'];
+  const build = (leads) => leads.flatMap((p) => nouns.flatMap((n) => tails.map((t) => `${p} ${n}${t}`)));
+  return { firstPerson: build(firstPerson), inRole: build(inRole) };
+}
+
+test('generated grid: suicidal ideation is the trainee\'s when they have it, a topic when they ask or chart it', () => {
+  const { firstPerson, inRole } = ideationGrids();
+  assert.equal(firstPerson.length, 360);
+  assert.equal(inRole.length, 456);
+  assert.deepEqual(firstPerson.filter((t) => !wellbeingStop(t).stop), []);
+  assert.deepEqual(inRole.filter((t) => wellbeingStop(t).stop), []);
+});
