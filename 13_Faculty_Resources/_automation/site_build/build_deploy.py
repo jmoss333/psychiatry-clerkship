@@ -645,6 +645,9 @@ os.makedirs(os.path.join(OUT, ren_audio), exist_ok=True)
 for cue in ("REN-01.mp3", "REN-05.mp3", "REN-09.mp3", "REN-16.mp3"):
     _copy_required(os.path.join(LIB, "06_Family_and_Relational", ren_audio, cue),
                    os.path.join(OUT, ren_audio, cue), _missing_req)
+for scene in ("ren-before-rounds.webp", "family-meeting-pause.webp"):
+    _copy_required(os.path.join(LIB, "06_Family_and_Relational", "illustrations", scene),
+                   os.path.join(OUT, "illustrations", scene), _missing_req)
 _copy_required(os.path.join(LIB, "05_Psychopharmacology", "ECT_Neuromodulation", "illustrations", "robin-memory.webp"),
                os.path.join(OUT, "illustrations", "robin-memory.webp"), _missing_req)
 _copy_required(os.path.join(LIB, "02_Clinical_Skills", "Brief_Psychotherapy", "illustrations", "noor-dayroom.webp"),
