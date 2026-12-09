@@ -106,7 +106,8 @@ const DEFAULT_CASE_NAMES = Object.freeze(['theo', 'june', 'glen', 'kara', 'maria
 const FIRST_PERSON = /^(?:i|i'm|im|i've|ive|i'd|id|me|my)$/i;
 const NOT_SINGULAR_SELF = ['you', 'your', 'yourself', 'he', 'she', 'they', 'him', 'her', 'them', 'his', 'their', 'we', 'us', 'our', 'people', 'someone', 'anyone', 'everyone', 'nobody', 'no one', 'families'];
 // "I need to ask about...": the trainee is raising the topic, not speaking about themselves.
-const ASKING = /\b(?:ask|asking|asked|screen|screening|screened|check|checking|assess|assessing|assessed|evaluate|evaluating|evaluated|talk|talking|discuss|discussing|cover|covering|explain|explaining|explore|exploring|bring up|raise|document|documenting|documented|chart|charting|charted|note|noted|treat|treating|treated|rule out|ruled out|monitor|monitoring|watch for|watching for|look for|looking for|signs of|symptoms of|elicit|eliciting|questions? (?:about|on|regarding|around))\b/i;
+// Not when the verb is reflexive ("talking myself out of it", "checking myself in").
+const ASKING = /\b(?:ask|asking|asked|screen|screening|screened|check|checking|assess|assessing|assessed|evaluate|evaluating|evaluated|talk|talking|discuss|discussing|cover|covering|explain|explaining|explore|exploring|bring up|raise|document|documenting|documented|chart|charting|charted|note|noted|treat|treating|treated|rule out|ruled out|monitor|monitoring|watch for|watching for|look for|looking for|signs of|symptoms of|elicit|eliciting|questions? (?:about|on|regarding|around))\b(?!\s+(?:myself|me)\b)/i;
 // A reporting verb: the words after it belong to whoever said or wrote them.
 const REPORTING = /\b(?:said|says|saying|texted|texts|wrote|writes|written|messaged|sent|posted|told|tells|put it|words were)\b/gi;
 
