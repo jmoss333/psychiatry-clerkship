@@ -56,7 +56,8 @@ const HARM = [
   String.raw`(?:rather|sooner) be dead`,
   String.raw`better off dead`,
   String.raw`better off without me`,
-  String.raw`better off if i (?:was|were|wasn't|weren't|wasnt|werent|died|disappeared)(?: (?:gone|dead|here|around|alive))?`,
+  // "better off if I was gone", but not "better off if I were to involve the social worker"
+  String.raw`better off if i (?:died|disappeared|(?:was|were|wasn't|weren't|wasnt|werent)(?: not| never)? (?:gone|dead|here|around|alive|born|in the picture))`,
   String.raw`(?:hurt|hurting|harm|harming|cut|cutting|hit|hitting|hang|hanging|shoot|shooting|poison|poisoning) myself`,
   String.raw`unalive (?:myself|me)`,
   String.raw`no (?:reason|point) (?:to|in) (?:live|living|going on|being alive)`,
@@ -77,8 +78,9 @@ const SELF = [
   String.raw`\bi(?:'m| am|'ve been| have been| was| feel| felt| get| keep feeling|'m feeling| am feeling|'ve been feeling| have been feeling)\s+(?:so |really |kind of |kinda |pretty |a (?:bit|little) |passively |actively |very )?suicidal\b`,
   String.raw`\bmy (?:own )?suicidal (?:thoughts|feelings|urges|ideas)\b`,
   String.raw`\bi(?:'ve| have|'m| am| was| keep)?\s*(?:been\s+)?(?:having|had|have|get|getting)\s+(?:some |a lot of |these |more |constant )?(?:suicidal (?:thoughts|feelings|urges)|thoughts (?:of|about) (?:suicide|killing myself|ending (?:my life|it all)|dying))\b`,
-  // "I've thought about suicide a lot", but not "I'm thinking about suicide risk"
-  String.raw`\bi(?:'ve| have|'m| am| keep| was)?\s*(?:been\s+)?(?:thinking|thought|think)\s+(?:a lot\s+)?(?:about|of)\s+(?:suicide|killing myself|ending my life|death|dying)\b(?!\s+(?:risk|prevention|screening|safety|plan|planning|rates?|assessment|warning|here\b|with\b|in\b|for\b|as\b))`,
+  // "I've thought about suicide for weeks", but not "I'm thinking about suicide risk" or
+  // "thinking about suicide in the family"
+  String.raw`\bi(?:'ve| have|'m| am| keep| was)?\s*(?:been\s+)?(?:thinking|thought|think)\s+(?:a lot\s+)?(?:about|of)\s+(?:suicide|killing myself|ending my life|death|dying)\b(?!\s+(?:risk|prevention|screening|safety|plan|planning|rates?|assessment|warning|here\b|(?:with|for|in|as)\s+(?:the|a|an|this|that|our|your|his|her|their|these|those|patients?|families|trainees|students)\b(?!\s+(?:last|past|whole|entire|while|long|few|couple|weeks?|months?|years?|days?|nights?|morning|evening|time)\b)))`,
   // "I'm not okay", but not "I'm not okay with that"
   String.raw`\bi(?:'m| am)\s+(?:just |really |honestly |so |still )?not\s+(?:okay|ok|alright|all right|doing (?:okay|ok|well)|in a good place)\b(?!\s*(?:with|if|to|about|that))`,
   // Someone in the trainee's own life died by suicide

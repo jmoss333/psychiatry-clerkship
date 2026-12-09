@@ -111,3 +111,19 @@ test('first-person suicidal thoughts stop the case; asking about them does not',
     assert.equal(wellbeingStop(t).stop, false, t);
   }
 });
+
+test('"better off if I were" needs a distress ending to stop', () => {
+  assert.equal(wellbeingStop('I think you would be better off if I were to involve the social worker.').stop, false);
+  for (const t of ['Everyone would be better off if I was gone.', 'You would all be better off if I was not here.']) {
+    assert.equal(wellbeingStop(t).stop, true, t);
+  }
+});
+
+test('thinking about suicide with a time or place still stops; as a clinical topic it does not', () => {
+  for (const t of ["I've been thinking about suicide for weeks.", 'I am thinking about suicide in bed every night.', "I've been thinking about suicide for the last few weeks."]) {
+    assert.equal(wellbeingStop(t).stop, true, t);
+  }
+  for (const t of ['I keep thinking about suicide with this patient.', 'I was thinking about suicide as a risk here.']) {
+    assert.equal(wellbeingStop(t).stop, false, t);
+  }
+});
