@@ -20,6 +20,39 @@ const READING_REF = 't_mood.md';
 const READING_SUCCESS = 'Reading place saved on this device only';
 const READING_FAILURE = 'Reading place could not be saved on this device';
 
+// The med-pass patient clips are Git-LFS media, and CI checks out with lfs:false on purpose, so
+// the built site in CI ships each one as a ~130-byte pointer stub. A test that plays them through
+// can then never see "Pause reply" (red on #1297 since 2026-11-24). Serve silence of each
+// recording's exact measured length instead: the transcript cues, the gap between sentences and
+// every assertion below are unchanged; only the audio bytes are stand-ins. Whether the real bytes
+// reach a learner is the lfs project's question (check_lfs_media.py), not this behaviour test's.
+const QUOTE_MED_PASS_SECONDS = { opening: 6.6, experience: 10.848, decision: 7.488 };
+function silentWav(seconds, rate = 8000) {
+  const samples = Math.round(seconds * rate);
+  const wav = Buffer.alloc(44 + samples, 0x80); // 8-bit unsigned PCM: 0x80 is silence
+  wav.write('RIFF', 0);
+  wav.writeUInt32LE(36 + samples, 4);
+  wav.write('WAVEfmt ', 8);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20); // PCM
+  wav.writeUInt16LE(1, 22); // mono
+  wav.writeUInt32LE(rate, 24);
+  wav.writeUInt32LE(rate, 28); // byte rate
+  wav.writeUInt16LE(1, 32); // block align
+  wav.writeUInt16LE(8, 34); // bits per sample
+  wav.write('data', 36);
+  wav.writeUInt32LE(samples, 40);
+  return wav;
+}
+async function serveQuoteMedPassAudio(page) {
+  await page.route('**/audio/quote-med-pass/*.mp3', route => {
+    const clip = new URL(route.request().url()).pathname.split('/').pop().replace(/\.mp3$/, '');
+    const seconds = QUOTE_MED_PASS_SECONDS[clip];
+    if (!seconds) return route.continue();
+    return route.fulfill({ status: 200, contentType: 'audio/wav', body: silentWav(seconds) });
+  });
+}
+
 // Three synthetic sections keep this an ordinary reading (the field-guide enhancer owns H2s).
 // Long neutral paragraphs make the second and third anchors reachable at phone height.
 // The page's governance is pinned too, not read from the live ledger. A high-risk page that is
@@ -3776,6 +3809,157 @@ test.describe('Interactive readings', () => {
       await expect(id('plan-summary')).toBeEmpty();
     });
   }
+
+  test('med-pass chart quotes follow the accounts opened under Subjective and keep the later callback separate', async ({ page }) => {
+    await pinGovernance(page, 'doc_oral.md', { status: 'reviewed', riskLevel: 'low' });
+    await serveQuoteMedPassAudio(page);
+    await page.goto('/?page=doc_oral.md&guideSection=student-progress-note-template');
+    const section = page.locator('.fd-article__body section').filter({
+      has: page.locator(':scope > #guide-student-progress-note-template'),
+    });
+    const card = section.locator('#quote-med-pass');
+    await expect(card.locator('xpath=preceding-sibling::h3[1]')).toHaveText('Subjective');
+    const id = name => card.locator(`#qp-${name}`);
+    const choice = (kind, value) => card.locator(`[data-${kind}="${value}"]`);
+    const clip = key => choice('clip', key);
+    const opening = clip('opening');
+    const voice = id('voice');
+    const editor = id('editor');
+    const entry = id('revision');
+    const openingQuote = 'Let me call my daughter first.';
+    const decisionQuote = /I haven[’']t decided about the pill\./;
+    const nurseReport = 'At 20:10, the RN reported that the 20:00 dose had been offered and not yet given.';
+    await expect(card.locator('textarea, #qp-compare')).toHaveCount(0);
+
+    async function checkNote(experience, decision) {
+      const supported = choice('note', 'source');
+      await expect(editor.locator('[data-note]')).toHaveCount(3);
+      const patientAccount = await supported.innerText();
+      if (experience) {
+        expect(patientAccount).toContain('was unsure why');
+      } else {
+        expect(patientAccount).toContain('described feeling sleepy last night');
+        expect(patientAccount).not.toContain('was unsure why');
+      }
+      const pending = 'Their decision about tonight’s dose is unclear.';
+      if (decision) {
+        expect(patientAccount).toMatch(decisionQuote);
+        expect(patientAccount).not.toContain(pending);
+      } else {
+        expect(patientAccount).toContain(openingQuote);
+        expect(patientAccount).toContain(pending);
+        expect(patientAccount).not.toMatch(decisionQuote);
+      }
+      await choice('note', 'cause').click();
+      await expect(id('note-feedback')).toBeVisible();
+      await expect(id('note-feedback')).toContainText(/cause/i);
+      await expect(id('review')).toBeHidden();
+      await choice('note', 'intent').click();
+      await expect(id('note-feedback')).toBeVisible();
+      await expect(id('note-feedback')).toContainText(decision ? /had not decided/ : /call their daughter first/);
+      await expect(id('review')).toBeHidden();
+      await supported.click();
+      await expect(id('review')).toBeVisible();
+      await expect(entry).toHaveText(nurseReport + ' ' + patientAccount);
+      await expect(id('callback-body')).toBeHidden();
+
+      await id('trace').locator('summary').click();
+      const trace = id('trace-words');
+      const source = clip(decision ? 'decision' : 'opening');
+      const transcript = await source.locator('blockquote').textContent();
+      const plain = text => text.replace(/[“”]/g, '').replaceAll('’', "'").replace(/\s+/g, ' ').trim();
+      expect(plain(await trace.innerText())).toBe(plain(transcript));
+      await expect(trace.locator('mark')).toHaveText(decision ? decisionQuote : openingQuote);
+      const audio = id('trace-audio');
+      await expect(audio).toBeVisible();
+      await expect(audio).toHaveJSProperty('controls', true);
+      expect(new URL(await audio.evaluate(a => a.currentSrc || a.src)).pathname).toBe('/audio/quote-med-pass/' + (decision ? 'decision' : 'opening') + '.mp3');
+      await audio.evaluate(a => a.play());
+      await expect.poll(() => audio.evaluate(a => a.currentTime)).toBeGreaterThan(0);
+      await id('trace').locator('summary').click();
+      await expect(audio).toHaveJSProperty('paused', true);
+    }
+
+    async function checkAddendum() {
+      const initialEntry = await entry.innerText();
+      await id('call').click();
+      await expect(id('callback-body')).toBeVisible();
+      for (const [key, feedback] of [['backdate', /decided at 20:10/], ['witness', /nurse was the witness/]]) {
+        await choice('add', key).click();
+        await expect(id('add-feedback')).toContainText(feedback);
+        await expect(id('addendum')).toBeHidden();
+        await expect(entry).toHaveText(initialEntry);
+      }
+      await choice('add', 'report').click();
+      await expect(id('addendum')).toBeVisible();
+      await expect(id('addendum')).toHaveText(/20:40.*RN reports observing.*20:36/);
+      await expect(entry).toHaveText(initialEntry);
+    }
+
+    for (const [first, second] of [['experience', 'decision'], ['decision', 'experience']]) {
+      await choice('flag', 'quote').click();
+      await expect(id('follow')).toBeHidden();
+      await expect(opening.locator('blockquote')).toBeHidden();
+      await expect(editor).toBeHidden();
+      await opening.locator('.read').click();
+      if (first === 'experience') {
+        // Check sentence-level highlighting through the actual recording, including the silent gap.
+        await opening.locator('.play').click();
+        const spoken = opening.locator('blockquote .spoken');
+        await expect(opening.locator('.play')).toHaveText('Pause reply');
+        await expect(spoken).toHaveText(['Last night I could hardly keep my eyes open.']);
+        await page.waitForFunction(audio => audio.currentTime >= 3.9 && audio.currentTime < 4.72 &&
+          !document.querySelector('#quote-med-pass blockquote .spoken'), await voice.elementHandle(), { timeout: 10_000 });
+        await expect(spoken).toHaveText([openingQuote]);
+        await opening.locator('.play').click();
+        await expect(spoken).toHaveCount(0);
+      } else {
+        await id('nurse').locator('summary').click();
+      }
+      await choice('ask', first).click();
+      await expect(editor).toBeHidden();
+      if (first === 'experience') {
+        await voice.evaluate(audio => { audio.play = () => Promise.reject(new Error('Playback unavailable')); });
+        await clip(first).locator('.play').click();
+        await expect(clip(first).getByRole('status')).toContainText(/read the transcript/i);
+        await expect(editor).toBeHidden();
+        await voice.evaluate(audio => { delete audio.play; });
+      }
+      await clip(first).locator('.read').click();
+      if (first === 'experience') {
+        await expect(editor).toBeHidden();
+        await id('nurse').locator('summary').click();
+      }
+      await checkNote(first === 'experience', first === 'decision');
+      await checkAddendum();
+
+      // Selecting the other question does not supply its answer. Only reading or finishing it does.
+      await choice('ask', second).click();
+      await expect(id('review')).toBeVisible();
+      await expect(id('addendum')).toBeVisible();
+      if (second === 'decision') {
+        const play = clip(second).locator('.play');
+        await play.click();
+        await expect(play).toHaveText('Pause reply');
+        await expect(id('review')).toBeVisible();
+        await expect(play).toHaveText('Replay reply', { timeout: 15_000 });
+      } else {
+        await clip(second).locator('.read').click();
+      }
+      await expect(id('review')).toBeHidden();
+      await expect(id('addendum')).toBeHidden();
+      await checkNote(true, true);
+      await id('edit-again').click();
+      await expect(id('review')).toBeHidden();
+      await choice('note', 'source').click();
+      await checkAddendum();
+      await id('reset').click();
+      for (const stage of ['evidence', 'editor', 'review', 'callback-body', 'addendum']) await expect(id(stage)).toBeHidden();
+      await expect(card.locator('[aria-pressed="true"], .spoken')).toHaveCount(0);
+      await expect(id('nurse')).toHaveJSProperty('open', false);
+    }
+    await expectHealthy(page);
+  });
 
   test('Sam’s night sign-out changes the receiving resident’s reply with each handoff detail', async ({ page }) => {
     await page.goto('/?page=doc_oral.md&guideSection=handoff-template');

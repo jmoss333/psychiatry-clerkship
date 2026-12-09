@@ -7,6 +7,7 @@ function fdMountBedsideCases(body) {
   fdMountNicoCall(body);
   fdMountLeeTimeline(body);
   fdMountNightSignout(body);
+  fdMountQuoteMedPass(body);
   fdMountCeliaCall(body);
   fdMountCoachLine(body);
   fdMountMarOverlap(body);
@@ -2813,5 +2814,264 @@ function fdMountEctMemory(body) {
     card.querySelector('[data-em-reply="specific"]').textContent = '';
     fdBedsideFocus(concerns[0]);
     status.textContent = status.dataset.resetMessage;
+  });
+}
+
+function fdMountQuoteMedPass(body) {
+  const card = body.querySelector('#quote-med-pass');
+  if (!card || card.dataset.mounted) return;
+  card.dataset.mounted = 'true';
+  const el = id => card.querySelector('#qp-' + id);
+  const copy = Object.fromEntries(Array.from(el('copy').content.children,
+    line => [line.dataset.line, line.textContent]));
+  const traceAudio = el('trace-audio');
+  const voice = el('voice');
+  const clips = new Map();
+  const heard = new Set();
+  let nurseReviewed = false;
+  let activeClip = null;
+  let playAttempt = 0;
+
+  function focusStage(id) {
+    el(id).focus({preventScroll: true});
+    el(id).scrollIntoView({block: 'start'});
+  }
+  function selectButton(selector, selected) {
+    for (const button of card.querySelectorAll(selector)) {
+      button.setAttribute('aria-pressed', String(button === selected));
+    }
+  }
+  function clearReview() {
+    el('review').hidden = true;
+    el('trace').open = el('detail').open = false;
+    traceAudio.pause();
+    if (traceAudio.hasAttribute('src')) {
+      traceAudio.removeAttribute('src');
+      traceAudio.load();
+    }
+    for (const id of ['revision', 'trace-words', 'sources', 'note-feedback', 'add-feedback', 'addendum']) {
+      el(id).replaceChildren();
+    }
+    el('call').hidden = false;
+    el('call').setAttribute('aria-expanded', 'false');
+    el('callback-body').hidden = el('addendum').hidden = true;
+    selectButton('[data-note], [data-add]', null);
+  }
+  function updateAccess(sourcesChanged = false) {
+    const hasOpening = heard.has('opening');
+    const ready = nurseReviewed && hasOpening && (heard.has('decision') || heard.has('experience'));
+    el('follow').hidden = !hasOpening;
+    el('editor').hidden = !ready;
+    if (ready && sourcesChanged) renderChoices();
+    el('unlock').hidden = ready;
+    el('unlock').textContent = copy[!hasOpening ? 'unlock-opening' : nurseReviewed ? 'unlock-follow' : 'unlock-nurse'];
+  }
+  function reviewSource(key) {
+    if (heard.has(key)) return;
+    heard.add(key);
+    clearReview();
+    updateAccess(true);
+  }
+
+  function paintPhrase() {
+    for (const clip of clips.values()) {
+      const time = clip === activeClip && !voice.paused && !clip.quote.hidden ? voice.currentTime : -1;
+      for (const phrase of clip.phrases) {
+        phrase.classList.toggle('spoken', time >= Number(phrase.dataset.start) && time < Number(phrase.dataset.end));
+      }
+    }
+  }
+  function stopAudio() {
+    playAttempt++;
+    if (activeClip) activeClip.play.textContent = heard.has(activeClip.key) ? 'Replay reply' : 'Play reply';
+    activeClip = null;
+    voice.pause();
+    voice.removeAttribute('src');
+    voice.load();
+    paintPhrase();
+  }
+  async function playReply(clip) {
+    traceAudio.pause();
+    if (activeClip === clip && !voice.paused) {
+      voice.pause();
+      return;
+    }
+    if (activeClip !== clip) {
+      stopAudio();
+      activeClip = clip;
+      voice.src = clip.figure.dataset.audio;
+    }
+    const attempt = ++playAttempt;
+    clip.status.textContent = '';
+    try {
+      await voice.play();
+      if (attempt === playAttempt) clip.play.textContent = 'Pause reply';
+    } catch (error) {
+      if (attempt !== playAttempt || error.name === 'AbortError') return;
+      clip.status.textContent = 'Audio is unavailable. Read the transcript to continue.';
+      clip.play.textContent = 'Try audio again';
+    }
+  }
+  for (const figure of card.querySelectorAll('[data-clip]')) {
+    const key = figure.dataset.clip;
+    const quote = figure.querySelector('blockquote');
+    const clip = {
+      key, figure, quote, phrases: quote.querySelectorAll('[data-start]'),
+      play: figure.querySelector('.play'), read: figure.querySelector('.read'), status: figure.querySelector('[role=status]')
+    };
+    clips.set(key, clip);
+    clip.play.addEventListener('click', () => playReply(clip));
+    clip.read.addEventListener('click', () => {
+      quote.hidden = !quote.hidden;
+      clip.read.setAttribute('aria-expanded', String(!quote.hidden));
+      clip.read.textContent = quote.hidden ? 'Read transcript' : 'Hide transcript';
+      if (!quote.hidden) {
+        clip.status.textContent = '';
+        reviewSource(key);
+      }
+      paintPhrase();
+    });
+  }
+  voice.addEventListener('pause', () => {
+    if (activeClip && voice.paused && !voice.ended) activeClip.play.textContent = 'Resume reply';
+  });
+  voice.addEventListener('ended', () => {
+    if (!activeClip || !voice.ended) return;
+    reviewSource(activeClip.key);
+    activeClip.play.textContent = 'Replay reply';
+    activeClip.status.textContent = 'Reply complete.';
+  });
+  for (const event of ['timeupdate', 'playing', 'pause', 'seeking', 'ended', 'emptied']) {
+    voice.addEventListener(event, paintPhrase);
+  }
+
+  for (const button of card.querySelectorAll('[data-flag]')) {
+    button.addEventListener('click', () => {
+      selectButton('[data-flag]', button);
+      el('lead').textContent = copy['lead-' + button.dataset.flag];
+      el('evidence').hidden = el('reset').hidden = false;
+      updateAccess();
+      focusStage('ev-title');
+    });
+  }
+  el('nurse').addEventListener('toggle', () => {
+    if (!el('nurse').open || nurseReviewed) return;
+    nurseReviewed = true;
+    clearReview();
+    updateAccess(true);
+  });
+  for (const button of card.querySelectorAll('[data-ask]')) {
+    button.addEventListener('click', () => {
+      const key = button.dataset.ask;
+      if (activeClip && activeClip.key !== key) stopAudio();
+      selectButton('[data-ask]', button);
+      for (const clip of clips.values()) clip.figure.hidden = clip.key !== 'opening' && clip.key !== key;
+    });
+  }
+
+  function renderChoices() {
+    const experience = copy[heard.has('experience') ? 'sample-experience' : 'sample-opening'];
+    const decision = copy[heard.has('decision') ? 'sample-decided' : 'sample-pending'];
+    const choices = {
+      source: experience + ' ' + decision,
+      cause: copy['cause-error'] + ' ' + decision,
+      intent: experience + ' ' + copy['intent-error'],
+    };
+    const order = heard.has('decision') ? ['intent', 'source', 'cause'] : ['cause', 'intent', 'source'];
+    el('note-options').replaceChildren(...order.map(key => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'qp-secondary';
+      button.dataset.note = key;
+      button.textContent = choices[key];
+      button.setAttribute('aria-pressed', 'false');
+      return button;
+    }));
+  }
+  function showEvidence() {
+    const sources = el('sources');
+    sources.replaceChildren();
+    function row(label, value) {
+      const line = document.createElement('div');
+      line.className = 'source';
+      const title = document.createElement('strong');
+      title.textContent = label;
+      const detail = document.createElement('span');
+      detail.textContent = value;
+      line.append(title, detail);
+      sources.append(line);
+    }
+    row('You saw', copy.observed);
+    row('Nurse saw', copy.rn);
+    row('Patient said', clips.get('opening').quote.textContent);
+    if (heard.has('experience')) row('Last night', copy['last-night']);
+    if (heard.has('decision')) row('Tonight', copy.tonight);
+    row('Still open', copy[heard.has('decision') ? 'undecided' : 'unasked']);
+  }
+
+  el('note-options').addEventListener('click', event => {
+    const button = event.target.closest('[data-note]');
+    if (!button) return;
+    clearReview();
+    selectButton('[data-note]', button);
+    const key = button.dataset.note;
+    if (key !== 'source') {
+      const feedback = key === 'cause' ? 'caution-cause' : heard.has('decision') ? 'caution-decided' : 'caution-pending';
+      el('note-feedback').textContent = copy[feedback];
+      return;
+    }
+    el('revision').textContent = el('rn-prefix').textContent + ' ' + button.textContent;
+    const clip = clips.get(heard.has('decision') ? 'decision' : 'opening');
+    const quoted = clip.quote.querySelector('[data-note-quote]');
+    for (const phrase of clip.phrases) {
+      const text = document.createElement(phrase === quoted ? 'mark' : 'span');
+      text.textContent = phrase.textContent;
+      el('trace-words').append(text, ' ');
+    }
+    traceAudio.src = clip.figure.dataset.audio;
+    showEvidence();
+    el('review').hidden = false;
+    focusStage('review-title');
+  });
+  traceAudio.addEventListener('play', () => { if (!traceAudio.paused) voice.pause(); });
+  el('trace').addEventListener('toggle', () => { if (!el('trace').open) traceAudio.pause(); });
+  el('edit-again').addEventListener('click', () => {
+    clearReview();
+    el('note-options').querySelector('[data-note]').focus();
+  });
+  el('call').addEventListener('click', () => {
+    el('call').hidden = true;
+    el('call').setAttribute('aria-expanded', 'true');
+    el('callback-body').hidden = false;
+    focusStage('rn-late');
+  });
+  for (const button of card.querySelectorAll('[data-add]')) {
+    button.addEventListener('click', () => {
+      const key = button.dataset.add;
+      selectButton('[data-add]', button);
+      el('add-feedback').textContent = copy['add-' + key];
+      el('addendum').hidden = key !== 'report';
+      el('addendum').textContent = key === 'report' ? copy.addendum : '';
+    });
+  }
+  el('reset').addEventListener('click', () => {
+    stopAudio();
+    nurseReviewed = false;
+    heard.clear();
+    el('note-options').replaceChildren();
+    el('nurse').open = false;
+    for (const clip of clips.values()) {
+      clip.figure.hidden = clip.key !== 'opening';
+      clip.read.setAttribute('aria-expanded', 'false');
+      clip.read.textContent = 'Read transcript';
+      clip.play.textContent = 'Play reply';
+      clip.status.textContent = '';
+      clip.quote.hidden = true;
+    }
+    selectButton('[data-flag], [data-ask]', null);
+    clearReview();
+    updateAccess();
+    el('evidence').hidden = el('reset').hidden = true;
+    card.querySelector('[data-flag]').focus();
   });
 }
