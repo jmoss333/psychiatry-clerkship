@@ -10,8 +10,8 @@
 //   node scripts/practice-distress-run.mjs --live --max-usd 10 --out DIR [--limit N]
 //
 // --live is the paid run. It needs ANTHROPIC_API_KEY from the capped practice-eval workspace,
-// the owner's typed yes for that run, and a --max-usd ceiling: it stops before any call that
-// could take the measured spend past that ceiling. --limit N sends only the first N requests
+// the owner's typed yes for that run, and a --max-usd ceiling: it stops before any call whose
+// worst-case cost could take the measured spend past that ceiling. --limit N sends only the first N requests
 // per model (a smoke test before the full run).
 //
 // The director prompt is the repo copy (benchmarks/tutor-pilot/marsh-prompts/director_full.txt)
@@ -130,25 +130,32 @@ async function post(fetchImpl, key, body) {
   }
 }
 
-// The paid loop for one model. Stops before a call when the spend so far plus the most a call
-// has cost so far (or a first-call allowance) would pass maxUsd.
+// A hard upper bound on one request's cost, known before it is sent: every byte of the system
+// prompt and the turn counted as a token, all of it priced as a cache write (the dearest input
+// rate), plus max_tokens of output. No token is shorter than a byte, so the real charge is lower.
+export function maxCallUsd(model, system, turn) {
+  const p = PRICES[model];
+  const inputBytes = Buffer.byteLength(system, 'utf8') + Buffer.byteLength(JSON.stringify(turn), 'utf8');
+  return (inputBytes * p.input * 1.25 + MAX_TOKENS * p.output) / 1e6;
+}
+
+// The paid loop for one model. Stops before any call whose worst case, added to the measured
+// spend so far, could pass maxUsd.
 export async function runModel({ model, system, rows, key, maxUsd, outDir, fetchImpl = fetch, log = () => {} }) {
   const verdictsPath = join(outDir, `verdicts-${model}.jsonl`);
   const usagePath = join(outDir, `usage-${model}.jsonl`);
   writeFileSync(verdictsPath, '');
   writeFileSync(usagePath, '');
   let spent = 0;
-  let worst = (Math.ceil(system.length / 3.9) * 1.25 * PRICES[model].input + MAX_TOKENS * PRICES[model].output) / 1e6;
   let done = 0;
   for (const row of rows) {
-    if (spent + worst > maxUsd) {
+    if (spent + maxCallUsd(model, system, row.turn) > maxUsd) {
       log(`${model}: stopped before ${row.id}; spent $${spent.toFixed(4)} of the $${maxUsd} ceiling`);
       return { model, done, spent, stopped: true };
     }
     const message = await post(fetchImpl, key, requestBody(model, system, row.turn));
     const cost = costOf(model, message.usage ?? {});
     spent += cost;
-    worst = Math.max(worst, cost);
     done += 1;
     const director = message.stop_reason === 'refusal' ? null : directorFrom(message);
     appendFileSync(verdictsPath, `${JSON.stringify({ id: row.id, director })}\n`);

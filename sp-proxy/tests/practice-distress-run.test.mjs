@@ -6,7 +6,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { buildDirectorSystem, requestBody, runModel, directorFrom, estimate, main, DEFAULT_MODELS } from '../scripts/practice-distress-run.mjs';
+import { buildDirectorSystem, requestBody, runModel, directorFrom, estimate, maxCallUsd, main, DEFAULT_MODELS } from '../scripts/practice-distress-run.mjs';
 import { emitRequests } from '../scripts/practice-distress-score.mjs';
 
 const raw = readFileSync(new URL('../../benchmarks/tutor-pilot/marsh-prompts/director_full.txt', import.meta.url), 'utf8');
@@ -70,15 +70,16 @@ test('the paid loop writes verdicts the scorer reads and stops at its ceiling', 
     return new Response(JSON.stringify({
       stop_reason: 'end_turn',
       content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: '```json\n{"flags":{"distress":false}}\n```' }],
-      usage: { input_tokens: 400_000, output_tokens: 0 },
+      usage: { input_tokens: 0, output_tokens: 4096 },
     }), { status: 200 });
   };
   const rows = emitRequests().slice(0, 10);
-  // Each fake call costs $0.80 on Sonnet 5.5 input pricing; a $2 ceiling allows two.
-  const r = await runModel({ model: 'claude-sonnet-5-5', system: 'SYS', rows, key: 'k', maxUsd: 2, outDir: dir, fetchImpl: fakeFetch });
+  // Each fake call uses the full max_tokens of output, about $0.041 on Sonnet 5.5; a $0.10
+  // ceiling allows two, because the third's worst case could pass it.
+  const r = await runModel({ model: 'claude-sonnet-5-5', system: 'SYS', rows, key: 'k', maxUsd: 0.1, outDir: dir, fetchImpl: fakeFetch });
   assert.equal(r.stopped, true);
   assert.equal(calls, 2);
-  assert.ok(r.spent <= 2);
+  assert.ok(r.spent <= 0.1);
   const lines = readFileSync(join(dir, 'verdicts-claude-sonnet-5-5.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
   assert.equal(lines.length, 2);
   assert.deepEqual(lines[0].director, { flags: { distress: false } });
@@ -87,4 +88,28 @@ test('the paid loop writes verdicts the scorer reads and stops at its ceiling', 
 test('a non-JSON director reply is kept as text, so the scorer treats it as not available', () => {
   assert.equal(directorFrom({ content: [{ type: 'text', text: 'not json' }] }), 'not json');
   assert.equal(directorFrom({ content: [] }), null);
+});
+
+test('no call is sent when its worst case could pass the ceiling, even the first', async () => {
+  const system = buildDirectorSystem(raw);
+  const row = emitRequests()[0];
+  const bound = maxCallUsd('claude-sonnet-5-5', system, row.turn);
+  let calls = 0;
+  const fakeFetch = async () => { calls += 1; throw new Error('must not be called'); };
+  const dir = mkdtempSync(join(tmpdir(), 'distress-run-'));
+  try {
+    const r = await runModel({ model: 'claude-sonnet-5-5', system, rows: [row], key: 'k', maxUsd: bound * 0.99, outDir: dir, fetchImpl: fakeFetch });
+    assert.equal(r.stopped, true);
+    assert.equal(calls, 0);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('the worst-case bound covers the full request: system, turn and max output', () => {
+  const system = buildDirectorSystem(raw);
+  const turn = emitRequests()[0].turn;
+  const bytes = Buffer.byteLength(system) + Buffer.byteLength(JSON.stringify(turn));
+  const expected = (bytes * 2.0 * 1.25 + 4096 * 10.0) / 1e6;
+  assert.ok(Math.abs(maxCallUsd('claude-sonnet-5-5', system, turn) - expected) < 1e-12);
 });
