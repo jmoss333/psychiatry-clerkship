@@ -330,6 +330,35 @@ COTW_SAFETY_2026_10_IDS = {
     "siry-2021-lethal-means-clinician-views",
 }
 ALL_SOURCE_IDS = ALL_SOURCE_IDS | COTW_SAFETY_2026_10_IDS
+# Family-evidence corrections (2026-11-22, Batch 1). Each source enters pending with a stored
+# abstract or guideline span. Folded in here, away from the union's lines and the file's tail.
+FAMILY_EVIDENCE_2026_11_IDS = {
+    "butzlaff-hooley-1998-ee-meta",
+    "chien-2024-family-cochrane",
+    "dixon-1999-family-services",
+    "fontanella-2020-youth-followup-suicide",
+    "ince-2016-implementation",
+    "lemmens-2009-family-therapy-depression",
+    "nice-cg178-psychosis-schizophrenia",
+    "pilling-2026-oddessi",
+    "rodolico-2022-family-nma",
+}
+ALL_SOURCE_IDS = ALL_SOURCE_IDS | FAMILY_EVIDENCE_2026_11_IDS
+# Family-evidence Batch 2 (2026-11-22, faculty decision D-2026-11-22-01). Each enters pending with a
+# stored abstract or full-text span; none carries a published correction.
+FAMILY_EVIDENCE_2026_11_BATCH2_IDS = {
+    "bighelli-2021-psychosocial-relapse-nma",
+    "eassom-2014-family-involvement-implementation",
+    "glick-1990-inpatient-family-intervention",
+    "henken-2007-family-therapy-depression-cochrane",
+    "norheim-2025-ifip-cluster-rct",
+    "okpokoro-2014-brief-family-cochrane",
+    "pitschel-walz-2006-munich-pip",
+}
+ALL_SOURCE_IDS = ALL_SOURCE_IDS | FAMILY_EVIDENCE_2026_11_BATCH2_IDS
+# ODDESSI carries a published correction (PMID 42721996); its text could not be retrieved on
+# 2026-11-22, which the identity note records. correctionStatus "corrected", pending faculty review.
+FAMILY_EVIDENCE_2026_11_CORRECTED_IDS = {"pilling-2026-oddessi"}
 VALIDATE = Path(__file__).with_name("validate.py")
 REGISTRY_CLI = Path(__file__).with_name("registry.py")
 ZOTERO_CONFIG_PATH = Path(__file__).with_name("zotero_config.json")
@@ -402,6 +431,26 @@ SCREENERS_MBC_2026_10_IDS = {
     "lowe-2004-phq9-monitoring", "kroenke-2010-phq-gad-review",
 }
 ALL_SOURCE_IDS = ALL_SOURCE_IDS | SCREENERS_MBC_2026_10_IDS
+# C15 consistency fix (2026-11-26): the STAR*D protocol-faithful reanalysis cited on the
+# 10-05 MDD COTWs, with a stored abstract span.
+CONSISTENCY_C15_2026_11_IDS = {
+    "pigott-2023-stard-reanalysis",
+}
+ALL_SOURCE_IDS = ALL_SOURCE_IDS | CONSISTENCY_C15_2026_11_IDS
+# Primary studies used in the Morgan and paired fever case debriefs.
+ALL_SOURCE_IDS |= {
+    "meyer-2001-clozapine-smoking-cessation",
+    "hukkanen-2011-nicotine-cyp1a2",
+    "hefner-2016-crp-clozapine",
+    "gurrera-2017-nms-criteria-validation",
+    "white-1991-catatonia-preceding-nms",
+}
+# Primary study cited in Alex's prednisone timeline debrief.
+ALL_SOURCE_IDS.add("brown-2002-prednisone-mood")
+# CBT delivery formats, late-life panic pharmacotherapy and the JAMA anxiety review in the 2026-11-16 case.
+ALL_SOURCE_IDS |= {"papola-2023-cbt-formats-panic", "caldirola-2023-panic-older-adults", "szuhany-2022-anxiety-review"}
+# Clozapine-for-catatonia and ECT-resistant catatonia reviews in the 2026-11-30 resident case.
+ALL_SOURCE_IDS |= {"saini-2024-clozapine-catatonia", "hasoglu-2022-ect-resistant-catatonia"}
 # Published corrections are described in each identity note; these sources remain
 # pending faculty review. None changes the general claim used by the primer.
 PSYCHOPHARM_PRIMER_CORRECTED_IDS = {
@@ -685,7 +734,8 @@ def test_published_schema_governance_is_required_for_every_canonical_source():
         assert source["governance"]["supersededBy"] == expected_supersession, position
         expected_status = (
             "corrected"
-            if source["id"] in CORRECTED_IDS | PEER_REVIEW_WP9_2026_09_CORRECTED_IDS | PSYCHOPHARM_PRIMER_CORRECTED_IDS
+            if source["id"] in (CORRECTED_IDS | PEER_REVIEW_WP9_2026_09_CORRECTED_IDS | PSYCHOPHARM_PRIMER_CORRECTED_IDS
+                                | FAMILY_EVIDENCE_2026_11_CORRECTED_IDS)
             else "none-known"
         )
         assert source["governance"]["correctionStatus"] == expected_status, position

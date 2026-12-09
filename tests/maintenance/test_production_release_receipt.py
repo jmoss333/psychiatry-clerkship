@@ -20,6 +20,52 @@ OTHER_SHA = "a" * 40
 REPOSITORY = "jmoss333/psychiatry-clerkship"
 
 
+class FacultyReleasePilotTests(unittest.TestCase):
+    def test_pilot_distinguishes_exactly_signed_and_changed_release_source(self):
+        def encode(document):
+            return json.dumps(document).encode()
+
+        paths = {"week1.md": "page.md", "reflection.html": "tool.html"}
+        files = {
+            "13_Faculty_Resources/_automation/site_build/shipped_pages.json": encode({
+                "pages": [{"slug": slug, "source": path} for slug, path in paths.items()],
+            }),
+            "topic_meta.json": b"{}",
+            "page.md": b"# Same page\n",
+            "tool.html": b"<p>Current tool</p>",
+        }
+        from attestation_hash import digest
+        page_hash = digest("week1.md", {"page.md": files["page.md"]}, None)
+        tool_hash = digest("reflection.html", {"tool.html": b"<p>Earlier tool</p>"}, None)
+        files["13_Faculty_Resources/reviewed.json"] = encode({
+            "week1.md": {"status": "reviewed", "contentHash": page_hash},
+            "reflection.html": {"status": "reviewed", "contentHash": tool_hash},
+        })
+
+        def git_show(command, **kwargs):
+            self.assertEqual(command[:2], ["git", "show"])
+            revision, path = command[2].split(":", 1)
+            self.assertEqual(revision, SHA)
+            return mock.Mock(stdout=files[path])
+
+        with mock.patch.object(receipt.subprocess, "run", side_effect=git_show):
+            pilot = receipt.faculty_release_pilot(SHA)
+        self.assertEqual([item["state"] for item in pilot["items"]], ["exact_match", "different_bytes"])
+        self.assertEqual(pilot["items"][0]["sourceDigest"], page_hash)
+        self.assertNotEqual(pilot["items"][1]["sourceDigest"], tool_hash)
+
+    def test_optional_pilot_is_bound_into_evidence_without_changing_release_verdict(self):
+        core = {
+            "releaseSha": SHA, "repository": REPOSITORY,
+            **{key: {"status": "PASS"} for key in ("ci", "deployments", "servedRevision", "staticCanary")},
+        }
+        plain = receipt.build_receipt(core, {"status": "PASS"}, dialog_focus={"status": "PASS"}, trigger="test")
+        core["facultyReleasePilot"] = {"state": "unavailable", "items": []}
+        collected = receipt.build_receipt(core, {"status": "PASS"}, dialog_focus={"status": "PASS"}, trigger="test")
+        self.assertEqual(plain["status"], collected["status"])
+        self.assertNotEqual(plain["evidenceSha256"], collected["evidenceSha256"])
+
+
 class EvidenceSelectionTests(unittest.TestCase):
     def test_ci_requires_a_completed_successful_push_on_main_for_the_exact_sha(self):
         payload = {

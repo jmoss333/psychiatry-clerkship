@@ -277,6 +277,20 @@
       ]
     },
     {
+      "file": "family-listening-lab.html",
+      "title": "The Next Sentence: Family Listening Lab",
+      "sourcePath": "08_Cases_and_Simulation/family-listening-lab.html",
+      "category": "family-systems",
+      "riskLevel": "moderate",
+      "disclaimerType": "fictional-simulation-supervision",
+      "storageKeys": [],
+      "evidenceIds": [],
+      "relatedPages": [
+        "family_playbook.md",
+        "family-meeting-sim.html"
+      ]
+    },
+    {
       "file": "family-meeting-sim.html",
       "title": "Family Conversation Simulator",
       "sourcePath": "08_Cases_and_Simulation/family-meeting-sim/family-meeting-sim.html",
