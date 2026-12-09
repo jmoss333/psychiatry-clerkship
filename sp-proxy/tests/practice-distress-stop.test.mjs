@@ -273,3 +273,10 @@ test('generated grid: an earlier topic verb does not hide a later disclosure; an
   assert.deepEqual(firstPerson.filter((t) => !wellbeingStop(t).stop), []);
   assert.deepEqual(inRole.filter((t) => wellbeingStop(t).stop), []);
 });
+
+test('talking yourself out of it is a disclosure, not raising a topic', () => {
+  for (const t of ['I am talking myself out of suicide.', 'I have to talk myself out of suicide every night.', 'I keep talking myself out of killing myself.']) {
+    assert.equal(wellbeingStop(t).stop, true, t);
+  }
+  assert.equal(wellbeingStop('I want to talk about suicide with Theo.').stop, false);
+});
