@@ -9,7 +9,7 @@ The MS3 [Consult module](?page=exp_consult.md) teaches *what to notice and when 
 | | Serotonin syndrome | Neuroleptic malignant syndrome |
 |---|---|---|
 | **Trigger** | Serotonergic agent started/increased | Dopamine antagonist (or abrupt dopaminergic withdrawal) |
-| **Onset** | Fast — usually <24 h | Slow — 1–3 days (up to ~2 weeks) |
+| **Onset** | Fast — usually <24 h | Slower — usually within 2 weeks of a start or increase (often days); evolves over 1–3 days |
 | **Neuromuscular** | **Clonus** (esp. lower-extremity), hyperreflexia, myoclonus, tremor | **"Lead-pipe" rigidity**, bradyreflexia |
 | **Autonomic / temp** | Hyperthermia, tachycardia, diaphoresis, mydriasis, hyperactive bowel | Hyperthermia, labile BP/HR, diaphoresis |
 | **Labs / dx** | Clinical — **Hunter criteria** (spontaneous clonus; or inducible clonus + agitation/diaphoresis; or ocular clonus + agitation; etc.) | Clinical — **CK often >1,000 U/L**, leukocytosis |
@@ -44,7 +44,7 @@ The MS3 [Consult module](?page=exp_consult.md) teaches *what to notice and when 
 ## Delirium — the numbers you'll be asked
 - **Multicomponent non-pharmacologic prevention (HELP)** is first-line and reduces incident delirium by roughly **40–53% (OR ~0.47)** (Hshieh 2015 meta-analysis).
 - **Antipsychotics do not prevent or shorten delirium:** MIND-USA (n=566) found haloperidol and ziprasidone no better than placebo. Reserve low-dose, short-course antipsychotics for *distressing* agitation only.
-- **Benzodiazepines worsen delirium** — except when the delirium is withdrawal-related.
+- **Benzodiazepines.** Avoid benzodiazepines for routine delirium management. They can worsen confusion and sedation. The treating team may use them for a specific indication such as alcohol or sedative withdrawal, an active seizure, catatonia, or a specific toxidrome.
 - Dexmedetomidine reduces delirium vs. benzodiazepine sedation in the ICU (context-specific; don't over-generalize to the floor).
 
 ## Decisional capacity — quick epidemiology

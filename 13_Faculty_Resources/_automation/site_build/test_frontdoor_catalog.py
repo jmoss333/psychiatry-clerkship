@@ -683,26 +683,24 @@ class FrontdoorCatalogTest(unittest.TestCase):
             for ref in addition["refs"]
         ]
 
-        # Pinned counts over the REAL curriculum.json: a silent change to
-        # libraryColumns or siteLibrary has to be acknowledged here. They read 81/90
-        # until 2026-09-04 while the real file had 83/92 — the pin had drifted by two
-        # on each site and nothing said so, because this whole suite ran in neither
-        # ci.yml nor bin/verify.sh. Both now run it; that is the other half of this fix.
-        self.assertEqual(sum(len(column["refs"]) for column in ms3["curriculum"]["libraryColumns"]), 90)  # +pharmacy.html 2026-09-30; +2 Maine law 2026-10-27; +family-meeting-sim.html 2026-10-27; +scale-chooser.html 2026-11-05; +how-we-know.html 2026-11-10
-        # 93 as of 2026-09-04: +rp-post-event-huddle.html in the resident "Interactive tools" column.
-        # 94 as of 2026-09-30: +pharmacy.html in both sites' "Interactive tools" column.
-        # 90 as of 2026-10-17 (C2): orientation, osce, shelf, reading_map are MS3-track pages,
-        # curriculum.siteLibrary.resident.exclusions -- reachable by link, out of Library and search.
-        # 92 as of 2026-10-27: +maine_law.md and +maine-law-navigator.html on both sites.
-        # 93 as of 2026-10-27: +family-meeting-sim.html on both sites.
-        # 94 as of 2026-11-05: +scale-chooser.html on both sites.
-        # 95 as of 2026-11-10: +how-we-know.html on both sites.
-        self.assertEqual(sum(len(column["refs"]) for column in resident["curriculum"]["libraryColumns"]), 95)
-        for site, payload, count in (("ms3", ms3, 31), ("resident", resident, 35)):
+        # Keep the independent reviewed totals so a change in the authored source must
+        # be acknowledged. The single increment on each site is the shared listening lab.
+        shared_refs = [ref for column in curriculum["libraryColumns"] for ref in column["refs"]]
+        for site, payload, library_count, count in (
+            ("ms3", ms3, 91, 31), ("resident", resident, 96, 35),
+        ):
             selection = payload["curriculum"]["essentials"]
             essential_refs = [ref for section in selection for ref in section["refs"]]
-            placed_refs = {ref for column in payload["curriculum"]["libraryColumns"]
-                           for ref in column["refs"]}
+            library_refs = [ref for column in payload["curriculum"]["libraryColumns"]
+                            for ref in column["refs"]]
+            site_config = curriculum["siteLibrary"][site]
+            additions = [ref for addition in site_config["additions"] for ref in addition["refs"]]
+            expected_refs = [ref for ref in shared_refs + additions
+                             if ref not in site_config["exclusions"]]
+            self.assertEqual(len(library_refs), library_count, site)
+            self.assertCountEqual(library_refs, expected_refs, site)
+            self.assertEqual(library_refs.count("family-listening-lab.html"), 1, site)
+            placed_refs = set(library_refs)
             self.assertEqual(selection, curriculum["essentials"][site])
             self.assertEqual(len(essential_refs), count)
             self.assertTrue(set(essential_refs).issubset(placed_refs))

@@ -56,6 +56,10 @@
    MS3/clerkship/student/shelf/resident/UNE/MMC/Sanford. */
 
 var FD_SEARCH_PINNED = ['mse.html', 'withdrawal.html', 'pg_interview.md'];
+var FD_SEARCH_SPELLING_CORRECTIONS = new Map([
+  ['delerium', 'delirium'],
+  ['akathesia', 'akathisia']
+]);
 
 /* Discovery aliases never expand the safety haystack. Short ambiguous abbreviations must
    be the entire query. Normalize punctuation so PHQ-9 / PHQ 9 and trailing ? work alike. */
@@ -84,6 +88,33 @@ function fdSearchMedicationMatch(item, query){
     if(term&&(' '+q+' ').indexOf(' '+term+' ')!==-1) match=1;
   }
   return match;
+}
+
+/* Index names once, after the shell verifies the public Pharmacy feed. Keep punctuation
+   literal so distinct formulations cannot become equal by losing part of their names. */
+function fdPharmacyName(name){
+  return typeof name==='string'?name.trim().toLowerCase().replace(/\s+/g,' '):'';
+}
+
+function fdSearchPharmacyNames(agents){
+  var names=new Map();
+  agents.forEach(function(agent){
+    var generic=fdPharmacyName(agent.generic);
+    if(!generic||typeof agent.id!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(agent.id)) return;
+    var item={id:agent.id,title:agent.generic};
+    var terms=[generic].concat(Array.isArray(agent.brands)?agent.brands:[]);
+    /* A published ID can also be the short generic, e.g. lithium / lithium carbonate.
+       Accept it only when its words actually begin the published generic name. */
+    var idWords=agent.id.replace(/-/g,' ');
+    if((generic+' ').indexOf(idWords+' ')===0) terms.push(agent.id);
+    terms.forEach(function(term){
+      var name=fdPharmacyName(term);
+      if(!name) return;
+      if(!names.has(name)) names.set(name,item);
+      else if(names.get(name)!==item) names.set(name,null); // More than one agent owns this name.
+    });
+  });
+  return names;
 }
 
 /* Words that carry no topic signal. Unguarded, "on" matched 70 of 83 items and "the" 59 --
@@ -351,6 +382,69 @@ function fdSearchBodyScores(si, query, alternatives){
   return out;
 }
 
+/* Excerpts explain a match; they never participate in ranking. Keep a complete short source
+   sentence (including its qualifiers) rather than cutting a window around the matching word.
+   Old/offline indexes without passages still work. Cache sentence splitting, not user queries. */
+var FD_SEARCH_EXCERPT_MAX=240;
+function fdSearchExcerptSentences(si, prep, id){
+  if(!prep.sentences) prep.sentences={};
+  if(prep.sentences[id]) return prep.sentences[id];
+  var passages=si.docs[id].passages, out=[];
+  if(!Array.isArray(passages)) return out;
+  var segmenter=typeof Intl!=='undefined'&&Intl.Segmenter
+    ?new Intl.Segmenter('en',{granularity:'sentence'}):null;
+  for(var p=0;p<passages.length;p++){
+    if(typeof passages[p]!=='string') continue;
+    var parts=segmenter?Array.from(segmenter.segment(passages[p]),function(s){return s.segment;}):[passages[p]];
+    for(var s=0;s<parts.length;s++){
+      var text=parts[s].trim();
+      if(text.length>=20&&text.length<=FD_SEARCH_EXCERPT_MAX) out.push(text);
+    }
+  }
+  prep.sentences[id]=out;
+  return out;
+}
+function fdSearchExcerpt(si, prep, ref, tokens){
+  var id=prep.byF[ref];
+  if(id===undefined||!tokens.length) return null;
+  var sentences=fdSearchExcerptSentences(si,prep,id), best=null, bestScore=0;
+  for(var s=0;s<sentences.length;s++){
+    var text=sentences[s], words=/[a-z0-9]+/gi, match, ranges=[], found={};
+    while((match=words.exec(text))){
+      var word=match[0].toLowerCase(), hit=false;
+      for(var t=0;t<tokens.length;t++){
+        if(word===tokens[t]||(tokens[t].length>=FD_SEARCH_BODY_PREFIX&&word.indexOf(tokens[t])===0)){
+          found[tokens[t]]=true; hit=true;
+        }
+      }
+      if(hit) ranges.push([match.index,match.index+match[0].length]);
+    }
+    // Prefer a sentence covering more distinct query words, then keep source order.
+    var score=Object.keys(found).length;
+    if(score>bestScore){ bestScore=score; best={text:text,ranges:ranges}; }
+  }
+  return best;
+}
+function fdSearchWithExcerpts(rows, query, state){
+  var si=state&&state.bodyIndex, prep=fdSearchBodyPrep(si), tokens=fdSearchBodyTokens(query);
+  if(!prep||!tokens.length) return rows;
+  for(var r=0;r<rows.length;r++){
+    if(rows[r].kind==='care') continue;
+    var excerpt=fdSearchExcerpt(si,prep,rows[r].item.ref,tokens);
+    if(excerpt) rows[r].excerpt=excerpt;
+  }
+  return rows;
+}
+function fdSearchExcerptMarkup(excerpt){
+  if(!excerpt) return '';
+  var text=excerpt.text, ranges=excerpt.ranges, out='', end=0;
+  for(var i=0;i<ranges.length;i++){
+    out+=fdEsc(text.slice(end,ranges[i][0]))+'<mark>'+fdEsc(text.slice(ranges[i][0],ranges[i][1]))+'</mark>';
+    end=ranges[i][1];
+  }
+  return '<span class="fd-result__excerpt">'+out+fdEsc(text.slice(end))+'</span>';
+}
+
 /* Crisis routing for the protocol pass. Triggers are matched against the SPACE-PADDED raw query
    rather than the word list, which buys whole-word/phrase matching without a regex: " diet and
    nutrition " does not contain " die ", and a multi-word trigger can be authored the way a
@@ -402,6 +496,16 @@ function fdSearchNextUnread(index, state){
 }
 
 function fdSearchMatches(index, query, synonyms, state){
+  var pharmacy=index&&index.byRef&&index.byRef['pharmacy.html']&&state&&!state.facultyPreview&&
+    state.pharmacyNames&&state.pharmacyNames.get(fdPharmacyName(query));
+  /* Return to the list the learner opened, even if page text finished loading
+     while they were reading. Editing or opening a new search uses the live index. */
+  var saved=state&&state.searchReturn;
+  if(state&&state.searchRestored&&saved&&saved.query===String(query||'')&&Array.isArray(saved.matches)){
+    return saved.matches.filter(function(r){
+      return r.kind!=='pharmacy'||(pharmacy&&r.item.id===pharmacy.id);
+    });
+  }
   var idx=index||{byRef:{}, weeks:[], columns:[], kit:[]};
   var kit=idx.kit||[];
   var typedQuery=String(query||'').trim().toLowerCase();
@@ -526,6 +630,20 @@ function fdSearchMatches(index, query, synonyms, state){
     }
   }
 
+  /* These two exact-query aliases replace their ordinary rows. Keeping the real refs
+     preserves keyboard activation and the selected row on return to Search. */
+  var tasks=[];
+  if(typedQuery==='collateral'&&idx.byRef){
+    var call=idx.byRef['collateral_workflow.md'];
+    var practice=idx.byRef['communication-practice.html'];
+    if(call&&practice&&!call.readerOnly&&!practice.readerOnly&&!seenRefs[call.ref]&&!seenRefs[practice.ref]){
+      tasks.push({kind:'task',item:call,title:'Make a family call'},
+        {kind:'task',item:practice,title:'Practice the conversation'});
+      seenRefs[call.ref]=true;
+      seenRefs[practice.ref]=true;
+    }
+  }
+
   /* Refs are sorted first so the sort below is deterministic across engines: equal scores keep
      alphabetical order, matching fd_data.js's fdLibraryOnlyReads precedent. */
   var refs=[];
@@ -617,7 +735,7 @@ function fdSearchMatches(index, query, synonyms, state){
          (frontdoor-search-gate.mjs) -- and precedes every other alias item;
        - with no exact item the order is unchanged: alias, haystack protocols, rest. */
   var exactQuery=fdSearchNormalize(rawQuery), exactReading=fdSearchNormalize(readingQuery);
-  var exactAlias=[], exactOnly=[], aliasItems=[], rest=[];
+  var exactAlias=tasks, exactOnly=[], aliasItems=[], rest=[];
   for(var s=0;s<itemResults.length;s++){
     var exactTitle=fdSearchNormalize(itemResults[s].item.searchTitle||itemResults[s].item.title||'');
     var isExact=!!exactTitle&&(exactTitle===exactQuery||exactTitle===exactReading);
@@ -638,8 +756,11 @@ function fdSearchMatches(index, query, synonyms, state){
   });
   for(var hq=0;hq<hayProtocols.length;hq++){ delete hayProtocols[hq]._score; }
 
-  if(exactOnly.length) return protoResults.concat(careResults, exactAlias, hayProtocols, exactOnly, aliasItems, rest);
-  return protoResults.concat(careResults, exactAlias, aliasItems, hayProtocols, rest);
+  var pharmacyResults=pharmacy?[{item:pharmacy,kind:'pharmacy',meta:'Pharmacy card'}]:[];
+  var ranked=exactOnly.length
+    ?protoResults.concat(pharmacyResults, careResults, exactAlias, hayProtocols, exactOnly, aliasItems, rest)
+    :protoResults.concat(pharmacyResults, careResults, exactAlias, aliasItems, hayProtocols, rest);
+  return fdSearchWithExcerpts(ranked,rawQuery,state);
 }
 
 /* Keep one matching/ranking pass for both the honest total and the visible rows. The keyboard
@@ -660,7 +781,8 @@ function fdSearchResults(index, query, synonyms, state){
    other surfaces) gets the result's own `meta` string exactly as before. */
 function fdSearchRowMeta(r, ctx){
   var it=r.item, idx=ctx&&ctx.index;
-  if(!idx||r.kind==='care') return r.meta||'';
+  if(r.kind==='task') return it.searchTitle||it.title;
+  if(!idx||r.kind==='care'||r.kind==='pharmacy') return r.meta||'';
   if(r.kind==='protocol'){
     var kit=idx.kit||[];
     for(var k=0;k<kit.length;k++){ if(kit[k].item&&kit[k].item.ref===it.ref&&kit[k].sub) return String(kit[k].sub); }
@@ -700,14 +822,16 @@ function fdSearchResultRow(r, ctx){
   var dotCls='fd-result__dot';
   if(isProto) dotCls+=' is-safety';
   else if(it.kind==='tool'&&!it.rights) dotCls+=' is-tool';
-  var openAttrs=isProto
-    ?(' data-fd-safety="'+fdEsc(it.ref)+'"')
-    :(' data-fd-open="'+fdEsc(it.ref)+'"');
+  var openAttrs=' data-fd-open="'+fdEsc(it.ref)+'"';
+  if(r.kind==='task') openAttrs+=' data-fd-search-task="collateral"';
+  if(isProto) openAttrs=' data-fd-safety="'+fdEsc(it.ref)+'"';
+  if(r.kind==='pharmacy') openAttrs=' data-fd-pharmacy-card="'+fdEsc(it.id)+'"';
   return '<button type="button" class="fd-result'+(c.first?' is-first':'')+'"'+openAttrs+'>'+
     '<span class="'+dotCls+'"></span>'+
-    '<span class="fd-result__title">'+fdEsc(it.searchTitle||it.title)+'</span>'+
-    governanceBadge(it.governance)+
+    '<span class="fd-result__title">'+fdEsc(r.title||it.searchTitle||it.title)+'</span>'+
+    (r.kind==='pharmacy'?'':governanceBadge(it.governance))+
     '<span class="fd-result__meta">'+fdEsc(meta)+'</span>'+
+    fdSearchExcerptMarkup(r.excerpt)+
   '</button>';
 }
 
@@ -718,13 +842,15 @@ function fdSearchResultRow(r, ctx){
    shares a word, which a fixed Safety-first order would have undone. Only a leading protocol
    wears the danger-wash `is-first` background. */
 var FD_SEARCH_GROUPS={
+  task:{cls:'',label:'What do you want to do?'},
   protocol:{cls:'is-safety',label:'Safety protocols'},
+  pharmacy:{cls:'',label:'Pharmacy'},
   page:{cls:'',label:'Pages'},
   tool:{cls:'',label:'Tools'},
   care:{cls:'is-care',label:'Patient care resources'}
 };
 function fdSearchGroupOf(r){
-  if(r.kind==='protocol'||r.kind==='care') return r.kind;
+  if(r.kind==='protocol'||r.kind==='care'||r.kind==='pharmacy'||r.kind==='task') return r.kind;
   return (r.item&&r.item.kind==='tool')?'tool':'page';
 }
 function fdSearchGroupedRows(results, index){
@@ -746,7 +872,20 @@ function fdSearchGroupedRows(results, index){
   return out;
 }
 
+/* Keep the originating page mounted under Search while the canonical tool displays its card. */
+function fdSearchPharmacyLookup(card, state){
+  var title=fdEsc(card.title+' · Pharmacy card');
+  var resume=/\.md$/.test(state.openId||'')?'Return to reading':'Close lookup';
+  return '<div class="fd-search" role="dialog" aria-modal="true" aria-label="'+title+'">'+
+    '<div class="fd-searchpanel" data-pharmacy-lookup="'+fdEsc(card.id)+'"'+(card.fromReading?' role="document" tabindex="0"':'')+'>'+
+    (card.fromReading?'':'<div class="fd-searchpanel__browse"><button type="button" class="fd-btn" data-fd-pharmacy-back>Back to search results</button></div>')+
+    '<iframe title="'+title+'" src="tools/pharmacy.html?view=card#'+encodeURIComponent(card.id)+'"></iframe>'+
+    '<div class="fd-searchpanel__browse"><button type="button" class="fd-btn" data-fd-close-search>'+resume+'</button></div>'+
+    '</div></div>';
+}
+
 function fdSearchOverlay(index, query, synonyms, state){
+  if(state&&state.pharmacyLookup) return fdSearchPharmacyLookup(state.pharmacyLookup,state);
   var q=String(query||'');
   var trimmed=q.trim();
   var matches=fdSearchMatches(index, q, synonyms, state);
@@ -790,10 +929,17 @@ function fdSearchOverlay(index, query, synonyms, state){
      nothing -- an empty query always has defaults (see fdSearchResults), so there is nothing to
      apologise for on first open. Matches the prototype's own noResults = q.length>0 && !results. */
   if(trimmed&&!results.length){
+    var correction=FD_SEARCH_SPELLING_CORRECTIONS.get(trimmed.toLowerCase());
+    var canSuggest=correction&&fdSearchMatches(index,correction,synonyms,state).length>0;
     out+='<div class="fd-searchpanel__empty">Nothing for “'+fdEsc(trimmed)+'” '+
       '— try a symptom, scale, or drug class.</div>';
-    out+='<div class="fd-searchpanel__recovery" role="group" aria-label="Search recovery">'+
-      '<button type="button" class="fd-btn fd-btn--primary" data-fd-search="">Edit search</button>';
+    out+='<div class="fd-searchpanel__recovery" role="group" aria-label="Search recovery">';
+    if(canSuggest){
+      out+='<button type="button" class="fd-btn fd-btn--primary" data-fd-search="" data-fd-search-query="'+
+        fdEsc(correction)+'">Did you mean '+fdEsc(correction)+'?</button>';
+    }
+    out+='<button type="button" class="fd-btn '+(canSuggest?'fd-btn--ghost':'fd-btn--primary')+
+      '" data-fd-search="">Edit search</button>';
     if(!(state&&state.appMode===true))out+='<button type="button" class="fd-btn fd-btn--ghost" data-fd-tab="library">Browse the Library</button>';
     if(!(state&&state.facultyPreview===true))out+='<button type="button" class="fd-btn fd-btn--ghost" data-capture-open="" aria-haspopup="dialog" aria-expanded="false">Save a question for supervision</button>';
     out+='</div>';

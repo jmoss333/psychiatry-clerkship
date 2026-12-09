@@ -411,6 +411,66 @@
       "governs": [
         "13_Faculty_Resources/_automation/surveillance/config/evidence_watch.yaml"
       ]
+    },
+    {
+      "id": "practice-lives-in-library",
+      "title": "Practice routes live in this repo, in one folder behind the existing Interview Room proxy site, portable to ClerkshipOS unchanged",
+      "status": "active",
+      "decided": "2026-12-01",
+      "decidedBy": "Joshua Moss, MD",
+      "rationaleRef": "docs/superpowers/specs/2026-12-01-trainee-practice-build-spec.md (owner's choices in the ai-tutor-for-trainees chat, 2026-12-01: 'Keep it in library' and 'Open draft PRs' on the stated leans); drafted by Claude, decided by the owner's merge of the policy PR",
+      "note": "All Practice server code sits under sp-proxy/netlify/functions/_shared/practice/ plus thin route functions on the sp-proxy site. Learner sites stay keyless. Practice modules may import only shared proxy modules and Node built-ins (requirement R1).",
+      "governs": []
+    },
+    {
+      "id": "practice-trainee-codes",
+      "title": "Practice routes sign in with personal practice codes stored only as salted hashes with a pseudonym; the shared learner passcode is unchanged for the Interview Room",
+      "status": "active",
+      "decided": "2026-12-01",
+      "decidedBy": "Joshua Moss, MD",
+      "rationaleRef": "docs/superpowers/specs/2026-12-01-trainee-practice-build-spec.md (owner's choices in the ai-tutor-for-trainees chat, 2026-12-01: 'Keep it in library' and 'Open draft PRs' on the stated leans); drafted by Claude, decided by the owner's merge of the policy PR",
+      "note": "Codes are issued in person. The name-to-pseudonym key stays with the owner, off any server. Revoking one code never touches another. Does not change passcode-fixed, which still governs the Interview Room's shared passcode.",
+      "governs": []
+    },
+    {
+      "id": "practice-transcripts-opt-in",
+      "title": "Practice transcripts are stored only when the trainee opts in for that session: text only, encrypted, deleted 30 days after the block ends",
+      "status": "active",
+      "decided": "2026-12-01",
+      "decidedBy": "Joshua Moss, MD",
+      "rationaleRef": "docs/superpowers/specs/2026-12-01-trainee-practice-build-spec.md (owner's choices in the ai-tutor-for-trainees chat, 2026-12-01: 'Keep it in library' and 'Open draft PRs' on the stated leans); drafted by Claude, decided by the owner's merge of the policy PR",
+      "note": "Never audio. The Interview Room remains content-free. Any change to what is stored must change the consent version (requirement L5).",
+      "governs": []
+    },
+    {
+      "id": "practice-family-hybrid-voice",
+      "title": "In the Practice family room Claude writes each relative's line and the provider's realtime voice only reads it; the realtime-actor design is the fallback",
+      "status": "active",
+      "decided": "2026-12-01",
+      "decidedBy": "Joshua Moss, MD",
+      "rationaleRef": "docs/superpowers/specs/2026-12-01-trainee-practice-build-spec.md (owner's choices in the ai-tutor-for-trainees chat, 2026-12-01: 'Keep it in library' and 'Open draft PRs' on the stated leans); drafted by Claude, decided by the owner's merge of the policy PR",
+      "note": "The hybrid stays if its median reply is 2.5 s or less and the owner's realism rating is within 1 point of the ElevenLabs benchmark at the prototype review; otherwise the fallback speaks and Claude still scores.",
+      "governs": []
+    },
+    {
+      "id": "practice-new-pins-only",
+      "title": "New model pins apply to new Practice routes only; existing Interview Room cases keep their pins",
+      "status": "active",
+      "decided": "2026-12-01",
+      "decidedBy": "Joshua Moss, MD",
+      "rationaleRef": "docs/superpowers/specs/2026-12-01-trainee-practice-build-spec.md (owner's choices in the ai-tutor-for-trainees chat, 2026-12-01: 'Keep it in library' and 'Open draft PRs' on the stated leans); drafted by Claude, decided by the owner's merge of the policy PR",
+      "note": "A pin change on an existing case reopens that case's faculty review, so existing pins move only by their own decision.",
+      "governs": []
+    },
+    {
+      "id": "practice-tutor-attested-pages",
+      "title": "The Practice tutor answers only from attested library pages and cites one on every answer",
+      "status": "active",
+      "decided": "2026-12-01",
+      "decidedBy": "Joshua Moss, MD",
+      "rationaleRef": "docs/superpowers/specs/2026-12-01-trainee-practice-build-spec.md (owner's choices in the ai-tutor-for-trainees chat, 2026-12-01: 'Keep it in library' and 'Open draft PRs' on the stated leans); drafted by Claude, decided by the owner's merge of the policy PR",
+      "note": "Outside that set it says the topic is not in the library yet and points to faculty (requirements T1 to T3).",
+      "governs": []
     }
   ]
 }

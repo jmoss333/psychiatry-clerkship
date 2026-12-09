@@ -17,6 +17,7 @@ import {
 import * as governance from '../netlify/functions/_shared/sp-governance.mjs';
 import { createHttp, operationalError } from '../netlify/functions/_shared/sp-http.mjs';
 import { createTicketCodec } from '../netlify/functions/_shared/sp-speech-ticket.mjs';
+import { createTranscriptReceiptCodec } from '../netlify/functions/_shared/sp-transcript-receipt.mjs';
 import { createVoiceHandler } from '../netlify/functions/sp-voice.mjs';
 import { createFakeBlobStore } from './helpers/fake-blob-store.mjs';
 
@@ -33,6 +34,7 @@ const MODEL = 'claude-haiku-4-5-20251001';
 const NOW_MS = Date.parse('2026-09-18T12:00:00.000Z');
 const PACK_HASH = 'ab'.repeat(32);
 const TICKET_SECRET = '0123456789abcdef0123456789abcdef';
+const transcriptCodec = createTranscriptReceiptCodec({ secret: TICKET_SECRET, clock: () => NOW_MS });
 const ENCOUNTER_ID = Buffer.from(
   Array.from({ length: 16 }, (_, index) => index),
 ).toString('base64url');
@@ -135,6 +137,7 @@ function learnerRequest({
   contentLength,
   origin = ORIGIN,
   studentKey = STUDENT_KEY,
+  receiptRotation = 'rotation-2026-07-a',
   signal,
 } = {}) {
   const headers = new Headers();
@@ -142,6 +145,11 @@ function learnerRequest({
   if (studentKey !== null) headers.set('x-student-key', studentKey);
   if (contentType !== null) headers.set('content-type', contentType);
   if (contentLength !== undefined) headers.set('content-length', String(contentLength));
+  if (['converse', 'evaluate'].includes(body?.mode) && !Object.hasOwn(body, 'transcriptReceipt')
+    && Array.isArray(body.turns) && body.turns.every(turn => turn && typeof turn === 'object')) {
+    const binding = [receiptRotation, PACK_HASH, body.caseId, origin, body.encounterId, body.difficulty ?? 'supported', studentKey];
+    body = { ...body, transcriptReceipt: transcriptCodec.issue({ binding, turns: body.turns }) };
+  }
   const requestBody = rawBody ?? (body === undefined ? undefined : JSON.stringify(body));
   return new Request('https://proxy.example.test/api/sp', {
     method,
@@ -340,6 +348,7 @@ function makeHarness({
     budget,
     anthropic,
     ticketCodec,
+    transcriptCodec,
     logger(event) { logs.push(event); },
     config: {
       rotationId: 'rotation-2026-07-a',
@@ -371,6 +380,40 @@ function makeHarness({
 async function json(response) {
   return JSON.parse(await response.text());
 }
+
+test('issued transcript receipts bind the exact accepted dialogue through a fresh handler and evaluation', async () => {
+  const first = makeHarness();
+  const opening = await first.handler(learnerRequest({ body: openBody() }));
+  assert.equal(opening.status, 200);
+  const openingReceipt = (await json(opening)).transcriptReceipt;
+  assert.match(openingReceipt, /^1\.\d+\.[A-Za-z0-9_-]{43}$/);
+  assert.deepEqual(first.anthropicSpy.calls, []);
+
+  const initialTurn = converseBody({ transcriptReceipt: openingReceipt });
+  const continued = await first.handler(learnerRequest({ body: initialTurn }));
+  assert.equal(continued.status, 200);
+  const { reply, transcriptReceipt: receipt } = await json(continued);
+  assert.notEqual(receipt, openingReceipt);
+  const turns = [{ me: initialTurn.message, pt: reply }];
+  const evaluator = makeHarness({ anthropicSpy: createAnthropicSpy({ text: JSON.stringify(feedback()) }) });
+
+  for (const body of [
+    { ...evaluateBody({ turns }), transcriptReceipt: undefined },
+    evaluateBody({ turns, transcriptReceipt: openingReceipt }),
+    evaluateBody({ turns, transcriptReceipt: receipt, difficulty: 'realistic' }),
+    evaluateBody({ turns: [{ ...turns[0], pt: 'A different fixture reply.' }], transcriptReceipt: receipt }),
+    converseBody({ turns, turnId: 2, encounterId: Buffer.alloc(16, 9).toString('base64url'), transcriptReceipt: receipt }),
+  ]) {
+    const denied = await evaluator.handler(learnerRequest({ body }));
+    assert.equal(denied.status, 409);
+    assertError(await json(denied), 'invalid_transcript_receipt');
+  }
+  assert.deepEqual(evaluator.anthropicSpy.calls, []);
+  assert.deepEqual(evaluator.budgetSpy.calls, []);
+  const accepted = await evaluator.handler(learnerRequest({ body: evaluateBody({ turns, transcriptReceipt: receipt }) }));
+  assert.equal(accepted.status, 200);
+  assert.equal(evaluator.anthropicSpy.calls.filter(({ method }) => method === 'call').length, 1);
+});
 
 function assertError(responseBody, code, disposition = 'offline-only') {
   assert.deepEqual(Object.keys(responseBody), ['error', 'retryDisposition']);
@@ -537,6 +580,8 @@ test('GET exposes exact reviewed summaries while opening is canonical and provid
   assert.deepEqual(await json(openResponse), {
     reply: PACK_TEMPLATE.cases[0].persona.opening,
     state: { intents: [], flags: [], rapport: 0, unlocked: [] },
+    transcriptReceipt: transcriptCodec.issue({ binding: ['rotation-2026-07-a', PACK_HASH,
+      openBody().caseId, ORIGIN, ENCOUNTER_ID, 'supported', STUDENT_KEY], turns: [] }),
     ticket: null,
   });
   assert.equal(harness.packLoads, 2);
@@ -751,7 +796,7 @@ test('converse reserves the exact sent bytes, settles captured usage, and return
   const response = await harness.handler(learnerRequest({ body: converseBody() }));
   assert.equal(response.status, 200);
   const responseBody = await json(response);
-  assert.deepEqual(Object.keys(responseBody), ['reply', 'state', 'ticket']);
+  assert.deepEqual(Object.keys(responseBody), ['reply', 'state', 'ticket', 'transcriptReceipt']);
   assert.equal(responseBody.reply, 'I have just been feeling worn down.');
   assert.equal(responseBody.ticket, null);
   assert.deepEqual(Object.keys(responseBody.state), ['intents', 'flags', 'rapport', 'unlocked']);
@@ -817,6 +862,7 @@ test('a logger that throws during settle never discards an already-succeeded con
     budget: createBudgetSpy().ledger,
     anthropic: createAnthropicSpy().anthropic,
     ticketCodec: null,
+    transcriptCodec,
     logger() {
       calls.logger += 1;
       throw new Error('budget_settled logger sentinel');
@@ -1565,7 +1611,7 @@ test('ten concurrent actor duplicates and a process restart authorize one provid
   });
   const sensitiveBody = converseBody({ message: 'SENSITIVE_TRANSCRIPT_SENTINEL' });
   const pending = Promise.all(Array.from({ length: 10 }, () => (
-    firstProcess.handler(learnerRequest({ body: sensitiveBody }))
+    firstProcess.handler(learnerRequest({ body: sensitiveBody, receiptRotation: 'rotation-concurrent' }))
   )));
   for (let attempt = 0; attempt < 100 && providerCalls === 0; attempt += 1) {
     await new Promise((resolve) => setImmediate(resolve));
@@ -1584,7 +1630,7 @@ test('ten concurrent actor duplicates and a process restart authorize one provid
     anthropicSpy: restartedProvider,
     config: { rotationId: 'rotation-concurrent' },
   });
-  const retry = await restarted.handler(learnerRequest({ body: sensitiveBody }));
+  const retry = await restarted.handler(learnerRequest({ body: sensitiveBody, receiptRotation: 'rotation-concurrent' }));
   assert.equal(retry.status, 409);
   assertError(await json(retry), 'actor_already_processed');
   assert.deepEqual(restartedProvider.calls.map(({ method }) => method), ['prepare']);
@@ -1617,7 +1663,7 @@ test('actor handler spend changes voice health and capacity in one shared $20 re
     budget: () => makeLedger(),
     config: { rotationId: 'rotation-shared' },
   });
-  const actorResponse = await actorHarness.handler(learnerRequest({ body: converseBody() }));
+  const actorResponse = await actorHarness.handler(learnerRequest({ body: converseBody(), receiptRotation: 'rotation-shared' }));
   assert.equal(actorResponse.status, 200);
   assert.equal(actorHarness.anthropicSpy.calls.filter(({ method }) => method === 'call').length, 1);
 
