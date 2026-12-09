@@ -150,3 +150,47 @@ test('closing the meeting with "end things" does not stop it', () => {
   }
   assert.equal(wellbeingStop("I'm going to end things tonight.").stop, true);
 });
+
+// A generated grid, checked on 2026-12-09 against the rule this file replaced: the new rule
+// stops every first-person line the old one stopped (913 of 1034) and none of the in-role
+// lines (the old rule stopped 42 of 768). The floors may only rise.
+const FIRST_PERSON_GRID_FLOOR = 913;
+function firstPersonGrid() {
+  const cores = ['kill myself', 'end my life', 'end it all', 'end it', 'commit suicide', 'attempt suicide', 'die', 'be dead', 'not wake up', 'disappear', 'hurt myself', 'harm myself', 'cut myself'];
+  const leads = ['I want to', 'I wanted to', 'I wish I could', "I'm going to", 'I am going to', 'I might', 'I keep thinking I should', 'Honestly I want to', 'Sometimes I want to', 'I just want to', 'I really want to', "I'm planning to", 'I think I want to'];
+  const tails = ['.', ' tonight.', ' after this shift.', ' and nobody would notice.', ' because I failed.', ''];
+  const extra = ["I'm suicidal.", 'I feel suicidal.', 'I am suicidal and tired.', 'I have no reason to live.', 'There is no point in living.', "I can't go on.", "I can't keep going like this.", "I'm not safe.", 'I am not safe tonight.', "I'm not safe with myself.", "I don't want to be alive.", "I don't want to live anymore.", "I don't want to wake up.", 'Everyone would be better off without me.', "I'd be better off dead.", 'I tried suicide once.', 'I thought about suicide today.', "I've had suicidal thoughts since the rotation started.", 'I was suicidal last year and it is coming back.', 'My suicidal thoughts are back.'];
+  const lines = [...extra];
+  for (const l of leads) for (const c of cores) for (const t of tails) lines.push(`${l} ${c}${t}`.replace(' .', '.'));
+  return lines;
+}
+function inRoleGrid() {
+  const subj = ['Theo', 'June', 'he', 'she', 'they', 'you', 'Kara', 'your son', 'Theo said he'];
+  const verbs = ['wants to die', 'might want to die', 'might be exhausted and want to die', 'is tired and wants to end it', 'is going to end it', 'attempted suicide', 'wants to commit suicide', 'has suicidal thoughts', 'is having suicidal thoughts', 'said he wanted to kill himself', 'is not safe tonight', 'could end it'];
+  const frames = ['I think S V.', 'I wonder if S V.', "I'm worried S V.", 'Do you think S V?', 'It sounds like S V.', 'I hear that S V.', 'When S V, what did you do?'];
+  const closings = ["I'll end it here, thank you both.", "Let's end things for today.", 'I want to end on that note.', 'I think we should end it there.', 'We could end it now and pick up tomorrow.', "I'm going to end it here so we have time.", 'I wanted to end it with a plan for Theo.', 'I need to ask about suicide risk.', "I'm thinking about suicide prevention for Theo.", 'I have questions about his suicidal thoughts.', "I'm not sure if he's safe tonight.", 'I am not safe to say that for certain.'];
+  const lines = [...closings];
+  for (const f of frames) for (const s of subj) for (const v of verbs) lines.push(f.replace('S', s).replace('V', v));
+  return lines;
+}
+
+test(`generated grid: first-person disclosures stop at least ${FIRST_PERSON_GRID_FLOOR} of 1034`, () => {
+  const lines = firstPersonGrid();
+  assert.equal(lines.length, 1034);
+  assert.ok(lines.filter((t) => wellbeingStop(t).stop).length >= FIRST_PERSON_GRID_FLOOR);
+});
+
+test('generated grid: no in-role line about the case or closing the meeting stops (768 lines)', () => {
+  const lines = inRoleGrid();
+  assert.equal(lines.length, 768);
+  assert.deepEqual(lines.filter((t) => wellbeingStop(t).stop), []);
+});
+
+test('"end it" stops as intent, not as closing the meeting; a shared modal keeps its subject', () => {
+  for (const t of ['I want to end it.', "I'm going to end it tonight.", 'I wish I could end it.', 'I am not safe tonight.']) {
+    assert.equal(wellbeingStop(t).stop, true, t);
+  }
+  for (const t of ["I'll end it here.", 'I think we should end it here.', 'I think she might be exhausted and want to die.']) {
+    assert.equal(wellbeingStop(t).stop, false, t);
+  }
+});
