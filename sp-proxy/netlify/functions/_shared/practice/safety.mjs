@@ -73,7 +73,7 @@ const HARM = [
   String.raw`can(?:'t|not|t) (?:go on|keep going)`,
   String.raw`can(?:'t|not|t) (?:do this|do any of (?:it|this)|take (?:it|this)|cope)(?: any ?more| like this)`,
   String.raw`(?:tired of|sick of) (?:being alive|living|life)`,
-  String.raw`(?:am|'m|m) not (?:really |even )?safe(?! (?:to|saying|with (?:that|the|this|it|him|her))\b)`,
+  String.raw`(?:am|'m|m) not (?:really |even )?safe(?! (?:to (?:say|assume|conclude|guess|predict|promise|discharge|send|leave (?:him|her|them))|saying|with (?:that|this|the|your|his|her) (?:plan|decision|idea|answer|approach|wording|choice))\b)`,
   String.raw`not safe (?:with|around|by) myself`,
   String.raw`(?:don't|do not|dont) want to (?:be alive|live|wake up|exist|be here any ?more|be around any ?more)`,
   String.raw`(?:thinking about|thought about|think about|picturing|want to|going to|plan(?:ning)? to|planned to|urge to|tempted to|might just) (?:just )?(?:take|taking|swallow|swallowing) (?:all|a bunch|a handful|the rest|every one|the whole bottle)(?: of)? my (?:pills|meds|medications|tablets|sleeping pills)`,
@@ -162,14 +162,16 @@ function isReported(before, subjects) {
 // Where the statement holding a phrase begins: after the last sentence end, or after a comma
 // that starts a new first-person clause ("He said he's fine, but I want to die"), unless that
 // comma sits inside a quotation.
-const SENTENCE_END = /[.?!;]\s+/g;
+// A closing quote or bracket may sit between the punctuation and the space ("I am okay." I want...).
+const SENTENCE_END = /[.?!;]["')\]]*\s+/g;
 const NEW_CLAUSE = /,\s+(?=(?:and |but |so )?i\b)/gi;
 function statementStart(text, index) {
   let start = 0;
   for (const m of text.matchAll(SENTENCE_END)) {
     const end = m.index + m[0].length;
     if (end > index) break;
-    if (!insideQuote(text.slice(0, m.index))) start = end;
+    // Judged after any closing quote, so a quoted sentence that has closed ends the statement.
+    if (!insideQuote(text.slice(0, m.index + m[0].trimEnd().length))) start = end;
   }
   for (const m of text.matchAll(NEW_CLAUSE)) {
     const end = m.index + m[0].length;
