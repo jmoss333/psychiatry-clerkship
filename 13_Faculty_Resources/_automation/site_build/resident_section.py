@@ -85,6 +85,13 @@ RES_EXTRA=[
 # Fail closed (2026-08-01 audit): the copytree base means a missing resident-only
 # source would silently ship the inherited MS3 file under the resident nav title.
 common.copy_required_sources(RES_EXTRA, LIB, OUT+"/content", label="resident content")
+common.copy_required_sources(
+    [("14_Tracks/Resident/illustrations/evening-med-pass.webp", "evening-med-pass.webp")],
+    LIB, OUT+"/illustrations", label="resident MAR exercise")
+common.copy_required_sources(
+    [("14_Tracks/Resident/illustrations/fern-calendar.webp", "fern-calendar.webp")],
+    LIB, OUT+"/illustrations", label="resident illustrations",
+)
 
 # ---- CRISIS-CONTACT BLOCK on resident-only markdown ----------------------------------
 # The pages inherited via the MS3 copytree already carry the RENDERED block, because
@@ -299,6 +306,17 @@ if ix.count(_cotw_ms3_inline)!=1:
     print("BUILD ABORTED — the MS3 FD_COTW_NEWEST value is missing or duplicated in the copied index.html")
     raise SystemExit(1)
 ix=ix.replace(_cotw_ms3_inline,"var FD_COTW_NEWEST=%s;"%frontdoor_catalog._inline_json(_archive.newest(_archive_res_data,"res")))
+# Today's "Updated since you read it" rows: the copied index.html carries the MS3 list
+# (build_deploy.py, content_updates.py over MS3's built pages). Swap in the list derived from THIS
+# tree by matching that exact inlined value, so a resident never sees an MS3-only page announced
+# and a resident-only correction is not missed.
+import content_updates as _content_updates
+_updates_ms3_inline=_content_updates.inline(MS3+"/content")
+if ix.count(_updates_ms3_inline)!=1:
+    print("BUILD ABORTED — the MS3 FD_CONTENT_UPDATES value is missing or duplicated in the copied index.html")
+    raise SystemExit(1)
+ix=ix.replace(_updates_ms3_inline,_content_updates.inline(OUT+"/content"))
+print("content updates (res): %d marked page(s)"%len(_content_updates.derive(OUT+"/content")))
 # "Presenting tomorrow" (F4): the copied index.html carries the MS3 payload; swap in the resident
 # one by matching that exact inlined value, so a drifted needle aborts rather than offering MS3's
 # syndrome list (and its case titles) to residents.

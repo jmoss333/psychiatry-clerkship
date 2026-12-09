@@ -142,11 +142,11 @@ test('a GitHub failure is reported, never thrown', async () => {
   assert.deepEqual(report, { action: 'error', error: 'github_500' });
 });
 
-test('the sweep is wired: same PR title as the console, scheduled every 15 minutes, wrapper present', () => {
+test('the sweep is wired: same PR title as the console, scheduled every hour, wrapper present', () => {
   const console = fs.readFileSync(path.join(ROOT, 'faculty-console/netlify/functions/attest.mjs'), 'utf8');
   assert.ok(console.includes(`title: '${ROLLING_PR_TITLE}'`), 'the console and the sweep name the rolling PR identically');
   const toml = fs.readFileSync(path.join(ROOT, 'faculty-console/netlify.toml'), 'utf8');
-  assert.match(toml, /\[functions\."rolling-pr-sweep"\]\s*\n\s*schedule = "\*\/15 \* \* \* \*"/);
+  assert.match(toml, /\[functions\."rolling-pr-sweep"\]\s*\n\s*schedule = "0 \* \* \* \*"/);
   const wrapper = fs.readFileSync(path.join(ROOT, 'faculty-console/netlify/functions/rolling-pr-sweep.mjs'), 'utf8');
   assert.match(wrapper, /runRollingPrSweep\(\{ env: process\.env, fetchImpl: globalThis\.fetch \}\)/);
   const source = fs.readFileSync(path.join(ROOT, 'faculty-console/rolling-pr-sweep.mjs'), 'utf8');

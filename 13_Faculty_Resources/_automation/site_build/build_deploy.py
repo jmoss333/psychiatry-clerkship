@@ -169,6 +169,14 @@ _abort_missing(_missing_req)
 _aud=LIB+"/07_Evidence_and_Reading/Landmark_Trials/audio"
 if os.path.isdir(_aud): common.copytree_with_virtiofs_retry(_aud, OUT+"/audio")
 
+# Patient replies in the Documentation reading share the same URLs in both editions.
+_quote_audio = os.path.join("audio", "quote-med-pass")
+os.makedirs(os.path.join(OUT, _quote_audio), exist_ok=True)
+for _reply in ("opening.mp3", "experience.mp3", "decision.mp3"):
+    _copy_required(os.path.join(LIB, "02_Clinical_Skills", "Documentation", _quote_audio, _reply),
+                   os.path.join(OUT, _quote_audio, _reply), _missing_req)
+_abort_missing(_missing_req)
+
 # ---- OE NotebookLM brief audio: copy + deck-align into quizzes.json (exact-title join) ----
 import csv as _csv, re as _re2
 # OE NotebookLM brief audio is a hard deploy input (live /audio_oe/ media).
@@ -591,6 +599,8 @@ illustrations = os.path.join(LIB, "02_Clinical_Skills", "Case_Formulation", "ill
 os.makedirs(os.path.join(OUT, "illustrations"), exist_ok=True)
 for scene in ("formulation-insurance.webp", "formulation-pharmacy.webp", "formulation-admission.webp"):
     _copy_required(os.path.join(illustrations, scene), os.path.join(OUT, "illustrations", scene), _missing_req)
+_copy_required(os.path.join(LIB, "03_Core_Topics", "Ethics_Legal", "illustrations", "celia-and-sister.webp"),
+               os.path.join(OUT, "illustrations", "celia-and-sister.webp"), _missing_req)
 for scene in ("catie-patient-a.webp", "catie-patient-b.webp"):
     _copy_required(os.path.join(LIB, "07_Evidence_and_Reading", "Rounds_Questions", "illustrations", scene),
                    os.path.join(OUT, "illustrations", scene), _missing_req)
@@ -602,6 +612,18 @@ for cue in ("AG-04", "AG-05", "AG-06", "AG-07", "AG-08", "AG-09", "AG-12"):
     recording = os.path.join(dayroom_audio, cue + ".mp3")
     _copy_required(os.path.join(LIB, "04_Acute_and_Safety", "Agitation_and_Restraint", recording),
                    os.path.join(OUT, recording), _missing_req)
+call_audio = os.path.join("audio", "grief-consult")
+call_reading = os.path.join(LIB, "14_Tracks", "MS3", "Student_Ready_Pack", "04_expansion_modules")
+os.makedirs(os.path.join(OUT, call_audio), exist_ok=True)
+for recording in ("GC-01.mp3", "GC-02.mp3", "visit-a.mp3", "visit-b.mp3"):
+    _copy_required(os.path.join(call_reading, call_audio, recording),
+                   os.path.join(OUT, call_audio, recording), _missing_req)
+grief_audio = os.path.join("audio", "grief-consult")
+grief_reading = os.path.join(LIB, "14_Tracks", "MS3", "Student_Ready_Pack", "04_expansion_modules")
+os.makedirs(os.path.join(OUT, grief_audio), exist_ok=True)
+for recording in ("GC-01.mp3", "GC-02.mp3", "GC-03.mp3"):
+    _copy_required(os.path.join(grief_reading, grief_audio, recording),
+                   os.path.join(OUT, grief_audio, recording), _missing_req)
 signout_audio = os.path.join("audio", "sam-evening-signout")
 signout_reading = os.path.join(LIB, "14_Tracks", "MS3", "Student_Ready_Pack", "05_documentation_oral_presentation")
 os.makedirs(os.path.join(OUT, signout_audio), exist_ok=True)
@@ -614,8 +636,13 @@ _copy_required(os.path.join(LIB, "03_Core_Topics", "Neurocognitive", "illustrati
                os.path.join(OUT, "illustrations", "mara-kitchen.webp"), _missing_req)
 _copy_required(os.path.join(LIB, "05_Psychopharmacology", "Monitoring_and_Labs", "illustrations", "lithium-night-shift.webp"),
                os.path.join(OUT, "illustrations", "lithium-night-shift.webp"), _missing_req)
-for topic, scene in (("Anxiety", "pacing-hallway.webp"), ("Mood", "mood-breakfast.webp"),
-                     ("Impulse_Control", "impulse-breakfast.avif")):
+for topic, scene in (
+    ("Anxiety", "pacing-hallway.webp"),
+    ("Mood", "mood-breakfast.webp"),
+    ("Impulse_Control", "impulse-breakfast.avif"),
+    ("Anxiety", "ocd-drawer-breakfast.webp"),
+    ("Anxiety", "ocd-drawer-later.webp"),
+):
     _copy_required(os.path.join(LIB, "03_Core_Topics", topic, "illustrations", scene),
                    os.path.join(OUT, "illustrations", scene), _missing_req)
 _copy_required(os.path.join(LIB, "03_Core_Topics", "Psychosis", "illustrations", "ari-between-admissions.webp"),
@@ -629,6 +656,9 @@ os.makedirs(os.path.join(OUT, ren_audio), exist_ok=True)
 for cue in ("REN-01.mp3", "REN-05.mp3", "REN-09.mp3", "REN-16.mp3"):
     _copy_required(os.path.join(LIB, "06_Family_and_Relational", ren_audio, cue),
                    os.path.join(OUT, ren_audio, cue), _missing_req)
+for scene in ("ren-before-rounds.webp", "family-meeting-pause.webp", "nell-private.avif", "nell-meeting.avif"):
+    _copy_required(os.path.join(LIB, "06_Family_and_Relational", "illustrations", scene),
+                   os.path.join(OUT, "illustrations", scene), _missing_req)
 _copy_required(os.path.join(LIB, "05_Psychopharmacology", "ECT_Neuromodulation", "illustrations", "robin-memory.webp"),
                os.path.join(OUT, "illustrations", "robin-memory.webp"), _missing_req)
 _copy_required(os.path.join(LIB, "02_Clinical_Skills", "Brief_Psychotherapy", "illustrations", "noor-dayroom.webp"),
@@ -639,6 +669,10 @@ for scene in ("therapy-chain-phone.avif", "therapy-chain-hall.avif",
               "evening-call-home.avif", "evening-call-unit.avif"):
     _copy_required(os.path.join(LIB, "02_Clinical_Skills", "Psychotherapy", "illustrations", scene),
                    os.path.join(OUT, "illustrations", scene), _missing_req)
+for posture in ("lying", "sitting", "standing"):
+    scene = f"duarte-{posture}.webp"
+    _copy_required(os.path.join(LIB, "03_Core_Topics", "Geriatric", "illustrations", scene),
+                   os.path.join(OUT, "illustrations", scene), _missing_req)
 # The Front Door's self-hosted display face and its licence (frontdoor.css @font-face). The
 # resident build derives from this tree, so this one copy serves both sites.
 os.makedirs(OUT+"/fonts", exist_ok=True)
@@ -648,6 +682,9 @@ _copy_required(os.path.join(LIB, "03_Core_Topics", "Eating_Disorders", "illustra
                os.path.join(OUT, "illustrations", "referral-call.webp"), _missing_req)
 _copy_required(os.path.join(LIB, "03_Core_Topics", "Personality", "illustrations", "personality-conversation.webp"),
                os.path.join(OUT, "illustrations", "personality-conversation.webp"), _missing_req)
+for scene in ("bell-doorway.avif", "bell-seated.avif"):
+    _copy_required(os.path.join(LIB, "03_Core_Topics", "Geriatric", "illustrations", scene),
+                   os.path.join(OUT, "illustrations", scene), _missing_req)
 for scene in ("cultural-chart.webp", "elena-interpreter.avif"):
     _copy_required(os.path.join(LIB, "03_Core_Topics", "Cultural_Psychiatry", "illustrations", scene),
                    os.path.join(OUT, "illustrations", scene), _missing_req)
@@ -807,6 +844,16 @@ if _spa_t.count(_cotw_newest_needle)!=1:
     print("BUILD ABORTED — FD_COTW_NEWEST needle missing or duplicated in spa_index.html")
     raise SystemExit(1)
 _spa_t=_spa_t.replace(_cotw_newest_needle,"var FD_COTW_NEWEST=%s;"%frontdoor_catalog._inline_json(_archive.newest(_archive_data,"ms3")))
+# Today's "Updated since you read it" rows (fd_today.js fdUpdatedReads): every built reading that
+# carries an author's content-updated marker, newest first (content_updates.py). Read from the
+# BUILT pages, so it lists exactly what ships; refs and dates only, no text. Inlined like
+# FD_COTW_NEWEST; the resident build swaps in its own list by matching this exact value.
+import content_updates as _content_updates
+if _spa_t.count(_content_updates.NEEDLE)!=1:
+    print("BUILD ABORTED — FD_CONTENT_UPDATES needle missing or duplicated in spa_index.html")
+    raise SystemExit(1)
+_spa_t=_spa_t.replace(_content_updates.NEEDLE,_content_updates.inline(OUT+"/content"))
+print("content updates (ms3): %d marked page(s)"%len(_content_updates.derive(OUT+"/content")))
 # "Presenting tomorrow" (F4, 2026-10-18): which fields and links each hospital phase shows, and
 # the syndromes that qualify on this site (presenting_tomorrow.py over topic_hubs.json, topic_meta
 # and the case registries). Validated here -- a syndrome x phase cell that would render fewer than

@@ -1092,13 +1092,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "The Columbia Lighthouse Project · 2011",
-     "sourceId": "cssrs-columbia-lighthouse",
+     "t": "Fontanella et al. · 2020 · JAMA Netw Open",
+     "sourceId": "fontanella-2020-youth-followup-suicide",
      "key": "A"
     },
     {
-     "t": "Keramatian et al. · 2023 · Focus (Am Psychiatr Publ)",
-     "sourceId": "keramatian-2023-canmat-bipolar",
+     "t": "National Institute for Health and Care Excellence · 2015",
+     "sourceId": "nice-violence-aggression-ng10",
      "key": "B"
     },
     {
@@ -1132,24 +1132,24 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Bastos et al. · 2025 · J Dual Diagn",
-     "sourceId": "bastos-maia-2025",
+     "t": "Hong et al. · 2025 · PLoS One",
+     "sourceId": "hong-2025",
      "key": "A"
-    },
-    {
-     "t": "Tarrier et al. · 2004 · Behav Res Ther",
-     "sourceId": "tarrier-wykes-2004",
-     "key": "B"
     },
     {
      "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
      "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
-     "key": "C"
+     "key": "B"
     },
     {
      "t": "Wesseloo et al. · 2016 · The American Journal of Psychiatry",
      "c": true,
      "sourceId": "wesseloo-2016-postpartum-relapse",
+     "key": "C"
+    },
+    {
+     "t": "Wienicke et al. · 2023 · Clin Psychol Rev",
+     "sourceId": "wienicke-2023",
      "key": "D"
     }
    ],
