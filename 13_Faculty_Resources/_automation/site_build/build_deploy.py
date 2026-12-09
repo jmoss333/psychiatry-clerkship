@@ -618,6 +618,12 @@ os.makedirs(os.path.join(OUT, call_audio), exist_ok=True)
 for recording in ("GC-01.mp3", "GC-02.mp3", "visit-a.mp3", "visit-b.mp3"):
     _copy_required(os.path.join(call_reading, call_audio, recording),
                    os.path.join(OUT, call_audio, recording), _missing_req)
+grief_audio = os.path.join("audio", "grief-consult")
+grief_reading = os.path.join(LIB, "14_Tracks", "MS3", "Student_Ready_Pack", "04_expansion_modules")
+os.makedirs(os.path.join(OUT, grief_audio), exist_ok=True)
+for recording in ("GC-01.mp3", "GC-02.mp3", "GC-03.mp3"):
+    _copy_required(os.path.join(grief_reading, grief_audio, recording),
+                   os.path.join(OUT, grief_audio, recording), _missing_req)
 signout_audio = os.path.join("audio", "sam-evening-signout")
 signout_reading = os.path.join(LIB, "14_Tracks", "MS3", "Student_Ready_Pack", "05_documentation_oral_presentation")
 os.makedirs(os.path.join(OUT, signout_audio), exist_ok=True)
