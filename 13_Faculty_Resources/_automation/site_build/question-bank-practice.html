@@ -474,46 +474,33 @@ function renderConfidence(disabled){
     +'</div>';
 }
 
-function renderOptions(item, state){
-  /* state: 'active'|'locked' — locked after answer.
-     Letters come from DISPLAY position, not the authored key: 46 of 47 draft items are
-     keyed A, so rendering opt.key after the shuffle both scrambled the letter sequence
-     and let "A." follow the correct answer around the screen. data-key still carries the
-     authored key for answer logic. A locked re-render reuses the session's stored order —
-     reshuffling at lock would visibly jump the options mid-question. */
-  var displayOrder = (state==='locked' && SESSION.displayOrder && SESSION.displayOrder.length)
-    ? SESSION.displayOrder : shuffle(item.options.slice());
-  SESSION.displayOrder = displayOrder;
-  var h = '<div class="opts" id="optsList">';
+function appendOptionButtons(list, displayOrder, attributeName, labelPrefix){
+  /* Render the shuffled display letter while keeping the authored key for scoring. */
   displayOrder.forEach(function(opt, i){
     var letter = String.fromCharCode(65+i);
-    var cls = 'opt';
-    if(state==='locked') cls += ' locked';
-    h += '<button class="'+cls+'" data-key="'+esc(opt.key)+'" '
-       + (state==='locked'?'disabled ':'')+' aria-label="Option '+letter+': '+esc(opt.t)+'">'
-       + '<span class="opt-key">'+letter+'.</span>'+esc(opt.t)
-       + '</button>';
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'opt';
+    button.setAttribute(attributeName, opt.key);
+    button.setAttribute('aria-label', labelPrefix+' '+letter+': '+opt.t);
+    var key = document.createElement('span');
+    key.className = 'opt-key';
+    key.textContent = letter+'.';
+    button.append(key, document.createTextNode(opt.t));
+    list.append(button);
   });
-  h += '</div>';
-  return h;
 }
 
-function renderTier2(item){
+function showTier2(item, card){
   var t2 = item.tier2;
-  var displayOrder = shuffle(t2.options.slice());
-  SESSION.tier2DisplayOrder = displayOrder;
-  var h = '<div class="tier2-section" id="tier2Sect">'
+  SESSION.tier2DisplayOrder = shuffle(t2.options.slice());
+  card.insertAdjacentHTML('beforeend', '<div class="tier2-section" id="tier2Sect">'
     +'<div class="tier2-lbl">Now the reason</div>'
     +'<p class="tier2-q">'+esc(t2.q)+'</p>'
     +'<p class="tier2-note">Select the best rationale — then see your full feedback.</p>'
-    +'<div class="opts" id="tier2Opts">';
-  displayOrder.forEach(function(opt, i){
-    var letter = String.fromCharCode(65+i);
-    h += '<button class="opt" data-tier2key="'+esc(opt.key)+'" aria-label="Rationale '+letter+': '+esc(opt.t)+'">'
-       + '<span class="opt-key">'+letter+'.</span>'+esc(opt.t)+'</button>';
-  });
-  h += '</div></div>';
-  return h;
+    +'<div class="opts" id="tier2Opts"></div></div>');
+  appendOptionButtons(card.querySelector('#tier2Opts'), SESSION.tier2DisplayOrder, 'data-tier2key', 'Rationale');
+  bindTier2(item);
 }
 
 function getFeedbackHtml(item, selectedKey, tier2Key, confidence, correct, twoTierResult){
@@ -605,7 +592,7 @@ function renderQuestion(item){
   h += esc(item.stem);
   h += '</div>';
   h += renderConfidence(false);
-  h += renderOptions(item, 'active');
+  h += '<div class="opts" id="optsList"></div>';
   h += '</div>';
   return h;
 }
@@ -928,6 +915,8 @@ function showQuestion(){
   updateProgress();
   var item = SESSION.queue[SESSION.idx];
   setRoot(renderQuestion(item));
+  SESSION.displayOrder = shuffle(item.options.slice());
+  appendOptionButtons(root.querySelector('#optsList'), SESSION.displayOrder, 'data-key', 'Option');
   bindQuestion(item);
 }
 
@@ -978,32 +967,15 @@ function onTier1Answer(item, key){
   });
   /* lock confidence buttons */
   root.querySelectorAll('.conf-btn').forEach(function(b){ b.disabled=true; });
-  if(item.type==='two-tier' && isCorrect){
-    /* show tier2 before feedback */
+  if(item.type==='two-tier'){
+    /* The rationale is answered before feedback, even after an incorrect first choice. */
     SESSION.state = 'tier2';
     var qcard = root.querySelector('.qcard');
-    if(qcard){
-      var t2html = renderTier2(item);
-      qcard.insertAdjacentHTML('beforeend', t2html);
-      bindTier2(item);
-    }
+    if(qcard) showTier2(item, qcard);
   } else {
-    /* for wrong tier1 on two-tier, still show tier2 (spec: "tier 2 still shown and answered — the feedback teaches against both selections") */
-    if(item.type==='two-tier' && !isCorrect){
-      SESSION.state = 'tier2';
-      var qcard2 = root.querySelector('.qcard');
-      if(qcard2){
-        var t2html2 = renderTier2(item);
-        qcard2.insertAdjacentHTML('beforeend', t2html2);
-        bindTier2(item);
-      }
-    } else {
-      /* sba / relational: show feedback directly */
-      SESSION.state = 'feedback';
-      var twoTierResult = null;
-      commitResponse(item, key, null, SESSION.confidence, isCorrect, twoTierResult);
-      showFeedback(item, key, null, SESSION.confidence, isCorrect, null);
-    }
+    SESSION.state = 'feedback';
+    commitResponse(item, key, null, SESSION.confidence, isCorrect, null);
+    showFeedback(item, key, null, SESSION.confidence, isCorrect, null);
   }
 }
 

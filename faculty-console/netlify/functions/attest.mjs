@@ -1,13 +1,12 @@
 import {encodeEvidenceResponse} from './evidence-response.mjs';
 import { readEvidencePage, decideEvidence, EvidenceError } from './evidence-review.mjs';
+import { ContentPreviewError, loadContentPreviewSites, previewChanged, previewServes, requireContentPreviews } from './_shared/content-preview.mjs';
+import { bankFilesForSlug, bankRevisionFor, sectionKey } from './_shared/bank-fingerprint.mjs';
 // Faculty attestation — authenticated commit-on-save (Netlify Functions v2, ESM).
 // Secrets remain server-side. The browser supplies only x-faculty-key.
 
-import { createHash } from 'node:crypto';
-
 import {
   STALE_REASON,
-  canonicalJson,
   canonicalTopicMetaRecord,
   clinicalManifestForSlug,
   clinicalSourceSha,
@@ -532,6 +531,8 @@ function createRepositoryGateway({ settings, fetchImpl, treeCache }) {
     return { json: parseRepositoryJson(bytes), sha, size };
   }
 
+  const consoleIdentity = () => ({ name: 'Faculty Attestation Console', email: settings.attesterEmail });
+
   async function write(path, value, sha, message, indent) {
     const serialized = `${JSON.stringify(value, null, indent)}\n`;
     const bytes = Buffer.from(serialized, 'utf8');
@@ -549,10 +550,10 @@ function createRepositoryGateway({ settings, fetchImpl, treeCache }) {
           content: bytes.toString('base64'),
           sha: submittedSha,
           branch: settings.branch,
-          committer: {
-            name: 'Faculty Attestation Console',
-            email: settings.attesterEmail,
-          },
+          // Author AND committer: the Git Data API defaults a missing author to the token's
+          // user, and gate L4 reads both (every sign-off from 2026-12-02 to the fix failed it).
+          author: consoleIdentity(),
+          committer: consoleIdentity(),
         }),
       },
     );
@@ -915,10 +916,10 @@ function createRepositoryGateway({ settings, fetchImpl, treeCache }) {
           message,
           tree: treeSha,
           parents: [submittedParentHead],
-          committer: {
-            name: 'Faculty Attestation Console',
-            email: settings.attesterEmail,
-          },
+          // Author AND committer: the Git Data API defaults a missing author to the token's
+          // user, and gate L4 reads both (every sign-off from 2026-12-02 to the fix failed it).
+          author: consoleIdentity(),
+          committer: consoleIdentity(),
         }),
       },
     );
@@ -1443,34 +1444,6 @@ async function readDigestInputs(repository, shipped, branch) {
 // source. Deliberately derived, never listed by hand: a tool that gains an extraSource is
 // bank-bearing on the next load, with nothing here to remember.
 
-/** The files a slug's signature covers beyond its own source(s): its banks. [] when none. */
-function bankFilesForSlug(shipped, slug) {
-  const pages = isRecord(shipped) && Array.isArray(shipped.pages) ? shipped.pages : [];
-  const primary = new Set(pages
-    .filter(page => isRecord(page) && page.slug === slug && typeof page.source === 'string')
-    .map(page => page.source));
-  return sourcesForSlug(shipped, slug).filter(path => !primary.has(path));
-}
-
-/**
- * The revision of a slug's banks at one tree: a sha1 over `path <fingerprint line>` for every
- * bank file, sorted. It is the receipt a single-slug signature must carry (requireBankReceipts):
- * the bank the reviewer opened is the bank being signed. It uses the SAME per-file value as the
- * content hash (the tree's blob sha; the question bank's canonical sha), so a question's status
- * flip moves neither. Null when a bank file is missing from the tree.
- */
-function bankRevisionFor(slug, inputs) {
-  const files = bankFilesForSlug(inputs.shipped, slug);
-  if (!files.length) return null;
-  const lines = [];
-  for (const path of [...files].sort()) {
-    const value = inputs.tree.get(path);
-    if (!value) return null;
-    lines.push(`${path} ${value}`);
-  }
-  return createHash('sha1').update(`${lines.join('\n')}\n`, 'utf8').digest('hex');
-}
-
 const BANK_RECEIPT = /^[a-f0-9]{40}$/;
 const MAX_BANK_VIEW_FILE_BYTES = 4 * 1024 * 1024;
 
@@ -1501,25 +1474,24 @@ function requireBankReceipts(body, slugs, inputs) {
   }
 }
 
-function sectionKey(path, section) {
-  const content = typeof section.text === 'string'
-    ? section.text
-    : canonicalJson(Object.hasOwn(section, 'record') ? section.record
-      : Object.hasOwn(section, 'records') ? section.records : section.value);
-  // Identity is visible review content too; a renamed section must be opened again.
-  return createHash('sha1').update(canonicalJson([path, section.id, section.title, section.unit, content]), 'utf8').digest('hex');
-}
-
 /**
  * GET ?view=bank&slug=<slug> — read-only. Every bank file the slug's signature covers, read at
- * the attestation branch's head (the same ref and the same tree a signature binds), each one
- * checked against that tree before it is shown: its bytes must be the blob the tree names AND
- * must re-derive the exact fingerprint line the content hash uses. Then the whole signature is
- * re-derived from those bytes, so `verified` says "what you see is what a signature here binds".
+ * a single commit. Check every displayed bank file against its tree and fingerprint line.
+ * If the review branch was deleted after a merge, read from the base for display only.
  */
 async function buildBankView(repository, settings, slug) {
   if (!VIEW_SLUG.test(slug)) throw new HttpError('bank.invalid_slug', 400, 'Choose a page or tool.');
-  const inputs = await readMutationDigestInputs(repository, settings.branch);
+  let branch = settings.branch;
+  let head;
+  try {
+    head = await repository.head();
+  } catch (error) {
+    if (!settings.isolated || !(error instanceof GithubError && error.notFound)) throw error;
+    branch = settings.baseBranch;
+    head = await repository.headOf(branch);
+  }
+  const branchMissing = branch !== settings.branch;
+  const inputs = await readDigestInputsAt(repository, head, branch);
   const files = bankFilesForSlug(inputs.shipped, slug);
   if (!files.length) {
     throw new HttpError('bank.none', 404,
@@ -1528,7 +1500,7 @@ async function buildBankView(repository, settings, slug) {
   const listed = await repository.readTree(inputs.head);
   const read = await mapLimit(files, SOURCE_CHECK_CONCURRENCY, async (path) => {
     if (!listed.has(path)) {
-      throw new HttpError('bank.missing_file', 502, `\`${path}\` is missing from the attestation branch.`);
+      throw new HttpError('bank.missing_file', 502, `\`${path}\` is missing from the selected revision.`);
     }
     const raw = await repository.readRaw(path, { ref: inputs.head, maxBytes: MAX_BANK_VIEW_FILE_BYTES });
     const bytes = Buffer.from(raw.bytes);
@@ -1557,13 +1529,13 @@ async function buildBankView(repository, settings, slug) {
   });
   // Re-derive the signature's fingerprint from the bytes just read (the bank files) and the
   // tree (the slug's own source, which the live preview shows, and its topic_meta record): it
-  // must equal the digest a signature pressed now would bind.
+  // must equal the digest at the pinned review head. Signing rechecks against the current head.
   const values = {};
   for (const path of sourcesForSlug(inputs.shipped, slug)) values[path] = inputs.tree.get(path);
   files.forEach((path, index) => { values[path] = read[index].line; });
   const record = isRecord(inputs.topicMeta) && Object.hasOwn(inputs.topicMeta, slug) ? inputs.topicMeta[slug] : null;
   const digest = digestForSlug(slug, inputs);
-  const verified = Boolean(digest) && Object.values(values).every(Boolean)
+  const verified = !branchMissing && Boolean(digest) && Object.values(values).every(Boolean)
     && digestFromManifest(manifestForSlug(
       slug, values, record, cotwRegistryHashForSlug(inputs.shipped, slug),
     )) === digest;
@@ -1574,9 +1546,10 @@ async function buildBankView(repository, settings, slug) {
     slug,
     title: typeof page.title === 'string' ? page.title : slug,
     kind: typeof page.kind === 'string' ? page.kind : '',
-    branch: settings.branch,
-    head: inputs.head,
-    bankRevision: bankRevisionFor(slug, inputs),
+    branch,
+    head,
+    branchMissing,
+    bankRevision: branchMissing ? null : bankRevisionFor(slug, inputs),
     verified,
     // The slug's own source(s): what the live preview shows, and the rest of the signature.
     primarySources: sourcesForSlug(inputs.shipped, slug).filter(path => !files.includes(path)),
@@ -1820,6 +1793,7 @@ function driftedItems(state) {
  * whose history was not read is reported as unchecked, never as unchanged.
  */
 async function buildChangeView(repository, settings) {
+  const contentHead = await repository.head();
   const state = await buildState(repository, settings, null);
   const shipped = (await readShippedPages(repository, settings)).file.json;
   const drifted = driftedItems(state);
@@ -1878,6 +1852,7 @@ async function buildChangeView(repository, settings) {
   return {
     view: 'changes',
     branch: settings.baseBranch,
+    contentHead: await repository.head() === contentHead ? contentHead : null,
     generatedAt: new Date().toISOString(),
     drifted: drifted.length,
     partial: unchecked.length > 0,
@@ -2349,41 +2324,35 @@ function noSourceError(slug) {
   );
 }
 
-async function commitContentMutation({ repository, settings, body, attester }) {
-  const changes = requireContentChanges(body.changes);
+async function commitContentMutation({ repository, settings, body, attester, changes, previews }) {
   if (!changes.length) {
     return { ok: true, target: 'content', updated: 0, commit: null };
   }
 
   const at = today();
+  const signingRequested = changes.some(([, selected]) => selected);
+  const initialDigests = new Map();
+  const previewInputs = new Map();
   for (let attempt = 0; attempt < 2; attempt += 1) {
-    const file = await repository.read(REVIEWED_PATH);
+    const parentHead = signingRequested ? await repository.head() : null;
+    const file = await repository.read(REVIEWED_PATH, parentHead ? { ref: parentHead } : {});
     if (!isRecord(file.json)) invalidRepositoryFile();
     const reviewed = structuredClone(file.json);
 
-    // The digest inputs are read BEFORE the no-op filter, because for an attest the filter
-    // needs them. Read once per attempt, and only when something is actually being attested:
-    // a reopen writes no hash and needs no tree. A retry re-reads because the branch may have
-    // moved under it; the tree is memoized per commit, so a retry at the same head is free.
-    const digestInputs = changes.some(([, selected]) => selected)
-      ? await readMutationDigestInputs(repository, settings.branch)
-      : null;
+    // A signing press can retry an unrelated branch update, but cannot adopt changed text.
+    const digestInputs = signingRequested ? await readDigestInputsAt(repository, parentHead, settings.branch) : null;
     const digests = new Map();
-    const digestOf = (slug) => {
-      if (!digests.has(slug)) digests.set(slug, digestForSlug(slug, digestInputs));
-      return digests.get(slug);
-    };
+    for (const [slug, selected] of changes) {
+      if (!selected) continue;
+      const digest = digestForSlug(slug, digestInputs);
+      if (attempt === 0) initialDigests.set(slug, digest);
+      else if (initialDigests.get(slug) !== digest) {
+        throw new HttpError('content.review_changed', 409, 'The review text changed while saving. Reload the page before attesting.');
+      }
+      digests.set(slug, digest);
+    }
 
-    /*
-     * What counts as a change — and why status alone is the wrong question for an attest.
-     *
-     * A drifted row's STORED status is still `reviewed`: a read never rewrites the ledger, it
-     * projects. So a status-only filter drops the one press that repairs it — the console
-     * shows the item as needing review, faculty confirm, the server answers `updated: 0` with
-     * no commit, and the browser reports "This content review was not saved." Re-attesting is
-     * the remediation this whole feature exists to provide, so a reviewed row is a no-op only
-     * while it is still BOUND: its stored hash equals the digest of today's text.
-     */
+    // A stored reviewed row is a no-op only when its hash still binds the page.
     const effectiveChanges = changes.filter(([slug, selected]) => {
       const current = Object.hasOwn(reviewed, slug) && isRecord(reviewed[slug])
         ? reviewed[slug]
@@ -2391,10 +2360,7 @@ async function commitContentMutation({ repository, settings, body, attester }) {
       const status = current ? current.status : '';
       if (!selected) return status !== 'pending';
       if (status !== 'reviewed') return true;
-      // `undefined` (never bound) and a stale value are both real work. So is `null` from
-      // digestOf — the digest cannot be computed, which the write below refuses outright
-      // rather than passing off as "nothing to do".
-      return current.contentHash !== digestOf(slug);
+      return current.contentHash !== digests.get(slug);
     });
     if (!effectiveChanges.length) {
       return { ok: true, target: 'content', updated: 0, commit: null };
@@ -2421,8 +2387,13 @@ async function commitContentMutation({ repository, settings, body, attester }) {
         delete next.reason;
         // Refused rather than written partially: a digest over the sources that happen to
         // be in the tree would look exactly like a digest over all of them.
-        const digest = digestOf(slug);
+        const digest = digests.get(slug);
         if (!digest) throw noSourceError(slug);
+        const { site, revision } = previews.get(slug);
+        if (!previewInputs.has(revision)) previewInputs.set(revision, revision === parentHead ? digestInputs : await readDigestInputsAt(repository, revision, settings.branch));
+        const preview = previewInputs.get(revision);
+        if (!previewServes(preview.shipped, slug, site) || !previewServes(digestInputs.shipped, slug, site)
+            || digestForSlug(slug, preview) !== digest) throw previewChanged();
         next.contentHash = digest;
         // Never carried over from an older signature: set from today's text, or removed.
         bindClinical(next, slug, digestInputs);
@@ -2442,13 +2413,10 @@ async function commitContentMutation({ repository, settings, body, attester }) {
     }
 
     try {
-      const saved = await repository.write(
-        REVIEWED_PATH,
-        reviewed,
-        file.sha,
-        `attest: ${effectiveChanges.length} content item(s) by ${attester} (${at})`,
-        JSON_INDENT,
-      );
+      const message = `attest: ${effectiveChanges.length} content item(s) by ${attester} (${at})`;
+      const saved = parentHead
+        ? await repository.writeAtHead(REVIEWED_PATH, reviewed, { expectedBlobSha: file.sha, message, indent: JSON_INDENT, parentHead })
+        : await repository.write(REVIEWED_PATH, reviewed, file.sha, message, JSON_INDENT);
       // The rows this write produced, projected exactly as buildContentItems() projects a row
       // for the GET: status (pending → unreviewed), at, by, risk, reason. Never the stored
       // contentHash / note / claimsHash / evidenceHash / evidenceThrough — the GET contract
@@ -2736,6 +2704,7 @@ function requireBatchRequest(body, { preview = false } = {}) {
   const questions = mode === 'baseline' && body.questions !== false;
   return {
     mode,
+    contentHead: body.contentHead,
     exclude: batchIdList(body.exclude, 'exclude', BATCH_SLUG, false),
     corrections: mode === 'correction'
       ? batchIdList(body.corrections, 'corrections', CORRECTION_ID, true)
@@ -2906,19 +2875,18 @@ function batchCommitWhat(request, count) {
 
 /** One attempt, git rows (legacy mode): read, plan, write reviewed.json once. */
 async function writeBatchRows({ repository, settings, request, changeView, attester, at }) {
-  const file = await repository.read(REVIEWED_PATH);
+  const digestInputs = await readDigestInputsAt(repository, await repository.head());
+  const file = await repository.read(REVIEWED_PATH, { ref: digestInputs.head });
   if (!isRecord(file.json)) invalidRepositoryFile();
   const reviewed = structuredClone(file.json);
-  const digestInputs = await readMutationDigestInputs(repository, settings.branch);
-  // Fingerprint v2: rows a citation-only change left clinically bound must not be offered
-  // for signing again, so their clinical text is read before planning.
   await loadClinicalShas(repository, digestInputs, clinicalCandidates(reviewed, digestInputs));
   const plan = await planBatch({ repository, settings, request, reviewed, digestInputs, changeView });
   if (!plan.sign.length) return { updated: 0, commit: null, plan, reviewed, digestInputs };
-  // A baseline also records the clinical fingerprint of every signed page whose text has not
-  // moved since it was signed (v1 still binds it, so these are the very bytes that were
-  // reviewed): without it, a later citation-only change would still void that signature.
-  // at/by are untouched — nothing is re-signed, the existing signature gains a second hash.
+  if (typeof request.contentHead !== 'string' || !HASH40.test(request.contentHead)
+      || (changeView && changeView.contentHead !== digestInputs.head)) throw previewChanged();
+  const shown = request.contentHead === digestInputs.head ? digestInputs : await readDigestInputsAt(repository, request.contentHead);
+  if (plan.sign.some(item => digestForSlug(item.slug, shown) !== item.digest)) throw previewChanged();
+  // A baseline may add a clinical fingerprint to an unchanged prior signature.
   const stamp = request.mode === 'baseline'
     ? Object.keys(reviewed).filter(slug => !plan.sign.some(item => item.slug === slug)
       && isRecord(reviewed[slug]) && !hasClinicalHash(reviewed[slug])
@@ -2940,18 +2908,15 @@ async function writeBatchRows({ repository, settings, request, changeView, attes
     Object.defineProperty(reviewed, slug, { configurable: true, enumerable: true, writable: true, value: next });
     stamped += 1;
   }
-  const saved = await repository.write(
-    REVIEWED_PATH,
-    reviewed,
-    file.sha,
-    `attest: ${batchCommitWhat(request, plan.sign.length)} by ${attester} (${at})\n\n`
+  const saved = await repository.writeAtHead(REVIEWED_PATH, reviewed, {
+    parentHead: digestInputs.head, expectedBlobSha: file.sha, indent: JSON_INDENT,
+    message: `attest: ${batchCommitWhat(request, plan.sign.length)} by ${attester} (${at})\n\n`
       + `Statement: "${BATCH_STATEMENTS[request.mode]}"`
       + (stamped
         ? `\n\nClinical fingerprint recorded for ${stamped} already-signed page(s) whose text is `
           + 'unchanged since signing (clinicalHash; ruling 2026-09-26).'
         : ''),
-    JSON_INDENT,
-  );
+  });
   return { updated: plan.sign.length, commit: saved.commit, plan, reviewed, digestInputs, fingerprinted: stamped };
 }
 
@@ -3193,11 +3158,11 @@ const HASH40 = /^[0-9a-f]{40}$/;
 const SIGN_OFF_FILES = new Set([REVIEWED_PATH, TOPIC_META_PATH, QBANK_PATH]);
 const forecastRowKey = row => (isRecord(row) ? `${row.status ?? ''}\u0000${row.contentHash ?? ''}` : null);
 
-/** The digest inputs at one commit of the base branch: listing, tree and topic_meta together. */
-async function readDigestInputsAt(repository, head) {
+/** The digest inputs at one commit: listing, tree and topic_meta together. */
+async function readDigestInputsAt(repository, head, branch) {
   const [shippedFile, metaFile, listed] = await Promise.all([
-    repository.read(SHIPPED_PAGES_PATH, { ref: head }),
-    repository.read(TOPIC_META_PATH, { ref: head }),
+    readRequired(repository, SHIPPED_PAGES_PATH, branch, { ref: head }),
+    readRequired(repository, TOPIC_META_PATH, branch, { ref: head }),
     repository.readTree(head),
   ]);
   if (!isRecord(shippedFile.json) || !isRecord(metaFile.json)) invalidRepositoryFile();
@@ -3381,6 +3346,7 @@ async function buildBatchPreview(repository, settings, url) {
     exclude: list('exclude'),
     ...(url.searchParams.get('mode') === 'correction' ? { corrections: list('corrections') } : {}),
   }, { preview: true });
+  const previewHead = await repository.head();
   const reviewedFile = await readRequired(repository, REVIEWED_PATH, settings.branch);
   if (!isRecord(reviewedFile.json)) invalidRepositoryFile();
   const reviewed = reviewedFile.json;
@@ -3409,6 +3375,7 @@ async function buildBatchPreview(repository, settings, url) {
   return {
     view: 'batch',
     mode: request.mode,
+    contentHead: previewHead === digestInputs.head && await repository.head() === previewHead ? previewHead : null,
     statement: BATCH_STATEMENTS[request.mode],
     branch: settings.branch,
     sign: plan.sign.map(publicSign),
@@ -3449,7 +3416,7 @@ async function readPostBody(request) {
   return body;
 }
 
-async function handlePost({ repository, settings, body, attester }) {
+async function handlePost({ repository, settings, body, attester, previewSites }) {
   // Medication approval is deliberately unsupported in direct-write mode.
   if (body.action === 'pharmacy.attest' && (settings.branch !== 'attest/pending' || settings.baseBranch !== 'main' || !settings.isolated)) {
     throw new PharmacyActionError('unsupported_mode', 'Medication review requires attest/pending delivery.', 409);
@@ -3478,7 +3445,9 @@ async function handlePost({ repository, settings, body, attester }) {
   } else if (body.target === 'content' && body.mode !== undefined) {
     mutate = () => commitContentBatch({ repository, settings, body, attester });
   } else if (body.target === 'content') {
-    mutate = () => commitContentMutation({ repository, settings, body, attester });
+    const changes = requireContentChanges(body.changes);
+    const previews = await requireContentPreviews(body.contentPreviews, changes, previewSites);
+    mutate = () => commitContentMutation({ repository, settings, body, attester, changes, previews });
   } else if (body.action === 'qbank.save-draft' || body.action === 'qbank.attest') {
     mutate = () => commitQbankMutation({ repository, action: body.action, body, attester });
   } else {
@@ -3515,6 +3484,7 @@ export function createHandler({
   env = process.env,
   fetchImpl = globalThis.fetch,
   treeCache,
+  getContentPreviewSites = loadContentPreviewSites,
 } = {}) {
   return async function facultyAttestHandler(request) {
     const context = responseContext(request, env);
@@ -3543,6 +3513,7 @@ export function createHandler({
         fetchImpl, () => new HttpError('server_configuration', 500, 'The faculty service is not configured.'));
 
       const repository = createRepositoryGateway({ settings, fetchImpl, treeCache });
+      const previewSites = () => getContentPreviewSites({ repository, settings, fetchImpl });
       // Evidence dispositions have their own branch. Never write main.
       const evidenceRequest = new URL(request.url).searchParams.get('view') === 'evidence';
       if (evidenceRequest) {
@@ -3570,6 +3541,7 @@ export function createHandler({
           // The read-only change views return before anything that could move a branch:
           // they are asked while a reviewer reads, and must never freshen or write.
           const url = new URL(request.url);
+          if (url.searchParams.get('view') === 'content-preview-sites') return jsonResponse(context, 200, await previewSites());
           if (url.searchParams.has('view')) {
             return jsonResponse(context, 200, await handleView(repository, settings, url));
           }
@@ -3598,8 +3570,8 @@ export function createHandler({
           } catch {
             branchSync = { error: true };
           }
-          const state = await buildState(repository, settings, branchSync);
-          return jsonResponse(context, 200, { ...state, branchSync, branchFresh });
+          const [state, contentPreviewSites] = await Promise.all([buildState(repository, settings, branchSync), previewSites()]);
+          return jsonResponse(context, 200, { ...state, branchSync, branchFresh, contentPreviewSites });
         }
         case 'POST': {
           const body = await readPostBody(request);
@@ -3608,13 +3580,14 @@ export function createHandler({
             settings,
             body,
             attester: settings.attester,
+            previewSites,
           }));
         }
         default:
           throw new HttpError('method_not_allowed', 405, 'Method not allowed.');
       }
     } catch (error) {
-      return errorResponse(context, error);
+      return errorResponse(context, error instanceof ContentPreviewError ? new HttpError(error.code, error.status, error.message) : error);
     }
   };
 }

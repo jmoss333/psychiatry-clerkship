@@ -111,8 +111,8 @@ cd tests/smoke && npm ci && npx playwright test
   `bin/tmp_leak_report.sh`, pinned by `tests/verify-tmp-sandbox.test.mjs`.
 
 ### Visual baselines are generated on Ubuntu/Chromium — [judgment]
-- **Visual baselines must be generated on Ubuntu/Chromium** (the CI runner), not a macOS laptop —
-  regenerate via the "Refresh visual baselines" workflow_dispatch, not locally.
+- **Visual baselines must be generated on Ubuntu/Chromium**. Use **Collect visual baselines**
+  from protected `main` and the PR smoke-test comparison images for pre-merge review.
 
 ### No hard-coded machine paths in tracked `.py` — [gate: .github/workflows/ci.yml; .claude/hooks/pre_edit_guard.py]
 - **No hard-coded `/Users` or `/sessions` paths in tracked `.py`** — CI lints for this; derive from `__file__`.
