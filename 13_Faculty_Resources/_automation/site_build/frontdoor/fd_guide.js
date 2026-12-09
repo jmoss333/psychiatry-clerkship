@@ -45,9 +45,26 @@ function fdGuideLeads(body){
   });
   return heading||leads.length<FD_GUIDE_LEAD_MIN||words<FD_GUIDE_LEAD_MIN_WORDS?[]:leads;
 }
+/* Among matching passages, prefer a unique verbatim excerpt. Before excerpts load, only
+   an unambiguous authored section lead is strong enough to target this way. */
+function fdGuideSearchTarget(matches,query,sentence){
+  var phrase=fdGuideNormalize(query), quote=String(sentence||'').replace(/\s+/g,' ').trim();
+  if(!quote&&!phrase)return null;
+  var hits=matches.filter(function(node){
+    if(node.closest('[hidden],[aria-hidden="true"],template'))return false;
+    if(quote)return node.textContent.replace(/\s+/g,' ').indexOf(quote)!==-1;
+    var label=fdGuideNormalize(fdGuideLeadLabel(node));
+    return !!label&&(label+' ').indexOf(phrase+' ')===0;
+  });
+  return hits.length===1?hits[0]:null;
+}
 function fdGuideMount(body,options){
   var o=options||{}, reader=body&&body.closest('.fd-reader');
   if(!reader||reader.classList.contains('fd-reader--tool'))return null;
+  /* Place the same disclosure beneath the title on both plain readings and field guides. */
+  var article=body.closest('.fd-article'), title=article.querySelector(':scope > .fd-article__h1');
+  var panel=body.querySelector(':scope > .practice-panel');
+  if(panel&&title)title.insertAdjacentElement('afterend',panel);
   /* Embedded components may contain their own headings (the orientation Compass does).
      Only the reader's top-level teaching sections opt into this layout. */
   var leads=[];
@@ -118,7 +135,7 @@ function fdGuideMount(body,options){
   }
   function expose(target){
     var node=target;
-    while(node&&node!==body){
+    while(node&&node!==reader){
       if(node.tagName==='DETAILS')node.open=true;
       if(node.classList&&node.classList.contains('sec-c')){
         node.classList.add('open');
@@ -132,7 +149,7 @@ function fdGuideMount(body,options){
   function go(target,highlight){
     if(!target)return;
     expose(target);
-    each(body.querySelectorAll('.fd-guide-match'),function(n){n.classList.remove('fd-guide-match');});
+    each(reader.querySelectorAll('.fd-guide-match'),function(n){n.classList.remove('fd-guide-match');});
     if(highlight)target.classList.add('fd-guide-match');
     if(!desktop())contents.open=false;
     target.tabIndex=-1;
@@ -165,13 +182,12 @@ function fdGuideMount(body,options){
     shortcut.setAttribute('data-fd-open',practice.getAttribute('data-fd-open'));
     margin.insertBefore(shortcut,contents);
   }
-  var columns=reader.querySelector('.fd-reader__cols'), article=reader.querySelector('.fd-article');
+  var columns=reader.querySelector('.fd-reader__cols');
   var guideHeader=el('header','fd-guide-header');
   var bedsideCase=body.querySelector(':scope > .fd-bedside-case');
   each([].slice.call(article.children),function(node){
-    if(node.matches('.fd-article__head,.fd-article__h1,.fd-article__lead')||
-        (bedsideCase&&node.classList.contains('governance-notice')))guideHeader.appendChild(node);
-    if(bedsideCase&&node.classList.contains('fd-article__h1'))guideHeader.appendChild(bedsideCase);
+    if(node.matches('.governance-notice,.fd-article__head,.fd-article__h1,.fd-article__lead')||node===panel)guideHeader.appendChild(node);
+    if(bedsideCase&&node===(panel||title))guideHeader.appendChild(bedsideCase);
   });
   columns.insertBefore(guideHeader,article);columns.insertBefore(margin,article);
   if(bedsideCase)fdMountCaseRounds(reader,function(source){return printOpened.indexOf(source)!==-1;});
@@ -222,7 +238,9 @@ function fdGuideMount(body,options){
     });
   });
 
-  var candidates=[].slice.call(body.querySelectorAll('p,li,tr,h3')).filter(function(node){
+  var passages='p,li,tr,h3';
+  var panelPassages=panel?[].slice.call(panel.querySelectorAll(passages)):[];
+  var candidates=panelPassages.concat([].slice.call(body.querySelectorAll(passages))).filter(function(node){
     return !node.closest('.fd-guide-table-rows,.governance-notice,.pgfb,.tpl')&&
       !(node.tagName==='P'&&node.closest('li'))&&node.textContent.trim().length>2;
   });
@@ -235,9 +253,60 @@ function fdGuideMount(body,options){
     if(notice&&notice.parentNode===body)notice.insertAdjacentElement('afterend',cue);
     else body.insertBefore(cue,body.firstChild);
   }
-  function find(query,autoFocus){
+  var restoreSearchNotice=null;
+  function openSearchPassage(target,notice){
+    /* Temporarily place the ONE page warning immediately before the requested paragraph.
+       It returns to its normal header on leaving the passage, printing, or teardown. A late
+       ledger replaces the same node in the slot, so always retrieve its current child. */
+    var slot=el('div','fd-guide-passage-review');
+    var high=notice.classList.contains('pending-high');
+    var home=button(high?'Pending faculty review · High risk':'Review status unavailable—verify with faculty','fd-btn fd-btn--ghost');
+    notice.parentNode.insertBefore(home,notice);
+    target.parentNode.insertBefore(slot,target);
+    slot.appendChild(notice);
+    function focusNotice(){
+      expose(target);
+      var current=slot.firstElementChild;
+      current.tabIndex=-1;
+      current.focus({preventScroll:true});
+      slot.scrollIntoView({block:'start',behavior:'instant'});
+    }
+    home.onclick=focusNotice;
+    var observer;
+    restoreSearchNotice=function(){
+      if(observer)observer.disconnect();
+      var current=slot.firstElementChild, focused=doc.activeElement===current;
+      home.replaceWith(current);
+      if(focused)current.focus({preventScroll:true});
+      slot.remove();
+      restoreSearchNotice=null;
+    };
+    if(high){
+      target.classList.add('fd-guide-match');
+      focusNotice();
+    }else{
+      /* A reviewed or unavailable ledger must not remove the focused element when it
+         replaces the placeholder. A late high-risk ledger takes focus through the shell. */
+      go(target,true);
+    }
+    if(win.IntersectionObserver){
+      /* A short viewport can show just the warning on arrival. Observer callbacks
+         report only changed elements, so retain both states between deliveries. */
+      var visible=new Set([slot,target]);
+      observer=new win.IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting)visible.add(entry.target);
+          else visible.delete(entry.target);
+        });
+        if(!visible.size&&restoreSearchNotice)restoreSearchNotice();
+      });
+      observer.observe(slot);
+      observer.observe(target);
+    }
+  }
+  function find(query,autoFocus,selection){
     query=String(query||'').trim().slice(0,160);input.value=query;
-    each(body.querySelectorAll('.fd-guide-match'),function(node){node.classList.remove('fd-guide-match');});
+    each(reader.querySelectorAll('.fd-guide-match'),function(node){node.classList.remove('fd-guide-match');});
     if(cue){cue.remove();cue=null;}
     var words=fdGuideNormalize(query).split(/\s+/).filter(Boolean), matches=[];
     if(words.length)candidates.forEach(function(node){
@@ -252,6 +321,13 @@ function fdGuideMount(body,options){
       var bb=fdGuideNormalize(b.textContent).indexOf(phrase)===0?1:0;
       return bb-aa||candidates.indexOf(a)-candidates.indexOf(b);
     });
+    /* A partial excerpt can explain why Search offered a resource. It can reorder a
+       guide's genuine matches, but cannot create one for a resource alias or title. */
+    var selected=selection&&fdGuideSearchTarget(matches,query,selection.sentence);
+    if(selected){
+      matches.splice(matches.indexOf(selected),1);
+      matches.unshift(selected);
+    }
     while(results.children.length>1)results.removeChild(results.lastChild);
     results.hidden=false;
     status.textContent=!words.length?'Enter a word or phrase.':
@@ -264,7 +340,9 @@ function fdGuideMount(body,options){
     });
     if(matches.length>20)results.appendChild(el('p','','Showing the first 20. Refine your phrase for fewer results.'));
     if(words.length)arrival(status.textContent+' Search: “'+query+'”.',matches[0]);
-    if(autoFocus&&matches.length)go(matches[0],true);
+    var notice=selected&&reader.querySelector('.governance-notice.pending-high,.governance-notice.unavailable');
+    if(notice)openSearchPassage(selected,notice);
+    else if(autoFocus&&matches.length)go(matches[0],true);
     return matches;
   }
   form.addEventListener('submit',function(event){event.preventDefault();replaceURL('',input.value.trim().slice(0,160));find(input.value,true);});
@@ -285,12 +363,13 @@ function fdGuideMount(body,options){
     updateCurrent();
   }
   function beforePrint(){
+    if(restoreSearchNotice)restoreSearchNotice();
     if(printOpened.length||printGroups.length)return;
     /* An exclusive disclosure would otherwise close its sibling during printing. */
     each(reader.querySelectorAll('.visual-practice details[name]'),function(d){
       printGroups.push([d,d.getAttribute('name')]);d.removeAttribute('name');
     });
-    each(reader.querySelectorAll('.fd-article__body details:not([open]),.fd-bedside-case details:not([open])'),function(d){printOpened.push(d);d.open=true;});
+    each(reader.querySelectorAll('.fd-article__body details:not([open]),.fd-bedside-case details:not([open]),.practice-panel:not([open]),.practice-panel details:not([open])'),function(d){printOpened.push(d);d.open=true;});
   }
   function afterPrint(){
     printOpened.forEach(function(d){d.open=false;});printOpened=[];
@@ -319,10 +398,10 @@ function fdGuideMount(body,options){
   return {
     /* A lead-promoted page keeps the saved reading place it had before it gained sections. */
     leads:leads.length>0,
-    arrive:function(search,focusAllowed){
+    arrive:function(search,focusAllowed,selection){
       var params=new URLSearchParams(search||''), query=params.get('guideFind'), id=params.get('guideSection');
       if(id&&id.length>130)id=null;
-      if(query)find(query,focusAllowed);
+      if(query)find(query,focusAllowed,selection);
       else if(id){
         var h=headings.filter(function(node){return node.id===id||node.id==='guide-'+id;})[0];
         if(h){arrival('Opened at “'+headingText(h)+'”.',h);if(focusAllowed)go(h,false);}
@@ -347,10 +426,113 @@ function fdGuideMount(body,options){
       win.requestAnimationFrame(function(){if(!disposed){win.scrollTo(0,bookmark.scroll);updateCurrent();}});
     },
     destroy:function(){
+      if(restoreSearchNotice)restoreSearchNotice();
       disposed=true;if(frame)win.cancelAnimationFrame(frame);afterPrint();
       win.removeEventListener('scroll',onScroll);win.removeEventListener('resize',onResize);
       win.removeEventListener('beforeprint',beforePrint);win.removeEventListener('afterprint',afterPrint);
       reader.removeEventListener('click',capturePractice,true);
     }
   };
+}
+
+/* Match only the exact generic/brand index shared with Search. Keep ambiguous names in the
+   expression: a longer ambiguous name must also suppress a shorter unambiguous prefix. */
+function fdReadingNamePattern(names){
+  var keys=Array.from(names.keys()).sort(function(a,b){return b.length-a.length;});
+  if(!keys.length)return null;
+  return new RegExp(keys.map(function(name){
+    return name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'\\s+');
+  }).join('|'),'giu');
+}
+var FD_READING_NAME_JOIN='[\\p{L}\\p{M}\\p{N}_/+\\u00ad\\u2010-\\u2013-]';
+var FD_READING_JOIN_LEFT=new RegExp(FD_READING_NAME_JOIN+'$','u');
+var FD_READING_JOIN_RIGHT=new RegExp('^'+FD_READING_NAME_JOIN,'u');
+function fdReadingNameMatches(text,names,pattern){
+  var found=[], match;
+  pattern.lastIndex=0;
+  while((match=pattern.exec(text))){
+    var start=match.index, end=pattern.lastIndex, card=names.get(fdPharmacyName(match[0]));
+    if(card&&!FD_READING_JOIN_LEFT.test(text.slice(Math.max(0,start-2),start))&&
+        !FD_READING_JOIN_RIGHT.test(text.slice(end,end+2))){
+      found.push({start:start,end:end,id:card.id});
+    }
+  }
+  return found;
+}
+
+function fdLinkReadingMedications(body,names){
+  if(!body||!names||!names.size)return;
+  var pattern=fdReadingNamePattern(names), doc=body.ownerDocument;
+  var blocks='p,li,td,dd', headings='h1,h2,h3,h4,h5,h6,.fd-guide-lead';
+  var structure='ul,ol,blockquote,dl,table,tbody,tr,.fd-guide-section,.sec-c,.sec-b,'+
+    '.table-scroll,.table-scroll-viewport,.fd-guide-table-rows';
+  var protectedContent='[contenteditable],[inert],[onclick],[aria-hidden="true"],'+
+    '[role]:not([role="region"]),.fd-guide-references,.footnotes,.footnote,.citation,.references';
+
+  function annotate(block){
+    var pieces=[], text='', seen=new Set();
+    var leadLabel=block.classList.contains('fd-guide-lead')?block.firstElementChild:null;
+    function collect(node){
+      if(node.nodeType===3){
+        pieces.push({node:node,start:text.length,end:text.length+node.length});
+        text+=node.data;
+      }else if(node.nodeType===1){
+        /* Only plain inline typography can become part of a button. Keep the surrounding
+           characters of a link/control in the boundary check even when markup splits a word. */
+        if(node!==leadLabel&&node.matches('strong,em,b,i,span,u,s,mark,small')&&!node.attributes.length){
+          [].forEach.call(node.childNodes,collect);
+        }else{
+          var existing=node.getAttribute('data-fd-reading-pharmacy');
+          if(existing)seen.add(existing);
+          text+=node.matches('br,ul,ol,p,table')?'\n':(node.textContent||'\ufffc');
+        }
+      }
+    }
+    [].forEach.call(block.childNodes,collect);
+    var selections=[], index=0;
+    fdReadingNameMatches(text,names,pattern).forEach(function(match){
+      if(seen.has(match.id))return;
+      while(index<pieces.length&&pieces[index].end<=match.start)index++;
+      var first=pieces[index], last=first, next=index;
+      if(!first||first.start>match.start)return;
+      while(last.end<match.end&&pieces[next+1]&&pieces[next+1].start===last.end)last=pieces[++next];
+      if(last.end<match.end)return;
+      seen.add(match.id);
+      var range=doc.createRange();
+      range.setStart(first.node,match.start-first.start);
+      range.setEnd(last.node,match.end-last.start);
+      selections.push({range:range,id:match.id,label:text.slice(match.start,match.end)});
+    });
+    /* Work backward so each range keeps its original text boundaries. Moving the selected
+       contents preserves emphasis, spelling, punctuation, and the page's accessible text. */
+    selections.reverse().forEach(function(selection){
+      var button=doc.createElement('button');
+      button.type='button';
+      button.setAttribute('data-fd-reading-pharmacy',selection.id);
+      button.setAttribute('aria-label',selection.label+' — open Pharmacy card');
+      button.appendChild(selection.range.extractContents());
+      selection.range.insertNode(button);
+    });
+  }
+
+  /* Visit only the markdown structure and the wrappers our reader installs around it. An
+     embedded exercise, disclosure, frame or other widget owns its entire subtree. A reference
+     heading governs its sibling blocks until a heading of equal or higher rank starts. */
+  function visit(parent){
+    var referenceLevel=0;
+    [].forEach.call(parent.children,function(child){
+      var heading=child.matches(headings), label=child.matches('p')?fdGuideLeadLabel(child):'';
+      if(heading||label){
+        var level=/^H[1-6]$/.test(child.tagName)?Number(child.tagName.slice(1)):2;
+        var reference=/\b(references|bibliography|sources|citations|further reading)\b/i.test(label||child.textContent);
+        if(!referenceLevel||level<=referenceLevel)referenceLevel=reference?level:0;
+        if((heading&&child.tagName!=='P')||reference)return;
+      }
+      if(referenceLevel||child.matches(protectedContent))return;
+      if(child.hidden&&!child.matches('.fd-guide-table-rows,.table-scroll-viewport'))return;
+      if(child.matches(blocks)){annotate(child);visit(child);}
+      else if(child.matches(structure))visit(child);
+    });
+  }
+  visit(body);
 }

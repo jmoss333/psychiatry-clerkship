@@ -163,6 +163,12 @@ const REGISTRY = Object.freeze({
       + 'The only review-state value it touches is `retired`, to skip text that no longer ships; attested and draft '
       + 'items are checked alike, so a sign-off or a demotion changes nothing it asserts.',
   },
+  'tests/family-claims-regression.test.mjs': {
+    kind: 'invariant',
+    why: 'Reads the wording of shipped content (the bank and the shipped slugs\' topic_meta overlays included) and the '
+      + 'evidence registry\'s source ids and one note, and forbids specific family-evidence misstatements. It skips '
+      + 'only `retired` text; attested and draft items are checked alike, so a sign-off or a demotion changes nothing.',
+  },
   'tests/faculty-qbank-rules.test.mjs': {
     kind: 'invariant',
     why: 'The current-bank test asserts only a partition (draft + attested = active, the key tally covers '
@@ -183,6 +189,14 @@ const REGISTRY = Object.freeze({
     kind: 'invariant',
     why: 'Real Essentials renders with its pending count computed from the same index and compared with the '
       + 'rendered HTML, never pinned; the review-state branches use inline fixtures.',
+  },
+  'tests/presenting-tomorrow.test.mjs': {
+    kind: 'fixture',
+    why: 'Reads real topic_meta.json only for clinicalWorkflow / firstMove / ruleOut / epa text and asserts the '
+      + 'card renders those lines verbatim; the projections pin a fixed reviewed governance triplet, the drift '
+      + 'cases set each hub\'s triplet and its facultyReview on a COPY of the record, and every count is a '
+      + 'partition computed from the same registries (Python and JS compared), so a signature or a reopened '
+      + 'page changes no assertion.',
   },
   'tests/fd-tool-pins.test.mjs': {
     kind: 'invariant',

@@ -135,7 +135,7 @@ function fdSheetHead(title, hasBack){
   /* Bare data-fd-safety: "open the kit", the same payload-free form fd_shell.js's header button
      carries. Rendered only for a protocol reached FROM the kit -- the label names a specific place
      to return to, so a protocol opened from a kit card or a search hit shows nothing here. */
-  if(hasBack) out+='<button type="button" class="fd-sheet__back" data-fd-safety>‹ kit</button>';
+  if(hasBack) out+='<button type="button" class="fd-sheet__back" data-fd-safety aria-label="Back to safety kit"><span aria-hidden="true">‹</span> kit</button>';
   out+='<span class="fd-sheet__title">'+fdEsc(title)+'</span>';
   out+='<button type="button" class="fd-sheet__close" data-fd-close-sheet '+
     'aria-label="Close side sheet" title="Close — you’ll land exactly where you were">✕</button>';
@@ -592,6 +592,9 @@ function fdSheet(index, topicMeta, state){
      carries the click-to-close. Only the search overlay merges scrim and layout into one element
      (CLASS-INVENTORY's ⚠ trap -- do not mirror one pattern onto the other). */
   var safety=fdSheetIsSafety(idx, sheet);
+  if(safety&&st.searchReturn){
+    body='<button type="button" class="fd-btn fd-btn--ghost" data-fd-search-return>Back to search results</button>'+body;
+  }
   return '<div class="fd-sheetbackdrop" data-fd-close-sheet></div>'+
     '<aside class="fd-sheet'+(safety?' fd-sheet--safety':'')+(resourcePreview?' fd-sheet--resource':'')+'" role="dialog" aria-modal="true" aria-label="'+fdEsc(title)+'">'+
       fdSheetHead(title, hasBack)+

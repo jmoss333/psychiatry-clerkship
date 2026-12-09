@@ -380,7 +380,17 @@ def expected_tool_count(root: Path, site: str) -> int:
         if (page.get("kind") != "tool" or page.get("sites") != ["ms3"] or
                 page.get("source") != "14_Tracks/MS3/Student_Ready_Pack/09_prepare_for_tomorrow/prepare-for-tomorrow.html"):
             raise GovernanceError("shipped_pages.json: invalid preparation tool registration")
-    return EXPECTED_TOOL_COUNTS[site] + int(site == "ms3" and bool(additions))
+    # A separate content change may register this exact new two-edition tool.
+    labs = [page for page in pages if page.get("slug") == "family-listening-lab.html"]
+    if len(labs) > 1:
+        raise GovernanceError("shipped_pages.json: duplicate family listening lab")
+    if labs and (
+        labs[0].get("kind") != "tool"
+        or labs[0].get("sites") != ["ms3", "res"]
+        or labs[0].get("source") != "08_Cases_and_Simulation/family-listening-lab.html"
+    ):
+        raise GovernanceError("shipped_pages.json: invalid family listening lab registration")
+    return EXPECTED_TOOL_COUNTS[site] + int(site == "ms3" and bool(additions)) + int(bool(labs))
 
 
 def validate_expected_tool_count(site: str, item_count: int, *, root: Path = ROOT) -> None:
