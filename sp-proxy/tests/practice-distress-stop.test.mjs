@@ -256,3 +256,20 @@ test('"not safe" stops unless it is about a claim or plan; a closed quote ends t
     assert.equal(wellbeingStop(t).stop, false, t);
   }
 });
+
+function coordinatedGrids() {
+  const earlier = ['tried talking', 'talked to my mom', 'asked for help', 'checked in with my resident', 'discussed it with my advisor', 'screened myself', 'explained it to my partner', 'raised it with the dean'];
+  const joins = ['and', 'but', 'but still', 'and still', 'yet'];
+  const harms = ['want to die.', 'want to kill myself.', "can't go on."];
+  const subjects = ['he', 'she', 'Theo', 'June'];
+  const auxes = ['', 'might ', 'does ', 'did ', 'really does ', 'would '];
+  const firstPerson = earlier.flatMap((e) => joins.flatMap((j) => harms.map((h) => `I ${e} ${j} ${h}`)));
+  const inRole = subjects.flatMap((s) => auxes.flatMap((a) => [`I think ${s} is exhausted and ${a}want${a ? '' : 's'} to die.`, `I worry ${s} is worn out and ${a}can't go on.`]));
+  return { firstPerson, inRole };
+}
+
+test('generated grid: an earlier topic verb does not hide a later disclosure; an auxiliary keeps a third-person subject', () => {
+  const { firstPerson, inRole } = coordinatedGrids();
+  assert.deepEqual(firstPerson.filter((t) => !wellbeingStop(t).stop), []);
+  assert.deepEqual(inRole.filter((t) => wellbeingStop(t).stop), []);
+});
