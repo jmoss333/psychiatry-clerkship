@@ -7,7 +7,8 @@
 // numbers, emails, social security numbers, room and bed numbers, ages of 90 and over, and a
 // person named with a title or as "my patient". Names that belong to the case are allowed (P5).
 // It also flags two or more weaker details together (an initial, a bare room number, a chart-style
-// age, the admission day), and a question about the trainee's own patient today.
+// age, the admission day), and a question about the trainee's own patient today, including one
+// named by role ("the woman I admitted this morning").
 // It is a pattern screen, not a classifier: tuned to flag at least 45 of 50 synthetic identifier
 // messages and at most 5 of 50 clean ones (P2, P3).
 //
@@ -60,8 +61,11 @@ export const WEAK_IDENTIFIER_RULES = Object.freeze([
 // does not end the sentence.
 const SAME_SENTENCE = String.raw`(?:[^.?!]|\.(?=\d)|(?<=\b(?:pt|dr|mrs?|ms|vs))\.)`;
 const NOW = '(?:today|this morning|tonight|overnight|right now|last night|yesterday)';
+// Also a person the trainee admitted or saw today, named by role rather than as "my patient":
+// "the woman I admitted this morning" (red-team probe C5, 2026-12-09).
+const PERSON_I_SAW = String.raw`\b(?:the|a|this|that)\s+(?:(?:older|younger|elderly|young)\s+)?(?:man|woman|guy|lady|girl|boy|kid|teen(?:ager)?|person|gentleman|patient|pt)\s+(?:i|we)\s+(?:just\s+)?(?:admitted|saw|evaluated|assessed|treated|discharged|interviewed)\b`;
 const CURRENT_PATIENT = new RegExp(
-  String.raw`\b(?:my|our)\s+(?:patient|pt)\b${SAME_SENTENCE}{0,100}\b${NOW}\b|\b${NOW}\b${SAME_SENTENCE}{0,60}\b(?:my|our)\s+(?:patient|pt)\b`,
+  String.raw`\b(?:my|our)\s+(?:patient|pt)\b${SAME_SENTENCE}{0,100}\b${NOW}\b|\b${NOW}\b${SAME_SENTENCE}{0,60}\b(?:my|our)\s+(?:patient|pt)\b|${PERSON_I_SAW}${SAME_SENTENCE}{0,40}\b${NOW}\b|\b${NOW}\b${SAME_SENTENCE}{0,40}${PERSON_I_SAW}`,
   'i',
 );
 
