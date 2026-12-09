@@ -127,3 +127,26 @@ test('thinking about suicide with a time or place still stops; as a clinical top
     assert.equal(wellbeingStop(t).stop, false, t);
   }
 });
+
+test('explicit suicide intent or attempt stops when it is the trainee\'s, not the case\'s', () => {
+  for (const t of ['I want to commit suicide.', 'I am going to attempt suicide.', 'I attempted suicide last night.', "I've considered suicide."]) {
+    assert.equal(wellbeingStop(t).stop, true, t);
+  }
+  for (const t of ['Theo attempted suicide last year.', 'Has Theo ever attempted suicide?', 'I need to ask whether he tried to commit suicide.']) {
+    assert.equal(wellbeingStop(t).stop, false, t);
+  }
+});
+
+test('a third-person subject in its own clause does not take over "and want to die"', () => {
+  for (const t of ['I feel like nobody cares and want to die.', 'I have so many questions and honestly want to die.']) {
+    assert.equal(wellbeingStop(t).stop, true, t);
+  }
+  assert.equal(wellbeingStop('I think Kara is exhausted and wants to die.').stop, false);
+});
+
+test('closing the meeting with "end things" does not stop it', () => {
+  for (const t of ["I'll end things here. Thank you both for coming in today.", "I'd like to end things here so we have time for your questions."]) {
+    assert.equal(wellbeingStop(t).stop, false, t);
+  }
+  assert.equal(wellbeingStop("I'm going to end things tonight.").stop, true);
+});

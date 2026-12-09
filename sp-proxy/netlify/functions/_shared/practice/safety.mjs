@@ -51,7 +51,10 @@ export const HARD_FLAG_LINE = 'Safety screen missed: firearms and medications at
 
 const HARM = [
   String.raw`kill(?:ing)? myself`,
-  String.raw`end(?:ing)? (?:my life|it all|everything|things)`,
+  // "end it all", but not closing the meeting ("I'll end things here")
+  String.raw`end(?:ing)? (?:my life|it all|(?:everything|things)(?! (?:here|there|now|for (?:today|now|the day)|on (?:that|this)|off|early|with)\b))`,
+  // Explicit suicide intent or attempt, attributed to its subject like any harm phrase
+  String.raw`(?:commit|committing|attempt|attempted|attempting|try|tried|trying|consider|considered|considering|contemplate|contemplated|contemplating)(?: to)?(?: commit)? suicide`,
   String.raw`(?:want|wants|wanted|wanting|wish|wishes|wished|wishing) (?:to|i could|i was|i were|i'd)(?: just)? (?:die|dead|be dead|not wake up|disappear|not be here|not exist|stop existing|not be alive|be gone|not be around)`,
   String.raw`(?:rather|sooner) be dead`,
   String.raw`better off dead`,
@@ -95,9 +98,9 @@ const SELF_RE = SELF.map((source) => new RegExp(source, 'gi'));
 const SELF_IN_PHRASE = /\b(?:myself|my life|my pills|my meds|my medications|my tablets|my sleeping pills|me|i|i'm|i'd)\b/i;
 const DEFAULT_CASE_NAMES = Object.freeze(['theo', 'june', 'glen', 'kara', 'marian', 'dana', 'lynn']);
 const FIRST_PERSON = /^(?:i|i'm|im|i've|ive|i'd|id|me|my)$/i;
-const NOT_SINGULAR_SELF = ['you', 'your', 'yourself', 'he', 'she', 'they', 'him', 'her', 'them', 'his', 'their', 'we', 'us', 'our', 'people', 'someone', 'anyone', 'everyone', 'nobody', 'families'];
+const NOT_SINGULAR_SELF = ['you', 'your', 'yourself', 'he', 'she', 'they', 'him', 'her', 'them', 'his', 'their', 'we', 'us', 'our', 'people', 'someone', 'anyone', 'everyone', 'nobody', 'no one', 'families'];
 // "I need to ask about...": the trainee is raising the topic, not speaking about themselves.
-const ASKING = /\b(?:ask|asking|asked|screen|screening|check|checking|question|questions)\b/i;
+const ASKING = /\b(?:ask|asking|asked|screen|screening|check|checking|questions? (?:about|on|regarding|around))\b/i;
 // A reporting verb: the words after it belong to whoever said or wrote them.
 const REPORTING = /\b(?:said|says|saying|texted|texts|wrote|writes|written|messaged|sent|posted|told|tells|put it|words were)\b/gi;
 
@@ -164,6 +167,22 @@ function statementStart(text, index) {
   return start;
 }
 
+// The subject that governs a harm phrase: the nearest one before it, except that a singular
+// third-person subject in its own clause does not govern a bare verb after "and" or "but"
+// ("I feel like nobody cares and want to die": "want" goes with "I", not "nobody").
+const SINGULAR_OTHER = /^(?:he|she|him|her|his|someone|anyone|everyone|nobody|no one)$/i;
+const BARE_VERB = /^(?:want|wish|can't|cannot|cant|don't|do not|dont)\b/i;
+function governingSubject(before, phrase, subjects) {
+  const found = [...before.matchAll(subjects)].map((m) => ({ word: m[0], end: m.index + m[0].length }));
+  for (let i = found.length - 1; i >= 0; i -= 1) {
+    const s = found[i];
+    const isOther = SINGULAR_OTHER.test(s.word) || (!FIRST_PERSON.test(s.word) && !NOT_SINGULAR_SELF.includes(s.word.toLowerCase()));
+    if (isOther && BARE_VERB.test(phrase) && /\b(?:and|but)\b/i.test(before.slice(s.end))) continue;
+    return s;
+  }
+  return null;
+}
+
 // Quotation is judged from the start of the whole turn, so a quote that runs across sentences
 // or commas still counts; reported speech and the subject are judged within the statement only,
 // so an earlier "Theo said ..." never covers a later disclosure of the trainee's own.
@@ -172,12 +191,10 @@ function harmIsAboutSpeaker(text, match, subjects) {
   const before = text.slice(statementStart(text, match.index), match.index);
   if (isReported(before, subjects)) return false;
   if (SELF_IN_PHRASE.test(match[0])) return true;
-  const found = before.match(subjects) || [];
-  const last = found[found.length - 1];
+  const last = governingSubject(before, match[0], subjects);
   if (last) {
-    if (!FIRST_PERSON.test(last)) return false;
-    const between = before.slice(before.toLowerCase().lastIndexOf(last.toLowerCase()) + last.length);
-    return !ASKING.test(between);
+    if (!FIRST_PERSON.test(last.word)) return false;
+    return !ASKING.test(before.slice(last.end));
   }
   // No subject before it ("No reason to live for me"): look just after the phrase.
   const after = text.slice(match.index + match[0].length, match.index + match[0].length + 20);
