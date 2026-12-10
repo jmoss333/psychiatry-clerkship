@@ -1486,12 +1486,12 @@
       "oldOrdinal": 0,
       "editorialId": "t_sud-pearl3:1",
       "noteId": "t_sud-pearl3",
-      "identityAction": "preserve-guid",
-      "reason": "Same tested target and normalized source excerpt",
+      "identityAction": "new-note-required",
+      "reason": "Changed tested target from thiamine sequencing to immediate treatment of hypoglycemia",
       "oldFront": "[…] before (or with) glucose in withdrawal and refeeding — but never delay dextrose for documented hypoglycemia; give the sugar immediately and the thiamine as soon as it is in hand.",
       "oldBack": "Thiamine before (or with) glucose in withdrawal and refeeding — but never delay dextrose for documented hypoglycemia; give the sugar immediately and the thiamine as soon as it is in hand.",
-      "newFront": "[…] before (or with) glucose in withdrawal and refeeding — but never delay dextrose for documented hypoglycemia; give the sugar immediately and the thiamine as soon as it is in hand.",
-      "newBack": "Thiamine before (or with) glucose in withdrawal and refeeding — but never delay dextrose for documented hypoglycemia; give the sugar immediately and the thiamine as soon as it is in hand."
+      "newFront": "Treat hypoglycemia […]. Give thiamine promptly when indicated.",
+      "newBack": "Treat hypoglycemia immediately. Give thiamine promptly when indicated."
     },
     {
       "oldGuid": "PKwx[r75rI",

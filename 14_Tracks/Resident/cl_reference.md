@@ -34,6 +34,11 @@ The MS3 [Consult module](?page=exp_consult.md) teaches *what to notice and when 
 - **Activated charcoal does not bind lithium** — consider whole-bowel irrigation for sustained-release ingestions.
 - Recheck levels after dialysis — **rebound** from tissue redistribution is expected.
 
+## Alcohol withdrawal (CIWA-Ar)
+- **ASAM 2020 severity examples for interpretable CIWA-Ar scores:** <10 mild, 10–18 moderate, and ≥19 severe. Use your unit’s protocol and the full clinical picture for management.
+- **Use CIWA-Ar only when the patient can reliably report symptoms.** If they cannot, use the treating team’s monitoring pathway. For alcohol withdrawal delirium, the treating team selects an appropriate objective monitoring scale and manages dosing under the unit’s protocol.
+- A prior withdrawal seizure or delirium tremens warrants early assessment and treatment planning even when the score is low.
+
 ## QTc / torsades de pointes
 - **Act at QTc ≥500 ms, or an increase ≥60 ms** from baseline.
 - Replete **K⁺ >4.0 mEq/L** and **Mg²⁺ >2.0 mg/dL**; reconcile every QT-prolonging drug and interaction.
