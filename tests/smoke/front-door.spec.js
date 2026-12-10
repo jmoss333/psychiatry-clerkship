@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { requestGetWithRetry, routeFetchWithRetry } from './net-resilience.js';
-import { isResidentProject } from './audience.js';
+import { audienceOf, isResidentProject } from './audience.js';
 import { auditEverything, essentialsResourceRefs, essentialsResources, everythingResourceRefs } from './essentials-inventory.js';
 import { LANDING, TODAY_TAB } from './landing.js';
 
@@ -19,6 +19,39 @@ const runtimeErrors = new WeakMap();
 const READING_REF = 't_mood.md';
 const READING_SUCCESS = 'Reading place saved on this device only';
 const READING_FAILURE = 'Reading place could not be saved on this device';
+
+// The med-pass patient clips are Git-LFS media, and CI checks out with lfs:false on purpose, so
+// the built site in CI ships each one as a ~130-byte pointer stub. A test that plays them through
+// can then never see "Pause reply" (red on #1297 since 2026-11-24). Serve silence of each
+// recording's exact measured length instead: the transcript cues, the gap between sentences and
+// every assertion below are unchanged; only the audio bytes are stand-ins. Whether the real bytes
+// reach a learner is the lfs project's question (check_lfs_media.py), not this behaviour test's.
+const QUOTE_MED_PASS_SECONDS = { opening: 6.6, experience: 10.848, decision: 7.488 };
+function silentWav(seconds, rate = 8000) {
+  const samples = Math.round(seconds * rate);
+  const wav = Buffer.alloc(44 + samples, 0x80); // 8-bit unsigned PCM: 0x80 is silence
+  wav.write('RIFF', 0);
+  wav.writeUInt32LE(36 + samples, 4);
+  wav.write('WAVEfmt ', 8);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20); // PCM
+  wav.writeUInt16LE(1, 22); // mono
+  wav.writeUInt32LE(rate, 24);
+  wav.writeUInt32LE(rate, 28); // byte rate
+  wav.writeUInt16LE(1, 32); // block align
+  wav.writeUInt16LE(8, 34); // bits per sample
+  wav.write('data', 36);
+  wav.writeUInt32LE(samples, 40);
+  return wav;
+}
+async function serveQuoteMedPassAudio(page) {
+  await page.route('**/audio/quote-med-pass/*.mp3', route => {
+    const clip = new URL(route.request().url()).pathname.split('/').pop().replace(/\.mp3$/, '');
+    const seconds = QUOTE_MED_PASS_SECONDS[clip];
+    if (!seconds) return route.continue();
+    return route.fulfill({ status: 200, contentType: 'audio/wav', body: silentWav(seconds) });
+  });
+}
 
 // Three synthetic sections keep this an ordinary reading (the field-guide enhancer owns H2s).
 // Long neutral paragraphs make the second and third anchors reachable at phone height.
@@ -2823,10 +2856,10 @@ test('Welcome preserves audience scope and gives the MS3 Compass responsive keyb
   ));
   expect(renderedWeeks).toEqual(expectedWeeks);
 
-  const pending = page.locator(':is(.fd-article, .fd-article__head, .fd-article__body) > .governance-notice.pending-compact[role="status"]');
+  const pending = page.locator(':is(.fd-article, .fd-guide-header, .fd-article__head, .fd-article__body) > .governance-notice.pending-compact[role="status"]');
   await expect(pending).toHaveCount(1);
   await expect(pending.locator('.governance-title')).toHaveText('Pending faculty review');
-  await expect(page.locator(':is(.fd-article, .fd-article__head, .fd-article__body) > .governance-notice.reviewed-receipt')).toHaveCount(0);
+  await expect(page.locator(':is(.fd-article, .fd-guide-header, .fd-article__head, .fd-article__body) > .governance-notice.reviewed-receipt')).toHaveCount(0);
 
   const weekLinks = compassRoot.locator('[data-fd-compass-link]');
   await weekLinks.first().focus();
@@ -3183,6 +3216,110 @@ test('phone Care is the dock\'s fixed slot, named in full, and the header carrie
   await expect(page.locator('.fd-askbtn')).toBeVisible();
 });
 
+for (const [firstChoice, width] of [['repeat', 320], ['ask', 390]]) {
+  test(`Ms. Bell hearing exercise starts with ${firstChoice} on a ${width}px phone`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 844 });
+    const response = await page.goto('/?page=t_geri.md');
+    expect(response.ok()).toBe(true);
+    expect((await response.text()).match(/var FD_AUDIENCE="([^"]+)"/)?.[1]).toBe(audienceOf(testInfo.project.name));
+
+    const article = page.locator('.fd-reader .fd-article[data-ref="t_geri.md"] .fd-article__body');
+    const activity = article.locator('#bell-hearing');
+    const byId = id => activity.locator('#bell-' + id);
+    const action = name => activity.locator(`button[data-action="${name}"]:visible`);
+    const art = byId('illustration');
+    const student = byId('student-line');
+    const patient = byId('patient-line');
+    const note = byId('note-text');
+    const label = byId('note-label');
+    const feedback = byId('feedback');
+    const question = '“What brought you in yesterday?”';
+    const draft = '“Couldn’t explain why she came in.”';
+
+    async function artwork() {
+      await expect(art).toBeVisible();
+      await art.scrollIntoViewIfNeeded();
+      return art.evaluate(async img => { await img.decode(); return img.currentSrc; });
+    }
+    async function expectDraft() {
+      await expect(label).toHaveText('Draft for rounds');
+      await expect(note).toHaveText(draft);
+    }
+    async function expectOpening() {
+      await expect(student).toBeVisible();
+      await expect(patient).toBeVisible();
+      await expect(note).toBeVisible();
+      await expect(student).toHaveText(question);
+      await expect(patient).toHaveText('“Was that about my daughter?”');
+      await expectDraft();
+      await expect(feedback).toBeHidden();
+      await expect(action('repeat')).toBeVisible();
+      await expect(action('ask')).toBeVisible();
+      await expect(action('seat')).toHaveCount(0);
+    }
+    await expect(activity).toBeVisible();
+    // Include the last authored bedside action so the exercise cannot interrupt the list.
+    const studentLead = article.locator('p > strong').filter({ hasText: /^What the student does$/ });
+    const lastAction = article.getByText(/^Sit with the patient unhurried/);
+    const dischargeLead = article.locator('p > strong').filter({ hasText: /^Disposition & discharge essentials$/ });
+    const landmarks = await studentLead.or(lastAction).or(activity).or(dischargeLead)
+      .evaluateAll(nodes => nodes.map(node => node.id === 'bell-hearing' ? node.id : node.textContent.trim()));
+    expect(landmarks).toEqual(['What the student does', expect.stringMatching(/^Sit with the patient unhurried/),
+      'bell-hearing', 'Disposition & discharge essentials']);
+    const studentSection = article.locator('.fd-guide-section:has(> #guide-what-the-student-does)');
+    await expect(studentSection.locator('#bell-hearing')).toHaveCount(1);
+    await expectOpening();
+    await expect(art).toHaveAttribute('alt', /doorway/i);
+    const doorway = await artwork();
+
+    if (firstChoice === 'repeat') {
+      await action('repeat').click();
+      await expect(student).toHaveText(question);
+      await expect(patient).toContainText('I heard that part. What did you ask about yesterday?');
+      await expect(action('inference')).toContainText(/couldn’t recall/i);
+      await expect(action('supported')).toContainText(/heard “yesterday”/i);
+      await action('inference').click();
+      await expect(feedback).toContainText(/whether she heard the whole question/i);
+      await expectDraft();
+      await action('supported').click();
+      await expect(label).toHaveText('Revised rounds note');
+      await expect(note).toContainText(/she heard “yesterday”.*reason for admission is still unclear/i);
+      await expect(note).not.toContainText(/drove|three nights|frightened/i);
+      await action('repair').click();
+    } else {
+      await action('ask').click();
+    }
+    await expectDraft();
+    await expect(feedback).toBeHidden();
+    await expect(student).toContainText('What would make it easier to hear me?');
+    await expect(patient).toContainText('Could you sit here, where I can see your face?');
+    await expect(action('seat')).toBeVisible();
+    await expect(action('move')).toBeVisible();
+    await action(firstChoice === 'repeat' ? 'seat' : 'move').click();
+    await expect(student).toHaveText(question);
+    await expect(patient).toContainText('My daughter drove me in. I hadn’t slept in three nights, and it scared me.');
+    await expect(art).toHaveAttribute('alt', /fac(e|ing)/i);
+    expect(await artwork()).not.toBe(doorway);
+    await expect(action('inference')).toContainText(/cognition is intact/i);
+    await expect(action('supported')).toContainText(/she described what brought her in/i);
+    await action('inference').click();
+    await expect(feedback).toContainText(/what did you observe/i);
+    await expectDraft();
+    await action('supported').click();
+    await expect(label).toHaveText('Revised rounds note');
+    await expect(note).toContainText(/she could see my face.*daughter drove her in after three nights without sleep/i);
+    await expect(note).toContainText(/still need to assess attention/i);
+    await expect(note).not.toContainText(/cognition is intact|admission is still unclear/i);
+    expect(await activity.evaluate(el => el.scrollWidth <= el.clientWidth + 1 &&
+      el.getBoundingClientRect().left >= 0 && el.getBoundingClientRect().right <= innerWidth + 1)).toBe(true);
+
+    await action('restart').click();
+    await expectOpening();
+    await expect(art).toHaveAttribute('alt', /doorway/i);
+    expect(await artwork()).toBe(doorway);
+  });
+}
+
 test('wide interview table remains accessible and contained in the live Reader', async ({ page }, testInfo) => {
   await page.setViewportSize(PHONE);
   await seedApp(page, testInfo, { state: { tab: 'library' } });
@@ -3488,6 +3625,121 @@ test.describe('Interactive readings', () => {
     await expectHealthy(page);
   });
 
+  test('Nell and Joni rehearse six responses and reveal the team update only after Joni confirms the ride', async ({ page }) => {
+    await pinGovernance(page, 'family_playbook.md', { status: 'reviewed', riskLevel: 'low' });
+    await page.goto('/?page=family_playbook.md');
+    const article = page.locator('.fd-article__body');
+    const section = article.locator('section').filter({
+      has: page.locator(':scope > h2', { hasText: 'Before the meeting (≈15 min prep)' }),
+    });
+    const card = section.locator('#nell-family-meeting');
+    const id = name => card.locator('#nell-' + name);
+    const art = id('scene-art');
+    const action = id('feedback-action');
+    const teamUpdate = '“In private, Nell asked me to discuss timing and transportation for Thursday’s follow-up with Joni. Nell wants to tell Joni personally what brought them to the hospital. In the meeting, Joni confirmed she can drive Nell to the ten o’clock visit. They still need to agree on a pickup time.”';
+    const updateText = article.getByText(/In private, Nell asked me to discuss timing|They still need to agree on a pickup time/);
+
+    async function expectPrintAndOpenKeepUpdateEmpty() {
+      // getByText also finds hidden elements. An already-populated, collapsed quote would leak the answer.
+      await expect(updateText).toHaveCount(0);
+      await page.emulateMedia({ media: 'print' });
+      await page.evaluate(async () => {
+        window.dispatchEvent(new Event('beforeprint'));
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      });
+      await expect(updateText).toHaveCount(0);
+      await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+      await page.emulateMedia({ media: 'screen' });
+      // Simulate an external disclosure opener without activating the learner's Reveal button.
+      const handoff = id('handoff');
+      if (await handoff.count()) {
+        const wasHidden = await handoff.evaluate(el => {
+          const hidden = el.hidden;
+          el.hidden = false;
+          el.setAttribute('open', '');
+          return hidden;
+        });
+        await handoff.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        await expect(updateText).toHaveCount(0);
+        await handoff.evaluate((el, hidden) => {
+          el.hidden = hidden;
+          el.removeAttribute('open');
+        }, wasHidden);
+      }
+    }
+
+    async function expectArt(alt) {
+      await expect(art).toHaveAttribute('alt', alt);
+      await art.scrollIntoViewIfNeeded();
+      return art.evaluate(async img => { await img.decode(); return img.currentSrc; });
+    }
+
+    async function expectWidths() {
+      for (const viewport of [{ width: 320, height: 750 }, DESKTOP, PHONE]) {
+        await page.setViewportSize(viewport);
+        expect(await card.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      }
+    }
+
+    async function respond(choice, phrase, speaker, quote, coaching) {
+      await expect(id(choice)).toContainText(phrase);
+      const words = await id(choice).innerText();
+      await id(choice).press('Enter');
+      await expect(id('feedback')).toBeFocused();
+      await expect(id('said-line')).toHaveText(words);
+      await expect(id('reply-speaker')).toHaveText(speaker + ' replies');
+      await expect(id('reply-line')).toHaveText('“' + quote + '”');
+      await expect(id('coach')).toContainText(coaching);
+      await expect(updateText).toHaveCount(0);
+    }
+
+    async function retry() {
+      await expect(action).toHaveText('Rehearse another response');
+      await page.keyboard.press('Tab');
+      await expect(action).toBeFocused();
+      await page.keyboard.press('Space');
+      await expect(id('question')).toBeFocused();
+    }
+
+    await expect(card.getByRole('heading', { name: 'What can we talk about together?' })).toBeVisible();
+    await expect(id('scene-quote')).toContainText('I want to tell her myself what brought me here.');
+    const privateAlt = 'Nell and the resident sit together in the meeting room before Joni arrives.';
+    const privateArt = await expectArt(privateAlt);
+    expect(privateArt).toBeTruthy();
+    await expectWidths();
+    await expectPrintAndOpenKeepUpdateEmpty();
+    await respond('private-broad', 'I’ll fill Joni in', 'Nell', 'Wait. Fill her in on what? I want to be the one to tell her why I’m here.', '“Fill Joni in” leaves Nell guessing');
+    await retry();
+    await respond('private-narrow', 'I’ll just listen today', 'Nell', 'Could you ask her about the ride, though? That’s the part I want help with.', 'Try saying exactly what you can take on.');
+    await retry();
+    await respond('private-scope', 'I can ask Joni about the time and the ride.', 'Nell', 'Yes. Please ask her about Thursday. I’ll decide when to tell her the rest.', 'what they want to say themselves.');
+    await expect(action).toHaveText('Join Joni in the meeting');
+    await action.press('Enter');
+    const meetingArt = await expectArt('Joni joins Nell and the resident for the family meeting.');
+    expect(meetingArt).toBeTruthy();
+    expect(meetingArt).not.toBe(privateArt);
+    await expect(id('scene-quote')).toContainText('But can someone tell me what happened?');
+    await expectWidths();
+    await respond('meeting-signal', 'there’s more they want to explain to you later', 'Nell', 'I didn’t say I’d explain it later. I wanted to decide that part myself.', '“I spoke for you. I’m sorry. You get to decide whether to have that conversation.”');
+    await retry();
+    await respond('meeting-pressure', 'Nell, would you tell Joni what brought you in?', 'Nell', 'I wasn’t ready to do that right now.', '“Nell, I put you on the spot. I’m sorry. You get to decide when you want to talk.”');
+    await retry();
+    await respond('meeting-scope', 'Nell asked me to help with a ride for Thursday at ten.', 'Joni', 'Ten? Yes, I’m off that morning. I can drive you, Nell. We can figure out when to leave.', 'what Nell requested and what Joni agreed to.');
+    await expect(action).toHaveText('Reveal the team update');
+    await expectPrintAndOpenKeepUpdateEmpty();
+    await action.press('Enter');
+    await expect(id('handoff-title')).toBeFocused();
+    await expect(id('handoff').getByText(teamUpdate, { exact: true })).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(id('replay')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(updateText).toHaveCount(0);
+    await expect(id('private-broad')).toBeVisible();
+    await expect(id('feedback')).toBeHidden();
+    expect(await expectArt(privateAlt)).toBe(privateArt);
+    await expectHealthy(page);
+  });
+
   test('Nico’s collateral rounds handoff uses only the nights and source the learner heard', async ({ page }) => {
     await page.goto('/?page=collateral_workflow.md&guideSection=5-bring-it-back-to-the-team');
     const section = page.locator('.fd-guide-section').filter({ has: page.locator(':scope > #guide-5-bring-it-back-to-the-team') });
@@ -3777,6 +4029,157 @@ test.describe('Interactive readings', () => {
     });
   }
 
+  test('med-pass chart quotes follow the accounts opened under Subjective and keep the later callback separate', async ({ page }) => {
+    await pinGovernance(page, 'doc_oral.md', { status: 'reviewed', riskLevel: 'low' });
+    await serveQuoteMedPassAudio(page);
+    await page.goto('/?page=doc_oral.md&guideSection=student-progress-note-template');
+    const section = page.locator('.fd-article__body section').filter({
+      has: page.locator(':scope > #guide-student-progress-note-template'),
+    });
+    const card = section.locator('#quote-med-pass');
+    await expect(card.locator('xpath=preceding-sibling::h3[1]')).toHaveText('Subjective');
+    const id = name => card.locator(`#qp-${name}`);
+    const choice = (kind, value) => card.locator(`[data-${kind}="${value}"]`);
+    const clip = key => choice('clip', key);
+    const opening = clip('opening');
+    const voice = id('voice');
+    const editor = id('editor');
+    const entry = id('revision');
+    const openingQuote = 'Let me call my daughter first.';
+    const decisionQuote = /I haven[’']t decided about the pill\./;
+    const nurseReport = 'At 20:10, the RN reported that the 20:00 dose had been offered and not yet given.';
+    await expect(card.locator('textarea, #qp-compare')).toHaveCount(0);
+
+    async function checkNote(experience, decision) {
+      const supported = choice('note', 'source');
+      await expect(editor.locator('[data-note]')).toHaveCount(3);
+      const patientAccount = await supported.innerText();
+      if (experience) {
+        expect(patientAccount).toContain('was unsure why');
+      } else {
+        expect(patientAccount).toContain('described feeling sleepy last night');
+        expect(patientAccount).not.toContain('was unsure why');
+      }
+      const pending = 'Their decision about tonight’s dose is unclear.';
+      if (decision) {
+        expect(patientAccount).toMatch(decisionQuote);
+        expect(patientAccount).not.toContain(pending);
+      } else {
+        expect(patientAccount).toContain(openingQuote);
+        expect(patientAccount).toContain(pending);
+        expect(patientAccount).not.toMatch(decisionQuote);
+      }
+      await choice('note', 'cause').click();
+      await expect(id('note-feedback')).toBeVisible();
+      await expect(id('note-feedback')).toContainText(/cause/i);
+      await expect(id('review')).toBeHidden();
+      await choice('note', 'intent').click();
+      await expect(id('note-feedback')).toBeVisible();
+      await expect(id('note-feedback')).toContainText(decision ? /had not decided/ : /call their daughter first/);
+      await expect(id('review')).toBeHidden();
+      await supported.click();
+      await expect(id('review')).toBeVisible();
+      await expect(entry).toHaveText(nurseReport + ' ' + patientAccount);
+      await expect(id('callback-body')).toBeHidden();
+
+      await id('trace').locator('summary').click();
+      const trace = id('trace-words');
+      const source = clip(decision ? 'decision' : 'opening');
+      const transcript = await source.locator('blockquote').textContent();
+      const plain = text => text.replace(/[“”]/g, '').replaceAll('’', "'").replace(/\s+/g, ' ').trim();
+      expect(plain(await trace.innerText())).toBe(plain(transcript));
+      await expect(trace.locator('mark')).toHaveText(decision ? decisionQuote : openingQuote);
+      const audio = id('trace-audio');
+      await expect(audio).toBeVisible();
+      await expect(audio).toHaveJSProperty('controls', true);
+      expect(new URL(await audio.evaluate(a => a.currentSrc || a.src)).pathname).toBe('/audio/quote-med-pass/' + (decision ? 'decision' : 'opening') + '.mp3');
+      await audio.evaluate(a => a.play());
+      await expect.poll(() => audio.evaluate(a => a.currentTime)).toBeGreaterThan(0);
+      await id('trace').locator('summary').click();
+      await expect(audio).toHaveJSProperty('paused', true);
+    }
+
+    async function checkAddendum() {
+      const initialEntry = await entry.innerText();
+      await id('call').click();
+      await expect(id('callback-body')).toBeVisible();
+      for (const [key, feedback] of [['backdate', /decided at 20:10/], ['witness', /nurse was the witness/]]) {
+        await choice('add', key).click();
+        await expect(id('add-feedback')).toContainText(feedback);
+        await expect(id('addendum')).toBeHidden();
+        await expect(entry).toHaveText(initialEntry);
+      }
+      await choice('add', 'report').click();
+      await expect(id('addendum')).toBeVisible();
+      await expect(id('addendum')).toHaveText(/20:40.*RN reports observing.*20:36/);
+      await expect(entry).toHaveText(initialEntry);
+    }
+
+    for (const [first, second] of [['experience', 'decision'], ['decision', 'experience']]) {
+      await choice('flag', 'quote').click();
+      await expect(id('follow')).toBeHidden();
+      await expect(opening.locator('blockquote')).toBeHidden();
+      await expect(editor).toBeHidden();
+      await opening.locator('.read').click();
+      if (first === 'experience') {
+        // Check sentence-level highlighting through the actual recording, including the silent gap.
+        await opening.locator('.play').click();
+        const spoken = opening.locator('blockquote .spoken');
+        await expect(opening.locator('.play')).toHaveText('Pause reply');
+        await expect(spoken).toHaveText(['Last night I could hardly keep my eyes open.']);
+        await page.waitForFunction(audio => audio.currentTime >= 3.9 && audio.currentTime < 4.72 &&
+          !document.querySelector('#quote-med-pass blockquote .spoken'), await voice.elementHandle(), { timeout: 10_000 });
+        await expect(spoken).toHaveText([openingQuote]);
+        await opening.locator('.play').click();
+        await expect(spoken).toHaveCount(0);
+      } else {
+        await id('nurse').locator('summary').click();
+      }
+      await choice('ask', first).click();
+      await expect(editor).toBeHidden();
+      if (first === 'experience') {
+        await voice.evaluate(audio => { audio.play = () => Promise.reject(new Error('Playback unavailable')); });
+        await clip(first).locator('.play').click();
+        await expect(clip(first).getByRole('status')).toContainText(/read the transcript/i);
+        await expect(editor).toBeHidden();
+        await voice.evaluate(audio => { delete audio.play; });
+      }
+      await clip(first).locator('.read').click();
+      if (first === 'experience') {
+        await expect(editor).toBeHidden();
+        await id('nurse').locator('summary').click();
+      }
+      await checkNote(first === 'experience', first === 'decision');
+      await checkAddendum();
+
+      // Selecting the other question does not supply its answer. Only reading or finishing it does.
+      await choice('ask', second).click();
+      await expect(id('review')).toBeVisible();
+      await expect(id('addendum')).toBeVisible();
+      if (second === 'decision') {
+        const play = clip(second).locator('.play');
+        await play.click();
+        await expect(play).toHaveText('Pause reply');
+        await expect(id('review')).toBeVisible();
+        await expect(play).toHaveText('Replay reply', { timeout: 15_000 });
+      } else {
+        await clip(second).locator('.read').click();
+      }
+      await expect(id('review')).toBeHidden();
+      await expect(id('addendum')).toBeHidden();
+      await checkNote(true, true);
+      await id('edit-again').click();
+      await expect(id('review')).toBeHidden();
+      await choice('note', 'source').click();
+      await checkAddendum();
+      await id('reset').click();
+      for (const stage of ['evidence', 'editor', 'review', 'callback-body', 'addendum']) await expect(id(stage)).toBeHidden();
+      await expect(card.locator('[aria-pressed="true"], .spoken')).toHaveCount(0);
+      await expect(id('nurse')).toHaveJSProperty('open', false);
+    }
+    await expectHealthy(page);
+  });
+
   test('Sam’s night sign-out changes the receiving resident’s reply with each handoff detail', async ({ page }) => {
     await page.goto('/?page=doc_oral.md&guideSection=handoff-template');
     const section = page.locator('.fd-article__body section').filter({
@@ -3914,6 +4317,124 @@ test.describe('Interactive readings', () => {
     }
   });
 
+  test('What happened in the pause opens three conversations after both accounts and gives feedback on each note', async ({ page }) => {
+    const activity = await openActivity(page, 'family_modalities.md', 'family-pause', 'The stance that makes any modality work');
+    await expect(activity.locator('xpath=preceding-sibling::*[1]')).toContainText('Multipartiality over neutrality');
+    await expect(activity.locator('xpath=following-sibling::*[1]')).toContainText('Pair with');
+    await expect(activity.getByRole('heading', { name: 'What happened in the pause?', exact: true })).toBeVisible();
+    const button = name => activity.getByRole('button', { name, exact: true });
+    const devon = button('Ask what Devon noticed');
+    const lee = button('Ask what Kiran needed');
+    const art = activity.locator('.fp-art');
+    const transcript = activity.locator('#fp-transcript');
+    const devonAccount = activity.getByText('“I thought Kiran hadn’t heard me. That’s why I asked again.”', { exact: true });
+    const leeAccount = activity.getByText('“I was trying to find the words. Then I heard ‘You sure?’ and I lost my place.”', { exact: true });
+    const response = activity.locator('#fp-response');
+    const noteChoices = activity.locator('#fp-notes').getByRole('button');
+    const feedback = activity.locator('#fp-feedback');
+    const paths = [
+      {
+        line: '“Devon asked again, and Kiran went quiet. Have I got the order right?”',
+        reply: [
+          'Kiran “Other way around. I was quiet first. That was me thinking.”',
+          'Devon “Oh. I took the quiet to mean you hadn’t heard me.”',
+        ],
+        notes: [
+          ['Kiran described going quiet after the second question. Devon agreed to wait longer at the next visit.', 'Listen again to Kiran’s correction. The pause came first, and neither person made a plan for the next visit.'],
+          ['Kiran said the pause came before the second question. Devon said they read the pause as a missed question.', 'Yes. The note keeps Kiran’s correction and attributes Devon’s interpretation to Devon.'],
+          ['The couple identified a recurring pattern at home and agreed to work on it together.', 'Kiran agreed to discuss this exchange. The conversation gives us no account of what usually happens at home.']
+        ]
+      },
+      {
+        line: '“Kiran, want to try asking for a moment? Devon, you can answer the way you would here.”',
+        reply: [
+          'Kiran “Okay. Give me a second. I do want to tell you.”',
+          'Devon “Take your time. I can sit here.”',
+          'Kiran “Yeah. That helps right now.”',
+        ],
+        notes: [
+          ['In one rehearsal Kiran asked for a moment. Devon offered to wait, and Kiran said that helped here.', 'Yes. Both people spoke for themselves. “In one rehearsal” keeps the claim within what happened on the unit.'],
+          ['Kiran and Devon agreed to use a timed pause after discharge.', 'They tried an exchange in the room. Neither person agreed to a timer or a plan for home.'],
+          ['Devon’s repeated questions caused Kiran to withdraw during visits.', 'That gives one person’s behavior a causal role across visits. This rehearsal only shows what happened here.']
+        ]
+      },
+      {
+        line: '“Could we settle on a ten-minute break whenever this happens?”',
+        reply: [
+          'Kiran “Ten minutes? I don’t want Devon to leave. I just need a second to answer.”',
+          'Devon “I can stay. Kiran, do you want me to wait here with you?”',
+          'Kiran “Here, yeah. Let’s leave home for another day.”',
+        ],
+        notes: [
+          ['The partners agreed to take ten-minute breaks at home when a check-in stalls.', 'Kiran declined that plan and kept the discussion in the room.'],
+          ['Kiran declined further help from Devon during the admission.', 'Kiran asked Devon to stay. Declining the timer was a preference about this check-in.'],
+          ['Kiran declined a timed break and asked for a moment with Devon present. They left plans for home open.', 'Yes. This records Kiran’s preference, Devon’s offer and the boundary Kiran set for this meeting.']
+        ]
+      }
+    ];
+    async function expectLocked() {
+      for (const path of paths) await expect(button(path.line)).toBeHidden();
+      await expect(response).toBeHidden();
+      await expect(noteChoices).toHaveCount(0);
+      await expect(feedback).toBeHidden();
+    }
+
+    await expectLocked();
+    await art.scrollIntoViewIfNeeded();
+    await expect.poll(() => art.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+    for (const [name, position, caption, description] of [
+      ['First question', '50% 0%', '“You doing okay?”', 'Kiran looks back.'],
+      ['The pause', '50% 50%', 'Kiran looks down. A few seconds pass.', 'Kiran looks down at their hands'],
+      ['Second question', '50% 100%', '“I heard you.”', 'Kiran lifts their gaze'],
+    ]) {
+      await button(name).click();
+      await expect(button(name)).toHaveAttribute('aria-pressed', 'true');
+      await expect(art).toHaveCSS('object-position', position);
+      await expect(art).toHaveAttribute('alt', new RegExp(description));
+      await expect(transcript.getByText(caption, { exact: false })).toBeVisible();
+      await expectLocked();
+    }
+    await devon.click();
+    await expect(button('The pause')).toHaveAttribute('aria-pressed', 'true');
+    await expect(devonAccount).toBeVisible();
+    await expect(leeAccount).toBeHidden();
+    await expectLocked();
+    await lee.press('Enter');
+    await expect(leeAccount).toBeVisible();
+    for (const path of paths) await expect(button(path.line)).toBeVisible();
+
+    for (const path of paths) {
+      const choice = button(path.line);
+      await choice.click();
+      await expect(choice).toHaveAttribute('aria-pressed', 'true');
+      await expect(response).toBeVisible();
+      await expect(response.locator('p:visible').filter({ hasText: '“' })).toHaveText(path.reply);
+      await expect(noteChoices).toHaveText(path.notes.map(([label]) => label));
+      await expect(feedback).toBeHidden();
+      await expect(feedback).toBeEmpty();
+      for (const [label, explanation] of path.notes) {
+        const note = button(label);
+        await note.click();
+        await expect(note).toHaveAttribute('aria-pressed', 'true');
+        await expect(feedback).toBeVisible();
+        await expect(feedback).toHaveText(explanation);
+      }
+    }
+
+    await button('Start over').click();
+    await expect(devon).toBeFocused();
+    await expect(devon).toHaveAttribute('aria-expanded', 'false');
+    await expect(lee).toHaveAttribute('aria-expanded', 'false');
+    await expect(devonAccount).toBeHidden();
+    await expect(leeAccount).toBeHidden();
+    await expect(activity.locator('[data-fp-line][aria-pressed="true"], #fp-notes [aria-pressed="true"]')).toHaveCount(0);
+    await expect(button('First question')).toHaveAttribute('aria-pressed', 'true');
+    await expectLocked();
+    await lee.click();
+    await expect(leeAccount).toBeVisible();
+    await expectLocked();
+  });
+
   test('Quieter on the unit compares the same functional goal across both shifts', async ({ page }) => {
     await page.goto('/?page=exp_tx.md&guideSection=how-to-present-a-treatment-rationale');
     const card = page.locator('.fd-article__body #quieter-on-unit');
@@ -3965,6 +4486,53 @@ test.describe('Interactive readings', () => {
     await open.press('Enter');
     await line(1).check();
     await expect(worked).toContainText('still need the patient’s own account');
+  });
+
+  test('Resident MAR overlap uses the dated plan for the handoff before the next pass', async ({ page }, info) => {
+    const ref = 'adv_psychopharm.md';
+    if (!isResidentProject(info.project.name)) {
+      const response = await page.request.get('/content/' + ref);
+      expect(await response.text()).not.toContain('data-mar-case');
+      return;
+    }
+    await page.goto('/?page=' + ref + '&guideSection=what-the-resident-does');
+    const card = page.locator('.fd-guide-section').filter({has: page.locator('#guide-what-the-resident-does')}).locator('#mar-overlap');
+    await expect(card.getByRole('heading', {name: 'Why are both antipsychotics still on the MAR?'})).toBeVisible();
+    const handoff = card.locator('[data-mar-handoff]');
+    const feedback = card.locator('[data-mar-feedback]');
+    const debrief = card.locator('[data-mar-debrief]');
+    const source = name => card.locator('[data-source="' + name + '"]');
+    const versions = [
+      {chart:'a', tonight:'Overlap', comments:{defer:'includes Thursday evening', fit:'who owns the next decision', assume:'temporary overlap and a review'}},
+      {chart:'b', tonight:'Risperidone only', comments:{assume:'cannot establish Thursday’s intent', defer:'Tonight’s pass comes first', fit:'resolve it before the dose'}},
+    ];
+    for (const {chart, tonight, comments} of versions) {
+      await card.locator('[data-chart="' + chart + '"]').click();
+      await expect(card.locator('[data-mar-progress]')).toHaveText('0 of 3 reviewed');
+      await expect(handoff).toBeHidden();
+      await source('given').click();
+      await source('given').click();
+      await expect(card.locator('[data-mar-progress]')).toHaveText('1 of 3 reviewed');
+      await source('orders').click();
+      await expect(handoff).toBeHidden();
+      await source('plan').press('Enter');
+      await expect(source('plan').locator('[data-mar-cell]').nth(1)).toHaveText(tonight);
+      await expect(handoff).toBeVisible();
+      await expect(feedback).toBeHidden();
+      for (const [choice, explanation] of Object.entries(comments)) {
+        await card.locator('[data-choice="' + choice + '"]').click();
+        await expect(feedback).toContainText(explanation);
+        if (choice === 'fit') {
+          await debrief.locator('summary').click();
+          await expect(debrief.getByRole('link', {name:/NICE CG178/})).toBeVisible();
+        } else {
+          await expect(debrief).toBeHidden();
+        }
+      }
+    }
+    await card.getByRole('button', {name:'Start this chart again'}).click();
+    await expect(handoff).toBeHidden();
+    await expect(card.locator('[data-mar-cell]')).toHaveCount(0);
   });
 
   test('Which line would you coach requires Jules’s self-assessment for each heard line', async ({ page }, info) => {
@@ -4133,6 +4701,50 @@ test.describe('Interactive readings', () => {
     }
   });
 
+  test('Fern’s handoff follows actual antidepressant exposure in both histories', async ({ page }, testInfo) => {
+    test.skip(!isResidentProject(testInfo.project.name), 'Advanced Psychopharmacology is a resident reading');
+    await page.goto('/?page=adv_psychopharm.md&guideFind=Did+both+antidepressants+get+a+fair+trial');
+    const card = page.locator('.fd-reader:visible #fern-trial');
+    await expect(card.locator('xpath=preceding-sibling::*[1]')).toContainText('Treatment-resistant depression');
+    for (const [med, end] of [['e', 'eight'], ['s', 'partial']]) {
+      await card.locator('[data-med="' + med + '"]').click();
+      await card.locator('#ft-ask').click();
+      await expect(card.locator('#ft-rebuild')).toBeHidden();
+      await card.locator('#ft-read').click();
+      await card.locator('[data-end="' + end + '"]').click();
+      await expect(card.locator('#ft-coach')).toHaveAttribute('data-fit', 'true');
+    }
+    await card.locator('[data-line="both"]').click();
+    await expect(card.locator('#ft-line-feedback')).toContainText('before the planned dose increase');
+    await card.locator('[data-line="one"]').click();
+    await expect(card.locator('#ft-debrief')).toBeVisible();
+    await card.locator('[data-end="unknown"]').click();
+    await expect(card.locator('#ft-handoff')).toBeHidden();
+    await card.locator('[data-end="partial"]').click();
+    await expect(card.locator('#ft-line-feedback')).toBeHidden();
+  });
+
+  test('Overnight discharge handoffs follow each callback independently of the day program', async ({ page }, testInfo) => {
+    test.skip(!isResidentProject(testInfo.project.name), 'Systems-Based Practice is a resident reading');
+    await page.goto('/?page=systems_medlegal.md&guideFind=Where+will+they+sleep');
+    const card = page.locator('.fd-reader:visible #overnight-discharge-map');
+    await expect(card.locator('xpath=preceding-sibling::*[1]')).toContainText('Disposition and systems-based practice');
+    for (const [patient, choice, quote] of [['b', '2', 'haven’t assigned him a bed'], ['a', '0', 'tonight works']]) {
+      await card.locator('[data-plan="' + patient + '"]').click();
+      await expect(card.locator('[data-node="callback"]')).toBeDisabled();
+      await card.locator('[data-node="patient"]').click();
+      await card.locator('[data-node="callback"]').click();
+      await expect(card.locator('#dm-callback-quote')).toContainText(quote);
+      await card.locator('[data-choice="' + choice + '"]').click();
+      await expect(card.locator('#dm-feedback')).toHaveAttribute('data-fit', 'true');
+    }
+    await expect(card.locator('#dm-compare')).toBeVisible();
+    await card.locator('[data-choice="1"]').click();
+    await expect(card.locator('#dm-compare')).toBeHidden();
+    await card.locator('#dm-reset').click();
+    await expect(card.locator('#dm-progress')).toHaveText('0 of 2 handoffs matched');
+  });
+
   test('Ms. Lang’s culture stays paired with each interview and both handoffs unlock the comparison', async ({ page }) => {
     await page.goto('/?page=medical_workup.md&guideSection=baseline-workup-of-the-new-admission&guideFind=The+urine+culture+is+positive');
     const card = page.locator('.fd-reader:visible [data-lang-culture]');
@@ -4204,6 +4816,8 @@ test.describe('Interactive readings', () => {
     await expect(card.locator('xpath=preceding-sibling::*[1]')).toHaveAttribute('id', 'consult-callback');
     await expect(card.locator('xpath=following-sibling::*[1]')).toContainText('Better consult question');
     const update = card.locator('#gc-update');
+    const recording = card.locator('#gc-recording audio');
+    await expect(recording).toHaveCount(0);
     const field = key => card.locator('#gc-' + key);
     const choose = (group, value) => card.locator('[data-' + group + '="' + value + '"]').press('Enter');
     for (const version of ['a', 'b']) {
@@ -4213,9 +4827,12 @@ test.describe('Interactive readings', () => {
         await expect(update).toBeHidden();
         if (opening !== 'presence') {
           await expect(field('meaning')).toBeHidden();
+          await expect(recording).toHaveCount(0);
           await field('repair').press('Enter');
         }
+        await expect(recording).toHaveAttribute('src', 'audio/grief-consult/GC-01.mp3');
         await field('meaning').press('Enter');
+        await expect(recording).toHaveAttribute('src', 'audio/grief-consult/' + (version === 'a' ? 'GC-02.mp3' : 'GC-03.mp3'));
         const handoff = version === 'a' ? 'call' : 'urgent';
         await choose('line', handoff);
         await expect(update).toBeHidden();
@@ -4226,6 +4843,7 @@ test.describe('Interactive readings', () => {
           await expect(update).not.toContainText('denied');
         }
         await choose('ask', 'safety');
+        await expect(recording).toHaveCount(0);
         await expect(update).toBeHidden();
         await choose('line', handoff);
         await expect(update).toContainText(version === 'a' ? 'denied current suicidal thoughts' : 'thinking about suicide now and feels unsafe alone');
@@ -4234,6 +4852,7 @@ test.describe('Interactive readings', () => {
       }
     }
     await field('reset').press('Enter');
+    await expect(recording).toHaveCount(0);
     await expect(card.locator('[data-view="words"]')).toBeDisabled();
     await expect(field('handoffs')).toBeHidden();
     await expect(page.locator('.fd-reader:visible #cc-count')).toHaveText('0 of 3 heard');
@@ -4328,6 +4947,98 @@ test.describe('Interactive readings', () => {
   async function toggleWithKeyboard(details) {
     await details.locator(':scope > summary').press('Enter');
   }
+
+  test('Auden builds a source-limited timeline and resident handoff for both histories', async ({ page }) => {
+    const card = await openActivity(page, 't_sexual.md', 'robin-timeline-case', 'Sexual dysfunctions');
+    const part = id => card.locator('#robin-' + id);
+    const ask = key => part('ask-' + key).press('Enter');
+    const choose = async (form, value) => {
+      await part(form).locator('input[value="' + value + '"]').check();
+      await part(form).getByRole('button').press('Enter');
+    };
+    const histories = [
+      {
+        reading: 'before',
+        baseline: /already low/i, timing: /no further change/i,
+        reportedBaseline: /low before treatment/i, reportedTiming: /no further change in interest/i,
+        decision: /preceded sertraline/i, uncertainty: /sustaining the low interest/i,
+        moodTimeline: /interest in music/i, moodReport: /less music/i,
+        priorityTimeline: /closeness/i, priorityReport: /feeling close to their partner/i,
+      },
+      {
+        reading: 'after',
+        baseline: /could still reach orgasm/i, timing: /arousal preserved/i,
+        reportedBaseline: /just before treatment/i, reportedTiming: /about a week later/i,
+        decision: /difficulty reaching orgasm followed sertraline/i, uncertainty: /could also contribute/i,
+        moodTimeline: /answering friends/i, moodReport: /return to social contact/i,
+        priorityTimeline: /preserve gains/i, priorityReport: /preserve recent gains/i,
+      },
+    ];
+
+    for (const h of histories) {
+      await expect(part('begin')).toBeVisible();
+      await expect(part('count')).toHaveText('0 of 4 asked');
+      await expect(part('assessment')).toBeHidden();
+      await expect(part('results')).toBeHidden();
+      await expect(part('handoff')).toBeHidden();
+      await expect(part('track')).not.toContainText(/sertraline|interest in music|orgasm|closeness|preserve gains/i);
+      await part('begin').press('Enter');
+      await ask('baseline');
+      await expect(part('track')).toContainText(h.baseline);
+      await expect(part('assessment')).toBeHidden();
+      await ask('timing');
+      await expect(part('track')).toContainText(h.timing);
+      await expect(part('count')).toHaveText('2 of 4 asked');
+      await expect(part('track')).not.toContainText(h.moodTimeline);
+      await expect(part('track')).not.toContainText(h.priorityTimeline);
+      await choose('assessment', 'unknown');
+      await expect(part('results')).toBeHidden();
+      await expect(part('reading-feedback')).toContainText(/baseline and timing/i);
+      await choose('assessment', h.reading === 'before' ? 'after' : 'before');
+      await expect(part('results')).toBeHidden();
+      await choose('assessment', h.reading);
+      const resident = part('resident');
+      await expect(resident.locator('summary')).toContainText(/resident handoff/i);
+      await expect(part('plan')).toBeHidden();
+      await toggleWithKeyboard(resident);
+      await choose('plan', 'goals');
+      const handoff = part('handoff');
+      await expect(handoff).toBeVisible();
+      await expect(handoff).toContainText(h.reportedBaseline);
+      await expect(handoff).toContainText(h.reportedTiming);
+      await expect(handoff).toContainText(h.decision);
+      await expect(handoff).toContainText(h.uncertainty);
+      await expect(handoff).toContainText(/mood still needs clarification/i);
+      await expect(handoff).toContainText(/what outcome matters most/i);
+      await expect(handoff).not.toContainText(h.moodReport);
+      await expect(handoff).not.toContainText(h.priorityReport);
+      await expect(handoff).toContainText(/meet privately/i);
+
+      await ask('mood');
+      await expect(part('track')).toContainText(h.moodTimeline);
+      await expect(handoff).toContainText(h.moodReport);
+      await expect(handoff).not.toContainText(/mood still needs clarification/i);
+      await expect(handoff).not.toContainText(h.priorityReport);
+      await expect(handoff).toContainText(/what outcome matters most/i);
+      await ask('priority');
+      await expect(part('count')).toHaveText('4 of 4 asked');
+      await expect(part('track')).toContainText(h.priorityTimeline);
+      await expect(handoff).toContainText(h.priorityReport);
+      await expect(handoff).not.toContainText(/what outcome matters most/i);
+      await expect(handoff).toContainText(h.uncertainty);
+
+      await part('plan').locator('input[value="contributors"]').check();
+      await expect(handoff).toBeHidden();
+      await part('plan').getByRole('button').press('Enter');
+      await expect(handoff).toContainText(/review other medicines/i);
+      await expect(handoff).not.toContainText(/meet privately/i);
+      await expect(handoff).toContainText(h.moodReport);
+      await expect(handoff).toContainText(h.priorityReport);
+      await part('replay').press('Enter');
+      await expect(part('assessment').locator('input:checked')).toHaveCount(0);
+      await expect(part('plan').locator('input:checked')).toHaveCount(0);
+    }
+  });
 
   test('withdrawal timeline ties the differential to changes in usual intake', async ({ page }) => {
     const card = await openActivity(page, 't_sud.md', 'aw-timeline', 'Initial workup');
@@ -5026,6 +5737,169 @@ test.describe('Interactive readings', () => {
     }
   });
 
+  test('breakfast drawer ties both patient accounts and all six rounds updates to the learner’s choices', async ({ page }) => {
+    await page.goto('/?page=t_anxiety.md&guideSection=initial-workup');
+    const workup = page.locator('.fd-article__body .fd-guide-section').filter({ has: page.locator(':scope > #guide-initial-workup') });
+    const card = workup.locator('[data-ocd-drawer]');
+    await expect(card).toBeVisible();
+    const at = id => card.locator('#ocd-' + id);
+    const radio = (slot, value) => card.locator(`input[name="ocd-${slot}"][value="${value}"]`);
+    const scene = at('drawer');
+    const compare = at('comparison');
+    const early = 'Breakfast is called. The patient puts a notebook in the drawer and heads for the hall.';
+    const late = 'For 45 minutes the nurse has seen them go back and forth between the drawer and the doorway. Their breakfast is untouched.';
+    const questions = {
+      meaning: '“Say we got halfway to breakfast. What would be going through your mind?”',
+      intake: '“What have you managed to eat and drink since yesterday?”',
+      support: '“What would help you get to breakfast this morning?”',
+    };
+    // Independent copy of the reviewed dialogue so a swapped answer, rationale or rounds update fails here.
+    const accounts = {
+      responsibility: {
+        title: "First reply",
+        before: "fear",
+        after: "relief",
+        quote: "“My sister’s number is on that page. What if it fell out and somebody picked it up? I open the book, see it’s still there and I can breathe. Then I get to the door and think, did I actually see it? Could you look with me?”",
+        beforeHint: "What does the patient imagine could happen to the page as they walk away?",
+        afterHint: "The patient says they can breathe when they see the page. What changes by the doorway?",
+        follow: {
+          meaning: [
+            "“I’d be trying to picture her number on that page. Then I’d start picking the memory apart. Was that today, or was it yesterday?”",
+            "Mentally replaying the check follows the patient into the hall. Ask about time spent on these quieter rituals, too.",
+            "The patient describes checking the page for brief relief, then mentally replaying the check on the way to breakfast."
+          ],
+          intake: [
+            "“Some soup at lunch yesterday. By the time I got out for dinner they’d cleared it. I’ve had a few sips of water this morning. I really do want to eat.”",
+            "Tell the nurse and supervising clinician about the limited intake now so they can assess hydration and help the patient access a meal.",
+            "The patient reports soup yesterday, a missed dinner and only a few sips of water this morning. I’ll update nursing and my supervisor now."
+          ],
+          support: [
+            "“If you check it for me, I’ll just ask you again. Could you walk with me instead? It’d help to talk about something else on the way.”",
+            "The patient anticipates what another check would lead to and asks for company. Share that preference so staff can offer consistent support.",
+            "The patient asked for company on the walk to breakfast and expects another check would bring another request. We can offer to walk together."
+          ]
+        }
+      },
+      incomplete: {
+        title: "Alternate reply",
+        before: "unfinished",
+        after: "tension",
+        quote: "“I know the book’s there. It’s like when you stop halfway through a word. I shut the drawer and it still feels half done. I open it again hoping that feeling will go. It hasn’t. I’m hungry and I’m still standing here.”",
+        beforeHint: "The patient knows where the book is. What do they say closing the drawer feels like?",
+        afterHint: "Listen to “It hasn’t.” What is the patient still waiting to feel before they go to breakfast?",
+        follow: {
+          meaning: [
+            "“I don’t think anything bad would happen. My hand would be itching to go back and close it properly. It’s hard to listen to anyone when it feels like that.”",
+            "The patient names a bodily urge and difficulty shifting attention. Use those words without supplying a feared event.",
+            "The patient describes a persistent unfinished feeling and a physical urge to repeat the action. They identify no feared consequence."
+          ],
+          intake: [
+            "“Dinner was yogurt and water. The nurse sat with me. This morning I haven’t had a drink yet. My tea’s in the dining room.”",
+            "Share what the patient actually ate and drank. Check intake with nursing and help them reach food and fluids this morning.",
+            "The patient reports yogurt and water at dinner with nursing support and no fluid yet this morning. I’ll check intake with nursing."
+          ],
+          support: [
+            "“Give me a minute. Then could you come back and say breakfast is still there? When everyone stands in the doorway waiting, I feel rushed.”",
+            "Ask when to return and check that breakfast will still be available. A brief agreed check-in gives the patient space and a route back to the meal.",
+            "The patient asked for a minute alone and a return visit. I’ll agree on a time and confirm with nursing that breakfast can be kept available."
+          ]
+        }
+      }
+    };
+
+    const breakfastImage = scene.locator('.ocd-early img');
+    const laterImage = scene.locator('.ocd-late img');
+    await scene.scrollIntoViewIfNeeded();
+    await expect(scene).toHaveAccessibleName('Show the 8:30 nursing observation');
+    await expect(breakfastImage).toBeVisible();
+    await expect.poll(() => breakfastImage.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(laterImage).toBeHidden();
+    await expect(at('scene-note')).toHaveText(early);
+    await expect(at('interview')).toBeHidden();
+    await scene.press('Enter');
+    await expect(breakfastImage).toBeHidden();
+    await expect(laterImage).toBeVisible();
+    await expect.poll(() => laterImage.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(at('scene-note')).toHaveText(late);
+    await expect(scene).toHaveAccessibleName('Return to the 7:45 breakfast call');
+    await scene.click();
+    await expect(at('scene-note')).toHaveText(early);
+    await scene.click();
+    await card.getByRole('button', { name: 'First reply', exact: true }).click();
+    for (const [key, account] of Object.entries(accounts)) {
+      await test.step(account.title, async () => {
+        const other = key === 'responsibility' ? accounts.incomplete : accounts.responsibility;
+        await expect(card.locator(`[data-story="${key}"]`)).toHaveAttribute('aria-pressed', 'true');
+        await expect(at('quote')).toHaveText(account.quote);
+        await expect(at('next')).toBeHidden();
+        await expect(compare).toBeHidden();
+
+        await at('check').click();
+        await expect(at('map-feedback')).toHaveText('Fill in both ends of the map before checking it.');
+        await radio('before', other.before).check();
+        await radio('after', other.after).check();
+        await at('check').click();
+        await expect(at('map-feedback')).toHaveText(account.beforeHint);
+        await expect(at('next')).toBeHidden();
+        await radio('before', account.before).check();
+        await at('check').click();
+        await expect(at('map-feedback')).toHaveText(account.afterHint);
+        await expect(at('next')).toBeHidden();
+        await radio('after', account.after).check();
+        await at('check').click();
+        await expect(at('map-feedback')).toHaveText('Your map matches this account. Choose what you would ask next.');
+        await expect(at('next')).toBeVisible();
+        await expect(at('exchange')).toBeHidden();
+        await expect(compare).toBeHidden();
+
+        for (const [question, [answer, reason, handoff]] of Object.entries(account.follow)) {
+          const choice = card.getByRole('button', { name: questions[question], exact: true });
+          await choice.click();
+          await expect(choice).toHaveAttribute('aria-pressed', 'true');
+          await expect(at('exchange')).toBeVisible();
+          await expect(at('answer')).toHaveText(answer);
+          await expect(at('reason')).toHaveText(reason);
+          await expect(at('handoff')).toBeVisible();
+          await expect(at('handoff')).toHaveText(handoff);
+          if (key === 'responsibility') await expect(compare).toBeHidden();
+        }
+      });
+      if (key === 'responsibility') {
+        await card.getByRole('button', { name: questions.intake, exact: true }).click();
+        await at('other').click();
+      }
+    }
+
+    await compare.locator('summary').click();
+    await expect(at('echo-responsibility')).toHaveText('When you asked about food and fluids, the patient said ' + accounts.responsibility.follow.intake[0]);
+    await expect(at('echo-incomplete')).toHaveText('When you asked about help getting to breakfast, the patient said ' + accounts.incomplete.follow.support[0]);
+    await at('other').click();
+    await expect(at('handoff')).toHaveText(accounts.responsibility.follow.intake[2]);
+    await radio('before', 'unfinished').check();
+    await expect(compare).toBeHidden();
+    await expect(compare).toHaveJSProperty('open', false);
+    await expect(at('next')).toBeHidden();
+    await expect(at('handoff')).toBeEmpty();
+    await card.getByRole('button', { name: 'Alternate reply', exact: true }).click();
+    await expect(at('handoff')).toBeVisible();
+    await expect(at('handoff')).toHaveText(accounts.incomplete.follow.support[2]);
+    await expect(compare).toBeHidden();
+    await at('reset').click();
+    await expect(scene).toBeFocused();
+    await expect(at('scene-note')).toHaveText(early);
+    await expect(at('interview')).toBeHidden();
+    await expect(at('work')).toBeHidden();
+    await expect(at('handoff')).toBeEmpty();
+    await expect(compare).toBeHidden();
+    await expect(card.locator('[aria-pressed="true"], input:checked')).toHaveCount(0);
+    await scene.click();
+    for (const key of Object.keys(accounts)) {
+      await card.locator(`[data-story="${key}"]`).click();
+      await expect(card.locator('input:checked')).toHaveCount(0);
+      await expect(at('next')).toBeHidden();
+    }
+  });
+
   test('Which came first? ties the timeline, interpretation and rounds note to Alex’s selected history', async ({ page }) => {
     await page.goto('/?page=ddx.md&guideSection=4-manic-elevated-irritable');
     const heading = page.locator('.fd-article__body #guide-4-manic-elevated-irritable');
@@ -5464,7 +6338,7 @@ test.describe('Clinical field guide', () => {
     await page.route('**/governance.json', route => route.fulfill({ json: ledger }));
     await seedApp(page, testInfo, { state: { tab: 'library' } });
     await page.goto(`${GUIDE_URL}&guideFind=behavioral%20activation`);
-    const warning = page.locator(':is(.fd-article, .fd-article__head, .fd-article__body) > .governance-notice.pending-high');
+    const warning = page.locator(':is(.fd-article, .fd-guide-header, .fd-article__head, .fd-article__body) > .governance-notice.pending-high');
     await expect(page.locator('.fd-reader--guide')).toBeVisible();
     await expect(warning).toHaveCount(1);
     await expect(warning).toContainText('Pending faculty review');
@@ -5558,7 +6432,7 @@ test.describe('Clinical field guide', () => {
     await page.goto(`/?page=${ref}`);
 
     const header = page.locator('.fd-guide-header');
-    const bedside = header.locator('.fd-article__h1 + .fd-bedside-case');
+    const bedside = header.locator('.fd-article__h1 ~ .fd-bedside-case');
     await expect(header.locator('.governance-notice.pending-high ~ .fd-article__h1')).toBeVisible();
     await expect(bedside.locator('figcaption')).toContainText('What’s behind the pacing?');
     await expect(bedside.locator('img')).toBeVisible();
@@ -6069,7 +6943,7 @@ test.describe('Clinical field guide', () => {
     const warning = page.locator('.fd-reader .governance-notice.pending-high');
     await expect(warning).toHaveCount(1);
     await expect(warning).toBeVisible();
-    const bedside = header.locator('.governance-notice.pending-high ~ .fd-article__h1 + .fd-bedside-case');
+    const bedside = header.locator('.governance-notice.pending-high ~ .fd-article__h1 ~ .fd-bedside-case');
     await expect(bedside.locator('figcaption')).toContainText('Both slept three hours.');
     const art = bedside.locator('img');
     await expect(art).toHaveAttribute('src', 'illustrations/mood-breakfast.webp');
@@ -6496,6 +7370,93 @@ test.describe('Clinical field guide', () => {
     await expect(sample).toBeEmpty();
   });
 
+  test('bedside reading · Mr. Duarte’s handoff uses the postural readings and the chosen account', async ({ page }, info) => {
+    await page.setViewportSize(PHONE);
+    await seedApp(page, info);
+    await page.goto('/?page=t_geri.md&guideSection=acute-inpatient-management');
+    const body = page.locator('.fd-reader:visible .fd-article[data-ref="t_geri.md"] .fd-article__body');
+    const card = body.locator('#duarte-posture');
+    await expect(card).toHaveCount(1);
+    await expect(card).toBeVisible();
+    const heading = card.locator('xpath=preceding::*[self::h2 or self::h3 or self::p[*[1][self::strong]]][1]');
+    await expect(heading).toContainText(/^Acute inpatient management/i);
+    await expect(card.locator('textarea, input:not([type]), input[type="text"], [contenteditable="true"], [data-compare]')).toHaveCount(0);
+
+    const moment = card.locator('#dp-moment');
+    const follow = card.locator('#dp-follow');
+    const handoffs = card.locator('#dp-handoffs');
+    const feedback = card.locator('#dp-feedback');
+    const debrief = card.locator('details#dp-debrief');
+    for (const id of ['dp-moment', 'dp-follow', 'dp-answer', 'dp-handoffs', 'dp-feedback', 'dp-debrief']) {
+      await expect(body.locator('#' + id)).toHaveCount(1);
+    }
+    await expect(moment).toContainText('138/74');
+    await expect(follow).toBeHidden();
+    await card.locator('[data-posture="standing"]').click();
+    await expect(moment).toContainText('108/62');
+    await expect(moment).toContainText(/3.minute standing reading was not taken/i);
+    await card.locator('[data-posture="standing"]').click();
+    await expect(follow).toBeHidden();
+    await card.locator('[data-posture="sitting"]').click();
+    await expect(moment).not.toContainText(/\b\d{2,3}\s*\/\s*\d{2,3}\b/);
+    await expect(follow).toBeVisible();
+    await expect(handoffs).toBeHidden();
+
+    const facts = { symptom: /vision went gray/i, witness: /caught his elbow/i, medication: /quetiapine/i };
+    const answers = { symptom: /went gray/i, witness: /caught his elbow/i, medication: /quetiapine/i };
+    const positions = new Set();
+    for (const [key, fact] of Object.entries(facts)) {
+      await follow.locator(`[data-question="${key}"]`).click();
+      await expect(card.locator('#dp-answer')).toBeVisible();
+      await expect(card.locator('#dp-answer')).toContainText(answers[key]);
+      const options = handoffs.locator(`[data-set="${key}"] button[data-handoff]`);
+      await expect(handoffs.locator('button[data-handoff]:visible')).toHaveCount(3);
+      await expect(options).toHaveCount(3);
+      await expect(options.first()).toBeVisible();
+      await expect(handoffs.locator('[aria-checked="true"], [aria-pressed="true"]')).toHaveCount(0);
+      await expect(feedback).toBeHidden();
+      await expect(debrief).toBeHidden();
+      const explanations = new Set();
+      for (const error of ['attribution', 'inference']) {
+        const choice = options.and(card.locator(`[data-handoff="${error}"]`));
+        await choice.click();
+        await expect(choice).toHaveAttribute('aria-pressed', 'true');
+        await expect(feedback).toBeVisible();
+        await expect(feedback).toContainText(/\S/);
+        explanations.add(await feedback.innerText());
+        await expect(debrief).toBeHidden();
+      }
+      const supported = options.and(card.locator('[data-handoff="supported"]'));
+      const order = await options.evaluateAll(buttons => buttons.map(button => button.dataset.handoff));
+      positions.add(order.indexOf('supported'));
+      await expect(supported).toContainText('138/74');
+      await expect(supported).toContainText('108/62');
+      await expect(supported).toContainText(fact);
+      for (const [other, otherFact] of Object.entries(facts)) {
+        if (other !== key) await expect(supported).not.toContainText(otherFact);
+      }
+      await supported.press('Enter');
+      await expect(supported).toHaveAttribute('aria-pressed', 'true');
+      await expect(feedback).toBeVisible();
+      explanations.add(await feedback.innerText());
+      expect(explanations.size).toBe(3);
+      await expect(debrief).toBeVisible();
+      await debrief.locator('summary').click();
+      await expect(debrief.getByText(/symptomatic orthostatic hypotension/i).first()).toBeVisible();
+      await expect(debrief.locator('a[href*="cdc.gov"]')).toBeVisible();
+      await expect(debrief.locator('a[href*="dailymed.nlm.nih.gov"]')).toBeVisible({ visible: key === 'medication' });
+    }
+    expect(positions.size).toBeGreaterThan(1);
+    await card.locator('[data-reset]').click();
+    await expect(moment).toContainText('138/74');
+    await expect(follow).toBeHidden();
+    await expect(feedback).toBeHidden();
+    await expect(debrief).toBeHidden();
+    await card.locator('[data-posture="sitting"]').click();
+    await expect(follow).toBeHidden();
+    await expectHealthy(page);
+  });
+
   test('bedside reading · Rae’s return visit and handoff follow the morning question and afternoon update', async ({ page }, info) => {
     const ref = 't_somatic.md';
     await page.setViewportSize(PHONE);
@@ -6577,6 +7538,88 @@ test.describe('Clinical field guide', () => {
     }
     await call.click();
     await expectUnbooked();
+    await expectHealthy(page);
+  });
+
+  test('bedside reading · Imani’s grounding handoff follows the reply the learner heard', async ({ page }, info) => {
+    await page.setViewportSize(PHONE);
+    await seedApp(page, info);
+    await page.goto('/?page=t_dissociative.md&guideSection=acute-inpatient-management');
+    const management = page.locator('.fd-guide-section').filter({ has: page.locator('#guide-acute-inpatient-management') });
+    const student = page.locator('.fd-guide-section').filter({ has: page.locator('#guide-what-the-student-does') });
+    const bedside = management.locator('#imani-grounding');
+    const handoff = student.locator('#imani-handoff');
+    const listen = bedside.locator('[data-listen]');
+    const reply = bedside.locator('[data-after]');
+    const follow = bedside.locator('[data-follow]');
+    const next = bedside.locator('[data-next]');
+    const sample = handoff.locator('[data-sample]');
+    const feedback = handoff.locator('[data-feedback]');
+    const expectUnheard = async () => {
+      await expect(reply).toBeHidden();
+      await expect(follow).toBeHidden();
+      await expect(next).toBeHidden();
+      await expect(handoff.locator('[data-report]:visible')).toHaveCount(0);
+      await expect(handoff.locator('[data-report][aria-pressed="true"]')).toHaveCount(0);
+      await expect(feedback).toBeEmpty();
+      await expect(sample).toBeHidden();
+      await expect(sample).toBeEmpty();
+    };
+    await expect(bedside.getByRole('heading', { name: 'What helps you feel here?' })).toBeVisible();
+    await expect(handoff).toHaveCount(1);
+    await expect(listen).toBeHidden();
+    await expectUnheard();
+
+    const cases = [
+      {
+        preference: 'book', reply: 'The room feels a little closer. Still a bit far away, though.',
+        follow: 'keep looking or take a break', sample: 'the room felt a little closer, though it still felt distant',
+      },
+      {
+        preference: 'floor', reply: 'The room still feels far away. Can we stop?',
+        follow: 'You stop the exercise as soon as Imani asks.', sample: 'asked to stop. We stopped.',
+      },
+      {
+        preference: 'quiet', reply: 'I’d like a quiet minute before we talk again.',
+        follow: 'You sit quietly with Imani and the nurse.', sample: 'Imani hasn’t said whether the feeling changed.',
+      },
+    ];
+    for (const current of cases) {
+      const choice = bedside.locator(`[data-preference="${current.preference}"]`);
+      await choice.press('Enter');
+      await expect(choice).toHaveAttribute('aria-pressed', 'true');
+      await expect(listen).toHaveAttribute('aria-expanded', 'false');
+      await expectUnheard();
+      await listen.press('Enter');
+      await expect(reply).toBeVisible();
+      await expect(reply).toContainText(current.reply);
+      await expect(follow).toBeVisible();
+      await expect(follow).toContainText(current.follow);
+      await next.press('Enter');
+      await expect(handoff.locator('[data-report]:focus')).toHaveCount(1);
+      await expect(sample).toBeHidden();
+      const matching = handoff.locator(`[data-report="${current.preference}"]`);
+      const others = cases.filter(other => other !== current);
+      await matching.press('Enter');
+      await expect(sample).toBeVisible();
+      await expect(sample).toContainText(current.sample);
+      for (const other of others) await expect(sample).not.toContainText(other.sample);
+      for (const other of others) {
+        await handoff.locator(`[data-report="${other.preference}"]`).click();
+        await expect(feedback).toContainText('What did Imani actually tell you?');
+        await expect(sample).toBeHidden();
+        await expect(sample).toBeEmpty();
+      }
+      await matching.click();
+      await expect(sample).toBeVisible();
+      await handoff.locator('[data-back]').press('Enter');
+      await expect(choice).toBeFocused();
+    }
+    await listen.press('Enter');
+    await expectUnheard();
+    await listen.press('Enter');
+    await expect(handoff.locator('[data-report]:visible')).toHaveCount(3);
+    await expect(sample).toBeEmpty();
     await expectHealthy(page);
   });
 
@@ -7409,9 +8452,13 @@ test('Nov 23 case keeps rendered learner guidance aligned and faculty notes priv
     await page.goto(`/?page=${slug}`);
     await expect(page.locator('.fd-article__h1')).toBeVisible();
     const body = page.locator('.fd-article__body');
+    // The Ward practice panel sits beneath the title, outside the article body, since #1293.
+    const panel = page.locator('.practice-panel');
+    const privateNotes = /facilitator notes|not for learner distribution|assess trauma first|men carry this pattern as often as women|is not bipolar disorder/i;
     await expect(body).toContainText('no statistically significant sex difference');
-    await expect(body).toContainText('what evidence would change your working formulation');
-    await expect(body).not.toContainText(/facilitator notes|not for learner distribution|assess trauma first|men carry this pattern as often as women|is not bipolar disorder/i);
+    await expect(panel).toContainText('what evidence would change your working formulation');
+    await expect(body).not.toContainText(privateNotes);
+    await expect(panel).not.toContainText(privateNotes);
     if (resident) {
       await expect(body).toContainText('Decreased need for sleep can support hypomania but is not required.');
     }
@@ -10598,6 +11645,41 @@ test('Library view switch fits at 320px with wider fallback font metrics', async
   await expectHealthy(page);
 });
 
+// Both guide formats use the page title as the entry point for practice.
+for (const [ref, section] of [['t_anxiety.md', 'initial-workup'], ['orientation.md', 'daily-rhythm']]) {
+  test(`practice panel precedes guide navigation and bedside teaching on ${ref}`, async ({ page }, testInfo) => {
+    await page.setViewportSize(PHONE);
+    await seedApp(page, testInfo);
+    await pinGovernance(page, ref, { status: 'reviewed', riskLevel: 'low' });
+    await page.goto(`/?page=${ref}`);
+
+    const reader = page.locator('.fd-reader--guide');
+    const header = reader.locator('.fd-guide-header');
+    const panel = header.locator('.fd-article__h1 ~ details.practice-panel');
+    const summary = panel.locator(':scope > summary');
+    await expect(reader.locator('details.practice-panel')).toHaveCount(1);
+    await expect(summary).toHaveAccessibleName(/^On the Unit Practice and Tools\b/);
+    await expect(summary).toBeInViewport();
+    await expect(panel).toHaveJSProperty('open', false);
+    const contents = reader.locator('.fd-guide-contents');
+    const summaryBox = await summary.boundingBox();
+    expect(summaryBox.y + summaryBox.height).toBeLessThanOrEqual((await contents.boundingBox()).y + 1);
+    if (ref === 't_anxiety.md') {
+      await expect(header.locator('details.practice-panel ~ .fd-bedside-case')).toBeVisible();
+    }
+
+    await summary.press('Enter');
+    await expect(panel.locator('.practice-body')).toBeVisible();
+    await summary.press('Space');
+    await expect(panel.locator('.practice-body')).toBeHidden();
+    await contents.locator('summary').click();
+    await contents.locator(`[data-guide-section="guide-${section}"]`).click();
+    await expect(reader.locator(`#guide-${section}`)).toBeFocused();
+    await expect(page).toHaveURL(new RegExp(`guideSection=${section}(?:&|$)`));
+    await expectHealthy(page);
+  });
+}
+
 // The Ward accessory is a native disclosure; a new page mount never carries its expanded
 // presentation. Saved study records and the article's own disclosures are independent.
 for (const width of [320, 390, 1280]) {
@@ -10613,7 +11695,7 @@ for (const width of [320, 390, 1280]) {
       await page.route(`**/content/${ref}`, route => route.fulfill({ contentType: 'text/markdown',
         body: '# Synthetic study notes\n\n<details id="unrelated-study" open><summary>Article study notes</summary><p>Synthetic notes remain available.</p></details>\n\n### Study section\n\nNeutral study text.' }));
     }
-    const ward = page.locator('.fd-article__body > details.practice-panel');
+    const ward = page.locator('.fd-reader details.practice-panel');
     const summary = ward.locator(':scope > summary');
     async function ready(ref) {
       await expect(page.locator('.fd-article')).toHaveAttribute('data-ref', ref);
@@ -10621,7 +11703,12 @@ for (const width of [320, 390, 1280]) {
       await expect(ward).not.toHaveAttribute('open', '');
       expect(await ward.evaluate(el => el.open)).toBe(false);
       await expect(summary).toHaveAccessibleName(/^On the Unit Practice and Tools\b/);
-      await expect(page.locator('#unrelated-study')).toHaveAttribute('open', '');
+      const authored = page.locator('#unrelated-study');
+      const title = page.locator('.fd-article__h1');
+      const summaryBox = await summary.boundingBox();
+      expect(summaryBox.y).toBeGreaterThanOrEqual((await title.boundingBox()).y);
+      expect(summaryBox.y + summaryBox.height).toBeLessThanOrEqual((await authored.boundingBox()).y + 1);
+      await expect(authored).toHaveAttribute('open', '');
       await expect(page.locator('#unrelated-study p')).toBeVisible();
     }
     await page.goto('/?page=t_mood.md');
