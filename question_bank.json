@@ -821,7 +821,7 @@
     },
     {
       "id": "qb_saf_002",
-      "status": "draft",
+      "status": "attested",
       "type": "relational",
       "subtype": "what-would-you-say",
       "category": "safety",
@@ -1897,7 +1897,7 @@
     },
     {
       "id": "qb_cog_012",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "neurocog",
       "competency": [
@@ -2129,7 +2129,7 @@
     },
     {
       "id": "qb_cog_016",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "neurocog",
       "competency": [
@@ -2499,7 +2499,7 @@
     },
     {
       "id": "qb_saf_009",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "safety",
       "competency": [
@@ -2606,7 +2606,7 @@
     },
     {
       "id": "qb_saf_011",
-      "status": "draft",
+      "status": "attested",
       "type": "relational",
       "subtype": "what-would-you-say",
       "category": "safety",
@@ -2660,7 +2660,7 @@
     },
     {
       "id": "qb_saf_012",
-      "status": "draft",
+      "status": "attested",
       "type": "two-tier",
       "category": "safety",
       "competency": [
@@ -3237,7 +3237,7 @@
     },
     {
       "id": "qb_sud_012",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "substance",
       "competency": [
@@ -3290,7 +3290,7 @@
     },
     {
       "id": "qb_sud_013",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "substance",
       "competency": [
@@ -3655,7 +3655,7 @@
     },
     {
       "id": "qb_pha_007",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "pharm",
       "competency": [
@@ -4156,7 +4156,7 @@
     },
     {
       "id": "qb_pha_016",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "pharm",
       "competency": [
@@ -4707,7 +4707,7 @@
     },
     {
       "id": "qb_mood_012",
-      "status": "draft",
+      "status": "attested",
       "type": "two-tier",
       "category": "mood",
       "competency": [
@@ -4888,7 +4888,7 @@
     },
     {
       "id": "qb_mood_015",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "mood",
       "competency": [
@@ -5070,7 +5070,7 @@
     },
     {
       "id": "qb_psy_004",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "psychosis",
       "competency": [
@@ -5747,7 +5747,7 @@
     },
     {
       "id": "qb_anx_004",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "anxiety",
       "competency": [
@@ -5799,7 +5799,7 @@
     },
     {
       "id": "qb_anx_005",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "anxiety",
       "competency": [
@@ -6086,7 +6086,7 @@
     },
     {
       "id": "qb_anx_010",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "anxiety",
       "competency": [
@@ -6793,7 +6793,7 @@
     },
     {
       "id": "qb_cdev_001",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "childdev",
       "competency": [
@@ -6899,7 +6899,7 @@
     },
     {
       "id": "qb_cdev_003",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "childdev",
       "competency": [
@@ -7719,7 +7719,7 @@
     },
     {
       "id": "qb_otherdx_003",
-      "status": "draft",
+      "status": "attested",
       "type": "two-tier",
       "category": "otherdx",
       "competency": [
@@ -7796,7 +7796,7 @@
     },
     {
       "id": "qb_otherdx_004",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "otherdx",
       "competency": [
@@ -7998,7 +7998,7 @@
     },
     {
       "id": "qb_otherdx_007",
-      "status": "draft",
+      "status": "attested",
       "type": "two-tier",
       "category": "otherdx",
       "competency": [
@@ -8125,7 +8125,7 @@
     },
     {
       "id": "qb_otherdx_009",
-      "status": "draft",
+      "status": "attested",
       "type": "two-tier",
       "category": "otherdx",
       "competency": [

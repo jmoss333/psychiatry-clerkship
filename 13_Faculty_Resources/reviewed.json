@@ -546,10 +546,10 @@
       "kind": "clinical",
       "level": "high"
     },
-    "at": "2026-11-17",
+    "at": "2026-12-10",
     "by": "Joshua Moss, MD",
-    "contentHash": "b3c290c6758c5a5b5cff66f22a93435ed9099b29",
-    "clinicalHash": "6c9f37bc1594b579fce4f748c9adcf0dde83fa1d"
+    "contentHash": "467ec3dedf69bacf3686495e5ce749f39495dba2",
+    "clinicalHash": "c38e7779449b01c3906c91da25f510d02700d074"
   },
   "t_sud.md": {
     "status": "reviewed",
@@ -580,10 +580,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-09-26",
+    "at": "2026-12-10",
     "by": "Joshua Moss, MD",
-    "contentHash": "c646ad6482798650181b31b258e4e83c62be8838",
-    "clinicalHash": "b75361f49daa0ddd456e00e64166d67ada7b58b3"
+    "contentHash": "feecbb74ef13bbe0952e0100de8e6a28a3a6a1a3",
+    "clinicalHash": "224fe48f10f84df8bb603a187f0a9a44576b7803"
   },
   "t_perinatal.md": {
     "status": "reviewed",
@@ -624,10 +624,10 @@
       "kind": "clinical",
       "level": "high"
     },
-    "at": "2026-12-09",
+    "at": "2026-12-10",
     "by": "Joshua Moss, MD",
-    "contentHash": "5bb546b0137ee1f0e76b4042cfdd83fcf3172d64",
-    "clinicalHash": "8c17252659c0fadb9f6954164447fc94757c1e8b"
+    "contentHash": "3af2bec21727d18189a55316bc5f991a53d95b82",
+    "clinicalHash": "9bebe157c87d6ebeb0ad5da320b41fe8b441ae3a"
   },
   "catatonia.md": {
     "status": "reviewed",
@@ -668,10 +668,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-09-21",
+    "at": "2026-12-10",
     "by": "Joshua Moss, MD",
-    "contentHash": "69ff721e79b5f06d1ef6f7c8014c8291ee475e1c",
-    "clinicalHash": "f9ab770f96d2668b921e188a993d41c97aee7388"
+    "contentHash": "1ba729218e2759ee8c92bbe11129b311b27726a5",
+    "clinicalHash": "a218119180df08294e2ebb5b43fc649394b63383"
   },
   "t_impulse.md": {
     "status": "reviewed",
@@ -701,10 +701,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-09-26",
+    "at": "2026-12-10",
     "by": "Joshua Moss, MD",
-    "contentHash": "f4ca70809bc938c23e49b5293785e6f699acc378",
-    "clinicalHash": "130637b7063bbec46e9b8e27d56fd2a6a3ba68de"
+    "contentHash": "21c3534e725aa13eba2c6378b18231305f059a6f",
+    "clinicalHash": "7820170dd05f4202ad89d4c078462f371d01d376"
   },
   "t_sleep.md": {
     "status": "reviewed",
@@ -734,10 +734,10 @@
       "kind": "legal",
       "level": "high"
     },
-    "at": "2026-11-30",
+    "at": "2026-12-10",
     "by": "Joshua Moss, MD",
-    "contentHash": "21b94428d8acd45aa7e1ff296c401ca41a5d964a",
-    "clinicalHash": "6af7a289e927883c06831bd0e8497e4d742430e3"
+    "contentHash": "afae7934373ad40d23dcfc3679204c52f949579f",
+    "clinicalHash": "79751697992c965e17f2a8dae0d3f9c418fc7649"
   },
   "cultural_psychiatry.md": {
     "status": "reviewed",
@@ -822,10 +822,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-11-30",
+    "at": "2026-12-10",
     "by": "Joshua Moss, MD",
-    "contentHash": "14fe67b537cb5d2c4a0c9c1d7b063ab3f7471e67",
-    "clinicalHash": "14201e0b187f844f901254a5c60ed0c5a1678d6f"
+    "contentHash": "36617bef1b76aa4db373a8dd8d96ec9dae12657d",
+    "clinicalHash": "77b9349b8f2d7b116179afa63054571849398290"
   },
   "psychopharm_primer.md": {
     "status": "reviewed",
@@ -866,10 +866,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-11-30",
+    "at": "2026-12-10",
     "by": "Joshua Moss, MD",
-    "contentHash": "a6196532c8c693425e6100ba3e4c630093ea58e4",
-    "clinicalHash": "cc4b8ef3e89407169ffea3964a53fbe4f80db90d"
+    "contentHash": "6654d7114a8a56d73608ebeaeca430d05e7e1554",
+    "clinicalHash": "457cdbdfcf0c284c0a45303ca6cf43a59b11ca14"
   },
   "exp_tx.md": {
     "status": "reviewed",
@@ -899,10 +899,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-12-09",
+    "at": "2026-12-10",
     "by": "Joshua Moss, MD",
-    "contentHash": "e9d3f7957009833ead4d6ac50150ecda469bf9e2",
-    "clinicalHash": "2755cc725ae55f9d3abe7526a959f6937d70ad4f"
+    "contentHash": "afa85f622befeed87b376065b633af9bffad066e",
+    "clinicalHash": "a0db4f79d126c47266361bdbc672ff3d48bfd200"
   },
   "family_playbook.md": {
     "status": "reviewed",
@@ -910,10 +910,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-12-09",
+    "at": "2026-12-10",
     "by": "Joshua Moss, MD",
-    "contentHash": "d7b591228fa18b30e2917ac7ccb0d813107ff156",
-    "clinicalHash": "6e5af3f57168a095abef8cd10cd88be9c384a968"
+    "contentHash": "9f2bd232e65d5a70441ccbc11d01a61378572b06",
+    "clinicalHash": "e43396fbd04151f1bb3135d47d294002d478cd69"
   },
   "brief_psychotherapy.md": {
     "status": "reviewed",
@@ -1130,10 +1130,10 @@
       "kind": "clinical",
       "level": "high"
     },
-    "at": "2026-11-14",
+    "at": "2026-12-10",
     "by": "Joshua Moss, MD",
-    "contentHash": "b6108d58fdced49b272d635beb58c3263645598a",
-    "clinicalHash": "b361b8f68ad0350a729b5272e1eb04841e9e3e6a"
+    "contentHash": "5e675974fe025e7dacf6111e3dd0557305aa7f26",
+    "clinicalHash": "c916eb50c2a9d7fc0252ac38ae316222f41ae56a"
   },
   "cl_reference.md": {
     "status": "reviewed",
@@ -1152,10 +1152,10 @@
       "kind": "legal",
       "level": "high"
     },
-    "at": "2026-09-26",
+    "at": "2026-12-10",
     "by": "Joshua Moss, MD",
-    "contentHash": "aa93dc1f9cc19b1fe8f152f6ce9a8d342c9c0ae7",
-    "clinicalHash": "afa9e4f6dc56484d2bb3779607bd25dda599b4df"
+    "contentHash": "54489adb0add22decf0b2c5a05111e727bd3d207",
+    "clinicalHash": "020971baaca8ea1089dae1a25a86a4a6cdc6576c"
   },
   "supervision_teaching.md": {
     "status": "reviewed",
@@ -1311,10 +1311,10 @@
       "kind": "clinical",
       "level": "high"
     },
-    "at": "2026-11-30",
+    "at": "2026-12-10",
     "by": "Joshua Moss, MD",
-    "contentHash": "12128b94ce8b100403f468b2f88b3d509248b4a3",
-    "clinicalHash": "169ce9d861d6fe98e519fa215b32bdeb8c15ed4f"
+    "contentHash": "ed4b588c2a9da68f4a8a2aae74b5d79402854195",
+    "clinicalHash": "77efbdb41a4f54887d3d5c1b79deb616e097a3ce"
   },
   "rp-canon-quiz.html": {
     "status": "reviewed",
