@@ -4324,51 +4324,51 @@ test.describe('Interactive readings', () => {
     await expect(activity.getByRole('heading', { name: 'What happened in the pause?', exact: true })).toBeVisible();
     const button = name => activity.getByRole('button', { name, exact: true });
     const devon = button('Ask what Devon noticed');
-    const lee = button('Ask what Lee needed');
+    const lee = button('Ask what Kiran needed');
     const art = activity.locator('.fp-art');
     const transcript = activity.locator('#fp-transcript');
-    const devonAccount = activity.getByText('“I thought Lee hadn’t heard me. That’s why I asked again.”', { exact: true });
+    const devonAccount = activity.getByText('“I thought Kiran hadn’t heard me. That’s why I asked again.”', { exact: true });
     const leeAccount = activity.getByText('“I was trying to find the words. Then I heard ‘You sure?’ and I lost my place.”', { exact: true });
     const response = activity.locator('#fp-response');
     const noteChoices = activity.locator('#fp-notes').getByRole('button');
     const feedback = activity.locator('#fp-feedback');
     const paths = [
       {
-        line: '“Devon asked again, and Lee went quiet. Have I got the order right?”',
+        line: '“Devon asked again, and Kiran went quiet. Have I got the order right?”',
         reply: [
-          'Lee “Other way around. I was quiet first. That was me thinking.”',
+          'Kiran “Other way around. I was quiet first. That was me thinking.”',
           'Devon “Oh. I took the quiet to mean you hadn’t heard me.”',
         ],
         notes: [
-          ['Lee described going quiet after the second question. Devon agreed to wait longer at the next visit.', 'Listen again to Lee’s correction. The pause came first, and neither person made a plan for the next visit.'],
-          ['Lee said the pause came before the second question. Devon said they read the pause as a missed question.', 'Yes. The note keeps Lee’s correction and attributes Devon’s interpretation to Devon.'],
-          ['The couple identified a recurring pattern at home and agreed to work on it together.', 'Lee agreed to discuss this exchange. The conversation gives us no account of what usually happens at home.']
+          ['Kiran described going quiet after the second question. Devon agreed to wait longer at the next visit.', 'Listen again to Kiran’s correction. The pause came first, and neither person made a plan for the next visit.'],
+          ['Kiran said the pause came before the second question. Devon said they read the pause as a missed question.', 'Yes. The note keeps Kiran’s correction and attributes Devon’s interpretation to Devon.'],
+          ['The couple identified a recurring pattern at home and agreed to work on it together.', 'Kiran agreed to discuss this exchange. The conversation gives us no account of what usually happens at home.']
         ]
       },
       {
-        line: '“Lee, want to try asking for a moment? Devon, you can answer the way you would here.”',
+        line: '“Kiran, want to try asking for a moment? Devon, you can answer the way you would here.”',
         reply: [
-          'Lee “Okay. Give me a second. I do want to tell you.”',
+          'Kiran “Okay. Give me a second. I do want to tell you.”',
           'Devon “Take your time. I can sit here.”',
-          'Lee “Yeah. That helps right now.”',
+          'Kiran “Yeah. That helps right now.”',
         ],
         notes: [
-          ['In one rehearsal Lee asked for a moment. Devon offered to wait, and Lee said that helped here.', 'Yes. Both people spoke for themselves. “In one rehearsal” keeps the claim within what happened on the unit.'],
-          ['Lee and Devon agreed to use a timed pause after discharge.', 'They tried an exchange in the room. Neither person agreed to a timer or a plan for home.'],
-          ['Devon’s repeated questions caused Lee to withdraw during visits.', 'That gives one person’s behavior a causal role across visits. This rehearsal only shows what happened here.']
+          ['In one rehearsal Kiran asked for a moment. Devon offered to wait, and Kiran said that helped here.', 'Yes. Both people spoke for themselves. “In one rehearsal” keeps the claim within what happened on the unit.'],
+          ['Kiran and Devon agreed to use a timed pause after discharge.', 'They tried an exchange in the room. Neither person agreed to a timer or a plan for home.'],
+          ['Devon’s repeated questions caused Kiran to withdraw during visits.', 'That gives one person’s behavior a causal role across visits. This rehearsal only shows what happened here.']
         ]
       },
       {
         line: '“Could we settle on a ten-minute break whenever this happens?”',
         reply: [
-          'Lee “Ten minutes? I don’t want Devon to leave. I just need a second to answer.”',
-          'Devon “I can stay. Lee, do you want me to wait here with you?”',
-          'Lee “Here, yeah. Let’s leave home for another day.”',
+          'Kiran “Ten minutes? I don’t want Devon to leave. I just need a second to answer.”',
+          'Devon “I can stay. Kiran, do you want me to wait here with you?”',
+          'Kiran “Here, yeah. Let’s leave home for another day.”',
         ],
         notes: [
-          ['The partners agreed to take ten-minute breaks at home when a check-in stalls.', 'Lee declined that plan and kept the discussion in the room.'],
-          ['Lee declined further help from Devon during the admission.', 'Lee asked Devon to stay. Declining the timer was a preference about this check-in.'],
-          ['Lee declined a timed break and asked for a moment with Devon present. They left plans for home open.', 'Yes. This records Lee’s preference, Devon’s offer and the boundary Lee set for this meeting.']
+          ['The partners agreed to take ten-minute breaks at home when a check-in stalls.', 'Kiran declined that plan and kept the discussion in the room.'],
+          ['Kiran declined further help from Devon during the admission.', 'Kiran asked Devon to stay. Declining the timer was a preference about this check-in.'],
+          ['Kiran declined a timed break and asked for a moment with Devon present. They left plans for home open.', 'Yes. This records Kiran’s preference, Devon’s offer and the boundary Kiran set for this meeting.']
         ]
       }
     ];
@@ -4383,9 +4383,9 @@ test.describe('Interactive readings', () => {
     await art.scrollIntoViewIfNeeded();
     await expect.poll(() => art.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
     for (const [name, position, caption, description] of [
-      ['First question', '50% 0%', '“You doing okay?”', 'Lee looks back.'],
-      ['The pause', '50% 50%', 'Lee looks down. A few seconds pass.', 'Lee looks down at their hands'],
-      ['Second question', '50% 100%', '“I heard you.”', 'Lee lifts their gaze'],
+      ['First question', '50% 0%', '“You doing okay?”', 'Kiran looks back.'],
+      ['The pause', '50% 50%', 'Kiran looks down. A few seconds pass.', 'Kiran looks down at their hands'],
+      ['Second question', '50% 100%', '“I heard you.”', 'Kiran lifts their gaze'],
     ]) {
       await button(name).click();
       await expect(button(name)).toHaveAttribute('aria-pressed', 'true');
@@ -4948,7 +4948,7 @@ test.describe('Interactive readings', () => {
     await details.locator(':scope > summary').press('Enter');
   }
 
-  test('Robin builds a source-limited timeline and resident handoff for both histories', async ({ page }) => {
+  test('Auden builds a source-limited timeline and resident handoff for both histories', async ({ page }) => {
     const card = await openActivity(page, 't_sexual.md', 'robin-timeline-case', 'Sexual dysfunctions');
     const part = id => card.locator('#robin-' + id);
     const ask = key => part('ask-' + key).press('Enter');
