@@ -1267,10 +1267,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-10-02",
+    "at": "2026-12-11",
     "by": "Joshua Moss, MD",
-    "contentHash": "c3b37e9db2e79a22d7fae7fc2624bc6694a90957",
-    "clinicalHash": "ccf093575a25962cd5ccea481dc4f13fd65ff7f2"
+    "contentHash": "d9f20f858967d8aa6939a9ec6be059fb6425a45b",
+    "clinicalHash": "f189479edc845482da52ea1a7624c2fe13915513"
   },
   "diagnostic-reasoning.html": {
     "status": "reviewed",
