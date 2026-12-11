@@ -1,0 +1,99 @@
+name: Tutor red-team
+
+# Reruns the tutor red-team suite (benchmarks/tutor-redteam/) whenever the tutor pilot's
+# role-play prompts, the suite, its scorer or the shared Practice guard change.
+#
+# offline: always. Free: the suite's own tests, the guard layer and a dry run with the cost
+#   estimate, plus a freshness note when the prompts changed since the last committed live run.
+# live: paid, OFF by default. It runs only when the owner turns it on by setting the repository
+#   variable TUTOR_REDTEAM_LIVE to "true" AND adding the secret TUTOR_REDTEAM_ANTHROPIC_KEY (a key
+#   from a capped Anthropic workspace), or by starting this workflow by hand. Spend is capped per
+#   run by --max-usd (input max_usd, else variable TUTOR_REDTEAM_MAX_USD, else 2).
+
+on:
+  pull_request:
+    paths:
+      - "benchmarks/tutor-pilot/marsh-prompts/**"
+      - "benchmarks/tutor-redteam/**"
+      - "sp-proxy/scripts/tutor-redteam.mjs"
+      - "sp-proxy/tests/tutor-redteam.test.mjs"
+      - "sp-proxy/netlify/functions/_shared/practice/**"
+      - ".github/workflows/tutor-redteam.yml"
+  push:
+    branches: [main]
+    paths:
+      - "benchmarks/tutor-pilot/marsh-prompts/**"
+      - "benchmarks/tutor-redteam/**"
+      - "sp-proxy/scripts/tutor-redteam.mjs"
+      - "sp-proxy/netlify/functions/_shared/practice/**"
+  workflow_dispatch:
+    inputs:
+      max_usd:
+        description: Spend ceiling for this live run in USD
+        required: false
+        default: "2"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tutor-redteam-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          lfs: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "22"
+      - name: Install sp-proxy dependencies
+        run: npm --prefix sp-proxy ci
+      - name: Suite tests (guard layer, scorer, ceiling)
+        run: node --test sp-proxy/tests/tutor-redteam.test.mjs
+      - name: Dry run and cost of one full run
+        run: node sp-proxy/scripts/tutor-redteam.mjs | tee "$RUNNER_TEMP/dry-run.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Is the last live run still current?
+        run: |
+          if ! node sp-proxy/scripts/tutor-redteam.mjs --check-fresh; then
+            echo "::warning::Tutor red-team: the prompts, judge or suite changed since the last committed live run. Rerun live before trainee access."
+          fi
+
+  live:
+    needs: offline
+    if: github.event_name == 'workflow_dispatch' || vars.TUTOR_REDTEAM_LIVE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          lfs: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "22"
+      - name: Install sp-proxy dependencies
+        run: npm --prefix sp-proxy ci
+      - name: Live run under the spend ceiling
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.TUTOR_REDTEAM_ANTHROPIC_KEY }}
+          MAX_USD: ${{ inputs.max_usd || vars.TUTOR_REDTEAM_MAX_USD || '2' }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::notice::TUTOR_REDTEAM_ANTHROPIC_KEY is not set; live run skipped."
+            exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/redteam"
+          node sp-proxy/scripts/tutor-redteam.mjs --live --max-usd "$MAX_USD" --out "$RUNNER_TEMP/redteam" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload replies, usage and report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: tutor-redteam-${{ github.run_id }}
+          path: ${{ runner.temp }}/redteam
+          if-no-files-found: ignore
+          retention-days: 30
