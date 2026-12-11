@@ -532,7 +532,7 @@
     },
     {
       "id": "qb_sud_002",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "substance",
       "competency": [
@@ -2740,7 +2740,7 @@
     },
     {
       "id": "qb_sud_003",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "substance",
       "competency": [
