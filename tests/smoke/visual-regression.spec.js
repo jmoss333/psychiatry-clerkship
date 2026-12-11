@@ -214,7 +214,7 @@ for (const site of ['ms3', 'res']) {
           await expect(page.locator('.governance-badge, .fd-kit__pending')).toHaveCount(0);
           if (view !== 'today') await expect(
             view === 'full' ? page.locator('.fd-collink') : essentialsResources(page),
-          ).toHaveCount(view === 'full' ? (site === 'ms3' ? 91 : 96) : (site === 'ms3' ? 31 : 35)); // Listening Lab adds one Everything tile per edition.
+          ).toHaveCount(view === 'full' ? (site === 'ms3' ? 92 : 97) : (site === 'ms3' ? 31 : 35)); // Listening Lab adds one Everything tile per edition.
           await expect(page).toHaveScreenshot(`essentials-${site}-${view}-${viewport.label}.png`);
         });
       }

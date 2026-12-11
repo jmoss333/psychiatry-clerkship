@@ -277,6 +277,19 @@
       ]
     },
     {
+      "file": "family-turn-map.html",
+      "title": "Family Turn Map: Give Maya Her Turn Back",
+      "sourcePath": "08_Cases_and_Simulation/family-turn-map.html",
+      "category": "family-systems",
+      "riskLevel": "moderate",
+      "disclaimerType": "fictional-simulation-supervision",
+      "storageKeys": [],
+      "evidenceIds": [],
+      "relatedPages": [
+        "family-listening-lab.html"
+      ]
+    },
+    {
       "file": "family-listening-lab.html",
       "title": "The Next Sentence: Family Listening Lab",
       "sourcePath": "08_Cases_and_Simulation/family-listening-lab.html",
