@@ -214,10 +214,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-11-17",
+    "at": "2026-12-11",
     "by": "Joshua Moss, MD",
-    "contentHash": "3555a99666ee41322ff3b7d8d7f71cb9f2fbddee",
-    "clinicalHash": "2baeec4751cb9d51c67d24dc8d640944271350c3"
+    "contentHash": "562763f9a315083ae9904c80d4da0a3888a2f27c",
+    "clinicalHash": "a6b31eb1b5c7799061f1fe53a3749cb0d9def76f"
   },
   "cotw_20260726_etohwd_res.md": {
     "status": "reviewed",
@@ -225,10 +225,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-11-17",
+    "at": "2026-12-11",
     "by": "Joshua Moss, MD",
-    "contentHash": "0b9a8574b98c6a73cae090834eca2a2aa367a90e",
-    "clinicalHash": "36866081fb33edc68d3cf900fd617624c151009e"
+    "contentHash": "51eaaf7698a9a5fb918d5eea3b7635a3f65ad4f9",
+    "clinicalHash": "33509d969bb5f2af95254360f7e7e0517cf43bf8"
   },
   "cotw_20260723_suiciderisk_ms3.md": {
     "status": "reviewed",
@@ -380,10 +380,10 @@
       "kind": "general",
       "level": "low"
     },
-    "at": "2026-09-21",
+    "at": "2026-12-11",
     "by": "Joshua Moss, MD",
-    "contentHash": "2689ec382fc30c5560fe977fe01b6d1bd63e97c1",
-    "clinicalHash": "4be98db6d0a1a8237d7c26f6702c3e30bb709f14"
+    "contentHash": "7faa291b5023a877fd8550959fc490f39b72cc1d",
+    "clinicalHash": "4d2cbb27383a7c103a12f429a6fec97dbc833373"
   },
   "orientation.md": {
     "status": "reviewed",
@@ -468,11 +468,11 @@
       "kind": "clinical",
       "level": "high"
     },
-    "at": "2026-12-09",
+    "at": "2026-12-11",
     "by": "Joshua Moss, MD",
     "note": "Re-attested 2026-09-10 after decision `cows-anchors-retired`. What changed: the 45 published COWS anchor strings were replaced with abbreviated descriptors written in-house; item names, legal score values, the tally, gauge and severity bands are unchanged; the page's own text now says the descriptors are ours and neither instrument is reproduced. Reviewed and authorized by Dr. Moss in session on 2026-09-10 against the full 11-item descriptor table; recorded by agent on his explicit instruction. Prior attestation 2026-06-30 covered the version that carried the published anchors.",
-    "contentHash": "7b8b442b4df72a24dab7996c246733c7ce8398b1",
-    "clinicalHash": "aceb8f99fd504d0681db3e47610cd9742fee24f4"
+    "contentHash": "12a669442f4982fbcd2ffa7df0f95997c08ae294",
+    "clinicalHash": "0c12ae3812ac28d35c72da18fad8aa77f1444fa2"
   },
   "decision-aids.html": {
     "status": "reviewed",
@@ -557,11 +557,11 @@
       "kind": "clinical",
       "level": "high"
     },
-    "at": "2026-12-09",
+    "at": "2026-12-11",
     "by": "Joshua Moss, MD",
     "note": "Volkow 2016 stigma clause reworded to the paper's hedge (may help to moderate some of the moral judgment); reviewed and attested by Joshua Moss, MD in session 2026-09-18 (#695). Prior attestation 2026-07-01.",
-    "contentHash": "09903979f6b9332c3067263f393178add0ea7dcb",
-    "clinicalHash": "4ed7587a5fff40e34c3dc281bb42fc919b73e626"
+    "contentHash": "2f791f04dd563d1c0502594eaaf00e05df8ab4e3",
+    "clinicalHash": "8bc4a28dbbf04936238f8ceb853bfbd305bd2405"
   },
   "t_personality.md": {
     "status": "reviewed",
@@ -613,10 +613,10 @@
       "kind": "clinical",
       "level": "high"
     },
-    "at": "2026-11-30",
+    "at": "2026-12-11",
     "by": "Joshua Moss, MD",
-    "contentHash": "fab3a698f5c5a8e8e6c16146974d221342926a38",
-    "clinicalHash": "defb4d5bd603dc3095c78003d0f59f2a31d718e1"
+    "contentHash": "900098ca776c590c44fef5ca459601d69f7e8447",
+    "clinicalHash": "a4c97a5004333c6b40bdbe2ecff5d725b64bce28"
   },
   "agitation.md": {
     "status": "reviewed",
@@ -624,10 +624,10 @@
       "kind": "clinical",
       "level": "high"
     },
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "Joshua Moss, MD",
-    "contentHash": "3af2bec21727d18189a55316bc5f991a53d95b82",
-    "clinicalHash": "9bebe157c87d6ebeb0ad5da320b41fe8b441ae3a"
+    "contentHash": "af5bc242290d69b9772f005430fe56460d705703",
+    "clinicalHash": "59a319d5fa831b731a63db801dc64b0847f391c4"
   },
   "catatonia.md": {
     "status": "reviewed",
@@ -701,10 +701,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "Joshua Moss, MD",
-    "contentHash": "21c3534e725aa13eba2c6378b18231305f059a6f",
-    "clinicalHash": "7820170dd05f4202ad89d4c078462f371d01d376"
+    "contentHash": "0cb601f7137e44fbf41436b52567ae53ffbe32f0",
+    "clinicalHash": "14f6b39e54cedea08dffbd13195366179776d91d"
   },
   "t_sleep.md": {
     "status": "reviewed",
@@ -778,10 +778,10 @@
       "kind": "clinical",
       "level": "high"
     },
-    "at": "2026-11-14",
+    "at": "2026-12-11",
     "by": "Joshua Moss, MD",
-    "contentHash": "dee65c32602d1bf2a01ddb7fdd9b3107d3a8fcae",
-    "clinicalHash": "0053f45af410c68c8f65b1f831fca3f71ed7efff"
+    "contentHash": "27acb90540c6c4d2226d20e181d7f965f857261f",
+    "clinicalHash": "728316f2c766d644b2e9d446de946ba46dce695f"
   },
   "suicide.md": {
     "status": "reviewed",
@@ -789,10 +789,10 @@
       "kind": "clinical",
       "level": "high"
     },
-    "at": "2026-12-09",
+    "at": "2026-12-11",
     "by": "Joshua Moss, MD",
-    "contentHash": "86cfd0d737268eab5a57265cdf79667ef22c8643",
-    "clinicalHash": "dc220eb9d49c7a6a41410b330ffb49afab342990"
+    "contentHash": "e9e07822370d56eb1edf6c02d5d40de1bb131420",
+    "clinicalHash": "53e2442b0025350e469be7764cfd39b5f51137bb"
   },
   "violence.md": {
     "status": "reviewed",
@@ -899,10 +899,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-12-10",
+    "at": "2026-12-11",
     "by": "Joshua Moss, MD",
-    "contentHash": "afa85f622befeed87b376065b633af9bffad066e",
-    "clinicalHash": "a0db4f79d126c47266361bdbc672ff3d48bfd200"
+    "contentHash": "42ee869bf3a08fdae4b55271d47e604d90d634bd",
+    "clinicalHash": "077ca25a943336a38a44927a24045550b15aae29"
   },
   "family_playbook.md": {
     "status": "reviewed",
@@ -943,10 +943,10 @@
       "kind": "local-policy",
       "level": "high"
     },
-    "at": "2026-09-26",
+    "at": "2026-12-11",
     "by": "Joshua Moss, MD",
-    "contentHash": "048edc7e003bd5f76bfa4b2087aed4e1b49fe894",
-    "clinicalHash": "5e942a3302eb9854a08668a9694e91e5bac665d2"
+    "contentHash": "3640b0abe28a936d742c371d8193d3053e0a58d3",
+    "clinicalHash": "da50f592af72fd895d06dc6c0db860ff27b52dea"
   },
   "week1.md": {
     "status": "reviewed",
@@ -1097,10 +1097,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-12-09",
+    "at": "2026-12-11",
     "by": "Joshua Moss, MD",
-    "contentHash": "5f17f4abe66ae4e364739f660c0ae28fd80be3d5",
-    "clinicalHash": "a018d412b17df0b8ee5b09c4f6374fd9a2801ada"
+    "contentHash": "50d48b40436087ec7a38d9b0683ddc0df4464fe2",
+    "clinicalHash": "4972b64dfd1a8f990e8e201db1e08ddb1bd917b5"
   },
   "omm_resources.md": {
     "status": "reviewed",
@@ -1141,10 +1141,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-12-09",
+    "at": "2026-12-11",
     "by": "Joshua Moss, MD",
-    "contentHash": "835ed7521c8e8187714ecec49fbb47798b9cec18",
-    "clinicalHash": "140feddf4a660e8c035e7249bf5287ac92b2731d"
+    "contentHash": "c804978497970609191cb5150e14f6c206e9a2ce",
+    "clinicalHash": "07915989539db756b7cff41773576c2efb4126d3"
   },
   "systems_medlegal.md": {
     "status": "reviewed",
