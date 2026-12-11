@@ -25,13 +25,19 @@ most wasted work here has been one session not seeing another.
   the report's "at risk" list is the alternative (#691 rescued commits that were on no remote).
   It never deletes anything: triaging that list is the owner's call.
 
-### Order content merges around an open attestation sitting — [report: .github/workflows/pr-signoff-impact.yml; bin/signoff_impact.py]
+### Order content merges around an open attestation sitting — [report: .github/workflows/pr-signoff-impact.yml; .github/workflows/post-merge-signoff-drafts.yml; bin/signoff_impact.py]
 - **Order content merges around an open attestation sitting.** While an `attest/pending` PR is
   open, a content PR that edits a page in it lands after it, or says in its body that it forces
   a re-sign — #813 and its siblings drifted 22 pages the owner had signed that same day.
   The PR sign-off advisory job summary (`pr-signoff-impact.yml`) names the signatures
   merging would reopen, from the base tip to GitHub's test merge; run
   `python3 bin/signoff_impact.py` before pushing to see the same list. Information, never a gate.
+  It lists attested questions a change moves back to draft as well as pages and tools, each
+  with its faculty console link (2026-12-10: #1404 sent qb_cog_004 back to draft unlisted and
+  #1405 re-signed everything else). After every merge to main, `post-merge-signoff-drafts.yml`
+  writes what that merge sent back and what the last 14 days of merges sent back that is still
+  not re-signed (`python3 bin/signoff_impact.py --since 14`); after a sign-off merge, check that
+  second list is empty.
 
 ### A handoff records the SHA it was verified at — [judgment]
 - **A handoff records the SHA it was verified at, and the receiver re-verifies against current
