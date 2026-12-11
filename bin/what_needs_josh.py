@@ -42,6 +42,8 @@ TOPIC_META = ROOT / "topic_meta.json"
 RIGHTS = ROOT / "instrument_rights.json"
 PACK = ROOT / "_prototypes/sp-interview/sp-interview.pack.json"
 PHARMACY = ROOT / "pharmacy.json"
+QBANK = ROOT / "question_bank.json"
+CONSOLE_URL = "https://clerkship-faculty-attest.netlify.app/"
 PHARMACY_TOOLS = ROOT / "13_Faculty_Resources" / "_automation" / "pharmacy"
 # The weekly label check runs every 7 days; one missed run is tolerated, two are not.
 LABEL_DRIFT_MAX_AGE_DAYS = 14
@@ -124,6 +126,33 @@ def describe_reattestation():
         named += " … and %d more" % rest
     return "Re-attest %d %s whose inputs changed since review: %s" % (
         len(stale), noun, named)
+
+
+def _draft_questions():
+    """Live (not retired) questions that are not attested, and the live total.
+
+    A question's signature IS its status, so a draft is either never signed or sent back by
+    a content change (#1404 sent qb_cog_004 back and #1405 re-signed everything but it). Only
+    the console writes `attested`: L2/L4 refuse it anywhere else.
+    """
+    items = json.loads(QBANK.read_text(encoding="utf-8"))["items"]
+    live = [item for item in items if isinstance(item, dict) and item.get("retired") is not True]
+    return sorted(str(item.get("id")) for item in live if item.get("status") != "attested"), len(live)
+
+
+def measure_draft_questions():
+    drafts, total = _draft_questions()
+    return len(drafts), total
+
+
+def describe_draft_questions():
+    drafts, _ = _draft_questions()
+    rest = len(drafts) - NAMED_LIMIT
+    named = ", ".join(drafts[:NAMED_LIMIT])
+    if rest > 0:
+        named += " … and %d more" % rest
+    return "Sign or retire %d draft question%s: %s" % (
+        len(drafts), "" if len(drafts) == 1 else "s", named)
 
 
 def _pack_cases_not_reviewed():
@@ -360,6 +389,21 @@ ROWS = [
                "must not: check_attestation_authorship.py refuses the signature.",
         "do": "open the faculty console and re-attest each; "
               "python3 bin/check_attestation_hashes.py --explain <slug> names the inputs",
+    },
+    {
+        "key": "draft-questions",
+        "title": "Sign the questions sitting in draft",
+        "needs": None,
+        "measure": measure_draft_questions,
+        "detail": describe_draft_questions,
+        "unit": "live questions not attested, so learners do not see them",
+        "why": "A question's attestation is its status, and a content PR that edits an attested "
+               "question must move it back to draft. Learners see only attested questions, so a "
+               "draft is withheld until you sign it -- and until 2026-12-10 nothing listed the ones "
+               "a merge sent back: #1404 demoted three, #1405 re-signed two, and qb_cog_004 waited "
+               "unnamed. Only the console writes `attested`.",
+        "do": "open " + CONSOLE_URL + "?item=question:<id> for each; "
+              "python3 bin/signoff_impact.py --since 14 names the ones recent merges sent back",
     },
     {
         "key": "pack-cases",
