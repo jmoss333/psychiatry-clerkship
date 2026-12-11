@@ -1434,11 +1434,11 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-11-17",
+    "at": "2026-12-11",
     "by": "Joshua Moss, MD",
     "note": "Fictional composite longitudinal simulation.",
-    "contentHash": "8bb7891ae0dc55cf69701f884943b47be5a0400f",
-    "clinicalHash": "385c4248dd4d10ddbc779b8d4206fdb843b68a34"
+    "contentHash": "cde2c12c08962030c989571a9f180fc10a03b62f",
+    "clinicalHash": "af0023d8a407d3e52bed8f3ee3d15df927e36ae1"
   },
   "anki.md": {
     "status": "reviewed",
