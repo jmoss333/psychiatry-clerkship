@@ -1229,10 +1229,10 @@
       "kind": "general",
       "level": "moderate"
     },
-    "at": "2026-11-30",
+    "at": "2026-12-11",
     "by": "Joshua Moss, MD",
-    "contentHash": "39709eea7fbbaebba9cae8bbf9514e10a3a4823c",
-    "clinicalHash": "9560461df5257ee9980a192e5b153c51cb3b65ff"
+    "contentHash": "f0ebb4d4645f6e52a6f85568d2afdfa7c567ef60",
+    "clinicalHash": "fc2f5fa9aab1cf811b91e8f43213740fee14f3ae"
   },
   "qbank-attest.html": {
     "status": "reviewed",
