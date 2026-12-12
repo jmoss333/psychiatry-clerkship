@@ -277,6 +277,19 @@
       ]
     },
     {
+      "file": "three-chairs.html",
+      "title": "Three Chairs",
+      "sourcePath": "08_Cases_and_Simulation/three-chairs.html",
+      "category": "family-systems",
+      "riskLevel": "moderate",
+      "disclaimerType": "fictional-simulation-supervision",
+      "storageKeys": [],
+      "evidenceIds": [],
+      "relatedPages": [
+        "family-listening-lab.html"
+      ]
+    },
+    {
       "file": "family-listening-lab.html",
       "title": "The Next Sentence: Family Listening Lab",
       "sourcePath": "08_Cases_and_Simulation/family-listening-lab.html",
