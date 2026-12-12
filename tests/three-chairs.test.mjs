@@ -4,7 +4,10 @@ import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 
 const html = readFileSync(new URL('../08_Cases_and_Simulation/three-chairs.html', import.meta.url), 'utf8');
-const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+// Read the lesson's single inline script from the checked-in fixture.
+const blocks = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
+assert.equal(blocks.length, 1, 'expected one inline lesson script');
+const script = blocks[0][1];
 
 // Small DOM stand-in. Dispatch the actual controls, including the no-canvas path.
 function room(voices = []) {
