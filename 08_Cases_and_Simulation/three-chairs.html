@@ -47,7 +47,7 @@ h3{font-size:1.04rem;margin:1rem 0 .75rem}
 .bar{margin:.8rem 0;justify-content:flex-start}
 .bar button,details,.option{border:1px solid var(--rule)}
 .bar button{padding:.5rem .7rem}
-.bar button:first-child,.primary{background:#163e35;color:#fffdf6}
+.bar button:first-child,.primary{background:var(--green);color:var(--fd-on-accent,#fffdf6)}
 .note,.option,details{border-radius:.75rem;margin:.6rem 0;padding:.8rem 1rem}
 .note p:last-child,details p:last-child{margin-bottom:0}
 details{padding:0 1rem}
@@ -64,7 +64,7 @@ details[open]{padding-bottom:.85rem}
 #mode,footer{border-top:1px solid var(--rule);padding-top:.7rem;margin-top:1rem}
 #listenbar{margin-top:.3rem;margin-bottom:1.15rem}
 #still[hidden],[hidden],body:not(.audio) .listen,body:not(.audio) #listenbar{display:none}
-@media(hover:hover) and (pointer:fine){button:not(.choice):hover,summary:hover{color:var(--green);background:var(--wash)}button.primary:hover,.bar button:first-child:hover{color:#fffdfa;background:#116456}}
+@media(hover:hover) and (pointer:fine){button:not(.choice):hover,summary:hover{color:var(--green);background:var(--wash)}button.primary:hover,.bar button:first-child:hover{color:var(--fd-on-accent,#fffdfa);background:var(--fd-teal,#116456)}}
 @media(max-width:920px){nav{display:none}select{display:block;margin-top:.8rem}}
 @media(max-width:760px){main{display:block}canvas,#still{width:min(70%,13rem);margin:auto}#hint{margin-bottom:1rem}#seats button{padding:.4rem .65rem}h1{font-size:1.6rem}.option button{padding:.65rem}.bar{gap:.3rem}.bar button{font-size:.875rem}}
 </style></head>
