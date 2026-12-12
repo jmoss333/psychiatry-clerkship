@@ -24,6 +24,28 @@ A row that was already drifted at base is not this change's doing and is counted
 A row the change does not touch -- no source, listing, topic_meta record or ledger row differs
 -- cannot change state and is not recomputed.
 
+QUESTIONS TOO. A question's attestation is its `status` in question_bank.json (an attested
+item has no hash; the honest edit demotes it to `draft`, governance-separation). Until
+2026-12-10 this report read only the page ledger, so #1404 listed the 12 pages it reopened and
+said nothing about qb_sud_002, qb_sud_003 and qb_cog_004 going back to draft; #1405 re-signed
+the pages and both sub-ones, and qb_cog_004 was left behind. Per question ATTESTED at base and
+still live (not `retired`):
+  demoted    the change moves it back to draft
+  deleted    the change removes it from the bank
+A question retired by the change leaves learners and the console queue; it is not listed.
+
+EVERY ITEM CARRIES ITS CONSOLE LINK: the faculty console's own deep link
+(`?item=page:<slug>`, `tool:<slug>`, `question:<id>`; review-model.mjs parseDeepLink), so
+the list is the to-do list, not a pointer to one.
+
+WINDOW MODE. `--since DAYS` compares the last first-parent commit of `--head` older than DAYS
+days with `--head`, so it lists what was signed then and is not signed now: whatever merges in
+between sent back to draft and no sign-off has yet re-signed. A page re-signed in between is
+bound at head and drops out; one first signed inside the window and reopened again is not
+seen (no signature at the base to compare with). The post-merge workflow
+(.github/workflows/post-merge-signoff-drafts.yml) writes both the push and a 14-day window to
+its job summary after every merge to main.
+
 Information, never a gate: exit 0 whatever it finds, 2 when it could not check (an input
 unreadable at either side). `--check-run` also writes the "Sign-offs (advisory)" Check Run on
 the head commit: success when nothing is reopened, neutral otherwise, neutral with the reason
@@ -32,6 +54,8 @@ when it could not check -- so an unread diff never reads as "reopens nothing".
     python3 bin/signoff_impact.py                       # merge-base(origin/main, HEAD)..HEAD
     python3 bin/signoff_impact.py --base REV --head REV [--format text|json|markdown]
     python3 bin/signoff_impact.py --base BASE_TIP --head MERGE --report-sha PR_HEAD --check-run
+    python3 bin/signoff_impact.py --since 14 [--head origin/main]   # still waiting from recent merges
+    python3 bin/signoff_impact.py --base BEFORE --head AFTER --after-merge   # wording for a push
 
 In the PR workflow the base is the base branch's tip and the head is GitHub's test merge
 commit, so the answer is what merging would do to `main` -- not what the branch did against an
@@ -47,7 +71,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,6 +89,11 @@ from attestation_hash import (  # noqa: E402
 LEDGER_REL = "13_Faculty_Resources/reviewed.json"
 SHIPPED_REL = "13_Faculty_Resources/_automation/site_build/shipped_pages.json"
 TOPIC_META_REL = "topic_meta.json"
+QBANK_REL = "question_bank.json"
+# The faculty console's address; the deep link is its own `?item=<kind>:<identity>`.
+CONSOLE_URL = "https://clerkship-faculty-attest.netlify.app/"
+CONSOLE_KINDS = ("page", "tool", "question")
+SAFE_IDENTITY = re.compile(r"[A-Za-z0-9_.-]{1,200}")
 CHECK_NAME = "Sign-offs (advisory)"
 LISTED = 25
 API_VERSION = "2022-11-28"
@@ -126,6 +155,25 @@ def changed_paths(base, head, root=ROOT):
     return set(filter(None, proc.stdout.decode("utf-8", "replace").splitlines()))
 
 
+def base_before(head, days, root=ROOT):
+    """The last first-parent commit of `head` committed more than `days` days ago."""
+    if not isinstance(days, int) or days < 1:
+        raise CouldNotCheck("--since takes a whole number of days, 1 or more")
+    proc = _git(["rev-list", "-1", "--first-parent", f"--before={days} days ago", head], root)
+    sha = proc.stdout.decode().strip()
+    if proc.returncode != 0 or not SAFE_SHA.fullmatch(sha):
+        raise CouldNotCheck(f"no commit of {head} is older than {days} days")
+    return sha
+
+
+def console_link(kind, identity):
+    """The console's deep link to one item, or None when the console cannot open it."""
+    if kind not in CONSOLE_KINDS or not isinstance(identity, str) \
+            or SAFE_IDENTITY.fullmatch(identity) is None:
+        return None
+    return CONSOLE_URL + "?item=" + quote(f"{kind}:{identity}", safe="")
+
+
 # --------------------------------------------------------------------------------------
 # the classification
 # --------------------------------------------------------------------------------------
@@ -137,6 +185,49 @@ def _inputs(tree):
             or not isinstance(shipped, dict) or not isinstance(shipped.get("pages"), list)):
         raise CouldNotCheck(f"a registry has the wrong shape at {tree.sha[:12]}")
     return ledger, shipped, topic_meta
+
+
+def _questions(tree):
+    """question_bank.json items by id, or None when this commit carries no bank."""
+    if tree.blob(QBANK_REL) is None:
+        return None
+    bank = tree.json(QBANK_REL)
+    items = bank.get("items") if isinstance(bank, dict) else None
+    if not isinstance(items, list):
+        raise CouldNotCheck(f"{QBANK_REL} has no items list at {tree.sha[:12]}")
+    return {item["id"]: item for item in items
+            if isinstance(item, dict) and isinstance(item.get("id"), str)}
+
+
+def _kind(shipped, slug):
+    for page in shipped.get("pages", []):
+        if isinstance(page, dict) and page.get("slug") == slug:
+            return page.get("kind") if page.get("kind") in ("page", "tool") else "page"
+    return "page"
+
+
+def question_impact(base_tree, head_tree, result):
+    """Questions attested at base that the change sends back to draft or deletes."""
+    before, after = _questions(base_tree), _questions(head_tree)
+    if before is None and after is None:
+        return
+    if before is None or after is None:
+        missing = base_tree if before is None else head_tree
+        raise CouldNotCheck(f"{QBANK_REL} is absent at {missing.sha[:12]}")
+    for qid in sorted(before):
+        item = before[qid]
+        if item.get("status") != "attested" or item.get("retired") is True:
+            continue
+        result["questionsSigned"] += 1
+        head_item = after.get(qid)
+        entry = {"slug": qid, "kind": "question", "signedAt": None, "by": None}
+        if head_item is None:
+            result["reopened"].append({**entry, "why": "deleted", "console": None})
+        elif head_item.get("retired") is True:
+            continue
+        elif head_item.get("status") != "attested":
+            result["reopened"].append({**entry, "why": "demoted",
+                                       "console": console_link("question", qid)})
 
 
 def binding(tree, shipped, topic_meta, slug, row):
@@ -192,7 +283,7 @@ def impact(base, head, root=ROOT):
     b_ledger, b_shipped, b_meta = base_in
     h_ledger, h_shipped, h_meta = head_in
     result = {"base": base_tree.sha, "head": head_tree.sha, "reopened": [], "citations": [],
-              "signed": 0, "examined": 0, "alreadyAwaiting": 0}
+              "signed": 0, "examined": 0, "alreadyAwaiting": 0, "questionsSigned": 0}
     for slug in sorted(b_ledger):
         row = b_ledger[slug]
         if not isinstance(row, dict) or row.get("status") != "reviewed":
@@ -205,18 +296,22 @@ def impact(base, head, root=ROOT):
         if before not in ("bound", "clinical"):
             result["alreadyAwaiting"] += 1
             continue
-        entry = {"slug": slug, "signedAt": row.get("at"), "by": row.get("by")}
+        kind = _kind(b_shipped, slug)
+        entry = {"slug": slug, "kind": kind, "signedAt": row.get("at"), "by": row.get("by")}
+        link = console_link(kind, slug)
         head_row = h_ledger.get(slug)
         if not isinstance(head_row, dict) or head_row.get("status") != "reviewed":
-            result["reopened"].append({**entry, "why": "demoted"})
+            result["reopened"].append({**entry, "why": "demoted", "console": link})
             continue
         after = binding(head_tree, h_shipped, h_meta, slug, head_row)
         if after in ("stale", "malformed"):
-            result["reopened"].append({**entry, "why": "reopened"})
+            result["reopened"].append({**entry, "why": "reopened", "console": link})
         elif after == "removed":
-            result["reopened"].append({**entry, "why": "removed"})
+            # A page that stops shipping leaves the console queue: nothing to open there.
+            result["reopened"].append({**entry, "why": "removed", "console": None})
         elif after == "clinical" and before == "bound":
             result["citations"].append(entry)
+    question_impact(base_tree, head_tree, result)
     return result
 
 
@@ -229,6 +324,26 @@ WHY = {
     "demoted": "this change moves it back to pending",
     "removed": "a source it covers is removed or the page stops shipping",
 }
+QUESTION_WHY = {
+    "demoted": "moved back to draft",
+    "deleted": "deleted from the bank",
+}
+# In a window the change is several merges, so the page reasons are told in the past tense.
+WINDOW_WHY = {
+    "reopened": "its text changed",
+    "demoted": "moved back to pending",
+    "removed": "a source it covers was removed or the page stopped shipping",
+}
+
+
+def _why(item, result=None):
+    if item.get("kind") == "question":
+        return QUESTION_WHY[item["why"]]
+    return (WINDOW_WHY if (result or {}).get("since") else WHY)[item["why"]]
+
+
+def _noun(count):
+    return "faculty sign-off" if count == 1 else "faculty sign-offs"
 
 
 def _plural(count, word):
@@ -237,11 +352,39 @@ def _plural(count, word):
 
 def title(result):
     reopened = result["reopened"]
+    since, merged = result.get("since"), result.get("afterMerge")
     if not reopened:
-        return "Reopens no faculty sign-off"
+        if since:
+            return f"Nothing sent back to draft in the last {since} days is still waiting"
+        return "This merge reopened no faculty sign-off" if merged else "Reopens no faculty sign-off"
     names = ", ".join(item["slug"] for item in reopened[:3])
     more = f" +{len(reopened) - 3} more" if len(reopened) > 3 else ""
-    return f"Reopens {_plural(len(reopened), 'faculty sign-off')}: {names}{more}"
+    count = f"{len(reopened)} {_noun(len(reopened))}"
+    if since:
+        return (f"{count} sent back to draft in the last {since} days "
+                f"{'is' if len(reopened) == 1 else 'are'} still waiting: {names}{more}")
+    if merged:
+        return f"This merge reopened {count}: {names}{more}"
+    return f"Reopens {count}: {names}{more}"
+
+
+def _lead(result):
+    reopened = result["reopened"]
+    one = len(reopened) == 1
+    if result.get("since"):
+        return ("Signed on the base, not signed now: a merge since then sent "
+                + ("it" if one else "them") + " back and no sign-off has re-signed "
+                + ("it" if one else "them") + " yet. Open each link and re-attest.")
+    if result.get("afterMerge"):
+        return ("Learners see " + ("this item" if one else "these items")
+                + " as awaiting your re-signature once the release train publishes this. "
+                  "Open each link and re-attest; a draft question stays off the learner "
+                  "sites until you do.")
+    return ("Once this merges and the release train publishes it, learners see "
+            + ("this item" if one else "these items")
+            + " as awaiting your re-signature until you re-attest in the faculty console "
+              "(Needs review); a question sent back to draft stays off the learner sites "
+              "until then. If an `attest/pending` sign-off PR is open, land it first.")
 
 
 def render_markdown(result):
@@ -249,26 +392,27 @@ def render_markdown(result):
     reopened = result["reopened"]
     if reopened:
         lines += [
-            "Once this merges and the release train publishes it, learners see "
-            + ("this page" if len(reopened) == 1 else "these pages")
-            + " as awaiting your re-signature until you re-attest in the faculty console "
-              "(Needs review). If an `attest/pending` sign-off PR is open, land it first.",
+            _lead(result),
             "",
-            "| Page | Signed | Why |",
-            "| --- | --- | --- |",
+            "| Item | Kind | Signed | Why | Console |",
+            "| --- | --- | --- | --- | --- |",
         ]
         for item in reopened[:LISTED]:
-            lines.append(f"| `{item['slug']}` | {item.get('signedAt') or '?'} | {WHY[item['why']]} |")
+            link = f"[open]({item['console']})" if item.get("console") else "—"
+            lines.append(f"| `{item['slug']}` | {item.get('kind', 'page')} | "
+                         f"{item.get('signedAt') or '—'} | {_why(item, result)} | {link} |")
         if len(reopened) > LISTED:
-            lines.append(f"| … | | +{len(reopened) - LISTED} more |")
+            lines.append(f"| … | | | +{len(reopened) - LISTED} more | |")
         lines.append("")
     if result["citations"]:
         names = ", ".join(f"`{item['slug']}`" for item in result["citations"])
         lines += [f"Citations change under a signature that still holds (clinical text unchanged): {names}.", ""]
     lines.append(
-        f"Examined {result['examined']} of {result['signed']} signed rows this change touches"
+        f"Examined {result['examined']} of {result['signed']} signed rows "
+        + ("the merges in this window touch" if result.get("since") else "this change touches")
         + (f"; {result['alreadyAwaiting']} of those were already awaiting re-signature on the base"
            if result["alreadyAwaiting"] else "")
+        + f", and {result.get('questionsSigned', 0)} attested questions"
         + f". Base `{result['base'][:12]}`, head `{result['head'][:12]}`. Information only: this "
           "check never blocks a merge."
     )
@@ -278,10 +422,14 @@ def render_markdown(result):
 def render_text(result):
     out = [title(result) + "."]
     for item in result["reopened"]:
-        out.append(f"  REOPENS {item['slug']} (signed {item.get('signedAt') or '?'}): {WHY[item['why']]}")
+        signed = f"signed {item['signedAt']}" if item.get("signedAt") else item.get("kind", "page")
+        out.append(f"  REOPENS {item['slug']} ({signed}): {_why(item, result)}")
+        if item.get("console"):
+            out.append(f"      {item['console']}")
     for item in result["citations"]:
         out.append(f"  CITATIONS CHANGED {item['slug']} (signature holds)")
-    out.append(f"examined {result['examined']} of {result['signed']} signed rows; "
+    out.append(f"examined {result['examined']} of {result['signed']} signed rows and "
+               f"{result.get('questionsSigned', 0)} attested questions; "
                f"{result['alreadyAwaiting']} already awaiting re-signature on the base "
                f"({result['base'][:12]}..{result['head'][:12]})")
     return "\n".join(out) + "\n"
@@ -333,6 +481,11 @@ def main(argv=None, stream=None):
     stream = stream or sys.stdout
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--base", default=None, help="default: merge-base of origin/main and HEAD")
+    parser.add_argument("--since", type=int, default=None, metavar="DAYS",
+                        help="base = the last first-parent commit of --head older than DAYS days: "
+                             "what recent merges sent back to draft that is still not re-signed")
+    parser.add_argument("--after-merge", action="store_true",
+                        help="word the report for a push that already landed (post-merge workflow)")
     parser.add_argument("--head", default="HEAD")
     parser.add_argument("--root", default=str(ROOT), help=argparse.SUPPRESS)
     parser.add_argument("--format", choices=("text", "json", "markdown"), default="text")
@@ -345,13 +498,17 @@ def main(argv=None, stream=None):
     result, error = None, None
     root = Path(args.root)
     try:
-        base = args.base
+        if args.since is not None and args.base is not None:
+            raise CouldNotCheck("pass --base or --since, not both")
+        base = base_before(args.head, args.since, root) if args.since is not None else args.base
         if base is None:
             proc = _git(["merge-base", "origin/main", args.head], root)
             base = proc.stdout.decode().strip()
             if proc.returncode != 0 or not base:
                 raise CouldNotCheck("no merge-base with origin/main; pass --base")
         result = impact(base, args.head, root)
+        result["since"] = args.since
+        result["afterMerge"] = bool(args.after_merge)
     except CouldNotCheck as exc:
         error = str(exc)
 
