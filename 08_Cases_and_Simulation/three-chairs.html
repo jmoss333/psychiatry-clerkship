@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en"><head>
+<!-- [CLERKSHIP-META v1] tool="Three Chairs" version="1.0" built="2026-12-11" category="family-systems" audience="trainee,ms3,resident" settings="inpatient,self-study" time="5min" authorship="ai-assisted" summary="Try five fictional family meetings and compare what the next shift can rely on. Optional on-device speech. No recording." -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Three Chairs | Family meeting practice</title>
+<style>
+*{box-sizing:border-box}
+body{--ink:var(--text,#193833);--green:var(--fd-teal-deep,#14675d);--rule:var(--border,#c7d1c7);--wash:var(--fd-teal-wash,#e5efe8);--paper:var(--surface,#fffef9);margin:auto;padding:1rem clamp(1rem,4vw,3.5rem);max-width:80rem;color:var(--ink);background:var(--bg,#fbf8f0);font:1rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+button,select,summary{font:inherit;cursor:pointer;color:inherit;min-height:44px}
+button,select{border:1px solid transparent;border-radius:.6rem;background:none;padding:.55rem .85rem;font-size:.94rem;font-weight:600}
+select{
+ display:none;width:100%;font-size:1rem;border-color:var(--rule);padding-right:2.2rem;
+ appearance:none;-webkit-appearance:none;color:var(--ink);background-color:var(--paper);
+ background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+ background-position:right 1.25rem center,right .9rem center;background-size:.38rem .38rem;background-repeat:no-repeat
+}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+h1,h2,.quote{font:normal 2rem/1.12 Georgia,serif;letter-spacing:-.035em;margin:.4rem 0 .65rem}
+h1{font-size:1.9rem;display:flex;align-items:center;gap:1.2rem}
+h1:before,#seats button:before{content:'';display:inline-block;width:.6rem;height:.6rem;border-radius:1rem;background:#188579}
+h1:before{box-shadow:.8rem 0 #de6735,.4rem .65rem #5369b4;transform:translateY(-.3rem)}
+h2{font-size:clamp(2rem,4vw,3.1rem)}
+.quote{font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.23;letter-spacing:-.02em}
+header,nav,.bar,#seats,.option{display:flex;align-items:center;justify-content:space-between;gap:.45rem}
+header,.bar,#seats{flex-wrap:wrap}
+header,nav{border-bottom:1px solid var(--rule)}
+nav button{border-radius:0;border-bottom:3px solid transparent;padding:.7rem .25rem}
+nav [aria-current=true]{border-bottom-color:var(--green);color:var(--green)}
+nav b,.option b{color:var(--green);font:normal .9rem monospace;margin-right:.55rem}
+main{display:grid;grid-template-columns:46% 50%;gap:4%;align-items:start;padding:clamp(1rem,4vw,3rem) 0}
+#room{text-align:center}
+canvas,#still{display:block;touch-action:pan-y;cursor:grab;width:100%;aspect-ratio:6/5;filter:drop-shadow(0 .6rem .5rem #58361026)}
+canvas:active{cursor:grabbing}
+#seats{justify-content:center;margin:.55rem auto}
+#seats button{border-color:var(--rule);border-radius:2rem;padding:.45rem .8rem}
+#seats button:before{margin-right:.45rem}
+#seats button:nth-child(2):before{background:#de6735}
+#seats button:last-child:before{background:#5369b4}
+#seats [aria-pressed=true],button[aria-pressed=true],.note,.active{background:var(--wash)}
+p{margin:.5rem 0 .85rem}
+small,#hint,#mode,footer{font-size:.875rem;color:var(--text-mid,#425f58)}
+small{display:block;letter-spacing:.075em;text-transform:uppercase;font-weight:600;font-size:.8rem;color:var(--green)}
+.jo{color:var(--fd-terracotta-dark,#983c21)}
+h3{font-size:1.04rem;margin:1rem 0 .75rem}
+.bar{margin:.8rem 0;justify-content:flex-start}
+.bar button,details,.option{border:1px solid var(--rule)}
+.bar button{padding:.5rem .7rem}
+.bar button:first-child,.primary{background:var(--green);color:var(--fd-on-accent,#fffdf6)}
+.note,.option,details{border-radius:.75rem;margin:.6rem 0;padding:.8rem 1rem}
+.note p:last-child,details p:last-child{margin-bottom:0}
+details{padding:0 1rem}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+";display:inline-block;width:1.4rem}
+details[open]>summary:before{content:"−"}
+summary{list-style:none;font-weight:600;padding:.7rem 0;color:var(--green)}
+details[open]{padding-bottom:.85rem}
+.option{background:var(--paper);padding:0;align-items:stretch;gap:0}
+.option button:first-child{display:flex;text-align:left;align-items:baseline;flex:1;font-weight:450;font-size:1rem}
+.option .listen{border-left:1px solid var(--rule);border-radius:0 .75rem .75rem 0}
+.listen svg{vertical-align:middle}.listen{min-width:44px}.choice:active{background:var(--wash)}
+.primary{margin:.6rem .4rem .4rem 0}
+#mode,footer{border-top:1px solid var(--rule);padding-top:.7rem;margin-top:1rem}
+#listenbar{margin-top:.3rem;margin-bottom:1.15rem}
+#still[hidden],[hidden],body:not(.audio) .listen,body:not(.audio) #listenbar{display:none}
+@media(hover:hover) and (pointer:fine){button:not(.choice):hover,summary:hover{color:var(--green);background:var(--wash)}button.primary:hover,.bar button:first-child:hover{color:var(--fd-on-accent,#fffdfa);background:var(--fd-teal,#116456)}}
+@media(max-width:920px){nav{display:none}select{display:block;margin-top:.8rem}}
+@media(max-width:760px){main{display:block}canvas,#still{width:min(70%,13rem);margin:auto}#hint{margin-bottom:1rem}#seats button{padding:.4rem .65rem}h1{font-size:1.6rem}.option button{padding:.65rem}.bar{gap:.3rem}.bar button{font-size:.875rem}}
+</style></head>
+<body>
+<header><h1>Three Chairs</h1><button type="button" id="restart">Restart</button></header>
+<nav id="tabs" aria-label="Encounters"></nav>
+<select id="picker" aria-label="Choose encounter"></select>
+<main>
+<section id="room" aria-label="Meeting table">
+<canvas id="table" tabindex="0" aria-label="Rotate the table with arrow keys. Home resets the view."></canvas>
+<svg hidden id="still" aria-hidden="true" viewBox="-240 -184 480 349">
+<ellipse cy="38" rx="231" ry="121" fill="#f7dfc2"/>
+<defs><g id="figure"><ellipse cy="-24" rx="39" ry="37"/><circle cy="-74" r="29" fill="#e9ae77"/></g></defs>
+<use href="#figure" x="-136" y="-37" fill="#177a6a"/>
+<ellipse cx="136" cy="-40" rx="43" ry="26" fill="#bd522e"/>
+<use id="sister" href="#figure" x="136" y="-37" fill="#ed7447"/>
+<ellipse cy="-28" rx="95" ry="57" fill="#f9c388" stroke="#b67d47" stroke-width="5"/>
+<circle id="cup" cx="46" cy="-36" r="10" stroke="white" stroke-width="5" fill="#693d25"/>
+<use href="#figure" y="139" fill="#5669b4"/></svg>
+<div id="seats" role="group" aria-label="Reflect from a seat"></div>
+<div id="hint" aria-live="polite"></div>
+</section>
+<section aria-labelledby="title" id="scene">
+<noscript>Enable JavaScript to rehearse the conversation. Try this question first. Jo says “I can be there tomorrow.” What do you picture her doing?</noscript>
+<small id="stage"></small><h2 tabindex="-1" id="title"></h2>
+<div class="bar" id="listenbar"><button id="play" aria-pressed="false">Play scene</button><button id="follow" aria-pressed="false">Continue on choice</button></div>
+<div id="story"></div><div id="actions"></div><div id="history"></div>
+<div id="mode" role="status">Reading mode · No local English voice available. All dialogue appears in text.</div>
+</section>
+</main>
+<footer>Fictional communication practice · About five minutes per encounter. Discuss plans with your supervisor. This exercise cannot determine safety, discharge readiness or permission to share information. Nothing is recorded. Reloading clears choices.</footer>
+<script>
+'use strict';
+// Keep the transcript readable in source. Each row is a choice or a handoff.
+const ask=(clips,ask,choices)=>({clips,ask,choices});
+const end=(clips,title,feedback,cue,handoff,trap,why,coach)=>({clips,title,feedback,cue,handoff,trap,why,coach});
+const cases=[
+{title:"Going home",subtitle:"The offer",guide:"What does “being there” mean to each person?",roles:["What might Sam be picturing?","What has Jo actually offered?","What would “family available” mean to the next shift?"],setup:"Sam invited his sister, Jo, to plan the trip home from the unit tomorrow.",intro:"welcome",
+nodes:{
+start:ask(["offer"],"What would you ask first?",[["Sam, what did you picture when Jo said that?","patient"],["Jo, what time can you get here, and how long can you stay?","timing"],["So we can count on you to stay through dinner, Jo?","assume"]]),
+patient:ask(["dinner"],"What do you want to hear from Jo?",[["Jo, what did you have in mind?","both"],["Jo, could you move things around and stay for dinner?","push"]]),
+timing:ask(["ride"],"What would you say next?",[["Sam, how does that fit with what you were picturing?","heard"],["Great, the ride is set. Shall we move on?","skip"]]),
+assume:ask(["confused"],"How do you reopen the question?",[["I got ahead of you. Jo, what can you offer? Sam, what were you hoping for?","repair"],["Okay, let’s just get the pickup time down.","skipTime"]]),
+both:ask(["ride"],"Now that the mismatch is clear, try one more line.",[["Sam, what part of dinner do you wish you could share with Jo?","ask"],["Jo, is there any way you could stay?","stop"]]),
+heard:ask(["dinner"],"Whose idea comes next?",[["Sam, tell Jo what you’d miss most.","ask"],["Could someone else in the family come over instead?","unclear"]]),
+repair:ask(["ride","dinner"],"How would you bring them back together?",[["Sam, would you tell Jo what you’d like the two of you to do?","ask"],["Jo, could you change your plans?","stop"]]),
+push:ask(["limit"],"Jo has named a limit. Where do you go next?",[["I’m sorry I put you on the spot. Jo, what does the afternoon look like?","afterLimit"],["Sam, are you okay figuring out dinner on your own?","unclear"]]),
+skip:ask(["unasked"],"Sam just added something. Pick your next line.",[["I almost skipped over dinner. Sam, what would you want Jo to know?","ask"],["We have the ride. Let’s leave dinner for later.","open"]]),
+skipTime:ask(["ride"],"Is there another part of the plan to check?",[["Sam, what did you think would happen after the ride?","heard"],["Thanks, Jo. We’ll finish there for now.","rideOnly"]]),
+ask:end(["call","yes","agree"],"A ride and a call","Sam asked Jo directly for company while cooking. Jo named a time, and Sam confirmed it.","Give the next shift one sentence that preserves Jo’s limit and the dinner plan.","Jo offered a ride home at two and has to leave by three, and both agreed to a call at six while cooking.","Jo will take Sam home at two and stay through dinner. Sam and Jo will check in by phone later that evening.","The call replaces in-person company. Jo needs to leave by three.","lesson"),
+stop:end(["limit"],"A limit, still a gap","Jo repeated her limit. What kind of company would Sam want if Jo can’t stay?","What can you document without assuming someone will be there at dinner?","Jo offered a ride at two and will leave by three. Sam would like company at dinner. No evening arrangement was confirmed.","Jo will pick Sam up at two. Sam is comfortable being alone after three and expects a call at dinner.","Sam never confirmed feeling comfortable alone or arranged a call.","notice"),
+unclear:end(["unasked"],"“I guess” leaves a question","Sam described an expectation. No one in this exchange committed to being there for dinner.","Name the open question. What did Sam actually agree to?","Sam expected company at dinner. Jo has to leave by three. The evening plan is still open.","Sam will arrange to eat with someone else after Jo leaves. The family will handle dinner.","No one offered or confirmed an alternative.","notice"),
+open:end([],"The evening is still open","Sam named the mismatch. You postponed the dinner discussion without agreeing on a next step.","What would you carry forward for discussion?","Jo offered a ride at two and will leave by three. Sam expected to eat together. Dinner is unresolved.","Sam will sort out dinner alone after Jo takes him home. No further discussion is needed.","“I guess” did not settle what Sam wanted or who would be there.","notice"),
+rideOnly:end([],"Only the ride is clear","Jo clarified the ride. Sam never said what he expected afterward.","Which part of this plan can you state with confidence?","Jo offered a ride at two and will leave by three. Sam’s expectations for the evening were not explored.","Jo is picking Sam up at two and has arranged for someone else to cover dinner.","A pickup time says nothing about what happens at dinner.","notice"),
+afterLimit:ask(["ride"],"What would you like to hear from Sam?",[["Sam, what part of dinner would you miss most?","ask"],["Sam, are you okay figuring out dinner on your own?","unclear"]])}},
+{title:"What stays private",subtitle:"The invitation",guide:"What is Sam inviting Jo into?",roles:["What did Sam agree to discuss?","Can you make room for Jo’s worry?","Who gets to choose the topic?"],setup:"A different version of the meeting. Sam speaks to you first. Jo joins the meeting just after he finishes.",intro:"privacy",directions:{boundary:"before Jo enters",question:"joining the meeting"},
+nodes:{
+start:ask(["boundary","question"],"What would you say to both of them?",[["Jo, that sounds frightening. Sam, where would you like to start?","invite"],["Jo, could you step out so we can talk privately?","exit"],["Sam, could you tell Jo why you’d rather not talk about last night?","press"]]),
+invite:ask(["space"],"How do you follow Sam’s lead?",[["Jo, could we start with the ride and hear what would help at home?","shared"],["Sam, would you like a few minutes with Jo or with the team?","separate"]]),
+exit:ask(["excluded"],"What would help you check your assumption?",[["I moved too fast. Sam, who would you like here for the ride discussion?","backIn"],["Sam, would you prefer time with Jo, or time with us?","separate"]]),
+press:ask(["pressure"],"How do you respond to the pressure Sam felt?",[["No. I’m sorry I put you on the spot. What would you like Jo’s help with?","backIn"],["No, you don’t have to explain. Who would you like to talk with next?","separate"]]),
+backIn:ask(["relief"],"Sam has invited Jo back into the conversation.",[["Jo, can we start there and leave the rest for later?","shared"],["Sam, would you two like some time to make that plan?","separate"]]),
+shared:end(["stay"],"A place for both wishes","Jo can participate in planning the ride. Sam has not agreed to discuss last night in this meeting.","How would you describe the scope of the conversation without repeating the private details?","Sam asked for Jo’s help with the ride home and wanted to keep the conversation focused on getting home. Jo agreed.","Sam asked Jo to help with the trip home and agreed to revisit last night together once travel plans are settled.","Sam invited help with one topic. The group did not agree to reopen another one together.","privacyEnd"),
+separate:end(["quiet"],"Sam chooses who stays","Sam asked for time with Jo and a separate conversation with the team. The ride itself has yet to be worked out.","Which requests can you pass on, and which timing still needs confirmation?","Sam requested time with Jo to discuss the ride and would like to speak separately with the team later. A follow-up time remains to be set.","Sam and Jo arranged a ride and will meet with the team together later to discuss the rest.","Sam asked for time to make a plan with Jo and a separate conversation with the team.","privacyEnd")}},
+{title:"Checking in",subtitle:"The second text",guide:"Who is talking to whom?",roles:["What does the second text mean to Sam?","What might Jo want Sam to understand?","Who is doing the negotiating right now?"],setup:"Sam and Jo are discussing ordinary, nonurgent check-ins after discharge. They keep turning to you to settle it.",intro:"check",directions:{why:"looking at you",test:"looking at you",defend:"looking at you",withdraw:"looking at you",address:"turning to Jo",listen:"looking at Sam",bargain:"looking at Jo",tryit:"looking at Sam",guess:"looking at you"},
+nodes:{
+start:ask(["why","test"],"Which line would you try?",[["Sam, could you tell Jo what you’d like to happen after the first text?","direct"],["Jo, what’s happening for you while you wait?","worry"],["Sam, could you just reply right away so Jo knows you saw it?","agreeQuick"]]),
+direct:ask(["address","listen"],"Let them make it specific.",[["Sam, what feels doable tomorrow? Tell Jo.","plan"],["So, Jo, can we agree you’ll text less?","vague"]]),
+worry:ask(["defend"],"How do you bring Sam back in?",[["Sam, could you answer Jo directly? What would work for you?","direct"],["Let’s settle on fewer texts for now.","vague"]]),
+agreeQuick:ask(["withdraw"],"Sam says “fine.” What do you do with that?",[["I pushed for a quick yes. Sam, what would you actually want to say to Jo?","direct"],["Okay. Can we leave it there?","thin"]]),
+vague:ask(["guess"],"What would you do with Jo’s uncertainty?",[["Sam, could you offer Jo one example for tomorrow morning?","plan"],["Let’s check back another day.","open"]]),
+plan:end(["bargain","tryit"],"They set a time together","Sam proposed a reply window. Jo repeated the terms and described a one-day trial. They did not agree to a phone call.","Say the agreement aloud. What happens by noon?","For tomorrow, Jo will send one text after breakfast. Sam will reply by noon about whether he wants a call.","Jo will text after breakfast and call at noon. Sam agreed to be available for that call.","Noon is when Sam will say whether he wants a call. It is not a scheduled call.","checkEnd"),
+thin:end([],"A quick yes","Sam said he would answer every time and asked to leave. You haven’t heard whether they agree on timing.","How would you document Sam’s words without implying a shared agreement?","Sam said he would answer every time and asked to leave. A mutually workable texting plan was not confirmed.","Sam and Jo agreed that Sam will answer immediately whenever Jo texts. They will try this tomorrow.","One person said “fine.” You have not heard agreement from both or a trial time.","checkEnd"),
+open:end([],"“Less” is still undefined","Jo asked what fewer messages would actually look like. They left that question unanswered.","What is still missing from the plan?","Jo is willing to consider fewer texts. No shared texting schedule or reply window was confirmed.","Jo will send fewer messages tomorrow, and Sam will respond by an agreed time.","No reply deadline was set. The family is still deciding what “less” means.","checkEnd")}},
+{title:"The Rupture",subtitle:"The missed call",setup:"Sam’s sister Jo joins you to talk about tomorrow’s ride home. She wants to talk about yesterday first.",intro:"rIntro",guide:"After you respond to Jo’s anger, whose voice do you hear next?",roles:["When does Sam get to speak for himself?","What could another missed call cost Jo?","What are you tempted to promise to make this easier?"],directions:{rJo:"turning to you",rDefense:"looking at you",rCost:"glancing at Sam",rFine:"looking away",rObject:"turning to you",rWant:"turning to Jo",rCorrect:"looking at you",rNoRide:"speaking to Sam",rAsk:"looking at both of you",rHall:"standing up",rPause:"turning to you"},
+nodes:{
+start:ask(["rJo"],"Say your first response aloud.",[["I’m sure the team had a good reason. It gets busy here.","defend"],["You waited two hours and never heard from us. I’m sorry. What did that cost you?","cost"],["I’ll make sure the attending calls you at five today.","promise"]]),
+defend:ask(["rDefense"],"You feel the urge to explain. What do you say?",[["I just defended us. I’m sorry. What made it so hard to leave?","cost"],["I can give you the unit number again so you can reach us.","pause"]]),
+promise:ask(["rPromise"],"You haven’t checked the attending’s schedule.",[["I spoke too soon. I can’t promise five. I’m sorry. What did yesterday cost you?","cost"],["Yes. You can count on that call at five.","promised"]]),
+cost:ask(["rCost"],"Jo looks over at Sam. Where do you go next?",[["Sam, what did you want Jo to know when you asked her to come?","want"],["It’s clear how much you care. Can we count on you for the ride tomorrow?","fine"]]),
+fine:ask(["rFine"],"What did you hear in that “fine”?",[["I put you on the spot, Jo. Let’s slow down. Sam, what did you want Jo to know?","want"],["Thanks, Jo. I’ll tell the team you can drive him.","objection"]]),
+want:ask(["rWant"],"Sam has offered another possibility.",[["Jo, what do you want Sam to know about tomorrow?","repaired"],["Great. I’ll put Max down as your ride.","correct"]]),
+correct:ask(["rCorrect"],"What would you say after that correction?",[["You’re right. You offered to ask. Jo, what works for you tomorrow?","repaired"],["We can leave Max on the plan for now and sort out the details later.","unsettled"]]),
+pause:end(["rHall","rPause"],"A request to pause","Jo asked for a minute. Sam wants to speak with her before making plans. Neither has settled the ride.","How would you pass on Sam’s request without deciding for him when to restart?","Jo asked for a break. Sam wants to speak with her before planning continues. The ride remains open.","Jo declined to participate further. Sam and Jo will arrange the ride on their own.","A request for a minute tells you nothing about Jo’s willingness to return or arrange a ride.","rWait"),
+promised:end(["rCommit"],"A promise at five","Jo is about to leave work early again. You promised a call without checking with the attending.","What does the next clinician need to know about the expectation you created?","I promised Jo a call at five without confirming it with the attending. Jo plans to clock out early. I need to correct that with her now.","Jo will be available at five for her scheduled call with the attending. She can finalize the ride then.","You named a time and Jo relied on it. The attending never confirmed that time. The ride is also unresolved.","rTime"),
+objection:end(["rObject"],"Sam questions the yes","Sam heard the fear behind Jo’s answer. You told Jo you would count on her before asking how she felt about driving.","How can you preserve both Jo’s exact words and Sam’s concern?","Jo said “fine” after describing how hard it is to say no. Sam questioned whether she felt free to decline. The ride still needs clarification.","Jo agreed to drive tomorrow. Sam objected to having his sister involved in his care.","Sam questioned the pressure on Jo. He never asked to exclude her.","rRewind"),
+repaired:end(["rNoRide","rAsk"],"A clearer no","Jo can offer a conversation tonight and has ruled out driving tomorrow. Sam has a next step. The ride is still open.","What can the next shift rely on, and who will follow up?","Jo can talk tonight and cannot drive tomorrow. Sam will ask Max about a ride and report back. Transport is unconfirmed.","Jo will talk with Sam tonight. Max will drive tomorrow and Sam will confirm the pickup time.","Sam agreed to ask Max. No one has heard Max’s answer, and Jo offered a conversation without setting a time.","rCoach"),
+unsettled:end([],"An unanswered question","Sam corrected the assumption about Max. That correction still needs to reach the team.","How would you correct the impression that a ride has been arranged?","Sam mentioned asking Max for a ride. Max’s availability is unknown, and no ride has been confirmed.","Max is the agreed driver. Sam will ask which time works with Max’s shift.","Sam offered to ask. He did not confirm that Max was free or willing to drive.","rRewind")}},
+{title:"The Empty Chair",subtitle:"A clear no",intro:"eIntro",setup:"Sam is meeting with you alone. He wants to decide who, if anyone, gets involved.",guide:"What help did Sam choose, and who gets to take the next step?",roles:["What has Sam already made clear?","Could this chair stay empty and the meeting still be useful?","What makes you want to fill this chair?"],directions:{ePressure:"looking at you",eSelf:"reaching for his phone",eFeeling:"after a pause",eFriend:"after a moment",eWait:"looking up"},
+nodes:{
+start:ask(["eNo"],"Where do you start?",[["I hear you. We can leave it there. Is there anything you’d like me to understand?","share"],["Could we call her together, just for a minute? You could do all the talking.","push"],["Okay. Would you like it to be just the two of us in this meeting?","only"]]),
+push:ask(["ePressure"],"Sam has already answered you. What do you say?",[["You did. I pushed, and I’m sorry. We can leave it there. Is there anything you want me to know?","share"],["You did. I’m sorry. You don’t owe me an explanation. We can keep this meeting just us.","only"]]),
+only:ask(["eOnly"],"What would make this meeting useful to Sam?",[["Just us. What would you like to use our time for?","alone"],["Is there anyone else we could bring in instead?","stop"]]),
+share:ask(["eShare"],"What do you want Sam to hear from you?",[["What was that like for you?","feeling"],["Thanks for telling me. What would you like us to work on together today?","alone"]]),
+feeling:ask(["eFeeling"],"Sam pauses. What would you ask?",[["What kind of support, if any, would feel different?","friend"],["Should we leave this here, or would you like me to check back about support another day?","later"]]),
+friend:ask(["eFriend"],"What does mentioning Dee mean here?",[["What, if anything, would you like to happen with Dee?","self"],["Let me call Dee and see when she’s free.","wait"]]),
+wait:ask(["eWait"],"Sam has corrected you. What do you do with that?",[["You’re right. I moved too fast. I’m sorry. What would you like me to do, if anything?","self"],["I hear you. I won’t call Dee. Thank you for correcting me.","example"]]),
+alone:end(["eBoss"],"Time for Sam","Sam chose a meeting with just you. He wants company while he works out what to tell his boss.","How would you pass on Sam’s request without taking over his call?","Sam does not want his mother contacted. He asked me to sit with him while he works out what to say to his boss.","Sam declined support and asked the team to notify his employer that he will be out tomorrow.","Sam asked for help finding the words. He did not ask the team to speak to his employer.","eAloneCoach"),
+stop:end(["eStop"],"No one else today","Sam has asked to stop looking for another person. He wants to use the meeting to talk about tomorrow.","What can another team member pick up without repeating the pressure?","Sam asked us to stop asking who else to involve today. He wants to talk about tomorrow with the team.","Sam is unwilling to plan for tomorrow and declines all further support.","He asked to change the subject. He still wants to plan with you.","eStopCoach"),
+self:end(["eSelf"],"His words, his text","Sam wants help with a message he will send himself. Dee has not joined the conversation.","What exactly is the team’s part in reaching out?","Sam asked us not to call his mother or Dee. He wants help drafting a text to Dee that he will send himself.","Sam chose Dee as his contact and asked the team to invite her to the next meeting.","Sam chose to write to Dee himself. He explicitly asked the team not to call her.","eSelfCoach"),
+later:end(["eLater"],"Ask Sam tomorrow","Sam chose a time to revisit the question. His brother has not been invited.","Who should the next clinician speak with tomorrow?","Sam does not want his mother called. He asked us to check with him tomorrow about whether to invite his brother.","Sam asked the team to call his brother tomorrow to arrange a family meeting.","Sam asked to be asked again. He has not requested a call to his brother.","eLaterCoach"),
+example:end([],"A name, no invitation","Sam described quiet company and corrected your assumption. You agreed not to call Dee.","How would you describe what Sam told you about Dee?","Sam described a friend who helps by sitting quietly. He did not ask us to contact her. He also asked us not to call his mother.","Sam agreed to contact Dee himself and will let the team know when she can visit.","Sam gave an example. You have no agreement about a message, a visit or who will follow up.","eExampleCoach")}}
+];
+const lines={address:["sam","Jo, I do want to hear from you. I just need some time to answer before the next one comes in."],
+agree:["sam","Six is good. Let’s do that."],
+bargain:["sam","How about one text after breakfast? I can let you know by noon if I’m up for a call."],
+boundary:["sam","Can we just talk about getting home? I don’t want to get into what happened last night."],
+call:["sam","It’s the quiet when I’m cooking. Jo, would you put me on speaker while you make dinner?"],
+check:["faculty","Now Sam and Jo are trying to agree on a check-in. You have a minute left. Pay attention to who they’re looking at when they answer."],
+checkEnd:["faculty","Did they agree with each other, or did they agree with you? Listen for the moment the two of them start making a plan in their own words."],
+checkExtra:["faculty","If you never heard that moment, where would you pause and try again?"],
+compareAsk:["faculty","What changed in what you can tell the next shift?"],
+confused:["jo","Wait. The whole evening? I thought you meant a ride."],
+defend:["jo","I know it’s a lot. I’m scared, and I don’t know what you want me to do instead."],
+dinner:["sam","Oh. I thought you were gonna stay for dinner. I really don’t want to eat alone that first night."],
+eAloneCoach:["faculty","What changed when you stopped looking for someone else to fill the chair?"],
+eBoss:["sam","Can you sit with me while I figure out how to tell my boss I’m out tomorrow?"],
+eExampleCoach:["faculty","Listen to the distance between naming a friend and asking the team to call. What would you say to Sam now?"],
+eFeeling:["sam","I was the one in the hospital, and somehow I was the one making everybody else feel better."],
+eFriend:["sam","My friend Dee can sit next to me and say absolutely nothing. I like that."],
+eIntro:["faculty","Sam asked to meet alone. Listen to what he’s saying no to. Notice if you start looking for a way to change his mind."],
+eLater:["sam","Could you ask me tomorrow about inviting my brother? Today, just us."],
+eLaterCoach:["faculty","Imagine the next clinician reading the words, “Brother tomorrow.” What would you add so they know who to speak to first?"],
+eNo:["sam","Please don’t call my mom. I know what you’re going to say. She means well. Still, no."],
+eOnly:["sam","Yeah. Just us. I’m tired of having to make everybody else feel better."],
+ePressure:["sam","So I have to convince you? I thought I already said no."],
+eSelf:["sam","I’ll text Dee myself. Please don’t call her. I just want help finding the words."],
+eSelfCoach:["faculty","The chair is still empty. What kind of help did Sam ask for? What did he want to do himself?"],
+eShare:["sam","Last time I told her I was here, my aunt was texting me before we even hung up."],
+eStop:["sam","I need you to stop asking who else. Can we talk about tomorrow?"],
+eStopCoach:["faculty","Sam had to say no again. Try a sentence that takes the pressure off him without asking him another question."],
+eWait:["sam","Wait. I gave you an example. I didn’t ask you to call her."],
+excluded:["jo","Okay. I guess I’ll go sit in the hall. I didn’t realize I was making it worse."],
+fit:["faculty","Your handoff fits the exchange."],
+guess:["jo","I can try to text less. I’m not sure what “less” means to you, though."],
+lesson:["faculty","A ride and company at dinner are two different promises. Try saying the plan back in one sentence, and leave room for either person to correct you."],
+limit:["jo","I wish I could stay. But I really do have to leave by three."],
+listen:["jo","Okay. One message. And if you’re in the middle of something, when should I expect to hear back?"],
+miss:["faculty","That goes beyond what you heard."],
+notice:["faculty","Hold on to that gap. If I wrote “family available” in my note, what would the next person on the team picture? What would you ask Sam and Jo before you wrote it?"],
+offer:["jo","Yeah, of course. I can be there tomorrow."],
+pressure:["sam","I already said I don’t want to talk about it. Do I have to explain why?"],
+privacy:["faculty","Let’s go back to the start of the meeting. Sam asked Jo to join us. Listen for what Sam actually wants help talking about."],
+privacyEnd:["faculty","Sam wanted Jo in the room and wanted one topic left alone. How did your words make space for both of those wishes?"],
+question:["jo","You called me in tears last night. I’ve been up worrying. Can somebody tell me what happened?"],
+quiet:["sam","Could Jo and I have a minute to talk about the ride? I’d rather do the rest with you later."],
+quiz:["faculty","Which handoff fits this conversation?"],
+rAsk:["sam","Okay. I’ll ask Max. I’ll let you both know what he says."],
+rCoach:["faculty","Go back to the moment Jo told you what saying no might mean to her. What did Sam get to say once there was room for both of them?"],
+rCommit:["jo","All right. I’ll clock out at five. Please don’t leave me waiting again."],
+rCorrect:["sam","I said I could ask. I don’t even know if he’s working."],
+rCost:["jo","I clocked out early. I keep saying yes because I’m scared he’ll think I gave up on him."],
+rDefense:["jo","I’m busy too. I lost half a shift. You didn’t even ask."],
+rFine:["jo","Fine. Just give me a time."],
+rHall:["jo","I already have that number. I need a minute. I’ll be in the hall."],
+rIntro:["faculty","What do you want to say when someone tells you your team let them down? Notice that first impulse. Give it a second."],
+rJo:["jo","I sat in my car for two hours yesterday waiting for your call. Nobody called. And now you want me to take him home?"],
+rNoRide:["jo","I’m here, Sam. I can talk tonight, but I can’t do the drive tomorrow."],
+rObject:["sam","Wait. You heard her say she’s scared to say no. How is that a yes?"],
+rPause:["sam","Can we stop for a minute? I want to talk to Jo before we make any plans."],
+rPromise:["jo","Is that a promise? Because I’d have to leave work early again."],
+rRewind:["faculty","Take that last sentence back. What could you say that owns your part and gives them a choice about what happens next?"],
+rTime:["faculty","Imagine Jo clocking out early again. What did you just set in motion? How would you correct that promise before she leaves?"],
+rWait:["faculty","Sam asked for a pause. If you gave the next shift one sentence, how would you keep that request in it?"],
+rWant:["sam","Jo, I wanted you here. I didn’t know you were missing work. I can ask Max for a ride."],
+relief:["sam","Thanks. Jo, will you stay? I need your help with the ride. I can talk to the team alone later."],
+retryTip:["faculty","Choose a different line, then compare handoffs in the debrief."],
+ride:["jo","I can give Sam a ride home at two. I have to leave by three to pick up my kid."],
+space:["sam","I want you here, Jo. I’m just not ready to talk about that. Can we start with the ride?"],
+stay:["jo","I can do that. I’d just like to know what you want me to do when we get home."],
+test:["sam","It starts with, “How are you?” Ten minutes later it’s, “Where are you?” I feel like I’m being tested."],
+tryit:["jo","One text after breakfast. I’ll give you till noon. We can try that tomorrow."],
+unasked:["sam","I guess I’ll figure something out. I just thought we’d be eating together."],
+welcome:["faculty","Let’s try something. Sam invited his sister, Jo, to talk about getting home tomorrow. Listen to her first sentence. What do you picture happening that evening?"],
+why:["jo","I text him, and if I don’t hear back, I text again. What else am I supposed to do?"],
+withdraw:["sam","Fine. I’ll answer every time. Can we go now?"],
+yes:["jo","Yeah, I can call you at six. Does that work?"]};
+// A miniature in world coordinates, projected at 36 degrees to match the seat hit targets.
+function prepareRenderer(canvas,empty=false){
+ const c=canvas.getContext('2d');
+ if(!c)throw Error('Canvas unavailable');
+ const {sin,cos,PI}=Math,H=.809,S=.588;
+ function tint(g,list){
+  list.forEach((col,i)=>g.addColorStop(i/(list.length-1),'#'+col));
+  return g
+ }
+ const band=(x,r,...list)=>tint(c.createLinearGradient(x-r,0,x+r,0),list);
+ const glow=(x,y,r,...list)=>tint(c.createRadialGradient(x,y,0,x,y,r),list);
+ function oval(x,y,r,fill,h=S*r,stroke,size){
+  c.beginPath();c.ellipse(x,y,r,h,0,0,2*PI);
+  if(fill){c.fillStyle=fill;c.fill()}
+  if(stroke){c.strokeStyle=stroke;c.lineWidth=size;c.stroke()}
+ }
+ function shade(x,y,r,h,alpha=1){
+  c.save();c.globalAlpha=alpha;c.translate(x,y);c.scale(1,h/r);
+  oval(0,0,r,glow(0,0,r,'4a2517ba','6d3c2054','8e5a2900'),r);
+  c.restore()
+ }
+ function line(x,y,b,d,w,color){
+  c.beginPath();c.moveTo(x,y);c.lineTo(b,d);c.lineWidth=w;c.strokeStyle=color;c.stroke()
+ }
+ function disc(x,y,r,d,side,top,edge='#fff7'){
+  c.fillStyle=side;
+  oval(x,y+d,r,side);c.fillRect(x-r,y,2*r,d);
+  oval(x,y,r,top,S*r,edge,1.2)
+ }
+ const paints=[
+  ['073f3d','0c685d','1c9581','55bfab','b9ebce'],
+  ['9b301b','c54925','e66739','fc935e','ffd0aa'],
+  ['2d357e','404fa4','546acb','8397ea','d0dcff']
+ ];
+ return function draw(angle,tag){
+  const w=Math.min(1500,Math.ceil(canvas.getBoundingClientRect().width*Math.max(1.5,window.devicePixelRatio||1)));
+  if(!w)return;
+  if(w!==canvas.width||canvas.height!==Math.round(w*5/6)){
+   canvas.width=w;canvas.height=Math.round(w*5/6)
+  }
+  const s=w/704;
+  c.setTransform(s,0,0,s,w/2,w*366/704);
+  c.clearRect(-353,-367,706,590);c.lineCap='round';c.lineJoin='round';
+  // The plinth and woven rug
+  disc(0,14,314,10,band(0,314,'9e5b2d','d89652','aa6236','975123'),'#b26b36');
+  disc(0,3,320,16,band(0,320,'cb844a','f4c184','e9ad71','c37d43','a96635'),'#efbc80');
+  disc(0,0,305,5,band(0,305,'f7e1b7','dbbd8d','ba9066'),glow(-92,-85,380,'fff9e8','fff2d8','e9d6b4'));
+  for(const r of [288,298])oval(0,0,r,null,r*S,'#caac7b',1.25);
+  c.setLineDash([.9,4]);oval(0,0,293,null,293*S,'#fff9e5',2);c.setLineDash([]);
+  shade(33,-20,204,121,.61);shade(3,3,93,57);
+  const chairs=[-2*PI/3,2*PI/3,0].map((t,i)=>{
+   const a=t-angle,vacant=empty&&i===1,r=vacant?242.5:219;
+   return {x:r*sin(a),y:r*cos(a)*S,a:a+(vacant ? .122 : 0),i,vacant}
+  }).sort((a,b)=>a.y-b.y);
+  for(const {x,y,a,i} of chairs){
+   shade(x+12,y-7,98,56,.81);
+   if(tag===i+1)oval(x*.97,y*.97,71,null,71*S,'#'+paints[i][2]+'bb',2);
+   for(const u of [-1,1])for(const v of [-1,1]){
+    const p=u*cos(a)+v*sin(a),q=S*(v*cos(a)-u*sin(a));
+    shade(x+39*p,y+39*q,17,9)
+   }
+  }
+  function chair({x,y,a,i,vacant}){
+   const [dark,mid,base,lit,rim]=paints[i];
+   for(const u of [-1,1])for(const v of [-1,1]){
+    const p=u*cos(a)+v*sin(a),q=S*(v*cos(a)-u*sin(a));
+    line(x+39*p,y+39*q-4,x+29*p,y+29*q-61,12,band(x+34*p,10,'eeb576','ba7545','83502d'))
+   }
+   disc(x,y-68,61,10,band(x,61,mid,dark,mid,dark), '#'+mid);
+   disc(x,y-74,56,7,band(x,56,lit,mid,dark),band(x,59,lit,base,mid));
+   // Split the curved back at the silhouette so it wraps the sitter correctly.
+   function back(front){
+    for(const k of [-.75,0,.75]){
+     const t=a+k;if((cos(t)>0)!==front)continue;
+     const X=x+55*sin(t),Y=y+S*55*cos(t);
+     line(X,Y-64,X+4*sin(t),Y-110,9,band(X,6,lit,base,mid,dark))
+    }
+    const arc=(t,r,z)=>[x+r*sin(t),y+r*S*cos(t)-H*z+3*(t-a)**2];
+    for(let b=a-1.03;b<a+1.0299;){
+     const turn=PI*(Math.floor((b+PI/2+.00001)/PI)+.5);
+     const end=Math.min(turn,a+1.03);
+     if((cos((b+end)/2)>0)===front){
+      const curve=(from,to,r,z)=>{for(let j=0;j<=22;j++)c.lineTo(...arc(from+(to-from)*j/22,r,z))};
+      // Give the ends and the outside of the bent wood real thickness.
+      for(const t of [b,end]){
+       c.beginPath();
+       for(const [r,z] of [[54,122],[64,122],[68,161],[58,161]])c.lineTo(...arc(t,r,z));
+       c.closePath();c.fillStyle='#'+mid;c.fill();c.lineWidth=1;c.strokeStyle='#'+mid;c.stroke()
+      }
+      if(!front){
+       c.beginPath();curve(b,end,64,122);curve(end,b,68,161);c.closePath();
+       c.fillStyle=band(x,69,mid,base,mid);c.fill()
+      }
+      c.beginPath();curve(b,end,front?64:54,122);curve(end,b,front?68:58,161);c.closePath();
+      c.fillStyle=front?band(x,69,mid,base,lit,base,mid):band(x,69,dark,mid,base,mid,dark);
+      c.strokeStyle='#'+mid;c.lineWidth=2;c.stroke();c.fill();
+      c.beginPath();curve(b,end,68,161);curve(end,b,58,161);c.closePath();
+      c.lineWidth=1;c.fillStyle=band(x,68,lit,rim,lit);c.fill();c.strokeStyle='#'+lit;c.stroke()
+     }
+     b=end
+    }
+   }
+   back(false);
+   if(!vacant){
+    const X=x-4*sin(a),Y=y-4*S*cos(a);
+    c.save();c.translate(X,Y);
+    shade(0,-75,54,30);
+    c.beginPath();c.moveTo(-43,-80);
+    c.bezierCurveTo(-42,-131,-35,-162,0,-159);
+    c.bezierCurveTo(35,-162,42,-131,43,-80);
+    c.bezierCurveTo(43,-46,-43,-46,-43,-80);
+    c.fillStyle=band(0,43,base,lit,base,mid,dark,mid);c.fill();
+    c.save();c.clip();shade(6,-157,64,59,.9);c.restore();
+    oval(0,-151,18,'#'+dark);
+    const wood=i===2?['ffebc5','ebbc7f','d0955c','a56736','ce8951']:['ffdaaa','e9ad70','c98346','985526','b5743c'];
+    oval(0,-184,41,glow(-16,-204,69,...wood),41);
+    c.restore()
+   }
+   back(true)
+  }
+  chairs.filter(o=>o.y<0).forEach(chair);
+  disc(0,-10,59,8,band(0,59,'efbd83','aa6430','945325'),band(0,59,'e6a96a','bf7a46'));
+  shade(1,-11,44,24);
+  disc(0,-106,22,95,band(0,22,'b46636','cd8a4a','894520','703719'),'#a75d24');
+  disc(0,-112,115,12,band(0,115,'dc9054','be7647','9f5426'),'#cb8c4f');
+  disc(0,-126,130,13,band(0,130,'e7ab68','ffd496','d99659','ae6630'),glow(-66,-181,232,'ffe1ad','f8cc8e','edb77a'));
+  c.save();c.translate(0,-126);c.scale(1,S);c.rotate(angle);
+  // A ruled notebook, pencil and wood grain
+  for(let j=-120;j<=120;j+=6){
+   const d=Math.sqrt(126*126-j*j);
+   line(-d,j,d,j+.7,1,'#a05a2210')
+  }
+  c.save();c.translate(30,61);c.rotate(.19);shade(3,4,46,49);
+  c.fillStyle='#344264';c.fillRect(-25,-33,51,66);
+  c.fillStyle='#efddbb';c.fillRect(-23,-37,48,64);
+  c.fillStyle='#fffceb';c.fillRect(-23,-42,48,64);
+  for(let j=-27;j<10;j+=6)line(-16,j,18,j,.9,'#c8b999');
+  line(-17,27,-17,36,3,'#db7959');
+  c.rotate(-.27);line(36,16,36,-37,5,'#d9952b');
+  line(36,-37,36,-44,3,'#57372a');line(36,15,36,21,5,'#e77456');
+  c.restore();c.restore();
+  function mug(u,v,rot){
+   const x=u*cos(angle)-v*sin(angle),y=-126+(v*cos(angle)+u*sin(angle))*S;
+   shade(x+4,y,31,16);
+   disc(x,y-2,21,2,'#9c6535','#c38549');
+   const h=cos(rot+angle);
+   oval(x+h*18,y-13,8*Math.abs(h)+.5,null,7,'#fffbe9',4);
+   disc(x,y-21,14,15,band(x,14,'e0c8a9','fffef8','f8f6e8','bfac90'),'#fffbea');
+   oval(x,y-20,11,'#643621')
+  }
+  mug(-76,-28,2.89);
+  if(!empty)mug(71,-39,.32);
+  chairs.filter(o=>o.y>=0).forEach(chair)
+ }
+}
+
+const $=id=>document.getElementById(id);
+function el(parent,tag,text='',style=''){
+ const e=document.createElement(tag);
+ e.textContent=text;e.className=style;
+ parent.append(e);return e
+}
+function button(parent,text,fn,style=''){
+ const b=el(parent,'button',text,style);b.onclick=fn;return b
+}
+const story=$('story'),actions=$('actions'),historyPane=$('history'),title=$('title');
+const names={sam:'Sam · patient',jo:'Jo · Sam’s sister',you:'You · learner',faculty:'Teaching prompt'};
+let ep=0,route=[],guess=null,previous=null,started=false,playlist=[],follow=false;
+const current=()=>cases[ep];
+function trace(episode,path){
+ let key='start';
+ const steps=[];
+ for(const i of path){
+  const [words,dest]=episode.nodes[key].choices[i];
+  steps.push({key,words});key=dest
+ }
+ return {steps,key,node:episode.nodes[key]}
+}
+const answerPair=(episode,key)=>{
+ const n=episode.nodes[key], pair=[n.handoff,n.trap];
+ return (cases.indexOf(episode)+Object.keys(episode.nodes).indexOf(key))%2?pair.reverse():pair
+};
+function splitAttempts(episode,first,second){
+ const cut=first.findIndex((v,i)=>v!==second[i]);
+ if(cut<0)return null;
+ return [first,second].map(path=>{
+  const {steps,node}=trace(episode,path);
+  return [steps[cut].words,node.handoff]
+ })
+}
+// Each opt-in request is pinned to an installed English voice, never the browser default.
+let engine,voices=[],token=0,owner=null,active=null,playing=null;
+function cancel(){
+ ++token;
+ active?.classList.remove('active');active=null;
+ if(owner)owner.setAttribute('aria-pressed','false');
+ owner=null;$('play').textContent='Play scene';
+ if(playing){playing=null;engine.cancel()}
+}
+function unavailable(){
+ voices=[];cancel();setFollow(false);document.body.classList.remove('audio');
+ $('mode').textContent='Reading mode · Local speech unavailable. All dialogue appears in text.'
+}
+function installed(list){return list.filter(v=>v.localService===true&&/^en(?:[-_]|$)/i.test(v.lang))}
+function refreshVoices(){
+ try{
+  voices=installed(engine.getVoices());
+  if(!voices.length){unavailable();return}
+  document.body.classList.add('audio');
+  $('mode').textContent='Device voices · Use the speaker beside a reply to hear it without choosing. Select the words to continue.'
+ }catch{unavailable()}
+}
+function play(queue,b){
+ const again=b===owner;cancel();
+ if(again||!voices.length||!queue.length)return;
+ const epoch=token;
+ owner=b;b.setAttribute('aria-pressed','true');
+ if(b===$('play'))b.textContent='Stop';
+ function next(i){
+  if(token!==epoch)return;
+  if(i===queue.length){cancel();return}
+  const [role,text,target]=queue[i];
+  active?.classList.remove('active');active=target;active?.classList.add('active');
+  try{
+   const voice=voices[Object.keys(names).indexOf(role)%voices.length];
+   if(!voice||voice.localService!==true){unavailable();return}
+   const u=playing=new SpeechSynthesisUtterance(text);
+   u.voice=voice;u.lang=voice.lang;u.rate=.97;
+   u.onend=()=>{if(epoch===token&&playing===u){playing=null;next(i+1)}};
+   u.onerror=()=>{if(epoch===token&&playing===u)unavailable()};
+   engine.speak(u)
+  }catch{unavailable()}
+ }
+ next(0)
+}
+function setFollow(on){
+ follow=on;$('follow').setAttribute('aria-pressed',String(on))
+}
+$('play').onclick=()=>play(playlist,$('play'));
+$('follow').onclick=()=>setFollow(!follow);
+try{
+ engine=window.speechSynthesis;
+ if(engine&&window.SpeechSynthesisUtterance){
+  refreshVoices();engine.addEventListener?.('voiceschanged',refreshVoices)
+ }
+}catch{unavailable()}
+window.addEventListener('pagehide',cancel);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});
+function hearAt(parent,label,queue){
+ const b=button(parent,'',()=>play(queue,b),'listen');
+ b.setAttribute('aria-label',label);b.title=label;b.setAttribute('aria-pressed','false');
+ b.innerHTML='<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4 5 9H2v6h3l6 5ZM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg>'
+}
+// Seat positions use the same projection as the miniature.
+const canvas=$('table'),seatBar=$('seats'),hint=$('hint'),models=[];
+const rad=Math.PI/180,angles=[-100,140,20,0];
+let angle=0,frame=0,selected=3,held=null,draw=null;
+function paint(){if(draw)draw(angle,(selected+1)%4)}
+function rotate(to,instant=false){
+ cancelAnimationFrame(frame);
+ const from=angle,delta=Math.atan2(Math.sin(to-angle),Math.cos(to-angle));
+ if(instant||!draw||Math.abs(delta)<.01||matchMedia('(prefers-reduced-motion: reduce)').matches){angle=to;paint();return}
+ const start=performance.now();
+ function move(now){
+  const u=Math.max(0,Math.min(1,(now-start)/450));
+  angle=from+delta*(1-Math.cos(Math.PI*u))/2;
+  paint();if(u<1)frame=requestAnimationFrame(move)
+ }
+ frame=requestAnimationFrame(move)
+}
+function seat(i,manual=false,instant=false){
+ if(manual)cancel();
+ selected=i;
+ [...seatBar.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+ hint.replaceChildren();
+ if(manual&&i<3){
+  const text=current().roles[i];el(hint,'span',text);
+  hearAt(hint,'Hear this question',[['faculty',text,hint]])
+ }else hint.textContent=(draw?'Drag to rotate. ':'')+'Choose a seat for a reflection question.';
+ rotate(angles[i]*rad,instant)
+}
+function stage(i,instant){
+ const empty=ep===4;
+ held=null;
+ try{
+  if(!models[+empty])models[+empty]=prepareRenderer(canvas,empty);
+  draw=models[+empty]
+ }catch{draw=null}
+ canvas.hidden=!draw;
+ $('still').toggleAttribute('hidden',!!draw);
+ $('sister').toggleAttribute('hidden',empty);
+ $('cup').toggleAttribute('hidden',empty);
+ canvas.setAttribute('aria-label',(empty?'Sam, an empty chair and you.':'Sam, Jo and you.')+' Rotate with arrow keys. Home resets the view.');
+ seatBar.replaceChildren();
+ ['Sam',empty?'Empty seat':'Jo','You'].forEach((t,k)=>button(seatBar,t,()=>seat(k,true)));
+ seat(i,false,instant)
+}
+canvas.onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight','Home'].includes(e.key))return;
+ e.preventDefault();
+ if(e.key==='Home')seat(3,true);else rotate(angle+(e.key==='ArrowLeft'?-1:1)*Math.PI/6)
+};
+canvas.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ cancelAnimationFrame(frame);canvas.setPointerCapture(e.pointerId);
+ held={id:e.pointerId,x:e.clientX,angle}
+};
+canvas.onpointermove=e=>{
+ if(!held||held.id!==e.pointerId)return;
+ const d=e.clientX-held.x;
+ if(!held.drag&&Math.abs(d)<4)return;
+ held.drag=true;angle=held.angle-4.3*d/canvas.clientWidth;paint()
+};
+canvas.onpointercancel=()=>held=null;
+canvas.onpointerup=e=>{
+ if(!held||held.id!==e.pointerId)return;
+ const tap=!held.drag;held=null;if(!tap)return;
+ const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)*704/r.width,y=(e.clientY-r.top)*704/r.width-366;
+ [-120,120,0].forEach((t,k)=>{
+  const vacant=ep===4&&k===1,a=t*rad-angle,radius=vacant?242.5:215;
+  if(Math.hypot(x-radius*Math.sin(a),.57*(y+.809*(vacant?119:176)-.588*radius*Math.cos(a)))<58)seat(k,true)
+ })
+};
+window.addEventListener('resize',paint);
+function navigate(i,focus=true){
+ ep=i;route=[];guess=null;previous=null;started=false;setFollow(false);
+ document.title='Three Chairs · '+current().title;
+ $('picker').value=i;
+ [...$('tabs').children].forEach((b,k)=>b.setAttribute('aria-current',String(k===i)));
+ show(focus,true)
+}
+function addLine(host,queue,role,text,label=names[role],quote=false){
+ const block=el(host,'div');
+ const caption=el(block,'small',label,role);
+ const record=[role,text,block];queue.push(record);
+ hearAt(caption,'Hear '+label,[record]);
+ el(block,'p',quote?'“'+text+'”':text,quote?'quote':'')
+}
+function dialogue(host,queue,key){
+ const [role,text]=lines[key],d=current().directions?.[key];
+ addLine(host,queue,role,text,names[role]+(d?' · '+d:''),role!=='faculty')
+}
+function fold(parent,name,queue){
+ const box=el(parent,'details');el(box,'summary',name);
+ const b=button(box,'Play this section',()=>play(queue,b),'listen');
+ box.ontoggle=()=>{if(!box.open&&box.contains(owner))cancel()};
+ return box
+}
+function historyOf(a,steps,n){
+ const queue=[],box=fold(historyPane,'Review conversation',queue);
+ for(const step of steps){
+  for(const k of a.nodes[step.key].clips)dialogue(box,queue,k);
+  addLine(box,queue,'you',step.words)
+ }
+ n.clips.forEach(k=>dialogue(box,queue,k));
+ if(guess)addLine(box,queue,'you',guess,'Your handoff')
+}
+function comparison(a){
+ const pairs=previous&&splitAttempts(a,previous,route);
+ if(!pairs)return;
+ const queue=[],box=fold(actions,'Compare both handoffs',queue);
+ pairs.forEach(([words,handoff],i)=>{
+  el(box,'h3',i?'This attempt':'First attempt');
+  addLine(box,queue,'you',words,'You said',true);
+  addLine(box,queue,'you',handoff,'Supported handoff')
+ });
+ dialogue(box,queue,'compareAsk')
+}
+function choose(text,i,fn,earlier){
+ const row=el(actions,'div','','option'),letter='ABC'[i];
+ const b=button(row,'',fn,'choice');
+ el(b,'b',letter);
+ const label=el(b,'span',text);
+ if(earlier)el(label,'small','Last choice');
+ hearAt(row,'Preview '+letter+' without choosing',[['you',text,row]])
+}
+function advance(){show();if(follow)play(playlist,$('play'))}
+function retry(){
+ previous=route.slice();route.pop();guess=null;setFollow(false);show()
+}
+function back(){
+ setFollow(false);
+ if(guess)guess=null;
+ else if(route.length)route.pop();
+ else started=false;
+ show()
+}
+function show(focus=true,reset=false){
+ cancel();playlist=[];
+ for(const host of [story,actions,historyPane])host.replaceChildren();
+ const a=current(),{steps,key,node:n}=trace(a,route),end=!!n.handoff;
+ const first=lines[n.clips[0]]?.[0];
+ stage(!started||guess?3:first==='sam'?0:first==='jo'?1:2,reset);
+ $('stage').textContent='0'+(ep+1)+' / '+(guess?'Debrief':end?'Your handoff':started?'Your next line':'Family meeting');
+ title.textContent=guess?n.title:end?'What can you pass on?':started?key==='start'?a.subtitle:'In the room':a.title;
+ function prompt(text,tag='p'){
+  const target=el(story,tag,text);playlist.push(['faculty',text,target])
+ }
+ if(!started){
+  prompt(a.setup);dialogue(story,playlist,a.intro)
+ }
+ if(!guess){
+  if(steps.length)addLine(story,playlist,'you',steps.at(-1).words,'You said');
+  n.clips.forEach(k=>dialogue(story,playlist,k))
+ }
+ if(!started){
+  button(actions,'Choose your next line',()=>{started=true;show();if(follow)play([playlist.at(-1)],$('play'))},'primary')
+ }else if(guess){
+  addLine(story,playlist,'you',guess,'Your handoff');
+  prompt(lines[guess===n.handoff?'fit':'miss'][1],'h3');
+  prompt(n.feedback);prompt(n.why);
+  const note=el(story,'div','','note');
+  addLine(note,playlist,'you',n.handoff,'One possible handoff');
+  dialogue(story,playlist,n.coach);
+  if(ep===2&&key!=='plan')prompt(lines.checkExtra[1]);
+  if(ep===4)prompt('Carry Sam’s request forward. He asked the team not to call his mother.');
+  comparison(a);
+  if(ep>=3)button(actions,'Retry this moment',retry,'primary');
+  button(actions,'Try another opening',()=>navigate(ep),ep<3?'primary':'');
+  if(ep<cases.length-1)button(actions,'Next · '+cases[ep+1].title,()=>navigate(ep+1));
+  else{
+   const queue=[],box=fold(actions,'Five questions to try',queue);
+   cases.forEach(e=>addLine(box,queue,'faculty',e.guide,e.title))
+  }
+ }else if(end){
+  prompt(n.cue);prompt(lines.quiz[1],'h3');
+  answerPair(a,key).forEach((text,i)=>choose(text,i,()=>{guess=text;advance()}))
+ }else{
+  prompt(n.ask,'h3');
+  const same=previous&&route.length<previous.length&&route.every((v,i)=>previous[i]===v);
+  if(same)prompt(lines.retryTip[1]);
+  n.choices.forEach(([text],i)=>choose(text,i,()=>{route.push(i);advance()},same&&i===previous[route.length]))
+ }
+ if(started){
+  button(actions,'Back',back);
+  historyOf(a,steps,n)
+ }
+ if(focus)title.focus()
+}
+cases.forEach((e,i)=>{
+ const b=button($('tabs'),'',()=>navigate(i));
+ el(b,'b','0'+(i+1));el(b,'span',e.title);
+ el($('picker'),'option','0'+(i+1)+' · '+e.title).value=i
+});
+$('picker').onchange=e=>navigate(+e.target.value);
+$('restart').onclick=()=>navigate(ep);
+const requested=Number(location.hash.slice(1));
+navigate(Number.isInteger(requested)&&requested>=1&&requested<=cases.length?requested-1:0,false);
+</script></body></html>

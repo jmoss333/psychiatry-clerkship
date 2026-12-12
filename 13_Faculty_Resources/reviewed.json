@@ -1294,6 +1294,16 @@
     "contentHash": "5496f2b1858f14162913a063fb23753a698b489a",
     "clinicalHash": "a01969f13e1f6f41258397f9af261b4c913d7434"
   },
+  "three-chairs.html": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "Fictional family meetings and handoff practice. Pending faculty review.",
+    "at": "2026-12-11",
+    "by": "Pending faculty review"
+  },
   "family-listening-lab.html": {
     "status": "reviewed",
     "risk": {
