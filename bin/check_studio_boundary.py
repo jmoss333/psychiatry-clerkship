@@ -292,7 +292,7 @@ def scan_range(root: Path, base: str) -> tuple[int, list[str]]:
 
 # ─── self-test ───────────────────────────────────────────────────────────────────────────────
 
-def self_test() -> int:
+def self_test():
     # The repository's one convention for fixtures (tests/git-env-isolation.test.mjs pins it):
     # every GIT_* variable goes before the first scratch repository is built.
     sys.path.insert(0, str(Path(__file__).resolve().parent))
