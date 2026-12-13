@@ -41,6 +41,7 @@ KNOWN-MISS FIXTURES (--self-test builds each in a scratch repository and require
   KM-1 a fake Anthropic-shaped key in a test file     KM-2 a fake AWS access key id in JSON
   KM-3 a PEM private-key header in a text file        KM-4 an assigned secret in a .env-style file
   KM-5 a key added in one commit and removed in the next (tree clean, --range must fail)
+  KM-6 KM-5 in files whose names git quotes in a patch header (non-ASCII, a double quote)
 and requires exit 0 for the same key under a netlify/functions/ folder, for env-var READS
 (process.env.ANTHROPIC_API_KEY), for placeholders, for hex digests and for prose like "risk-".
 
@@ -184,20 +185,24 @@ def scan_range(root: Path, base: str) -> tuple[int, list[str]]:
     commits = git(root, "rev-list", "--no-merges", f"{mb}..HEAD").decode().split()
     findings: list[str] = []
     for sha in commits:
-        patch = git(root, "show", "--no-color", "--no-ext-diff", "-U0", "--format=", "--no-renames",
-                    "--text", sha).decode("utf-8", "replace")
-        added: dict[str, list[str]] = {}
-        rel = None
-        for line in patch.splitlines():
-            if line.startswith("+++ "):
-                p = line[4:]
-                rel = p[2:] if p.startswith("b/") else None
+        # File names come from -z output, never from the patch's "+++ b/…" header: git quotes a
+        # header path holding non-ASCII bytes, quotes or control characters ("b/cl\\303\\251.txt"),
+        # and a parser that misreads it skips the file's added lines without a word.
+        raw = git(root, "diff-tree", "--no-commit-id", "-r", "-z", "--root", "--no-renames",
+                  "--diff-filter=d", "--name-only", sha)
+        for rel in [n for n in raw.decode("utf-8", "surrogateescape").split("\0") if n]:
+            if exempt(rel):
                 continue
-            if rel is None or not line.startswith("+") or exempt(rel):
-                continue
-            added.setdefault(rel, []).append(line[1:])
-        for rel, lines in added.items():
-            findings += [f"{sha[:10]} {f}" for f in scan_string(rel, "\n".join(lines), line_numbers=False)]
+            patch = git(root, "show", "--no-color", "--no-ext-diff", "-U0", "--format=", "--no-renames",
+                        "--text", sha, "--", f":(literal){rel}").decode("utf-8", "replace")
+            lines, in_hunk = [], False
+            for line in patch.splitlines():
+                if line.startswith("@@"):
+                    in_hunk = True
+                elif in_hunk and line.startswith("+"):
+                    lines.append(line[1:])
+            shown = rel.encode("utf-8", "surrogateescape").decode("utf-8", "replace")
+            findings += [f"{sha[:10]} {f}" for f in scan_string(shown, "\n".join(lines), line_numbers=False)]
     return len(commits), findings
 
 
@@ -261,6 +266,17 @@ def self_test():
         _, f = scan_range(root, "base")
         expect("KM-5 range catches it", 1 if f else 0, 1)
 
+        # KM-6: the same, in files whose names git quotes in a patch header (non-ASCII, a quote).
+        for odd in ("cl\u00e9.txt", 'we"ird name.md'):
+            root = repo(tmp, {})
+            g(root, "branch", "base")
+            (root / odd).write_text(f"key {FAKE_ANTHROPIC}\n")
+            g(root, "add", "-A"); g(root, "commit", "-qm", "add")
+            (root / odd).unlink()
+            g(root, "add", "-A"); g(root, "commit", "-qm", "remove")
+            _, f = scan_range(root, "base")
+            expect(f"KM-6 range catches a key in {odd!r}", 1 if f else 0, 1)
+
         # Look-alikes that must pass.
         expect("exempt: server functions folder", tree_exit(repo(tmp, {
             "sp-proxy/netlify/functions/chat.mjs": f"const k = '{FAKE_ANTHROPIC}';\n",
@@ -283,7 +299,7 @@ def self_test():
     if failures:
         print("check_secrets self-test FAILED:\n  " + "\n  ".join(failures))
         return 1
-    print("check_secrets self-test: 5 known-miss fixtures caught, look-alikes and exempt folder pass")
+    print("check_secrets self-test: 6 known-miss fixtures caught, look-alikes and exempt folder pass")
     return 0
 
 
