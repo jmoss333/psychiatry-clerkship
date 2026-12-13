@@ -237,17 +237,6 @@ def scan_blob(rel: str, data: bytes) -> list[str]:
 
 # ─── git ─────────────────────────────────────────────────────────────────────────────────────
 
-def clean_env() -> dict:
-    """A fixture must never inherit the calling repository (the 2026-09-24 core.bare incident):
-    inside a hook GIT_DIR outranks cwd. Keep GIT_INDEX_FILE: `git commit -a` stages into a
-    temporary index and --staged has to read that one."""
-    env = dict(os.environ)
-    for key in ("GIT_DIR", "GIT_WORK_TREE", "GIT_PREFIX", "GIT_COMMON_DIR",
-                "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES"):
-        env.pop(key, None)
-    return env
-
-
 class GitError(Exception):
     pass
 
@@ -304,8 +293,12 @@ def scan_range(root: Path, base: str) -> tuple[int, list[str]]:
 # ─── self-test ───────────────────────────────────────────────────────────────────────────────
 
 def self_test() -> int:
-    env = clean_env()
-    env.pop("GIT_INDEX_FILE", None)
+    # The repository's one convention for fixtures (tests/git-env-isolation.test.mjs pins it):
+    # every GIT_* variable goes before the first scratch repository is built.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from _git_env import scrub_inherited_git_env
+    scrub_inherited_git_env()
+    env = dict(os.environ)
     env.update(GIT_AUTHOR_NAME="fixture", GIT_AUTHOR_EMAIL="fixture@example.invalid",
                GIT_COMMITTER_NAME="fixture", GIT_COMMITTER_EMAIL="fixture@example.invalid",
                GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_SYSTEM=os.devnull)
