@@ -24,8 +24,10 @@ holding one. The exemption is a path rule, not a pass: a key hard-coded in a fun
 wrong, it is just not this gate's to catch.
 
 Inputs: `git ls-files` and the working tree (default); every commit from the merge-base with
---range's base to HEAD (--range), added lines only. The range mode exists because a key added in
-one commit and deleted in the next is in public history and in neither tree.
+--range's base to HEAD, merges included, each against its first parent (--range), added lines
+only (a PEM key is matched in the whole post-commit file and reported when it covers an added
+line). The range mode exists because a key added in one commit and deleted in the next is in
+public history and in neither tree.
 
 A FINDING NEVER ECHOES THE MATCHED TEXT: CI logs are public. It prints the path, the line, the
 rule and a redacted shape (first 4 characters, then the length).
@@ -42,6 +44,8 @@ KNOWN-MISS FIXTURES (--self-test builds each in a scratch repository and require
   KM-3 a PEM private-key header in a text file        KM-4 an assigned secret in a .env-style file
   KM-5 a key added in one commit and removed in the next (tree clean, --range must fail)
   KM-6 KM-5 in files whose names git quotes in a patch header (non-ASCII, a double quote)
+  KM-7 a key written while resolving a merge, then removed
+  KM-8 a PEM body added under a header already in the file, then removed
 and requires exit 0 for the same key under a netlify/functions/ folder, for env-var READS
 (process.env.ANTHROPIC_API_KEY), for placeholders, for hex digests and for prose like "risk-".
 
@@ -180,29 +184,59 @@ def scan_tree(root: Path) -> tuple[int, list[str]]:
     return examined, findings
 
 
+EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
+HUNK_RE = re.compile(r"^@@+ (?:-\S+ )+\+(\d+)(?:,(\d+))? @@")
+
+
 def scan_range(root: Path, base: str) -> tuple[int, list[str]]:
+    """Every line a commit in merge-base(base)..HEAD added, merge commits included.
+
+    Each commit is diffed against its FIRST parent (the empty tree for a root commit). For an
+    ordinary commit that is its own change; for a merge it is everything the merge brought onto
+    the branch, including a line written while resolving it, which `--no-merges` would skip.
+    """
     mb = git(root, "merge-base", base, "HEAD").decode().strip()
-    commits = git(root, "rev-list", "--no-merges", f"{mb}..HEAD").decode().split()
+    commits = git(root, "rev-list", f"{mb}..HEAD").decode().split()
     findings: list[str] = []
     for sha in commits:
+        parents = git(root, "rev-list", "--parents", "-n", "1", sha).decode().split()[1:]
+        parent = parents[0] if parents else EMPTY_TREE
         # File names come from -z output, never from the patch's "+++ b/…" header: git quotes a
         # header path holding non-ASCII bytes, quotes or control characters ("b/cl\\303\\251.txt"),
         # and a parser that misreads it skips the file's added lines without a word.
-        raw = git(root, "diff-tree", "--no-commit-id", "-r", "-z", "--root", "--no-renames",
-                  "--diff-filter=d", "--name-only", sha)
+        raw = git(root, "diff-tree", "-r", "-z", "--no-renames", "--diff-filter=d", "--name-only",
+                  parent, sha)
         for rel in [n for n in raw.decode("utf-8", "surrogateescape").split("\0") if n]:
             if exempt(rel):
                 continue
-            patch = git(root, "show", "--no-color", "--no-ext-diff", "-U0", "--format=", "--no-renames",
-                        "--text", sha, "--", f":(literal){rel}").decode("utf-8", "replace")
-            lines, in_hunk = [], False
-            for line in patch.splitlines():
-                if line.startswith("@@"):
-                    in_hunk = True
-                elif in_hunk and line.startswith("+"):
-                    lines.append(line[1:])
             shown = rel.encode("utf-8", "surrogateescape").decode("utf-8", "replace")
-            findings += [f"{sha[:10]} {f}" for f in scan_string(shown, "\n".join(lines), line_numbers=False)]
+            patch = git(root, "diff", "--no-color", "--no-ext-diff", "-U0", "--no-renames", "--text",
+                        parent, sha, "--", f":(literal){rel}").decode("utf-8", "replace")
+            added_text, added_lines, lineno = [], set(), None
+            for line in patch.splitlines():
+                m = HUNK_RE.match(line)
+                if m:
+                    lineno = int(m.group(1))
+                elif lineno is not None and line.startswith("+"):
+                    added_text.append(line[1:])
+                    added_lines.add(lineno)
+                    lineno += 1
+            if not added_lines:
+                continue
+            for rule, tok in [hit for l in added_text for hit in find_in_line(l)]:
+                findings.append(f"{sha[:10]} {shown}:+: {rule} {redact(tok)}")
+            # A PEM key spans lines, and the header it needs may be context the commit did not
+            # touch: match it in the whole post-commit file, and report it when the match covers
+            # a line this commit added.
+            blob = git(root, "cat-file", "blob", f"{sha}:{rel}")
+            if blob.startswith(LFS_HEADER) or len(blob) > MAX_TEXT_BYTES or b"\0" in blob[:8192]:
+                continue
+            text = blob.decode("utf-8", "replace")
+            for m in PEM_RE.finditer(text):
+                first = text.count("\n", 0, m.start()) + 1
+                last = text.count("\n", 0, m.end()) + 1
+                if any(first <= n <= last for n in added_lines):
+                    findings.append(f"{sha[:10]} {shown}:{first}: private-key {redact(m.group(0))}")
     return len(commits), findings
 
 
@@ -266,6 +300,31 @@ def self_test():
         _, f = scan_range(root, "base")
         expect("KM-5 range catches it", 1 if f else 0, 1)
 
+        # KM-7: a key written while resolving a merge, then removed (rev-list --no-merges missed it).
+        root = repo(tmp, {"a.md": "one\n"})
+        g(root, "branch", "base")
+        g(root, "checkout", "-q", "-b", "side")
+        (root / "b.md").write_text("side\n"); g(root, "add", "-A"); g(root, "commit", "-qm", "side")
+        g(root, "checkout", "-q", "main")
+        (root / "c.md").write_text("main\n"); g(root, "add", "-A"); g(root, "commit", "-qm", "main")
+        g(root, "merge", "-q", "--no-ff", "--no-commit", "side")
+        (root / "a.md").write_text(f"one {FAKE_ANTHROPIC}\n"); g(root, "add", "-A")
+        g(root, "commit", "-qm", "merge")
+        (root / "a.md").write_text("one\n"); g(root, "add", "-A"); g(root, "commit", "-qm", "remove")
+        expect("KM-7 tree after removal", tree_exit(root), 0)
+        _, f = scan_range(root, "base")
+        expect("KM-7 range catches a merge-introduced key", 1 if f else 0, 1)
+
+        # KM-8: a PEM body added under a header that was already there, then removed.
+        header = FAKE_PEM.split("\n")[0]
+        root = repo(tmp, {"k.txt": header + "\n"})
+        g(root, "branch", "base")
+        (root / "k.txt").write_text(FAKE_PEM + "\n"); g(root, "add", "-A"); g(root, "commit", "-qm", "body")
+        (root / "k.txt").write_text(header + "\n"); g(root, "add", "-A"); g(root, "commit", "-qm", "remove")
+        expect("KM-8 tree after removal", tree_exit(root), 0)
+        _, f = scan_range(root, "base")
+        expect("KM-8 range catches a PEM body added under an old header", 1 if f else 0, 1)
+
         # KM-6: the same, in files whose names git quotes in a patch header (non-ASCII, a quote).
         for odd in ("cl\u00e9.txt", 'we"ird name.md'):
             root = repo(tmp, {})
@@ -299,7 +358,7 @@ def self_test():
     if failures:
         print("check_secrets self-test FAILED:\n  " + "\n  ".join(failures))
         return 1
-    print("check_secrets self-test: 6 known-miss fixtures caught, look-alikes and exempt folder pass")
+    print("check_secrets self-test: 8 known-miss fixtures caught, look-alikes and exempt folder pass")
     return 0
 
 
