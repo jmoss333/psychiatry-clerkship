@@ -210,7 +210,12 @@ FAKE_PEM = "-----BEGIN " + "RSA PRIVATE KEY-----\n" + "FAKEselfTEST0" * 6
 FAKE_ASSIGNED = "API" + "_KEY=" + "\"q7Rz2Lm9Vt4Kx8Wp3Nb6Hd1Fs5Gj0Yc\""
 
 
-def self_test() -> int:
+def self_test():
+    # The fixtures below are throwaway repositories: an inherited GIT_DIR (from a hook) would
+    # point their git calls at the real one. tests/git-env-isolation.test.mjs pins this line.
+    sys.path.insert(0, str(ROOT / "bin"))
+    from _git_env import scrub_inherited_git_env
+    scrub_inherited_git_env()
     failures: list[str] = []
 
     def expect(label, got, want):
