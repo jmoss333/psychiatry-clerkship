@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-11-09T08:02:29+00:00",
-  "effective_time": "20251201",
+  "checked_at": "2026-12-14T08:02:25+00:00",
+  "effective_time": "20261203",
   "sections": {
     "boxed_warning": {
       "hash": "ad7a3b120fa50553739ad6de0dc5e76b9b491f9fddacd21708f7fa2c41da8d4c",
@@ -26,5 +26,5 @@
     }
   },
   "set_id": "cfa0d79a-843c-4b88-95a1-e9511d649ca1",
-  "version": "6"
+  "version": "7"
 }
