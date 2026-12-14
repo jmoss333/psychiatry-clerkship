@@ -7,7 +7,7 @@
 | Page contentHash at writing | `0110f7e30452f6974424f9cd7f884e77f3b4db1c` (reviewed 2026-11-30, risk high) |
 | Script version | 1 (2026-12-14) |
 | Voice | Josh Pro (professional clone) |
-| Target length | about 10 minutes |
+| Target length | about 11 minutes, in two parts: part 1 is sections 1 to 7, part 2 is sections 8 to 12 (README rule 4) |
 | Changes from the page | Paragraphs kept in page order. The duration paragraph and its table say the same thing, so the table is not read twice; likewise the NMS-versus-serotonin-syndrome paragraph and its table. The interactive Ari timeline becomes a spoken walk-through of its three possible answers, using only the case's own lines; the resident handoff keeps its two records and next-step lines. Citation names stay; footnote markers and links become spoken mentions. The crisis block is not read. The closing caution line is kept. A closing "three things to remember" repeats three of the page's own pearls. Nothing clinical added. |
 
 ## Spoken script

@@ -163,7 +163,8 @@
       "estMinutes": 10.9,
       "audio": {
         "status": "pending-review"
-      }
+      },
+      "audioParts": 2
     }
   ],
   "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each."
