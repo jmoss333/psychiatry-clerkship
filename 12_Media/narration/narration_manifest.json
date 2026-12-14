@@ -471,6 +471,23 @@
         "status": "pending-review"
       },
       "audioParts": 2
+    },
+    {
+      "slug": "doc_oral.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/doc_oral.listen.md",
+      "source": "14_Tracks/MS3/Student_Ready_Pack/05_documentation_oral_presentation/student_documentation_and_oral_presentations.md",
+      "pageContentHash": "6654d7114a8a56d73608ebeaeca430d05e7e1554",
+      "pageReviewedAt": "2026-12-10",
+      "risk": "moderate",
+      "spokenChars": 6094,
+      "estMinutes": 6.1,
+      "audio": {
+        "status": "pending-review"
+      }
     }
   ],
   "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each."
