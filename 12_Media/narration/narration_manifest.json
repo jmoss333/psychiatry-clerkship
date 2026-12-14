@@ -207,6 +207,19 @@
         "status": "pending-review"
       },
       "audioParts": 2
+    },
+    {
+      "slug": "ddx.md",
+      "script": "12_Media/narration/ddx.listen.md",
+      "source": "02_Clinical_Skills/Differential_Diagnosis/inpatient_differential_scaffolds.md",
+      "pageContentHash": "c08c4a9a4f97414c2a1883738808e65378e35c9a",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "moderate",
+      "spokenChars": 8211,
+      "estMinutes": 8.2,
+      "audio": {
+        "status": "pending-review"
+      }
     }
   ],
   "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each."
