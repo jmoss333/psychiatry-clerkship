@@ -95,7 +95,7 @@ const row = (slug, status, extra = {}, sites = ['ms3', 'res']) => ({ slug, sites
 test('index: only approved rows at the attested hash are listed', () => {
   const root = fixture(
     [row('delirium.md', 'approved'), row('welcome.md', 'pending-review'), row('stale.md', 'approved')],
-    { 'delirium.md': { contentHash: H }, 'welcome.md': { contentHash: H }, 'stale.md': { contentHash: H2 } },
+    { 'delirium.md': { status: 'reviewed', contentHash: H }, 'welcome.md': { status: 'reviewed', contentHash: H }, 'stale.md': { status: 'reviewed', contentHash: H2 } },
     ['delirium.mp3', 'welcome.mp3', 'stale.mp3']);
   const r = run(root);
   assert.ok(r.ok);
@@ -104,22 +104,32 @@ test('index: only approved rows at the attested hash are listed', () => {
   assert.equal(r.out.pages['delirium.md'].minutes, 6);
 });
 
+test('index: a page reopened for review (status pending, hash kept) loses its player', () => {
+  const root = fixture(
+    [row('delirium.md', 'approved'), row('nohash.md', 'approved')],
+    { 'delirium.md': { status: 'pending', contentHash: H }, 'nohash.md': { status: 'reviewed', contentHash: '' } },
+    ['delirium.mp3', 'nohash.mp3']);
+  const r = run(root);
+  assert.ok(r.ok);
+  assert.deepEqual(Object.keys(r.out.pages), []);
+});
+
 test('index: an approved row whose file is missing aborts the build', () => {
-  const root = fixture([row('delirium.md', 'approved')], { 'delirium.md': { contentHash: H } }, []);
+  const root = fixture([row('delirium.md', 'approved')], { 'delirium.md': { status: 'reviewed', contentHash: H } }, []);
   const r = run(root);
   assert.equal(r.ok, false);
   assert.match(r.out, /BUILD ABORTED — narration: delirium\.md: approved narration file is missing/);
 });
 
 test('index: an approved row with no duration aborts the build', () => {
-  const root = fixture([row('delirium.md', 'approved', { seconds: 0 })], { 'delirium.md': { contentHash: H } }, ['delirium.mp3']);
+  const root = fixture([row('delirium.md', 'approved', { seconds: 0 })], { 'delirium.md': { status: 'reviewed', contentHash: H } }, ['delirium.mp3']);
   assert.equal(run(root).ok, false);
 });
 
 test('index: a row speaks only on the sites it lists (welcome.md differs per site)', () => {
   const root = fixture(
     [row('welcome.md', 'approved', {}, ['ms3']), row('cl_reference.md', 'approved', {}, ['res']), row('delirium.md', 'approved')],
-    { 'welcome.md': { contentHash: H }, 'cl_reference.md': { contentHash: H }, 'delirium.md': { contentHash: H } },
+    { 'welcome.md': { status: 'reviewed', contentHash: H }, 'cl_reference.md': { status: 'reviewed', contentHash: H }, 'delirium.md': { status: 'reviewed', contentHash: H } },
     ['welcome.mp3', 'cl_reference.mp3', 'delirium.mp3']);
   assert.deepEqual(Object.keys(run(root, 'ms3').out.pages), ['delirium.md', 'welcome.md']);
   assert.deepEqual(Object.keys(run(root, 'res').out.pages), ['cl_reference.md', 'delirium.md']);
@@ -128,7 +138,7 @@ test('index: a row speaks only on the sites it lists (welcome.md differs per sit
 test('index: an approved row without sites aborts the build', () => {
   const r0 = row('delirium.md', 'approved');
   delete r0.sites;
-  const root = fixture([r0], { 'delirium.md': { contentHash: H } }, ['delirium.mp3']);
+  const root = fixture([r0], { 'delirium.md': { status: 'reviewed', contentHash: H } }, ['delirium.mp3']);
   const r = run(root);
   assert.equal(r.ok, false);
   assert.match(r.out, /delirium\.md: approved narration needs sites/);

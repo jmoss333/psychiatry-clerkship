@@ -8,8 +8,9 @@ when ALL of these hold, and is otherwise left out silently:
   - audio.status is exactly "approved" -- the Clinical Review Queue's decision on the script,
     recorded here by a content PR. Every other status (pending-review, generated, ...) is a draft
     and never reaches a learner;
-  - the page is attested in 13_Faculty_Resources/reviewed.json with a contentHash EQUAL to the
-    row's pageContentHash. A narration speaks for the page text it was written from; once the
+  - the page is attested in 13_Faculty_Resources/reviewed.json -- status exactly "reviewed" (a
+    page reopened for review keeps its hash but goes "pending", and loses its player) -- with a
+    nonempty contentHash EQUAL to the row's pageContentHash. A narration speaks for the page text it was written from; once the
     page is re-attested at a new hash the old audio is stale and drops off until it is redone.
     (A page whose text drifts without re-attestation keeps its hash here and shows the Reader's
     own pending notice above the player, as every other surface does.)
@@ -71,7 +72,10 @@ def build(lib, site="ms3"):
         if site not in sites:
             continue
         attested = reviewed.get(slug) or {}
-        if attested.get("contentHash") != row.get("pageContentHash"):
+        if attested.get("status") != "reviewed":
+            continue  # the page's attestation was withdrawn (reopened as pending): no player
+        page_hash = attested.get("contentHash")
+        if not isinstance(page_hash, str) or not page_hash or page_hash != row.get("pageContentHash"):
             continue  # stale: the page was re-attested since this narration was written
         fname = audio.get("file")
         seconds = audio.get("seconds")
