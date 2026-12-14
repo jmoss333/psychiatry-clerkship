@@ -193,6 +193,20 @@
         "status": "pending-review"
       },
       "audioParts": 2
+    },
+    {
+      "slug": "toxidromes.md",
+      "script": "12_Media/narration/toxidromes.listen.md",
+      "source": "04_Acute_and_Safety/Toxidromes/hyperthermia_toxidromes_inpatient_teaching.md",
+      "pageContentHash": "90b3611514d9ab14a822a0a9ddcc585ce5efea32",
+      "pageReviewedAt": "2026-12-09",
+      "risk": "high",
+      "spokenChars": 8537,
+      "estMinutes": 8.5,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
     }
   ],
   "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each."
