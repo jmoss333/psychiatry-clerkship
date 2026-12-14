@@ -14,6 +14,10 @@ when ALL of these hold, and is otherwise left out silently:
     (A page whose text drifts without re-attestation keeps its hash here and shows the Reader's
     own pending notice above the player, as every other surface does.)
 
+Rows are scoped to a site by `sites` (["ms3"], ["res"] or both). The two learner sites share page
+names but not always page text -- the resident welcome.md is a different page from the MS3 one --
+so a row speaks only on the sites it lists, and an approved row with no `sites` aborts the build.
+
 An approved row is then VALIDATED and a broken one aborts the build: its audio file must exist
 under 12_Media/narration/audio/, be an .mp3, and carry a positive integer `seconds`. The file is
 copied to /audio/narration/<file> in the built site. Git-LFS pointer stubs are caught by the
@@ -27,6 +31,7 @@ import os
 import shutil
 import sys
 
+SITES = ("ms3", "res")
 MANIFEST = "12_Media/narration/narration_manifest.json"
 AUDIO_DIR = "12_Media/narration/audio"
 REVIEWED = "13_Faculty_Resources/reviewed.json"
@@ -42,8 +47,10 @@ def _load(path):
         return json.load(fh)
 
 
-def build(lib):
-    """Return {"voice": str, "pages": {ref: {...}}} for the approved, current rows."""
+def build(lib, site="ms3"):
+    """Return {"voice": str, "pages": {ref: {...}}} for the approved, current rows of one site."""
+    if site not in SITES:
+        raise NarrationError("unknown site %r" % (site,))
     manifest_path = os.path.join(lib, MANIFEST)
     if not os.path.exists(manifest_path):
         return {"voice": "", "pages": {}}
@@ -58,6 +65,11 @@ def build(lib):
         slug = row.get("slug")
         if not isinstance(slug, str) or not slug.endswith(".md"):
             raise NarrationError("approved row has no page slug: %r" % (slug,))
+        sites = row.get("sites")
+        if not isinstance(sites, list) or not sites or any(s not in SITES for s in sites):
+            raise NarrationError("%s: approved narration needs sites, a list from %s" % (slug, list(SITES)))
+        if site not in sites:
+            continue
         attested = reviewed.get(slug) or {}
         if attested.get("contentHash") != row.get("pageContentHash"):
             continue  # stale: the page was re-attested since this narration was written
@@ -78,9 +90,9 @@ def build(lib):
     return {"voice": voice, "pages": dict(sorted(pages.items()))}
 
 
-def build_or_abort(lib):
+def build_or_abort(lib, site="ms3"):
     try:
-        return build(lib)
+        return build(lib, site)
     except (NarrationError, OSError, ValueError) as err:
         print("BUILD ABORTED — narration: %s" % err)
         raise SystemExit(1)
@@ -111,4 +123,5 @@ def copy_audio(lib, out, index, shipped_refs=None):
 
 if __name__ == "__main__":
     root = sys.argv[1] if len(sys.argv) > 1 else os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-    print(json.dumps(build_or_abort(root), indent=2, sort_keys=True))
+    site = sys.argv[2] if len(sys.argv) > 2 else "ms3"
+    print(json.dumps(build_or_abort(root, site), indent=2, sort_keys=True))

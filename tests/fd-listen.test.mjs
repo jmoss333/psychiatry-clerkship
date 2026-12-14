@@ -81,16 +81,16 @@ function fixture(rows, reviewed, files) {
   for (const f of files) writeFileSync(join(root, '12_Media/narration/audio', f), 'ID3 audio bytes');
   return root;
 }
-const run = (root) => {
+const run = (root, site = 'ms3') => {
   try {
-    return { ok: true, out: JSON.parse(execFileSync('python3', [INDEX_PY, root], { encoding: 'utf8' })) };
+    return { ok: true, out: JSON.parse(execFileSync('python3', [INDEX_PY, root, site], { encoding: 'utf8' })) };
   } catch (err) {
     return { ok: false, out: String(err.stdout || '') };
   }
 };
 const H = 'a'.repeat(40), H2 = 'b'.repeat(40);
-const row = (slug, status, extra = {}) => ({ slug, pageContentHash: H, pageReviewedAt: '2026-12-11',
-  audio: { status, file: slug.replace('.md', '.mp3'), seconds: 384, ...extra } });
+const row = (slug, status, extra = {}, sites = ['ms3', 'res']) => ({ slug, sites, pageContentHash: H,
+  pageReviewedAt: '2026-12-11', audio: { status, file: slug.replace('.md', '.mp3'), seconds: 384, ...extra } });
 
 test('index: only approved rows at the attested hash are listed', () => {
   const root = fixture(
@@ -116,7 +116,26 @@ test('index: an approved row with no duration aborts the build', () => {
   assert.equal(run(root).ok, false);
 });
 
+test('index: a row speaks only on the sites it lists (welcome.md differs per site)', () => {
+  const root = fixture(
+    [row('welcome.md', 'approved', {}, ['ms3']), row('cl_reference.md', 'approved', {}, ['res']), row('delirium.md', 'approved')],
+    { 'welcome.md': { contentHash: H }, 'cl_reference.md': { contentHash: H }, 'delirium.md': { contentHash: H } },
+    ['welcome.mp3', 'cl_reference.mp3', 'delirium.mp3']);
+  assert.deepEqual(Object.keys(run(root, 'ms3').out.pages), ['delirium.md', 'welcome.md']);
+  assert.deepEqual(Object.keys(run(root, 'res').out.pages), ['cl_reference.md', 'delirium.md']);
+});
+
+test('index: an approved row without sites aborts the build', () => {
+  const r0 = row('delirium.md', 'approved');
+  delete r0.sites;
+  const root = fixture([r0], { 'delirium.md': { contentHash: H } }, ['delirium.mp3']);
+  const r = run(root);
+  assert.equal(r.ok, false);
+  assert.match(r.out, /delirium\.md: approved narration needs sites/);
+});
+
 test('index: the real manifest validates', () => {
   const repo = fileURLToPath(new URL('..', import.meta.url));
-  assert.ok(run(repo).ok);
+  assert.ok(run(repo, 'ms3').ok);
+  assert.ok(run(repo, 'res').ok);
 });

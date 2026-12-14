@@ -841,7 +841,7 @@ _spa_t=_spa_t.replace(_media_needle,"var FD_MEDIA=%s;"%frontdoor_catalog._inline
 # other shipped .mp3). Inlined like FD_MEDIA so the player renders at first paint; the resident
 # build inherits both the files and this value through its MS3 copy.
 import narration_index as _narration_index
-_narration=_narration_index.build_or_abort(LIB)
+_narration=_narration_index.build_or_abort(LIB,"ms3")
 _narration_index.copy_audio(LIB,OUT,_narration)
 _narration_needle="var FD_NARRATION=null;"
 if _spa_t.count(_narration_needle)!=1:
