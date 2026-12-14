@@ -165,6 +165,20 @@
         "status": "pending-review"
       },
       "audioParts": 2
+    },
+    {
+      "slug": "t_sud.md",
+      "script": "12_Media/narration/t_sud.listen.md",
+      "source": "03_Core_Topics/SUD_Withdrawal/substance_use_inpatient_teaching.md",
+      "pageContentHash": "2f791f04dd563d1c0502594eaaf00e05df8ab4e3",
+      "pageReviewedAt": "2026-12-11",
+      "risk": "high",
+      "spokenChars": 10720,
+      "estMinutes": 10.7,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
     }
   ],
   "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each."
