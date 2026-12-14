@@ -454,6 +454,23 @@
         "status": "pending-review"
       },
       "audioParts": 2
+    },
+    {
+      "slug": "adv_psychopharm.md",
+      "sites": [
+        "res"
+      ],
+      "script": "12_Media/narration/adv_psychopharm.listen.md",
+      "source": "14_Tracks/Resident/adv_psychopharmacology.md",
+      "pageContentHash": "5e675974fe025e7dacf6111e3dd0557305aa7f26",
+      "pageReviewedAt": "2026-12-10",
+      "risk": "high",
+      "spokenChars": 9894,
+      "estMinutes": 9.9,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
     }
   ],
   "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each."
