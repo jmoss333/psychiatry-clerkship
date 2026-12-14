@@ -488,6 +488,24 @@
       "audio": {
         "status": "pending-review"
       }
+    },
+    {
+      "slug": "pg_interview.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/pg_interview.listen.md",
+      "source": "14_Tracks/MS3/Student_Ready_Pack/02_pocket_guides/interview_mse_pocket_guide.md",
+      "pageContentHash": "f27bb56d323995d95b98641bef489bc5dbcc8a7b",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "moderate",
+      "spokenChars": 7809,
+      "estMinutes": 7.8,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
     }
   ],
   "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each."
