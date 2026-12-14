@@ -524,6 +524,24 @@
         "status": "pending-review"
       },
       "audioParts": 2
+    },
+    {
+      "slug": "psychopharm_primer.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/psychopharm_primer.listen.md",
+      "source": "05_Psychopharmacology/Student_Primer_Top10/psychopharmacology_primer_inpatient.md",
+      "pageContentHash": "2aa2504e884f82ed75c71b0405274f273c1363e6",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "high",
+      "spokenChars": 21998,
+      "estMinutes": 22.0,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 3
     }
   ],
   "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each."
