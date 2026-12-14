@@ -1523,7 +1523,7 @@ html:has(.fd-reader--tool){scroll-padding-top:112px}
    "Next in this thread". Tokens only (both themes); every target 44px; the only motion is the
    shared 120ms colour transition, removed under reduced motion. --quiet is the safety-kit
    variant: rows, no card chrome, nothing heavier than the thread rows above it. */
-.fd-listen{margin:var(--fd-space-6) 0 0;padding:var(--fd-space-5) var(--fd-space-6);border:1px solid var(--fd-line-strong);border-radius:12px}
+.fd-listen{margin:var(--fd-space-6) 0 0;padding:var(--fd-space-5) var(--fd-space-6);border:1px solid var(--fd-line-strong);border-radius:var(--fd-radius-lg)}
 .fd-listen__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--fd-space-3);margin:0 0 var(--fd-space-4)}
 .fd-listen__title{font-weight:600}
 .fd-listen__meta{font-size:var(--fd-font-sm);color:var(--fd-text-mid)}
