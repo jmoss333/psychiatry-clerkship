@@ -80,6 +80,8 @@ And secure collateral on the patient's baseline mental status, so that "altered"
 
 ### 9. Three things to remember
 
+Three things to remember.
+
 One. Inattention is the cardinal sign. If attention is intact, reconsider the diagnosis.
 
 Two. Hypoactive delirium is the dangerous one: commonly missed, worse outcomes, and easily mislabeled as depression.

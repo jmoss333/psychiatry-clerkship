@@ -20,6 +20,8 @@ This is a dense, night-before recall sheet: the classic association first, then 
 
 ### 2. Mood
 
+Mood.
+
 Depression for at least two weeks, with at least five SIGECAPS symptoms, including mood or anhedonia: think major depressive episode. Treat with an SSRI plus therapy.
 
 Mania for at least one week, or any duration if hospitalized, with elevated or irritable mood plus increased activity or energy, and at least three DIGFAST symptoms, or four if the mood is only irritable: think bipolar I. Treat with a mood stabilizer or a second-generation antipsychotic. Antidepressant monotherapy is contraindicated.
@@ -31,6 +33,8 @@ Severe, psychotic, catatonic, food-refusing, or high suicide risk: think ECT, wh
 Grief-specific yearning or preoccupation beyond twelve months, and impairing: think prolonged grief disorder, from DSM-5-TR. That is not normal bereavement.
 
 ### 3. Psychosis
+
+Psychosis.
 
 Psychosis for less than one month: brief psychotic disorder. One to six months: schizophreniform. Six months or more: schizophrenia.
 
@@ -44,6 +48,8 @@ First-episode psychosis: coordinated specialty care, as in RAISE, meaning medica
 
 ### 4. Anxiety, OCD and trauma
 
+Anxiety, OCD and trauma.
+
 Chronic worry for at least six months, across multiple domains: generalized anxiety disorder. SSRI or SNRI, plus CBT.
 
 Recurrent unexpected attacks, plus worry about having attacks: panic disorder. SSRI plus CBT, with a benzodiazepine as a bridge only.
@@ -55,6 +61,8 @@ Trauma, then intrusion, avoidance, negative changes in cognition and mood, and h
 Anxiety only when performing: performance-type social anxiety. An as-needed beta-blocker.
 
 ### 5. Personality
+
+Personality.
 
 Warm to the night staff, hostile to the day staff: splitting, in borderline personality disorder. The answer is team consistency.
 
@@ -70,6 +78,8 @@ Age eighteen or older, with conduct disorder before fifteen: antisocial personal
 
 ### 6. Substances and withdrawal
 
+Substances and withdrawal.
+
 Confusion, ophthalmoplegia and ataxia in someone who uses alcohol: Wernicke encephalopathy. Give thiamine before or with glucose, and never delay dextrose for true hypoglycemia.
 
 Alcohol withdrawal peaking at forty-eight to ninety-six hours, with autonomic instability and confusion: delirium tremens. Treat with benzodiazepines, scheduled and front-loaded, titrated to light sedation. CIWA symptom-triggered dosing is for withdrawal without delirium.
@@ -82,6 +92,8 @@ Opioid overdose: naloxone. Methadone and buprenorphine reduce mortality. Naltrex
 
 ### 7. Neurocognitive disorders, delirium and mimics
 
+Neurocognitive disorders, delirium and mimics.
+
 Acute, fluctuating and inattentive: delirium. Find and treat the cause, and avoid benzodiazepines, except in alcohol or sedative withdrawal.
 
 New "psychiatric" symptoms in an older or medically ill patient: delirium or a medical cause until proven otherwise.
@@ -93,6 +105,8 @@ Stepwise decline with vascular risk: vascular dementia. Early behavior and perso
 Psychosis plus a movement disorder, plus seizures or autonomic instability: anti-NMDA-receptor encephalitis.
 
 ### 8. Safety and toxidromes
+
+Safety and toxidromes.
 
 A dopamine blocker, then fever, lead-pipe rigidity, hyporeflexia, altered mental status, autonomic instability and a high creatine kinase: neuroleptic malignant syndrome. Stop the antipsychotic and give supportive care, meaning cooling, fluids and ICU-level monitoring. Benzodiazepines, and dantrolene or bromocriptine, are adjuncts.
 
@@ -108,6 +122,8 @@ The strongest predictor of violence is past violence. Treat the dynamic factors:
 
 ### 9. Psychopharmacology and monitoring
 
+Psychopharmacology and monitoring.
+
 Lithium level: a twelve-hour trough, about five days after a change. NSAIDs, thiazides and ACE inhibitors raise it. It is a teratogen, linked to Ebstein anomaly.
 
 Valproate: check liver function tests and platelets. It is a teratogen, linked to neural tube defects, so avoid it in people of childbearing potential.
@@ -120,6 +136,8 @@ An MAOI plus tyramine: hypertensive crisis. An MAOI plus a serotonergic drug: se
 
 ### 10. Child and development
 
+Child and development.
+
 Inattention and hyperactivity, before age twelve, in at least two settings: ADHD. Stimulants are first-line.
 
 Social-communication deficits plus restricted, repetitive behaviors, beginning early: autism.
@@ -131,6 +149,8 @@ Motor and vocal tics for more than a year, with onset before eighteen: Tourette'
 Nocturnal enuresis at age five or older: an enuresis alarm first-line.
 
 ### 11. Ethics and law
+
+Ethics and law.
 
 An involuntary hold requires mental illness plus danger to self or others, or grave disability.
 
@@ -146,6 +166,8 @@ An emergency, a patient who cannot consent, and no surrogate: implied consent.
 
 ### 12. Other high-yield
 
+Other high-yield.
+
 Deliberately producing illness for the sick role, with no external gain: factitious disorder. For external gain: malingering. Not intentional: somatic symptom disorder.
 
 Refeeding a severely malnourished patient: watch for hypophosphatemia, the refeeding syndrome.
@@ -153,6 +175,8 @@ Refeeding a severely malnourished patient: watch for hypophosphatemia, the refee
 Serotonergic drugs plus poor sleep, and weight and BMI tracking on antipsychotics: that is routine metabolic vigilance.
 
 ### 13. Three things to remember
+
+Three things to remember.
 
 One. Two failed adequate antipsychotic trials means treatment-resistant: think clozapine.
 
