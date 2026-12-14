@@ -295,10 +295,11 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(set(self.triggers), {"pull_request"})
         self.assertNotIn("pull_request_target", self.triggers)
 
-    def test_permissions_are_read_only_except_the_advisory_check(self):
-        self.assertEqual(self.document["permissions"], {"contents": "read", "checks": "write"})
+    def test_permissions_are_read_only(self):
+        self.assertEqual(self.document["permissions"], {"contents": "read"})
+        self.assertNotIn("permissions", self.document["jobs"]["signoff-impact"])
 
-    def test_it_compares_the_base_tip_with_the_test_merge_and_reports_on_the_head(self):
+    def test_it_compares_the_base_tip_with_the_test_merge_and_writes_a_summary(self):
         step = [s for s in self.steps if "signoff_impact.py" in str(s.get("run", ""))]
         self.assertEqual(len(step), 1)
         env, run = step[0]["env"], step[0]["run"]
@@ -309,13 +310,14 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(env["EVENT_BASE_SHA"], "${{ github.event.pull_request.base.sha }}")
         self.assertNotIn("BASE_SHA", env)
         self.assertEqual(env["MERGE_SHA"], "${{ github.sha }}")
-        self.assertEqual(env["HEAD_SHA"], "${{ github.event.pull_request.head.sha }}")
+        self.assertNotIn("GITHUB_TOKEN", env)
         self.assertIn('BASE_SHA="$EVENT_BASE_SHA"', run)
         self.assertIn('if MERGE_BASE="$(git merge-base "origin/$BASE_REF" "$MERGE_SHA" 2>/dev/null)"; '
                       'then BASE_SHA="$MERGE_BASE"; fi', run)
         self.assertNotIn("|| true", run)
-        for flag in ('--base "$BASE_SHA"', '--head "$MERGE_SHA"', '--report-sha "$HEAD_SHA"', "--check-run"):
+        for flag in ('--base "$BASE_SHA"', '--head "$MERGE_SHA"', '--format markdown', '>> "$GITHUB_STEP_SUMMARY"'):
             self.assertIn(flag, run)
+        self.assertNotIn("--check-run", run)
         self.assertNotIn('--base "$EVENT_BASE_SHA"', run)
 
     def test_actions_are_pinned_and_the_checkout_holds_no_credential(self):

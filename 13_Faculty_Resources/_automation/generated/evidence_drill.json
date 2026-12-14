@@ -1092,13 +1092,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Brodsky et al. · 2025 · Am J Psychiatry",
-     "sourceId": "brodsky-2025",
+     "t": "U.S. Food and Drug Administration · 2025",
+     "sourceId": "clozapine-rems",
      "key": "A"
     },
     {
-     "t": "Linehan et al. · 2006 · Arch Gen Psychiatry",
-     "sourceId": "linehan-2006-dbt-vs-experts",
+     "t": "Schwenker et al. · 2023 · Cochrane Database Syst Rev",
+     "sourceId": "schwenker-2023",
      "key": "B"
     },
     {
@@ -1132,13 +1132,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Bridge et al. · 2007 · JAMA",
-     "sourceId": "bridge-2007-pediatric-antidepressant-risk-benefit",
+     "t": "De et al. · 2025 · Clin Psychol Psychother",
+     "sourceId": "desalve-2025",
      "key": "A"
     },
     {
-     "t": "Strawn et al. · 2007 · The American Journal of Psychiatry",
-     "sourceId": "strawn-2007-neuroleptic-malignant-syndrome",
+     "t": "Mahon · 2024 · Community Ment Health J",
+     "sourceId": "mahon-2024",
      "key": "B"
     },
     {

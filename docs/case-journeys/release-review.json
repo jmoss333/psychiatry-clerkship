@@ -9,7 +9,7 @@
   "audienceLabel": "Shared MS3 and resident learner core; scope follows the learner’s actual supervision arrangements.",
   "sources": {
     "eli-psychosis.json": "3ca5ac78fb902900e44e0ed765293673a05f679b72e936819b02a1942fac0109",
-    "leah-depression-trauma.json": "020411b271c01e537e5d1c4fd08a260b8c15d8639074a08aec67fe884d7b4f71",
+    "leah-depression-trauma.json": "2068bc59dfe543a9c31dd0173644ba37426f470749699ed354242494e96da06e",
     "marisol-delirium-capacity.json": "86828b45c317686c899fa8a075a4ecf69e28497f7b5a0ef7af780050bd31293f"
   },
   "projectionChanges": [
@@ -31,6 +31,18 @@
     "C8": "Spoken register: Let's; in the hospital; who to call",
     "C10": "Marisol-04 detention/surrogate sentence moved from learnerTask to disclaimer"
   },
+  "wordingAmendments": [
+    {
+      "file": "leah-depression-trauma.json",
+      "chapter": "leah-02-withdrawal",
+      "field": "handoff",
+      "approvedOn": "2026-12-02",
+      "approvalScope": "The exact thiamine and glucose wording approved in the REC-275 faculty review.",
+      "approvedWording": "Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together.",
+      "previousSnapshotSHA256": "020411b271c01e537e5d1c4fd08a260b8c15d8639074a08aec67fe884d7b4f71",
+      "snapshotSHA256": "2068bc59dfe543a9c31dd0173644ba37426f470749699ed354242494e96da06e"
+    }
+  ],
   "mergeDayGates": [
     "DONE 2026-10-04: authorization replaced and reviewDate set",
     "DONE 2026-10-04: sources.json status faculty-reviewed with a resolution on every scopeLimit (doc 17 G4)",

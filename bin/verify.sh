@@ -170,6 +170,13 @@ step "every falsification is on a gate"     python3 bin/check_vacuity.py
 step "unit — PR preflight"                  python3 bin/pr_preflight.py --self-test
 step "unit — attestation authorship"        python3 bin/check_attestation_authorship.py --self-test
 step "attestation authorship"               python3 bin/check_attestation_authorship.py
+# The repository is public: no API key or secret-shaped string may sit outside a netlify/functions/
+# folder (docs/agent-guide/gates.md). Tree scan for what is here now, range scan for a key added in
+# one commit and removed in the next. Its CI twin is .github/workflows/secret-scan.yml, not a ci.yml
+# step. Findings never echo the matched text.
+step "unit — secret scan"                   python3 bin/check_secrets.py --self-test
+step "secret scan (tracked tree)"           python3 bin/check_secrets.py
+step "secret scan (commits since base)"     python3 bin/check_secrets.py --range "${CLERKSHIP_PR_BASE:-origin/main}"
 # The sibling question. Authorship asks WHO signed; this asks WHAT they signed — every
 # reviewed row must name the text it attested, and the name must still fit. Drift is a
 # notice here and exits 0 on purpose (see the tool's docstring); an unbound, malformed or
@@ -381,6 +388,8 @@ step "qbank length cue (WP-7)"              python3 bin/check_qbank_length_cue.p
 step "unit — how-we-know editions"          python3 bin/build_how_we_know.py --self-test
 step "unit — essentials visuals"            python3 bin/check_essentials_visuals.py --self-test
 step "essentials visuals (ratchet)"         python3 bin/check_essentials_visuals.py
+step "unit — bedside activities"            python3 bin/check_bedside_activities.py --self-test
+step "bedside activities (ratchet)"         python3 bin/check_bedside_activities.py
 # DECISION: qbank-drafts-phone-attestable (2026-09-29). Every live draft must pass the console's
 # own qbank-rules.mjs (gate = ready): the phone never offers Attest for a flagged question, and on
 # 2026-09-28 all five drafts had reached main flagged. `--fix` repairs the two mechanical warnings

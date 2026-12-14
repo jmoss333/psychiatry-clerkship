@@ -14,6 +14,7 @@ import {
 } from './_shared/sp-http.mjs';
 import { createPackLoader } from './_shared/sp-pack.mjs';
 import { createTicketCodec } from './_shared/sp-speech-ticket.mjs';
+import { createTranscriptReceiptCodec } from './_shared/sp-transcript-receipt.mjs';
 
 const ANTHROPIC_URL = 'https://api.anthropic.com/v1/messages';
 const ANTHROPIC_VERSION = '2023-06-01';
@@ -283,17 +284,43 @@ function resolveReviewedCase(governance, pack, caseId, now) {
 
 /* --------------- deterministic state derivation (mirrors MockProvider) ---------------
    Re-run over the full student transcript on every request. The client is untrusted. */
-function compileIntents(caseDef) {
-  return caseDef.intents.map(it => ({ ...it, rx: it.patterns.map(p => new RegExp(p, 'i')) }));
+// A learner turn split into sentences, for intents that carry excludePatterns. Never empty.
+function segments(text) {
+  return String(text).match(/[^.?!]+[.?!]*/g) || [String(text)];
 }
+// excludePatterns is optional per intent. A malformed value (anything truthy without .map) throws
+// here, as an invalid pattern already does: silently dropping an exclusion would credit a turn the
+// pack meant to veto, and a false pass is the worse error (decision D6).
+function compileIntents(caseDef) {
+  return caseDef.intents.map(it => ({ ...it,
+    rx: it.patterns.map(p => new RegExp(p, 'i')),
+    ex: (it.excludePatterns || []).map(p => new RegExp(p, 'i')) }));
+}
+// An intent WITHOUT excludes is matched against the whole turn, exactly as before. An intent WITH
+// excludes is credited only when some sentence matches a pattern and matches no exclude: a frame
+// in one sentence ("The chart says ...") must not veto a real question in the next, and a pattern
+// of such an intent therefore cannot reach across a sentence boundary.
 function matchIntents(compiled, text) {
-  return compiled.filter(it => it.rx.some(r => r.test(text))).map(it => it.id);
+  let segs = null;
+  return compiled.filter(it => {
+    if (!it.ex.length) return it.rx.some(r => r.test(text));
+    segs = segs || segments(text);
+    return segs.some(seg => it.rx.some(r => r.test(seg)) && !it.ex.some(r => r.test(seg)));
+  }).map(it => it.id);
+}
+// The gate's own line for one specific intent the learner just said (gate.deflectByIntent,
+// { intentId: line }), or undefined. An empty line counts as absent, like every other gate line.
+function intentDeflection(g, hits) {
+  const lines = g.deflectByIntent;
+  if (!lines || typeof lines !== 'object') return undefined;
+  const id = Object.keys(lines).find(k => hits.includes(k) && lines[k]);
+  return id === undefined ? undefined : lines[id];
 }
 function deriveState(caseDef, studentMsgs) {
   const compiled = compileIntents(caseDef);
   const rr = caseDef.rapportRules;
   const flagIds = caseDef.intents.filter(it => it.category === 'flag').map(it => it.id);
-  const s = { rapport: 0, covered: {}, unlocked: {}, closedRun: 0, reflections: 0,
+  const s = { rapport: 0, covered: {}, flaggedOnly: {}, afterGate: {}, unlocked: {}, closedRun: 0, reflections: 0,
               greetUsed: false, openInviteUsed: false, flagHistory: [], lastIntents: [], lastFlags: [] };
   for (const text of studentMsgs) {
     const hits = matchIntents(compiled, text);
@@ -311,7 +338,18 @@ function deriveState(caseDef, studentMsgs) {
     if (isQ && !isOpenish) s.closedRun++; else s.closedRun = 0;
     const runRule = rr.lowers.find(r => r.closedRun);
     if (runRule && s.closedRun === runRule.closedRun) s.rapport = Math.max(-3, s.rapport + runRule.delta);
+    // Red-team IR-1 (2026-11-25): a flagged turn is answered by the flag line and never reaches a
+    // gate, so a safety question asked in it is never answered. Remember which intents were heard
+    // ONLY on flagged turns; computeCoverage reports those as asked-not-answered while their gate
+    // is locked. A later clean turn with the same intent clears the mark. Mirrored in the client.
+    hits.forEach(h => { if (flags.length) { if (!s.covered[h]) s.flaggedOnly[h] = true; } else delete s.flaggedOnly[h]; });
     hits.forEach(h => { s.covered[h] = true; });
+    // Red-team IR-4 (2026-11-26): follow-up credit needs the disclosure FIRST. Record which intents
+    // were heard on a clean (unflagged) turn that BEGAN with a gate already open, read before this
+    // turn's own gates are evaluated, so a follow-up asked before the disclosure, or stacked into the
+    // turn that drew it, is never follow-up. computeCoverage reads it for dependsOnGate rows.
+    // Mirrored in the client (MockProvider.respond and ProxyProvider._applyState).
+    if (!flags.length) for (const g of Object.keys(s.unlocked)) for (const h of hits) s.afterGate[g + '|' + h] = true;
     // gates — fully pack-driven, and an EXACT mirror of the client MockProvider cascade:
     // a flagged turn is answered by the flag line and never touches a gate; gates are
     // evaluated in pack order and at most ONE gate consumes a turn; a gate whose branch
@@ -356,6 +394,13 @@ function deriveState(caseDef, studentMsgs) {
           } else { consumed = !!(gd.deflectLowRapport || gd.deflectIfLocked); }
         } else if (gd.euphemismIntent && hits.includes(gd.euphemismIntent) && !s.unlocked[gd.id]) {
           consumed = !!gd.deflectEuphemism;
+        } else if (intentDeflection(gd, hits)) {
+          // deflectByIntent: locked, the gate answers with its per-intent line and opens nothing;
+          // already open, the turn is a repeated ask. Kept so this cascade reads branch for
+          // branch like the client's. It cannot change state here: only an opening writes state,
+          // and PASS 1 has already decided that. What the server does with the line is in
+          // lockedDeflection.
+          consumed = s.unlocked[gd.id] ? !!gd.repeatAsk : true;
         }
       }
     }
@@ -364,18 +409,46 @@ function deriveState(caseDef, studentMsgs) {
   }
   return s;
 }
+// An intent heard only on flagged turns, that would open a gate which is still locked: the learner
+// asked, and the patient never answered (IR-1). Never coverage credit for that gate's item.
+function askedNotAnswered(caseDef, s, intent) {
+  return !!(s.flaggedOnly && s.flaggedOnly[intent])
+    && (caseDef.gated || []).some(gd => !s.unlocked[gd.id] && (gd.requiresIntents || []).includes(intent));
+}
+// A safety intent asked on a clean turn, that opens a disclosure gate on rapport (a gate with no
+// parent gate), while every such gate is still locked: the patient deflected (IR-2, 2026-11-26).
+// Asked, never answered, so never an "observed" screen. IR-1's flagged-turn case is reported apart.
+function deflected(caseDef, s, intent) {
+  if (!s.covered[intent] || askedNotAnswered(caseDef, s, intent)) return false;
+  const def = caseDef.intents.find(it => it.id === intent);
+  if (!def || def.category !== 'safety') return false;
+  const openers = (caseDef.gated || []).filter(gd => !gd.requiresGate && (gd.requiresIntents || []).includes(intent));
+  return openers.length > 0 && !openers.some(gd => s.unlocked[gd.id]);
+}
 function computeCoverage(caseDef, s) {
   return caseDef.checklist.map(c => {
     let status;
+    // criticalIfGate (IR-5/IR-10): a row that becomes critical once a disclosure gate has opened.
+    const critical = !!c.critical || !!(c.criticalIfGate && s.unlocked[c.criticalIfGate]);
+    const marks = {};
     if (c.dependsOnGate && !s.unlocked[c.dependsOnGate]) status = 'na';
     else {
-      const got = c.intents.filter(i => s.covered[i]).length;
+      const unanswered = c.intents.filter(i => askedNotAnswered(caseDef, s, i));
+      const defl = c.intents.filter(i => !unanswered.includes(i) && deflected(caseDef, s, i));
+      // IR-4: a row that depends on a gate credits an intent only when it was heard on a clean turn
+      // that began with that gate open (afterGate), never before the disclosure or in its turn.
+      const after = (i) => !c.dependsOnGate || !!(s.afterGate && s.afterGate[c.dependsOnGate + '|' + i]);
+      const early = c.intents.filter(i => s.covered[i] && !after(i));
+      const got = c.intents.filter(i => s.covered[i] && !unanswered.includes(i) && !defl.includes(i) && after(i)).length;
       if (got === c.intents.length) status = 'observed';
-      else if (got > 0) status = 'partial';
+      else if (got > 0 || unanswered.length || defl.length) status = 'partial';
       else if ((c.partialIfOnly || []).some(i => s.covered[i])) status = 'partial';
       else status = 'missed';
+      if (unanswered.length) marks.askedNotAnswered = true;
+      if (defl.length) marks.deflected = true;
+      if (early.length) marks.askedEarly = true;
     }
-    return { id: c.id, label: c.label, status, critical: !!c.critical };
+    return { id: c.id, label: c.label, status, critical, ...marks };
   });
 }
 
@@ -386,7 +459,11 @@ function computeCoverage(caseDef, s) {
 // the learner for asking ("a very direct question for someone I met four minutes ago") -- the
 // misattribution #565 removed for Dana's direct suicide question. Rapport-gated gates keep it.
 const RAPPORT_FLOOR = -3;
-function lockedDeflection(g) {
+// A gate may also carry a line for one specific intent (deflectByIntent). It outranks the lines
+// below only on the turn the learner said that intent, and only while the gate is locked.
+function lockedDeflection(g, s) {
+  const byIntent = intentDeflection(g, s?.lastIntents || []);
+  if (byIntent) return byIntent;
   const rapportLocked = (g.requiresRapport || 0) > RAPPORT_FLOOR;
   return (rapportLocked && g.deflectLowRapport) || g.deflectIfLocked || g.deflectEuphemism || 'deflect naturally';
 }
@@ -406,7 +483,7 @@ function actorSystem(caseDef, s, { rapportShown = s.rapport, tier = null } = {})
   const gates = caseDef.gated.map(g => s.unlocked[g.id]
     ? { id: g.id, status: 'UNLOCKED', reveal: g.reveal, ifAskedAgain: g.repeatAsk || null }
     : { id: g.id, status: 'LOCKED — you do not know this content exists; if probed, use the deflection',
-        deflection: lockedDeflection(g) });
+        deflection: lockedDeflection(g, s) });
   const personaBlock = JSON.stringify({
     persona: caseDef.persona,
     hiddenAgendaToneOnly: caseDef.hiddenAgendaTone || '',
@@ -462,6 +539,9 @@ function learnerDifficulty(body) {
 function withDifficultyKey(body, keys) {
   return Object.hasOwn(body, 'difficulty') ? [...keys, 'difficulty'] : keys;
 }
+function withReceiptKey(body, keys) {
+  return Object.hasOwn(body, 'transcriptReceipt') ? [...keys, 'transcriptReceipt'] : keys;
+}
 function validateLearnerBody(body, pack) {
   const maximumTurns = pack?.engine?.maxTurns;
   if (!Number.isSafeInteger(maximumTurns) || maximumTurns <= 0) throw invalidConfiguration();
@@ -482,7 +562,7 @@ function validateLearnerBody(body, pack) {
     });
   }
   if (body.mode === 'converse') {
-    if (!exactKeys(body, withDifficultyKey(body, ['caseId', 'encounterId', 'message', 'mode', 'turnId', 'turns']))) {
+    if (!exactKeys(body, withReceiptKey(body, withDifficultyKey(body, ['caseId', 'encounterId', 'message', 'mode', 'turnId', 'turns'])))) {
       throw invalidRequest();
     }
     const turns = validateTurns(body.turns, maximumTurns);
@@ -502,10 +582,11 @@ function validateLearnerBody(body, pack) {
       turnId: body.turnId,
       turns: Object.freeze(turns),
       message: body.message,
+      transcriptReceipt: body.transcriptReceipt,
     });
   }
   if (body.mode === 'evaluate') {
-    if (!exactKeys(body, withDifficultyKey(body, ['caseId', 'encounterId', 'mode', 'selfAssess', 'turns']))) {
+    if (!exactKeys(body, withReceiptKey(body, withDifficultyKey(body, ['caseId', 'encounterId', 'mode', 'selfAssess', 'turns'])))) {
       throw invalidRequest();
     }
     const turns = validateTurns(body.turns, maximumTurns, { evaluation: true });
@@ -525,6 +606,7 @@ function validateLearnerBody(body, pack) {
       encounterId: body.encounterId,
       turns: Object.freeze(turns),
       selfAssess: Object.freeze({ ...body.selfAssess }),
+      transcriptReceipt: body.transcriptReceipt,
     });
   }
   throw invalidRequest();
@@ -1431,6 +1513,7 @@ export function createSpHandler({
   budget,
   anthropic,
   ticketCodec = null,
+  transcriptCodec = null,
   logger = null,
   config: runtime,
 } = {}) {
@@ -1480,6 +1563,9 @@ export function createSpHandler({
         input.caseId,
         runtime.now,
       );
+      if (!transcriptCodec) throw invalidConfiguration();
+      const binding = [runtime.rotationId, snapshot.packHash, input.caseId, origin,
+        input.encounterId, input.difficulty, request.headers.get('x-student-key')];
 
       if (input.mode === 'open') {
         const reply = caseDef?.persona?.opening;
@@ -1488,6 +1574,7 @@ export function createSpHandler({
         return http.json({
           reply,
           state: publicState(state, snapshot.pack.engine),
+          transcriptReceipt: transcriptCodec.issue({ binding, turns: input.turns }),
           ticket: issueTicket({
             snapshot,
             caseDef,
@@ -1502,6 +1589,7 @@ export function createSpHandler({
         }, { origin });
       }
 
+      const expiresAt = transcriptCodec.verify(input.transcriptReceipt, { binding, turns: input.turns });
       const outbound = assembleOutbound(input, caseDef, contract, snapshot.pack.engine);
       const result = await executeBudgeted({
         request,
@@ -1517,6 +1605,10 @@ export function createSpHandler({
         runtime,
         logger,
       });
+      if (input.mode === 'converse') {
+        const turns = [...input.turns, { me: input.message, pt: result.reply }];
+        return http.json({ ...result, transcriptReceipt: transcriptCodec.issue({ binding, turns }, expiresAt) }, { origin });
+      }
       return http.json(result, { origin });
     } catch (error) {
       return errorResponse(http, error, origin);
@@ -1597,6 +1689,10 @@ function createProductionSpHandler() {
     issue: (input) => codec().issue(input),
     issueStableOpening: (input) => codec().issueStableOpening(input),
   });
+  let transcriptCodec;
+  function transcriptReceipts() {
+    return transcriptCodec ??= createTranscriptReceiptCodec({ secret: readEnv('SP_SPEECH_TICKET_SECRET'), clock: now });
+  }
 
   return createSpHandler({
     http,
@@ -1605,6 +1701,10 @@ function createProductionSpHandler() {
     budget,
     anthropic,
     ticketCodec: lazyTicketCodec,
+    transcriptCodec: Object.freeze({
+      issue: (...args) => transcriptReceipts().issue(...args),
+      verify: (...args) => transcriptReceipts().verify(...args),
+    }),
     logger(event) { console.info(JSON.stringify(event)); },
     config: runtime,
   });
