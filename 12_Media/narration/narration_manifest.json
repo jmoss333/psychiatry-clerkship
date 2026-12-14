@@ -179,6 +179,20 @@
         "status": "pending-review"
       },
       "audioParts": 2
+    },
+    {
+      "slug": "agitation.md",
+      "script": "12_Media/narration/agitation.listen.md",
+      "source": "04_Acute_and_Safety/Agitation_and_Restraint/agitation_restraint_inpatient_teaching.md",
+      "pageContentHash": "af5bc242290d69b9772f005430fe56460d705703",
+      "pageReviewedAt": "2026-12-11",
+      "risk": "high",
+      "spokenChars": 9944,
+      "estMinutes": 9.9,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
     }
   ],
   "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each."
