@@ -276,6 +276,34 @@
         "status": "pending-review"
       },
       "audioParts": 2
+    },
+    {
+      "slug": "collateral_workflow.md",
+      "script": "12_Media/narration/collateral_workflow.listen.md",
+      "source": "06_Family_and_Relational/collateral_micro_workflow.md",
+      "pageContentHash": "4622123b0316c767b8c5a4f34e09b14b4b3be7e7",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "moderate",
+      "spokenChars": 8265,
+      "estMinutes": 8.3,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
+    },
+    {
+      "slug": "exp_family.md",
+      "script": "12_Media/narration/exp_family.listen.md",
+      "source": "14_Tracks/MS3/Student_Ready_Pack/04_expansion_modules/family_discharge_student_module.md",
+      "pageContentHash": "1309e789f698701146c0cc0e7f362acce5bcd384",
+      "pageReviewedAt": "2026-12-09",
+      "risk": "moderate",
+      "spokenChars": 8705,
+      "estMinutes": 8.7,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
     }
   ],
   "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each."
