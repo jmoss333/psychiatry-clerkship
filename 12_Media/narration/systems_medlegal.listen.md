@@ -8,7 +8,7 @@
 | Script version | 1 (2026-12-14) |
 | Voice | Josh Pro (professional clone) |
 | Target length | about 12 minutes, in two parts: part 1 is sections 1 to 6 (frame, documentation, voluntary and involuntary admission, capacity and medication over objection); part 2 is sections 7 to 11 (duty to protect, disposition, what the resident does, pearls, close) |
-| Changes from the page | The spoken review date follows `reviewed.json`, not the older date in the page banner. Kept in page order. Every number is read as written on the page (39.9 and 27.0 percent, the risk difference and its interval, the 1-hour and 4-hour restraint rules, 7 days). Case names and the federal regulation are spoken as written. The interactive "Same day program. Where will they sleep?" discharge exercise is named and pointed to, not narrated line by line. The "verify against current Maine statute and MMC policy" warnings are kept every time the page gives them. Nothing clinical or legal added. Reviewer note: legal content, so the reviewer should confirm the spoken wording does not read as more authoritative than the page. |
+| Changes from the page | The crisis block is not read; the close says crisis contacts are on the written page (README rule 3). The spoken review date follows `reviewed.json`, not the older date in the page banner. Kept in page order. Every number is read as written on the page (39.9 and 27.0 percent, the risk difference and its interval, the 1-hour and 4-hour restraint rules, 7 days). Case names and the federal regulation are spoken as written. The interactive "Same day program. Where will they sleep?" discharge exercise is named and pointed to, not narrated line by line. The "verify against current Maine statute and MMC policy" warnings are kept every time the page gives them. Nothing clinical or legal added. Reviewer note: legal content, so the reviewer should confirm the spoken wording does not read as more authoritative than the page. |
 
 ## Spoken script
 
@@ -121,5 +121,7 @@ Six. Peer-worker-facilitated psychiatric advance directives cut compulsory admis
 Seven. Statute specifics, timelines, certifiers, and form names, vary by state and change. Never quote a remembered number. Confirm current Title thirty-four B and hospital policy.
 
 ### 11. Close
+
+Crisis contacts are listed on the written page.
 
 For more, pair this with the Decisional Capacity tool, Family and Discharge, and Evidence-Based Inpatient Psychiatry. This page uses fictional composites only, and no protected health information.

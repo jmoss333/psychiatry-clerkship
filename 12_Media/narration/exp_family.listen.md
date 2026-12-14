@@ -8,7 +8,7 @@
 | Script version | 1 (2026-12-14) |
 | Voice | Josh Pro (professional clone) |
 | Target length | about 10 minutes, in two parts: part 1 is sections 1 to 5, part 2 is sections 6 to 10 (README rule 4) |
-| Changes from the page | Sections kept in page order; lists become sentences. The "numbers" section's statistics are spoken in words with the page's own caveats and the "not to quote at families" line kept. The interactive Remy pickup case becomes a spoken walk-through of both pickup plans with the case's own feedback and handoffs; dropdowns dropped. The empty barrier-map table becomes a spoken list of its nine domains. The "Generated" line and the ReConnect and practice links become spoken mentions. A closing "three things to remember" repeats three of the page's own lines. Nothing clinical added. |
+| Changes from the page | The crisis block is not read; the close says crisis contacts are on the written page (README rule 3). Sections kept in page order; lists become sentences. The "numbers" section's statistics are spoken in words with the page's own caveats and the "not to quote at families" line kept. The interactive Remy pickup case becomes a spoken walk-through of both pickup plans with the case's own feedback and handoffs; dropdowns dropped. The empty barrier-map table becomes a spoken list of its nine domains. The "Generated" line and the ReConnect and practice links become spoken mentions. A closing "three things to remember" repeats three of the page's own lines. Nothing clinical added. |
 
 ## Spoken script
 
@@ -99,3 +99,5 @@ Two. Sending an order, filling it, and collecting it are distinct events.
 Three. Do not substitute a handout for a conversation.
 
 This module translates family systems and discharge work into specific student behaviors: ask, map, verify, and debrief.
+
+Crisis contacts are listed on the written page.

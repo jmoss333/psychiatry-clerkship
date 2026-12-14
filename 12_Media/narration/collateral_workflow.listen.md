@@ -8,7 +8,7 @@
 | Script version | 1 (2026-12-14) |
 | Voice | Josh Pro (professional clone) |
 | Target length | about 10 minutes, in two parts: part 1 is sections 1 to 5, part 2 is sections 6 to 10 (README rule 4) |
-| Changes from the page | Steps kept in page order; question lists become sentences. The interactive Jo-and-Sam sleep case and the Nico three-nights case become spoken walk-throughs using only each case's own lines, feedback and sample handoffs; the timeline graphics and choice buttons are dropped. The practice-tool links and the student assignment become a spoken pointer and a spoken list. A closing "three things to remember" repeats three of the page's own lines. Nothing clinical added. |
+| Changes from the page | The crisis block is not read; the close says crisis contacts are on the written page (README rule 3). Steps kept in page order; question lists become sentences. The interactive Jo-and-Sam sleep case and the Nico three-nights case become spoken walk-throughs using only each case's own lines, feedback and sample handoffs; the timeline graphics and choice buttons are dropped. The practice-tool links and the student assignment become a spoken pointer and a spoken list. A closing "three things to remember" repeats three of the page's own lines. Nothing clinical added. |
 
 ## Spoken script
 
@@ -95,3 +95,5 @@ Two. Do not document family opinions as facts without attribution.
 Three. Bring one clear update back to the team.
 
 This is an educational scaffold only. Do not enter protected health information. Follow supervision, consent, confidentiality rules, and local policy.
+
+Crisis contacts are listed on the written page.
