@@ -262,6 +262,20 @@
         "status": "pending-review"
       },
       "audioParts": 2
+    },
+    {
+      "slug": "brief_psychotherapy.md",
+      "script": "12_Media/narration/brief_psychotherapy.listen.md",
+      "source": "02_Clinical_Skills/Brief_Psychotherapy/brief_psychotherapy_inpatient.md",
+      "pageContentHash": "235a9c54dbe0c1037d53e40e98a40d83e9ad9c90",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "moderate",
+      "spokenChars": 8568,
+      "estMinutes": 8.6,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
     }
   ],
   "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each."
