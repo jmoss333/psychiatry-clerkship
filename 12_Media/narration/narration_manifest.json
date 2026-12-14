@@ -47,6 +47,84 @@
         "status": "pending-review"
       },
       "audioParts": 2
+    },
+    {
+      "slug": "case_formulation.md",
+      "script": "12_Media/narration/case_formulation.listen.md",
+      "source": "02_Clinical_Skills/Case_Formulation/case_formulation_inpatient_teaching.md",
+      "pageContentHash": "cff440c28c69ea2c01839ba193a078ec402777e1",
+      "pageReviewedAt": "2026-11-17",
+      "risk": "moderate",
+      "spokenChars": 5522,
+      "estMinutes": 5.5,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "catatonia.md",
+      "script": "12_Media/narration/catatonia.listen.md",
+      "source": "04_Acute_and_Safety/Catatonia/catatonia_inpatient_teaching.md",
+      "pageContentHash": "2abdede922c160a2308470f23ac1cdaa8d334682",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "high",
+      "spokenChars": 5517,
+      "estMinutes": 5.5,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "pg_formulation.md",
+      "script": "12_Media/narration/pg_formulation.listen.md",
+      "source": "14_Tracks/MS3/Student_Ready_Pack/02_pocket_guides/formulation_differential_pocket_guide.md",
+      "pageContentHash": "0f74879c06668ec764b215a401bf1701590bda34",
+      "pageReviewedAt": "2026-09-21",
+      "risk": "moderate",
+      "spokenChars": 5213,
+      "estMinutes": 5.2,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "pg_suicide.md",
+      "script": "12_Media/narration/pg_suicide.listen.md",
+      "source": "14_Tracks/MS3/Student_Ready_Pack/02_pocket_guides/suicide_risk_and_safety_pocket_card.md",
+      "pageContentHash": "27acb90540c6c4d2226d20e181d7f965f857261f",
+      "pageReviewedAt": "2026-12-11",
+      "risk": "high",
+      "spokenChars": 4824,
+      "estMinutes": 4.8,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "shelf.md",
+      "script": "12_Media/narration/shelf.listen.md",
+      "source": "14_Tracks/MS3/Student_Ready_Pack/07_shelf_guide/shelf_review_guide.md",
+      "pageContentHash": "1b30dcde332b22733d55523120c6a776d6f888b8",
+      "pageReviewedAt": "2026-09-26",
+      "risk": "low",
+      "spokenChars": 6131,
+      "estMinutes": 6.1,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "violence.md",
+      "script": "12_Media/narration/violence.listen.md",
+      "source": "04_Acute_and_Safety/Violence_Risk/violence_risk_inpatient_teaching.md",
+      "pageContentHash": "f5c793ae719764aa005e65091a513a0248cc9059",
+      "pageReviewedAt": "2026-09-25",
+      "risk": "high",
+      "spokenChars": 5920,
+      "estMinutes": 5.9,
+      "audio": {
+        "status": "pending-review"
+      }
     }
   ],
   "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each."
