@@ -8,13 +8,13 @@
 | Script version | 1 (2026-12-14) |
 | Voice | Josh Pro (professional clone) |
 | Target length | about 12 minutes, in two parts: part 1 is sections 1 to 6 (frame, treatment-resistant depression, MAOIs, bipolar maintenance); part 2 is sections 7 to 12 (clozapine, long-acting injectables and neuromodulation, cross-cutting safety, what the resident does, pearls, close) |
-| Changes from the page | Kept in page order. Numbers read as written (the STAR*D 67 and 35 percent figures, two adequate trials). Study citations spoken as author and year, as on the page. The two interactive exercises ("Did both antidepressants get a fair trial?" and "Why are both antipsychotics still on the MAR?") are named and pointed to, not narrated line by line. The page footer's warning that doses, washouts and monitoring schedules are teaching illustrations, not prescribing guidance, is spoken in the opening and the close. No doses are spoken (the page gives none). Nothing clinical added. |
+| Changes from the page | The spoken review date follows `reviewed.json`, not the older date in the page banner. Kept in page order. Numbers read as written (the STAR*D 67 and 35 percent figures, two adequate trials). Study citations spoken as author and year, as on the page. The two interactive exercises ("Did both antidepressants get a fair trial?" and "Why are both antipsychotics still on the MAR?") are named and pointed to, not narrated line by line. The page footer's warning that doses, washouts and monitoring schedules are teaching illustrations, not prescribing guidance, is spoken in the opening and the close. No doses are spoken (the page gives none). Nothing clinical added. |
 
 ## Spoken script
 
 ### 1. Opening
 
-This is an AI narration of Advanced Psychopharmacology on the Inpatient Unit, in Dr. Moss's voice, from the version reviewed on July thirty-first, twenty twenty-six. Washout intervals and monitoring schedules here are teaching illustrations, not prescribing guidance. Verify against current labeling, your institution's protocols, and your attending.
+This is an AI narration of Advanced Psychopharmacology on the Inpatient Unit, in Dr. Moss's voice, from the version reviewed on December tenth, twenty twenty-six. Washout intervals and monitoring schedules here are teaching illustrations, not prescribing guidance. Verify against current labeling, your institution's protocols, and your attending.
 
 ### 2. In one line
 

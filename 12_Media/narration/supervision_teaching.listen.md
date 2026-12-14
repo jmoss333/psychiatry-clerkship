@@ -8,13 +8,13 @@
 | Script version | 1 (2026-12-14) |
 | Voice | Josh Pro (professional clone) |
 | Target length | about 7 minutes |
-| Changes from the page | Kept in page order. The interactive "Which line would you coach?" exercise is not narrated line by line; the script names it and points to the written page, because it depends on choosing lines on screen. The "What the resident does" list is read as connected speech. The six pearls close the script. Abbreviations are spoken (A C G M E, E P A's, M S 3). Nothing clinical added. |
+| Changes from the page | The spoken review date follows `reviewed.json`, not the older date in the page banner. Kept in page order. The interactive "Which line would you coach?" exercise is not narrated line by line; the script names it and points to the written page, because it depends on choosing lines on screen. The "What the resident does" list is read as connected speech. The six pearls close the script. Abbreviations are spoken (A C G M E, E P A's, M S 3). Nothing clinical added. |
 
 ## Spoken script
 
 ### 1. Opening
 
-This is an AI narration of Supervision, E P A's, and Teaching the Student, in Dr. Moss's voice, from the version reviewed on July ninth, twenty twenty-six.
+This is an AI narration of Supervision, E P A's, and Teaching the Student, in Dr. Moss's voice, from the version reviewed on November thirtieth, twenty twenty-six.
 
 ### 2. In one line
 

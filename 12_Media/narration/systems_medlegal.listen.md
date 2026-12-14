@@ -8,13 +8,13 @@
 | Script version | 1 (2026-12-14) |
 | Voice | Josh Pro (professional clone) |
 | Target length | about 12 minutes, in two parts: part 1 is sections 1 to 6 (frame, documentation, voluntary and involuntary admission, capacity and medication over objection); part 2 is sections 7 to 11 (duty to protect, disposition, what the resident does, pearls, close) |
-| Changes from the page | Kept in page order. Every number is read as written on the page (39.9 and 27.0 percent, the risk difference and its interval, the 1-hour and 4-hour restraint rules, 7 days). Case names and the federal regulation are spoken as written. The interactive "Same day program. Where will they sleep?" discharge exercise is named and pointed to, not narrated line by line. The "verify against current Maine statute and MMC policy" warnings are kept every time the page gives them. Nothing clinical or legal added. Reviewer note: legal content, so the reviewer should confirm the spoken wording does not read as more authoritative than the page. |
+| Changes from the page | The spoken review date follows `reviewed.json`, not the older date in the page banner. Kept in page order. Every number is read as written on the page (39.9 and 27.0 percent, the risk difference and its interval, the 1-hour and 4-hour restraint rules, 7 days). Case names and the federal regulation are spoken as written. The interactive "Same day program. Where will they sleep?" discharge exercise is named and pointed to, not narrated line by line. The "verify against current Maine statute and MMC policy" warnings are kept every time the page gives them. Nothing clinical or legal added. Reviewer note: legal content, so the reviewer should confirm the spoken wording does not read as more authoritative than the page. |
 
 ## Spoken script
 
 ### 1. Opening
 
-This is an AI narration of Inpatient Systems and Med-Legal, in Dr. Moss's voice, from the version reviewed on July thirty-first, twenty twenty-six. It is orientation, not legal advice. Verify every statute-specific detail against current Maine law and hospital policy before you act.
+This is an AI narration of Inpatient Systems and Med-Legal, in Dr. Moss's voice, from the version reviewed on December tenth, twenty twenty-six. It is orientation, not legal advice. Verify every statute-specific detail against current Maine law and hospital policy before you act.
 
 ### 2. In one line
 
