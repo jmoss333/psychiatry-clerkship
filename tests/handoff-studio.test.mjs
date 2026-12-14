@@ -13,7 +13,19 @@ const build = '13_Faculty_Resources/_automation/site_build';
 const catalog = `${build}/shipped_pages.json`;
 const read = name => readFileSync(path.join(root, name), 'utf8');
 const html = read(source);
-const caseText = html.match(/<script type="application\/json" id="cases">([\s\S]*?)<\/script>/)?.[1];
+// Read the two known blocks of the checked-in fixture by their own tag lines.
+// A structural change must fail this test before any script is run.
+function inlineBlock(opening) {
+  const lines = html.split(/\r?\n/);
+  const tags = lines.map(line => line.trim().toLowerCase());
+  const start = tags.indexOf(opening);
+  assert.ok(start >= 0, opening);
+  assert.equal(tags.lastIndexOf(opening), start);
+  const end = tags.indexOf('</script>', start + 1);
+  assert.ok(end > start + 1, opening);
+  return lines.slice(start + 1, end).join('\n');
+}
+const caseText = inlineBlock('<script type="application/json" id="cases">');
 
 test('Handoff Studio exposes only the teaching fields for 12 distinct pairs', () => {
   assert.equal(html.match(/<script\b/gi).length, 2);
@@ -55,7 +67,7 @@ test('both versions retain separate drafts, reveal the prompt at comparison and 
   const get = id => ids.get(id);
   get('cases').textContent = caseText;
   let confirm = false;
-  runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1], {
+  runInNewContext(inlineBlock('<script>'), {
     window: { confirm: () => confirm }, Option: class {},
     document: { getElementById: get, createElement: tag => new Element(tag), querySelectorAll: () => [] },
   });
