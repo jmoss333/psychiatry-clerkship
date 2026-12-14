@@ -237,7 +237,7 @@ test.describe('matching search excerpts on a touch phone', () => {
     await anxiety.tap();
     const details = page.locator('.fd-bedside-case details').filter({ hasText: clue });
     await expect(details.getByText(clue, { exact: true })).toBeHidden();
-    await details.locator('summary').tap();
+    await details.locator(':scope > summary').tap();
     await expect(details.getByText(clue, { exact: true })).toBeVisible();
   });
 
