@@ -91,7 +91,7 @@ var FD_ACTION_SEMANTICS={
   'data-fd-role':'choose learner role',
   'data-fd-step':'toggle session protocol step',
   'data-fd-back':'return to originating tab',
-  'data-fd-home':fdLandsOnEssentials()?'return to Library Essentials':'return to Today',
+  'data-fd-home':fdLandsOnEssentials()?'return to Library Essentials':'return to This week',
   'data-fd-search':'open search dialog',
   'data-fd-search-return':'return to the saved search results',
   'data-fd-change-week':'reopen week setup',

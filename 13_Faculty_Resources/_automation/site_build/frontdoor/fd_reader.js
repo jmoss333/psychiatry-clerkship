@@ -55,16 +55,17 @@
    Copy rule: every string here ships to BOTH sites unrebranded -- audience-neutral, no
    MS3/clerkship/student/shelf/resident/UNE/MMC/Sanford. */
 
-var FD_READER_TAB_LABELS={ today:'Today', path:'Path', library:'Library', care:'Patient care resources' };
+var FD_READER_TAB_LABELS={ today:'This week', path:'Path', library:'Library', care:'Patient care resources' };
 
 /* backLabel names whichever tab the reader was opened FROM (state.fromTab), not the item's own
    week -- a page can be reached from Today, Path, or Library, and "back" always means "return to
    that tab", which fd_shell.js's data-fd-back handler reads from state.fromTab directly (this
-   file never needs to know the URL/routing mechanics, only the label). Defaults to 'Today',
+   file never needs to know the URL/routing mechanics, only the label). Defaults to 'This week'
+   (the 'today' tab's label since D53 option B, 2026-12-14),
    matching fd_shell.js's fdTabs() fallback for an unrecognised tab id. */
 function fdReaderBackLabel(fromTab, roleId, appMode){
   if(fromTab==='today'&&(roleId==='app'||appMode===true)) return 'On shift';
-  return FD_READER_TAB_LABELS[fromTab]||'Today';
+  return FD_READER_TAB_LABELS[fromTab]||'This week';
 }
 
 /* Pins the prev/next arithmetic the design brief calls out by name: the same lookup drives both
@@ -496,7 +497,7 @@ function fdNotFound(ref){
     '<div class="fd-article__source"><span>Requested:</span>'+
     '<span class="fd-src">'+fdEsc(ref||'')+'</span></div>'+
     '<div class="fd-article__actions">'+
-    '<button type="button" class="fd-btn fd-btn--primary" data-fd-tab="today">Back to Today</button>'+
+    '<button type="button" class="fd-btn fd-btn--primary" data-fd-tab="today">Back to This week</button>'+
     '<button type="button" class="fd-btn fd-btn--ghost" data-fd-tab="library">Browse the Library</button>'+
     '</div>'+
     '</div></div></article>';
