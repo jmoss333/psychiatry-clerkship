@@ -248,6 +248,20 @@
         "status": "pending-review"
       },
       "audioParts": 2
+    },
+    {
+      "slug": "med_monitoring.md",
+      "script": "12_Media/narration/med_monitoring.listen.md",
+      "source": "05_Psychopharmacology/Monitoring_and_Labs/medication_monitoring_inpatient_teaching.md",
+      "pageContentHash": "139f3f99111117d810db36f56a27851676e58885",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "high",
+      "spokenChars": 8460,
+      "estMinutes": 8.5,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
     }
   ],
   "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each."
