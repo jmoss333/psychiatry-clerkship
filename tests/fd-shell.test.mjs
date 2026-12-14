@@ -42,17 +42,18 @@ test('escape closes search first, then the sheet', () => {
 });
 
 test('1/2/3/4 switch tabs only when nothing is layered above the page', () => {
-  assert.deepEqual(F.fdKeyAction('1', o()), { type: 'tab', tab: 'today' });
-  assert.deepEqual(F.fdKeyAction('2', o()), { type: 'tab', tab: 'path' });
-  assert.deepEqual(F.fdKeyAction('3', o()), { type: 'tab', tab: 'library' });
+  // Library-first order (D53 option B, 2026-12-14): the keys follow the visible tab row.
+  assert.deepEqual(F.fdKeyAction('1', o()), { type: 'tab', tab: 'library' });
+  assert.deepEqual(F.fdKeyAction('2', o()), { type: 'tab', tab: 'today' });
+  assert.deepEqual(F.fdKeyAction('3', o()), { type: 'tab', tab: 'path' });
   assert.deepEqual(F.fdKeyAction('4', o()), { type: 'tab', tab: 'care' });
   assert.equal(F.fdKeyAction('1', o({ searchOpen: true })), null);
   assert.equal(F.fdKeyAction('1', o({ sheetOpen: true })), null);
 });
 
 test('APP keyboard shortcuts follow the two visible destinations', () => {
-  assert.deepEqual(F.fdKeyAction('1', o({ appMode: true })), { type: 'tab', tab: 'today' });
-  assert.deepEqual(F.fdKeyAction('2', o({ appMode: true })), { type: 'tab', tab: 'library' });
+  assert.deepEqual(F.fdKeyAction('1', o({ appMode: true })), { type: 'tab', tab: 'library' });
+  assert.deepEqual(F.fdKeyAction('2', o({ appMode: true })), { type: 'tab', tab: 'today' });
   assert.deepEqual(F.fdKeyAction('3', o({ appMode: true })), { type: 'tab', tab: 'care' });
   assert.equal(F.fdKeyAction('4', o({ appMode: true })), null);
 });
@@ -193,14 +194,15 @@ test('the header offers settings, not a bare theme toggle', () => {
 });
 
 // ---- the phone dock: five FIXED slots (one-thread redesign, Phase 1, 2026-10-04) ------------------
-// Today · Path · Library · Care · ＋ Ask, the same four destinations as the tab row in the same
+// Library · This week · Path · Care · ＋ Ask (library-first, D53 option B, 2026-12-14; the 'today'
+// tab id is unchanged), the same four destinations as the tab row in the same
 // order, plus the capture opener. Nothing in it mirrors the page's primary action any more, and
 // the Browse <details> that duplicated Essentials / Everything / Search is gone. The tests below
 // pin that a dock given a dockAction, or any other state, still renders exactly these slots.
 test('the dock carries the four tab destinations in tab order, then ＋ Ask', () => {
   const standard = F.fdDockModel({ tab: 'today', appMode: false });
-  assert.deepEqual(standard.items.map((x) => x.label), ['Today', 'Path', 'Library', 'Care', '＋ Ask']);
-  assert.deepEqual(standard.items.map((x) => x.value), ['today', 'path', 'library', 'care', '']);
+  assert.deepEqual(standard.items.map((x) => x.label), ['Library', 'This week', 'Path', 'Care', '＋ Ask']);
+  assert.deepEqual(standard.items.map((x) => x.value), ['library', 'today', 'path', 'care', '']);
   assert.deepEqual(standard.items.map((x) => x.attr),
     ['data-fd-tab', 'data-fd-tab', 'data-fd-tab', 'data-fd-tab', 'data-capture-open']);
   // Same labels and order as the tab row's four destinations.
@@ -210,7 +212,7 @@ test('the dock carries the four tab destinations in tab order, then ＋ Ask', ()
 
 test('APP gets four fixed slots: no Path, and Library only once', () => {
   const app = F.fdDockModel({ tab: 'today', appMode: true });
-  assert.deepEqual(app.items.map((x) => x.label), ['On shift', 'Library', 'Care', '＋ Ask']);
+  assert.deepEqual(app.items.map((x) => x.label), ['Library', 'On shift', 'Care', '＋ Ask']);
   assert.equal(app.items.some((x) => x.value === 'path'), false);
   assert.equal(app.items.filter((x) => x.value === 'library').length, 1);
   assert.match(F.fdDock({ appMode: true }), /^<nav class="fd-dock fd-dock--four" aria-label="Learning actions">/);
@@ -233,7 +235,7 @@ test('the dock has no context slot, no Browse disclosure and no forwarding, what
 
 test('every dock slot is a plain button; Care carries its full name and ＋ Ask its dialog state', () => {
   const html = F.fdDock({ appMode: false });
-  assert.match(html, /<button type="button" class="fd-dock__item" data-fd-tab="today">Today<\/button>/);
+  assert.match(html, /<button type="button" class="fd-dock__item" data-fd-tab="today">This week<\/button>/);
   assert.match(html, /<button type="button" class="fd-dock__item" data-fd-tab="path">Path<\/button>/);
   assert.match(html, /<button type="button" class="fd-dock__item" data-fd-tab="library">Library<\/button>/);
   assert.match(html, /<button type="button" class="fd-dock__item" data-fd-tab="care" aria-label="Patient care resources">Care<\/button>/);
@@ -310,5 +312,5 @@ test('the header renders for a guest with no role, without leaking an undefined 
 test('week setup no longer points at a top-bar control it does not have', () => {
   const weeks = F.fdSetupWeek({ path: { id: 'fixture', weekCount: 1 }, weeks: [{ n: 1, title: 'Foundations', theme: 't', focusCategories: [] }] }, 'Student');
   assert.doesNotMatch(weeks, /top bar/);
-  assert.match(weeks, /Change it anytime from Today or Path\./);
+  assert.match(weeks, /Change it anytime from This week or Path\./);
 });

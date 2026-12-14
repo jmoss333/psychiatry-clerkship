@@ -2177,7 +2177,7 @@ test('runtime keyboard wiring covers arrows, digits, slash, command-K, and Escap
   const target = { tagName: 'BUTTON', isContentEditable: false };
   h.windowHandlers.keydown({ key: 'ArrowRight', target, preventDefault() {} });
   assert.deepEqual(opened, ['b.md']);
-  h.windowHandlers.keydown({ key: '2', target, preventDefault() {} });
+  h.windowHandlers.keydown({ key: '3', target, preventDefault() {} });
   assert.equal(h.controller.getState().tab, 'path');
   assert.equal(h.controller.getState().openId, null);
   h.windowHandlers.keydown({ key: '/', target, preventDefault() {} });
@@ -5495,7 +5495,7 @@ test('landing: Home opens Library -> Essentials (was: Today), as the Library tab
   assert.equal(busy.route, '?tab=library');
   // The accessible action description follows the constant too.
   assert.equal(E.fdActionSemantic('data-fd-home'), 'return to Library Essentials');
-  assert.equal(T.fdActionSemantic('data-fd-home'), 'return to Today');
+  assert.equal(T.fdActionSemantic('data-fd-home'), 'return to This week');
 });
 
 test('landing: deep links reach their target, including through a role choice', () => {
