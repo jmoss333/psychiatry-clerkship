@@ -388,6 +388,39 @@
         "status": "pending-review"
       },
       "audioParts": 2
+    },
+    {
+      "slug": "cl_reference.md",
+      "sites": [
+        "res"
+      ],
+      "script": "12_Media/narration/cl_reference.listen.md",
+      "source": "14_Tracks/Resident/cl_reference.md",
+      "pageContentHash": "c804978497970609191cb5150e14f6c206e9a2ce",
+      "pageReviewedAt": "2026-12-11",
+      "risk": "moderate",
+      "spokenChars": 10892,
+      "estMinutes": 10.9,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
+    },
+    {
+      "slug": "rotation.md",
+      "sites": [
+        "res"
+      ],
+      "script": "12_Media/narration/rotation.listen.md",
+      "source": "14_Tracks/Resident/resident_curriculum.md",
+      "pageContentHash": "b80972a8d2b0099772d90d4da5c93f61e5cb7d5f",
+      "pageReviewedAt": "2026-09-21",
+      "risk": "low",
+      "spokenChars": 2379,
+      "estMinutes": 2.4,
+      "audio": {
+        "status": "pending-review"
+      }
     }
   ],
   "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each."
