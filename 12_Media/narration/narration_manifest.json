@@ -125,6 +125,45 @@
       "audio": {
         "status": "pending-review"
       }
+    },
+    {
+      "slug": "suicide.md",
+      "script": "12_Media/narration/suicide.listen.md",
+      "source": "04_Acute_and_Safety/Suicide_Risk_and_Safety_Planning/suicide_risk_safety_planning_inpatient_teaching.md",
+      "pageContentHash": "e9e07822370d56eb1edf6c02d5d40de1bb131420",
+      "pageReviewedAt": "2026-12-11",
+      "risk": "high",
+      "spokenChars": 7429,
+      "estMinutes": 7.4,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "t_mood.md",
+      "script": "12_Media/narration/t_mood.listen.md",
+      "source": "03_Core_Topics/Mood/mood_disorders_inpatient_teaching.md",
+      "pageContentHash": "19787965e314ad74b754e35aeaea43b0e3f3c3e5",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "high",
+      "spokenChars": 9820,
+      "estMinutes": 9.8,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "t_psychosis.md",
+      "script": "12_Media/narration/t_psychosis.listen.md",
+      "source": "03_Core_Topics/Psychosis/psychotic_disorders_inpatient_teaching.md",
+      "pageContentHash": "0110f7e30452f6974424f9cd7f884e77f3b4db1c",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "high",
+      "spokenChars": 10941,
+      "estMinutes": 10.9,
+      "audio": {
+        "status": "pending-review"
+      }
     }
   ],
   "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each."
