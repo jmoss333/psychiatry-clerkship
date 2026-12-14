@@ -245,7 +245,12 @@ class ClassificationTests(unittest.TestCase):
 class RenderingTests(unittest.TestCase):
     RESULT = {"base": "a" * 40, "head": "b" * 40, "signed": 132, "examined": 2, "alreadyAwaiting": 0,
               "reopened": [{"slug": "sp-interview.html", "signedAt": "2026-09-26", "by": "x", "why": "reopened"}],
-              "citations": []}
+              "citations": [], "questions": [],
+              # The table is drawn from the radar's items (test_resign_radar.py pins how they are built).
+              "items": [{"item_id": "tool:sp-interview.html", "kind": "tool", "change_type": "text_changed",
+                         "fields_or_sources": ["_prototypes/sp-interview/index.html"],
+                         "state_before": "signed", "signedAt": "2026-09-26", "detail": [],
+                         "console_url": impact_mod.console_url("tool:sp-interview.html")}]}
 
     def test_titles_and_conclusions(self):
         out = impact_mod.check_output(self.RESULT)
