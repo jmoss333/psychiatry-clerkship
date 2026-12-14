@@ -51,7 +51,7 @@ test('operations guide names every managed-voice control without embedding value
   ]) {
     assert.match(readme, new RegExp(`\\b${variable}\\b`), `missing environment name: ${variable}`);
   }
-  assert.match(readme, /^## Real-time spoken room \(disabled by default\)$/m);
+  assert.match(readme, /^## Real-time spoken room \(production admission suspended\)$/m);
   assert.match(readme, /accounting for cooperating clients,\s*not enforcement/);
   assert.match(readme, /SP_REALTIME_ENABLED=false/);
   assert.match(readme, /\$16[\s\S]*\$20|\$20[\s\S]*\$16/);

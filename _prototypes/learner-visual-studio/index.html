@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five moments on the unit | Learner Visual Studio</title>
+<style>
+:root{color-scheme:light;--ink:#192b31;--muted:#465e64;--canvas:#f6f4ee;--paper:#fffdf8;--line:#becbc7;--accent:#17584e;--tint:#dfede6;--warm:#eee4d0}*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}.wrap{max-width:72rem;margin:auto;padding:0 clamp(.9rem,4vw,3.5rem)}header{background:#193e3b;color:white;padding:2.2rem 0 1.9rem;border-bottom:.4rem solid #a5c8ad}h1,h2,h3{font-family:Georgia,serif;line-height:1.13}h1{font-size:clamp(2.5rem,7vw,4.8rem);margin:.25rem 0 .8rem;letter-spacing:-.035em}h2{font-size:clamp(1.7rem,4vw,2.45rem);margin:.28rem 0 .6rem}h3{font-size:1.27rem;margin:0}p{margin:.5rem 0}small,.eyebrow{font-weight:750;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}header p{max-width:67ch}nav{display:flex;gap:.5rem;flex-wrap:wrap;padding:1rem 0}a{color:var(--accent);text-underline-offset:.2em}nav a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .65rem;border:1px solid var(--line);border-radius:99px;background:var(--paper)}article{margin:0 0 1.15rem; padding:clamp(1rem,4vw,2rem);background:var(--paper);border:1px solid var(--line);border-radius:1.1rem;scroll-margin:1rem}article>.eyebrow{color:var(--accent)}.scene{color:var(--muted);max-width:73ch}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;list-style:none;margin:1rem 0;padding:0}.tile{min-height:6.5rem;border:1px solid var(--line);border-radius:.65rem;padding:.85rem;background:var(--canvas);overflow-wrap:anywhere}.tile span{display:block;color:var(--muted);font-size:.87rem;margin-top:.32rem}.tile[data-active="true"]{border:2px solid var(--accent);background:var(--tint);padding:calc(.85rem - 1px)}.tile[data-active="true"]::after{content:"In focus";display:block;font-size:.77rem;font-weight:750;margin-top:.35rem;color:var(--accent)}.timeline .tile{border-top:.33rem solid var(--accent)}.timeline .tile[data-active="true"]{border-top-width:.33rem}.lanes .tile{border-left:.33rem solid var(--accent)}.lanes .tile[data-active="true"]{border-left-width:.33rem}.loop .tile{border-radius:1.4rem}.bridge .tile:first-child,.bridge .tile:last-child{background:var(--warm)}.bridge .tile[data-active="true"]{background:var(--tint)}.choices{display:flex;flex-wrap:wrap;gap:.45rem;margin:.65rem 0}button{font:inherit;cursor:pointer;min-height:44px;background:white;color:var(--ink);border:1px solid #678079;border-radius:.55rem;padding:.48rem .72rem;text-align:left}button[aria-pressed="true"]{background:var(--accent);color:white;border-color:var(--accent)}:focus-visible{outline:3px solid #875629;outline-offset:3px}.feedback{min-height:4.5rem;border-radius:.55rem;background:var(--tint);padding:.75rem;margin:.8rem 0 .55rem}.feedback p{margin:.2rem 0}.compare{margin:.55rem 0}.compare summary{cursor:pointer;min-height:44px;align-content:center;color:var(--accent);font-weight:720}.compare ul{padding-left:1.35rem}.compare li{margin:.5rem 0}.reset{font-size:.9rem;color:var(--accent)}footer{padding:0 0 2rem;color:var(--muted)}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:38rem){.board{grid-template-columns:1fr}.tile{min-height:auto}.choices{display:grid;grid-template-columns:1fr}.choices button{width:100%}}
+@media print{button,nav{display:none}header{background:white;color:var(--ink)}article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">Clerkship Library · Faculty review draft</div><h1>Five moments on the unit</h1><p>Short visual exercises for noticing who gets heard, what is known, and where the next step can get lost. Every case is fictional. These are teaching exercises, not a clinical protocol.</p></div></header>
+<div class="wrap"><nav aria-label="Jump to an exercise" id="nav"></nav><main id="studio"><noscript>Turn on JavaScript to use the five visual exercises. This draft makes no network requests.</noscript></main><footer>No audio, login, analytics, or saved responses.</footer></div>
+<script>
+'use strict';
+const cases = [
+ {id:'floor',type:'bridge',kicker:'01 · Family meeting · Turn map', title:'Give Maya her turn back',short:'Family meeting',scene:'Maya invites her brother Eli to a meeting. When the student asks what worries her most about going home, Eli starts to answer. Maya looks down and stops mid-sentence.',prompt:'What would you say next?',nodes:[['Eli','Has concerns to share'],['Student','Can name the interruption'],['Maya','Was mid-sentence']],choices:[
+ ['Ask Eli for more detail',0,'“We’ll come back to Maya in a minute.”','Eli’s concern is heard, but Maya’s interrupted answer still has no place to land.'],
+ ['Return to Maya, then invite Eli',2,'“Maya, I cut across your answer. What were you about to say? Eli, I’d like to hear your concern after.”','This repairs the interruption without asking Eli to stay silent for the rest of the meeting.'],
+ ['Summarize what both seem to mean',1,'“I think you’re both worried about the first night home.”','That may be the topic, but neither person has finished telling you what they mean. Ask rather than settle it for them.']]},
+ {id:'source',type:'lanes',kicker:'02 · Rounds · Source lanes',title:'Keep the source attached',short:'Rounds handoff',scene:'At handoff, yesterday’s note says Leo declined the group. Today, Leo tells you he thought the room had changed. The nurse says she did not see him at the group. None of you has checked the room notice yet.',prompt:'Which line preserves what you know?',nodes:[['Prior note','“Declined group”'],['Leo','Thought the room had changed'],['Nurse','Did not see Leo there']],choices:[
+ ['Lead with the prior label',0,'“Leo keeps declining groups.”','This turns one documented label into a pattern and drops both new accounts.'],
+ ['Lead with a sourced contrast',1,'“Yesterday’s note says Leo declined. Today he says he thought the room had changed. The nurse didn’t see him. I haven’t checked the notice yet.”','A listener can tell who said what and what is still open. The accounts do not have to agree to be handed off accurately.'],
+ ['Treat absence as confirmation',2,'“The nurse confirmed he refused to go.”','Not seeing Leo is an observation, not evidence of his reason for missing group.']]},
+ {id:'time',type:'timeline',kicker:'03 · Chart review · Timeline',title:'Put the report in time',short:'Timeline',scene:'All three entries appear together in the chart. One gives the time a statement was entered; another gives the time the person says the event happened. Nothing here establishes a cause.',prompt:'Which entry belongs earliest on the event timeline?',nodes:[['7:15 · Reported event','Tess says the call woke her.'],['8:10 · Staff observation','Nurse saw Tess at breakfast.'],['10:20 · Entry time','Student records the earlier call.']],choices:[
+ ['The 10:20 chart entry',2,'The student entered the account at 10:20.','Entry time is useful for documentation, but it is not when Tess reports the call occurred.'],
+ ['Tess’s report of the 7:15 call',0,'“Tess reports being woken by a call at about 7:15.”','This states the earliest event time and preserves its source. It does not establish why Tess was tired.'],
+ ['The 8:10 observation',1,'“The nurse saw Tess at breakfast at 8:10.”','It is the earliest direct staff observation shown, not the earliest reported event.']]},
+ {id:'loop',type:'loop',kicker:'04 · Discharge conversation · Teach-back loop',title:'Find the next step that got lost',short:'Teach-back',scene:'The written plan says the clinic will call Ana. When you ask what happens next, Ana says she will call the clinic herself. Nobody has confirmed whether the number on file is the one she wants used.',prompt:'Where should you restart the loop?',nodes:[['Explain','Who will call whom?'],['Hear it back','Ana says she will call.'],['Check the plan','Which number should be used?']],choices:[
+ ['Ask if it makes sense',1,'“Does that make sense?”','A yes does not resolve the specific mismatch you just heard.'],
+ ['Clarify and check again',0,'“I may not have explained it well. The clinic is meant to call you. Which number should they use, and how would you describe the plan now?”','This puts the burden on the explanation, not Ana, and checks that the revised plan is usable.'],
+ ['Document understanding',2,'“Patient understands follow-up.”','That statement closes the loop on paper even though the who-calls-whom question is still open.']]},
+ {id:'two',type:'lanes',kicker:'05 · Family meeting · Two accounts',title:'Hold two accounts without settling them',short:'Two accounts',scene:'Ren says, “When my mom kept checking, I felt watched.” His mom says, “I was scared when I didn’t hear from you.” They both look at the clinician for a response.',prompt:'What opens the next exchange?',nodes:[['Ren','Felt watched'],['His mom','Felt scared'],['Still open','What contact would each want?']],choices:[
+ ['Explain the mother’s intent',1,'“She was just trying to help.”','That makes one account the explanation for the other. It misses what being checked on felt like to Ren.'],
+ ['State both accounts and ask',2,'“You felt watched, and you were scared when you didn’t hear back. Ren, what kind of check-in would feel different?”','Both accounts are named without deciding whose interpretation is correct. The question gives Ren a concrete next turn.'],
+ ['Drop the subject',0,'“Let’s set that aside and talk about the schedule.”','Moving on may help with logistics, but it leaves both accounts unheard in the discussion of future contact.']]}
+];
+const el=(tag,txt,cls)=>{const n=document.createElement(tag); if(txt)n.textContent=txt;if(cls)n.className=cls;return n};
+const nav=document.querySelector('#nav'),main=document.querySelector('#studio');
+for(const item of cases){
+ const link=el('a',item.short);link.href='#'+item.id;nav.append(link);
+ const card=el('article');card.id=item.id;card.setAttribute('aria-labelledby',item.id+'-title');main.append(card);
+ const title=el('h2',item.title);title.id=item.id+'-title';
+ card.append(el('div',item.kicker,'eyebrow'),title,el('p',item.scene,'scene'));
+ const visual=el('ol',null,'board '+item.type);visual.setAttribute('aria-label','Case diagram');
+ const tiles=item.nodes.map(([label,detail])=>{const t=el('li',null,'tile');t.append(el('strong',label),el('span',detail));visual.append(t);return t});
+ const prompt=el('h3',item.prompt);prompt.id=item.id+'-prompt';
+ const choices=el('div',null,'choices');choices.setAttribute('role','group');choices.setAttribute('aria-labelledby',prompt.id);
+ const feedback=el('div',null,'feedback');feedback.id=item.id+'-feedback';feedback.setAttribute('role','status');feedback.setAttribute('aria-atomic','true');
+ const compare=el('details',null,'compare');compare.append(el('summary','Read all three responses and debriefs'));const list=el('ul');
+ const reset=el('button','Reset this exercise','reset');reset.type='button';
+ const btns=item.choices.map(([name,lane,response,debrief],i)=>{
+  const b=el('button',name);b.type='button';b.setAttribute('aria-controls',feedback.id);b.setAttribute('aria-pressed','false');
+  const row=el('li');row.append(el('strong',name),el('p',response),el('p',debrief));list.append(row);
+  b.addEventListener('click',()=>{
+   btns.forEach((button,j)=>button.setAttribute('aria-pressed',String(j===i)));
+   tiles.forEach((tile,j)=>tile.dataset.active=String(j===lane));
+   const line=el('p');line.append(el('strong',response));
+   feedback.replaceChildren(el('span','In focus: '+item.nodes[lane][0], 'visually-hidden'),line,el('p',debrief));
+  });
+  choices.append(b);return b;
+ });
+ const clear=()=>{btns.forEach(b=>b.setAttribute('aria-pressed','false'));tiles.forEach(t=>t.removeAttribute('data-active'));feedback.replaceChildren(el('p','Choose a response to see where it takes the conversation.'));compare.open=false};
+ compare.append(list);reset.addEventListener('click',()=>{clear();btns[0].focus()});clear();
+ card.append(visual,prompt,choices,feedback,compare,reset);
+}
+</script>
+</body>
+</html>

@@ -25,6 +25,7 @@ import {
   audienceShortLabel,
   normalizeStudentBase,
   parseDeepLink,
+  readyContentPreview,
   reviewedRevisionMatches,
   twinOf,
 } from './review-model.mjs';
@@ -1182,6 +1183,7 @@ export function startFacultyConsole({
     const request = buildPreviewRequest({
       studentBase: state.server.student,
       residentBase: residentBase(),
+      contentPreviewSites: state.server.contentPreviewSites,
       item,
       reviewToken: tokenFactory(),
     });
@@ -2000,9 +2002,24 @@ export function startFacultyConsole({
     );
   }
 
-  function retryPreview() {
+  async function retryPreview() {
     const item = currentReviewItem();
     if (!item || state.pending) return;
+    if (item.type !== 'question' && state.server?.contentPreviewSites !== undefined) {
+      try {
+        const response = await fetchImpl(`${API}?view=content-preview-sites`, { headers: apiHeaders() });
+        const sites = await responseJson(response);
+        if (!response.ok || !sites || !Object.hasOwn(sites, 'ms3') || !Object.hasOwn(sites, 'res')) {
+          announce('Unable to verify the published preview. Try again.');
+          return;
+        }
+        if (!state.server || currentReviewItem()?.key !== item.key || state.pending) return;
+        state.server.contentPreviewSites = sites;
+      } catch {
+        announce('Unable to verify the published preview. Try again.');
+        return;
+      }
+    }
     cancelPreviewTimer();
     state.preview = null;
     clearReviewAcknowledgements({ clearApprovals: true });
@@ -2016,6 +2033,7 @@ export function startFacultyConsole({
     const url = buildExternalReviewUrl({
       studentBase: state.server.student,
       residentBase: residentBase(),
+      contentPreviewSites: state.server.contentPreviewSites,
       item,
     });
     openExternal(url, '_blank', 'noopener,noreferrer');
@@ -2065,6 +2083,8 @@ export function startFacultyConsole({
       : statuses[status] || statuses.frame_failure;
     const failed = PREVIEW_FAILURES.has(status) || !state.preview;
     const learnerSurfaceAvailable = item && ['page', 'tool'].includes(item.type);
+    const proof = readyContentPreview(item, state.preview);
+    const needsProof = learnerSurfaceAvailable && state.server?.contentPreviewSites !== undefined && !proof;
     return el('div', { id: 'preview-status-slot', class: 'preview-status' }, [
       el('section', {
         id: 'preview-status',
@@ -2076,9 +2096,11 @@ export function startFacultyConsole({
         el('span', {}, [
           el('strong', { id: 'preview-status-label' }, [meta.label]),
           meta.detail,
+          proof ? ` Published revision ${proof.revision.slice(0, 12)}.` : null,
+          needsProof && status !== 'loading' ? ' Open a verified published preview before signing.' : null,
         ]),
         failed || learnerSurfaceAvailable ? el('div', { class: 'preview-actions' }, [
-          failed ? el('button', {
+          failed || (needsProof && status !== 'loading') ? el('button', {
             id: 'retry-preview',
             type: 'button',
             disabled: state.pending,
@@ -2281,6 +2303,8 @@ export function startFacultyConsole({
     return view?.status === 'ready' ? view.data : null;
   }
 
+  const BANK_BRANCH_MISSING = 'The review branch is missing. Reload the Faculty Console to resume signing.';
+
   /** { complete, text } for the rail, the sign gate and the progress line. */
   function bankReviewState(item) {
     if (!hasBank(item)) return null;
@@ -2294,6 +2318,7 @@ export function startFacultyConsole({
           + 'Open Review bank contents and open every section before signing.',
       };
     }
+    if (data.branchMissing === true) return { complete: false, loaded: true, branchMissing: true, text: BANK_BRANCH_MISSING };
     const progress = bankProgress(data, state.bankOpened);
     return {
       complete: progress.complete && data.verified === true,
@@ -2319,7 +2344,10 @@ export function startFacultyConsole({
     let next;
     try {
       const data = await viewRequest({ view: 'bank', slug }, 'The bank contents could not be loaded.', 'bank');
-      if (data.slug !== slug || !Array.isArray(data.files) || !/^[0-9a-f]{40}$/.test(text(data.bankRevision))) {
+      const validRevision = data.branchMissing === true
+        ? data.bankRevision === null && data.verified === false
+        : /^[0-9a-f]{40}$/.test(text(data.bankRevision));
+      if (data.slug !== slug || !Array.isArray(data.files) || !validRevision) {
         throw new Error('The server returned incomplete bank contents.');
       }
       next = { status: 'ready', data };
@@ -2333,7 +2361,9 @@ export function startFacultyConsole({
     state.bankViews.set(slug, next);
     refreshBankPane();
     refreshAttestationRail();
-    if (next.status === 'ready') {
+    if (next.status === 'ready' && next.data.branchMissing === true) {
+      announce(`Bank contents loaded for reading. ${BANK_BRANCH_MISSING}`);
+    } else if (next.status === 'ready') {
       const progress = bankProgress(next.data, state.bankOpened);
       announce(`Bank contents loaded: ${progress.total} sections. ${bankProgressText(progress)}.`);
     } else {
@@ -2395,9 +2425,9 @@ export function startFacultyConsole({
   function setAllBankSections(open) {
     const nodes = [...(document.querySelectorAll?.('#tool-view-bank details.bank-section') || [])];
     for (const details of nodes) details.open = open;
-    announce(open
-      ? `Expanded ${nodes.length} sections. Each counts as opened once it has been on screen.`
-      : 'Collapsed every section.');
+    const countsForReview = readyBankView(currentReviewItem())?.branchMissing !== true;
+    announce(open ? `Expanded ${nodes.length} sections.`
+      + (countsForReview ? ' Each counts as opened once it has been on screen.' : '') : 'Collapsed every section.');
   }
 
   function printBankContents() {
@@ -2417,7 +2447,7 @@ export function startFacultyConsole({
       ...list(data.files).map((file, fileIndex) => el('div', {}, [
         el('p', {}, [el('code', {}, [text(file.path)])]),
         el('ol', {}, list(file.sections).map((section, sectionIndex) => el('li', {
-          class: state.bankOpened.has(section.key) ? 'opened' : null,
+          class: data.branchMissing !== true && state.bankOpened.has(section.key) ? 'opened' : null,
           'data-bank-index-key': text(section.key),
         }, [el('a', { href: `#${bankDomId(fileIndex, sectionIndex)}` }, [
           `${unitNoun(section.unit, 1)}: ${text(section.title)}`,
@@ -2448,16 +2478,14 @@ export function startFacultyConsole({
 
   function renderBankBody(item) {
     const view = state.bankViews.get(item.identity);
-    const files = list(item.bankFiles);
+    const files = view?.status === 'ready' ? view.data.files.map(file => file.path) : list(item.bankFiles);
     const children = [
       el('header', {}, [
         el('p', { class: 'eyebrow' }, ['Read-only · every file this signature covers beyond the page itself']),
         el('h2', { id: 'bank-view-title', tabindex: '-1' }, ['Review bank contents']),
         el('p', { class: 'hint' }, [
-          `${files.length} bank file${files.length === 1 ? '' : 's'}: ${files.join(', ')}. A section counts as `
-          + 'opened once you have expanded it and it has been on screen in this sitting. That is what the '
-          + 'console can measure; it does not record that you read it. Signing this item stays off until '
-          + 'every section has been opened.',
+          `${files.length} bank file${files.length === 1 ? '' : 's'}: ${files.join(', ')}.`
+          + (view?.data?.branchMissing === true ? '' : ' For signing, expand each section and bring it on screen.'),
         ]),
       ]),
     ];
@@ -2473,11 +2501,17 @@ export function startFacultyConsole({
       return children;
     }
     const data = view.data;
-    children.push(el('p', { class: data.verified === true ? 'hint' : 'session-notice individual' }, [data.verified === true
-      ? `Read from ${text(data.branch)} at ${text(data.head).slice(0, 12)}. These bytes re-derive the fingerprint a `
-        + 'signature pressed now would bind. The page itself is in Live deploy.'
-      : 'These files could not be matched to the signature’s fingerprint on this load. Reload them before signing.']));
-    children.push(renderBankProgressLine(item));
+    const location = `Read from ${text(data.branch)} at ${text(data.head).slice(0, 12)}.`;
+    if (data.branchMissing === true) {
+      children.push(el('p', { class: 'session-notice individual', role: 'status' }, [
+        `${location} ${BANK_BRANCH_MISSING}`,
+      ]));
+    } else {
+      children.push(el('p', { class: data.verified === true ? 'hint' : 'session-notice individual' }, [data.verified === true
+        ? `${location} The bank files match this revision’s review fingerprint. The page itself is in Live deploy.`
+        : 'These files could not be matched to the signature’s fingerprint on this load. Reload them before signing.']));
+      children.push(renderBankProgressLine(item));
+    }
     children.push(el('div', { class: 'bank-toolbar' }, [
       el('button', { id: 'bank-expand-all', type: 'button', onClick: () => setAllBankSections(true) }, ['Expand all']),
       el('button', { id: 'bank-collapse-all', type: 'button', class: 'quiet', onClick: () => setAllBankSections(false) }, ['Collapse all']),
@@ -2495,8 +2529,8 @@ export function startFacultyConsole({
       children.push(renderBankFile(file, el, {
         domId: section => domIds.get(section),
         expanded: section => state.bankExpanded.has(section.key),
-        opened: section => state.bankOpened.has(section.key),
-        onToggle: handleBankToggle,
+        opened: section => data.branchMissing !== true && state.bankOpened.has(section.key),
+        onToggle: data.branchMissing !== true ? handleBankToggle : null,
       }));
     });
     return children;
@@ -2510,6 +2544,7 @@ export function startFacultyConsole({
     bankObserver?.disconnect?.();
     bankObserver = null;
     body.replaceChildren(...renderBankBody(item));
+    if (readyBankView(item)?.branchMissing === true) return;
     // Sections that render expanded (kept across redraws) are watched again.
     for (const details of document.querySelectorAll?.('#tool-view-bank details.bank-section') || []) {
       if (details.open) observeBankSection(details);
@@ -2867,6 +2902,8 @@ export function startFacultyConsole({
       assessment,
       dirty,
       previewStatus: state.preview?.status,
+      contentPreviewVerified: state.server?.contentPreviewSites === undefined
+        ? undefined : Boolean(readyContentPreview(item, state.preview)),
       retryAttempted: (state.preview?.attempt || 0) > 1,
       completeItemReviewed: assume(state.reviewChecks.completeItemReviewed),
       liveReviewed: state.reviewChecks.liveReviewed,
@@ -3638,7 +3675,7 @@ export function startFacultyConsole({
         class: 'primary',
         disabled: state.pending,
         onClick: () => void pressManyPages(
-          { mode: 'correction', statement, corrections: named },
+          { mode: 'correction', statement, corrections: named, contentHead: data.contentHead },
           { signedCorrection: group.id },
         ),
       }, [covered.length
@@ -3986,6 +4023,7 @@ export function startFacultyConsole({
         disabled: !total || state.pending || view.status === 'loading',
         onClick: () => void pressManyPages({
           mode: 'baseline',
+          contentHead: data.contentHead,
           statement: text(data.statement),
           exclude: list(data.sign).map(item => text(item.slug)).filter(slug => state.baselineLeftOut.has(slug)),
           questionSnapshot: {
@@ -4186,6 +4224,7 @@ export function startFacultyConsole({
     const dirty = question ? state.dirtyFields.length > 0 : false;
     const blocked = question && (dirty || assessment?.gate === 'blocked' || item.savedStatus !== 'draft');
     const reviewComplete = reviewPathComplete(item);
+    const bankReview = bankReviewState(item);
     const eligibility = currentAttestationEligibility(item, assessment, dirty);
     const oneClick = oneClickAvailable(item);
     // Questions take the same one-press treatment as pages and tools (2026-08-13):
@@ -4256,9 +4295,10 @@ export function startFacultyConsole({
         question ? renderConfirmations(blocked || state.pending || !reviewComplete) : el('p', { class: 'muted' }, [
           item.completion === 'complete'
             ? 'This item is recorded as reviewed. Reopen it only when another review is needed.'
-            : hasBank(item) && bankReviewState(item)?.complete !== true
-            ? `Signing is off: ${bankReviewState(item)?.loaded
-              ? bankReviewState(item).text
+            : bankReview?.branchMissing ? bankReview.text
+            : bankReview && !bankReview.complete
+            ? `Signing is off: ${bankReview.loaded
+              ? bankReview.text
               : 'its bank contents have not been opened yet'}. Open every section in Review bank contents.`
             : oneClick
             ? 'One click records all three confirmations above and moves to the next item. '
@@ -5824,6 +5864,7 @@ export function startFacultyConsole({
     // opened; the server refuses one without it, or over a bank that has changed since.
     const bank = reviewed && hasBank(item) && bankReviewState(item)?.complete === true
       ? readyBankView(item) : null;
+    const contentPreview = reviewed ? readyContentPreview(item, state.preview) : null;
     return freezeSnapshot({
       key: item.key,
       reviewed,
@@ -5831,6 +5872,7 @@ export function startFacultyConsole({
         target: 'content',
         changes: { [item.identity]: reviewed },
         reasons: reviewed ? {} : { [item.identity]: state.reopenReason.trim() },
+        ...(contentPreview ? { contentPreviews: { [item.identity]: contentPreview } } : {}),
         ...(bank ? { bankReviews: { [item.identity]: text(bank.bankRevision) } } : {}),
       },
     });
@@ -5879,6 +5921,10 @@ export function startFacultyConsole({
         // Sections whose text is unchanged stay opened (their keys are content-addressed).
         if (payload?.error?.code === 'content.bank_changed') {
           for (const slug of Object.keys(snapshot.body.changes || {})) state.bankViews.delete(slug);
+        }
+        if (['content.preview_changed', 'content.review_changed'].includes(payload?.error?.code)
+            && state.preview?.request.key === snapshot.key) {
+          recordPreviewFrameFailure(state.preview, 'The reviewed version changed. Retry the preview before signing.');
         }
         throw new Error(responseMessage(payload, 'This content review was not saved.'));
       }

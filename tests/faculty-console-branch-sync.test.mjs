@@ -20,6 +20,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 
 import { createHandler } from '../faculty-console/netlify/functions/attest.mjs';
+import { fixtureContentPreviewBody, fixtureContentPreviewSites } from './_faculty-console-preview.mjs';
 
 const API_URL = 'https://faculty.example/api/attest';
 const API_ORIGIN = new URL(API_URL).origin;
@@ -32,6 +33,8 @@ const BASE_HEAD = 'a'.repeat(40);
 const BRANCH_HEAD = 'b'.repeat(40);
 const REVIEWED_SHA = 'c'.repeat(40);
 const WRITTEN_SHA = 'd'.repeat(40);
+const WRITE_COMMIT_SHA = 'e'.repeat(40);
+const WRITE_TREE_SHA = 'f'.repeat(40);
 
 // The page every fixture here ships from; `contentsFor` below serves the listing that
 // names it and the tree route serves its blob sha.
@@ -112,8 +115,8 @@ function makeMock({
       created = true;
       return jsonResponse(201, { ref: `refs/heads/${ATTEST}` });
     }
-    if (method === 'PATCH' && url.endsWith(`/git/refs/heads/${ATTEST}`)) {
-      return jsonResponse(200, { object: { type: 'commit', sha: BASE_HEAD } });
+    if (method === 'PATCH' && (url.endsWith(`/git/refs/heads/${ATTEST}`) || url.endsWith(`/git/refs/heads/${BASE}`))) {
+      return jsonResponse(200, { object: { type: 'commit', sha: JSON.parse(init.body).sha } });
     }
     if (method === 'GET' && url.includes('/compare/')) {
       return jsonResponse(200, { ahead_by: ahead, behind_by: behind });
@@ -140,11 +143,13 @@ function makeMock({
         encoding: 'base64',
       });
     }
-    if (method === 'PUT' && url.includes('/contents/')) {
-      return jsonResponse(200, {
-        content: { sha: WRITTEN_SHA },
-        commit: { html_url: 'https://github.example/commit/1' },
-      });
+    if (method === 'GET' && url.includes('/git/commits/')) {
+      return jsonResponse(200, { sha: url.split('/').at(-1), tree: { sha: BRANCH_HEAD } });
+    }
+    if (method === 'POST' && url.endsWith('/git/blobs')) return jsonResponse(201, { sha: WRITTEN_SHA });
+    if (method === 'POST' && url.endsWith('/git/trees')) return jsonResponse(201, { sha: WRITE_TREE_SHA });
+    if (method === 'POST' && url.endsWith('/git/commits')) {
+      return jsonResponse(201, { sha: WRITE_COMMIT_SHA, html_url: 'https://github.example/commit/1' });
     }
     if (url.includes('/pulls')) {
       if (failPullRequest) return jsonResponse(500, { message: 'boom' });
@@ -170,6 +175,7 @@ function makeMock({
 function handlerWith(mock, envOverrides = {}) {
   return createHandler({
     fetchImpl: mock.fetchImpl,
+    getContentPreviewSites: async () => fixtureContentPreviewSites(BASE_HEAD),
     env: {
       GITHUB_TOKEN: 'synthetic-github-token',
       FACULTY_ATTEST_PASSWORD: FACULTY_KEY,
@@ -201,7 +207,7 @@ function attestRequest() {
   return new Request(API_URL, {
     method: 'POST',
     headers,
-    body: JSON.stringify({ target: 'content', changes: { 'anki.md': true } }),
+    body: JSON.stringify(fixtureContentPreviewBody({ target: 'content', changes: { 'anki.md': true } }, BASE_HEAD)),
   });
 }
 
@@ -224,7 +230,7 @@ test('a branch that is only behind is fast-forwarded before the write', async ()
   const response = await handlerWith(mock)(attestRequest());
   assert.equal(response.status, 200);
 
-  const patched = called(mock.calls, 'PATCH', `/git/refs/heads/${ATTEST}`);
+  const patched = called(mock.calls, 'PATCH', `/git/refs/heads/${ATTEST}`).filter(({ body }) => body.sha !== WRITE_COMMIT_SHA);
   assert.equal(patched.length, 1, 'a stale branch must be fast-forwarded');
   assert.deepEqual(patched[0].body, { sha: BASE_HEAD, force: false });
 
@@ -239,14 +245,14 @@ test('a branch holding unmerged attestations is left alone', async () => {
   const mock = makeMock({ ahead: 2, behind: 5, openPull: { html_url: 'https://github.example/pull/9' } });
   const response = await handlerWith(mock)(attestRequest());
   assert.equal(response.status, 200);
-  assert.equal(called(mock.calls, 'PATCH', '/git/refs/heads/').length, 0);
+  assert.deepEqual(called(mock.calls, 'PATCH', '/git/refs/heads/').map(({ body }) => body.sha), [WRITE_COMMIT_SHA]);
 });
 
 test('an up-to-date branch is neither compared nor moved', async () => {
   const mock = makeMock({ ahead: 0, behind: 0 });
   const response = await handlerWith(mock)(attestRequest());
   assert.equal(response.status, 200);
-  assert.equal(called(mock.calls, 'PATCH', '/git/refs/heads/').length, 0);
+  assert.deepEqual(called(mock.calls, 'PATCH', '/git/refs/heads/').map(({ body }) => body.sha), [WRITE_COMMIT_SHA]);
 });
 
 test('one rolling pull request is opened, and an existing one is reused', async () => {
@@ -308,7 +314,7 @@ test('branch equal to base restores direct writes with no sync and no pull reque
   assert.equal(response.status, 200);
   assert.equal(called(mock.calls, 'GET', '/compare/').length, 0);
   assert.equal(called(mock.calls, 'GET', '/pulls').length, 0);
-  assert.equal(called(mock.calls, 'PATCH', '/git/refs/heads/').length, 0);
+  assert.deepEqual(called(mock.calls, 'PATCH', '/git/refs/heads/').map(({ body }) => body.sha), [WRITE_COMMIT_SHA]);
 });
 
 test('the conflict message names branch protection, not just a race', async () => {
@@ -317,7 +323,7 @@ test('the conflict message names branch protection, not just a race', async () =
   const base = mock.fetchImpl;
   mock.fetchImpl = async (input, init = {}) => {
     const method = (init.method || 'GET').toUpperCase();
-    if (method === 'PUT' && String(input).includes('/contents/')) {
+    if (method === 'PATCH' && String(input).includes('/git/refs/') && JSON.parse(init.body).sha === WRITE_COMMIT_SHA) {
       return jsonResponse(409, { message: 'protected branch' });
     }
     return base(input, init);

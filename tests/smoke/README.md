@@ -130,7 +130,9 @@ search (1280 × 900), and phone medication search (320 × 844). The search journ
 126 cases apiece: generic/brand names and treatments, punctuation-sensitive context,
 safety-protocol priority, the capacity-tool exception, and literal/unknown filenames.
 Every positive name-audit query requires its expected reading in the top three;
-an unrelated nonempty result list fails.
+an unrelated nonempty result list fails. When an exact-match Pharmacy card is expected,
+the card must be the first visible result and the reading must rank in the top three
+ordinary readings. Context and safety checks still use the raw visible order.
 They open the monitoring reading and the withdrawal protocol, then repeat a contextual
 query and a safety query after reload. Across both sites this is 504 matrix checks plus
 8 reload checks. Deliberate misspellings remain expected misses; fuzzy drug-name correction
@@ -200,19 +202,11 @@ week pages and the smoke job went green, which is how the gap surfaced.
 row covers, and give its `settle()` an assertion that the machinery actually ran — otherwise a
 regression is silently re-baselined as the new normal on the next refresh.
 
-Baselines are Ubuntu/Chromium artifacts. Do not generate or commit replacements from macOS.
-Refresh them only after publishing an authorized branch:
+Baselines are Ubuntu/Chromium artifacts. Use **Collect visual baselines** from protected
+`main` to capture the commit selected by the dispatch. Confirm that the run's commit SHA
+matches the `visual-baselines-<sha>` artifact before reviewing its PNGs.
 
-1. Open GitHub Actions → **Refresh visual baselines**.
-2. Run the workflow for that branch.
-3. Inspect the workflow's baseline commit. It may touch `tests/smoke/baseline/` and nothing
-   else, and it carries no CI-skip token.
-4. Wait for the PR's own **pull_request** CI run on that commit, and merge on its result.
-   With the baseline GitHub App configured (the Setup note at the top of
-   `.github/workflows/refresh-baselines.yml`) that run starts by itself. Without it, GitHub
-   holds the run for a maintainer: PR → Checks → the CI run → **Approve and run**. A
-   `workflow_dispatch` run of CI on the same commit does not count toward the PR's required
-   checks, even when it is green (#839).
-
-The visual project is expected to remain red while the new semantic baselines are absent. That
-handoff is separate from the functional projects, which must be green first.
+For an unmerged PR, use the Ubuntu/Chromium comparison images in the PR's smoke-test artifact.
+Review the actual and expected captures, and check the names and dimensions before committing
+any approved baseline PNGs under `tests/smoke/baseline/`. Run the usual PR checks on the
+updated commit.

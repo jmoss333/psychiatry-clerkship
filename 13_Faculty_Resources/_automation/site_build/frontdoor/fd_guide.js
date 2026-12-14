@@ -45,9 +45,26 @@ function fdGuideLeads(body){
   });
   return heading||leads.length<FD_GUIDE_LEAD_MIN||words<FD_GUIDE_LEAD_MIN_WORDS?[]:leads;
 }
+/* Among matching passages, prefer a unique verbatim excerpt. Before excerpts load, only
+   an unambiguous authored section lead is strong enough to target this way. */
+function fdGuideSearchTarget(matches,query,sentence){
+  var phrase=fdGuideNormalize(query), quote=String(sentence||'').replace(/\s+/g,' ').trim();
+  if(!quote&&!phrase)return null;
+  var hits=matches.filter(function(node){
+    if(node.closest('[hidden],[aria-hidden="true"],template'))return false;
+    if(quote)return node.textContent.replace(/\s+/g,' ').indexOf(quote)!==-1;
+    var label=fdGuideNormalize(fdGuideLeadLabel(node));
+    return !!label&&(label+' ').indexOf(phrase+' ')===0;
+  });
+  return hits.length===1?hits[0]:null;
+}
 function fdGuideMount(body,options){
   var o=options||{}, reader=body&&body.closest('.fd-reader');
   if(!reader||reader.classList.contains('fd-reader--tool'))return null;
+  /* Place the same disclosure beneath the title on both plain readings and field guides. */
+  var article=body.closest('.fd-article'), title=article.querySelector(':scope > .fd-article__h1');
+  var panel=body.querySelector(':scope > .practice-panel');
+  if(panel&&title)title.insertAdjacentElement('afterend',panel);
   /* Embedded components may contain their own headings (the orientation Compass does).
      Only the reader's top-level teaching sections opt into this layout. */
   var leads=[];
@@ -118,7 +135,7 @@ function fdGuideMount(body,options){
   }
   function expose(target){
     var node=target;
-    while(node&&node!==body){
+    while(node&&node!==reader){
       if(node.tagName==='DETAILS')node.open=true;
       if(node.classList&&node.classList.contains('sec-c')){
         node.classList.add('open');
@@ -132,7 +149,7 @@ function fdGuideMount(body,options){
   function go(target,highlight){
     if(!target)return;
     expose(target);
-    each(body.querySelectorAll('.fd-guide-match'),function(n){n.classList.remove('fd-guide-match');});
+    each(reader.querySelectorAll('.fd-guide-match'),function(n){n.classList.remove('fd-guide-match');});
     if(highlight)target.classList.add('fd-guide-match');
     if(!desktop())contents.open=false;
     target.tabIndex=-1;
@@ -165,13 +182,12 @@ function fdGuideMount(body,options){
     shortcut.setAttribute('data-fd-open',practice.getAttribute('data-fd-open'));
     margin.insertBefore(shortcut,contents);
   }
-  var columns=reader.querySelector('.fd-reader__cols'), article=reader.querySelector('.fd-article');
+  var columns=reader.querySelector('.fd-reader__cols');
   var guideHeader=el('header','fd-guide-header');
   var bedsideCase=body.querySelector(':scope > .fd-bedside-case');
   each([].slice.call(article.children),function(node){
-    if(node.matches('.fd-article__head,.fd-article__h1,.fd-article__lead')||
-        (bedsideCase&&node.classList.contains('governance-notice')))guideHeader.appendChild(node);
-    if(bedsideCase&&node.classList.contains('fd-article__h1'))guideHeader.appendChild(bedsideCase);
+    if(node.matches('.governance-notice,.fd-article__head,.fd-article__h1,.fd-article__lead')||node===panel)guideHeader.appendChild(node);
+    if(bedsideCase&&node===(panel||title))guideHeader.appendChild(bedsideCase);
   });
   columns.insertBefore(guideHeader,article);columns.insertBefore(margin,article);
   if(bedsideCase)fdMountCaseRounds(reader,function(source){return printOpened.indexOf(source)!==-1;});
@@ -222,7 +238,9 @@ function fdGuideMount(body,options){
     });
   });
 
-  var candidates=[].slice.call(body.querySelectorAll('p,li,tr,h3')).filter(function(node){
+  var passages='p,li,tr,h3';
+  var panelPassages=panel?[].slice.call(panel.querySelectorAll(passages)):[];
+  var candidates=panelPassages.concat([].slice.call(body.querySelectorAll(passages))).filter(function(node){
     return !node.closest('.fd-guide-table-rows,.governance-notice,.pgfb,.tpl')&&
       !(node.tagName==='P'&&node.closest('li'))&&node.textContent.trim().length>2;
   });
@@ -235,9 +253,60 @@ function fdGuideMount(body,options){
     if(notice&&notice.parentNode===body)notice.insertAdjacentElement('afterend',cue);
     else body.insertBefore(cue,body.firstChild);
   }
-  function find(query,autoFocus){
+  var restoreSearchNotice=null;
+  function openSearchPassage(target,notice){
+    /* Temporarily place the ONE page warning immediately before the requested paragraph.
+       It returns to its normal header on leaving the passage, printing, or teardown. A late
+       ledger replaces the same node in the slot, so always retrieve its current child. */
+    var slot=el('div','fd-guide-passage-review');
+    var high=notice.classList.contains('pending-high');
+    var home=button(high?'Pending faculty review · High risk':'Review status unavailable—verify with faculty','fd-btn fd-btn--ghost');
+    notice.parentNode.insertBefore(home,notice);
+    target.parentNode.insertBefore(slot,target);
+    slot.appendChild(notice);
+    function focusNotice(){
+      expose(target);
+      var current=slot.firstElementChild;
+      current.tabIndex=-1;
+      current.focus({preventScroll:true});
+      slot.scrollIntoView({block:'start',behavior:'instant'});
+    }
+    home.onclick=focusNotice;
+    var observer;
+    restoreSearchNotice=function(){
+      if(observer)observer.disconnect();
+      var current=slot.firstElementChild, focused=doc.activeElement===current;
+      home.replaceWith(current);
+      if(focused)current.focus({preventScroll:true});
+      slot.remove();
+      restoreSearchNotice=null;
+    };
+    if(high){
+      target.classList.add('fd-guide-match');
+      focusNotice();
+    }else{
+      /* A reviewed or unavailable ledger must not remove the focused element when it
+         replaces the placeholder. A late high-risk ledger takes focus through the shell. */
+      go(target,true);
+    }
+    if(win.IntersectionObserver){
+      /* A short viewport can show just the warning on arrival. Observer callbacks
+         report only changed elements, so retain both states between deliveries. */
+      var visible=new Set([slot,target]);
+      observer=new win.IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting)visible.add(entry.target);
+          else visible.delete(entry.target);
+        });
+        if(!visible.size&&restoreSearchNotice)restoreSearchNotice();
+      });
+      observer.observe(slot);
+      observer.observe(target);
+    }
+  }
+  function find(query,autoFocus,selection){
     query=String(query||'').trim().slice(0,160);input.value=query;
-    each(body.querySelectorAll('.fd-guide-match'),function(node){node.classList.remove('fd-guide-match');});
+    each(reader.querySelectorAll('.fd-guide-match'),function(node){node.classList.remove('fd-guide-match');});
     if(cue){cue.remove();cue=null;}
     var words=fdGuideNormalize(query).split(/\s+/).filter(Boolean), matches=[];
     if(words.length)candidates.forEach(function(node){
@@ -252,6 +321,13 @@ function fdGuideMount(body,options){
       var bb=fdGuideNormalize(b.textContent).indexOf(phrase)===0?1:0;
       return bb-aa||candidates.indexOf(a)-candidates.indexOf(b);
     });
+    /* A partial excerpt can explain why Search offered a resource. It can reorder a
+       guide's genuine matches, but cannot create one for a resource alias or title. */
+    var selected=selection&&fdGuideSearchTarget(matches,query,selection.sentence);
+    if(selected){
+      matches.splice(matches.indexOf(selected),1);
+      matches.unshift(selected);
+    }
     while(results.children.length>1)results.removeChild(results.lastChild);
     results.hidden=false;
     status.textContent=!words.length?'Enter a word or phrase.':
@@ -264,7 +340,9 @@ function fdGuideMount(body,options){
     });
     if(matches.length>20)results.appendChild(el('p','','Showing the first 20. Refine your phrase for fewer results.'));
     if(words.length)arrival(status.textContent+' Search: “'+query+'”.',matches[0]);
-    if(autoFocus&&matches.length)go(matches[0],true);
+    var notice=selected&&reader.querySelector('.governance-notice.pending-high,.governance-notice.unavailable');
+    if(notice)openSearchPassage(selected,notice);
+    else if(autoFocus&&matches.length)go(matches[0],true);
     return matches;
   }
   form.addEventListener('submit',function(event){event.preventDefault();replaceURL('',input.value.trim().slice(0,160));find(input.value,true);});
@@ -285,12 +363,13 @@ function fdGuideMount(body,options){
     updateCurrent();
   }
   function beforePrint(){
+    if(restoreSearchNotice)restoreSearchNotice();
     if(printOpened.length||printGroups.length)return;
     /* An exclusive disclosure would otherwise close its sibling during printing. */
     each(reader.querySelectorAll('.visual-practice details[name]'),function(d){
       printGroups.push([d,d.getAttribute('name')]);d.removeAttribute('name');
     });
-    each(reader.querySelectorAll('.fd-article__body details:not([open]),.fd-bedside-case details:not([open])'),function(d){printOpened.push(d);d.open=true;});
+    each(reader.querySelectorAll('.fd-article__body details:not([open]),.fd-bedside-case details:not([open]),.practice-panel:not([open]),.practice-panel details:not([open])'),function(d){printOpened.push(d);d.open=true;});
   }
   function afterPrint(){
     printOpened.forEach(function(d){d.open=false;});printOpened=[];
@@ -319,10 +398,10 @@ function fdGuideMount(body,options){
   return {
     /* A lead-promoted page keeps the saved reading place it had before it gained sections. */
     leads:leads.length>0,
-    arrive:function(search,focusAllowed){
+    arrive:function(search,focusAllowed,selection){
       var params=new URLSearchParams(search||''), query=params.get('guideFind'), id=params.get('guideSection');
       if(id&&id.length>130)id=null;
-      if(query)find(query,focusAllowed);
+      if(query)find(query,focusAllowed,selection);
       else if(id){
         var h=headings.filter(function(node){return node.id===id||node.id==='guide-'+id;})[0];
         if(h){arrival('Opened at “'+headingText(h)+'”.',h);if(focusAllowed)go(h,false);}
@@ -347,6 +426,7 @@ function fdGuideMount(body,options){
       win.requestAnimationFrame(function(){if(!disposed){win.scrollTo(0,bookmark.scroll);updateCurrent();}});
     },
     destroy:function(){
+      if(restoreSearchNotice)restoreSearchNotice();
       disposed=true;if(frame)win.cancelAnimationFrame(frame);afterPrint();
       win.removeEventListener('scroll',onScroll);win.removeEventListener('resize',onResize);
       win.removeEventListener('beforeprint',beforePrint);win.removeEventListener('afterprint',afterPrint);

@@ -60,6 +60,56 @@ Example:
 > part knows things were unsafe last night. Can we slow down and look at what
 > would need to be different for discharge to be safer?"
 
+<section class="bedside-case" id="supportive-call" aria-labelledby="sc-title">
+<header><p class="case-kicker">Fictional bedside case · Supportive psychotherapy</p><h3 id="sc-title">The call he hasn’t made</h3>
+<p>His wife died this afternoon. You’re with the consult resident at his bedside on the medicine floor. He looks down at his phone. “I can’t do this.”</p></header>
+<div class="sc-visit">
+<div class="sc-story"><img loading="lazy" src="illustrations/grief-bedside.webp" width="960" height="640" alt="The patient holds a tissue while a clinician listens beside him.">
+<div class="sc-dialogue"><p class="case-kicker">You</p><p id="sc-question">“When you say ‘I can’t do this,’ what feels hardest right now?”</p>
+<audio controls preload="none" src="audio/grief-consult/GC-01.mp3" aria-label="Hear the question" aria-describedby="sc-question"></audio>
+<p class="case-kicker">Patient</p><blockquote id="sc-opening">“It’s our son. I’ve got his number up on my phone. How do you tell your kid his mom died? I can’t make myself press the button.”</blockquote>
+<audio controls preload="none" src="audio/grief-consult/GC-02.mp3" aria-label="Hear his opening reply" aria-describedby="sc-opening"></audio>
+<small>Synthetic voices · You can also read each line.</small></div></div>
+<div class="sc-practice">
+<div class="case-choices" role="group" aria-label="Choose a version of the visit"><button type="button" data-sc-version="a" aria-pressed="true">Visit A</button><button type="button" data-sc-version="b" aria-pressed="false">Visit B</button></div>
+<h4 id="sc-ask" tabindex="-1">What would you say next?</h4>
+<div class="case-choices sc-options" role="group" aria-labelledby="sc-ask">
+<button type="button" data-sc-ask="call">“I can tell him for you, if that helps.”</button>
+<button type="button" data-sc-ask="offer">“Would you like some privacy to call your son, or would it help if I stayed?”</button>
+<button type="button" data-sc-ask="wait">“Maybe we could leave the call until tomorrow?”</button></div>
+<p role="status" id="sc-ask-feedback"></p>
+<div class="case-reply" id="sc-heard" hidden><p class="case-kicker">Patient</p><blockquote id="sc-preference" tabindex="-1"></blockquote>
+<div data-sc-reply-player hidden></div></div>
+<h4 id="sc-place">Where would you be for the call?</h4>
+<p id="sc-map-locked">Ask what he wants to unlock the room.</p><p id="sc-map-open" hidden>Choose a spot on the room plan that fits his request.</p>
+<div class="sc-floor" role="group" aria-labelledby="sc-place">
+<span class="sc-room" aria-hidden="true">Patient room</span><span class="sc-bed" aria-hidden="true">Patient</span><span class="sc-hall" aria-hidden="true"></span><span class="sc-door" aria-hidden="true"></span>
+<button type="button" data-sc-place="chair" aria-pressed="false" disabled><i class="sc-chair" aria-hidden="true"></i>Bedside chair</button>
+<button type="button" data-sc-place="hall" aria-pressed="false" disabled><i aria-hidden="true">↗</i>In the hall</button></div>
+<p role="status" id="sc-position-feedback"></p>
+<div id="sc-handoff" hidden><h4 id="sc-report-title" tabindex="-1">What will you tell the resident?</h4>
+<div class="case-choices sc-options" role="group" aria-labelledby="sc-report-title">
+<button type="button" data-sc-report="completed">“He called his son and told him his mother died. I’ll see how it went a little later.”</button>
+<button type="button" data-sc-report="company">“He wants to tell his son himself. He asked me to sit with him while he calls.”</button>
+<button type="button" data-sc-report="privacy">“He wants to call his son privately. He asked me to come back in five minutes.”</button></div>
+<p role="status" id="sc-report-feedback"></p></div>
+<div class="case-reply" id="sc-debrief" hidden><h4 tabindex="-1">What he asked you to do</h4><p id="sc-detail"></p>
+<p>Practical support starts with the patient’s preference. <a href="https://www.who.int/publications/i/item/9789241548205">WHO guide to psychological first aid</a></p><button type="button" id="sc-other">Try the other visit</button></div>
+</div></div>
+<template data-sc-visit="a" data-place="chair" data-report="company" data-recording="audio/grief-consult/visit-a.mp3">
+<span data-quote>“Stay, please. I want him to hear it from me. Would you sit here while I call my son?”</span>
+<span data-hint>He asked you to sit with him. Which spot lets him make the call with you there?</span>
+<span data-detail>He asked for company while he tells his son himself. He still has the phone.</span></template>
+<template data-sc-visit="b" data-place="hall" data-report="privacy" data-recording="audio/grief-consult/visit-b.mp3">
+<span data-quote>“I need to do this one just me and him. Could you give me five minutes and come back? I don’t want to sit here all afternoon afterward.”</span>
+<span data-hint>He asked for a few minutes alone for the call, with a check-in afterward. Where can you give him that privacy?</span>
+<span data-detail>He asked for privacy to tell his son himself and a check-in in five minutes. He still has the phone.</span></template>
+<template id="sc-messages"><span data-call>“I want him to hear my voice.” He has told you who should speak. Ask where he wants you while he does that.</span>
+<span data-wait>“I don’t want him to hear it from someone else.” Ask what would make the call possible for him now.</span>
+<span data-completed>His son’s number is on the screen. You haven’t seen him make the call or heard how it went.</span>
+<span data-mismatch>Read his request again. That sentence describes a different preference.</span></template>
+</section>
+
 ## Milieu And Behavioral Treatment
 
 Inpatient treatment is more than medication.

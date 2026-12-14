@@ -170,7 +170,7 @@ var COWS_GAUGE={
   labels:[{t:'5–12 mild',c:'var(--success)'},{t:'13–24 mod',c:'var(--warning)'},{t:'25–36 mod-sev',c:'var(--danger)'},{t:'37–48 severe',c:'var(--danger)'}],
   info:function(t){
     if(t<=4) return {tier:'Minimal',color:'var(--success)',bg:'var(--success-light)',pill:'None / minimal',action:'No or very early withdrawal — supportive care; reassess.',timeline:null};
-    if(t<=12) return {tier:'Mild',color:'var(--accent-dark)',bg:'var(--accent-light)',pill:'Mild withdrawal',action:'Objective signs emerging — confirm with your team whether withdrawal is enough to start buprenorphine (commonly COWS ≥8–12). With fentanyl, precipitated withdrawal is uncommon; the first treatment is more buprenorphine. Low-dose and high-dose initiation are alternatives.',timeline:null};
+    if(t<=12) return {tier:'Mild',color:'var(--accent-dark)',bg:'var(--accent-light)',pill:'Mild withdrawal',action:'Objective signs emerging — confirm with your team whether withdrawal is enough to start buprenorphine (commonly COWS ≥8–12). With fentanyl, precipitated withdrawal still happens in a minority of standard starts, so plan the start with your team; if it happens, the first treatment is more buprenorphine. Low-dose and high-dose initiation are alternatives.',timeline:null};
     if(t<=24) return {tier:'Moderate',color:'var(--warning)',bg:'var(--warning-light)',pill:'Moderate withdrawal',action:'Comfort medications; consider buprenorphine induction per protocol.',timeline:null};
     if(t<=36) return {tier:'Moderately severe',color:'var(--danger)',bg:'var(--danger-light)',pill:'Moderately severe withdrawal',action:'Significant distress — treat per protocol.',timeline:null};
     return {tier:'Severe',color:'var(--danger)',bg:'var(--danger-light)',pill:'Severe withdrawal',action:'Significant distress — treat per protocol.',timeline:null};
@@ -439,7 +439,7 @@ function App(){
     tab==='ciwa'?
       e('div',{className:'card'},
         e('h3',{style:{marginTop:0}},'CIWA-Ar — official form & training'),
-        e('div',{className:'pearl danger'}, e('b',null,'Safety: '),'a rising or high CIWA signals risk of withdrawal seizures and delirium tremens. Benzodiazepines are first-line per protocol; treat early. Thiamine before or with glucose — never delay emergency dextrose for true hypoglycemia.'),
+        e('div',{className:'pearl danger'}, e('b',null,'Safety: '),'a rising or high CIWA signals risk of withdrawal seizures and delirium tremens. Benzodiazepines are first-line per protocol; treat early. Treat hypoglycemia immediately. Give thiamine promptly when indicated.'),
         e('p',null,e('b',null,'This page no longer reproduces the CIWA-Ar. '),'Use your unit’s current approved form to score at the bedside.'),
         e('p',null,e('b',null,'Why the items were removed. '),'Every located “may be reproduced freely” notice for the CIWA-Ar is a reproducer’s addition, in differing wordings; the 1989 article’s own permission text is unverified and behind a paywall. Rights that cannot be established are not rights, so the abbreviated descriptors this page used to show were withdrawn (2026-08-28) rather than left published on the strength of a second-hand notice.'),
         e('p',null,e('b',null,'Primary source. '),'Sullivan JT, Sykora K, Schneiderman J, Naranjo CA, Sellers EM. Assessment of alcohol withdrawal: the revised Clinical Institute Withdrawal Assessment for Alcohol scale (CIWA-Ar). ',

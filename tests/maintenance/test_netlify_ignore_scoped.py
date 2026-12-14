@@ -21,6 +21,7 @@ Two contracts are proved here, and the second one is the reason this file exists
 from __future__ import annotations
 
 import importlib.util
+import json
 import os
 import re
 import shutil
@@ -45,10 +46,13 @@ SCRIPT = (
     / "netlify_ignore_scoped.sh"
 )
 HEALTH_TOOL = REPO_ROOT / "bin" / "check_netlify_deploy_health.py"
-IGNORE_LINE = re.compile(r"^\s*ignore\s*=\s*'bash (?P<script>\S+) (?P<scope>.+)'\s*$")
+IGNORE_LINE = re.compile(
+    r"^\s*ignore\s*=\s*'bash (?P<script>\S+) (?P<published>--published-baseline )?(?P<scope>.+)'\s*$"
+)
 
 SKIP = 0
 BUILD = 1
+SITE_ID = "00000000-0000-4000-8000-000000000001"
 
 
 def _load_sites():
@@ -89,7 +93,7 @@ class ScopedIgnoreScriptTest(unittest.TestCase):
         _git(self.repo, "commit", "-qm", "first")
         self.base = _rev(self.repo)
 
-    def _run(self, scope="widget", env=None, cwd=None):
+    def _run(self, scope="widget", env=None, cwd=None, published=False):
         environment = dict(os.environ)
         environment.pop("CACHED_COMMIT_REF", None)
         environment.pop("COMMIT_REF", None)
@@ -102,8 +106,9 @@ class ScopedIgnoreScriptTest(unittest.TestCase):
                     environment.pop(key, None)
                 else:
                     environment[key] = value
+        args = ["--published-baseline"] if published else []
         return subprocess.run(
-            ["bash", str(SCRIPT), scope],
+            ["bash", str(SCRIPT), *args, scope],
             cwd=str(cwd or (self.repo / "widget")),
             env=environment,
             capture_output=True,
@@ -129,6 +134,64 @@ class ScopedIgnoreScriptTest(unittest.TestCase):
     def test_identical_commits_skip(self):
         result = self._run(env={"COMMIT_REF": self.base})
         self.assertEqual(result.returncode, SKIP, result.stdout + result.stderr)
+
+    def _published(self, **deploy_overrides):
+        preload = self.tmp / "mock-netlify.cjs"
+        preload.write_text("""globalThis.fetch = async (url, options) => {
+  if (url !== `https://api.netlify.com/api/v1/sites/${process.env.SITE_ID}`
+      || options.redirect !== 'error' || !options.signal
+      || options.headers['Cache-Control'] !== 'no-cache, no-store') throw Error('Unexpected metadata request');
+  if (process.env.TEST_PUBLISHED_RESPONSE === 'denied') return new Response('', { status: 403 });
+  if (process.env.TEST_PUBLISHED_RESPONSE === 'oversized') {
+    const metadata = process.env.TEST_PUBLISHED_METADATA;
+    return new Response(metadata.padEnd(1024 * 1024 + 1));
+  }
+  return new Response(process.env.TEST_PUBLISHED_METADATA);
+};
+""")
+        metadata = {"id": SITE_ID, "published_deploy": {
+            "site_id": SITE_ID, "state": "ready", "context": "production", "branch": "main",
+            "published_at": "2026-12-01T12:00:00Z", "commit_ref": self.base, **deploy_overrides,
+        }}
+        return {
+            "BRANCH": "main", "SITE_ID": SITE_ID, "CACHED_COMMIT_REF": _rev(self.repo),
+            "NODE_OPTIONS": f"--require={preload}", "TEST_PUBLISHED_METADATA": json.dumps(metadata),
+            "TEST_PUBLISHED_RESPONSE": None,
+        }
+
+    def test_cached_head_cannot_hide_unpublished_proxy_change(self):
+        self._commit_change("widget/index.html")
+        result = self._run(env=self._published(), published=True)
+        self.assertEqual(result.returncode, BUILD, result.stdout + result.stderr)
+        self.assertIn(f"between {self.base} and {_rev(self.repo)} -> BUILD", result.stdout)
+
+    def test_matching_published_scope_still_skips(self):
+        self._commit_change("elsewhere/notes.md")
+        result = self._run(env=self._published(), published=True)
+        self.assertEqual(result.returncode, SKIP, result.stdout + result.stderr)
+
+    def test_proxy_preview_builds_without_published_metadata(self):
+        result = self._run(env={"CONTEXT": "deploy-preview", "SITE_ID": None}, published=True)
+        self.assertEqual(result.returncode, BUILD, result.stdout + result.stderr)
+        self.assertIn("context=deploy-preview is not production", result.stdout)
+
+    def test_ineligible_published_metadata_builds(self):
+        self._commit_change("elsewhere/notes.md")
+        for overrides in ({"context": "deploy-preview"}, {"branch": "different"},
+                          {"state": "building"}, {"site_id": "another"}, {"published_at": None}):
+            with self.subTest(overrides=overrides):
+                result = self._run(env=self._published(**overrides), published=True)
+                self.assertEqual(result.returncode, BUILD, result.stdout + result.stderr)
+                self.assertIn("published production revision unavailable", result.stdout)
+
+    def test_denied_or_oversized_published_metadata_builds(self):
+        self._commit_change("elsewhere/notes.md")
+        for response in ("denied", "oversized"):
+            with self.subTest(response=response):
+                env = {**self._published(), "TEST_PUBLISHED_RESPONSE": response}
+                result = self._run(env=env, published=True)
+                self.assertEqual(result.returncode, BUILD, result.stdout + result.stderr)
+                self.assertIn("published production revision unavailable", result.stdout)
 
     def test_non_production_context_builds(self):
         self._commit_change("elsewhere/notes.md")
@@ -194,6 +257,7 @@ class ScopeDeclarationTest(unittest.TestCase):
                 )
                 match = matches[0]
                 self.assertEqual(match.group("scope"), site["scope"])
+                self.assertEqual(bool(match.group("published")), site["scope"] == "sp-proxy")
                 resolved = (toml_path.parent / match.group("script")).resolve()
                 self.assertEqual(
                     resolved,
