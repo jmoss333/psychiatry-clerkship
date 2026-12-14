@@ -5506,13 +5506,17 @@ test.describe('Interactive readings', () => {
     await expect(frames.locator('.vp-reply').first()).toBeVisible();
     await expect(frames.locator('.vp-reply').last()).toBeVisible();
     await expect.poll(() => frames.locator('img').evaluateAll(imgs => imgs.map(img => img.naturalWidth))).toEqual([512, 512]);
-    const handoff = compare.locator('.vp-handoff');
+    const handoff = compare.locator('details').filter({has: page.getByText('Compare one way to call the resident', { exact: true })});
+    const decision = compare.locator('details').filter({has: page.getByText('Resident · What do you decide at the bedside?', { exact: true })});
+    await expect(compare.locator('.vp-handoff')).toHaveCount(2);
     await expect(handoff).toBeVisible();
     await expect(handoff).toHaveJSProperty('open', false);
     await toggleWithKeyboard(handoff);
+    await toggleWithKeyboard(decision);
     await toggleWithKeyboard(frames.last());
     await expect(compare).toBeHidden();
     await expect(handoff).toHaveJSProperty('open', false);
+    await expect(decision).toHaveJSProperty('open', false);
     await expect(button).toBeVisible();
     await button.press('Enter');
     await expect(compare).toBeVisible();
