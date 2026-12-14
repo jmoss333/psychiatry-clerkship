@@ -506,6 +506,24 @@
         "status": "pending-review"
       },
       "audioParts": 2
+    },
+    {
+      "slug": "exp_consult.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/exp_consult.listen.md",
+      "source": "14_Tracks/MS3/Student_Ready_Pack/04_expansion_modules/consult_capacity_delirium_catatonia_withdrawal.md",
+      "pageContentHash": "36617bef1b76aa4db373a8dd8d96ec9dae12657d",
+      "pageReviewedAt": "2026-12-10",
+      "risk": "moderate",
+      "spokenChars": 7558,
+      "estMinutes": 7.6,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
     }
   ],
   "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each."
