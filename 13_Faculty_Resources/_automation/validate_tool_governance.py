@@ -361,7 +361,7 @@ def canonical_json_bytes(document: dict) -> bytes:
 
 
 def expected_tool_count(root: Path, site: str) -> int:
-    """Keep the fixed baseline and admit only the declared MS3 preparation tool."""
+    """Keep the fixed baseline and count only explicitly admitted optional tools."""
     if site not in EXPECTED_TOOL_COUNTS:
         raise GovernanceError("site: unsupported value")
     try:
@@ -390,7 +390,26 @@ def expected_tool_count(root: Path, site: str) -> int:
         or labs[0].get("source") != "08_Cases_and_Simulation/family-listening-lab.html"
     ):
         raise GovernanceError("shipped_pages.json: invalid family listening lab registration")
-    return EXPECTED_TOOL_COUNTS[site] + int(site == "ms3" and bool(additions)) + int(bool(labs))
+    maps = [page for page in pages if page.get("slug") == "family-turn-map.html"]
+    if len(maps) > 1:
+        raise GovernanceError("shipped_pages.json: duplicate family turn map")
+    if maps and (
+        maps[0].get("kind") != "tool"
+        or maps[0].get("sites") != ["ms3", "res"]
+        or maps[0].get("source") != "08_Cases_and_Simulation/family-turn-map.html"
+    ):
+        raise GovernanceError("shipped_pages.json: invalid family turn map registration")
+    chairs = [page for page in pages if page.get("slug") == "three-chairs.html"]
+    if len(chairs) > 1:
+        raise GovernanceError("shipped_pages.json: duplicate Three Chairs")
+    if chairs and (
+        chairs[0].get("kind") != "tool"
+        or chairs[0].get("sites") != ["ms3", "res"]
+        or chairs[0].get("source") != "08_Cases_and_Simulation/three-chairs.html"
+    ):
+        raise GovernanceError("shipped_pages.json: invalid Three Chairs registration")
+    return (EXPECTED_TOOL_COUNTS[site] + int(site == "ms3" and bool(additions))
+            + int(bool(labs)) + int(bool(maps)) + int(bool(chairs)))
 
 
 def validate_expected_tool_count(site: str, item_count: int, *, root: Path = ROOT) -> None:

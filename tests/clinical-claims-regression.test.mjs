@@ -46,7 +46,8 @@ assert.ok(SHIPPED.length > 100 && ALL.length > 5000, `shipped universe looks emp
 const hits = (re, also) => ALL.filter(u => re.test(u.text) && (!also || also(u))).map(u => `${u.file} ${u.where}: ${u.text.slice(0, 160)}`);
 const none = (re, msg, also) => { const h = hits(re, also); assert.equal(h.length, 0, `${msg}\n  ${h.join('\n  ')}`); };
 const sentences = t => t.split(/(?<=[.;!?])\s+/);
-const QB = JSON.parse(read('question_bank.json')).items.filter(i => i.retired !== true);
+const AUTHORED_QUESTIONS = JSON.parse(read('question_bank.json')).items;
+const QB = AUTHORED_QUESTIONS.filter(i => i.retired !== true);
 
 // ---------- Group A: factual errors -------------------------------------------------------------
 test('A1 no question keys lethal-means COUNSELLING as the intervention with the strongest evidence for fewer suicide deaths', () => {
@@ -111,4 +112,45 @@ test('B2 no question bank item teaches lithium as having the "strongest anti-sui
   // resident reasoning case keeps this wording deliberately, as a distractor rated "partial".
   const bad = QB.filter(i => /strongest anti-suicidal evidence/i.test(JSON.stringify(i))).map(i => i.id);
   assert.deepEqual(bad, [], 'say "a meaningful, if uncertain, anti-suicidal signal", matching t_mood.md and the primer');
+});
+// ---------- Batch 2: the judgment calls Joshua Moss, MD, decided on 2026-11-10 (J1, J2, J5) -----
+test('J1 the questions test prompt thiamine, with immediate treatment for hypoglycemia', () => {
+  const bad = QB.filter(i => /thiamine/i.test(JSON.stringify(i.options)) && /must occur before the glucose|most important step before administering the glucose/i.test(i.stem)).map(i => i.id);
+  assert.deepEqual(bad, [], 'ASAM 2020 allows either order or both together');
+  // These assertions check the authored wording even if faculty retire either item.
+  for (const id of ['qb_sud_002', 'qb_sud_003']) {
+    const item = AUTHORED_QUESTIONS.find(i => i.id === id);
+    assert.ok(item, id);
+    assert.match(item.options.find(o => o.c).t, /thiamine promptly/);
+    assert.match(item.pearl, /If glucose is urgently needed, give it immediately/);
+    assert.match(item.pearl, /in either order or together/);
+  }
+});
+test('J2 the shared CIWA-Ar surfaces defer to the unit and only the resident reference teaches example bands', () => {
+  const aid = read('04_Acute_and_Safety/Decision_Aids/decision-aids.html');
+  const rounds = read('07_Evidence_and_Reading/Rounds_Questions/rounds_questions.md');
+  const reference = read('14_Tracks/Resident/cl_reference.md');
+  const aidStart = aid.indexOf('if(view==="ciwa")');
+  const aidEnd = aid.indexOf('\n    );', aidStart);
+  const questionStart = rounds.indexOf('**46. What is the CIWA-Ar');
+  const questionEnd = rounds.indexOf('**47.', questionStart);
+  assert.ok(aidStart >= 0 && aidEnd > aidStart, 'CIWA-Ar decision aid view is present');
+  assert.ok(questionStart >= 0 && questionEnd > questionStart, 'rounds question 46 is present');
+  const view = aid.slice(aidStart, aidEnd);
+  const question = rounds.slice(questionStart, questionEnd);
+  assert.doesNotMatch(view, /className:"meter"/);
+  assert.match(view, /prior withdrawal seizure or delirium tremens/);
+  for (const text of [view, question]) {
+    assert.match(text, /approved CIWA-Ar form/);
+    assert.match(text, /cannot report symptoms reliably.*monitoring pathway/);
+    assert.doesNotMatch(text, /[<>≤≥]\s*\d|\d+\s*[-–]\s*\d+/);
+  }
+  assert.match(reference, /ASAM 2020 severity examples.*<10 mild, 10–18 moderate, and ≥19 severe/);
+  assert.match(reference, /For alcohol withdrawal delirium, the treating team selects an appropriate objective monitoring scale/);
+});
+test('J5 delirium teaching reserves benzodiazepines for specific indications', () => {
+  const delirium = read('04_Acute_and_Safety/Delirium/delirium_inpatient_teaching.md');
+  assert.match(delirium, /Avoid benzodiazepines for routine delirium management/);
+  assert.match(delirium, /withdrawal, an active seizure, catatonia, or a specific toxidrome/);
+  none(/single exception of alcohol or sedative withdrawal/i, 'the library itself teaches benzodiazepines for seizures, catatonia and some toxidromes', u => !u.file.endsWith('question_bank.json'));
 });

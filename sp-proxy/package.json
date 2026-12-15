@@ -13,6 +13,6 @@
     "@netlify/blobs": "11.1.12"
   },
   "devDependencies": {
-    "@netlify/zip-it-and-ship-it": "16.6.0"
+    "@netlify/zip-it-and-ship-it": "16.7.0"
   }
 }

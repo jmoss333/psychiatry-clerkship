@@ -34,6 +34,9 @@
 # FAIL SAFE: every unexpected condition exits non-zero, i.e. BUILDS. Never skip on doubt —
 # a wasted build costs a dime, a wrongly skipped one ships stale content to a learner.
 #
+# A satellite can pass --published-baseline to compare with the active production deploy.
+# Netlify's cached revision describes a build, which may never have been published.
+#
 # USAGE — from a satellite's netlify.toml, with paths relative to the REPO ROOT. Use a TOML
 # literal (single-quoted) string so the shell substitution survives verbatim:
 #   ignore = 'bash "$(git rev-parse --show-toplevel)/13_Faculty_Resources/_automation/site_build/netlify_ignore_scoped.sh" sp-proxy'
@@ -43,6 +46,12 @@
 set -uo pipefail
 
 say() { printf 'netlify-ignore: %s\n' "$*"; }
+
+published_baseline=false
+if [ "${1:-}" = "--published-baseline" ]; then
+  published_baseline=true
+  shift
+fi
 
 if [ "$#" -eq 0 ]; then
   say "no paths given -> BUILD (a scoped ignore with no scope is a bug, not a skip)"
@@ -65,6 +74,47 @@ cd "$repo_root" || { say "cannot enter repo root -> BUILD"; exit 1; }
 
 base="${CACHED_COMMIT_REF:-}"
 head_ref="${COMMIT_REF:-}"
+if [ "$published_baseline" = true ]; then
+  # Netlify runs ignore commands with Node available, before installing project packages.
+  if ! base="$(node - "${SITE_ID:-}" "${BRANCH:-}" <<'JS'
+const [siteId, branch] = process.argv.slice(2);
+const maxMetadataBytes = 1024 * 1024;
+
+async function readPublishedRevision() {
+  if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(siteId) || !branch) {
+    throw new Error('Missing project or branch');
+  }
+  const response = await fetch(`https://api.netlify.com/api/v1/sites/${siteId}`, {
+    headers: { Accept: 'application/json', 'Cache-Control': 'no-cache, no-store' },
+    redirect: 'error', signal: AbortSignal.timeout(4500),
+  });
+  if (!response.ok || !response.body) throw new Error('Project metadata unavailable');
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of response.body) {
+    size += chunk.byteLength;
+    if (size > maxMetadataBytes) throw new Error('Project metadata too large');
+    chunks.push(chunk);
+  }
+  const site = JSON.parse(Buffer.concat(chunks, size).toString('utf8'));
+  const deploy = site?.published_deploy;
+  if (site?.id !== siteId || deploy?.site_id !== siteId || deploy.branch !== branch
+      || deploy.context !== 'production' || deploy.state !== 'ready'
+      || typeof deploy.published_at !== 'string' || !Number.isFinite(Date.parse(deploy.published_at))
+      || typeof deploy.commit_ref !== 'string' || !/^[a-f0-9]{40}$/.test(deploy.commit_ref)) {
+    throw new Error('Invalid published production metadata');
+  }
+  return deploy.commit_ref;
+}
+
+readPublishedRevision().then(revision => console.log(revision)).catch(() => { process.exitCode = 1; });
+JS
+)"; then
+    say "published production revision unavailable -> BUILD"
+    exit 1
+  fi
+fi
+
 if [ -z "$base" ] || [ -z "$head_ref" ]; then
   say "CACHED_COMMIT_REF/COMMIT_REF not both set (first build, or cache cleared) -> BUILD"
   exit 1

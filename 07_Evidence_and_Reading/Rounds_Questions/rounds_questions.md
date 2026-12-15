@@ -525,13 +525,13 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 **46. What is the CIWA-Ar and how is it used?**
 
-- **Answer:** A 10-item clinician-administered scale (score 0–67) for assessing alcohol withdrawal severity. Scores <8–10: mild; 8–18: moderate (benzodiazepines indicated); ≥19: severe (close monitoring, inpatient care).
+- **Answer:** A clinician-administered scale for assessing alcohol withdrawal severity when the patient can reliably report symptoms. Follow your unit’s alcohol-withdrawal protocol and approved CIWA-Ar form. A low score does not rule out risk after a prior withdrawal seizure or delirium tremens. Residents can review ASAM’s severity examples in the C-L quick reference.
 
 - **Evidence:** Symptom-triggered dosing based on CIWA-Ar reduces total benzodiazepine dose and treatment duration (median 9 vs. 68 hours in one RCT).
 
 - **Key paper:** Schuckit, NEJM 2014.
 
-- **Pearl:** Symptom-triggered therapy is superior to fixed-dose scheduling — but requires reliable nursing assessment. Use fixed-dose protocols in ICU patients who cannot be reliably assessed.
+- **Pearl:** If the patient is delirious or cannot report symptoms reliably, contact the treating team and use the unit’s monitoring pathway.
 
 **47. What is the first-line treatment for alcohol withdrawal?**
 
@@ -541,7 +541,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Key paper:** Haber, NEJM 2025.
 
-- **Pearl:** Give **thiamine before or with glucose** in suspected alcohol use disorder — glucose metabolism consumes thiamine and can precipitate Wernicke's encephalopathy. The one thing this rule never licenses is withholding emergency dextrose from a hypoglycemic patient while thiamine is located.
+- **Pearl:** Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together.
 
 **48. What is delirium tremens and when does it occur?**
 

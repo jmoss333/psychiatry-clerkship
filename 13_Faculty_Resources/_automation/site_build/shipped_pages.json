@@ -3,7 +3,7 @@
   "generated_from": {
     "cotw_registry.json": "61d76028c4f8aebdb4a44052e80a93c994b16cfab9f0c46e8c74dcf62912ad18",
     "site_extras.py": "2ffc966d904a2e67c13b6d6c9951808098b76d02f0e4ec02d3e2b74924dae8ad",
-    "site_manifest.json": "c5e38ced46723df48a8dc54c03a926e1ec896980476bfed09e1a037564ea6da1"
+    "site_manifest.json": "3ba21072430841885715ad66d847e2feba981eb4025ec89210d59f7669bd1389"
   },
   "pages": [
     {
@@ -1590,6 +1590,17 @@
       "slug": "therapy_reading_room.md",
       "source": "07_Evidence_and_Reading/Therapy_Reading_Room/therapy_reading_room.md",
       "title": "The Therapy Reading Room"
+    },
+    {
+      "kind": "tool",
+      "producer": "site_manifest",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "slug": "three-chairs.html",
+      "source": "08_Cases_and_Simulation/three-chairs.html",
+      "title": "Three Chairs"
     },
     {
       "kind": "page",

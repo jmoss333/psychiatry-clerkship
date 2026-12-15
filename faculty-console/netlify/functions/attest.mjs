@@ -531,6 +531,8 @@ function createRepositoryGateway({ settings, fetchImpl, treeCache }) {
     return { json: parseRepositoryJson(bytes), sha, size };
   }
 
+  const consoleIdentity = () => ({ name: 'Faculty Attestation Console', email: settings.attesterEmail });
+
   async function write(path, value, sha, message, indent) {
     const serialized = `${JSON.stringify(value, null, indent)}\n`;
     const bytes = Buffer.from(serialized, 'utf8');
@@ -548,10 +550,10 @@ function createRepositoryGateway({ settings, fetchImpl, treeCache }) {
           content: bytes.toString('base64'),
           sha: submittedSha,
           branch: settings.branch,
-          committer: {
-            name: 'Faculty Attestation Console',
-            email: settings.attesterEmail,
-          },
+          // Author AND committer: the Git Data API defaults a missing author to the token's
+          // user, and gate L4 reads both (every sign-off from 2026-12-02 to the fix failed it).
+          author: consoleIdentity(),
+          committer: consoleIdentity(),
         }),
       },
     );
@@ -914,10 +916,10 @@ function createRepositoryGateway({ settings, fetchImpl, treeCache }) {
           message,
           tree: treeSha,
           parents: [submittedParentHead],
-          committer: {
-            name: 'Faculty Attestation Console',
-            email: settings.attesterEmail,
-          },
+          // Author AND committer: the Git Data API defaults a missing author to the token's
+          // user, and gate L4 reads both (every sign-off from 2026-12-02 to the fix failed it).
+          author: consoleIdentity(),
+          committer: consoleIdentity(),
         }),
       },
     );
