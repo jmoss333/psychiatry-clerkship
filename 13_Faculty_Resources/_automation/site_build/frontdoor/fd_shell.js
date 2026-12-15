@@ -25,15 +25,25 @@ function fdAppMode(state){
   return s.appMode===true||s.appInvite===true||s.roleId==='app'||s.role==='app';
 }
 
+/* The one tab order (library-first, D53 option B, 2026-12-14). APP has no Path. */
+function fdTabOrder(appMode){
+  return appMode?['library','today','care']:['library','today','path','care'];
+}
+
 function fdTabs(tab, appMode, libraryView){
   var cur=(tab==='path'||tab==='library'||tab==='care')?tab:'today';
-  /* Both Library views share one app-level destination. */
-  var defs=appMode
-    ?[{id:'today',label:'On shift'},{id:'library',label:'Library'},
-      {id:'care',label:'Patient care resources',short:'Care'}]
-    :[{id:'today',label:'Today'},{id:'path',label:'Path'},
-      {id:'library',label:'Library'},
-      {id:'care',label:'Patient care resources',short:'Care'}];
+  /* Both Library views share one app-level destination. Library-first (decision D53 option B,
+     2026-12-14): Library leads the row and the week dashboard keeps its id 'today' (routes,
+     ?tab=today links and stored state are unchanged) under the label "This week". APP keeps
+     "On shift". The order comes from FD_TAB_ORDER so the row, the dock and the 1-4 keys agree. */
+  var labels=appMode
+    ?{today:{id:'today',label:'On shift'},library:{id:'library',label:'Library'},
+      care:{id:'care',label:'Patient care resources',short:'Care'}}
+    :{today:{id:'today',label:'This week'},path:{id:'path',label:'Path'},
+      library:{id:'library',label:'Library'},
+      care:{id:'care',label:'Patient care resources',short:'Care'}};
+  var order=fdTabOrder(appMode), defs=[];
+  for(var o=0;o<order.length;o++) defs.push(labels[order[o]]);
   var out='<nav class="fd-tabs">';
   for(var i=0;i<defs.length;i++){
     var t=defs[i];
@@ -48,7 +58,8 @@ function fdTabs(tab, appMode, libraryView){
 }
 
 /* The five-slot phone dock is a pure projection of the current audience, and EVERY slot has a
-   fixed meaning (one-thread redesign, Phase 1, 2026-10-04): Today · Path · Library · Care · "＋ Ask".
+   fixed meaning (one-thread redesign, Phase 1, 2026-10-04; library-first order D53 option B,
+   2026-12-14): Library · This week · Path · Care · "＋ Ask".
    Two slots that used to change meaning under the learner are gone: the centre slot that
    mirrored the page's primary action (data-fd-dock-forward -- the same control the learner could
    already see in the page), and the Browse <details> that duplicated Essentials / Everything /
@@ -64,10 +75,9 @@ function fdTabs(tab, appMode, libraryView){
 function fdDockModel(state){
   var s=state||{}, app=fdAppMode(s);
   /* APP has no Path (fdTabs), so its dock has four slots, not a fifth that repeats Library. */
-  var items=[{id:'today',label:app?'On shift':'Today',attr:'data-fd-tab',value:'today'}];
-  if(!app) items.push({id:'path',label:'Path',attr:'data-fd-tab',value:'path'});
-  items.push({id:'library',label:'Library',attr:'data-fd-tab',value:'library'});
-  items.push({id:'care',label:'Care',attr:'data-fd-tab',value:'care'});
+  var labels={today:app?'On shift':'This week',path:'Path',library:'Library',care:'Care'};
+  var order=fdTabOrder(app), items=[];
+  for(var i=0;i<order.length;i++) items.push({id:order[i],label:labels[order[i]],attr:'data-fd-tab',value:order[i]});
   items.push({id:'capture',label:'＋ Ask',attr:'data-capture-open',value:''});
   return {items:items};
 }
@@ -206,7 +216,7 @@ function fdSetupWeek(index, roleName){
   out+='<h1 class="fd-h1">Where in the rotation?</h1>';
   /* "...from the top bar" until 2026-10-04: the header week pill is gone (D4), so the sentence
      now names the two places the week is actually changed from. */
-  out+='<p class="fd-sub">This sets your Today. Change it anytime from Today or Path.</p>';
+  out+='<p class="fd-sub">This sets your week. Change it anytime from This week or Path.</p>';
   out+='<div class="fd-weekgrid">';
   for(var i=0;i<list.length;i++){
     var w=list[i]||{};
@@ -244,7 +254,7 @@ function fdKeyAction(key, opts){
     return {type:'nav', dir:(key==='ArrowLeft')?-1:1};
   }
   if(key==='1'||key==='2'||key==='3'||key==='4'){
-    var tabs=o.appMode?['today','library','care']:['today','path','library','care'];
+    var tabs=fdTabOrder(o.appMode);
     if(parseInt(key,10)>tabs.length) return null;
     return {type:'tab', tab:tabs[parseInt(key,10)-1]};
   }

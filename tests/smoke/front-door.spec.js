@@ -1605,8 +1605,8 @@ test.beforeEach(async ({ page }) => {
 // one slot that must carry aria-current="page" (the origin tab, even while a resource is open).
 // A missing dock, a second fixed phone bar, a slot that mirrors the page, or a covered final
 // reading row must fail here.
-const DOCK_STANDARD = ['Today', 'Path', 'Library', 'Care', '＋ Ask'];
-const DOCK_APP = ['On shift', 'Library', 'Care', '＋ Ask'];
+const DOCK_STANDARD = ['Library', 'This week', 'Path', 'Care', '＋ Ask'];
+const DOCK_APP = ['Library', 'On shift', 'Care', '＋ Ask'];
 async function expectFixedDock(page, expectedLabels, current) {
   const dock = page.locator('.fd-dock:visible');
   await expect(dock).toHaveCount(1);
@@ -2208,6 +2208,9 @@ test('tab focus order is stable and Path preview does not change rotation until 
   await expect(page.locator('.fd-safetybtn[data-fd-safety]')).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.locator('.fd-settingsbtn[data-fd-settings]')).toBeFocused();
+  await page.keyboard.press('Tab');
+  // Library-first tab row (D53 option B): Library, then This week.
+  await expect(page.locator('[data-fd-tab="library"]:visible')).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.locator('[data-fd-tab="today"]:visible')).toBeFocused();
   await expect(page.locator('.fd-header [data-fd-change-week]')).toHaveCount(0);
@@ -8469,9 +8472,10 @@ test('One Thing First D2: the Today shortcuts are unchanged with a primary prese
   await seedApp(page, testInfo, { storage: { cw_srs_v1: OTF.srs } });
   await page.goto('/');
   await otfExpectOnePrimary(page);
-  await page.keyboard.press('2');
+  // Library-first key order (D53 option B): 1 Library · 2 This week · 3 Path · 4 Care.
+  await page.keyboard.press('3');
   await expect(page.locator('[data-fd-tab="path"]:is(.fd-tab,.fd-dock__item):visible')).toHaveAttribute('aria-current', 'page');
-  await page.keyboard.press('1');
+  await page.keyboard.press('2');
   await expect(page.locator('[data-fd-tab="today"]:visible')).toHaveAttribute('aria-current', 'page');
   await expect(page.locator(OTF_PRIMARY)).toHaveCount(1);
   await page.keyboard.press('/');
@@ -8705,7 +8709,7 @@ test('a returning learner can leave rotation mode: browse clears the rotation, s
   // Back from a returning learner's Change week is a cancel, not a reset.
   await changeWeek.click();
   await expect(page.getByRole('heading', { name: 'Where in the rotation?' })).toBeVisible();
-  await expect(page.locator('.fd-setup .fd-sub')).toHaveText('This sets your Today. Change it anytime from Today or Path.');
+  await expect(page.locator('.fd-setup .fd-sub')).toHaveText('This sets your week. Change it anytime from This week or Path.');
   await page.locator('.fd-setup__back[data-fd-back]').click();
   await expect(page.locator('.fd-today')).toBeVisible();
   await expect(page.getByRole('heading', { name: "Who's this for?" })).toHaveCount(0);
@@ -8788,13 +8792,14 @@ test('Patient care resources is a safe, responsive fourth destination and search
   const tabs = page.locator('.fd-tab');
   await expect(tabs).toHaveCount(4);
   expect(await tabs.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-fd-tab'))))
-    .toEqual(['today', 'path', 'library', 'care']);
+    .toEqual(['library', 'today', 'path', 'care']);
   const careTab = page.locator('.fd-tabs [data-fd-tab="care"]:visible');
   await expect(careTab).toHaveAttribute('aria-current', 'page');
   await expect(careTab).toHaveAccessibleName('Patient care resources');
-  const libraryBox = await page.locator('.fd-tabs [data-fd-tab="library"]:visible').boundingBox();
+  // The tab just before Care (Path, since the library-first order) -- Care still sits apart.
+  const beforeCareBox = await page.locator('.fd-tabs [data-fd-tab="path"]:visible').boundingBox();
   const careBox = await careTab.boundingBox();
-  expect(careBox.x - (libraryBox.x + libraryBox.width)).toBeGreaterThan(80);
+  expect(careBox.x - (beforeCareBox.x + beforeCareBox.width)).toBeGreaterThan(80);
 
   const links = page.locator('.fd-carelink');
   await expect(links).toHaveCount(5);
@@ -11486,9 +11491,9 @@ for (const width of [320, 390, 768, 1280]) {
     const destinations = phone
       ? page.locator('.fd-dock:visible button[data-fd-tab]')
       : page.locator('.fd-tabs:visible .fd-tab[data-fd-tab]');
-    expect(await destinations.evaluateAll(nodes => nodes.map(n => n.getAttribute('data-fd-tab')))).toEqual(['today', 'path', 'library', 'care']);
+    expect(await destinations.evaluateAll(nodes => nodes.map(n => n.getAttribute('data-fd-tab')))).toEqual(['library', 'today', 'path', 'care']);
     expect((await destinations.allTextContents()).map(t => t.trim())).toEqual(phone
-      ? ['Today', 'Path', 'Library', 'Care'] : ['Today', 'Path', 'Library', 'Patient care resources']);
+      ? ['Library', 'This week', 'Path', 'Care'] : ['Library', 'This week', 'Path', 'Patient care resources']);
     await expect(page.locator(phone ? '.fd-tabs' : '.fd-dock')).toBeHidden();
     await expect(page.locator('.fd-safetybtn:visible')).toHaveCount(1);
     await expect(page.locator('.fd-header .fd-searchbtn:visible')).toHaveCount(1);
@@ -11562,7 +11567,7 @@ test('one thread keyboard: 1-4, slash, cmd-K, Escape, focus return, aria-current
   expect(landmarks.nav).toBeGreaterThanOrEqual(2);
   expect(landmarks.main).toBe(1);
   expect(landmarks.complementary).toBe(1);
-  for (const [key, tab] of [['2', 'path'], ['3', 'library'], ['4', 'care'], ['1', 'today']]) {
+  for (const [key, tab] of [['3', 'path'], ['1', 'library'], ['4', 'care'], ['2', 'today']]) {
     await page.keyboard.press(key);
     await expect(page.locator(`.fd-tabs [data-fd-tab="${tab}"]`)).toHaveAttribute('aria-current', 'page');
     await expect(page.locator('.fd-tabs [aria-current="page"]')).toHaveCount(1);
