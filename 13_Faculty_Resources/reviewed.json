@@ -468,11 +468,11 @@
       "kind": "clinical",
       "level": "high"
     },
-    "at": "2026-12-11",
+    "at": "2026-12-16",
     "by": "Joshua Moss, MD",
     "note": "Re-attested 2026-09-10 after decision `cows-anchors-retired`. What changed: the 45 published COWS anchor strings were replaced with abbreviated descriptors written in-house; item names, legal score values, the tally, gauge and severity bands are unchanged; the page's own text now says the descriptors are ours and neither instrument is reproduced. Reviewed and authorized by Dr. Moss in session on 2026-09-10 against the full 11-item descriptor table; recorded by agent on his explicit instruction. Prior attestation 2026-06-30 covered the version that carried the published anchors.",
-    "contentHash": "12a669442f4982fbcd2ffa7df0f95997c08ae294",
-    "clinicalHash": "0c12ae3812ac28d35c72da18fad8aa77f1444fa2"
+    "contentHash": "56f08e6085fcc92f0b9ebbecb6f76ca9ef4c3e30",
+    "clinicalHash": "9b2e2cbda4ac6053ebfce07f7b77ca87421682fa"
   },
   "decision-aids.html": {
     "status": "reviewed",
@@ -932,10 +932,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-12-09",
+    "at": "2026-12-16",
     "by": "Joshua Moss, MD",
-    "contentHash": "48e906c5e65d18888071a68b32301e6ed5828ede",
-    "clinicalHash": "2fe456424508b42e903711f2be35a0700d087380"
+    "contentHash": "46565a25cb429effcb3483d62a6a5724b90e4e5b",
+    "clinicalHash": "33a3b4d1c4ec38828c21057f02c3751a11c38b88"
   },
   "protocol_library.md": {
     "status": "reviewed",
@@ -1295,14 +1295,15 @@
     "clinicalHash": "a01969f13e1f6f41258397f9af261b4c913d7434"
   },
   "three-chairs.html": {
-    "status": "pending",
+    "status": "reviewed",
     "risk": {
       "kind": "clinical",
       "level": "moderate"
     },
-    "reason": "Fictional family meetings and handoff practice. Pending faculty review.",
-    "at": "2026-12-11",
-    "by": "Pending faculty review"
+    "at": "2026-12-16",
+    "by": "Joshua Moss, MD",
+    "contentHash": "152df13f9a15f61e2d9214408c6eeee985cd2ab2",
+    "clinicalHash": "0f46f5f71adb4b7b0d019d3e49c7b1a7070f3233"
   },
   "family-listening-lab.html": {
     "status": "reviewed",
@@ -1536,10 +1537,10 @@
       "kind": "formulary",
       "level": "high"
     },
-    "at": "2026-11-30",
+    "at": "2026-12-16",
     "by": "Joshua Moss, MD",
-    "contentHash": "72b4a1e4faa08cc4399250d842aa05824e956297",
-    "clinicalHash": "308ee1f843e0175e06c6b47e4fd056fb06652f05"
+    "contentHash": "470966a759144dfb2034a79320feb99b580e5464",
+    "clinicalHash": "e36e48218aa431578ce814358b6c3b8a1fcc1f1c"
   },
   "prepare-for-tomorrow.html": {
     "status": "reviewed",
