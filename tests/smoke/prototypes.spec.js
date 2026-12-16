@@ -232,3 +232,124 @@ test.describe('safety-planning-practice.preview.html · the promises it prints o
     await expect(page.locator('.draft')).toContainText(/not attested|unattested/i);
   });
 });
+
+// The two-clock timeline (exercise 03) is a picture that must never become a second control
+// surface: the three choices, the compare disclosure and Reset are the whole keyboard model, and
+// everything the rail shows is also said in words. K-numbers are the keyboard acceptance checks
+// in the #1383 visual review; the ones not here (announcement timing, reduced motion, reflow,
+// forced colours) need a screen reader or an emulated setting and are checked by hand.
+test.describe('learner-visual-studio/index.html · the two-clock timeline is keyboard-complete', () => {
+  const REL = 'learner-visual-studio/index.html';
+  const BEST = 1;                                      // "Tess’s report of the 7:15 call"
+
+  test.skip(!PROTOTYPES.includes(REL), 'prototype not present — promoted or removed');
+
+  let card, choices, feedback, summary, reset, rail;
+
+  test.beforeEach(async ({ page }) => {
+    await isolate(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(fileUrl(REL), { waitUntil: 'load' });
+    card = page.locator('#time');
+    choices = card.locator('.choices button');
+    feedback = card.locator('#time-feedback');
+    summary = card.locator('details.compare > summary');
+    reset = card.locator('button.reset');
+    rail = card.locator('figure.rail');
+  });
+
+  const pressed = () => choices.evaluateAll((bs) => bs.map((b) => b.getAttribute('aria-pressed')));
+
+  test('K1 · Tab visits the three choices, compare, Reset — and nothing in the rail', async ({ page }) => {
+    await choices.nth(0).focus();
+    const stops = ['choice-0'];
+    for (let i = 0; i < 5; i++) {
+      await page.keyboard.press('Tab');
+      stops.push(await page.evaluate(() => {
+        const a = document.activeElement, home = a.closest('article');
+        if (!home || home.id !== 'time') return `outside:${home ? home.id : a.tagName}`;
+        if (a.closest('figure.rail')) return 'rail';
+        if (a.matches('.choices button')) return `choice-${[...a.parentElement.children].indexOf(a)}`;
+        if (a.matches('summary')) return 'compare';
+        if (a.matches('button.reset')) return 'reset';
+        return a.tagName;
+      }));
+    }
+    expect(stops).toEqual(['choice-0', 'choice-1', 'choice-2', 'compare', 'reset', 'outside:loop']);
+  });
+
+  test('K3 · Enter and Space both choose, and exactly one choice is pressed', async ({ page }) => {
+    await choices.nth(0).focus();
+    await page.keyboard.press('Enter');
+    expect(await pressed()).toEqual(['true', 'false', 'false']);
+    await expect(rail).toHaveAttribute('data-state', '0');
+
+    await choices.nth(2).focus();
+    await page.keyboard.press('Space');
+    expect(await pressed()).toEqual(['false', 'false', 'true']);
+    await expect(rail).toHaveAttribute('data-state', '2');
+  });
+
+  test('K4 · choosing keeps focus on the choice and does not scroll the page', async ({ page }) => {
+    await choices.nth(BEST).focus();
+    const before = await page.evaluate(() => window.scrollY);
+    await page.keyboard.press('Enter');
+    await expect(choices.nth(BEST)).toBeFocused();
+    expect(await page.evaluate(() => window.scrollY)).toBe(before);
+  });
+
+  test('K6 · choosing the same answer three times leaves one set of feedback, re-sent each time', async ({ page }) => {
+    await choices.nth(BEST).focus();
+    await page.keyboard.press('Enter');
+    await expect(feedback).toHaveAttribute('role', 'status');
+    await expect(feedback).toHaveAttribute('aria-atomic', 'true');
+    // Count replacements of the status content: that is what makes a screen reader speak again.
+    await feedback.evaluate((node) => {
+      window.__resent = 0;
+      new MutationObserver((records) => { window.__resent += records.length; })
+        .observe(node, { childList: true });
+    });
+    const marks = await rail.locator('.rail-live').innerHTML();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter');
+    expect(await page.evaluate(() => window.__resent)).toBe(2);
+    await expect(feedback.locator('p')).toHaveCount(3);          // response, debrief, Look
+    await expect(feedback.locator('.look')).toHaveCount(1);
+    await expect(feedback).toContainText('In time, B comes before A.');
+    // …and the picture was not redrawn, so the motion does not replay.
+    expect(await rail.locator('.rail-live').innerHTML()).toBe(marks);
+  });
+
+  test('K8 · Reset restores the start, closes compare, says so, and returns focus to the first choice', async ({ page }) => {
+    await choices.nth(BEST).focus();
+    await page.keyboard.press('Enter');
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    await expect(card.locator('details.compare')).toHaveAttribute('open', '');
+    await expect(card.locator('details.compare')).toContainText(
+      'In the chart, A was written first. In time, B’s event came first.');
+
+    await reset.focus();
+    await page.keyboard.press('Enter');
+    expect(await pressed()).toEqual(['false', 'false', 'false']);
+    await expect(rail).toHaveAttribute('data-state', 'start');
+    await expect(card.locator('details.compare')).not.toHaveAttribute('open', '');
+    await expect(feedback).toHaveText('Exercise reset. Choose a response.');
+    await expect(choices.nth(0)).toBeFocused();
+  });
+
+  test('K13 · the rail is a named figure whose markers are words, never controls', async ({ page }) => {
+    await expect(rail).toHaveAttribute('role', 'group');
+    await expect(rail).toHaveAttribute('aria-label', 'Two-clock timeline for Tess’s chart');
+    await expect(rail.locator('button, a, input, select, [tabindex], [role="button"], [role="link"]'))
+      .toHaveCount(0);
+    await expect(rail.locator('svg:not([aria-hidden="true"])')).toHaveCount(0);
+    // The drawing is hidden from assistive tech, so its content must exist as text beside it.
+    await expect(rail.locator('.rail-words')).toContainText('Nothing is placed on the event line yet.');
+    await choices.nth(BEST).click();
+    await expect(rail.locator('.rail-words')).toContainText('In time, B comes before A.');
+    // Tapping the picture changes nothing.
+    await rail.click({ position: { x: 40, y: 40 } });
+    expect(await pressed()).toEqual(['false', 'true', 'false']);
+  });
+});
