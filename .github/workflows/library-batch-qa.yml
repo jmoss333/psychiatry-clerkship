@@ -1,0 +1,145 @@
+name: Library batch QA
+
+# One advisory pass over every shipped library page through the Anthropic Message Batches API:
+# citation and claim checks, contradictions between pages, reading level, and 3-5 draft practice
+# questions per page (bin/library_qa/library_batch_qa.py). It never edits the library.
+#
+# offline: free, on any PR that touches the tool: its unit tests and the plan with the cost
+#   estimate. No key, no network call to the API.
+# live: PAID, and only when the owner starts this workflow by hand with mode "run" or "collect".
+#   It needs the secret LIBRARY_QA_ANTHROPIC_KEY, a key from the capped "library-batch-qa"
+#   Console workspace. The script refuses to submit when the worst case (every request using
+#   its full max_tokens) exceeds max_usd, and the workspace limit is a second stop.
+#   A batch can take up to 24 hours; this job polls for under 6. If it is still running, start
+#   the workflow again with mode "collect" and the batch id from the summary.
+#   Results are pushed to a new orphan branch, library-qa/results-<run id>, so they can be read
+#   without the artifact store; the branch holds only the output folder and is never merged.
+
+on:
+  pull_request:
+    paths:
+      - "bin/library_qa/**"
+      - "tests/maintenance/test_library_batch_qa.py"
+      - ".github/workflows/library-batch-qa.yml"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "plan (free), run (submit + collect, paid), or collect (finish an earlier batch)"
+        required: true
+        default: plan
+        type: choice
+        options: [plan, run, collect]
+      max_usd:
+        description: Spend ceiling for this run in USD (worst case must fit under it)
+        required: false
+        default: "60"
+        type: string
+      batch_id:
+        description: For mode collect, the page batch id from an earlier run's summary
+        required: false
+        default: ""
+        type: string
+      limit:
+        description: Review only the first N pages (0 = all), for a cheap trial
+        required: false
+        default: "0"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          lfs: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Unit tests (no network)
+        run: python3 -m unittest tests.maintenance.test_library_batch_qa -v
+      - name: Plan and cost estimate
+        env:
+          MAX_USD: ${{ inputs.max_usd || '60' }}
+          LIMIT: ${{ inputs.limit || '0' }}
+        run: |
+          python3 bin/library_qa/library_batch_qa.py plan --out "$RUNNER_TEMP/library-qa" \
+            --max-usd "$MAX_USD" --limit "$LIMIT"
+          cat "$RUNNER_TEMP/library-qa/plan.md" >> "$GITHUB_STEP_SUMMARY"
+
+  live:
+    needs: offline
+    if: github.event_name == 'workflow_dispatch' && inputs.mode != 'plan'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+    concurrency:
+      group: library-batch-qa-live
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          lfs: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Install the Anthropic SDK
+        run: python3 -m pip install "anthropic==2.22.0"
+      - name: Batch run under the spend ceiling
+        id: qa
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.LIBRARY_QA_ANTHROPIC_KEY }}
+          MODE: ${{ inputs.mode }}
+          MAX_USD: ${{ inputs.max_usd }}
+          BATCH_ID: ${{ inputs.batch_id }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::LIBRARY_QA_ANTHROPIC_KEY is not set; nothing was sent."
+            exit 1
+          fi
+          OUT="$RUNNER_TEMP/library-qa"
+          echo "out=$OUT" >> "$GITHUB_OUTPUT"
+          set +e
+          if [ "$MODE" = "collect" ]; then
+            python3 bin/library_qa/library_batch_qa.py collect --out "$OUT" \
+              --batch-id "$BATCH_ID" --limit "$LIMIT" --max-wait-min 330
+          else
+            python3 bin/library_qa/library_batch_qa.py run --out "$OUT" \
+              --max-usd "$MAX_USD" --limit "$LIMIT" --max-wait-min 330
+          fi
+          rc=$?
+          set -e
+          if [ -f "$OUT/state.json" ]; then
+            echo "Page batch: $(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("page_batch_id",""))' "$OUT/state.json")" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f "$OUT/summary.md" ]; then cat "$OUT/summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ "$rc" = "3" ]; then
+            echo "::notice::Batch still running. Start this workflow again with mode collect and the page batch id above."
+            exit 0
+          fi
+          exit "$rc"
+      - name: Push the results to their own branch
+        if: always() && steps.qa.outputs.out != ''
+        env:
+          OUT: ${{ steps.qa.outputs.out }}
+          BRANCH: library-qa/results-${{ github.run_id }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          if [ ! -d "$OUT" ]; then exit 0; fi
+          dest="$RUNNER_TEMP/results-tree"
+          git worktree add --detach "$dest"
+          cd "$dest"
+          git switch --orphan "$BRANCH"
+          mkdir -p library-qa-results
+          cp -R "$OUT"/. library-qa-results/
+          git add library-qa-results
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Library batch QA results, run $RUN_ID (advisory, not for merge)"
+          git push -q origin "HEAD:refs/heads/$BRANCH"
+          echo "Results branch: \`$BRANCH\`" >> "$GITHUB_STEP_SUMMARY"
