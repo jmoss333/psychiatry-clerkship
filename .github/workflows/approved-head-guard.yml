@@ -6,17 +6,22 @@ name: Approved-head guard
 # head, including a re-sync from main, removes the label, returns the PR to draft, comments
 # "head changed after approval — re-approval needed" and fails.
 #
-# pull_request_target runs the copy of this workflow and script that is on main, so a PR
-# cannot edit its own judge. PR objects are fetched for diffing only — no PR code is checked
-# out or executed. NOT a required check: making it one is a separate decision for Josh.
+# Trigger. Until 2026-12-02 this ran on `pull_request_target`. GitHub now blocks that event on
+# public repositories by default, and every run from 2026-12-03 failed at startup. The PR events
+# now arrive through approved-head-guard-relay.yml (`pull_request`, no permissions), and this
+# workflow runs on that relay's completion. `workflow_run` always runs the copy of this workflow
+# and script that is on main, so a PR cannot edit its own judge. PR objects are fetched for
+# diffing only — no PR code is checked out or executed. NOT a required check: making it one is a
+# separate decision for Josh.
 on:
-  pull_request_target:
-    types: [opened, synchronize, labeled, reopened, ready_for_review]
+  workflow_run:
+    workflows: ["Approved-head guard — relay"]
+    types: [completed]
 
 permissions: {}
 
 concurrency:
-  group: approved-head-guard-${{ github.event.pull_request.number }}
+  group: approved-head-guard-${{ github.event.workflow_run.head_branch }}
   cancel-in-progress: true
 
 jobs:
@@ -36,5 +41,4 @@ jobs:
       - name: Compare the PR's diff with its approval receipt
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: python3 bin/approved_head_guard.py check --pr "$PR_NUMBER" --apply --status
+        run: python3 bin/approved_head_guard.py check --from-workflow-run --apply --status
