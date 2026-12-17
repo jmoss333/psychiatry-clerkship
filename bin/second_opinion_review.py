@@ -15,8 +15,10 @@ file EXCEPT:
     reviewed through the Clinical Review Queue, not by this tool, and keeping it out means the
     request carries code and configuration, not teaching text;
   - binaries and media (no patch), lockfiles, and any file whose patch GitHub withholds;
-  - anything past MAX_PATCH_CHARS in total (the rest is listed by path only).
-Before sending, every line is scrubbed: secret-shaped strings (bin/check_secrets.py's rules)
+  - anything past MAX_PATCH_CHARS in total.
+A left-out file is sent as a count, never by name, and a rename counts as curriculum when
+either its old or its new path does.
+Before sending, every patch line, path, branch name and the title is scrubbed: secret-shaped strings (bin/check_secrets.py's rules)
 and PHI-shaped strings (email addresses, US phone numbers, SSNs, MRN-labelled numbers, dates of
 birth) are replaced with [redacted]. The repository holds no patient material (invariant 7);
 the scrub is a second line, not the first. The PR body and comments are NOT sent.
@@ -29,7 +31,12 @@ at MAX_COMMENT_CHARS.
 WHEN. On a PR being opened, reopened or marked ready, and when the `second-opinion` label is
 added (the re-run button; the label is removed again afterwards). Not on every push, to keep
 spend near the plan's $20-40 through Jan 8, 2027. Skipped: fork PRs (no secret reaches them),
-`attest/pending`, and any PR labelled `no-second-opinion`.
+`attest/pending`, and any PR labelled `no-second-opinion`. A run whose PR head moves while its
+files are read posts nothing, so a comment never credits a head it did not review.
+
+WHERE IT RUNS. The workflow is `pull_request_target`, so the workflow file and this script come
+from the base branch, never the PR: a PR cannot edit the code that holds the key. The PR is
+read only as data, through the API. Nothing here may check out or execute the PR's code.
 
 SPEND. The OpenAI project behind OPENAI_REVIEW_KEY carries the hard limit; that is the real cap.
 Here, input is bounded by MAX_PATCH_CHARS and output by MAX_OUTPUT_TOKENS, and the comment
@@ -130,8 +137,8 @@ def scrub(text: str) -> tuple[str, int]:
     return "\n".join(out_lines), count
 
 
-def excluded_reason(path: str, patch: str | None) -> str | None:
-    if CONTENT_RE.match(path):
+def excluded_reason(path: str, patch: str | None, previous: str | None = None) -> str | None:
+    if CONTENT_RE.match(path) or (previous and CONTENT_RE.match(previous)):
         return "curriculum content (Clinical Review Queue reviews it)"
     if LOCKFILE_RE.search(path):
         return "lockfile"
@@ -149,7 +156,7 @@ def build_input(pr: dict, files: list[dict]) -> tuple[str, dict]:
     for f in files:
         path = f.get("filename", "")
         patch = f.get("patch")
-        reason = excluded_reason(path, patch)
+        reason = excluded_reason(path, patch, f.get("previous_filename"))
         if reason:
             skipped.append((path, reason))
             continue
@@ -164,20 +171,24 @@ def build_input(pr: dict, files: list[dict]) -> tuple[str, dict]:
             clean = clean[:budget] + "\n[... patch cut: request size limit ...]"
         budget -= len(clean)
         sent.append(path)
-        parts.append(f"### {path} ({f.get('status', 'modified')})\n```diff\n{clean}\n```")
+        shown_path, n = scrub(path)
+        redactions += n
+        parts.append(f"### {shown_path} ({f.get('status', 'modified')})\n```diff\n{clean}\n```")
     title, n = scrub(pr.get("title", ""))
+    redactions += n
+    refs, n = scrub(f"Base branch: {pr.get('base', {}).get('ref', '?')}  "
+                    f"Head branch: {pr.get('head', {}).get('ref', '?')}")
     redactions += n
     header = [
         f"Pull request title: {title}",
-        f"Base branch: {pr.get('base', {}).get('ref', '?')}  Head branch: {pr.get('head', {}).get('ref', '?')}",
+        refs,
         f"Files changed: {len(files)}; patches included below: {len(sent)}.",
     ]
+    # Counts only: a left-out file's name is not sent either.
     if skipped:
-        header.append("Not included (by policy): " + ", ".join(p for p, _ in skipped[:40])
-                      + (" ..." if len(skipped) > 40 else ""))
+        header.append(f"Not included (by policy): {len(skipped)} file(s).")
     if truncated:
-        header.append("Not included (size limit): " + ", ".join(truncated[:40])
-                      + (" ..." if len(truncated) > 40 else ""))
+        header.append(f"Not included (size limit): {len(truncated)} file(s).")
     body = "\n".join(header) + "\n\n" + ("\n\n".join(parts) if parts else "(no reviewable patches)")
     summary = {"sent": sent, "skipped": skipped, "truncated": truncated, "redactions": redactions}
     return body, summary
@@ -314,8 +325,8 @@ class GitHub:
     def remove_label(self, number: int, label: str) -> None:
         try:
             self.call(f"/issues/{number}/labels/{label}", "DELETE")
-        except RuntimeError:
-            pass
+        except Exception as exc:  # advisory: a failed cleanup never fails the run
+            print(f"::warning::could not remove the {label} label: {type(exc).__name__}")
 
 
 def call_openai(key: str, model: str, user_input: str, api: str = "https://api.openai.com") -> tuple[str, dict]:
@@ -362,7 +373,12 @@ def run(dry_run: bool) -> int:
         if reason:
             print(f"::notice::second-opinion review skipped: {reason}")
             return 0
-        user_input, summary = build_input(pr, gh.files(n))
+        files = gh.files(n)
+        if gh.pr(n)["head"]["sha"] != pr["head"]["sha"]:
+            print("::notice::second-opinion review skipped: the PR head moved while its files "
+                  "were read; the next trigger reviews the new head")
+            return 0
+        user_input, summary = build_input(pr, files)
         if dry_run:
             print(user_input)
             print(json.dumps({k: v for k, v in summary.items()}, indent=2), file=sys.stderr)
@@ -375,7 +391,7 @@ def run(dry_run: bool) -> int:
     except Exception as exc:  # advisory: never fail the run
         print(f"::warning::second-opinion review did not complete: {type(exc).__name__}: {exc}")
     finally:
-        if action == "labeled" and event_label == RERUN_LABEL:
+        if action == "labeled" and event_label == RERUN_LABEL and not dry_run:
             gh.remove_label(n, RERUN_LABEL)
     return 0
 
@@ -408,6 +424,10 @@ def self_test() -> int:
     check("bin included", excluded_reason("bin/x.py", "@@") is None)
     check("workflow included", excluded_reason(".github/workflows/x.yml", "@@") is None)
     check("binary excluded", excluded_reason("12_Media/a.png", None) is not None)
+    check("rename out of curriculum excluded",
+          excluded_reason("bin/moved.md", "@@", "03_Core_Topics/x.md") is not None)
+    check("rename into curriculum excluded",
+          excluded_reason("03_Core_Topics/x.md", "@@", "bin/moved.md") is not None)
     check("lockfile excluded", excluded_reason("sp-proxy/package-lock.json", "@@") is not None)
 
     pr = {"title": "Fix it", "base": {"ref": "main", "repo": {"full_name": "o/r"}},
@@ -417,7 +437,8 @@ def self_test() -> int:
              {"filename": "03_Core_Topics/d.md", "patch": "@@\n+text", "status": "added"},
              {"filename": "bin/big.py", "patch": "+" + "z" * (MAX_FILE_PATCH_CHARS + 10)}]
     body, summary = build_input(pr, files)
-    check("content patch not sent", "+text" not in body and "03_Core_Topics/d.md" in body)
+    check("content patch not sent", "+text" not in body)
+    check("excluded name not sent", "03_Core_Topics/d.md" not in body and "by policy): 1 file" in body)
     check("code patch sent", "bin/a.py" in summary["sent"])
     check("big patch cut", "patch cut for length" in body)
     check("budget respected", len(body) < MAX_PATCH_CHARS + 5_000)

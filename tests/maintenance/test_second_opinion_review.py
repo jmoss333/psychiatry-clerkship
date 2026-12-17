@@ -5,7 +5,8 @@ the repo secret OPENAI_REVIEW_KEY. Three properties matter more than the review 
 green run would not show any of them breaking:
 
 - it never blocks a merge (job `continue-on-error`, the script exits 0 on runtime failure);
-- the key never reaches fork code (`pull_request`, never `pull_request_target`);
+- the key never reaches PR code: `pull_request_target` runs the base branch's workflow and
+  script, and nothing may check out or run the PR head;
 - curriculum content is never sent, and secret- and PHI-shaped strings are scrubbed first
   (the script's own --self-test, run here so the pre-push hook catches a regression).
 """
@@ -43,11 +44,22 @@ class AdvisoryNeverBlocks(unittest.TestCase):
 
 
 class KeyStaysAwayFromForks(unittest.TestCase):
-    def test_trigger_is_pull_request_not_target(self):
+    def test_trigger_runs_base_branch_code(self):
         triggers = _workflow()["on"]
-        self.assertIn("pull_request", triggers)
-        self.assertNotIn("pull_request_target", triggers)
+        self.assertIn("pull_request_target", triggers)
+        self.assertNotIn("pull_request", triggers)
         self.assertNotIn("push", triggers)
+        self.assertNotIn("synchronize", triggers["pull_request_target"]["types"])
+
+    def test_pr_head_is_never_checked_out_or_run(self):
+        text = WORKFLOW.read_text(encoding="utf-8")
+        for forbidden in ("pull_request.head.sha", "pull_request.head.ref", "head_ref",
+                          "refs/pull/", "merge_commit_sha"):
+            self.assertNotIn(forbidden, text)
+        for step in _workflow()["jobs"]["review"]["steps"]:
+            if str(step.get("uses", "")).startswith("actions/checkout@"):
+                self.assertNotIn("ref", step.get("with", {}))
+                self.assertNotIn("repository", step.get("with", {}))
 
     def test_least_privilege(self):
         self.assertEqual(_workflow()["permissions"],
