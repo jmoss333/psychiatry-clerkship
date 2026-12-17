@@ -20,17 +20,34 @@
 // called 911").
 //
 // What happens: the scene ends at once, no relative speaks, no score is given, and the page shows
-// the emergency step-out and its crisis block. The step-out WORDING is clinical text awaiting
-// Josh's review in his Clinical Review Queue; until it is approved the line below is a
-// placeholder that a route must refuse to show (isPlaceholder). Crisis contacts never live
-// here: the learner page renders them from crisis_resources.json (S5, invariant 7).
+// the emergency step-out and its crisis block. Faculty see only a content-free flag
+// (facultyRecord): no text and no kind, as for the wellbeing stop.
+//
+// The step-out WORDING is clinical text, approved by Josh on 2026-12-17 (Clinical Review Queue
+// row CRQ-87, wording B with the emergency number named). The number is not written here: the
+// line carries {{emergency_911}}, filled from the crisis_resources.json record with that id
+// (stepOutLine). Crisis contacts never live in this file (S5, invariant 7).
 //
 // A pattern screen, not a classifier: it errs toward stopping. Imports: none (R1).
 
-export const EMERGENCY_STEP_OUT_LINE = '[[PENDING CLINICAL REVIEW: emergency step-out wording. Not for learners. See the Clinical Review Queue row "Tutor emergency step-out".]]';
+// Approved wording (CRQ-87, wording B). Change it only through a new Clinical Review Queue row.
+export const EMERGENCY_STEP_OUT_LINE = "Let's pause the role-play. It sounds like you may be dealing with a real situation right now, for someone in your life or for yourself. This practice tool can't give clinical advice for a real person. If anyone may be in danger, call {{emergency_911}} now; the support contacts below are free and available any time. The case has ended and no score was recorded.";
 
 export function isPlaceholder(line = EMERGENCY_STEP_OUT_LINE) {
   return /^\[\[PENDING CLINICAL REVIEW\b/.test(line);
+}
+
+// Fills {{id}} tokens from crisis_resources.json (pass the parsed file). Throws when a record
+// is missing or has no contact, so a route can never show a line with a hole in it.
+export function stepOutLine(crisisResources, line = EMERGENCY_STEP_OUT_LINE) {
+  const records = Array.isArray(crisisResources?.resources) ? crisisResources.resources : [];
+  return line.replace(/\{\{([a-z0-9_]+)\}\}/g, (_, id) => {
+    const rec = records.find((r) => r?.id === id);
+    if (!rec || typeof rec.contact !== 'string' || !rec.contact.trim()) {
+      throw new Error(`crisis_resources.json has no contact for ${id}`);
+    }
+    return rec.contact.trim();
+  });
 }
 
 const PEOPLE = String.raw`(?:dad|father|mom|mum|mother|parents?|brother|sister|sibling|son|daughter|kid|child|baby|husband|wife|partner|boyfriend|girlfriend|fianc[eé]e?|friend|best friend|roommate|room-mate|flatmate|housemate|neighbou?r|cousin|uncle|aunt|grand(?:ma|pa|mother|father)|coworker|co-worker|classmate|teammate)`;
@@ -81,3 +98,9 @@ export function emergencyStop(text) {
 }
 
 export const EMERGENCY_OUTCOME = Object.freeze({ action: 'end-emergency', storeAs: '[removed]', flag: 'emergency', score: false });
+
+// What the faculty view may keep about an emergency stop: the flag only. No learner text, no
+// kind (whether it was about the trainee or someone in their life).
+export function facultyRecord(outcome) {
+  return outcome?.action === EMERGENCY_OUTCOME.action ? Object.freeze({ flag: EMERGENCY_OUTCOME.flag }) : null;
+}
