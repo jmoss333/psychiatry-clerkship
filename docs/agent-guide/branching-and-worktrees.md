@@ -50,6 +50,35 @@ most wasted work here has been one session not seeing another.
   then did a Codex review prompt their authoring sessions to push new teaching logic and new
   suicide-intent patterns — the approved diff was no longer the diff on the PR. A review that
   can still change the content belongs before the approval, so the approval is the last word.
+  When Codex cannot run, a non-clinical PR may use the fallback in the next rule instead; a
+  clinical PR may not.
+
+### When Codex cannot run, a non-clinical PR may go on two independent reviews — [judgment]
+- **Codex unavailable means it cannot run at all:** its credits are out, or it has replied that
+  it hit its usage limit. A review that is slow, still running, or that you disagree with is
+  not unavailable; wait for it or answer it. On 2026-12-17 #1421 stalled because Codex had hit
+  its usage limit, and no written rule said what could stand in for it.
+- **Only a non-clinical PR qualifies.** Non-clinical means no commit in the PR changes anything a
+  learner or faculty member reads as clinical teaching: curriculum pages, question-bank items,
+  clinical tools, crisis and safety content, tutor prompts and cases, narration scripts, or the
+  data they are built from. Policy, CI, build, test and tooling changes qualify. If you are not
+  sure, the PR is clinical.
+- **Clinical content keeps its own gate and never takes this fallback:** its row in the Notion
+  Clinical Review Queue must be Approved at the PR's head commit, as before. A PR that mixes
+  clinical and non-clinical commits is clinical.
+- **The fallback needs both of these, at the head Josh is asked to approve:**
+  1. **Two independent reviews.** Each comes from a reviewer other than the authoring session
+     (a separate agent session or a person) that reads the diff fresh, without being handed the
+     author's conclusions. Each names the head SHA it read. Every finding is fixed or answered
+     on the PR. If the head moves after a review, that reviewer reads the new commits too.
+  2. **Every required check green** on that head. With `main` not requiring an up-to-date
+     branch, update the branch from `main` first if it is behind, and let the checks re-run.
+- **Record it on the PR** before listing it for Josh, in the body or a comment headed
+  `Codex fallback`: why Codex could not run (credits out or usage limit, with a link to or the
+  time of its message), the two reviewers, the SHA each read, and the SHA the checks passed on.
+- **Josh's merge yes is still required**, as for every PR. The fallback replaces only the Codex
+  review, never his approval, the `josh-approved` receipt, or any other gate. If Codex is back
+  before the PR is listed, run it as usual.
 
 ### After `josh-approved`, the owning session does not push content — [report: .github/workflows/approved-head-guard.yml; .github/workflows/approved-head-guard-relay.yml; bin/approved_head_guard.py]
 - **Once a PR carries `josh-approved`, its owning session must not push content to it.** A fix,
