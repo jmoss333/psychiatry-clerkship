@@ -58,7 +58,7 @@ jobs:
           lfs: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          python-version: "3.12"
+          python-version: "3.11"
       - name: Unit tests (no network)
         run: python3 -m unittest tests.maintenance.test_library_batch_qa -v
       - name: Plan and cost estimate
@@ -86,7 +86,7 @@ jobs:
           lfs: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          python-version: "3.12"
+          python-version: "3.11"
       - name: Install the Anthropic SDK
         run: python3 -m pip install "anthropic==2.22.0"
       - name: Batch run under the spend ceiling
