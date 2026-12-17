@@ -208,7 +208,7 @@ function dockHarness(preview = false) {
     reads() { return reads; } };
 }
 
-const FIXED_DOCK = /^<nav class="fd-dock" aria-label="Learning actions"><button type="button" class="fd-dock__item" data-fd-tab="today">Today<\/button><button type="button" class="fd-dock__item" data-fd-tab="path">Path<\/button><button type="button" class="fd-dock__item" data-fd-tab="library">Library<\/button><button type="button" class="fd-dock__item" data-fd-tab="care" aria-label="Patient care resources">Care<\/button><button type="button" class="fd-dock__item" data-capture-open="" aria-haspopup="dialog" aria-expanded="false">＋ Ask<\/button><\/nav>$/;
+const FIXED_DOCK = /^<nav class="fd-dock" aria-label="Learning actions"><button type="button" class="fd-dock__item" data-fd-tab="library">Library<\/button><button type="button" class="fd-dock__item" data-fd-tab="today">This week<\/button><button type="button" class="fd-dock__item" data-fd-tab="path">Path<\/button><button type="button" class="fd-dock__item" data-fd-tab="care" aria-label="Patient care resources">Care<\/button><button type="button" class="fd-dock__item" data-capture-open="" aria-haspopup="dialog" aria-expanded="false">＋ Ask<\/button><\/nav>$/;
 
 test('same-route dock refresh preserves the focused destination without scrolling', () => {
   const h = dockHarness(), state = { screen: 'app', tab: 'today', openId: 'a.md' };

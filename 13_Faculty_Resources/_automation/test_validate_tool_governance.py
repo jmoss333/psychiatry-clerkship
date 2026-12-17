@@ -982,6 +982,28 @@ class PreparationInventoryTests(unittest.TestCase):
             ), self.assertRaises(governance.GovernanceError):
                 governance.expected_tool_count(ROOT, "ms3")
 
+    def test_three_chairs_counts_once_per_edition_alongside_other_tools(self):
+        chairs = {"slug": "three-chairs.html", "kind": "tool", "sites": ["ms3", "res"],
+                  "source": "08_Cases_and_Simulation/three-chairs.html"}
+        lab = {**chairs, "slug": "family-listening-lab.html",
+               "source": "08_Cases_and_Simulation/family-listening-lab.html"}
+        turn_map = {**chairs, "slug": "family-turn-map.html",
+                    "source": "08_Cases_and_Simulation/family-turn-map.html"}
+        for pages, ms3, resident in (([chairs], 28, 32), ([self.PREP, lab, chairs], 30, 33),
+                                     ([self.PREP, lab, turn_map, chairs], 31, 34)):
+            with self.subTest(pages=pages), patch.object(
+                governance, "load_shipped_pages", return_value={"pages": pages}
+            ):
+                self.assertEqual(governance.expected_tool_count(ROOT, "ms3"), ms3)
+                self.assertEqual(governance.expected_tool_count(ROOT, "resident"), resident)
+        for pages in ([chairs, chairs], [{**chairs, "source": "wrong.html"}],
+                      [{**chairs, "sites": ["res"]}], [{**chairs, "sites": ["ms3"]}],
+                      [{**chairs, "kind": "page"}]):
+            with self.subTest(pages=pages), patch.object(
+                governance, "load_shipped_pages", return_value={"pages": pages}
+            ), self.assertRaises(governance.GovernanceError):
+                governance.expected_tool_count(ROOT, "ms3")
+
     def test_unknown_site_and_unavailable_canonical_inventory_fail_closed(self):
         with self.assertRaises(governance.GovernanceError):
             governance.expected_tool_count(ROOT, "unknown")
@@ -994,11 +1016,13 @@ class PreparationInventoryTests(unittest.TestCase):
                 governance.expected_tool_count(ROOT, "ms3")
 
     def test_source_drop_cannot_change_independently_declared_preparation_count(self):
+        family_tools = {"family-listening-lab.html", "family-turn-map.html", "three-chairs.html"}
         entries = [entry for entry in governance._tool_entries(ROOT, "ms3")
-                   if entry[1] not in {"family-listening-lab.html", "family-turn-map.html"}]
+                   if entry[1] not in family_tools]
         ledger = synthetic_ledger_for_site_entries(ROOT)
         document = governance.load_shipped_pages(ROOT)
-        document = {**document, "pages": [p for p in document["pages"] if p["slug"] not in {self.PREP["slug"], "family-listening-lab.html", "family-turn-map.html"}] + [dict(self.PREP)]}
+        excluded = family_tools | {self.PREP["slug"]}
+        document = {**document, "pages": [p for p in document["pages"] if p["slug"] not in excluded] + [dict(self.PREP)]}
         with (patch.object(governance, "load_shipped_pages", return_value=document),
               patch.object(governance, "_tool_entries", return_value=entries[:-1]),
               patch.object(governance, "load_effective_ledger", return_value=(ledger, {"stale": {}}))):

@@ -460,6 +460,42 @@
       "pages": [
         "14_Tracks/Resident/systems_medlegal.md"
       ]
+    },
+    {
+      "id": "imani-dissociative-grounding",
+      "name": "Imani",
+      "pronouns": "they",
+      "role": "patient",
+      "pages": [
+        "03_Core_Topics/Dissociative/dissociative_disorders_inpatient_teaching.md"
+      ]
+    },
+    {
+      "id": "devon-family-pause",
+      "name": "Devon",
+      "pronouns": "they",
+      "role": "Kiran's partner",
+      "pages": [
+        "06_Family_and_Relational/family_therapy_modalities_inpatient.md"
+      ]
+    },
+    {
+      "id": "kiran-family-pause",
+      "name": "Kiran",
+      "pronouns": "they",
+      "role": "patient",
+      "pages": [
+        "06_Family_and_Relational/family_therapy_modalities_inpatient.md"
+      ]
+    },
+    {
+      "id": "auden-sexual-dysfunctions",
+      "name": "Auden",
+      "pronouns": "not stated",
+      "role": "patient",
+      "pages": [
+        "03_Core_Topics/Sexual_Gender/sexual_paraphilic_gender_inpatient_teaching.md"
+      ]
     }
   ],
   "ignore": []

@@ -1,0 +1,53 @@
+name: Sign-offs a merge sent back to draft
+
+# After every merge to main, list what that merge sent back to draft -- signed pages and tools
+# whose text it changed, attested questions it moved back to draft -- and what the last 14 days
+# of merges sent back that no sign-off has re-signed yet, each with its faculty console link.
+# The PR-side advisory (pr-signoff-impact.yml) says the same before a merge; this says it after,
+# where a sign-off merge that missed one item leaves a trace: #1404 sent qb_cog_004 back to
+# draft and #1405 re-signed everything else. Reads git objects only, writes its own job summary,
+# holds no write permission, and never blocks anything (bin/signoff_impact.py).
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: post-merge-signoff-drafts-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  sent-back:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.11"
+
+      - name: List what this merge and recent merges sent back to draft
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: |
+          {
+            echo "## This merge"
+            echo
+            if git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+              python3 bin/signoff_impact.py --base "$BEFORE_SHA" --head "$AFTER_SHA" --after-merge --format markdown
+            else
+              echo "No earlier main commit to compare with; the 14-day list below still applies."
+            fi
+            echo
+            echo "## Sent back in the last 14 days and still waiting"
+            echo
+            python3 bin/signoff_impact.py --since 14 --head "$AFTER_SHA" --format markdown
+          } >> "$GITHUB_STEP_SUMMARY"

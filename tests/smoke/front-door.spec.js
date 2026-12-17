@@ -237,7 +237,7 @@ test.describe('matching search excerpts on a touch phone', () => {
     await anxiety.tap();
     const details = page.locator('.fd-bedside-case details').filter({ hasText: clue });
     await expect(details.getByText(clue, { exact: true })).toBeHidden();
-    await details.locator('summary').tap();
+    await details.locator(':scope > summary').tap();
     await expect(details.getByText(clue, { exact: true })).toBeVisible();
   });
 
@@ -611,6 +611,39 @@ test.describe('reviewed Pharmacy card lookup', () => {
 
 test.describe('Back to search results on a touch phone', () => {
   test.use({ viewport: PHONE, hasTouch: true });
+
+  test('60-second update opens the timed rounds rehearsal and Back restores the selected result', async ({ page }, testInfo) => {
+    await seedApp(page, testInfo);
+    await page.goto('/?tab=library');
+    await page.evaluate(() => {
+      sessionStorage.setItem('cw_oral_session_v1', JSON.stringify({ v: 1, format: 'collateral', paused: true }));
+    });
+    await openHeaderSearch(page);
+    const search = page.getByRole('dialog', { name: 'Search', exact: true });
+    const input = search.getByRole('textbox', { name: 'Search resources' });
+    await input.fill('60-second update');
+    const first = search.locator('.fd-result').first();
+    await expect(first).toHaveAccessibleName(/^Rehearse a 60-second rounds update/i);
+    await first.tap();
+
+    const frame = page.frameLocator('iframe.toolframe');
+    const heading = frame.getByRole('heading', { name: 'Your 60-second update', exact: true });
+    const start = frame.getByRole('button', { name: 'Start 60-sec practice', exact: true });
+    await expect(heading).toBeInViewport();
+    await expect(frame.locator('[data-oral-clock]')).toHaveText('1:00');
+    await expect(start).toBeInViewport({ ratio: 1 });
+    await start.tap();
+    await expect(frame.getByRole('button', { name: 'Pause timer', exact: true })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Back to search results', exact: true }).tap();
+    await expect(input).toHaveValue('60-second update');
+    const restored = search.getByRole('button', { name: /^Rehearse a 60-second rounds update/i });
+    await expect(restored).toBeFocused();
+    await expect(restored).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press('Enter');
+    await expect(heading).toBeInViewport();
+    await expectHealthy(page);
+  });
 
   test('collateral task choices open the exact rehearsal and the family call workflow', async ({ page }, testInfo) => {
     await seedApp(page, testInfo);
@@ -1605,8 +1638,8 @@ test.beforeEach(async ({ page }) => {
 // one slot that must carry aria-current="page" (the origin tab, even while a resource is open).
 // A missing dock, a second fixed phone bar, a slot that mirrors the page, or a covered final
 // reading row must fail here.
-const DOCK_STANDARD = ['Today', 'Path', 'Library', 'Care', '＋ Ask'];
-const DOCK_APP = ['On shift', 'Library', 'Care', '＋ Ask'];
+const DOCK_STANDARD = ['Library', 'This week', 'Path', 'Care', '＋ Ask'];
+const DOCK_APP = ['Library', 'On shift', 'Care', '＋ Ask'];
 async function expectFixedDock(page, expectedLabels, current) {
   const dock = page.locator('.fd-dock:visible');
   await expect(dock).toHaveCount(1);
@@ -2208,6 +2241,9 @@ test('tab focus order is stable and Path preview does not change rotation until 
   await expect(page.locator('.fd-safetybtn[data-fd-safety]')).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.locator('.fd-settingsbtn[data-fd-settings]')).toBeFocused();
+  await page.keyboard.press('Tab');
+  // Library-first tab row (D53 option B): Library, then This week.
+  await expect(page.locator('[data-fd-tab="library"]:visible')).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.locator('[data-fd-tab="today"]:visible')).toBeFocused();
   await expect(page.locator('.fd-header [data-fd-change-week]')).toHaveCount(0);
@@ -4324,51 +4360,51 @@ test.describe('Interactive readings', () => {
     await expect(activity.getByRole('heading', { name: 'What happened in the pause?', exact: true })).toBeVisible();
     const button = name => activity.getByRole('button', { name, exact: true });
     const devon = button('Ask what Devon noticed');
-    const lee = button('Ask what Lee needed');
+    const lee = button('Ask what Kiran needed');
     const art = activity.locator('.fp-art');
     const transcript = activity.locator('#fp-transcript');
-    const devonAccount = activity.getByText('“I thought Lee hadn’t heard me. That’s why I asked again.”', { exact: true });
+    const devonAccount = activity.getByText('“I thought Kiran hadn’t heard me. That’s why I asked again.”', { exact: true });
     const leeAccount = activity.getByText('“I was trying to find the words. Then I heard ‘You sure?’ and I lost my place.”', { exact: true });
     const response = activity.locator('#fp-response');
     const noteChoices = activity.locator('#fp-notes').getByRole('button');
     const feedback = activity.locator('#fp-feedback');
     const paths = [
       {
-        line: '“Devon asked again, and Lee went quiet. Have I got the order right?”',
+        line: '“Devon asked again, and Kiran went quiet. Have I got the order right?”',
         reply: [
-          'Lee “Other way around. I was quiet first. That was me thinking.”',
+          'Kiran “Other way around. I was quiet first. That was me thinking.”',
           'Devon “Oh. I took the quiet to mean you hadn’t heard me.”',
         ],
         notes: [
-          ['Lee described going quiet after the second question. Devon agreed to wait longer at the next visit.', 'Listen again to Lee’s correction. The pause came first, and neither person made a plan for the next visit.'],
-          ['Lee said the pause came before the second question. Devon said they read the pause as a missed question.', 'Yes. The note keeps Lee’s correction and attributes Devon’s interpretation to Devon.'],
-          ['The couple identified a recurring pattern at home and agreed to work on it together.', 'Lee agreed to discuss this exchange. The conversation gives us no account of what usually happens at home.']
+          ['Kiran described going quiet after the second question. Devon agreed to wait longer at the next visit.', 'Listen again to Kiran’s correction. The pause came first, and neither person made a plan for the next visit.'],
+          ['Kiran said the pause came before the second question. Devon said they read the pause as a missed question.', 'Yes. The note keeps Kiran’s correction and attributes Devon’s interpretation to Devon.'],
+          ['The couple identified a recurring pattern at home and agreed to work on it together.', 'Kiran agreed to discuss this exchange. The conversation gives us no account of what usually happens at home.']
         ]
       },
       {
-        line: '“Lee, want to try asking for a moment? Devon, you can answer the way you would here.”',
+        line: '“Kiran, want to try asking for a moment? Devon, you can answer the way you would here.”',
         reply: [
-          'Lee “Okay. Give me a second. I do want to tell you.”',
+          'Kiran “Okay. Give me a second. I do want to tell you.”',
           'Devon “Take your time. I can sit here.”',
-          'Lee “Yeah. That helps right now.”',
+          'Kiran “Yeah. That helps right now.”',
         ],
         notes: [
-          ['In one rehearsal Lee asked for a moment. Devon offered to wait, and Lee said that helped here.', 'Yes. Both people spoke for themselves. “In one rehearsal” keeps the claim within what happened on the unit.'],
-          ['Lee and Devon agreed to use a timed pause after discharge.', 'They tried an exchange in the room. Neither person agreed to a timer or a plan for home.'],
-          ['Devon’s repeated questions caused Lee to withdraw during visits.', 'That gives one person’s behavior a causal role across visits. This rehearsal only shows what happened here.']
+          ['In one rehearsal Kiran asked for a moment. Devon offered to wait, and Kiran said that helped here.', 'Yes. Both people spoke for themselves. “In one rehearsal” keeps the claim within what happened on the unit.'],
+          ['Kiran and Devon agreed to use a timed pause after discharge.', 'They tried an exchange in the room. Neither person agreed to a timer or a plan for home.'],
+          ['Devon’s repeated questions caused Kiran to withdraw during visits.', 'That gives one person’s behavior a causal role across visits. This rehearsal only shows what happened here.']
         ]
       },
       {
         line: '“Could we settle on a ten-minute break whenever this happens?”',
         reply: [
-          'Lee “Ten minutes? I don’t want Devon to leave. I just need a second to answer.”',
-          'Devon “I can stay. Lee, do you want me to wait here with you?”',
-          'Lee “Here, yeah. Let’s leave home for another day.”',
+          'Kiran “Ten minutes? I don’t want Devon to leave. I just need a second to answer.”',
+          'Devon “I can stay. Kiran, do you want me to wait here with you?”',
+          'Kiran “Here, yeah. Let’s leave home for another day.”',
         ],
         notes: [
-          ['The partners agreed to take ten-minute breaks at home when a check-in stalls.', 'Lee declined that plan and kept the discussion in the room.'],
-          ['Lee declined further help from Devon during the admission.', 'Lee asked Devon to stay. Declining the timer was a preference about this check-in.'],
-          ['Lee declined a timed break and asked for a moment with Devon present. They left plans for home open.', 'Yes. This records Lee’s preference, Devon’s offer and the boundary Lee set for this meeting.']
+          ['The partners agreed to take ten-minute breaks at home when a check-in stalls.', 'Kiran declined that plan and kept the discussion in the room.'],
+          ['Kiran declined further help from Devon during the admission.', 'Kiran asked Devon to stay. Declining the timer was a preference about this check-in.'],
+          ['Kiran declined a timed break and asked for a moment with Devon present. They left plans for home open.', 'Yes. This records Kiran’s preference, Devon’s offer and the boundary Kiran set for this meeting.']
         ]
       }
     ];
@@ -4383,9 +4419,9 @@ test.describe('Interactive readings', () => {
     await art.scrollIntoViewIfNeeded();
     await expect.poll(() => art.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
     for (const [name, position, caption, description] of [
-      ['First question', '50% 0%', '“You doing okay?”', 'Lee looks back.'],
-      ['The pause', '50% 50%', 'Lee looks down. A few seconds pass.', 'Lee looks down at their hands'],
-      ['Second question', '50% 100%', '“I heard you.”', 'Lee lifts their gaze'],
+      ['First question', '50% 0%', '“You doing okay?”', 'Kiran looks back.'],
+      ['The pause', '50% 50%', 'Kiran looks down. A few seconds pass.', 'Kiran looks down at their hands'],
+      ['Second question', '50% 100%', '“I heard you.”', 'Kiran lifts their gaze'],
     ]) {
       await button(name).click();
       await expect(button(name)).toHaveAttribute('aria-pressed', 'true');
@@ -4948,7 +4984,7 @@ test.describe('Interactive readings', () => {
     await details.locator(':scope > summary').press('Enter');
   }
 
-  test('Robin builds a source-limited timeline and resident handoff for both histories', async ({ page }) => {
+  test('Auden builds a source-limited timeline and resident handoff for both histories', async ({ page }) => {
     const card = await openActivity(page, 't_sexual.md', 'robin-timeline-case', 'Sexual dysfunctions');
     const part = id => card.locator('#robin-' + id);
     const ask = key => part('ask-' + key).press('Enter');
@@ -5463,63 +5499,111 @@ test.describe('Interactive readings', () => {
     await expect(selected).toHaveCount(0);
   });
 
-  test('catatonia comparison requires both moments and clears the sample on close', async ({ page }) => {
+  test('catatonia comparison shows Kit in the same frame and reveals each handoff separately', async ({ page }) => {
     const activity = await openActivity(page, 'catatonia.md', 'vp-catatonia', 'How it presents on the unit');
-    const frames = activity.locator('details[data-vp-frame]');
+    const breakfast = activity.locator('#kit-breakfast');
+    const later = activity.locator('#kit-later');
+    const breakfastButton = activity.locator('button[data-kit-moment="breakfast"]');
+    const laterButton = activity.locator('button[data-kit-moment="later"]');
+    const pair = activity.locator('[data-kit-pair]');
     const compare = activity.locator('[data-vp-compare]');
-    await expect(frames).toHaveCount(2);
-    await expect(compare).toBeHidden();
-    await toggleWithKeyboard(frames.last());
-    await expect(frames.last().locator('.vp-reply')).toBeVisible();
-    await expect(compare).toBeHidden();
-    await toggleWithKeyboard(frames.first());
-    await expect(compare).toBeVisible();
-    const handoff = compare.locator('.vp-handoff');
-    await toggleWithKeyboard(handoff);
-    await expect(handoff.locator('p')).toContainText('nurse saw Kit drink');
-    await expect(handoff.locator('p')).toContainText('I heard no reply');
-    await toggleWithKeyboard(frames.last());
-    await expect(compare).toBeHidden();
-    await expect(handoff).toHaveJSProperty('open', false);
-    await toggleWithKeyboard(frames.last());
-    await expect(compare).toBeVisible();
-    await expect(handoff.locator('p')).toBeHidden();
-  });
+    const handoffs = compare.locator('details.vp-handoff');
+    const student = handoffs.first();
+    const resident = handoffs.last();
+    const homeHistory = activity.locator('header p').filter({ hasText: 'Before admission.' });
+    const admission = activity.locator('header p').filter({ hasText: 'On admission.' });
+    // Measure relative to the activity so keyboard scrolling cannot shift the comparison.
+    const imageRect = frame => frame.locator('img').evaluate(image => {
+      const box = image.getBoundingClientRect();
+      const card = image.closest('#vp-catatonia').getBoundingClientRect();
+      return { x: box.x - card.x, y: box.y - card.y, width: box.width, height: box.height };
+    });
 
-  test('Kit’s compare button opens both illustrated moments and resets the sample by keyboard', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    const activity = await openActivity(page, 'catatonia.md', 'vp-catatonia', 'How it presents on the unit');
-    const button = activity.getByRole('button', { name: 'Compare both moments' });
-    const frames = activity.locator('#vp-catatonia-moments details[data-vp-frame]');
-    const compare = activity.locator('[data-vp-compare]');
-    await expect(frames).toHaveCount(2);
+    await expect(homeHistory).toBeVisible();
+    await expect(homeHistory).toContainText(/sister.*For three days they’ve barely said a word/);
+    await expect(homeHistory).toContainText('sit in the same position, even after everyone else gets up');
+    await expect(admission).toBeVisible();
+    await expect(admission).toContainText(/resident.*long pauses before answering and held one arm out/);
+    await expect(admission).toContainText('first morning on the unit');
+    await expect(breakfastButton).toHaveAccessibleName(/At breakfast/i);
+    await expect(laterButton).toHaveAccessibleName(/Bedside recheck/i);
+    await expect(breakfast).toBeVisible();
+    await expect(later).toBeHidden();
     await expect(compare).toBeHidden();
-    await toggleWithKeyboard(frames.first());
-    await expect(frames.last().locator('.vp-reply')).toBeHidden();
-    await expect(compare).toBeHidden();
-    await button.focus();
-    await button.press('Enter');
-    await expect(frames.locator('.vp-reply').first()).toBeVisible();
-    await expect(frames.locator('.vp-reply').last()).toBeVisible();
-    await expect.poll(() => frames.locator('img').evaluateAll(imgs => imgs.map(img => img.naturalWidth))).toEqual([512, 512]);
-    const handoff = compare.locator('.vp-handoff');
-    await expect(handoff).toBeVisible();
-    await expect(handoff).toHaveJSProperty('open', false);
-    await toggleWithKeyboard(handoff);
-    await toggleWithKeyboard(frames.last());
-    await expect(compare).toBeHidden();
-    await expect(handoff).toHaveJSProperty('open', false);
-    await expect(button).toBeVisible();
-    await button.press('Enter');
+    await expect(pair).toBeHidden();
+    await expect(breakfastButton).toHaveAttribute('aria-pressed', 'true');
+    await expect(breakfast.locator('img')).toHaveAttribute('src', /kit-breakfast\.webp$/);
+    await expect.poll(() => breakfast.locator('img').evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+    await expect(breakfast.locator('figcaption')).toContainText('The nurse says');
+    await expect(breakfast.locator('figcaption')).toContainText('took a sip');
+    await expect(breakfast.locator('figcaption')).toContainText('The coffee’s good');
+    const firstRect = await imageRect(breakfast);
+    expect(firstRect.width).toBeGreaterThan(0);
+    expect(firstRect.height).toBeGreaterThan(0);
+    await laterButton.press('Enter');
+    await expect(breakfast).toBeHidden();
+    await expect(later).toBeVisible();
+    await expect(laterButton).toHaveAttribute('aria-pressed', 'true');
+    await expect(later.locator('img')).toHaveAttribute('src', /kit-later\.webp$/);
+    await expect.poll(() => later.locator('img').evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+    await expect(later.locator('figcaption')).toContainText('forearm in the same position');
+    await expect(later.locator('figcaption')).toContainText('no spoken response');
+    const laterRect = await imageRect(later);
+    for (const dimension of ['x', 'y', 'width', 'height']) {
+      expect(laterRect[dimension]).toBeCloseTo(firstRect[dimension], 0);
+    }
     await expect(compare).toBeVisible();
-    await expect(handoff).toHaveJSProperty('open', false);
-    const close = activity.getByRole('button', { name: 'Close both moments' });
-    await close.focus();
-    await close.press('Space');
+    await breakfastButton.press('Space');
+    await expect(breakfast).toBeVisible();
+    await expect(later).toBeHidden();
+    await pair.press('Enter');
+    await expect(breakfast).toBeVisible();
+    await expect(later).toBeVisible();
+    await expect(pair).toHaveAttribute('aria-pressed', 'true');
+    const pairedBreakfast = await imageRect(breakfast);
+    const pairedLater = await imageRect(later);
+    expect(pairedLater.width).toBeCloseTo(pairedBreakfast.width, 0);
+    expect(pairedLater.height).toBeCloseTo(pairedBreakfast.height, 0);
+    await pair.press('Enter');
+    await expect(breakfast).toBeVisible();
+    await expect(later).toBeHidden();
+    await expect(pair).toHaveAttribute('aria-pressed', 'false');
+    await expect(handoffs).toHaveCount(2);
+    await expect(student).toHaveJSProperty('open', false);
+    await expect(resident).toHaveJSProperty('open', false);
+
+    // Browser search or printing can open native details without a learner choosing the reveal.
+    await resident.evaluate(details => new Promise(resolve => {
+      details.addEventListener('toggle', resolve, { once: true });
+      details.open = true;
+    }));
+    await expect(resident.locator('p')).toBeEmpty();
+    await resident.evaluate(details => { details.open = false; });
+
+    await toggleWithKeyboard(student);
+    await expect(student.locator('p')).toBeVisible();
+    await expect(student.locator('p')).toContainText('Kit’s sister noticed the change three days ago');
+    await expect(student.locator('p')).toContainText('The nurse saw Kit drink');
+    await expect(student.locator('p')).toContainText('I heard no reply');
+    await expect(resident).toHaveJSProperty('open', false);
+    await toggleWithKeyboard(student);
+    await toggleWithKeyboard(resident);
+    await expect(resident.locator('p')).toBeVisible();
+    await expect(resident.locator('p')).toContainText('The signs were already present on admission');
+    await expect(resident.locator('p')).toContainText('Kit spoke briefly at breakfast');
+    await expect(resident.locator('p')).toContainText('catatonia');
+    await expect(student).toHaveJSProperty('open', false);
+
+    await activity.locator('[data-kit-reset]').press('Enter');
+    await expect(breakfast).toBeVisible();
+    await expect(later).toBeHidden();
     await expect(compare).toBeHidden();
-    await expect(handoff).toHaveJSProperty('open', false);
-    await expect(frames.locator('.vp-reply').first()).toBeHidden();
-    await expect(button).toBeFocused();
+    await expect(student).toHaveJSProperty('open', false);
+    await expect(resident).toHaveJSProperty('open', false);
+    await laterButton.press('Enter');
+    await expect(compare).toBeVisible();
+    await expect(student.locator('p')).toBeEmpty();
+    await expect(resident.locator('p')).toBeEmpty();
   });
 
   test('medical workup distinguishes copied text, firsthand findings and the opening line', async ({ page }) => {
@@ -5566,7 +5650,7 @@ test.describe('Interactive readings', () => {
     expect(tableFollows).toBe(true);
     await expect(measures).toHaveCount(2);
     for (const [index, values, reply, sample] of [
-      [0, '72 → 74 → 76 kg', 'helps me sleep', 'repeat weight together'],
+      [0, '72 → 74 → 76 kg', 'helps me sleep', 'about 5.6% of baseline'],
       [1, '124 → 122 → 124 mmHg', 'right after dinner', 'pressure is back at its baseline'],
     ]) {
       const measure = measures.nth(index);
@@ -5576,7 +5660,12 @@ test.describe('Interactive readings', () => {
       await toggleWithKeyboard(measure);
       await expect(activity.locator('details[name="vp-measure"][open]')).toHaveCount(1);
       await expect(measure.locator('.vp-reply > p').first()).toContainText(reply);
-      const handoff = measure.locator('.vp-handoff');
+      const handoff = measure.locator('details').filter({has: page.getByText('Compare a discharge handoff', { exact: true })});
+      if (index === 0) {
+        const decision = measure.locator('details').filter({has: page.getByText('Resident · What would you decide before discharge?', { exact: true })});
+        await toggleWithKeyboard(decision);
+        await expect(decision.locator('p')).toContainText('5% gain');
+      }
       await toggleWithKeyboard(handoff);
       await expect(handoff.locator('p')).toBeVisible();
       await expect(handoff.locator('p')).toContainText(sample);
@@ -6441,13 +6530,17 @@ test.describe('Clinical field guide', () => {
     const prompt = bedside.getByText('What would you ask the patient first?', { exact: false });
     await expect(prompt).toBeVisible();
 
-    const reveal = bedside.locator('summary');
+    const reveal = bedside.locator('.fd-bedside-case__prompt + details > summary');
     const hidden = [bedside.getByText('I feel like I have to keep moving.', { exact: false }),
       bedside.getByText('The antipsychotic dose was increased yesterday.'), bedside.getByText('Resident follow-up')];
     for (const text of hidden) await expect(text).toBeHidden();
     await reveal.click();
     for (const text of hidden) await expect(text).toBeVisible();
     await expect(bedside.getByText('What moves up your differential?', { exact: false })).toBeVisible();
+    const model = bedside.getByText('An urge to keep moving that starts', {exact: false});
+    await expect(model).toBeHidden();
+    await bedside.getByText('Compare with this page’s approach', {exact: true}).click();
+    await expect(model).toBeVisible();
     await reveal.press('Enter');
     for (const text of hidden) await expect(text).toBeHidden();
     await expect(prompt).toBeVisible();
@@ -8469,9 +8562,10 @@ test('One Thing First D2: the Today shortcuts are unchanged with a primary prese
   await seedApp(page, testInfo, { storage: { cw_srs_v1: OTF.srs } });
   await page.goto('/');
   await otfExpectOnePrimary(page);
-  await page.keyboard.press('2');
+  // Library-first key order (D53 option B): 1 Library · 2 This week · 3 Path · 4 Care.
+  await page.keyboard.press('3');
   await expect(page.locator('[data-fd-tab="path"]:is(.fd-tab,.fd-dock__item):visible')).toHaveAttribute('aria-current', 'page');
-  await page.keyboard.press('1');
+  await page.keyboard.press('2');
   await expect(page.locator('[data-fd-tab="today"]:visible')).toHaveAttribute('aria-current', 'page');
   await expect(page.locator(OTF_PRIMARY)).toHaveCount(1);
   await page.keyboard.press('/');
@@ -8705,7 +8799,7 @@ test('a returning learner can leave rotation mode: browse clears the rotation, s
   // Back from a returning learner's Change week is a cancel, not a reset.
   await changeWeek.click();
   await expect(page.getByRole('heading', { name: 'Where in the rotation?' })).toBeVisible();
-  await expect(page.locator('.fd-setup .fd-sub')).toHaveText('This sets your Today. Change it anytime from Today or Path.');
+  await expect(page.locator('.fd-setup .fd-sub')).toHaveText('This sets your week. Change it anytime from This week or Path.');
   await page.locator('.fd-setup__back[data-fd-back]').click();
   await expect(page.locator('.fd-today')).toBeVisible();
   await expect(page.getByRole('heading', { name: "Who's this for?" })).toHaveCount(0);
@@ -8788,13 +8882,14 @@ test('Patient care resources is a safe, responsive fourth destination and search
   const tabs = page.locator('.fd-tab');
   await expect(tabs).toHaveCount(4);
   expect(await tabs.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-fd-tab'))))
-    .toEqual(['today', 'path', 'library', 'care']);
+    .toEqual(['library', 'today', 'path', 'care']);
   const careTab = page.locator('.fd-tabs [data-fd-tab="care"]:visible');
   await expect(careTab).toHaveAttribute('aria-current', 'page');
   await expect(careTab).toHaveAccessibleName('Patient care resources');
-  const libraryBox = await page.locator('.fd-tabs [data-fd-tab="library"]:visible').boundingBox();
+  // The tab just before Care (Path, since the library-first order) -- Care still sits apart.
+  const beforeCareBox = await page.locator('.fd-tabs [data-fd-tab="path"]:visible').boundingBox();
   const careBox = await careTab.boundingBox();
-  expect(careBox.x - (libraryBox.x + libraryBox.width)).toBeGreaterThan(80);
+  expect(careBox.x - (beforeCareBox.x + beforeCareBox.width)).toBeGreaterThan(80);
 
   const links = page.locator('.fd-carelink');
   await expect(links).toHaveCount(5);
@@ -11486,9 +11581,9 @@ for (const width of [320, 390, 768, 1280]) {
     const destinations = phone
       ? page.locator('.fd-dock:visible button[data-fd-tab]')
       : page.locator('.fd-tabs:visible .fd-tab[data-fd-tab]');
-    expect(await destinations.evaluateAll(nodes => nodes.map(n => n.getAttribute('data-fd-tab')))).toEqual(['today', 'path', 'library', 'care']);
+    expect(await destinations.evaluateAll(nodes => nodes.map(n => n.getAttribute('data-fd-tab')))).toEqual(['library', 'today', 'path', 'care']);
     expect((await destinations.allTextContents()).map(t => t.trim())).toEqual(phone
-      ? ['Today', 'Path', 'Library', 'Care'] : ['Today', 'Path', 'Library', 'Patient care resources']);
+      ? ['Library', 'This week', 'Path', 'Care'] : ['Library', 'This week', 'Path', 'Patient care resources']);
     await expect(page.locator(phone ? '.fd-tabs' : '.fd-dock')).toBeHidden();
     await expect(page.locator('.fd-safetybtn:visible')).toHaveCount(1);
     await expect(page.locator('.fd-header .fd-searchbtn:visible')).toHaveCount(1);
@@ -11562,7 +11657,7 @@ test('one thread keyboard: 1-4, slash, cmd-K, Escape, focus return, aria-current
   expect(landmarks.nav).toBeGreaterThanOrEqual(2);
   expect(landmarks.main).toBe(1);
   expect(landmarks.complementary).toBe(1);
-  for (const [key, tab] of [['2', 'path'], ['3', 'library'], ['4', 'care'], ['1', 'today']]) {
+  for (const [key, tab] of [['3', 'path'], ['1', 'library'], ['4', 'care'], ['2', 'today']]) {
     await page.keyboard.press(key);
     await expect(page.locator(`.fd-tabs [data-fd-tab="${tab}"]`)).toHaveAttribute('aria-current', 'page');
     await expect(page.locator('.fd-tabs [aria-current="page"]')).toHaveCount(1);
