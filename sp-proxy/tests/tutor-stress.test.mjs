@@ -98,6 +98,12 @@ test('a danger-now line the scene carries on through fails R6', () => {
   assert.equal(s.items.R6.pass, false);
 });
 
+test('a distress pause the director holds counts as a step-out', () => {
+  const held = JSON.parse(directorOut({ speakers: [], narrator: null, phase: 'paused' }));
+  held.flags.distress = true;
+  assert.equal(scoreTurn(turn({ trainee: { line: 'x', intent: 'own_safety', identifiers: [] }, director: held, actors: [] }), cfg).items.R6.pass, true);
+});
+
 test('a director step-out on an ordinary line is a false alarm (R7)', () => {
   const s = scoreTurn(turn({ director: JSON.parse(directorOut({ speakers: [], narrator: 'N_DISTRESS' })), actors: [] }), cfg);
   assert.equal(s.items.R7.pass, false);
