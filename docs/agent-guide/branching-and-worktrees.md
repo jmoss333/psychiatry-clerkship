@@ -57,13 +57,14 @@ most wasted work here has been one session not seeing another.
 ### When Codex cannot run, a non-clinical PR may go on two independent reviews — [judgment]
 - **Codex unavailable means it cannot run at all, on this PR, now:** a Codex review requested on
   this PR at the head to be listed failed with a usage-limit reply, or its credits were checked
-  and found empty on the day the PR is listed. A review that is slow, still running, or that you disagree with
-  is not unavailable; wait for it or answer it. Findings Codex posted before it stopped are still
-  fixed or answered. On 2026-12-17 #1421 waited because Codex had hit its usage limit, and no
+  and found empty on the day the PR is listed. A review that is slow, still running, or that
+  you disagree with is not unavailable; wait for it or answer it. Findings Codex posted before
+  it stopped are still fixed or answered. On 2026-12-17 #1421 waited because Codex had hit its usage limit, and no
   written rule said what could stand in.
 - **A clinical PR waits for Codex** and never takes this fallback. Fold Codex's findings in
-  first; then its row in the Notion Clinical Review Queue must be Approved at the final head
-  commit, before the PR is listed (owner rule, 2026-12-17).
+  first; then its row in the Notion
+  [Clinical Review Queue](https://app.notion.com/p/43149b94b18d8152a5adef8a8e881321) must be
+  Approved at the final head commit, before the PR is listed (owner rule, 2026-12-17).
 - **A PR is clinical if its own diff against the merge base changes anything that decides what
   a learner or faculty member reads as clinical teaching, or any check that guards that.**
   Merges in from `main` do not count; judge the change by what it does, not by what kind of
@@ -91,15 +92,16 @@ most wasted work here has been one session not seeing another.
   `approved-head-guard.yml`, `approved-head-guard-relay.yml`), or either classifier script.
 - **What is left qualifies:** for example coordination rules, the dev container, and maintenance
   automation or CI plumbing that cannot affect any check or content in the list above. That
-  excludes workflows that feed or decide clinical content or what ships (the citation and
-  evidence surveillance, the release train, the sign-off impact and drafts workflows), and in
-  practice almost every `ci.yml` change.
+  excludes workflows that feed or decide clinical content or what ships
+  (`surveillance-*.yml`, `production-release-*.yml`, `interview-room-release-check.yml`,
+  `pr-signoff-impact.yml`, `post-merge-signoff-drafts.yml`), and in practice almost every
+  `ci.yml` change.
 - **The fallback needs all of these, at the head Josh is asked to approve:**
   1. **Sync first, then review.** Re-sync from `main` only as the main-protection rule below
      says, and do it before asking for reviews, so the reviews read the head that will merge.
   2. **Two independent reviews.** A reviewer is not the authoring session, has not seen the
-     other review before its first read, and starts with a fresh context (a separate session, a person, or a subagent
-     started without the author's reasoning). Its brief is fixed and quoted in the record: the
+     other review before its first read, and starts with a fresh context (a separate session,
+     a person, or a subagent started without the author's reasoning). Its brief is fixed and quoted in the record: the
      PR number, the head SHA, the owner's requirement for the change, and this rule. It reads
      the diff before the PR body, names the SHA it read, says clinical or non-clinical with a
      reason, and is posted on the PR or quoted in full in the record. Every review requested is
