@@ -347,17 +347,16 @@ def run(dry_run: bool) -> int:
     if not (repo and gh_token and number.isdigit()):
         print("::warning::second-opinion review: missing repository, token or PR number; skipped")
         return 0
-    if not model:
-        print("::warning::second-opinion review: no model configured; skipped")
-        return 0
-    if not key and not dry_run:
-        print("::notice::second-opinion review: OPENAI_REVIEW_KEY is not set; skipped. "
-              "See docs/agent-guide/automation-and-audit-tools.md for setup.")
-        return 0
-
     gh = GitHub(repo, gh_token)
     n = int(number)
     try:
+        if not model:
+            print("::warning::second-opinion review: no model configured; skipped")
+            return 0
+        if not key and not dry_run:
+            print("::notice::second-opinion review: OPENAI_REVIEW_KEY is not set; skipped. "
+                  "See docs/agent-guide/automation-and-audit-tools.md for setup.")
+            return 0
         pr = gh.pr(n)
         reason = should_skip(pr, action, event_label)
         if reason:
