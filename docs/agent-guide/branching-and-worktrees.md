@@ -51,14 +51,16 @@ most wasted work here has been one session not seeing another.
   review prompt their authoring sessions to push new teaching logic and new suicide-intent
   patterns — the approved diff was no longer the diff on the PR. A review that can still change
   the content belongs before the approval, so the approval is the last word.
-- **No Codex review never blocks a merge.** When Codex cannot run (credits out, usage limit) or
-  has not answered, list the PR without it and say so in the listing message, with the reason.
-  Findings Codex did post before listing are fixed or answered first. A Codex review that comes
-  back after `josh-approved` is handled by the next rule: a follow-up PR, never a push to the
-  approved head. On 2026-12-17 #1400 and #1421 waited only because Codex was out of credits.
-- **Nothing else changes.** Josh's merge yes, the `josh-approved` receipt and its guard, every
-  required check, and the Clinical Review Queue rule below still apply to every PR, with or
-  without a Codex review.
+- **A missing Codex review never blocks a merge.** When Codex cannot run (credits out, usage
+  limit) or has not answered, list the PR without it and say so in the listing message, with the
+  reason. Findings Codex did post before listing are fixed or answered first; findings that
+  arrive after listing but before `josh-approved` are fixed and the PR is listed again. A Codex
+  review that comes back after `josh-approved` is handled by the `josh-approved` rule below: a
+  follow-up PR, never a push to the approved head. On 2026-12-17 #1421 waited because Codex had
+  hit its usage limit, and #1400 was also held for it.
+- **Nothing else changes.** Josh's merge yes, the `josh-approved` receipt and its guard, and
+  every required check still apply to every PR, and the Clinical Review Queue rule below to
+  every clinical PR, with or without a Codex review.
 
 ### A clinical PR needs its Clinical Review Queue row Approved at the final head — [judgment]
 - **A clinical PR is listed for Josh only once its row in the Notion
