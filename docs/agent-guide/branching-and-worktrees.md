@@ -57,7 +57,7 @@ most wasted work here has been one session not seeing another.
 ### When Codex cannot run, a non-clinical PR may go on two independent reviews — [judgment]
 - **Codex unavailable means it cannot run at all, on this PR, now:** a Codex review requested on
   this PR at the head to be listed failed with a usage-limit reply, or its credits were checked
-  and found empty that same day. A review that is slow, still running, or that you disagree with
+  and found empty on the day the PR is listed. A review that is slow, still running, or that you disagree with
   is not unavailable; wait for it or answer it. Findings Codex posted before it stopped are still
   fixed or answered. On 2026-12-17 #1421 waited because Codex had hit its usage limit, and no
   written rule said what could stand in.
@@ -72,7 +72,8 @@ most wasted work here has been one session not seeing another.
     classifies as content, including gate data (baselines, caches, allowlists);
   - any path whose row in CLAUDE.md's "Before you touch these paths" table routes to
     content-and-pages, safety-content, tools-and-frontdoor, question-bank, interview-room or
-    attestation-hashes, and `site_build/` (what ships, the manifest and nav);
+    attestation-hashes, and `13_Faculty_Resources/_automation/site_build/` (what ships, the
+    manifest and nav);
   - attestation and governance code and ledgers (`reviewed.json`, `topic_meta.json`,
     `attestation_hash.py`, `surface_governance.py`, `faculty-console/`);
   - any gate, hook or test, and its data, that guards clinical, crisis, instrument, citation or
@@ -88,13 +89,16 @@ most wasted work here has been one session not seeing another.
 - **Not eligible either:** a PR that changes this rule, the Codex rule above, the
   `josh-approved` rule below or its guard (`bin/approved_head_guard.py`,
   `approved-head-guard.yml`, `approved-head-guard-relay.yml`), or either classifier script.
-- **What is left qualifies:** for example coordination rules, maintenance automation, the dev
-  container, and CI plumbing that cannot affect any check in the list above.
+- **What is left qualifies:** for example coordination rules, the dev container, and maintenance
+  automation or CI plumbing that cannot affect any check or content in the list above. That
+  excludes workflows that feed or decide clinical content or what ships (the citation and
+  evidence surveillance, the release train, the sign-off impact and drafts workflows), and in
+  practice almost every `ci.yml` change.
 - **The fallback needs all of these, at the head Josh is asked to approve:**
   1. **Sync first, then review.** Re-sync from `main` only as the main-protection rule below
      says, and do it before asking for reviews, so the reviews read the head that will merge.
   2. **Two independent reviews.** A reviewer is not the authoring session, has not seen the
-     other review, and starts with a fresh context (a separate session, a person, or a subagent
+     other review before its first read, and starts with a fresh context (a separate session, a person, or a subagent
      started without the author's reasoning). Its brief is fixed and quoted in the record: the
      PR number, the head SHA, the owner's requirement for the change, and this rule. It reads
      the diff before the PR body, names the SHA it read, says clinical or non-clinical with a
