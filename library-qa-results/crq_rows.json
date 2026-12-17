@@ -1,0 +1,3180 @@
+[
+ {
+  "kind": "page-findings",
+  "priority": "high",
+  "slug": "therapy_on_the_unit.md",
+  "source": "02_Clinical_Skills/Psychotherapy/therapy_on_the_unit_inpatient_teaching.md",
+  "title": "Library QA: Therapy on the Unit (11 to check)",
+  "items": [
+   {
+    "slug": "therapy_on_the_unit.md",
+    "source": "02_Clinical_Skills/Psychotherapy/therapy_on_the_unit_inpatient_teaching.md",
+    "title": "Therapy on the Unit",
+    "severity": "high",
+    "type": "unsupported_claim",
+    "quote": "MI's strongest effects are in exactly this population — ambivalent, not treatment-seeking [18 ✓, 19 ✓].",
+    "detail": "Neither stored span licenses this. Schwenker 2023 says MI may reduce use only versus no intervention and 'may make little to no difference' versus treatment as usual, with moderate-to-no confidence. Bastos Maia 2025 reports most outcomes non-significant and does not compare treatment-seeking with non-treatment-seeking patients. The sentence also contradicts §3's own 'MI's outcome evidence in substance use is modest and honest calibration matters [18 ✓]'.",
+    "suggested_fix": "Replace with the page's §3 framing: modest outcome evidence; the readiness ruler is used for engagement and eliciting change talk, not because effects are strongest in this group."
+   },
+   {
+    "slug": "therapy_on_the_unit.md",
+    "source": "02_Clinical_Skills/Psychotherapy/therapy_on_the_unit_inpatient_teaching.md",
+    "title": "Therapy on the Unit",
+    "severity": "high",
+    "type": "unsupported_claim",
+    "quote": "alliance quality tracks outcomes across settings [13 ✓]",
+    "detail": "The Tetzlaff 2025 span is about factors associated with alliance quality in severe mental illness. Symptom severity influenced clinician-rated but not client-rated alliance, and secure attachment favored it. It says nothing about alliance predicting outcomes. Nor does it support the adjacent claim that the 'human' relationship is what patients consistently say they value. This misattributes evidence.",
+    "suggested_fix": "Cite a source that actually links alliance to outcome, or restate what Tetzlaff shows (determinants of alliance quality). Add a source for the patient-preference statement."
+   },
+   {
+    "slug": "therapy_on_the_unit.md",
+    "source": "02_Clinical_Skills/Psychotherapy/therapy_on_the_unit_inpatient_teaching.md",
+    "title": "Therapy on the Unit",
+    "severity": "medium",
+    "type": "unsupported_claim",
+    "quote": "brief CBT for suicide prevention delivered on the unit reduced post-discharge emergency utilization in a randomized trial's secondary analysis [11 ✓]",
+    "detail": "The Diefenbach 2025 span limits the effect (OR 0.25) to participants WITHOUT a substance use disorder and calls for more research for patients with SUD. The page omits this on a unit it describes as having dual diagnosis as its 'daily reality'.",
+    "suggested_fix": "Add 'but only among patients without a substance use disorder'."
+   },
+   {
+    "slug": "therapy_on_the_unit.md",
+    "source": "02_Clinical_Skills/Psychotherapy/therapy_on_the_unit_inpatient_teaching.md",
+    "title": "Therapy on the Unit",
+    "severity": "medium",
+    "type": "unsupported_claim",
+    "quote": "but controlled studies of means-change interventions show a small reduction, if any, in deaths, and their ecological designs preclude individual-level causal inference [9 ✓]",
+    "detail": "The Shank 2026 span says the 'small reduction, if any' finding concerns population-level firearm regulations specifically. It also says no high-quality RCTs were identified. Calling these 'controlled studies of means-change interventions' generalizes beyond firearms and implies a controlled design the review says was absent.",
+    "suggested_fix": "Rephrase: 'studies of population-level firearm regulations (ecological, no high-quality RCTs) found a small reduction, if any, in suicide deaths; findings for other methods were mixed or inconclusive.'"
+   },
+   {
+    "slug": "therapy_on_the_unit.md",
+    "source": "02_Clinical_Skills/Psychotherapy/therapy_on_the_unit_inpatient_teaching.md",
+    "title": "Therapy on the Unit",
+    "severity": "medium",
+    "type": "unsupported_claim",
+    "quote": "found a pooled benefit of SMD 0.24 over standard care alone — NNT about 7 — with essentially *zero* heterogeneity across CBT, behavioral activation, psychodynamic, and interpersonal approaches [1 ✓]",
+    "detail": "The Schefft span reports g = 0.24 over 'control conditions' from 19 comparisons. It notes that waitlist and non-standardized controls produced larger effects than standardized ones, so 'over standard care alone' is not what it says. I² = 0% is overall heterogeneity; the span does not list or compare modalities. The page's '(14 RCTs)' also cannot be checked against the span's '19 available comparisons'.",
+    "suggested_fix": "Say 'over control conditions (g = 0.24, NNT ~7, I² = 0%)'. Confirm the trial count against the full text. Attribute the 'modality does not matter' point to Cohen-Chazani [2], whose span does state it."
+   },
+   {
+    "slug": "therapy_on_the_unit.md",
+    "source": "02_Clinical_Skills/Psychotherapy/therapy_on_the_unit_inpatient_teaching.md",
+    "title": "Therapy on the Unit",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "(in psychosis, number-needed-to-treat of about 5 to prevent one readmission) [4 ✓]",
+    "detail": "The 30-second summary quotes NNT 5 without caveat. §2b then warns 'Just don't quote NNT 5 as though it were precise' and notes the estimate rests on 206 participants. The summary is what most trainees will remember.",
+    "suggested_fix": "Add the caveat to the summary, e.g. 'NNT ~5 for readmission, from small, limited-quality studies'."
+   },
+   {
+    "slug": "therapy_on_the_unit.md",
+    "source": "02_Clinical_Skills/Psychotherapy/therapy_on_the_unit_inpatient_teaching.md",
+    "title": "Therapy on the Unit",
+    "severity": "medium",
+    "type": "internal_contradiction",
+    "quote": "family involvement cuts relapse roughly in half",
+    "detail": "The resident extension scripts this number for families. The same section says the 2024 Cochrane update rates the relapse evidence low-certainty and finds possibly little to no difference in early admission. The halving figure (RR 0.55) comes from the superseded 2010 review.",
+    "suggested_fix": "Align the scripted line with the 2024 certainty rating, or drop the scripted statistic."
+   },
+   {
+    "slug": "therapy_on_the_unit.md",
+    "source": "02_Clinical_Skills/Psychotherapy/therapy_on_the_unit_inpatient_teaching.md",
+    "title": "Therapy on the Unit",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "the 2024 Cochrane update (Chien et al., CD013541)",
+    "detail": "Chien 2024 has no References entry, DOI or PMID. The same applies to 'Eassom 2014', cited inline in '(Tham & Solomon 2024; Eassom 2014)'. Both were added 2026-11-22 and are pending re-attestation. Neither has a stored span, so the Chien findings as stated cannot be checked.",
+    "suggested_fix": "Add full reference entries with DOI/PMID for Chien 2024 and Eassom 2014, run them through the verification pass, and verify the quoted certainty language."
+   },
+   {
+    "slug": "therapy_on_the_unit.md",
+    "source": "02_Clinical_Skills/Psychotherapy/therapy_on_the_unit_inpatient_teaching.md",
+    "title": "Therapy on the Unit",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "Relapse-prevention effects of family work show up at 12 months, not 6.",
+    "detail": "This is a specific time-course claim with no citation. The Camacho-Gomez span reports effects 'up to 24 months' but does not compare 6 with 12 months.",
+    "suggested_fix": "Cite the source for the 6- vs 12-month pattern or soften the claim."
+   },
+   {
+    "slug": "therapy_on_the_unit.md",
+    "source": "02_Clinical_Skills/Psychotherapy/therapy_on_the_unit_inpatient_teaching.md",
+    "title": "Therapy on the Unit",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "About one in five psychiatric admissions involves borderline personality disorder",
+    "detail": "This prevalence figure has no citation. Refs 21 and 22 may cover it, but no span confirms that.",
+    "suggested_fix": "Attach the source (e.g. ref 22, if it states this) or remove the number."
+   },
+   {
+    "slug": "therapy_on_the_unit.md",
+    "source": "02_Clinical_Skills/Psychotherapy/therapy_on_the_unit_inpatient_teaching.md",
+    "title": "Therapy on the Unit",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "Listening never needs permission.",
+    "detail": "The legal framing is absolute ('You can always receive information') and rests on one state statute (Maine 34-B), yet the page ships on both sites. It sits next to 'Ask the patient first', which a trainee could read as contradictory: should they ask before listening, or not? The emergency/serious-threat exceptions are described loosely.",
+    "suggested_fix": "Faculty should check against 45 CFR 164.510/164.512 and state law. Say that the rules vary by jurisdiction and by record type. Clarify that 'ask the patient first' refers to sharing, not listening."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "high",
+  "slug": "t_personality.md",
+  "source": "03_Core_Topics/Personality/personality_disorders_inpatient_teaching.md",
+  "title": "Library QA: Personality (3 to check)",
+  "items": [
+   {
+    "slug": "t_personality.md",
+    "source": "03_Core_Topics/Personality/personality_disorders_inpatient_teaching.md",
+    "title": "Personality",
+    "severity": "high",
+    "type": "possibly_outdated_or_unsafe",
+    "quote": "Never start or escalate benzodiazepines in BPD",
+    "detail": "The pearl, and the body text 'do not start or escalate benzodiazepines', has no exception for alcohol or sedative-hypnotic withdrawal. The same page tells trainees to 'Screen for intoxication and withdrawal.' Standard practice is benzodiazepine-based management of alcohol withdrawal regardless of a BPD diagnosis, and established benzodiazepines are not stopped abruptly. A trainee applying 'Never' literally to a BPD patient in alcohol withdrawal could withhold life-saving treatment. This must be checked against current primary withdrawal-management sources.",
+    "suggested_fix": "Scope the rule explicitly, e.g. 'Do not start or escalate benzodiazepines for BPD crisis or distress; this does not apply to protocolized alcohol/sedative withdrawal management, and established benzodiazepines should be tapered, not stopped abruptly.' Apply the same wording in the body and the pearl."
+   },
+   {
+    "slug": "t_personality.md",
+    "source": "03_Core_Topics/Personality/personality_disorders_inpatient_teaching.md",
+    "title": "Personality",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "HR 1.61, 95% CI 1.45–1.78; Lieslehto 2023",
+    "detail": "This specific effect size is cited inline as 'Lieslehto 2023' (twice) with no DOI or PMID. The page has no References section, so the source cannot be verified by the repository and no stored span exists.",
+    "suggested_fix": "Add a References section with the full Lieslehto 2023 citation and its DOI/PMID so it can be verified and a span stored."
+   },
+   {
+    "slug": "t_personality.md",
+    "source": "03_Core_Topics/Personality/personality_disorders_inpatient_teaching.md",
+    "title": "Personality",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "structured inpatient DBT programs of differing lengths produce comparable gains",
+    "detail": "This is a specific empirical comparative-outcome claim. It carries the page's key teaching point (unstructured stays, not length, drive regression) but has no citation nearby and no References section.",
+    "suggested_fix": "Cite the study or review supporting comparable gains across inpatient DBT program lengths, with DOI/PMID, or soften to clinical teaching."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "high",
+  "slug": "psychopharm_primer.md",
+  "source": "05_Psychopharmacology/Student_Primer_Top10/psychopharmacology_primer_inpatient.md",
+  "title": "Library QA: Psychopharmacology Primer (2 to check)",
+  "items": [
+   {
+    "slug": "psychopharm_primer.md",
+    "source": "05_Psychopharmacology/Student_Primer_Top10/psychopharmacology_primer_inpatient.md",
+    "title": "Psychopharmacology Primer",
+    "severity": "high",
+    "type": "unsupported_claim",
+    "quote": "Choose antipsychotics by side-effect profile (CATIE), not by recency — 74% stopped their drug within 18 months.",
+    "detail": "The stored CATIE span licenses the 74% discontinuation figure, longer persistence with olanzapine vs quetiapine/risperidone, and greater metabolic burden with olanzapine. It does not license a prescribing rule to choose antipsychotics by side-effect profile, and says nothing about recency. The sentence also conflicts with the page's own framing. The very next sentences say the endpoint 'did not establish equal symptom efficacy'. The section intro and pearl say to compare prior response, indication, adverse effects, patient priorities and formulation. A trainee could read this as CATIE showing that efficacy is equivalent and only side effects matter.",
+    "suggested_fix": "Remove the CATIE attribution from the selection rule, or reword. For example: 'CATIE: 74% discontinued their assigned drug before 18 months, for inefficacy, intolerability or other reasons — so weigh prior response and side-effect profile together.'"
+   },
+   {
+    "slug": "psychopharm_primer.md",
+    "source": "05_Psychopharmacology/Student_Primer_Top10/psychopharmacology_primer_inpatient.md",
+    "title": "Psychopharmacology Primer",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "fewer suicides with lithium than placebo, based on few events[^cipriani-2013-lithium-suicide]",
+    "detail": "The footnote key cipriani-2013-lithium-suicide has no entry in the numbered References list. No DOI/PMID is given anywhere on the page, and no stored span exists, so this claim cannot be checked. It is the only support for the positive anti-suicidal signal that the paragraph then weighs against Katz 2022 and Wang 2025.",
+    "suggested_fix": "Add a full reference line with PMID/DOI for the Cipriani 2013 meta-analysis and store a verifying span, or remove the footnote."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "psychotherapy.md",
+  "source": "02_Clinical_Skills/Psychotherapy/psychotherapy_inpatient_teaching.md",
+  "title": "Library QA: Psychotherapies at a Glance (1 to check)",
+  "items": [
+   {
+    "slug": "psychotherapy.md",
+    "source": "02_Clinical_Skills/Psychotherapy/psychotherapy_inpatient_teaching.md",
+    "title": "Psychotherapies at a Glance",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "the combination beats either alone for most depression and anxiety",
+    "detail": "This is a specific comparative-efficacy claim with no citation, and the page has no References section. It is also broader than the evidence probably supports. Combination superiority is fairly well supported for moderate–severe depression. For anxiety disorders the combined-vs-monotherapy evidence is mixed. Must be checked against a primary source or guideline.",
+    "suggested_fix": "Cite a meta-analysis or guideline for depression. For anxiety, either cite support or soften to 'often additive' or 'combination is reasonable when monotherapy is insufficient.'"
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "t_anxiety.md",
+  "source": "03_Core_Topics/Anxiety/anxiety_trauma_ocd_inpatient_teaching.md",
+  "title": "Library QA: Anxiety/Trauma/OCD (1 to check)",
+  "items": [
+   {
+    "slug": "t_anxiety.md",
+    "source": "03_Core_Topics/Anxiety/anxiety_trauma_ocd_inpatient_teaching.md",
+    "title": "Anxiety/Trauma/OCD",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "(Lima et al., Cochrane Database Syst Rev 2004)",
+    "detail": "This inline citation supports a specific evidence claim but has no DOI or PMID. The page has no References entry for it, so the repository cannot verify it.",
+    "suggested_fix": "Add the DOI or PMID for the Lima et al. Cochrane review of beta-blockers for neuroleptic-induced akathisia, or add a reference line, so a span can be stored and checked."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cultural_psychiatry.md",
+  "source": "03_Core_Topics/Cultural_Psychiatry/cultural_psychiatry_inpatient_teaching.md",
+  "title": "Library QA: Culture, Disparities & Formulation (2 to check)",
+  "items": [
+   {
+    "slug": "cultural_psychiatry.md",
+    "source": "03_Core_Topics/Cultural_Psychiatry/cultural_psychiatry_inpatient_teaching.md",
+    "title": "Culture, Disparities & Formulation",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "psychotic disorders are about twice as common among migrants and some ethnic-minority groups in Europe",
+    "detail": "This is a specific rate claim, as are the follow-on claims that the excess persists into the second generation and varies by host country. Nothing cites them, and the page has no References section.",
+    "suggested_fix": "Add a citation with a DOI or PMID, such as a meta-analysis of migration and psychosis incidence, or soften the claim and attribute it to a named source."
+   },
+   {
+    "slug": "cultural_psychiatry.md",
+    "source": "03_Core_Topics/Cultural_Psychiatry/cultural_psychiatry_inpatient_teaching.md",
+    "title": "Culture, Disparities & Formulation",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "patients are disproportionately *over*-diagnosed with schizophrenia",
+    "detail": "The page calls this an exam-relevant 'documented' bias and repeats it in the pearls. The earlier line 'documented biases (see below)' points readers to this paragraph, but the paragraph cites nothing. This is an evidence claim about diagnostic disparity, so trainees should be able to see the source.",
+    "suggested_fix": "Cite at least one primary study or systematic review of racial disparities in schizophrenia vs mood-disorder diagnosis, with DOI or PMID."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "t_eating.md",
+  "source": "03_Core_Topics/Eating_Disorders/eating_disorders_inpatient_teaching.md",
+  "title": "Library QA: Eating Disorders (1 to check)",
+  "items": [
+   {
+    "slug": "t_eating.md",
+    "source": "03_Core_Topics/Eating_Disorders/eating_disorders_inpatient_teaching.md",
+    "title": "Eating Disorders",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "current guidance (SAHM 2022; MEED, which replaced MARSIPAN in 2022) supports a higher-calorie start with electrolyte surveillance in mild–moderate malnutrition",
+    "detail": "Specific refeeding recommendations are attributed to named guideline bodies, but the page has no References section and no DOI/PMID for the SAHM 2022 position paper or the RCPsych MEED report. The header's 'aligned with APA, SAHM... and MEED' is not a citation.",
+    "suggested_fix": "Add a References section with full citations and identifiers for the SAHM 2022 refeeding/medical-management position paper and the RCPsych MEED guidance (2022), plus the APA eating-disorder guideline the header names."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "t_geri.md",
+  "source": "03_Core_Topics/Geriatric/geriatric_psychiatry_inpatient_teaching.md",
+  "title": "Library QA: Geriatric (2 to check)",
+  "items": [
+   {
+    "slug": "t_geri.md",
+    "source": "03_Core_Topics/Geriatric/geriatric_psychiatry_inpatient_teaching.md",
+    "title": "Geriatric",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "the pseudodementia presentation (Caine 1981)",
+    "detail": "This is an author-year citation, but the page has no References section, DOI or PMID. The specific claims attached to it (\"I don't know\" answers rather than confabulation, effortful disengagement, cognitive improvement with mood treatment) cannot be traced or checked.",
+    "suggested_fix": "Add a References section with a full citation and DOI/PMID for Caine 1981, then verify the attached claims against a stored span."
+   },
+   {
+    "slug": "t_geri.md",
+    "source": "03_Core_Topics/Geriatric/geriatric_psychiatry_inpatient_teaching.md",
+    "title": "Geriatric",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "Do not forget vascular depression (Alexopoulos 1997)",
+    "detail": "Author-year citation with no reference entry, DOI or PMID.",
+    "suggested_fix": "Add a full reference with DOI/PMID for Alexopoulos 1997."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "t_impulse.md",
+  "source": "03_Core_Topics/Impulse_Control/impulse_control_conduct_inpatient_teaching.md",
+  "title": "Library QA: Impulse-Control & Conduct (1 to check)",
+  "items": [
+   {
+    "slug": "t_impulse.md",
+    "source": "03_Core_Topics/Impulse_Control/impulse_control_conduct_inpatient_teaching.md",
+    "title": "Impulse-Control & Conduct",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "Episodic irritability with low sleep and grandiosity is mania, not a conduct disorder.",
+    "detail": "The pearl says 'low sleep', but the mania cue is decreased NEED for sleep. The page's own bedside case teaches exactly this distinction: 'Feeling tired after poor sleep gives you a different clue from feeling rested on little sleep.' The pearl's categorical 'is mania' also conflicts with the case debrief's hedged 'A mood episode belongs in the differential.' A trainee could label a sleep-deprived, irritable patient as manic, or skip the substance and medical workup.",
+    "suggested_fix": "Reword along the lines of: 'Episodic irritability with decreased need for sleep and grandiosity points to a mood episode, not a conduct disorder — work up mania and substances.' This matches the differential bullet ('decreased need for sleep') and the case."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "medical_workup.md",
+  "source": "03_Core_Topics/Medical_Workup/medical_workup_inpatient_teaching.md",
+  "title": "Library QA: Medical Workup & Mimics (1 to check)",
+  "items": [
+   {
+    "slug": "medical_workup.md",
+    "source": "03_Core_Topics/Medical_Workup/medical_workup_inpatient_teaching.md",
+    "title": "Medical Workup & Mimics",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "Her vitals are stable.",
+    "detail": "The matched handoff in Interview A calls Ms. Lang's vitals stable, but the case shows only T, HR and BP. No respiratory rate or oxygen saturation is given. The same page's Ellis case teaches that hypoxemia and tachypnea were the decisive findings in an older patient with new inattention. The 'correct' handoff therefore models declaring vitals stable on an incomplete set.",
+    "suggested_fix": "Add RR and SpO2 to the Ms. Lang bedside vitals, or reword the matched handoff to name which vitals were checked."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "t_mood.md",
+  "source": "03_Core_Topics/Mood/mood_disorders_inpatient_teaching.md",
+  "title": "Library QA: Mood Disorders (1 to check)",
+  "items": [
+   {
+    "slug": "t_mood.md",
+    "source": "03_Core_Topics/Mood/mood_disorders_inpatient_teaching.md",
+    "title": "Mood Disorders",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "fewer suicides than with placebo, based on few events[^cipriani-2013-lithium-suicide]",
+    "detail": "Footnote markers appear in the pearls ([^cipriani-2013-lithium-suicide], [^katz-2022-lithium-va], [^wang-2025-lithium-suicidality], [^nolen-2019-lithium-levels], [^canmat-isbd-bipolar-2018]). The page text has no footnote definitions or reference list, so no DOI/PMID is visible and none of these could be checked. No evidence spans are stored.",
+    "suggested_fix": "Confirm the build appends footnote definitions with DOIs/PMIDs. If it does not, add a References section with identifiers for each footnote key and register them so spans can be stored."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "t_neurocog.md",
+  "source": "03_Core_Topics/Neurocognitive/neurocognitive_disorders_inpatient_teaching.md",
+  "title": "Library QA: Neurocognitive (Dementia) (1 to check)",
+  "items": [
+   {
+    "slug": "t_neurocog.md",
+    "source": "03_Core_Topics/Neurocognitive/neurocognitive_disorders_inpatient_teaching.md",
+    "title": "Neurocognitive (Dementia)",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "[^schneider-2005-antipsychotic-dementia-mortality]",
+    "detail": "The page uses four footnote markers ([^fda-drug-safety], [^schneider-2005-antipsychotic-dementia-mortality], [^mckeith-2017-dlb-consensus], [^nasreddine-2005-moca]). The page text contains no References section or footnote definitions, so no DOI or PMID is visible for any of them, and no stored spans exist to verify them.",
+    "suggested_fix": "Confirm the footnote definitions exist in the source markdown and render on the page, each with a DOI or PMID. Then add stored spans so the attached claims can be checked."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "t_neurodev.md",
+  "source": "03_Core_Topics/Neurodevelopmental/neurodevelopmental_disorders_inpatient_teaching.md",
+  "title": "Library QA: Neurodevelopmental Disorders (1 to check)",
+  "items": [
+   {
+    "slug": "t_neurodev.md",
+    "source": "03_Core_Topics/Neurodevelopmental/neurodevelopmental_disorders_inpatient_teaching.md",
+    "title": "Neurodevelopmental Disorders",
+    "severity": "medium",
+    "type": "possibly_outdated_or_unsafe",
+    "quote": "consider atomoxetine, viloxazine, or alpha-2 agonists when substance-misuse, diversion, cardiovascular, mania, or psychosis concerns change the risk-benefit balance",
+    "detail": "The row groups mania with substance misuse and diversion as reasons to switch to non-stimulants, including atomoxetine and viloxazine. A trainee could read this as saying those two drugs are the safe choice in a patient with mania risk. My understanding is that both labels carry a boxed warning for suicidal thoughts and behaviors in pediatric patients. I also understand both labels warn about treatment-emergent mania/hypomania and advise screening for bipolar risk first. The management section repeats the framing ('consider non-stimulants ... when those are concerns'). This matters on an inpatient unit where mood comorbidity is common. Please verify against current FDA labeling.",
+    "suggested_fix": "Make clear that non-stimulants address diversion, misuse, and some cardiovascular concerns. Add that atomoxetine and viloxazine also need bipolar screening and suicidality monitoring (boxed warning). Note that no ADHD medication should be started during acute mania or psychosis. Check the label wording before editing."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "nutrition_metabolic.md",
+  "source": "03_Core_Topics/Nutrition/nutrition_metabolic_inpatient_teaching.md",
+  "title": "Library QA: Nutrition & Metabolic Health (2 to check)",
+  "items": [
+   {
+    "slug": "nutrition_metabolic.md",
+    "source": "03_Core_Topics/Nutrition/nutrition_metabolic_inpatient_teaching.md",
+    "title": "Nutrition & Metabolic Health",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "People with serious mental illness die 10–20 years earlier than the general population, mostly from cardiometabolic disease.",
+    "detail": "This is a specific quantitative mortality-gap claim with no citation nearby, and the page has no References section.",
+    "suggested_fix": "Faculty to attach a verified source (with DOI/PMID) for the 10–20 year figure and the cardiometabolic attribution, or soften to a qualitative statement."
+   },
+   {
+    "slug": "nutrition_metabolic.md",
+    "source": "03_Core_Topics/Nutrition/nutrition_metabolic_inpatient_teaching.md",
+    "title": "Nutrition & Metabolic Health",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "(American Diabetes Association, American Psychiatric Association, et al., Diabetes Care 2004)",
+    "detail": "The whole monitoring table rests on this consensus statement. It is cited by body, journal and year only, with no DOI or PMID, and there is no References list. No stored span exists to verify the table against.",
+    "suggested_fix": "Add a References section with the consensus statement's DOI/PMID so the repository can store a verbatim span and license the schedule claims."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "t_perinatal.md",
+  "source": "03_Core_Topics/Perinatal/perinatal_psychiatry_inpatient_teaching.md",
+  "title": "Library QA: Perinatal (1 to check)",
+  "items": [
+   {
+    "slug": "t_perinatal.md",
+    "source": "03_Core_Topics/Perinatal/perinatal_psychiatry_inpatient_teaching.md",
+    "title": "Perinatal",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "[^wesseloo-2016-postpartum-relapse]",
+    "detail": "The page uses two footnote markers ([^wesseloo-2016-postpartum-relapse], [^vanderkruik-2017-postpartum-psychosis-prevalence]), but no footnote definitions or References section appear in the page text. No DOI or PMID is visible to verify, and the repository has no stored spans for this page's identifiers. The build may append references, but as received the quantitative claims (66% vs 23% relapse, ~29% recurrence, 0.9–2.6/1,000 incidence) cannot be traced.",
+    "suggested_fix": "Confirm the footnote definitions render with DOI/PMID for both sources, and add verified spans to the evidence store so the 66%/23%, ~29%, and incidence figures can be checked."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "t_psychosis.md",
+  "source": "03_Core_Topics/Psychosis/psychotic_disorders_inpatient_teaching.md",
+  "title": "Library QA: Psychotic Disorders (3 to check)",
+  "items": [
+   {
+    "slug": "t_psychosis.md",
+    "source": "03_Core_Topics/Psychosis/psychotic_disorders_inpatient_teaching.md",
+    "title": "Psychotic Disorders",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "[^lieberman-2005-catie]",
+    "detail": "The page uses four footnote markers ([^lieberman-2005-catie], [^clozapine-rems], [^strawn-2007-neuroleptic-malignant-syndrome], [^boyer-shannon-2005-serotonin-syndrome]), but the page text contains no footnote definitions or References section. None of the cited sources has a visible DOI or PMID, so none can be verified or matched to stored spans.",
+    "suggested_fix": "Add footnote definitions or a References section with full citations and DOI/PMID for CATIE (Lieberman 2005), the FDA clozapine REMS communication, Strawn 2007 and Boyer & Shannon 2005. Alternatively, confirm the build is stripping them."
+   },
+   {
+    "slug": "t_psychosis.md",
+    "source": "03_Core_Topics/Psychosis/psychotic_disorders_inpatient_teaching.md",
+    "title": "Psychotic Disorders",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "Huhn 2019 and Leucht 2013 document real, drug-specific efficacy and tolerability differences across antipsychotics",
+    "detail": "Two network meta-analyses are named as evidence for a specific empirical claim. Neither has a footnote, reference entry or identifier anywhere on the page.",
+    "suggested_fix": "Add full references with DOI/PMID for Huhn et al. 2019 and Leucht et al. 2013, and store spans so the claim can be checked."
+   },
+   {
+    "slug": "t_psychosis.md",
+    "source": "03_Core_Topics/Psychosis/psychotic_disorders_inpatient_teaching.md",
+    "title": "Psychotic Disorders",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "lead-pipe rigidity + hyporeflexia → NMS",
+    "detail": "The body says NMS deep tendon reflexes are 'normal or diminished', and the NMS/SS table says 'Normal or diminished'. The bedside discriminator, however, pairs NMS with hyporeflexia only. A trainee might discount NMS in a febrile, rigid patient on an antipsychotic whose reflexes are normal.",
+    "suggested_fix": "Reword the discriminator to 'lead-pipe rigidity with normal or diminished reflexes → think NMS' so it matches the body and table."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "t_sud.md",
+  "source": "03_Core_Topics/SUD_Withdrawal/substance_use_inpatient_teaching.md",
+  "title": "Library QA: Substance Use (2 to check)",
+  "items": [
+   {
+    "slug": "t_sud.md",
+    "source": "03_Core_Topics/SUD_Withdrawal/substance_use_inpatient_teaching.md",
+    "title": "Substance Use",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "(Schuckit, N Engl J Med 2014; Saitz, Alcohol Health Res World 1998)",
+    "detail": "These are the only inline literature citations in the body. They have no DOI or PMID, and the page has no References section, so the repository cannot verify them or store spans.",
+    "suggested_fix": "Add a References section with DOI/PMID for both sources so spans can be stored and checked."
+   },
+   {
+    "slug": "t_sud.md",
+    "source": "03_Core_Topics/SUD_Withdrawal/substance_use_inpatient_teaching.md",
+    "title": "Substance Use",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "With fentanyl, precipitated withdrawal still happens in a minority of standard starts",
+    "detail": "This is an empirical frequency claim about fentanyl-era buprenorphine starts, with no citation. The adjacent claims about low-dose/high-dose initiation and 'more buprenorphine' as first treatment are also unsourced.",
+    "suggested_fix": "Cite the source for precipitated-withdrawal rates in fentanyl users and for the initiation alternatives."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "t_sexual.md",
+  "source": "03_Core_Topics/Sexual_Gender/sexual_paraphilic_gender_inpatient_teaching.md",
+  "title": "Library QA: Sexual, Paraphilic & Gender (2 to check)",
+  "items": [
+   {
+    "slug": "t_sexual.md",
+    "source": "03_Core_Topics/Sexual_Gender/sexual_paraphilic_gender_inpatient_teaching.md",
+    "title": "Sexual, Paraphilic & Gender",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "which are driven substantially by stigma and minority stress, not by gender identity itself",
+    "detail": "This is a causal empirical claim about elevated depression, anxiety, trauma and suicidality rates and their drivers. No citation is attached and the page has no References section.",
+    "suggested_fix": "Add a citation for the elevated rates and the minority-stress attribution, or soften to general teaching wording without the causal attribution."
+   },
+   {
+    "slug": "t_sexual.md",
+    "source": "03_Core_Topics/Sexual_Gender/sexual_paraphilic_gender_inpatient_teaching.md",
+    "title": "Sexual, Paraphilic & Gender",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "SSRIs are a top cause of sexual dysfunction; switch to bupropion/mirtazapine or add a PDE5 inhibitor.",
+    "detail": "The pearl compresses the Management paragraph in two misleading ways. It drops 'wait' and 'dose-reduce' and the step of checking other contributors. It also presents a PDE5 inhibitor as a general add-on, although the body limits it to erectile dysfunction. A trainee could apply it to desire or orgasm problems, or switch before confirming timing — the page's own case shows a sexual change that predated sertraline.",
+    "suggested_fix": "Align the pearl with the body, e.g., confirm timing and other contributors first; then wait, dose-reduce, switch (bupropion/mirtazapine), or add a PDE5 inhibitor for erectile dysfunction."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "t_sleep.md",
+  "source": "03_Core_Topics/Sleep/sleep_wake_disorders_inpatient_teaching.md",
+  "title": "Library QA: Sleep-Wake Disorders (5 to check)",
+  "items": [
+   {
+    "slug": "t_sleep.md",
+    "source": "03_Core_Topics/Sleep/sleep_wake_disorders_inpatient_teaching.md",
+    "title": "Sleep-Wake Disorders",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "and outperforms medication long-term",
+    "detail": "This is a comparative-efficacy claim (CBT-I vs pharmacotherapy over the long term). No citation is nearby and the page has no References section.",
+    "suggested_fix": "Add a citation with DOI/PMID (e.g., a CBT-I vs pharmacotherapy trial or meta-analysis, or the guideline the page relies on), or soften to teaching language without the comparative claim."
+   },
+   {
+    "slug": "t_sleep.md",
+    "source": "03_Core_Topics/Sleep/sleep_wake_disorders_inpatient_teaching.md",
+    "title": "Sleep-Wake Disorders",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "alpha-2-delta ligands (gabapentin, gabapentin enacarbil, pregabalin) are first-line; dopamine agonists are no longer standard because of augmentation",
+    "detail": "These are guideline-level treatment recommendations for RLS and reverse prior practice. They are stated without attribution to any body or citation.",
+    "suggested_fix": "Attribute the recommendation to the specific RLS practice guideline it reflects, with DOI/PMID. Faculty should confirm the wording matches that guideline's strength of recommendation."
+   },
+   {
+    "slug": "t_sleep.md",
+    "source": "03_Core_Topics/Sleep/sleep_wake_disorders_inpatient_teaching.md",
+    "title": "Sleep-Wake Disorders",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "melatonin or clonazepam for REM sleep behavior disorder",
+    "detail": "Clonazepam is a benzodiazepine, and RBD patients are typically older with an emerging synucleinopathy. Elsewhere the page tells trainees to avoid benzodiazepines in older inpatients because of falls and delirium. Presenting the two options as equivalent, with no caveat, sends a mixed message.",
+    "suggested_fix": "Add a caveat: in older adults or those with cognitive impairment, fall risk or untreated OSA, weigh clonazepam's risks. Faculty should check current RBD guidance on the preferred agent."
+   },
+   {
+    "slug": "t_sleep.md",
+    "source": "03_Core_Topics/Sleep/sleep_wake_disorders_inpatient_teaching.md",
+    "title": "Sleep-Wake Disorders",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "Recognize cataplexy, sleep paralysis, and hypnagogic hallucinations as narcolepsy — not psychosis.",
+    "detail": "Sleep paralysis and hypnagogic hallucinations are not specific to narcolepsy; only cataplexy is the discriminating feature. Read literally, this line invites a trainee to label any sleep-onset hallucination as narcolepsy and dismiss possible psychosis on a psychiatric unit. The Differential section is more careful ('don't mislabel these as psychosis').",
+    "suggested_fix": "Reword along the lines of: 'Consider narcolepsy when sleep paralysis or hypnagogic hallucinations accompany chronic daytime sleepiness; cataplexy is the discriminating feature. Don't reflexively label these psychosis.'"
+   },
+   {
+    "slug": "t_sleep.md",
+    "source": "03_Core_Topics/Sleep/sleep_wake_disorders_inpatient_teaching.md",
+    "title": "Sleep-Wake Disorders",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "check ferritin/transferrin saturation and replete iron when low",
+    "detail": "In RLS the threshold for iron repletion is higher than the general laboratory reference range. A trainee may treat a ferritin within the normal range as 'not low' and skip repletion.",
+    "suggested_fix": "State the RLS-specific ferritin and transferrin-saturation thresholds from the guideline the page relies on, after faculty checks them against the primary source."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "t_somatic.md",
+  "source": "03_Core_Topics/Somatic/somatic_symptom_disorders_inpatient_teaching.md",
+  "title": "Library QA: Somatic Symptom & Related (1 to check)",
+  "items": [
+   {
+    "slug": "t_somatic.md",
+    "source": "03_Core_Topics/Somatic/somatic_symptom_disorders_inpatient_teaching.md",
+    "title": "Somatic Symptom & Related",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "is the best-evidenced treatment; treat comorbid depression/anxiety (SSRIs help, especially with comorbidity)",
+    "detail": "These are comparative-evidence claims: CBT is 'best-evidenced' and SSRIs 'help, especially with comorbidity'. Neither has a citation, and the page has no References section. The APA patient-facing link in the case footer is not an evidence anchor for treatment efficacy.",
+    "suggested_fix": "Add a References section with a DOI/PMID-bearing systematic review or guideline that supports CBT and antidepressant efficacy in somatic symptom disorder. Otherwise soften to general teaching language."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "agitation.md",
+  "source": "04_Acute_and_Safety/Agitation_and_Restraint/agitation_restraint_inpatient_teaching.md",
+  "title": "Library QA: Agitation & Restraint (2 to check)",
+  "items": [
+   {
+    "slug": "agitation.md",
+    "source": "04_Acute_and_Safety/Agitation_and_Restraint/agitation_restraint_inpatient_teaching.md",
+    "title": "Agitation & Restraint",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "Non-violent restraint used for medical purposes — the soft wrist restraint protecting a line — runs on a different rule set with no 1-hour face-to-face requirement, so do not carry the behavioural numbers onto a medical floor.",
+    "detail": "The PRN/standing-order prohibition is presented inside the clause about violent or self-destructive restraint. The next sentence then says non-violent medical restraint runs on a different rule set. A trainee could infer that PRN or standing orders are acceptable for medical (non-violent) restraint. My understanding is that the CMS ban on standing and PRN orders (42 CFR §482.13(e)(6)) applies to restraint and seclusion generally, not only to violent restraint; the interpretive guidance has limited exceptions. The 1-hour face-to-face rule and the 4/2/1-hour order caps are the violent-specific elements. This must be checked against the current regulation and interpretive guidelines.",
+    "suggested_fix": "Separate the violent-specific rules (1-hour face-to-face, age-based order caps) from rules that apply to all restraint (time-limited order, no PRN or standing orders, monitoring, earliest-possible release). After verifying against the CFR, state explicitly that the PRN prohibition carries over to medical restraint."
+   },
+   {
+    "slug": "agitation.md",
+    "source": "04_Acute_and_Safety/Agitation_and_Restraint/agitation_restraint_inpatient_teaching.md",
+    "title": "Agitation & Restraint",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "(Richmond et al. 2012)",
+    "detail": "The page has no References section. Four inline citations (Richmond et al. 2012; Wilson et al. 2012; Singal et al., Psychiatric Services 2024; Smith et al., Psychiatric Services 2022) carry no DOI or PMID, and no stored spans exist to verify them. The 1.85× and aOR ~1.35 figures therefore cannot be checked by the repository.",
+    "suggested_fix": "Add a References section with full citations and DOI/PMID for all four sources, and store verified spans for the two quantitative disparity claims."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "catatonia.md",
+  "source": "04_Acute_and_Safety/Catatonia/catatonia_inpatient_teaching.md",
+  "title": "Library QA: Catatonia (1 to check)",
+  "items": [
+   {
+    "slug": "catatonia.md",
+    "source": "04_Acute_and_Safety/Catatonia/catatonia_inpatient_teaching.md",
+    "title": "Catatonia",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "British Association for Psychopharmacology (BAP) 2023 catatonia consensus guideline",
+    "detail": "The page attributes its core treatment principles to a named guideline body: benzodiazepines first-line, ECT not delayed, antipsychotics held. There is no reference line, DOI or PMID, so the attribution cannot be checked against a stored span.",
+    "suggested_fix": "Add a full reference for the BAP 2023 catatonia guideline with a DOI or PMID, so faculty can verify that each listed principle appears in it."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "delirium.md",
+  "source": "04_Acute_and_Safety/Delirium/delirium_inpatient_teaching.md",
+  "title": "Library QA: Delirium (1 to check)",
+  "items": [
+   {
+    "slug": "delirium.md",
+    "source": "04_Acute_and_Safety/Delirium/delirium_inpatient_teaching.md",
+    "title": "Delirium",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "(Inouye et al.)",
+    "detail": "The CAM is attributed inline to 'Inouye et al.' with no year, journal, DOI or PMID. The page has no References section, so the repository cannot verify the anchor.",
+    "suggested_fix": "Add a reference line for the original CAM validation paper with a DOI/PMID, and have the repository store its span."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "suicide.md",
+  "source": "04_Acute_and_Safety/Suicide_Risk_and_Safety_Planning/suicide_risk_safety_planning_inpatient_teaching.md",
+  "title": "Library QA: Suicide Risk & Safety Planning (3 to check)",
+  "items": [
+   {
+    "slug": "suicide.md",
+    "source": "04_Acute_and_Safety/Suicide_Risk_and_Safety_Planning/suicide_risk_safety_planning_inpatient_teaching.md",
+    "title": "Suicide Risk & Safety Planning",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "Asking about suicide does not increase suicidal thinking; avoiding the question only forfeits information.",
+    "detail": "This is a specific empirical claim, repeated as a pearl. The page has no References section and no citation.",
+    "suggested_fix": "Add a reference (with DOI/PMID) for the evidence that asking about suicide does not increase ideation, or add a References section that covers it."
+   },
+   {
+    "slug": "suicide.md",
+    "source": "04_Acute_and_Safety/Suicide_Risk_and_Safety_Planning/suicide_risk_safety_planning_inpatient_teaching.md",
+    "title": "Suicide Risk & Safety Planning",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "a prior attempt is the single strongest long-term predictor",
+    "detail": "This is a comparative epidemiological claim ('single strongest'), stated twice on the page (body and pearls), with no citation.",
+    "suggested_fix": "Cite a meta-analysis or review supporting prior attempt as the strongest long-term predictor."
+   },
+   {
+    "slug": "suicide.md",
+    "source": "04_Acute_and_Safety/Suicide_Risk_and_Safety_Planning/suicide_risk_safety_planning_inpatient_teaching.md",
+    "title": "Suicide Risk & Safety Planning",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "Reducing access to lethal means (**means restriction**) is the prevention step with the most consistent evidence for fewer suicide deaths, though that evidence is mostly population-level.",
+    "detail": "This is a comparative evidence claim about means restriction, followed by a claim that no high-quality trial has tested counselling alone. Neither is cited.",
+    "suggested_fix": "Cite the means-restriction review evidence and the source for the statement about counselling trials."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "toxidromes.md",
+  "source": "04_Acute_and_Safety/Toxidromes/hyperthermia_toxidromes_inpatient_teaching.md",
+  "title": "Library QA: Hyperthermia & Toxidromes (2 to check)",
+  "items": [
+   {
+    "slug": "toxidromes.md",
+    "source": "04_Acute_and_Safety/Toxidromes/hyperthermia_toxidromes_inpatient_teaching.md",
+    "title": "Hyperthermia & Toxidromes",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "[^strawn-2007-neuroleptic-malignant-syndrome]",
+    "detail": "Four footnote markers are used: rosenberg-2015-malignant-hyperthermia, strawn-2007-neuroleptic-malignant-syndrome, boyer-shannon-2005-serotonin-syndrome and bap-catatonia-2023. The page text has no footnote definitions or References section, so no DOI or PMID is visible for any of them. None could be verified, and no stored spans exist.",
+    "suggested_fix": "Add footnote definitions with full reference lines and a DOI or PMID for each marker. Alternatively, confirm the build is not stripping them."
+   },
+   {
+    "slug": "toxidromes.md",
+    "source": "04_Acute_and_Safety/Toxidromes/hyperthermia_toxidromes_inpatient_teaching.md",
+    "title": "Hyperthermia & Toxidromes",
+    "severity": "medium",
+    "type": "possibly_outdated_or_unsafe",
+    "quote": "physostigmine in select severe cases",
+    "detail": "The same table row lists TCAs among the anticholinergic agents. Standard toxicology teaching generally cautions against physostigmine in TCA overdose, especially with QRS widening or conduction delay, because of reported bradyarrhythmia and asystole. As written, a trainee could read physostigmine as appropriate for a severe TCA-related anticholinergic picture. This must be checked against a current primary toxicology source.",
+    "suggested_fix": "Add a caveat such as 'avoid in suspected TCA overdose / conduction delay; toxicology consult'. Alternatively, separate TCA overdose from pure antimuscarinic toxicity."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "ect_neuromodulation.md",
+  "source": "05_Psychopharmacology/ECT_Neuromodulation/ect_neuromodulation_inpatient_teaching.md",
+  "title": "Library QA: ECT & Neuromodulation (4 to check)",
+  "items": [
+   {
+    "slug": "ect_neuromodulation.md",
+    "source": "05_Psychopharmacology/ECT_Neuromodulation/ect_neuromodulation_inpatient_teaching.md",
+    "title": "ECT & Neuromodulation",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "pharmacotherapy (e.g., lithium + nortriptyline reduced post-ECT relapse in the Sackeim trial)",
+    "detail": "A named trial result is stated with no reference line, DOI or PMID. The page has no References section.",
+    "suggested_fix": "Add a reference line with DOI/PMID for the Sackeim continuation-pharmacotherapy trial, then store its span for verification."
+   },
+   {
+    "slug": "ect_neuromodulation.md",
+    "source": "05_Psychopharmacology/ECT_Neuromodulation/ect_neuromodulation_inpatient_teaching.md",
+    "title": "ECT & Neuromodulation",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "Zarate 2006 established the IV signal",
+    "detail": "A named study is attributed without a reference or identifier.",
+    "suggested_fix": "Add the Zarate 2006 reference with DOI/PMID."
+   },
+   {
+    "slug": "ect_neuromodulation.md",
+    "source": "05_Psychopharmacology/ECT_Neuromodulation/ect_neuromodulation_inpatient_teaching.md",
+    "title": "ECT & Neuromodulation",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "per a 2024 *JAMA Psychiatry* meta-analysis",
+    "detail": "A specific meta-analytic effect ('roughly doubling remission odds') for adjunctive bright light in nonseasonal depression is given with no reference or identifier.",
+    "suggested_fix": "Add the 2024 JAMA Psychiatry meta-analysis with DOI/PMID. Confirm that 'roughly doubling' matches the reported remission OR."
+   },
+   {
+    "slug": "ect_neuromodulation.md",
+    "source": "05_Psychopharmacology/ECT_Neuromodulation/ect_neuromodulation_inpatient_teaching.md",
+    "title": "ECT & Neuromodulation",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "hold/adjust benzodiazepines and anticonvulsants, which raise seizure threshold",
+    "detail": "The Workup section tells trainees to hold or adjust anticonvulsants without the epilepsy caveat. The caveat appears only later in the pearls ('continue antiepileptics given for epilepsy'). A trainee reading only the workup line could stop an antiepileptic in a patient with epilepsy.",
+    "suggested_fix": "Add the caveat in the Workup line: e.g., 'hold/adjust benzodiazepines and mood-stabilising anticonvulsants; continue antiepileptics prescribed for epilepsy (coordinate with the ECT team).'"
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "med_monitoring.md",
+  "source": "05_Psychopharmacology/Monitoring_and_Labs/medication_monitoring_inpatient_teaching.md",
+  "title": "Library QA: Medication Monitoring & Labs (1 to check)",
+  "items": [
+   {
+    "slug": "med_monitoring.md",
+    "source": "05_Psychopharmacology/Monitoring_and_Labs/medication_monitoring_inpatient_teaching.md",
+    "title": "Medication Monitoring & Labs",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "[^nolen-2019-lithium-levels]",
+    "detail": "The page uses four footnote markers but contains no References section defining them, and no DOI or PMID appears anywhere on the page. The markers are [^nolen-2019-lithium-levels], [^canmat-isbd-bipolar-2018], [^clozapine-rems] and [^fda-drug-safety]. None of the cited sources can be verified, and no stored spans exist.",
+    "suggested_fix": "Add a References section with full reference lines and a DOI or PMID for each footnote. For regulatory sources (FDA communications, prescribing information), add a stable URL."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "family_playbook.md",
+  "source": "06_Family_and_Relational/family_meeting_playbook_90min.md",
+  "title": "Library QA: Family Meeting Playbook (90-min) (2 to check)",
+  "items": [
+   {
+    "slug": "family_playbook.md",
+    "source": "06_Family_and_Relational/family_meeting_playbook_90min.md",
+    "title": "Family Meeting Playbook (90-min)",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "NICE advises at least 10 planned sessions; in trials, family psychoeducation of two sessions or fewer did not significantly reduce relapse",
+    "detail": "These are two specific evidence claims: a guideline recommendation attributed to NICE and a trial-level finding about brief psychoeducation. Neither carries an inline citation, and the page has no References section. The sources (NICE CG178; Rodolico 2022) are named only in the re-attestation footer. No stored span exists, so the 'two sessions or fewer' finding cannot be checked against the Rodolico paper here.",
+    "suggested_fix": "Attach NICE CG178 and Rodolico 2022 inline to the parenthesis. Add a References section with full bibliographic lines and DOI/PMID. Have faculty verify the 'two sessions or fewer' finding against the stored Rodolico text once it is ingested."
+   },
+   {
+    "slug": "family_playbook.md",
+    "source": "06_Family_and_Relational/family_meeting_playbook_90min.md",
+    "title": "Family Meeting Playbook (90-min)",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "(Tham & Solomon 2024)",
+    "detail": "This is an author-year citation with no reference line, journal, DOI or PMID anywhere on the page, so it cannot be verified.",
+    "suggested_fix": "Add a full reference entry with DOI or PMID in a References section."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "family_modalities.md",
+  "source": "06_Family_and_Relational/family_therapy_modalities_inpatient.md",
+  "title": "Library QA: Family Therapy Modalities (1 to check)",
+  "items": [
+   {
+    "slug": "family_modalities.md",
+    "source": "06_Family_and_Relational/family_therapy_modalities_inpatient.md",
+    "title": "Family Therapy Modalities",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "(Rodolico et al., *Lancet Psychiatry* 2022; 90 RCTs)",
+    "detail": "The page has no References section. Every citation is inline author-year with no DOI or PMID. This covers Rodolico 2022, Pharoah 2010, Chien 2024, Miklowitz 2021, Haselden 2019, Pitschel-Walz 2006, Ince 2016, Dixon 1999, Tham & Solomon 2024, Norheim 2025, Ma 2021, Butzlaff & Hooley 1998, Okpokoro 2014, Glick 1990 and Pilling 2026. No stored spans exist, so none of the specific numbers (ORs, CIs, RCT counts, percentages) could be verified.",
+    "suggested_fix": "Add a References section with a DOI or PMID for each cited study so the repository can store verbatim spans and check the numeric claims."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "evidence_inpatient.md",
+  "source": "07_Evidence_and_Reading/Inpatient_Evidence/evidence_inpatient.md",
+  "title": "Library QA: Evidence-Based Inpatient Psychiatry (4 to check)",
+  "items": [
+   {
+    "slug": "evidence_inpatient.md",
+    "source": "07_Evidence_and_Reading/Inpatient_Evidence/evidence_inpatient.md",
+    "title": "Evidence-Based Inpatient Psychiatry",
+    "severity": "medium",
+    "type": "mismatched_citation",
+    "quote": "77% response / 55% remission (BZD); 80–100% (ECT) | Case series and open studies — Bot 2026 (§7)",
+    "detail": "The stored Bot 2026 span covers benzodiazepine (mostly lorazepam) case series only: response 77%, remission 55%. It says nothing about ECT. The row still credits the ECT 80–100% figure to Bot 2026, and §7 gives no citation for that figure either.",
+    "suggested_fix": "Split the attribution. Credit the 77%/55% figures to Bot 2026 and give the ECT response range its own cited source, or mark it uncited."
+   },
+   {
+    "slug": "evidence_inpatient.md",
+    "source": "07_Evidence_and_Reading/Inpatient_Evidence/evidence_inpatient.md",
+    "title": "Evidence-Based Inpatient Psychiatry",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "is effective in up to 90% of acute catatonia cases",
+    "detail": "This figure has no citation. It sits directly beside the cited Bot 2026 pooled estimates (response 77%, remission 55%). A trainee may take '90%' as the expected effect when the page's own meta-analytic figure is lower.",
+    "suggested_fix": "Cite a source for 'up to 90%' or remove it, and lead with the Bot 2026 pooled response and remission figures."
+   },
+   {
+    "slug": "evidence_inpatient.md",
+    "source": "07_Evidence_and_Reading/Inpatient_Evidence/evidence_inpatient.md",
+    "title": "Evidence-Based Inpatient Psychiatry",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "Most effective; monitor for hypotension",
+    "detail": "The text just above says the authors rated confidence 'very low' and concluded only that combinations 'might be among the most effective options.' The table cell states 'Most effective' flatly. The summary-table row (OR 12.93 vs haloperidol alone) also drops the 'moderate agitation' qualifier. A trainee reading 'antipsychotic + BZD = most effective' could combine IM olanzapine with an IM benzodiazepine, which §3's own recommendation forbids.",
+    "suggested_fix": "Change to 'Possibly most effective (very low confidence)'. Restore 'moderate agitation' in the summary row. Add a cross-reference to the IM olanzapine + IM benzodiazepine caution."
+   },
+   {
+    "slug": "evidence_inpatient.md",
+    "source": "07_Evidence_and_Reading/Inpatient_Evidence/evidence_inpatient.md",
+    "title": "Evidence-Based Inpatient Psychiatry",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "Implement SPI+ (safety planning + structured telephone follow-up within 72 hours) for all patients at suicide risk",
+    "detail": "The stored span supports SPI+ only in VA ED patients not requiring hospitalization, in a non-randomized comparison. It does not state a 72-hour call window. The recommendation generalizes to 'all patients at suicide risk', including inpatient discharges, without flagging that extrapolation. The page's own interactive case makes exactly this point.",
+    "suggested_fix": "Note the source population and the extrapolation. Verify the 72-hour timing against the primary protocol."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "landmark_trials.md",
+  "source": "07_Evidence_and_Reading/Landmark_Trials/landmark_trials_page.md",
+  "title": "Library QA: Landmark Trials — Listen & Test (1 to check)",
+  "items": [
+   {
+    "slug": "landmark_trials.md",
+    "source": "07_Evidence_and_Reading/Landmark_Trials/landmark_trials_page.md",
+    "title": "Landmark Trials — Listen & Test",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "Moncrieff 2022 - Antidepressant Withdrawal",
+    "detail": "This entry has an audio file but no DOI or PubMed link. Without an identifier, a trainee cannot tell which 2022 Moncrieff paper the audio summarizes. The topic is clinically relevant (antidepressant discontinuation), so the source should be traceable.",
+    "suggested_fix": "Add the verified DOI/PMID for the intended paper. If none can be verified, mark it explicitly as unlinked."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "rounds_questions.md",
+  "source": "07_Evidence_and_Reading/Rounds_Questions/rounds_questions.md",
+  "title": "Library QA: High-Yield Rounds Questions (1 to check)",
+  "items": [
+   {
+    "slug": "rounds_questions.md",
+    "source": "07_Evidence_and_Reading/Rounds_Questions/rounds_questions.md",
+    "title": "High-Yield Rounds Questions",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "Lieberman et al., NEJM 2005.",
+    "detail": "Almost none of the ~100 'Key paper' lines carry a DOI or PMID. The only exceptions are the CATIE PubMed link (16172203) and the VA/DoD guideline URLs. Because of this, the repository holds no stored spans for this page and cannot verify any evidence claim on it.",
+    "suggested_fix": "Add a DOI or PMID to each Key paper line so spans can be stored and claims checked. Prioritize items with specific numbers (CATIE, Kane 1988, KINECT-3, ESCAPE-TRD, Nosyk 2024, McPheeters 2023)."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "therapy_reading_room.md",
+  "source": "07_Evidence_and_Reading/Therapy_Reading_Room/therapy_reading_room.md",
+  "title": "Library QA: The Therapy Reading Room (2 to check)",
+  "items": [
+   {
+    "slug": "therapy_reading_room.md",
+    "source": "07_Evidence_and_Reading/Therapy_Reading_Room/therapy_reading_room.md",
+    "title": "The Therapy Reading Room",
+    "severity": "medium",
+    "type": "internal_contradiction",
+    "quote": "Every PMID passed identity + retraction verification (2026-08-20)",
+    "detail": "The top banner and the footer say every listed paper was verified and attested in August 2026. The footer line also says Chien 2024 (PMID 39364773) was added on 2026-11-22 and is pending re-attestation. Both cannot be true for the current page. A reader trusting the banner would assume Chien was verified and signed.",
+    "suggested_fix": "Qualify the banner, e.g. 'except items marked pending re-attestation'. Alternatively, mark the Chien sentence inline as pending until it is attested."
+   },
+   {
+    "slug": "therapy_reading_room.md",
+    "source": "07_Evidence_and_Reading/Therapy_Reading_Room/therapy_reading_room.md",
+    "title": "The Therapy Reading Room",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "(Studdert et al., NEJM 2020)",
+    "detail": "This inline reference carries a specific quantitative claim: handgun ownership is linked to a three- to sevenfold higher suicide rate. It has no PMID or DOI and no stored span, so neither the paper's identity nor the number has been verified by the repository's pipeline. It sits inside the Shank entry, so readers may assume it passed the same check.",
+    "suggested_fix": "Add a verified PMID/DOI and a stored span for Studdert 2020 and check the 'three- to sevenfold' range against it. Otherwise, remove the number pending verification."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260709_ssnms_ms3.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-09_serotonin-syndrome-vs-nms_MS3.md",
+  "title": "Library QA: Serotonin Syndrome vs NMS (Jul 9) — MS3 (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260709_ssnms_ms3.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-09_serotonin-syndrome-vs-nms_MS3.md",
+    "title": "Serotonin Syndrome vs NMS (Jul 9) — MS3",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "the feature that most reliably separates it from NMS",
+    "detail": "The page teaches lead-pipe rigidity as the NMS muscle picture, and the table lists only clonus, myoclonus and tremor for SS. But Q6 lists rigidity as a marker of severe SS, and the Hunter rule includes hypertonia. A trainee could read rigidity as ruling out SS and under-triage the most dangerous, severe SS cases, where hypertonia can mask clonus.",
+    "suggested_fix": "Add a short caveat in Q2 or the table: in severe SS, hypertonia or rigidity (often truncal) can appear and mask clonus. Rigidity plus serotonergic exposure plus rising temperature signals severe SS, not a reason to exclude it."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260709_ssnms_res.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-09_serotonin-syndrome-vs-nms_Resident.md",
+  "title": "Library QA: Serotonin Syndrome vs NMS (Jul 9) — Resident (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260709_ssnms_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-09_serotonin-syndrome-vs-nms_Resident.md",
+    "title": "Serotonin Syndrome vs NMS (Jul 9) — Resident",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "essentially a single published case, restarted at 22 days with three years of recurrence-free follow-up",
+    "detail": "This describes a specific case report (restart interval, follow-up duration, outcome) with no citation. Neither reference [12] nor [13] plausibly covers a single-case report of LAI reintroduction in an NMS survivor.",
+    "suggested_fix": "Add the case report's citation with DOI/PMID, or soften the sentence to a general statement that direct evidence is sparse."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260713_agitation_res.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-13_acute-agitation-delirium_Resident.md",
+  "title": "Library QA: Acute Agitation & Delirium (Jul 13) — Resident (2 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260713_agitation_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-13_acute-agitation-delirium_Resident.md",
+    "title": "Acute Agitation & Delirium (Jul 13) — Resident",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "Management is supportive, remove the offending agent;",
+    "detail": "Teaching point 3(c) is flagged 'relevant here — oxybutynin!' and then recommends benzodiazepines for agitation. Teaching point 2 says benzodiazepines deepen non-withdrawal delirium. The one-screen summary resolves this: benzodiazepines are for the frank toxidrome only, and should still be avoided when anticholinergic burden is one contributor to multifactorial delirium 'as here'. A trainee reading 3(c) alone, as the discussion order invites, could give lorazepam to this patient.",
+    "suggested_fix": "Add the summary's caveat inline in 3(c): benzodiazepines apply to the frank anticholinergic toxidrome only; in multifactorial delirium with anticholinergic contribution, stop the drug and avoid benzodiazepines."
+   },
+   {
+    "slug": "cotw_20260713_agitation_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-13_acute-agitation-delirium_Resident.md",
+    "title": "Acute Agitation & Delirium (Jul 13) — Resident",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "but subsequent ED safety data have supported its use with monitoring",
+    "detail": "This is an empirical claim about post-2001 droperidol safety evidence. No inline citation is given, and none of references 1–8 obviously covers droperidol QTc safety in the ED. The umbrella review [4] is cited only for efficacy relative to olanzapine.",
+    "suggested_fix": "Faculty to add a primary ED droperidol safety source, or soften the claim to clinical-teaching language."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260720_bipolar_ms3.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-20_bipolar-mania_MS3.md",
+  "title": "Library QA: Bipolar Mania (Jul 20) — MS3 (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260720_bipolar_ms3.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-20_bipolar-mania_MS3.md",
+    "title": "Bipolar Mania (Jul 20) — MS3",
+    "severity": "medium",
+    "type": "internal_contradiction",
+    "quote": "concerned about four days of unusual behavior. Over the past week the patient has slept \"maybe two hours a night\"",
+    "detail": "The stem gives two different durations: four days of unusual behavior, but a week of near-absent sleep. Duration is a central teaching point here (≥1 week, or any duration if hospitalized; hypomania ≥4 days). An ambiguous timeline invites trainees to argue the wrong discriminator.",
+    "suggested_fix": "Pick one timeline. Either make it four days throughout, to showcase the hospitalization-overrides-duration teaching in Q1, or a week throughout."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260720_bipolar_res.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-20_bipolar-mania_Resident.md",
+  "title": "Library QA: Bipolar Mania (Jul 20) — Resident (3 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260720_bipolar_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-20_bipolar-mania_Resident.md",
+    "title": "Bipolar Mania (Jul 20) — Resident",
+    "severity": "medium",
+    "type": "unsupported_claim",
+    "quote": "any readmission (OR 0.39)",
+    "detail": "The stored Gomes 2023 span supports OR 0.209 for 30-day readmission (first-line vs no treatment). For readmission overall, it reports only a survival analysis: hazard ratio 2.27 for no treatment vs first-line medications. It gives no OR 0.39 for 'any readmission'. Inverting HR 2.27 gives about 0.44, and that would be a hazard ratio, not an odds ratio. The span also says 'first-line treatments', not 'guideline-concordant' regimens in general.",
+    "suggested_fix": "Keep 'OR 0.21' for 30-day readmission. Replace 'any readmission (OR 0.39)' with the span's figure: no-treatment had a shorter time to readmission and higher readmission risk (HR 2.27 vs first-line). Alternatively, faculty can confirm OR 0.39 from the full text."
+   },
+   {
+    "slug": "cotw_20260720_bipolar_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-20_bipolar-mania_Resident.md",
+    "title": "Bipolar Mania (Jul 20) — Resident",
+    "severity": "medium",
+    "type": "mismatched_citation",
+    "quote": "lamotrigine and antidepressant monotherapy are not acute-mania treatments** [1,5]",
+    "detail": "Reference 5 (Mari 2024) is, by its title, an overview of valproate efficacy. It does not plausibly support claims about lamotrigine or antidepressant monotherapy. Reference 6 (Haenen 2024, lamotrigine meta-analysis) is the obvious source for the lamotrigine part but is not cited here.",
+    "suggested_fix": "Cite [1,6] (or [1] alone) for this sentence. Check the Haenen span for its acute-mania findings before attaching it."
+   },
+   {
+    "slug": "cotw_20260720_bipolar_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-20_bipolar-mania_Resident.md",
+    "title": "Bipolar Mania (Jul 20) — Resident",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "~9–11% major malformation and dose-dependent neurodevelopmental harm",
+    "detail": "These are specific teratogenicity figures with no citation, and so is the Ebstein estimate ('on the order of 1 in 1,000–2,000'). Trainees will use them in counseling about pregnancy, and none of references 1–6 plausibly covers pregnancy-registry data.",
+    "suggested_fix": "Add a verified pregnancy-registry or meta-analytic source for the valproate malformation rate and the lithium/Ebstein absolute risk, or soften to qualitative wording pending a source."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260720_mdd_ms3.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-20_mdd-treatment-selection-augmentation_MS3.md",
+  "title": "Library QA: MDD — Treatment Selection (Jul 20) — MS3 (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260720_mdd_ms3.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-20_mdd-treatment-selection-augmentation_MS3.md",
+    "title": "MDD — Treatment Selection (Jul 20) — MS3",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "No early improvement (less than a 20% fall) by about 4 weeks predicts non-response",
+    "detail": "A specific quantitative predictive threshold (a fall of less than 20% at about 4 weeks) is stated with no citation, and no reference in the list covers early-improvement prediction. The early-improvement literature is often framed at about 2 weeks. The time point and threshold should be checked against a primary source before trainees act on them. Q2's parallel phrasing ('absence of *any* improvement by 4 weeks') uses a different criterion than this 20% threshold.",
+    "suggested_fix": "Add a primary source for the early-improvement predictor, verify the time window and threshold, and harmonize the Q2 and management-ladder wording."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260720_mdd_res.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-20_mdd-treatment-selection-augmentation_Resident.md",
+  "title": "Library QA: MDD — Treatment Selection (Jul 20) — Resident (2 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260720_mdd_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-20_mdd-treatment-selection-augmentation_Resident.md",
+    "title": "MDD — Treatment Selection (Jul 20) — Resident",
+    "severity": "medium",
+    "type": "internal_contradiction",
+    "quote": "given ≥3 episodes (many guidelines favor indefinite maintenance after ≥3 recurrences)",
+    "detail": "The plan is justified by ≥3 episodes, but the parenthetical cites a threshold of ≥3 recurrences, which means ≥4 episodes. This patient has 3 lifetime episodes, i.e. 2 recurrences, so the cited rationale does not support the plan as written. The Management section repeats 'given ≥3 lifetime episodes.' The guideline claim also has no citation.",
+    "suggested_fix": "Make the episode/recurrence wording consistent; most sources frame long-term maintenance around ≥3 episodes. Attribute the threshold to a named guideline with a citation, checked against the primary source."
+   },
+   {
+    "slug": "cotw_20260720_mdd_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-20_mdd-treatment-selection-augmentation_Resident.md",
+    "title": "MDD — Treatment Selection (Jul 20) — Resident",
+    "severity": "medium",
+    "type": "possibly_outdated_or_unsafe",
+    "quote": "aripiprazole/brexpiprazole/cariprazine or lithium — chosen collaboratively around her weight and sexual-function priorities",
+    "detail": "Lithium is grouped with the 'low-metabolic-risk' agents (also in Q3 and Q7) for a patient with BMI 31 who is worried about weight gain. Standard references describe weight gain as a common lithium adverse effect, along with hypothyroidism and renal effects. A trainee could present lithium to this patient as weight-friendly. The page's own VAST-D discussion also notes a weight-gain signal for aripiprazole.",
+    "suggested_fix": "Rephrase so lithium is not called low-metabolic-risk. For example: partial agonists carry lower metabolic burden than quetiapine/olanzapine; lithium is a well-evidenced alternative with its own weight, thyroid and renal burden. Verify against a current prescribing reference."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260723_suiciderisk_ms3.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-23_suicide-risk-assessment-safety-planning_MS3.md",
+  "title": "Library QA: Suicide Risk & Safety Planning (Jul 23) — MS3 (3 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260723_suiciderisk_ms3.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-23_suicide-risk-assessment-safety-planning_MS3.md",
+    "title": "Suicide Risk & Safety Planning (Jul 23) — MS3",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "the method behind about half of US suicide deaths, and the one with by far the highest case fatality",
+    "detail": "This is a specific epidemiologic statistic (share of US suicide deaths and comparative case fatality) with no citation. None of the seven references obviously covers it, and none has a stored span supporting it.",
+    "suggested_fix": "Attach a source for the firearm proportion and case-fatality claim, such as national surveillance data or a review faculty has verified, or soften it to unquantified teaching language."
+   },
+   {
+    "slug": "cotw_20260723_suiciderisk_ms3.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-23_suicide-risk-assessment-safety-planning_MS3.md",
+    "title": "Suicide Risk & Safety Planning (Jul 23) — MS3",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "asking about suicide does not create or increase suicidal ideation.",
+    "detail": "Q4 explicitly asks 'what does the evidence say?' but no reference supports the iatrogenic-risk claim. A trainee reading the page cannot trace the evidence it promises.",
+    "suggested_fix": "Add a verified citation for the finding that asking about suicide does not increase ideation, such as a systematic review faculty selects, or remove the phrase 'what does the evidence say'."
+   },
+   {
+    "slug": "cotw_20260723_suiciderisk_ms3.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-23_suicide-risk-assessment-safety-planning_MS3.md",
+    "title": "Suicide Risk & Safety Planning (Jul 23) — MS3",
+    "severity": "medium",
+    "type": "unsupported_claim",
+    "quote": "brief follow-up contact (\"caring contacts\") after discharge is associated with better engagement [4]",
+    "detail": "The stored span for [4] covers a combined intervention ('The intervention combines SPI and telephone follow-up'). It does not isolate an effect of follow-up contact alone, and it does not study 'caring contacts', which is a distinct intervention. Attributing a caring-contacts association to [4] goes beyond what the span licenses.",
+    "suggested_fix": "Reword to 'SPI combined with structured telephone follow-up was associated with higher odds of attending outpatient care [4]'. Drop the 'caring contacts' label, or cite a separate verified source for caring contacts."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260723_suiciderisk_res.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-23_suicide-risk-assessment-safety-planning_Resident.md",
+  "title": "Library QA: Suicide Risk & Safety Planning (Jul 23) — Resident (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260723_suiciderisk_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-23_suicide-risk-assessment-safety-planning_Resident.md",
+    "title": "Suicide Risk & Safety Planning (Jul 23) — Resident",
+    "severity": "medium",
+    "type": "unsupported_claim",
+    "quote": "a systematic review of 26 studies supports feasibility, acceptability, and improvements across suicidality, hopelessness, and treatment engagement [8]",
+    "detail": "The stored Ferguson span supports feasibility, acceptability, and 'improvements in each of these domains', but it does not name the domains and does not give a study count of 26. It also says heterogeneity of interventions and designs makes 'the specific impact of the SPI difficult to both determine and generalize'. The page reports the positive findings without that limitation, and the '26 studies' figure and domain list are not licensed by the span.",
+    "suggested_fix": "Verify the study count and domains against the full abstract. Add the review's own caveat that heterogeneous designs and combined interventions limit attribution to SPI alone."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260726_etohwd_ms3.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-26_alcohol-withdrawal-delirium-tremens_MS3.md",
+  "title": "Library QA: Alcohol Withdrawal & DT (Jul 26) — MS3 (2 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260726_etohwd_ms3.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-26_alcohol-withdrawal-delirium-tremens_MS3.md",
+    "title": "Alcohol Withdrawal & DT (Jul 26) — MS3",
+    "severity": "medium",
+    "type": "internal_contradiction",
+    "quote": "oral naltrexone 50 mg/d",
+    "detail": "The page gives a specific naltrexone dose, but the closing note states 'Dosing is intentionally omitted; follow your institution's protocol.' Both cannot be true. The stored McPheeters span also does not state a dose.",
+    "suggested_fix": "Either remove '50 mg/d' to match the no-dosing policy, or revise the footer to say benzodiazepine and thiamine dosing is omitted. If the dose is kept, verify it against a primary source."
+   },
+   {
+    "slug": "cotw_20260726_etohwd_ms3.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-26_alcohol-withdrawal-delirium-tremens_MS3.md",
+    "title": "Alcohol Withdrawal & DT (Jul 26) — MS3",
+    "severity": "medium",
+    "type": "mismatched_citation",
+    "quote": "They are the only class shown to reduce withdrawal",
+    "detail": "Reference [3] is titled 'Phenobarbital and alcohol withdrawal syndrome: a systematic review and meta-analysis.' A phenobarbital meta-analysis is an unlikely source for the claim that benzodiazepines are the ONLY class that reduces seizures and delirium. It may even support efficacy for another class, which would undercut 'only.' No stored span is available to confirm.",
+    "suggested_fix": "Cite a source that directly supports benzodiazepine efficacy for seizures and DT (for example the ASAM guideline already listed as [8]). Consider softening 'only class' to 'the best-established class,' pending faculty check of [3]."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260726_etohwd_res.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-26_alcohol-withdrawal-delirium-tremens_Resident.md",
+  "title": "Library QA: Alcohol Withdrawal & DT (Jul 26) — Resident (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260726_etohwd_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-07-26_alcohol-withdrawal-delirium-tremens_Resident.md",
+    "title": "Alcohol Withdrawal & DT (Jul 26) — Resident",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "**Add phenobarbital** per institutional protocol",
+    "detail": "The page's own synthesis says respiratory harms cluster with late phenobarbital stacked on high-dose benzodiazepines. This patient has already received 26 mg lorazepam in 9 hours at hour ~62, which is exactly that scenario. The plan says 'add' and then 'stop the parallel benzodiazepine', but it never tells the trainee that tonight's use is a rescue-in-the-harm-zone situation. A trainee could read 'Add phenobarbital' as license to stack.",
+    "suggested_fix": "Say explicitly that this patient is in the late/high-benzodiazepine-load scenario. Phenobarbital here should be given only with ICU-level airway monitoring and with benzodiazepine dosing deliberately stopped or reduced, per pharmacy/protocol."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260803_lithium_ms3.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-08-03_lithium-monitoring-toxicity-interactions_MS3.md",
+  "title": "Library QA: Lithium — Monitoring & Toxicity (Aug 3) — MS3 (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260803_lithium_ms3.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-08-03_lithium-monitoring-toxicity-interactions_MS3.md",
+    "title": "Lithium — Monitoring & Toxicity (Aug 3) — MS3",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "Restoring intravascular volume restores renal perfusion, restores GFR, and is the intervention that actually lowers the level.",
+    "detail": "In Q5, saline is presented as THE intervention that lowers the level. But Q6 says this same patient (AKI, depressed consciousness) already meets EXTRIP 'recommended' criteria for extracorporeal treatment. A trainee reading Q5 alone may conclude that fluids suffice and delay the dialysis discussion. The 'next two hours' list mentions calling nephrology but never mentions considering dialysis.",
+    "suggested_fix": "Add to Q5 a line such as 'and decide with nephrology/toxicology now whether she already meets dialysis criteria (see Q6)'. Alternatively, soften 'the intervention' to 'the first intervention'."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260803_lithium_res.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-08-03_lithium-monitoring-toxicity-interactions_Resident.md",
+  "title": "Library QA: Lithium — Monitoring & Toxicity (Aug 3) — Resident (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260803_lithium_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-08-03_lithium-monitoring-toxicity-interactions_Resident.md",
+    "title": "Lithium — Monitoring & Toxicity (Aug 3) — Resident",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "watch closely for over-correction given the concentrating defect.",
+    "detail": "In a patient with Li-NDI who cannot concentrate urine, the main risk of isotonic saline is hypernatremia: free water is lost while sodium is retained. 'Over-correction' is ambiguous, and a trainee may read it as volume overload and monitor the wrong parameter.",
+    "suggested_fix": "Name the risk explicitly, e.g. 'watch serum sodium closely (risk of hypernatremia with saline in Li-NDI) and track urine output.'"
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260810_panic_ms3.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-08-10_anxiety-panic-disorder_MS3.md",
+  "title": "Library QA: Panic Disorder (Aug 10) — MS3 (2 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260810_panic_ms3.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-08-10_anxiety-panic-disorder_MS3.md",
+    "title": "Panic Disorder (Aug 10) — MS3",
+    "severity": "medium",
+    "type": "unsupported_claim",
+    "quote": "found that SSRIs, SNRIs, tricyclics, benzodiazepines, and MAOIs all beat placebo for remission",
+    "detail": "The stored span for [1] (Chawla 2022) supports only three things: the 87-study / 12,800-participant count; the remission SUCRA ranking (benzodiazepines 84.5% first, TCAs 68.7%, SSRIs 66.4%); and a cluster ranking showing SSRIs with high remission and low adverse events. It does not license that SNRIs and MAOIs beat placebo. Nor does it license the individual-drug claim 'among individual SSRIs sertraline and escitalopram had high remission with acceptable adverse-effect rates', or the management-ladder line 'sertraline or escitalopram are reasonable first choices [1]'. The summary also omits that benzodiazepines ranked first for remission, which the licensed claim foregrounds.",
+    "suggested_fix": "Restate [1] within its span. Benzodiazepines ranked highest for remission, followed by TCAs and SSRIs; considering remission and adverse events together, SSRIs offered high remission with low adverse-event risk. Either verify the sertraline/escitalopram and SNRI/MAOI-vs-placebo statements against the full paper and add a stored span, or re-anchor them to another source."
+   },
+   {
+    "slug": "cotw_20260810_panic_ms3.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-08-10_anxiety-panic-disorder_MS3.md",
+    "title": "Panic Disorder (Aug 10) — MS3",
+    "severity": "medium",
+    "type": "internal_contradiction",
+    "quote": "so these episodes are not a heart attack and not a dangerous rhythm",
+    "detail": "The page's own differential says of arrhythmia (e.g., SVT): 'Capture during an episode is what settles it.' A resting ECG between episodes therefore cannot exclude a paroxysmal rhythm. The same Q7 paragraph also warns against 'Claiming more than the tests show.' A trainee may learn to tell patients an arrhythmia is ruled out by a normal interictal ECG.",
+    "suggested_fix": "Soften to what the evidence supports, e.g. 'nothing in her tests, history or exam points to a dangerous rhythm'. Alternatively, reconcile with the Q2 table by noting that the classic history plus normal workup makes arrhythmia unlikely, without saying it is excluded."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260827_bpd_res.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-08-27_borderline-personality-disorder_Resident.md",
+  "title": "Library QA: Borderline Personality Disorder (Aug 27) — Resident (2 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260827_bpd_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-08-27_borderline-personality-disorder_Resident.md",
+    "title": "Borderline Personality Disorder (Aug 27) — Resident",
+    "severity": "medium",
+    "type": "unsupported_claim",
+    "quote": "GPM performed comparably to DBT in the principal head-to-head trial and is designed for dissemination to general psychiatrists and residents [8].",
+    "detail": "The stored span for ref 8 (Links & Ross) supports the dissemination purpose. It also says GPM 'is in development but shows promise.' It says nothing about a head-to-head trial or equivalence with DBT. The page's stronger framing, 'the trial literature justifies a generalist alternative,' rests only on this narrative review. The span's hedged tone ('shows promise') sits uneasily with an equivalence claim.",
+    "suggested_fix": "Keep the dissemination clause on [8]. For the comparable-to-DBT claim, either cite the primary RCT (faculty to supply and verify) or soften it to match the span, e.g. 'GPM shows promise as an effective, accessible, widely disseminable therapy [8].'"
+   },
+   {
+    "slug": "cotw_20260827_bpd_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-08-27_borderline-personality-disorder_Resident.md",
+    "title": "Borderline Personality Disorder (Aug 27) — Resident",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "durable at follow-up (g=0.45)",
+    "detail": "In the same sentence, the Cristea et al. effects are called 'durable at follow-up (g=0.45)' and then 'unstable at follow-up.' A trainee cannot tell which to take away, and Q3 asks residents to cite these numbers.",
+    "suggested_fix": "Reconcile the two statements. For example: the follow-up point estimate was g=0.45, but it rested on fewer trials and was not robust to risk-of-bias adjustment. Verify the wording against the Cristea 2017 abstract."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260831_catatonia_ms3.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-08-31_catatonia-recognition-workup-treatment_MS3.md",
+  "title": "Library QA: Catatonia (Aug 31) — MS3 (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260831_catatonia_ms3.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-08-31_catatonia-recognition-workup-treatment_MS3.md",
+    "title": "Catatonia (Aug 31) — MS3",
+    "severity": "medium",
+    "type": "internal_contradiction",
+    "quote": "are first-line treatment for catatonia regardless of the underlying cause [1,2]",
+    "detail": "Q5 says benzodiazepines/ECT are first-line \"regardless of the underlying cause.\" The facilitator take-home says \"lorazepam and/or ECT are first-line for most causes.\" The absolute version may lead a trainee to treat symptomatically and stop there when the cause is medical. Example: anti-NMDA-receptor encephalitis, which the page itself flags, needs cause-directed treatment.",
+    "suggested_fix": "Align both statements, e.g., \"first-line symptomatic treatment across most causes, alongside treatment of any underlying medical cause.\""
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260831_catatonia_res.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-08-31_catatonia-recognition-workup-treatment_Resident.md",
+  "title": "Library QA: Catatonia (Aug 31) — Resident (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260831_catatonia_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-08-31_catatonia-recognition-workup-treatment_Resident.md",
+    "title": "Catatonia (Aug 31) — Resident",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "Titrate to BFCRS resolution, not to sedation.",
+    "detail": "A trainee could read this as 'push lorazepam past sedation'. In a dehydrated patient evolving toward malignant catatonia, that risks oversedation, respiratory depression or aspiration. The stored BAP span says an adequate trial may end when titration has been stopped due to side effects, so dose-limiting side effects are a valid endpoint. The page also never defines an adequate trial, although its facilitator notes warn against calling 0.5 mg BID a failure. The stored span gives the numbers the page omits: an adequate trial reaches at least 16 mg/day, and in malignant catatonia lorazepam starts at 8 mg/day and goes up to a maximum of 24 mg/day.",
+    "suggested_fix": "Reword to say: titrate to BFCRS response rather than using sedation as the target, but hold or reduce for oversedation or respiratory compromise. Consider adding the BAP adequate-trial definition and the malignant-catatonia dosing as the guideline states them, with faculty confirming the exact wording."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260907_fep_res.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-09-07_first-episode-psychosis_Resident.md",
+  "title": "Library QA: First-Episode Psychosis (Sep 7) — Resident (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260907_fep_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-09-07_first-episode-psychosis_Resident.md",
+    "title": "First-Episode Psychosis (Sep 7) — Resident",
+    "severity": "medium",
+    "type": "internal_contradiction",
+    "quote": "discontinued six weeks ago because \"it made the voices louder\"",
+    "detail": "The stem dates the voices to the last two weeks ('For two weeks he has experienced two voices conversing'). Yet he stopped cannabis six weeks ago because it made the voices louder. Both cannot be true unless earlier hallucinations existed, and the stem never says so. Hallucination onset matters for the Q1 timeline reasoning and the substance-induced differential.",
+    "suggested_fix": "Clarify the hallucination timeline. Options: state that intermittent voices began months ago and the conversing/commentary voices began two weeks ago, or change the roommate's quote to refer to paranoia rather than voices."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260923_agitation_ms3.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-09-23_acute-agitation-delirium_MS3.md",
+  "title": "Library QA: Agitation & Delirium in the ED (Sep 23) — MS3 (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260923_agitation_ms3.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-09-23_acute-agitation-delirium_MS3.md",
+    "title": "Agitation & Delirium in the ED (Sep 23) — MS3",
+    "severity": "medium",
+    "type": "unsupported_claim",
+    "quote": "for delirium not due to alcohol or benzodiazepine withdrawal, a low-dose antipsychotic (e.g., haloperidol or an atypical) is preferred, and benzodiazepines should generally be AVOIDED because they can deepen confusion and worsen delirium in older adults [1]",
+    "detail": "The only stored span for ref [1] (Project BETA psychopharmacology) covers two things: benzodiazepines as first-line for stimulant/recreational-drug intoxication, and respiratory depression with parenteral benzodiazepines. It does not mention delirium, antipsychotic preference or avoiding benzodiazepines in older adults. The span does not contradict the page, but it does not license the claim either. The same attribution recurs in the Workup summary (\"avoid benzodiazepines outside withdrawal syndromes [1]\").",
+    "suggested_fix": "Faculty to pull the delirium section of Wilson et al. 2012 and store a span that supports the antipsychotic-preferred / avoid-benzodiazepine statement, or re-attribute the claim to a source that states it."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260923_agitation_res.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-09-23_acute-agitation-delirium_Resident.md",
+  "title": "Library QA: Agitation & Delirium in the ED (Sep 23) — Resident (2 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260923_agitation_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-09-23_acute-agitation-delirium_Resident.md",
+    "title": "Agitation & Delirium in the ED (Sep 23) — Resident",
+    "severity": "medium",
+    "type": "unsupported_claim",
+    "quote": "(4) hypoactive delirium as the miss-prone phenotype [10]",
+    "detail": "The stored Schonnop 2022 span reports four themes behind missed delirium: varied approaches and infrequent screening-tool use, assessment seen as time-consuming and low priority, unclear responsibility, and the need for a functional understanding. It does not mention the hypoactive phenotype. Citing [10] for 'hypoactive delirium as the miss-prone phenotype' attributes to the paper a finding its stored span does not license. Q6 states the hypoactive point as general teaching without a citation, which is fine.",
+    "suggested_fix": "Remove [10] from this facilitator bullet or replace it with a source that actually reports hypoactive delirium as the miss-prone subtype. Alternatively, reframe the bullet around the themes [10] does report, such as unclear ownership and low priority."
+   },
+   {
+    "slug": "cotw_20260923_agitation_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-09-23_acute-agitation-delirium_Resident.md",
+    "title": "Agitation & Delirium in the ED (Sep 23) — Resident",
+    "severity": "medium",
+    "type": "unsupported_claim",
+    "quote": "intubation risk appears dose- and setting-dependent [6]",
+    "detail": "The stored Sullivan 2020 span supports only these points: 13 studies; 85% sedation; 20% airway management; and in the four comparator studies, nonsignificant increases in sedation (RR 1.95) and intubation (RR 2.44). It does not license 'dose- and setting-dependent' intubation risk, nor the listed emergence phenomena, hypersalivation and vomiting. The page's strongest intubation evidence is in the stored Cole 2016 span [13]: 39% intubated with ketamine vs 4% with haloperidol. The page cites [13] only for speed, so the facilitator's 'intubation signal' has no figure anchoring it.",
+    "suggested_fix": "Limit the [6] attribution to what the span supports (85% sedation, 20% airway management, comparator differences not significant). Attach the intubation signal to [13] with its numbers (39% vs 4%). Source the adverse-effect list and dose-dependence claim separately, or present them as general teaching."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260928_mania_ms3.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-09-28_bipolar-mania_MS3.md",
+  "title": "Library QA: Bipolar Mania (Sep 28) — MS3 (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260928_mania_ms3.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-09-28_bipolar-mania_MS3.md",
+    "title": "Bipolar Mania (Sep 28) — MS3",
+    "severity": "medium",
+    "type": "possibly_outdated_or_unsafe",
+    "quote": "Valproate is teratogenic — pregnancy testing and counseling are mandatory in patients who can become pregnant [1,2,4].",
+    "detail": "The page treats testing and counseling as sufficient. Current regulatory guidance (as I understand it, e.g. EMA/MHRA pregnancy-prevention requirements) states more than this. Valproate should generally not be started in people who can become pregnant unless other treatments are ineffective or not tolerated, and then only under a formal pregnancy-prevention program. Recent UK guidance also extends caution to some male patients. A trainee could read this line as 'valproate is fine once a pregnancy test is negative.' Must be checked against a current primary source or regulatory statement.",
+    "suggested_fix": "Reword to say that valproate is generally avoided in patients who can become pregnant and that, if it is used, a formal pregnancy-prevention program applies. Cite the current guideline or regulatory source."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20260928_mania_res.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-09-28_bipolar-mania_Resident.md",
+  "title": "Library QA: Bipolar Mania (Sep 28) — Resident (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20260928_mania_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-09-28_bipolar-mania_Resident.md",
+    "title": "Bipolar Mania (Sep 28) — Resident",
+    "severity": "medium",
+    "type": "possibly_outdated_or_unsafe",
+    "quote": "Approximately 15–20% of people with bipolar disorder die by suicide",
+    "detail": "The 15–20% lifetime suicide-death figure comes from older, hospital-based cohorts. Contemporary population-based estimates are generally lower, in the single digits to the low teens, with a markedly elevated standardized mortality ratio. The claim is attributed to [2] (Nierenberg 2023 JAMA review), but no stored span exists to confirm that the review gives this range. Overstating the figure is not directly dangerous, but it miscalibrates trainees and may misattribute evidence.",
+    "suggested_fix": "Check the figure against [2] and state the range exactly as the review gives it. Consider pairing it with a relative-risk framing."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20261005_mddaug_ms3.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-10-05_mdd-treatment-selection-augmentation_MS3.md",
+  "title": "Library QA: MDD Treatment Selection & Augmentation (Oct 5) — MS3 (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20261005_mddaug_ms3.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-10-05_mdd-treatment-selection-augmentation_MS3.md",
+    "title": "MDD Treatment Selection & Augmentation (Oct 5) — MS3",
+    "severity": "medium",
+    "type": "internal_contradiction",
+    "quote": "≥4–6 weeks at a therapeutic dose",
+    "detail": "Q1 defines an adequate trial as ≥4–6 weeks at a therapeutic dose. The Facilitator 'Board hook' says 'adequate trial ≈ 6–8 weeks at a therapeutic dose', with a separate early-improvement check at about 4 weeks. Students will meet both numbers on the same page. Her 6 weeks at 100 mg is 'adequate' under Q1 but borderline under the board hook.",
+    "suggested_fix": "Use one definition throughout. One option is to separate the early-improvement checkpoint (2–4 weeks, <20% improvement → adjust) from the full adequate-trial duration, and state each once. Check the wording against CANMAT 2023 [1]."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20261005_mddaug_res.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-10-05_mdd-treatment-selection-augmentation_Resident.md",
+  "title": "Library QA: MDD Treatment Selection & Augmentation (Oct 5) — Resident (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20261005_mddaug_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-10-05_mdd-treatment-selection-augmentation_Resident.md",
+    "title": "MDD Treatment Selection & Augmentation (Oct 5) — Resident",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "which he meets only if the escitalopram trial counts as \"failed\" (<25–50% improvement) despite the venlafaxine partial response",
+    "detail": "The logic is inverted. Escitalopram gave about 20% MADRS improvement, so it fails under either threshold the page gives. The open question is the venlafaxine trial: 34→24 is about 29% improvement. That counts as failure under the <50% non-response threshold but not under <25%. As written, a trainee could misapply the TRD definition, which the page says gates esketamine access.",
+    "suggested_fix": "Reword along these lines: 'he meets this if the venlafaxine partial response (~29% MADRS improvement) is counted as an inadequate response (<50%); the escitalopram trial (~20%) clearly qualifies.' State which non-response threshold the page uses."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20261012_safety_ms3.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-10-12_suicide-risk-assessment-safety-planning_MS3.md",
+  "title": "Library QA: Suicide Risk & Safety Planning (Oct 12) — MS3 (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20261012_safety_ms3.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-10-12_suicide-risk-assessment-safety-planning_MS3.md",
+    "title": "Suicide Risk & Safety Planning (Oct 12) — MS3",
+    "severity": "medium",
+    "type": "unsupported_claim",
+    "quote": "Use direct questioning and a structured interview rather than relying on spontaneous disclosure [2].",
+    "detail": "Powsner [2] is cited for several specific practice recommendations. The stored span says only that screening, assessment and mitigation are distinct and that complex presentations depend on clinical assessment. None of the following is in the span: direct questioning over spontaneous disclosure (Q1); 'collaboratively arrange a feasible reduction in access before any discharge [2]' (Q4); 'sobriety alone does not establish safety [2]' (Q3); the admission-escalation criteria (Q6); and 'do not use a contract as evidence of safety ... [2]' (facilitator notes). The full paper may support some of these, but the repository cannot currently verify them.",
+    "suggested_fix": "Check the full Powsner text and store spans for each recommendation. Otherwise, either drop the [2] tag from statements that are general clinical teaching, or cite a source whose stored span supports them."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20261012_safety_res.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-10-12_suicide-risk-assessment-safety-planning_Resident.md",
+  "title": "Library QA: Suicide Risk & Safety Planning (Oct 12) — Resident (2 to check)",
+  "items": [
+   {
+    "slug": "cotw_20261012_safety_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-10-12_suicide-risk-assessment-safety-planning_Resident.md",
+    "title": "Suicide Risk & Safety Planning (Oct 12) — Resident",
+    "severity": "medium",
+    "type": "mismatched_citation",
+    "quote": "\"Denies SI, no plan or intent, contracts for safety\" is the exemplar of what",
+    "detail": "Q8 cites [1,2] for what not to write in a risk formulation. Franklin et al. [2] is a meta-analysis of the predictive accuracy of risk factors (stored span: prediction only slightly better than chance). It says nothing about documentation practice or safety contracts.",
+    "suggested_fix": "Drop [2] from this sentence, or reword so [2] supports only the point that risk-factor checklists predict poorly. Confirm that [1] actually addresses documentation or no-suicide contracts."
+   },
+   {
+    "slug": "cotw_20261012_safety_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-10-12_suicide-risk-assessment-safety-planning_Resident.md",
+    "title": "Suicide Risk & Safety Planning (Oct 12) — Resident",
+    "severity": "medium",
+    "type": "unsupported_claim",
+    "quote": "do not use a fixed blood alcohol threshold or sobriety alone to authorize discharge [1]",
+    "detail": "The stored Powsner span only distinguishes screening, assessment and mitigation and stresses clinical assessment over tools. Several specific directives are attributed to [1] that the span does not license: no fixed BAL threshold; verifying means arrangements before discharge (\"verify the arrangement before relying on it in a discharge decision [1]\"); no-suicide contracts in the facilitator notes; and admission under local policy. The full text may support them, but the stored evidence does not.",
+    "suggested_fix": "Faculty should check the Powsner full text for each directive. Where it is not supported, present the directive as clinical teaching without [1], or add a source that does support it."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20261109_lithium_ms3.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-11-09_lithium-monitoring-toxicity-interactions_MS3.md",
+  "title": "Library QA: Lithium: Monitoring, Toxicity & Interactions (Nov 9) — MS3 (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20261109_lithium_ms3.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-11-09_lithium-monitoring-toxicity-interactions_MS3.md",
+    "title": "Lithium: Monitoring, Toxicity & Interactions (Nov 9) — MS3",
+    "severity": "medium",
+    "type": "possibly_outdated_or_unsafe",
+    "quote": "restoring volume and sodium is the main \"antidote,\" because it restores renal lithium clearance",
+    "detail": "The case patient is already hypernatremic (Na 148). Long-term lithium can cause nephrogenic diabetes insipidus. Unmonitored isotonic saline in that setting can worsen hypernatremia. Standard toxicology guidance I am aware of supports volume repletion but advises close sodium monitoring and adjusting fluid tonicity if free-water loss or nephrogenic DI is present. This page gives an unqualified 'restore sodium' message beside a sodium of 148, which a trainee could carry into practice. Verify against a primary source such as reference [2].",
+    "suggested_fix": "Add a qualifier, e.g. 'monitor sodium closely — lithium can cause nephrogenic diabetes insipidus, so a hypernatremic patient may need fluid tonicity adjusted with supervising team/nephrology input.'"
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20261109_lithium_res.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-11-09_lithium-monitoring-toxicity-interactions_Resident.md",
+  "title": "Library QA: Lithium: Monitoring, Toxicity & Interactions (Nov 9) — Resident (2 to check)",
+  "items": [
+   {
+    "slug": "cotw_20261109_lithium_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-11-09_lithium-monitoring-toxicity-interactions_Resident.md",
+    "title": "Lithium: Monitoring, Toxicity & Interactions (Nov 9) — Resident",
+    "severity": "medium",
+    "type": "internal_contradiction",
+    "quote": "vs. CKD stage 3a, NDI, this neurotoxic event",
+    "detail": "The stem gives baseline eGFR ~62, which falls in the G2 range (60–89), not stage 3a (45–59). The current Cr of 1.9 reflects acute kidney injury during toxicity and cannot be used to stage CKD. Q6 also labels eGFR ~62 as CKD without mentioning albuminuria or other markers of kidney damage.",
+    "suggested_fix": "Either change the baseline eGFR to a stage 3a value (e.g., ~55), or describe him as 'eGFR ~62 (G2), with staging to be reassessed after recovery from AKI'. Make Q6 and Q7 agree."
+   },
+   {
+    "slug": "cotw_20261109_lithium_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-11-09_lithium-monitoring-toxicity-interactions_Resident.md",
+    "title": "Lithium: Monitoring, Toxicity & Interactions (Nov 9) — Resident",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "isotonic saline resuscitation with careful correction of hypernatremia",
+    "detail": "He has lithium-induced NDI, urine osm 180, and Na 149. Isotonic saline (~300 mOsm/kg) given to a patient who can only excrete dilute urine can retain sodium and worsen hypernatremia. A trainee could give saline without the close sodium monitoring this requires. The page warns against overcorrection but not against worsening. Check against a primary source.",
+    "suggested_fix": "Add a caution: in lithium NDI, saline can raise serum Na. Check Na frequently (e.g., q4–6h alongside lithium levels), switch to hypotonic fluids once volume-replete, and involve nephrology."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20261123_bpd_ms3.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-11-23_borderline-personality-disorder_MS3.md",
+  "title": "Library QA: Borderline Personality Disorder (Nov 23) — MS3 (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20261123_bpd_ms3.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-11-23_borderline-personality-disorder_MS3.md",
+    "title": "Borderline Personality Disorder (Nov 23) — MS3",
+    "severity": "medium",
+    "type": "internal_contradiction",
+    "quote": "recurrent crisis behavior dating to adolescence",
+    "detail": "Q1 states that the crisis pattern dates to adolescence, and Differential #1 repeats it ('pervasive pattern since adolescence'). The stem never establishes onset. It gives four ED visits in 14 months and a 'long pattern' of relationships. Q2 then tells the learner to 'Clarify the duration of the reported symptoms', which implies duration is still unknown. Trainees may learn to assert developmental onset that the history has not established, which is the very premature-labeling error the case warns against.",
+    "suggested_fix": "Either add adolescent onset to the Part 2 stem (for example, self-injury first at age 15), or change Q1 and Differential #1 to 'a pattern whose onset and duration still need clarification'."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20261123_bpd_res.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-11-23_borderline-personality-disorder_Resident.md",
+  "title": "Library QA: Borderline Personality Disorder (Nov 23) — Resident (1 to check)",
+  "items": [
+   {
+    "slug": "cotw_20261123_bpd_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-11-23_borderline-personality-disorder_Resident.md",
+    "title": "Borderline Personality Disorder (Nov 23) — Resident",
+    "severity": "medium",
+    "type": "mismatched_citation",
+    "quote": "sobriety-phase reassessment clarifies — and in men this is often the only label recorded, hiding the underlying pattern [3].",
+    "detail": "Reference [3] (Grant 2008) is a community epidemiologic survey of prevalence, correlates, disability and comorbidity. Judging by its title, it does not address what clinicians record in charts. The page itself says in Q4 that 'That survey does not establish causes of clinical presentation or referral differences.' Q4 also warns against 'leaning on a stereotype,' while this line asserts a sex-specific labeling pattern. The citation and claim are mismatched, and they sit in tension with Q4.",
+    "suggested_fix": "Remove the sex-specific clause or soften it to a hedged clinical observation without [3]. Alternatively, cite a source that actually studies diagnostic labeling by sex, after faculty verification. Keep [3] only for comorbidity if the paper supports that."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cotw_20261130_catatonia_res.md",
+  "source": "08_Cases_and_Simulation/case-of-the-week/2026-11-30_catatonia-recognition-ect-clozapine_Resident.md",
+  "title": "Library QA: Catatonia: Overshadowing, ECT & Clozapine (Nov 30) — Resident (2 to check)",
+  "items": [
+   {
+    "slug": "cotw_20261130_catatonia_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-11-30_catatonia-recognition-ect-clozapine_Resident.md",
+    "title": "Catatonia: Overshadowing, ECT & Clozapine (Nov 30) — Resident",
+    "severity": "medium",
+    "type": "possibly_outdated_or_unsafe",
+    "quote": "a gap of more than a few days means starting over, not resuming the old dose",
+    "detail": "US clozapine labeling, as I understand it, tells prescribers to re-titrate from the starting dose once doses have been missed for 2 or more days (about 48 hours). 'More than a few days' is looser than that. A trainee could read it as permission to resume a full dose after a 2–3 day gap, risking seizures, orthostasis or cardiovascular collapse. In this case the gap is six weeks, so the case itself is unaffected, but the rule is stated generally. Check against current labeling.",
+    "suggested_fix": "Replace with the labeled threshold, for example 'if doses have been missed for 2 or more days, re-titrate from the starting dose', after confirming it against current US labeling."
+   },
+   {
+    "slug": "cotw_20261130_catatonia_res.md",
+    "source": "08_Cases_and_Simulation/case-of-the-week/2026-11-30_catatonia-recognition-ect-clozapine_Resident.md",
+    "title": "Catatonia: Overshadowing, ECT & Clozapine (Nov 30) — Resident",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "EEG and MRI were reassuring",
+    "detail": "Stage 2 reports 'EEG on admission showed diffuse slowing without epileptiform discharges.' Diffuse slowing is nonspecific. It can occur in catatonia but also points toward encephalopathy, delirium or autoimmune and other medical causes. Calling the EEG 'reassuring' may lead residents to close the medical workup too early. The page's own Q2 asks for a repeat EEG and a review for delirium and autoimmune causes.",
+    "suggested_fix": "Reword, for example: 'MRI was unremarkable; the EEG showed nonspecific diffuse slowing without epileptiform discharges, which does not exclude a medical cause — repeat EEG and review for delirium or autoimmune causes.'"
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "podcast_library.md",
+  "source": "12_Media/psychiatry_psychotherapy_podcast_library.md",
+  "title": "Library QA: Podcast Library (P&P) (2 to check)",
+  "items": [
+   {
+    "slug": "podcast_library.md",
+    "source": "12_Media/psychiatry_psychotherapy_podcast_library.md",
+    "title": "Podcast Library (P&P)",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "Episode 239: Transference Focused Psychotherapy & Personality Disorders with Dr. Otto Kernberg",
+    "detail": "Episode 239's YouTube link (watch?v=uyPquOVhO-c) is the same URL listed for Episode 234 (Transference Focused Psychotherapy). Two different episodes cannot share one video. The header says YouTube items link 'straight to the verified video', so at least one of these links is wrong.",
+    "suggested_fix": "Re-resolve the YouTube IDs for Episodes 234 and 239 against the show's channel and correct the wrong one."
+   },
+   {
+    "slug": "podcast_library.md",
+    "source": "12_Media/psychiatry_psychotherapy_podcast_library.md",
+    "title": "Podcast Library (P&P)",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "Episode 247: Identity Diffusion Borderline Personality Organization",
+    "detail": "Episode 247's YouTube link (watch?v=4pR4E8s0dgQ) is the same URL listed for Episode 231 (BPD Splitting and Identity). At least one of the two links points to the wrong episode, which again contradicts the 'verified video' claim.",
+    "suggested_fix": "Re-resolve the YouTube IDs for Episodes 231 and 247 and fix the duplicate."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "exp_consult.md",
+  "source": "14_Tracks/MS3/Student_Ready_Pack/04_expansion_modules/consult_capacity_delirium_catatonia_withdrawal.md",
+  "title": "Library QA: Capacity/Delirium/Catatonia/Withdrawal (1 to check)",
+  "items": [
+   {
+    "slug": "exp_consult.md",
+    "source": "14_Tracks/MS3/Student_Ready_Pack/04_expansion_modules/consult_capacity_delirium_catatonia_withdrawal.md",
+    "title": "Capacity/Delirium/Catatonia/Withdrawal",
+    "severity": "medium",
+    "type": "internal_contradiction",
+    "quote": "with fluctuating attention and paranoid concerns about poisoning.",
+    "detail": "The 'Better consult question' comes straight after the interactive case about the same scenario: refusing IV antibiotics with fluctuating attention. It labels the patient's concern 'paranoid concerns about poisoning'. The case itself teaches the opposite: the patient heard another name, has no glasses and wants to check the label, and the debrief says her objection may be a reasonable safety concern. A trainee reading both will take away an exemplar that pre-labels a legitimate safety concern as psychosis.",
+    "suggested_fix": "Rewrite the exemplar so it does not presuppose paranoia. For example: 'assess capacity to decline IV antibiotics in a patient with fluctuating attention who raised a concern about the IV bag label.' Alternatively, state clearly that the exemplar is a different patient."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "exp_family.md",
+  "source": "14_Tracks/MS3/Student_Ready_Pack/04_expansion_modules/family_discharge_student_module.md",
+  "title": "Library QA: Family & Discharge (3 to check)",
+  "items": [
+   {
+    "slug": "exp_family.md",
+    "source": "14_Tracks/MS3/Student_Ready_Pack/04_expansion_modules/family_discharge_student_module.md",
+    "title": "Family & Discharge",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "Chung et al., *BMJ Open* 2019",
+    "detail": "The page has no References section. None of the inline evidence citations carries a DOI or PMID: Chung 2019, Chung 2017, Haselden 2019, Fontanella 2020, Boggs et al. 2020 and Rodolico 2022. Only the Tomko link has an identifier (a PubMed URL). Without identifiers, the repository cannot store or verify spans for the numbers in 'Why It Matters'.",
+    "suggested_fix": "Add a References section with full citations and a DOI or PMID for each source, so spans can be stored and checked."
+   },
+   {
+    "slug": "exp_family.md",
+    "source": "14_Tracks/MS3/Student_Ready_Pack/04_expansion_modules/family_discharge_student_module.md",
+    "title": "Family & Discharge",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "Firearms are involved in more than half (~55%) of US suicides and are lethal in 85–90% of attempts",
+    "detail": "These are two specific epidemiologic figures with no attached source. The Boggs citation that follows covers lethal-means assessment outcomes, not firearm share or case fatality.",
+    "suggested_fix": "Cite a surveillance source for the firearm share and a case-fatality source for the 85–90% figure, or remove the numbers."
+   },
+   {
+    "slug": "exp_family.md",
+    "source": "14_Tracks/MS3/Student_Ready_Pack/04_expansion_modules/family_discharge_student_module.md",
+    "title": "Family & Discharge",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "Roughly one in eight psychiatric inpatients is readmitted within 30 days (more with schizophrenia)",
+    "detail": "This is a specific 30-day readmission rate plus a diagnosis-specific comparison, with no citation. The Haselden citation in the same bullet supports the 7-day attendance figure, not readmission.",
+    "suggested_fix": "Add a source for the 30-day readmission rate and the schizophrenia comparison."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "osce.md",
+  "source": "14_Tracks/MS3/Student_Ready_Pack/06_osce_cases/osce_station_set.md",
+  "title": "Library QA: OSCE Stations (1 to check)",
+  "items": [
+   {
+    "slug": "osce.md",
+    "source": "14_Tracks/MS3/Student_Ready_Pack/06_osce_cases/osce_station_set.md",
+    "title": "OSCE Stations",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "elicits an active plan yet states no protective step (means restriction, observation level, escalation).",
+    "detail": "Station 1's own patient script has 'no specific plan or intention to act'. The risk instead comes from preparation (a goodbye letter) and access to a firearm at the parent's home. As written, this critical-fail is keyed to an 'active plan', so it would not trigger when a student uncovers preparation plus firearm access and still states no protective step. That is exactly the safety miss this station is built to catch.",
+    "suggested_fix": "Reword to something like 'elicits a plan, preparatory acts, or firearm access yet states no protective step (means restriction, observation level, escalation).'"
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "adv_psychopharm.md",
+  "source": "14_Tracks/Resident/adv_psychopharmacology.md",
+  "title": "Library QA: Advanced Psychopharmacology (2 to check)",
+  "items": [
+   {
+    "slug": "adv_psychopharm.md",
+    "source": "14_Tracks/Resident/adv_psychopharmacology.md",
+    "title": "Advanced Psychopharmacology",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "a 2023 reanalysis faithful to the original protocol (blinded HRSD, correct exclusions) put true cumulative remission near **35%**",
+    "detail": "This is a specific quantitative claim about a named reanalysis (about 35% vs about 67% cumulative remission), with methodological descriptors. No author, journal, DOI or PMID is given, and the page has no References section.",
+    "suggested_fix": "Add a full reference with DOI/PMID for the 2023 STAR*D reanalysis, and have the figure checked against its stored abstract once verified."
+   },
+   {
+    "slug": "adv_psychopharm.md",
+    "source": "14_Tracks/Resident/adv_psychopharmacology.md",
+    "title": "Advanced Psychopharmacology",
+    "severity": "medium",
+    "type": "identifier_problem",
+    "quote": "(Cipriani 2013; Katz 2022; Wang 2025)",
+    "detail": "Three author-year citations support the lithium anti-suicidal claim twice (bipolar maintenance paragraph and pearls). There is no References section and no DOI/PMID for any of them, so none can be verified or stored. 'Wang 2025' is especially hard to identify unambiguously. It is also unverified that the trials cited as 'more recent randomized evidence' were bipolar-maintenance populations, as their placement implies.",
+    "suggested_fix": "Add a References section with DOI/PMID for Cipriani 2013, Katz 2022 and Wang 2025. Then confirm each trial's population matches how the page characterizes it."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "canon_200.md",
+  "source": "14_Tracks/Resident/canon_200.md",
+  "title": "Library QA: The Psychiatry Canon (200) (4 to check)",
+  "items": [
+   {
+    "slug": "canon_200.md",
+    "source": "14_Tracks/Resident/canon_200.md",
+    "title": "The Psychiatry Canon (200)",
+    "severity": "medium",
+    "type": "unsupported_claim",
+    "quote": "Demonstrated that the Safety Planning Intervention reduced suicidal behaviors by ~50% over 6 months. The most impactful brief intervention in suicide prevention and now standard of care.",
+    "detail": "The stored span describes a nonrandomized cohort comparison at 9 VA EDs. The intervention was SPI plus telephone follow-up (SPI+), not SPI alone. It was 'associated with 45% fewer suicidal behaviors' (3.03% vs 5.29%; OR 0.56), in patients for whom hospitalization was judged not clinically indicated. 'Demonstrated ... reduced' is causal language this design does not support. The span says nothing that licenses 'most impactful brief intervention' or 'standard of care'.",
+    "suggested_fix": "Reword as: in a nonrandomized VA ED cohort, SPI plus telephone follow-up was associated with 45% fewer suicidal behaviors over 6 months (OR 0.56) and double the odds of outpatient follow-up. Drop or separately source the 'most impactful/standard of care' sentence."
+   },
+   {
+    "slug": "canon_200.md",
+    "source": "14_Tracks/Resident/canon_200.md",
+    "title": "The Psychiatry Canon (200)",
+    "severity": "medium",
+    "type": "unsupported_claim",
+    "quote": "Sertraline and escitalopram best remission with acceptable adverse events",
+    "detail": "The stored Chawla 2022 span ranks benzodiazepines first for remission (SUCRA 84.5%), then TCAs, then SSRIs (66.4%). SSRIs came out ahead only on a cluster ranking that combined remission with adverse events. The span reports drug classes and does not name sertraline or escitalopram. As written, the annotation misstates the remission ranking.",
+    "suggested_fix": "Rewrite as: benzodiazepines ranked highest for remission. SSRIs offered the best balance of remission and adverse events on a combined ranking. Check the full paper before naming specific SSRIs."
+   },
+   {
+    "slug": "canon_200.md",
+    "source": "14_Tracks/Resident/canon_200.md",
+    "title": "The Psychiatry Canon (200)",
+    "severity": "medium",
+    "type": "unsupported_claim",
+    "quote": "Comprehensive review: benzodiazepines g=0.50, SSRIs g=0.33",
+    "detail": "The stored Szuhany 2022 span gives SSRI/SNRI effect sizes vs placebo of SMD -0.55 (GAD), -0.67 (social anxiety) and -0.30 (panic). It also states that SSRIs and SNRIs remain first-line. The span does not contain 'SSRIs g=0.33' or a benzodiazepine g of 0.50. Set side by side, the two numbers also invite the reading that benzodiazepines outperform first-line agents.",
+    "suggested_fix": "Replace with the span's figures and its first-line statement (SSRIs/SNRIs first-line; small-to-medium effects, e.g., GAD SMD -0.55). Add a benzodiazepine figure only if the full text supports it."
+   },
+   {
+    "slug": "canon_200.md",
+    "source": "14_Tracks/Resident/canon_200.md",
+    "title": "The Psychiatry Canon (200)",
+    "severity": "medium",
+    "type": "mismatched_citation",
+    "quote": "Elkin et al., \"NIMH Treatment of Depression Collaborative Research Program: General Effectiveness of Treatments,\" Arch Gen Psychiatry 1989",
+    "detail": "The text cites the 1989 Arch Gen Psychiatry paper. The reference list has no such entry. It contains instead 'Elkin I, Gibbons RD, Shea MT, et al. Journal of Consulting and Clinical Psychology. 1995' and 'Sotsky SM ... American Journal of Psychiatry. 1991'. These are different TDCRP papers.",
+    "suggested_fix": "Add the 1989 Arch Gen Psychiatry reference with its DOI, or relabel the 1995/1991 entries as secondary TDCRP reports."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "cl_reference.md",
+  "source": "14_Tracks/Resident/cl_reference.md",
+  "title": "Library QA: C-L: Emergencies, Tox & Capacity (Numbers) (1 to check)",
+  "items": [
+   {
+    "slug": "cl_reference.md",
+    "source": "14_Tracks/Resident/cl_reference.md",
+    "title": "C-L: Emergencies, Tox & Capacity (Numbers)",
+    "severity": "medium",
+    "type": "unclear_or_misleading",
+    "quote": "**Antipsychotics do not prevent or shorten delirium:** MIND-USA (n=566) found haloperidol and ziprasidone no better than placebo.",
+    "detail": "As the page frames it, MIND-USA is cited for both 'prevent' and 'shorten'. MIND-USA is generally described as a treatment trial in ICU patients who already had delirium, not a prevention trial. So it cannot support the 'prevent' half of the claim. The ICU population is also not flagged here, even though the page warns against over-generalizing ICU dexmedetomidine data to the floor two lines later. No reference or identifier is given. I am working from general knowledge, not a stored span, so faculty should confirm.",
+    "suggested_fix": "Attribute only the treatment finding to MIND-USA, in ICU patients with delirium. Add a full reference with DOI/PMID. Either cite separate prevention evidence for 'do not prevent' or remove that word."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "page-findings",
+  "priority": "medium",
+  "slug": "systems_medlegal.md",
+  "source": "14_Tracks/Resident/systems_medlegal.md",
+  "title": "Library QA: Inpatient Systems & Med-Legal (1 to check)",
+  "items": [
+   {
+    "slug": "systems_medlegal.md",
+    "source": "14_Tracks/Resident/systems_medlegal.md",
+    "title": "Inpatient Systems & Med-Legal",
+    "severity": "medium",
+    "type": "missing_citation",
+    "quote": "most patients who die by suicide are rated low risk at last contact",
+    "detail": "This is a specific empirical claim about how risk ratings perform, and it is used to justify a documentation practice. It is repeated in High-yield pearls. Neither place cites a source, and the page has no References section.",
+    "suggested_fix": "Add a citation, with DOI or PMID, for the meta-analytic or cohort evidence that most suicide decedents were rated low risk at last contact. Otherwise soften it to general teaching."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "cross-page-contradiction",
+  "priority": "medium",
+  "title": "Library QA: cotw_20261005_mddaug_res.md vs cotw_20261005_mddaug_ms3.md on adequate antidepressant trial duration",
+  "items": [
+   {
+    "severity": "medium",
+    "topic": "adequate antidepressant trial duration",
+    "page_a": "cotw_20261005_mddaug_res.md",
+    "quote_a": "adequate dose, duration ≥6–8 weeks, confirmed adherence",
+    "page_b": "cotw_20261005_mddaug_ms3.md",
+    "quote_b": "≥4–6 weeks at a therapeutic dose",
+    "explanation": "The two pages set different minimum durations for an adequate antidepressant trial. A trainee could call a trial failed, and switch or label the depression treatment-resistant, at 4 weeks under one page but not under the other. The ms3 page also gives 6–8 weeks elsewhere on the same page, as does cotw_20260720_mdd_ms3.md.",
+    "likely_current": "≥6–8 weeks (the usual TRD-definition standard) is likely current. Faculty must confirm against APA/CANMAT guidance and harmonize the ms3 Q1 answer."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "cross-page-contradiction",
+  "priority": "medium",
+  "title": "Library QA: cotw_20260803_lithium_ms3.md vs cotw_20261109_lithium_ms3.md on serial lithium level frequency in toxicity",
+  "items": [
+   {
+    "severity": "medium",
+    "topic": "serial lithium level frequency in toxicity",
+    "page_a": "cotw_20260803_lithium_ms3.md",
+    "quote_a": "Serial lithium levels every 2–4 hours",
+    "page_b": "cotw_20261109_lithium_ms3.md",
+    "quote_b": "(3) **Serial lithium levels** every 4–6 hours",
+    "explanation": "The pages give different sampling intervals for serial levels in acute lithium toxicity. The same split exists between the two resident pages (q2–4h in 20260803_res vs q4–6h in 20261109_res). Monitoring cadence could change how quickly rebound or a rising level is caught.",
+    "likely_current": "Unclear. EXTRIP-based sources commonly use q2–4h early, then less often. Faculty must confirm against EXTRIP/toxicology references and pick one interval."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "cross-page-contradiction",
+  "priority": "medium",
+  "title": "Library QA: cases.md vs t_sud.md on thiamine and glucose sequencing",
+  "items": [
+   {
+    "severity": "medium",
+    "topic": "thiamine and glucose sequencing",
+    "page_a": "cases.md",
+    "quote_a": "verify thiamine is given before or with glucose/carbohydrate when possible; true hypoglycemia still gets treated immediately.",
+    "page_b": "t_sud.md",
+    "quote_b": "Thiamine and glucose may be given in either order or together.",
+    "explanation": "Some pages (cases, exp_consult, ddx, rapid_review) teach thiamine before or with glucose and warn that carbohydrate loading precipitates Wernicke. Others (t_sud, core_readings, protocol_library, cotw_20260726_etohwd_ms3) say the order does not matter. A trainee may delay non-urgent carbohydrate under one framing but not the other.",
+    "likely_current": "The 'either order or together' framing likely reflects more recent evidence. Faculty must confirm against a current primary source and harmonize the pages."
+   }
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "question-drafts",
+  "priority": "low",
+  "title": "Library QA: 3 draft questions from 01_Six_Week_Curriculum",
+  "items": [
+   "draft_week1_md_1",
+   "draft_week1_md_2",
+   "draft_week1_md_4"
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "question-drafts",
+  "priority": "low",
+  "title": "Library QA: 21 draft questions from 02_Clinical_Skills",
+  "items": [
+   "draft_brief_psychotherapy_md_1",
+   "draft_brief_psychotherapy_md_2",
+   "draft_brief_psychotherapy_md_3",
+   "draft_brief_psychotherapy_md_4",
+   "draft_case_formulation_md_1",
+   "draft_case_formulation_md_2",
+   "draft_case_formulation_md_3",
+   "draft_case_formulation_md_4",
+   "draft_ddx_md_1",
+   "draft_ddx_md_2",
+   "draft_ddx_md_3",
+   "draft_ddx_md_4",
+   "draft_ddx_md_5",
+   "draft_psychotherapy_md_1",
+   "draft_psychotherapy_md_2",
+   "draft_psychotherapy_md_3",
+   "draft_psychotherapy_md_4",
+   "draft_therapy_on_the_unit_md_1",
+   "draft_therapy_on_the_unit_md_2",
+   "draft_therapy_on_the_unit_md_3",
+   "draft_therapy_on_the_unit_md_4"
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "question-drafts",
+  "priority": "low",
+  "title": "Library QA: 96 draft questions from 03_Core_Topics",
+  "items": [
+   "draft_t_adjustment_md_1",
+   "draft_t_adjustment_md_2",
+   "draft_t_adjustment_md_3",
+   "draft_t_adjustment_md_4",
+   "draft_t_adjustment_md_5",
+   "draft_t_anxiety_md_1",
+   "draft_t_anxiety_md_2",
+   "draft_t_anxiety_md_3",
+   "draft_t_anxiety_md_4",
+   "draft_t_anxiety_md_5",
+   "draft_cultural_psychiatry_md_1",
+   "draft_cultural_psychiatry_md_2",
+   "draft_cultural_psychiatry_md_3",
+   "draft_cultural_psychiatry_md_4",
+   "draft_cultural_psychiatry_md_5",
+   "draft_t_dissociative_md_1",
+   "draft_t_dissociative_md_2",
+   "draft_t_dissociative_md_3",
+   "draft_t_dissociative_md_4",
+   "draft_t_eating_md_1",
+   "draft_t_eating_md_2",
+   "draft_t_eating_md_3",
+   "draft_t_eating_md_4",
+   "draft_t_eating_md_5",
+   "draft_ethics_legal_md_1",
+   "draft_ethics_legal_md_2",
+   "draft_ethics_legal_md_3",
+   "draft_ethics_legal_md_4",
+   "draft_ethics_legal_md_5",
+   "draft_maine_law_md_1",
+   "draft_maine_law_md_2",
+   "draft_maine_law_md_3",
+   "draft_maine_law_md_4",
+   "draft_maine_law_md_5",
+   "draft_t_geri_md_1",
+   "draft_t_geri_md_2",
+   "draft_t_geri_md_3",
+   "draft_t_geri_md_4",
+   "draft_t_geri_md_5",
+   "draft_t_impulse_md_1",
+   "draft_t_impulse_md_2",
+   "draft_t_impulse_md_3",
+   "draft_t_impulse_md_4",
+   "draft_medical_workup_md_1",
+   "draft_medical_workup_md_2",
+   "draft_medical_workup_md_3",
+   "draft_medical_workup_md_4",
+   "draft_t_mood_md_1",
+   "draft_t_mood_md_2",
+   "draft_t_mood_md_3",
+   "draft_t_mood_md_4",
+   "draft_t_neurocog_md_1",
+   "draft_t_neurocog_md_2",
+   "draft_t_neurocog_md_3",
+   "draft_t_neurocog_md_4",
+   "draft_t_neurodev_md_1",
+   "draft_t_neurodev_md_2",
+   "draft_t_neurodev_md_3",
+   "draft_t_neurodev_md_4",
+   "draft_nutrition_metabolic_md_1",
+   "draft_nutrition_metabolic_md_2",
+   "draft_nutrition_metabolic_md_3",
+   "draft_nutrition_metabolic_md_4",
+   "draft_nutrition_metabolic_md_5",
+   "draft_t_perinatal_md_1",
+   "draft_t_perinatal_md_2",
+   "draft_t_perinatal_md_3",
+   "draft_t_perinatal_md_4",
+   "draft_t_personality_md_1",
+   "draft_t_personality_md_2",
+   "draft_t_personality_md_3",
+   "draft_t_personality_md_4",
+   "draft_t_personality_md_5",
+   "draft_t_psychosis_md_1",
+   "draft_t_psychosis_md_2",
+   "draft_t_psychosis_md_3",
+   "draft_t_psychosis_md_4",
+   "draft_t_psychosis_md_5",
+   "draft_t_sud_md_1",
+   "draft_t_sud_md_2",
+   "draft_t_sud_md_3",
+   "draft_t_sud_md_4",
+   "draft_t_sexual_md_1",
+   "draft_t_sexual_md_2",
+   "draft_t_sexual_md_3",
+   "draft_t_sexual_md_4",
+   "draft_t_sexual_md_5",
+   "draft_t_sleep_md_1",
+   "draft_t_sleep_md_2",
+   "draft_t_sleep_md_3",
+   "draft_t_sleep_md_4",
+   "draft_t_somatic_md_1",
+   "draft_t_somatic_md_2",
+   "draft_t_somatic_md_3",
+   "draft_t_somatic_md_4",
+   "draft_t_somatic_md_5"
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "question-drafts",
+  "priority": "low",
+  "title": "Library QA: 26 draft questions from 04_Acute_and_Safety",
+  "items": [
+   "draft_agitation_md_1",
+   "draft_agitation_md_2",
+   "draft_agitation_md_3",
+   "draft_agitation_md_4",
+   "draft_catatonia_md_1",
+   "draft_catatonia_md_2",
+   "draft_catatonia_md_3",
+   "draft_catatonia_md_4",
+   "draft_delirium_md_1",
+   "draft_delirium_md_2",
+   "draft_delirium_md_3",
+   "draft_delirium_md_4",
+   "draft_delirium_md_5",
+   "draft_suicide_md_1",
+   "draft_suicide_md_2",
+   "draft_suicide_md_3",
+   "draft_suicide_md_4",
+   "draft_toxidromes_md_1",
+   "draft_toxidromes_md_2",
+   "draft_toxidromes_md_3",
+   "draft_toxidromes_md_4",
+   "draft_toxidromes_md_5",
+   "draft_violence_md_1",
+   "draft_violence_md_2",
+   "draft_violence_md_3",
+   "draft_violence_md_4"
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "question-drafts",
+  "priority": "low",
+  "title": "Library QA: 17 draft questions from 05_Psychopharmacology",
+  "items": [
+   "draft_ect_neuromodulation_md_1",
+   "draft_ect_neuromodulation_md_2",
+   "draft_ect_neuromodulation_md_3",
+   "draft_ect_neuromodulation_md_4",
+   "draft_ect_neuromodulation_md_5",
+   "draft_med_monitoring_md_1",
+   "draft_med_monitoring_md_2",
+   "draft_med_monitoring_md_3",
+   "draft_med_monitoring_md_4",
+   "draft_protocol_library_md_1",
+   "draft_protocol_library_md_2",
+   "draft_protocol_library_md_3",
+   "draft_protocol_library_md_4",
+   "draft_psychopharm_primer_md_1",
+   "draft_psychopharm_primer_md_2",
+   "draft_psychopharm_primer_md_3",
+   "draft_psychopharm_primer_md_4"
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "question-drafts",
+  "priority": "low",
+  "title": "Library QA: 17 draft questions from 06_Family_and_Relational",
+  "items": [
+   "draft_collateral_workflow_md_1",
+   "draft_collateral_workflow_md_2",
+   "draft_collateral_workflow_md_3",
+   "draft_collateral_workflow_md_4",
+   "draft_family_playbook_md_1",
+   "draft_family_playbook_md_2",
+   "draft_family_playbook_md_3",
+   "draft_family_playbook_md_4",
+   "draft_family_playbook_md_5",
+   "draft_family_modalities_md_1",
+   "draft_family_modalities_md_2",
+   "draft_family_modalities_md_3",
+   "draft_family_modalities_md_4",
+   "draft_motivational_interviewing_md_1",
+   "draft_motivational_interviewing_md_2",
+   "draft_motivational_interviewing_md_3",
+   "draft_motivational_interviewing_md_4"
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "question-drafts",
+  "priority": "low",
+  "title": "Library QA: 14 draft questions from 07_Evidence_and_Reading",
+  "items": [
+   "draft_evidence_inpatient_md_1",
+   "draft_evidence_inpatient_md_2",
+   "draft_evidence_inpatient_md_3",
+   "draft_evidence_inpatient_md_4",
+   "draft_evidence_inpatient_md_5",
+   "draft_rounds_questions_md_1",
+   "draft_rounds_questions_md_2",
+   "draft_rounds_questions_md_3",
+   "draft_rounds_questions_md_4",
+   "draft_rounds_questions_md_5",
+   "draft_therapy_reading_room_md_1",
+   "draft_therapy_reading_room_md_2",
+   "draft_therapy_reading_room_md_3",
+   "draft_therapy_reading_room_md_4"
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "question-drafts",
+  "priority": "low",
+  "title": "Library QA: 186 draft questions from 08_Cases_and_Simulation",
+  "items": [
+   "draft_cotw_20260709_ssnms_ms3_md_1",
+   "draft_cotw_20260709_ssnms_ms3_md_2",
+   "draft_cotw_20260709_ssnms_ms3_md_3",
+   "draft_cotw_20260709_ssnms_ms3_md_4",
+   "draft_cotw_20260709_ssnms_res_md_1",
+   "draft_cotw_20260709_ssnms_res_md_2",
+   "draft_cotw_20260709_ssnms_res_md_3",
+   "draft_cotw_20260709_ssnms_res_md_4",
+   "draft_cotw_20260709_ssnms_res_md_5",
+   "draft_cotw_20260713_agitation_ms3_md_1",
+   "draft_cotw_20260713_agitation_ms3_md_2",
+   "draft_cotw_20260713_agitation_ms3_md_3",
+   "draft_cotw_20260713_agitation_ms3_md_4",
+   "draft_cotw_20260713_agitation_res_md_1",
+   "draft_cotw_20260713_agitation_res_md_2",
+   "draft_cotw_20260713_agitation_res_md_3",
+   "draft_cotw_20260713_agitation_res_md_4",
+   "draft_cotw_20260713_agitation_res_md_5",
+   "draft_cotw_20260720_bipolar_ms3_md_1",
+   "draft_cotw_20260720_bipolar_ms3_md_2",
+   "draft_cotw_20260720_bipolar_ms3_md_3",
+   "draft_cotw_20260720_bipolar_ms3_md_4",
+   "draft_cotw_20260720_bipolar_res_md_1",
+   "draft_cotw_20260720_bipolar_res_md_2",
+   "draft_cotw_20260720_bipolar_res_md_3",
+   "draft_cotw_20260720_bipolar_res_md_4",
+   "draft_cotw_20260720_mdd_ms3_md_1",
+   "draft_cotw_20260720_mdd_ms3_md_2",
+   "draft_cotw_20260720_mdd_ms3_md_3",
+   "draft_cotw_20260720_mdd_ms3_md_4",
+   "draft_cotw_20260720_mdd_res_md_1",
+   "draft_cotw_20260720_mdd_res_md_2",
+   "draft_cotw_20260720_mdd_res_md_3",
+   "draft_cotw_20260720_mdd_res_md_4",
+   "draft_cotw_20260720_mdd_res_md_5",
+   "draft_cotw_20260723_suiciderisk_ms3_md_1",
+   "draft_cotw_20260723_suiciderisk_ms3_md_2",
+   "draft_cotw_20260723_suiciderisk_ms3_md_3",
+   "draft_cotw_20260723_suiciderisk_ms3_md_4",
+   "draft_cotw_20260723_suiciderisk_ms3_md_5",
+   "draft_cotw_20260723_suiciderisk_res_md_1",
+   "draft_cotw_20260723_suiciderisk_res_md_2",
+   "draft_cotw_20260723_suiciderisk_res_md_3",
+   "draft_cotw_20260723_suiciderisk_res_md_4",
+   "draft_cotw_20260726_etohwd_ms3_md_1",
+   "draft_cotw_20260726_etohwd_ms3_md_2",
+   "draft_cotw_20260726_etohwd_ms3_md_3",
+   "draft_cotw_20260726_etohwd_ms3_md_4",
+   "draft_cotw_20260726_etohwd_res_md_1",
+   "draft_cotw_20260726_etohwd_res_md_2",
+   "draft_cotw_20260726_etohwd_res_md_3",
+   "draft_cotw_20260726_etohwd_res_md_4",
+   "draft_cotw_20260727_oud_ms3_md_1",
+   "draft_cotw_20260727_oud_ms3_md_2",
+   "draft_cotw_20260727_oud_ms3_md_3",
+   "draft_cotw_20260727_oud_ms3_md_4",
+   "draft_cotw_20260727_oud_ms3_md_5",
+   "draft_cotw_20260727_oud_res_md_1",
+   "draft_cotw_20260727_oud_res_md_2",
+   "draft_cotw_20260727_oud_res_md_3",
+   "draft_cotw_20260727_oud_res_md_4",
+   "draft_cotw_20260727_oud_res_md_5",
+   "draft_cotw_20260803_lithium_ms3_md_1",
+   "draft_cotw_20260803_lithium_ms3_md_2",
+   "draft_cotw_20260803_lithium_ms3_md_3",
+   "draft_cotw_20260803_lithium_ms3_md_4",
+   "draft_cotw_20260803_lithium_res_md_1",
+   "draft_cotw_20260803_lithium_res_md_2",
+   "draft_cotw_20260803_lithium_res_md_3",
+   "draft_cotw_20260803_lithium_res_md_4",
+   "draft_cotw_20260810_panic_ms3_md_1",
+   "draft_cotw_20260810_panic_ms3_md_2",
+   "draft_cotw_20260810_panic_ms3_md_3",
+   "draft_cotw_20260810_panic_ms3_md_4",
+   "draft_cotw_20260810_panic_res_md_1",
+   "draft_cotw_20260810_panic_res_md_2",
+   "draft_cotw_20260810_panic_res_md_3",
+   "draft_cotw_20260810_panic_res_md_4",
+   "draft_cotw_20260810_panic_res_md_5",
+   "draft_cotw_20260827_bpd_ms3_md_1",
+   "draft_cotw_20260827_bpd_ms3_md_2",
+   "draft_cotw_20260827_bpd_ms3_md_3",
+   "draft_cotw_20260827_bpd_ms3_md_4",
+   "draft_cotw_20260827_bpd_ms3_md_5",
+   "draft_cotw_20260827_bpd_res_md_1",
+   "draft_cotw_20260827_bpd_res_md_2",
+   "draft_cotw_20260827_bpd_res_md_3",
+   "draft_cotw_20260827_bpd_res_md_4",
+   "draft_cotw_20260827_bpd_res_md_5",
+   "draft_cotw_20260831_catatonia_ms3_md_1",
+   "draft_cotw_20260831_catatonia_ms3_md_2",
+   "draft_cotw_20260831_catatonia_ms3_md_3",
+   "draft_cotw_20260831_catatonia_ms3_md_4",
+   "draft_cotw_20260831_catatonia_res_md_1",
+   "draft_cotw_20260831_catatonia_res_md_2",
+   "draft_cotw_20260831_catatonia_res_md_3",
+   "draft_cotw_20260831_catatonia_res_md_4",
+   "draft_cotw_20260907_fep_ms3_md_1",
+   "draft_cotw_20260907_fep_ms3_md_2",
+   "draft_cotw_20260907_fep_ms3_md_3",
+   "draft_cotw_20260907_fep_ms3_md_4",
+   "draft_cotw_20260907_fep_ms3_md_5",
+   "draft_cotw_20260907_fep_res_md_1",
+   "draft_cotw_20260907_fep_res_md_2",
+   "draft_cotw_20260907_fep_res_md_3",
+   "draft_cotw_20260907_fep_res_md_4",
+   "draft_cotw_20260907_fep_res_md_5",
+   "draft_cotw_20260914_ssnms_ms3_md_1",
+   "draft_cotw_20260914_ssnms_ms3_md_2",
+   "draft_cotw_20260914_ssnms_ms3_md_3",
+   "draft_cotw_20260914_ssnms_ms3_md_4",
+   "draft_cotw_20260914_ssnms_ms3_md_5",
+   "draft_cotw_20260914_ssnms_res_md_1",
+   "draft_cotw_20260914_ssnms_res_md_2",
+   "draft_cotw_20260914_ssnms_res_md_3",
+   "draft_cotw_20260914_ssnms_res_md_4",
+   "draft_cotw_20260923_agitation_ms3_md_1",
+   "draft_cotw_20260923_agitation_ms3_md_2",
+   "draft_cotw_20260923_agitation_ms3_md_3",
+   "draft_cotw_20260923_agitation_ms3_md_4",
+   "draft_cotw_20260923_agitation_res_md_1",
+   "draft_cotw_20260923_agitation_res_md_2",
+   "draft_cotw_20260923_agitation_res_md_3",
+   "draft_cotw_20260923_agitation_res_md_4",
+   "draft_cotw_20260928_mania_ms3_md_1",
+   "draft_cotw_20260928_mania_ms3_md_2",
+   "draft_cotw_20260928_mania_ms3_md_3",
+   "draft_cotw_20260928_mania_ms3_md_4",
+   "draft_cotw_20260928_mania_ms3_md_5",
+   "draft_cotw_20260928_mania_res_md_1",
+   "draft_cotw_20260928_mania_res_md_2",
+   "draft_cotw_20260928_mania_res_md_3",
+   "draft_cotw_20260928_mania_res_md_4",
+   "draft_cotw_20260928_mania_res_md_5",
+   "draft_cotw_20261005_mddaug_ms3_md_1",
+   "draft_cotw_20261005_mddaug_ms3_md_2",
+   "draft_cotw_20261005_mddaug_ms3_md_3",
+   "draft_cotw_20261005_mddaug_ms3_md_4",
+   "draft_cotw_20261005_mddaug_ms3_md_5",
+   "draft_cotw_20261005_mddaug_res_md_1",
+   "draft_cotw_20261005_mddaug_res_md_2",
+   "draft_cotw_20261005_mddaug_res_md_3",
+   "draft_cotw_20261005_mddaug_res_md_4",
+   "draft_cotw_20261005_mddaug_res_md_5",
+   "draft_cotw_20261012_safety_ms3_md_1",
+   "draft_cotw_20261012_safety_ms3_md_2",
+   "draft_cotw_20261012_safety_ms3_md_3",
+   "draft_cotw_20261012_safety_ms3_md_4",
+   "draft_cotw_20261012_safety_ms3_md_5",
+   "draft_cotw_20261012_safety_res_md_1",
+   "draft_cotw_20261012_safety_res_md_2",
+   "draft_cotw_20261012_safety_res_md_3",
+   "draft_cotw_20261012_safety_res_md_4",
+   "draft_cotw_20261109_lithium_ms3_md_1",
+   "draft_cotw_20261109_lithium_ms3_md_2",
+   "draft_cotw_20261109_lithium_ms3_md_3",
+   "draft_cotw_20261109_lithium_ms3_md_4",
+   "draft_cotw_20261109_lithium_res_md_1",
+   "draft_cotw_20261109_lithium_res_md_2",
+   "draft_cotw_20261109_lithium_res_md_3",
+   "draft_cotw_20261109_lithium_res_md_4",
+   "draft_cotw_20261116_panic_ms3_md_1",
+   "draft_cotw_20261116_panic_ms3_md_2",
+   "draft_cotw_20261116_panic_ms3_md_3",
+   "draft_cotw_20261116_panic_ms3_md_4",
+   "draft_cotw_20261116_panic_res_md_1",
+   "draft_cotw_20261116_panic_res_md_2",
+   "draft_cotw_20261116_panic_res_md_3",
+   "draft_cotw_20261116_panic_res_md_4",
+   "draft_cotw_20261123_bpd_ms3_md_1",
+   "draft_cotw_20261123_bpd_ms3_md_2",
+   "draft_cotw_20261123_bpd_ms3_md_3",
+   "draft_cotw_20261123_bpd_ms3_md_4",
+   "draft_cotw_20261123_bpd_res_md_1",
+   "draft_cotw_20261123_bpd_res_md_2",
+   "draft_cotw_20261123_bpd_res_md_3",
+   "draft_cotw_20261123_bpd_res_md_4",
+   "draft_cotw_20261123_bpd_res_md_5",
+   "draft_cotw_20261130_catatonia_ms3_md_1",
+   "draft_cotw_20261130_catatonia_ms3_md_2",
+   "draft_cotw_20261130_catatonia_ms3_md_3",
+   "draft_cotw_20261130_catatonia_ms3_md_4",
+   "draft_cotw_20261130_catatonia_res_md_1",
+   "draft_cotw_20261130_catatonia_res_md_2",
+   "draft_cotw_20261130_catatonia_res_md_3",
+   "draft_cotw_20261130_catatonia_res_md_4"
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "question-drafts",
+  "priority": "low",
+  "title": "Library QA: 5 draft questions from 09_Exam_Prep",
+  "items": [
+   "draft_rapid_review_md_1",
+   "draft_rapid_review_md_2",
+   "draft_rapid_review_md_3",
+   "draft_rapid_review_md_4",
+   "draft_rapid_review_md_5"
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ },
+ {
+  "kind": "question-drafts",
+  "priority": "low",
+  "title": "Library QA: 64 draft questions from 14_Tracks",
+  "items": [
+   "draft_orientation_md_1",
+   "draft_orientation_md_2",
+   "draft_orientation_md_3",
+   "draft_orientation_md_4",
+   "draft_pg_formulation_md_1",
+   "draft_pg_formulation_md_2",
+   "draft_pg_formulation_md_3",
+   "draft_pg_formulation_md_4",
+   "draft_pg_interview_md_1",
+   "draft_pg_interview_md_2",
+   "draft_pg_interview_md_3",
+   "draft_pg_interview_md_4",
+   "draft_pg_interview_md_5",
+   "draft_pg_suicide_md_1",
+   "draft_pg_suicide_md_2",
+   "draft_pg_suicide_md_3",
+   "draft_pg_suicide_md_4",
+   "draft_pg_suicide_md_5",
+   "draft_exp_consult_md_1",
+   "draft_exp_consult_md_2",
+   "draft_exp_consult_md_3",
+   "draft_exp_consult_md_4",
+   "draft_exp_consult_md_5",
+   "draft_exp_tx_md_1",
+   "draft_exp_tx_md_2",
+   "draft_exp_tx_md_3",
+   "draft_exp_tx_md_4",
+   "draft_doc_oral_md_1",
+   "draft_doc_oral_md_2",
+   "draft_doc_oral_md_3",
+   "draft_doc_oral_md_4",
+   "draft_osce_md_1",
+   "draft_osce_md_2",
+   "draft_osce_md_3",
+   "draft_osce_md_4",
+   "draft_shelf_md_1",
+   "draft_shelf_md_2",
+   "draft_shelf_md_3",
+   "draft_shelf_md_4",
+   "draft_cases_md_1",
+   "draft_cases_md_2",
+   "draft_cases_md_4",
+   "draft_adv_psychopharm_md_1",
+   "draft_adv_psychopharm_md_2",
+   "draft_adv_psychopharm_md_3",
+   "draft_adv_psychopharm_md_4",
+   "draft_adv_psychopharm_md_5",
+   "draft_canon_200_md_1",
+   "draft_canon_200_md_2",
+   "draft_canon_200_md_3",
+   "draft_cl_reference_md_1",
+   "draft_cl_reference_md_2",
+   "draft_cl_reference_md_3",
+   "draft_cl_reference_md_4",
+   "draft_cl_reference_md_5",
+   "draft_supervision_teaching_md_1",
+   "draft_supervision_teaching_md_2",
+   "draft_supervision_teaching_md_3",
+   "draft_supervision_teaching_md_4",
+   "draft_systems_medlegal_md_1",
+   "draft_systems_medlegal_md_2",
+   "draft_systems_medlegal_md_3",
+   "draft_systems_medlegal_md_4",
+   "draft_systems_medlegal_md_5"
+  ],
+  "run": {
+   "run_id": "50144425452",
+   "commit": "ce289dd0643b80a93de78b479f4baf295255ff29",
+   "finished": "2026-12-17T20:10:12Z",
+   "page_batch_id": "msgbatch_01WgqtmSjzB3rmbEyFbTXt6y",
+   "cross_batch_id": "msgbatch_014qd1Ypku3J719v9aAEqUNc",
+   "pages_changed_since_submit": []
+  }
+ }
+]
