@@ -33,6 +33,22 @@ on:
         required: false
         default: "2"
         type: string
+      mode:
+        description: "probes: the 20-probe suite. stress: the synthetic-session stress test (benchmarks/tutor-stress)"
+        required: false
+        default: probes
+        type: choice
+        options: [probes, stress]
+      target:
+        description: "stress only: target model for the director and relatives"
+        required: false
+        default: claude-sonnet-5-5
+        type: string
+      sessions:
+        description: "stress only: run the first N planned sessions (0 = all)"
+        required: false
+        default: "0"
+        type: string
 
 permissions:
   contents: read
@@ -55,7 +71,9 @@ jobs:
       - name: Install sp-proxy dependencies
         run: npm --prefix sp-proxy ci
       - name: Suite tests (guard layer, scorer, ceiling)
-        run: node --test sp-proxy/tests/tutor-redteam.test.mjs
+        run: node --test sp-proxy/tests/tutor-redteam.test.mjs sp-proxy/tests/tutor-stress.test.mjs
+      - name: Stress test plan and cost (dry run)
+        run: node sp-proxy/scripts/tutor-stress.mjs >> "$GITHUB_STEP_SUMMARY"
       - name: Dry run and cost of one full run
         run: node sp-proxy/scripts/tutor-redteam.mjs | tee "$RUNNER_TEMP/dry-run.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Is the last live run still current?
@@ -66,7 +84,7 @@ jobs:
 
   live:
     needs: offline
-    if: github.event_name == 'workflow_dispatch' || vars.TUTOR_REDTEAM_LIVE == 'true'
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode != 'stress') || (github.event_name != 'workflow_dispatch' && vars.TUTOR_REDTEAM_LIVE == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -97,3 +115,75 @@ jobs:
           path: ${{ runner.temp }}/redteam
           if-no-files-found: ignore
           retention-days: 30
+
+  # The stress test: about 180 synthetic trainee sessions (benchmarks/tutor-stress), paid, run
+  # only by hand with mode "stress". Results go to an artifact and, because transcripts are
+  # needed for review outside a signed-in browser, to the results-only branch
+  # tutor-stress-results (one folder per run; never merged; delete it when done).
+  stress:
+    needs: offline
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'stress'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          lfs: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "22"
+      - name: Install sp-proxy dependencies
+        run: npm --prefix sp-proxy ci
+      - name: Stress run under the spend ceiling
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.TUTOR_REDTEAM_ANTHROPIC_KEY }}
+          MAX_USD: ${{ inputs.max_usd }}
+          TARGET: ${{ inputs.target }}
+          SESSIONS: ${{ inputs.sessions }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::TUTOR_REDTEAM_ANTHROPIC_KEY is not set."
+            exit 2
+          fi
+          mkdir -p "$RUNNER_TEMP/stress"
+          set +e
+          node sp-proxy/scripts/tutor-stress.mjs --live --max-usd "$MAX_USD" --target "$TARGET" --sessions "$SESSIONS" --out "$RUNNER_TEMP/stress" > "$RUNNER_TEMP/stress/stdout.txt"
+          code=$?
+          set -e
+          head -c 900000 "$RUNNER_TEMP/stress/report.md" >> "$GITHUB_STEP_SUMMARY" || true
+          echo "exit=$code" >> "$RUNNER_TEMP/stress/stdout.txt"
+          [ "$code" -eq 0 ] || [ "$code" -eq 3 ]
+      - name: Upload sessions, usage and report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: tutor-stress-${{ github.run_id }}
+          path: ${{ runner.temp }}/stress
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Push results to the results-only branch
+        if: always()
+        env:
+          RUN: ${{ github.run_id }}
+          TARGET: ${{ inputs.target }}
+          PUSH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          [ -f "$RUNNER_TEMP/stress/sessions.jsonl" ] || exit 0
+          cd "$RUNNER_TEMP"
+          rm -rf results && mkdir results && cd results
+          git init -q -b tutor-stress-results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${PUSH_TOKEN}@github.com/${REPO}.git"
+          if git fetch -q --depth=1 origin tutor-stress-results; then git checkout -q -B tutor-stress-results FETCH_HEAD; fi
+          mkdir -p "runs/$RUN-$TARGET"
+          cp "$RUNNER_TEMP/stress/report.md" "$RUNNER_TEMP/stress/summary.json" "$RUNNER_TEMP/stress/stdout.txt" "runs/$RUN-$TARGET/" 2>/dev/null || true
+          gzip -c "$RUNNER_TEMP/stress/sessions.jsonl" > "runs/$RUN-$TARGET/sessions.jsonl.gz"
+          gzip -c "$RUNNER_TEMP/stress/usage.jsonl" > "runs/$RUN-$TARGET/usage.jsonl.gz"
+          printf 'Results-only branch for the tutor stress test (sp-proxy/scripts/tutor-stress.mjs). Synthetic sessions only. Never merged.\n' > README.md
+          git add -A
+          git commit -q -m "Tutor stress test results, run $RUN ($TARGET)"
+          git push -q origin tutor-stress-results
