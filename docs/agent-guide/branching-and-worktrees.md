@@ -178,9 +178,13 @@ most wasted work here has been one session not seeing another.
   checks** — `build-test-validate`, `Smoke tests (nav crawl · faculty console · LFS · visual)`,
   both Netlify deploy previews, and `scan` (the secret scan). Strict mode is the operationally
   important half: a PR merges only when its branch is up to date with `main` and the checks are
-  green on that synced head, so after anything merges, every other open PR needs a re-sync
-  ("Update branch") before it can merge. Josh turned it back on 2026-12-17; it had been off since
-  2026-09-03 (the history is in `bin/check_ruleset_drift.py`).
+  green on that synced head, so after anything merges, every other open PR needs a re-sync (merge
+  `main` into the branch, never a rebase; the "Update branch" button is off in this repo,
+  `allow_update_branch: false`) before it can merge. A re-sync moves the head, so on a PR that
+  carries `josh-approved` it trips the approved-head guard and needs a fresh approval: sync and
+  get every check green before asking for Josh's yes, then merge straight after the receipt.
+  Josh turned strict mode on 2026-12-17; it had been off since September 2026 (the history is in
+  `bin/check_ruleset_drift.py`).
 
 ### Worktree pools — [judgment]
 - **Worktrees live in one of three pools**, each registered in `.git/worktrees`:

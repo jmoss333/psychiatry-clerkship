@@ -50,6 +50,11 @@ one place: the console site's Netlify environment.
   that is **dirty** (a `reviewed.json` conflict) is the one case a human must resolve on the
   branch; the owner does that by temporarily adding themselves to the ruleset's bypass list and
   removing themselves after — recorded in `docs/OPERATIONS.md` §6.
+  **Superseded premise (2026-12-17):** Josh turned strict mode on
+  (`strict_required_status_checks_policy: true`), so a rolling PR that is merely behind no longer
+  merges. Until the sweep or a console press brings `attest/pending` up to date, signatures can
+  sit in the PR after anything else merges. How the rolling PR is re-synced is an open decision
+  for Josh, not settled by this ADR.
 - `attest/evidence-review` (faculty evidence dispositions) is written by the same handler with the
   same token; the ruleset should cover both branches.
 - The private key is a single secret, rotated in App settings (generate, paste, delete the old);
