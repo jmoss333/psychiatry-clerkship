@@ -1,0 +1,53 @@
+{
+  "_note": "One row per listen-version script. pageContentHash is the page's contentHash in 13_Faculty_Resources/reviewed.json when the script was written; if the page's hash moves, the script and its audio are stale. audio.status: none -> pending-review -> approved-script -> generated -> listened -> shipped. Nothing here is read by the site build yet.",
+  "voice": {
+    "name": "Josh Pro",
+    "kind": "ElevenLabs professional voice clone",
+    "note": "Voice id kept out of this public repo; it is recorded in the project notes."
+  },
+  "pilotCreditCap": 25000,
+  "scripts": [
+    {
+      "slug": "welcome.md",
+      "script": "12_Media/narration/welcome.listen.md",
+      "source": "13_Faculty_Resources/Outreach/MS3_Inpatient_Rotation_OnePager.md",
+      "pageContentHash": "9c1962c18e81717aa0fa8f8ce40400989d7a4c3e",
+      "pageReviewedAt": "2026-09-26",
+      "risk": "low",
+      "spokenChars": 1863,
+      "estMinutes": 1.9,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "delirium.md",
+      "script": "12_Media/narration/delirium.listen.md",
+      "source": "04_Acute_and_Safety/Delirium/delirium_inpatient_teaching.md",
+      "pageContentHash": "900098ca776c590c44fef5ca459601d69f7e8447",
+      "pageReviewedAt": "2026-12-11",
+      "risk": "high",
+      "spokenChars": 6232,
+      "estMinutes": 6.2,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
+    },
+    {
+      "slug": "rapid_review.md",
+      "script": "12_Media/narration/rapid_review.listen.md",
+      "source": "09_Exam_Prep/Shelf_High_Yield/rapid_review_buzzwords.md",
+      "pageContentHash": "d03b34a11cd6b801c1b7be6fbe90f6f1e6b4f396",
+      "pageReviewedAt": "2026-09-25",
+      "risk": "moderate",
+      "spokenChars": 9551,
+      "estMinutes": 9.6,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
+    }
+  ],
+  "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each."
+}

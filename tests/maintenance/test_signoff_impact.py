@@ -11,6 +11,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -31,6 +32,7 @@ impact_mod = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(impact_mod)
 
 WORKFLOW = ROOT / ".github" / "workflows" / "pr-signoff-impact.yml"
+POST_MERGE = ROOT / ".github" / "workflows" / "post-merge-signoff-drafts.yml"
 PAGE = "01_Core/page.md"
 PAGE_TEXT = "# Agitation\n\nOffer oral medication first.\n\nKey paper: doi:10.1000/one\n"
 OTHER = "01_Core/other.md"
@@ -242,6 +244,162 @@ class ClassificationTests(unittest.TestCase):
             impact_mod.impact("no-such-rev", head, repo.root)
 
 
+QBANK = {"items": [
+    {"id": "qb_a_001", "status": "attested", "stem": "One?"},
+    {"id": "qb_a_002", "status": "attested", "stem": "Two?"},
+    {"id": "qb_a_003", "status": "draft", "stem": "Never signed?"},
+    {"id": "qb_a_004", "status": "attested", "stem": "Four?"},
+]}
+
+
+def _commit_dated(repo, message, date):
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    env.update(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.invalid", GIT_COMMITTER_NAME="t",
+               GIT_COMMITTER_EMAIL="t@example.invalid", GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE=date)
+    _git(repo.root, "add", "-A")
+    subprocess.run(["git", "commit", "-q", "--allow-empty", "-m", message], cwd=repo.root,
+                   env=env, check=True, capture_output=True)
+    return _git(repo.root, "rev-parse", "HEAD")
+
+
+class QuestionTests(unittest.TestCase):
+    """A question's signature is its status; #1404 sent qb_cog_004 back to draft unlisted."""
+
+    def repo_with_bank(self):
+        repo = Repo(self)
+        repo.bank = json.loads(json.dumps(QBANK))
+        repo.write(impact_mod.QBANK_REL, json.dumps(repo.bank, indent=2))
+        repo.base = repo.commit("bank")
+        return repo
+
+    def save_bank(self, repo):
+        repo.write(impact_mod.QBANK_REL, json.dumps(repo.bank, indent=2))
+
+    def test_an_attested_question_sent_back_to_draft_is_listed_with_its_console_link(self):
+        repo = self.repo_with_bank()
+        repo.bank["items"][0]["status"] = "draft"
+        repo.bank["items"][0]["stem"] = "One, reworded?"
+        self.save_bank(repo)
+        result = repo.impact(repo.commit("demote"))
+        self.assertEqual([(r["slug"], r["kind"], r["why"], r["console"]) for r in result["reopened"]], [
+            ("qb_a_001", "question", "demoted",
+             "https://clerkship-faculty-attest.netlify.app/?item=question%3Aqb_a_001")])
+        self.assertEqual(result["questionsSigned"], 3)
+
+    def test_retiring_or_editing_a_draft_lists_nothing_and_deleting_is_listed_without_a_link(self):
+        repo = self.repo_with_bank()
+        repo.bank["items"][1]["retired"] = True
+        repo.bank["items"][1]["status"] = "draft"
+        repo.bank["items"][2]["stem"] = "Never signed, edited?"
+        repo.bank["items"].pop(3)
+        self.save_bank(repo)
+        result = repo.impact(repo.commit("retire, edit a draft, delete"))
+        self.assertEqual([(r["slug"], r["why"], r["console"]) for r in result["reopened"]],
+                         [("qb_a_004", "deleted", None)])
+
+    def test_a_re_attested_question_is_not_listed(self):
+        repo = self.repo_with_bank()
+        repo.bank["items"][0]["stem"] = "One, reworded and signed again?"
+        self.save_bank(repo)
+        self.assertEqual(repo.impact(repo.commit("edit + re-sign (a window spans both)"))["reopened"], [])
+
+    def test_a_bank_present_on_one_side_only_is_could_not_check(self):
+        repo = self.repo_with_bank()
+        (repo.root / impact_mod.QBANK_REL).unlink()
+        with self.assertRaises(impact_mod.CouldNotCheck):
+            repo.impact(repo.commit("bank gone"))
+        repo2 = self.repo_with_bank()
+        repo2.write(impact_mod.QBANK_REL, '{"items": "not a list"}')
+        with self.assertRaises(impact_mod.CouldNotCheck):
+            repo2.impact(repo2.commit("bank broken"))
+
+
+class ConsoleLinkTests(unittest.TestCase):
+    def test_pages_and_tools_link_by_their_shipped_kind(self):
+        repo = Repo(self)
+        repo.shipped["pages"][0]["kind"] = "tool"
+        repo.save_registries()
+        repo.base = repo.commit("page.md is a tool")
+        repo.write(PAGE, PAGE_TEXT + "\nEdited.\n")
+        [row] = repo.impact(repo.commit("edit"))["reopened"]
+        self.assertEqual((row["kind"], row["console"]),
+                         ("tool", "https://clerkship-faculty-attest.netlify.app/?item=tool%3Apage.md"))
+
+    def test_an_unsafe_identity_gets_no_link(self):
+        self.assertEqual(impact_mod.console_link("page", "t_mood.md"),
+                         "https://clerkship-faculty-attest.netlify.app/?item=page%3At_mood.md")
+        for kind, identity in (("page", "../reviewed.json"), ("page", "a b"), ("page", ""),
+                               ("medication", "lithium"), ("page", None)):
+            self.assertIsNone(impact_mod.console_link(kind, identity))
+
+
+class WindowTests(unittest.TestCase):
+    """--since: signed then, not signed now, whatever merged in between."""
+
+    def build(self):
+        repo = Repo(self)
+        repo.bank = json.loads(json.dumps(QBANK))
+        repo.write(impact_mod.QBANK_REL, json.dumps(repo.bank, indent=2))
+        month_ago = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 30 * 86400))
+        repo.base = _commit_dated(repo, "signed, a month ago", month_ago)
+        # A content merge reopens the page and two questions ...
+        repo.write(PAGE, PAGE_TEXT + "\nRevised.\n")
+        repo.bank["items"][0]["status"] = "draft"
+        repo.bank["items"][1]["status"] = "draft"
+        repo.write(impact_mod.QBANK_REL, json.dumps(repo.bank, indent=2))
+        repo.commit("content merge")
+        # ... and the sign-off merge re-signs the page and one question, missing the other.
+        sources = {PAGE: (PAGE_TEXT + "\nRevised.\n").encode()}
+        repo.ledger["page.md"]["contentHash"] = digest("page.md", sources, repo.meta["page.md"])
+        repo.ledger["page.md"]["clinicalHash"] = clinical_digest("page.md", sources, repo.meta["page.md"])
+        repo.bank["items"][1]["status"] = "attested"
+        repo.save_registries()
+        repo.write(impact_mod.QBANK_REL, json.dumps(repo.bank, indent=2))
+        repo.commit("sign-off merge")
+        return repo
+
+    def test_the_question_the_sign_off_missed_is_still_listed(self):
+        repo = self.build()
+        out = io.StringIO()
+        code = impact_mod.main(["--root", str(repo.root), "--since", "14", "--format", "json"], stream=out)
+        self.assertEqual(code, 0)
+        result = json.loads(out.getvalue())
+        self.assertEqual(result["base"], repo.base)
+        self.assertEqual(result["since"], 14)
+        self.assertEqual([r["slug"] for r in result["reopened"]], ["qb_a_001"])
+
+    def test_window_wording_and_a_window_older_than_the_repository(self):
+        repo = self.build()
+        out = io.StringIO()
+        impact_mod.main(["--root", str(repo.root), "--since", "14", "--format", "markdown"], stream=out)
+        text = out.getvalue()
+        self.assertIn("1 faculty sign-off sent back to draft in the last 14 days is still waiting: "
+                      "qb_a_001", text)
+        self.assertIn("| `qb_a_001` | question | — | moved back to draft | "
+                      "[open](https://clerkship-faculty-attest.netlify.app/?item=question%3Aqb_a_001) |",
+                      text)
+        from contextlib import redirect_stderr
+        with redirect_stderr(io.StringIO()):
+            self.assertEqual(impact_mod.main(["--root", str(repo.root), "--since", "3650"],
+                                             stream=io.StringIO()), 2)
+            self.assertEqual(impact_mod.main(["--root", str(repo.root), "--since", "14",
+                                              "--base", repo.base], stream=io.StringIO()), 2)
+            self.assertEqual(impact_mod.main(["--root", str(repo.root), "--since", "0"],
+                                             stream=io.StringIO()), 2)
+
+    def test_after_merge_wording(self):
+        result = {"base": "a" * 40, "head": "b" * 40, "signed": 1, "examined": 1, "alreadyAwaiting": 0,
+                  "questionsSigned": 0, "afterMerge": True, "citations": [],
+                  "reopened": [{"slug": "t_mood.md", "kind": "page", "signedAt": "2026-12-01",
+                                "why": "reopened",
+                                "console": impact_mod.console_link("page", "t_mood.md")}]}
+        text = impact_mod.render_markdown(result)
+        self.assertIn("**This merge reopened 1 faculty sign-off: t_mood.md.**", text)
+        self.assertIn("[open](https://clerkship-faculty-attest.netlify.app/?item=page%3At_mood.md)", text)
+        self.assertEqual(impact_mod.title({**result, "reopened": []}),
+                         "This merge reopened no faculty sign-off")
+
+
 class RenderingTests(unittest.TestCase):
     RESULT = {"base": "a" * 40, "head": "b" * 40, "signed": 132, "examined": 2, "alreadyAwaiting": 0,
               "reopened": [{"slug": "sp-interview.html", "signedAt": "2026-09-26", "by": "x", "why": "reopened"}],
@@ -251,7 +409,7 @@ class RenderingTests(unittest.TestCase):
         out = impact_mod.check_output(self.RESULT)
         self.assertEqual(out["conclusion"], "neutral")
         self.assertEqual(out["title"], "Reopens 1 faculty sign-off: sp-interview.html")
-        self.assertIn("| `sp-interview.html` | 2026-09-26 | its text changes |", out["summary"])
+        self.assertIn("| `sp-interview.html` | page | 2026-09-26 | its text changes | — |", out["summary"])
         self.assertIn("never blocks a merge", out["summary"])
         clean = impact_mod.check_output({**self.RESULT, "reopened": []})
         self.assertEqual((clean["conclusion"], clean["title"]), ("success", "Reopens no faculty sign-off"))
@@ -336,6 +494,49 @@ class WorkflowTests(unittest.TestCase):
         for text in (source, run):
             for forbidden in ("git push", "git rebase", "gh pr comment", "/comments", "/merge"):
                 self.assertNotIn(forbidden, text)
+
+
+
+class PostMergeWorkflowTests(unittest.TestCase):
+    """After a merge to main: what it sent back, and what recent merges left waiting."""
+
+    def setUp(self):
+        self.document = yaml.safe_load(POST_MERGE.read_text(encoding="utf-8"))
+        self.triggers = self.document.get("on", self.document.get(True))
+        [self.job_id] = self.document["jobs"]
+        self.steps = self.document["jobs"][self.job_id]["steps"]
+
+    def test_it_runs_on_pushes_to_main_only_with_read_only_permissions(self):
+        self.assertEqual(self.triggers, {"push": {"branches": ["main"]}})
+        self.assertEqual(self.document["permissions"], {"contents": "read"})
+        self.assertNotIn("permissions", self.document["jobs"][self.job_id])
+        # Not a maintenance-/surveillance- name: the escalation workflow watches those by name.
+        self.assertFalse(POST_MERGE.name.startswith(("maintenance-", "surveillance-")))
+
+    def test_it_reports_the_push_and_the_14_day_window_into_the_summary(self):
+        [step] = [s for s in self.steps if "signoff_impact.py" in str(s.get("run", ""))]
+        env, run = step["env"], step["run"]
+        self.assertEqual(env, {"BEFORE_SHA": "${{ github.event.before }}", "AFTER_SHA": "${{ github.sha }}"})
+        self.assertIn('--base "$BEFORE_SHA" --head "$AFTER_SHA" --after-merge --format markdown', run)
+        self.assertIn('--since 14 --head "$AFTER_SHA" --format markdown', run)
+        self.assertIn('>> "$GITHUB_STEP_SUMMARY"', run)
+        self.assertNotIn("|| true", run)
+        self.assertNotIn("--check-run", run)
+
+    def test_actions_are_pinned_and_the_checkout_holds_no_credential(self):
+        checkout = [s for s in self.steps if str(s.get("uses", "")).startswith("actions/checkout@")]
+        self.assertEqual(len(checkout), 1)
+        self.assertEqual(checkout[0]["with"]["fetch-depth"], 0)
+        self.assertIs(checkout[0]["with"]["persist-credentials"], False)
+        for step in self.steps:
+            if step.get("uses"):
+                action, _, revision = step["uses"].partition("@")
+                self.assertEqual(PINNED_ACTIONS.get(action), revision)
+
+    def test_it_never_mutates_or_comments(self):
+        run = "\n".join(str(step.get("run", "")) for step in self.steps)
+        for forbidden in ("git push", "gh ", "/comments", "/merge", "GITHUB_TOKEN"):
+            self.assertNotIn(forbidden, run)
 
 
 if __name__ == "__main__":
