@@ -14,7 +14,9 @@ The two halves:
            reference and scope, THEN adds the `josh-approved` label. Receipt first, label
            second, so a `labeled` event never sees a label without its receipt.
 
-  check    (G2, run by .github/workflows/approved-head-guard.yml on every PR push)
+  check    (G2, run by .github/workflows/approved-head-guard.yml on every PR push; the PR
+           events reach it through approved-head-guard-relay.yml and `workflow_run`, see
+           `--from-workflow-run`)
            No `josh-approved` label            -> pass.
            Label + full head matches receipt   -> pass.
            Label + changed head, or the label has no receipt
@@ -323,6 +325,12 @@ class GitHub:
     def pull(self, number: int) -> dict:
         return json.loads(self.run(["api", f"repos/{self.repo}/pulls/{number}"], None))
 
+    def pulls_for_commit(self, sha: str) -> list:
+        if not SAFE_SHA.fullmatch(sha or ""):
+            raise GuardError("commit SHA is invalid")
+        return json.loads(self.run(["api", f"repos/{self.repo}/commits/{sha}/pulls"], None)
+                          or "[]")
+
     def comments(self, number: int) -> list:
         out = self.run(["api", "--paginate", "--slurp",
                         f"repos/{self.repo}/issues/{number}/comments?per_page=100"], None)
@@ -477,6 +485,71 @@ def cmd_check(args, gh: Optional[GitHub] = None) -> int:
     return 0 if decision.ok else 1
 
 
+RELAY_WORKFLOW_PATH = ".github/workflows/approved-head-guard-relay.yml"
+
+
+def prs_from_workflow_run(event: dict, gh: GitHub) -> list:
+    """The open PR numbers a relay run stands for, read from a `workflow_run` event.
+
+    The relay (approved-head-guard-relay.yml) runs on `pull_request` with no permissions and
+    does nothing but finish. Its completion starts the guard from `main`, so the PR's own copy of
+    this script and of the guard workflow is never what judges it. Only numbers and SHAs are
+    taken from the event, each checked against a strict pattern; everything the decision rests
+    on (labels, head, receipts) is re-read from the API.
+    """
+    run = event.get("workflow_run") or {}
+    if run.get("event") != "pull_request":
+        raise GuardError(f"workflow_run came from a {run.get('event')!r} run, not pull_request")
+    run_path = str(run.get("path") or "")
+    if run_path != RELAY_WORKFLOW_PATH and not run_path.startswith(RELAY_WORKFLOW_PATH + "@"):
+        raise GuardError(f"workflow_run came from {run_path!r}, not the relay")
+    numbers = []
+    for pr in run.get("pull_requests") or []:
+        number = pr.get("number")
+        if isinstance(number, int) and number > 0 and number not in numbers:
+            numbers.append(number)
+    if numbers:
+        return numbers
+    # GitHub leaves pull_requests empty in some cases (fork heads, some stacked bases); fall back
+    # to the PRs whose current head is the commit the relay ran on.
+    head_sha = str(run.get("head_sha") or "")
+    if not SAFE_SHA.fullmatch(head_sha):
+        raise GuardError("workflow_run head SHA is missing")
+    for pr in gh.pulls_for_commit(head_sha):
+        number = pr.get("number")
+        if (pr.get("state") == "open" and (pr.get("head") or {}).get("sha") == head_sha
+                and isinstance(number, int) and number > 0 and number not in numbers):
+            numbers.append(number)
+    return numbers
+
+
+def cmd_check_workflow_run(args, gh: Optional[GitHub] = None) -> int:
+    """G2 for every PR a relay run stands for; the worst result wins (2 > 1 > 0)."""
+    gh = gh or GitHub(args.repo)
+    path = args.event_path or os.environ.get("GITHUB_EVENT_PATH", "")
+    if not path:
+        raise GuardError("no workflow_run event: set GITHUB_EVENT_PATH or --event-path")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            event = json.load(fh)
+    except (OSError, ValueError) as exc:
+        raise GuardError(f"workflow_run event is unreadable: {exc}") from exc
+    numbers = prs_from_workflow_run(event, gh)
+    if not numbers:
+        print("approved-head-guard: no open PR has this head any more — nothing to guard")
+        return 0
+    worst = 0
+    for number in numbers:
+        one = argparse.Namespace(**{**vars(args), "pr": number})
+        try:
+            code = cmd_check(one, gh)
+        except GuardError as exc:
+            print(f"approved-head-guard: PR #{number}: could not check: {exc}", file=sys.stderr)
+            code = 2
+        worst = max(worst, code)
+    return worst
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--repo-dir", default=".", help="local git checkout (default: .)")
@@ -493,7 +566,14 @@ def build_parser() -> argparse.ArgumentParser:
     ):
         s = sub.add_parser(name, help=helptext)
         s.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", ""))
-        s.add_argument("--pr", type=int, required=True)
+        if name == "receipt":
+            s.add_argument("--pr", type=int, required=True)
+        else:
+            target = s.add_mutually_exclusive_group(required=True)
+            target.add_argument("--pr", type=int)
+            target.add_argument("--from-workflow-run", action="store_true",
+                                help="check the PR(s) behind the relay run in GITHUB_EVENT_PATH")
+            s.add_argument("--event-path", default="", help=argparse.SUPPRESS)  # tests
         s.add_argument("--base-ref", default="main")
         s.add_argument("--local-refs", nargs=2, metavar=("BASE", "HEAD"),
                        help=argparse.SUPPRESS)  # tests: skip the fetch
@@ -521,6 +601,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     args = build_parser().parse_args(argv)
+    if getattr(args, "from_workflow_run", False):
+        args.func = cmd_check_workflow_run
     try:
         return args.func(args)
     except GuardError as exc:
