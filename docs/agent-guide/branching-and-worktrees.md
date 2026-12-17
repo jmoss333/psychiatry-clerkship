@@ -107,8 +107,8 @@ most wasted work here has been one session not seeing another.
      a person, or a subagent started without the author's reasoning). Its brief is fixed and
      quoted in the record: the PR number, the head SHA, the owner's requirement for the change,
      and this rule. It reads the diff before the PR body, names the SHA it read, says clinical
-     or non-clinical with a reason, and is posted on the PR or quoted in full in the record. Every review requested is
-     recorded, including ones that came back unfavourable.
+     or non-clinical with a reason, and is posted on the PR or quoted in full in the record.
+     Every review requested is recorded, including ones that came back unfavourable.
   3. **Every finding fixed or answered.** A "request changes" is cleared only by the same
      reviewer re-reading at a named SHA, or by Josh. If the head moves, both reviewers read the
      new commits and say so, naming the new SHA.
