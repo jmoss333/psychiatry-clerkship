@@ -168,12 +168,14 @@ most wasted work here has been one session not seeing another.
 
 ### Never merge to `main` locally and never force-push — [gate: bin/check_ruleset_drift.py]
 - **Never merge to `main` locally and never force-push.** `main` is covered by the active
-  ruleset *main protection* (verified 2026-09-27): **no bypass actors**, `deletion` and
-  `non_fast_forward` blocked, **0 required approvals**, **strict mode OFF**, and **4 required
+  ruleset *main protection* (verified 2026-12-17): **no bypass actors**, `deletion` and
+  `non_fast_forward` blocked, **0 required approvals**, **strict mode ON**, and **5 required
   checks** — `build-test-validate`, `Smoke tests (nav crawl · faculty console · LFS · visual)`,
-  and both Netlify deploy previews. Strict mode being off is the operationally important half:
-  a PR merges on green checks **without** re-syncing, so re-sync only a PR that conflicts or
-  shares files with what just merged.
+  both Netlify deploy previews, and `scan` (the secret scan). Strict mode is the operationally
+  important half: a PR merges only when its branch is up to date with `main` and the checks are
+  green on that synced head, so after anything merges, every other open PR needs a re-sync
+  ("Update branch") before it can merge. Josh turned it back on 2026-12-17; it had been off since
+  2026-09-03 (the history is in `bin/check_ruleset_drift.py`).
 
 ### Worktree pools — [judgment]
 - **Worktrees live in one of three pools**, each registered in `.git/worktrees`:
