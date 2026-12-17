@@ -506,6 +506,8 @@ export async function main(argv, env = process.env, out = (s) => process.stdout.
   const replay = arg(argv, '--replay');
   if (replay) {
     records = readFileSync(replay, 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l));
+    // Report the models the saved run used, not this command's defaults.
+    if (records[0]?.models) Object.assign(models, records[0].models);
   } else if (argv.includes('--live')) {
     const key = env.ANTHROPIC_API_KEY;
     const maxUsd = Number(arg(argv, '--max-usd'));
