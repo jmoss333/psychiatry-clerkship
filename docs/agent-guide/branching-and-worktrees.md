@@ -51,7 +51,7 @@ most wasted work here has been one session not seeing another.
   suicide-intent patterns — the approved diff was no longer the diff on the PR. A review that
   can still change the content belongs before the approval, so the approval is the last word.
 
-### After `josh-approved`, the owning session does not push content — [report: .github/workflows/approved-head-guard.yml; bin/approved_head_guard.py]
+### After `josh-approved`, the owning session does not push content — [report: .github/workflows/approved-head-guard.yml; .github/workflows/approved-head-guard-relay.yml; bin/approved_head_guard.py]
 - **Once a PR carries `josh-approved`, its owning session must not push content to it.** A fix,
   a Codex follow-up or a second thought goes in a **follow-up PR**, or the session comments on
   the PR and asks Josh for re-approval. Any new commit, including a merge from `main`, requires
@@ -67,7 +67,15 @@ most wasted work here has been one session not seeing another.
   record only: it does not independently prove human identity, authenticate a reviewer, or
   authorize a change. It must never be invented or reused as approval for a different PR/head.
 - **`approved-head-guard.yml` establishes its status when a PR opens, then re-checks every push and when a draft is marked ready**
-  (trusted copy from `main`, hosted runner).
+  (trusted copy from `main`, hosted runner). The PR events reach it through
+  `approved-head-guard-relay.yml` (`pull_request`, no permissions) and `workflow_run`, because
+  GitHub blocks `pull_request_target` on public repositories by default from 2026-12-02 and the
+  guard failed at startup on every PR from 2026-12-03 until the move. A PR that edits, renames or
+  deletes the relay can stop that event path for itself (a `.github/` edit, so a policy PR); a
+  conflicting PR has no merge ref, so the relay does not run on it. For both, a scheduled sweep
+  from `main` (twice an hour) checks every open PR carrying `josh-approved`, so a moved head is
+  tripped within one slot. When the guard cannot decide, it posts an `error`
+  `approved-head-guard` status on the PR head: these runs are not listed among a PR's checks.
   Only the exact approved head → pass. Any new commit, a label without a current receipt, or a
   prior revocation → it writes a durable bot-authored revocation marker, removes the label,
   returns the PR to draft, comments "head changed after approval — re-approval needed", and
