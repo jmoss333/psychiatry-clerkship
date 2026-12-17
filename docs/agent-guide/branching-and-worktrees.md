@@ -51,31 +51,52 @@ most wasted work here has been one session not seeing another.
   suicide-intent patterns — the approved diff was no longer the diff on the PR. A review that
   can still change the content belongs before the approval, so the approval is the last word.
   When Codex cannot run, a non-clinical PR may use the fallback in the next rule instead; a
-  clinical PR may not.
+  clinical PR waits for Codex.
 
 ### When Codex cannot run, a non-clinical PR may go on two independent reviews — [judgment]
-- **Codex unavailable means it cannot run at all:** its credits are out, or it has replied that
-  it hit its usage limit. A review that is slow, still running, or that you disagree with is
-  not unavailable; wait for it or answer it. On 2026-12-17 #1421 stalled because Codex had hit
-  its usage limit, and no written rule said what could stand in for it.
-- **Only a non-clinical PR qualifies.** Non-clinical means no commit in the PR changes anything a
-  learner or faculty member reads as clinical teaching: curriculum pages, question-bank items,
-  clinical tools, crisis and safety content, tutor prompts and cases, narration scripts, or the
-  data they are built from. Policy, CI, build, test and tooling changes qualify. If you are not
-  sure, the PR is clinical.
-- **Clinical content keeps its own gate and never takes this fallback:** its row in the Notion
-  Clinical Review Queue must be Approved at the PR's head commit, as before. A PR that mixes
-  clinical and non-clinical commits is clinical.
-- **The fallback needs both of these, at the head Josh is asked to approve:**
-  1. **Two independent reviews.** Each comes from a reviewer other than the authoring session
-     (a separate agent session or a person) that reads the diff fresh, without being handed the
-     author's conclusions. Each names the head SHA it read. Every finding is fixed or answered
-     on the PR. If the head moves after a review, that reviewer reads the new commits too.
-  2. **Every required check green** on that head. With `main` not requiring an up-to-date
-     branch, update the branch from `main` first if it is behind, and let the checks re-run.
-- **Record it on the PR** before listing it for Josh, in the body or a comment headed
-  `Codex fallback`: why Codex could not run (credits out or usage limit, with a link to or the
-  time of its message), the two reviewers, the SHA each read, and the SHA the checks passed on.
+- **Codex unavailable means it cannot run at all:** it has replied on this PR (or on another PR
+  in the last 24 hours) that it hit its usage limit, or its credits are out. A review that is
+  slow, still running, or that you disagree with is not unavailable; wait for it or answer it.
+  Findings Codex posted before it stopped are still fixed or answered. On 2026-12-17 #1421
+  waited because Codex had hit its usage limit, and no written rule said what could stand in.
+- **A clinical PR waits for Codex.** This fallback never covers it, and its row in the Notion
+  Clinical Review Queue must also be Approved at the PR's head commit (owner rule, 2026-12-17;
+  this rule is where it is written down).
+- **A PR is clinical if it changes, in any commit, anything that decides what a learner or
+  faculty member reads as clinical teaching, or any check that guards that.** Judge it by what
+  the change does, not by what kind of file it is. That includes:
+  - anything `bin/check_policy_content_separation.py` or `bin/check_governance_separation.py`
+    classifies as content, including gate data (baselines, caches, allowlists);
+  - any path whose row in CLAUDE.md's "Before you touch these paths" table routes to
+    content-and-pages, safety-content, tools-and-frontdoor, question-bank, interview-room or
+    attestation-hashes, and `site_build/` (what ships, the manifest and nav);
+  - attestation and governance code and ledgers (`reviewed.json`, `topic_meta.json`,
+    `attestation_hash.py`, `surface_governance.py`, the faculty console);
+  - any gate, hook or test, and its data, that guards clinical, crisis, instrument, citation or
+    attestation content (for example `crisis_block.py`, `instrument-rights-gate.mjs`,
+    `check_citation_attribution.py`, `.claude/hooks/pre_edit_guard.py`);
+  - tutor prompts and cases, and narration scripts.
+  If you are not sure, the PR is clinical.
+- **What is left qualifies:** for example review-process and coordination rules, CI plumbing
+  that decides when a check runs rather than what it accepts, maintenance automation, and the
+  dev container.
+- **The fallback needs all of these, at the head Josh is asked to approve:**
+  1. **Sync first, then review.** Re-sync from `main` only as the main-protection rule below
+     says, and do it before asking for reviews, so the reviews read the head that will merge.
+  2. **Two independent reviews.** A reviewer has authored no commit on the PR and has not seen
+     the other review. It is given only the PR number, the head SHA and this rule, and reads the
+     diff before the PR body. Each review names the SHA it read and is posted on the PR, or
+     quoted in full in the record below together with the prompt it was given.
+  3. **Every finding fixed or answered,** and neither reviewer's "request changes" left open.
+     If the head moves, both reviewers read the new commits and say so, naming the new SHA.
+  4. **Every required check green** on that head.
+- **Record it on the PR** before listing it, in the body or a comment headed `Codex fallback`:
+  why Codex could not run (a link to its message, or for credits, who checked and when), the
+  two reviews and their SHAs, and the SHA the checks passed on. Every one of those SHAs is the
+  listed head. The message that lists the PR for Josh says it went through the fallback and
+  links the record.
+- **Only before listing.** A PR that already carries `josh-approved` with neither a Codex review
+  nor this record goes back to Josh; any fix goes in a follow-up PR, as the next rule says.
 - **Josh's merge yes is still required**, as for every PR. The fallback replaces only the Codex
   review, never his approval, the `josh-approved` receipt, or any other gate. If Codex is back
   before the PR is listed, run it as usual.
