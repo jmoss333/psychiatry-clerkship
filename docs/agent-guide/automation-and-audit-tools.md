@@ -134,3 +134,29 @@ Every rule below is tagged with what enforces it: `[gate: …]` names the check 
   through Bash. Read `_automation/AUTONOMOUS_QUEUE_RUNNER.md` before changing any of it; the
   workflow is enrolled in `validate_scheduled_workflows.py`, so editing it means recomputing its
   contract digest.
+
+### Second-opinion PR review — [report: bin/second_opinion_review.py; .github/workflows/second-opinion-review.yml]
+- **An advisory review from a second model provider, one comment per PR, never a gate.**
+  `.github/workflows/second-opinion-review.yml` runs when a PR is opened, reopened or marked
+  ready, and when the `second-opinion` label is added (the re-run; the label is removed again).
+  `bin/second_opinion_review.py` sends the title, branch names and the patches of changed
+  files to the OpenAI Responses API with the repo secret `OPENAI_REVIEW_KEY`, and edits one
+  marked comment in place on each re-run. It is **not** a Codex review, not one of the two
+  independent reviews, and never a Clinical Review Queue approval; a clinical PR still needs its
+  queue row Approved at the final head. Read its findings like any reviewer's: fix what is
+  right, say why when it is wrong.
+- **What it never sends:** anything under a `NN_Category/` directory or the two intake folders
+  (curriculum text goes through the Clinical Review Queue, not this tool), binaries, lockfiles,
+  the PR body and comments. Every line it does send is scrubbed of secret-shaped strings
+  (`bin/check_secrets.py`'s rules) and PHI-shaped ones (emails, phone numbers, SSNs, MRNs, dates
+  of birth) first. That scrub is a second line behind invariant 7, not a licence to commit
+  patient material.
+- **Why it can never block:** the job is `continue-on-error`, the script exits 0 on every
+  runtime failure (no key, API error, timeout), and the check is not required. Without the
+  secret it posts nothing and logs a notice. Fork PRs are skipped and get no secret anyway; the
+  trigger must stay `pull_request`, never `pull_request_target`.
+  `tests/maintenance/test_second_opinion_review.py` pins all three.
+- **Spend and model:** the hard limit on the OpenAI project that issued the key is the cap.
+  Per run, input is held to about 30k tokens and output to 4k, and the comment records the
+  token counts. The model is the repo variable `OPENAI_REVIEW_MODEL`, with a default in the
+  workflow. Label a PR `no-second-opinion` to skip it.
