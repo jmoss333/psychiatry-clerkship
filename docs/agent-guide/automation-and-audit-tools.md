@@ -153,10 +153,16 @@ Every rule below is tagged with what enforces it: `[gate: …]` names the check 
   patient material.
 - **Why it can never block:** the job is `continue-on-error`, the script exits 0 on every
   runtime failure (no key, API error, timeout), and the check is not required. Without the
-  secret it posts nothing and logs a notice. Fork PRs are skipped and get no secret anyway; the
-  trigger must stay `pull_request`, never `pull_request_target`.
+  secret it posts nothing and logs a notice.
+- **Why a PR cannot reach the key:** the trigger is `pull_request_target`, so the workflow and
+  the script run from the base branch; the checkout takes no `ref:` and nothing runs the PR's
+  code, which is read only as data through the API. (Under `pull_request` a same-repo PR could
+  edit the script that holds the key.) So a change to the reviewer works only once it is on
+  `main`. Fork PRs are skipped. A rename counts as curriculum if either path does, a left-out
+  file is sent as a count and never by name, and a run whose head moves mid-read posts nothing.
   `tests/maintenance/test_second_opinion_review.py` pins all three.
-- **Spend and model:** the hard limit on the OpenAI project that issued the key is the cap.
+- **Spend and model:** the OpenAI project that issued the key is the cap, and only with its
+  "Enforce a hard limit" toggle on; without it the limit only alerts.
   Per run, input is held to about 30k tokens and output to 4k, and the comment records the
   token counts. The model is the repo variable `OPENAI_REVIEW_MODEL`, with a default in the
   workflow. Label a PR `no-second-opinion` to skip it.
