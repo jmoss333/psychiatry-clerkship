@@ -70,10 +70,12 @@ most wasted work here has been one session not seeing another.
   (trusted copy from `main`, hosted runner). The PR events reach it through
   `approved-head-guard-relay.yml` (`pull_request`, no permissions) and `workflow_run`, because
   GitHub blocks `pull_request_target` on public repositories by default from 2026-12-02 and the
-  guard failed at startup on every PR from 2026-12-03 until the move. A PR that edits or deletes
-  the relay can stop the guard starting for itself; that is a `.github/` edit, so it is a policy
-  PR, and the missing `approved-head-guard` status shows. A conflicting PR has no merge ref, so
-  the relay (and the guard) start again only once it merges cleanly with `main`.
+  guard failed at startup on every PR from 2026-12-03 until the move. A PR that edits, renames or
+  deletes the relay can stop that event path for itself (a `.github/` edit, so a policy PR); a
+  conflicting PR has no merge ref, so the relay does not run on it. For both, a scheduled sweep
+  from `main` (twice an hour) checks every open PR carrying `josh-approved`, so a moved head is
+  tripped within one slot. When the guard cannot decide, it posts an `error`
+  `approved-head-guard` status on the PR head: these runs are not listed among a PR's checks.
   Only the exact approved head → pass. Any new commit, a label without a current receipt, or a
   prior revocation → it writes a durable bot-authored revocation marker, removes the label,
   returns the PR to draft, comments "head changed after approval — re-approval needed", and

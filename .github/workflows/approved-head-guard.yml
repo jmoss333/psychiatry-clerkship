@@ -13,16 +13,28 @@ name: Approved-head guard
 # and script that is on main, so a PR cannot edit its own judge. PR objects are fetched for
 # diffing only — no PR code is checked out or executed. NOT a required check: making it one is a
 # separate decision for Josh.
+#
+# Sweep. The relay runs from the PR's merge ref, so a PR that edits, renames or deletes it can
+# keep the event path from starting. The schedule starts from main whatever a PR does, and checks
+# every open PR that carries `josh-approved`; a moved head is tripped within one slot. When the
+# guard cannot decide it posts an `error` `approved-head-guard` status, because runs started by
+# `workflow_run` or `schedule` are not listed among a PR's checks.
 on:
   workflow_run:
     workflows: ["Approved-head guard — relay"]
     types: [completed]
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
 
 permissions: {}
 
+# Keyed on the event and the head's repository + branch: two forks' `patch-1` never share a
+# group. No cancel-in-progress: every run re-reads the PR's live head, so a queued run judges the
+# newest push, and a cancel between the comment and the unlabel would repeat the comment.
 concurrency:
-  group: approved-head-guard-${{ github.event.workflow_run.head_branch }}
-  cancel-in-progress: true
+  group: approved-head-guard-${{ github.event_name }}-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
 
 jobs:
   guard:
@@ -41,4 +53,11 @@ jobs:
       - name: Compare the PR's diff with its approval receipt
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 bin/approved_head_guard.py check --from-workflow-run --apply --status
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_run" ]; then
+            target=--from-workflow-run
+          else
+            target=--all-labelled
+          fi
+          python3 bin/approved_head_guard.py check "$target" --apply --status

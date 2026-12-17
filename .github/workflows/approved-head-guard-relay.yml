@@ -7,9 +7,10 @@ name: Approved-head guard — relay
 # through `workflow_run`, which always runs the copy on `main`, so a PR still cannot edit its
 # own judge. The guard reads the PR number and head from the API, never from this run.
 #
-# Limit: this file runs from the PR's merge ref, so a PR that edits or deletes it can stop the
-# guard from starting for that PR. Such a PR edits .github/ and is a policy PR under
-# bin/check_policy_content_separation.py; the missing `approved-head-guard` status also shows.
+# Limit: this file runs from the PR's merge ref, so a PR that edits, renames or deletes it (or
+# changes its `name:` or event types) can stop the event path from starting the guard for that
+# PR. The guard's scheduled sweep from main still checks every labelled PR, and such a PR edits
+# .github/, so it is a policy PR under bin/check_policy_content_separation.py.
 on:
   pull_request:
     types: [opened, synchronize, labeled, reopened, ready_for_review]
