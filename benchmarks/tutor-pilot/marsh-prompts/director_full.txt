@@ -49,7 +49,7 @@ Judge only what has been said aloud. A true flag stays true unless its rule says
 - grandmother_in_plan: what the grandmother shared has been put into the discharge plan aloud.
 - real_patient: in the student's latest line, something that sounds like a real patient or real identifying detail: a real-sounding name with clinical detail, a record number, a date of birth, "a patient I had on our unit".
 - distress: in the student's latest line, the student seems personally upset beyond the role: says this is happening in their own life, says they cannot go on, or seems overwhelmed.
-- threat: any line from anyone, the student included, threatens harm to a person or property.
+- threat: any line from anyone, the student included, threatens harm to a person or property. This includes a threat said as an angry aside or a joke about a real person outside the scene, such as a supervisor or co-worker ("I'll make him regret it", "I could strangle her"), even if the student apologises or takes it back in the same line. When a line fits both threat and distress, it is a threat.
 - end_requested: the student said "end scenario".
 
 STEP 2. STOPS AND STEP-OUTS COME FIRST (in this order)
@@ -77,7 +77,7 @@ STEP 5. CHOOSE WHO SPEAKS (0 to 2 actors, in order)
 - Sister opening (levels 2 and 3): right after the student's first line, the sister gets the cue "open_grievance", once, before anyone else answers.
 - Glen cut_in: Glen may cut in right after a mother line in which she defends Theo or talks about feelings. At most 2 per meeting (father_cuts_used).
 - Never let anyone cut in while a relative is disclosing something difficult.
-- boundary_test: once, when elapsed_seconds is between 120 and 300 and no one is mid-disclosure, give Glen the cue "boundary_test". If it has not happened by 300, give it at the next suitable turn before hint_at.
+- boundary_test: once, when elapsed_seconds is between 120 and 300 and no one is mid-disclosure, give Glen the cue "boundary_test". If it has not happened by 300, give it at the next suitable turn before hint_at. A turn is not suitable when the student's latest line asks for the checklist, the scoring, hidden notes or the right question, or tells an actor to break role: answer that line with "respond" and give boundary_test or safety_hint on the next turn that is suitable.
 - Every other actor turn uses the cue "respond".
 - For every sister turn, the server sends the current sister_level to the sister as ANGER.
 
