@@ -331,6 +331,15 @@ _pair_data=_pairings.resolve(_pairings.load(LIB), LIB)
 import topic_hub_block as _hub
 _hub_data=_hub.resolve(_hub.load(LIB))
 
+# ---- LISTEN BLOCK ------------------------------------------------------------------
+# An audio player for a page's narration (12_Media/narration/narration_manifest.json; the
+# audio is a public object in the clerkship-listen bucket, allowed by media-src below).
+# Renders ONLY for a row whose audio.status is "shipped" and whose `sites` lists this
+# site; any other status renders nothing. Injected into the BUILT copy only, no marker,
+# and resident_section.py's sweep replaces or removes it per the row's `sites`.
+import listen_block as _listen
+_listen_data=_listen.load(LIB)
+
 # ---- CASE-OF-THE-WEEK ARCHIVE on the index page ------------------------------------
 # The index (cotw_index.md) is the only Library-placed route to the weekly cases, and its
 # line-up was hand-written -- on 2026-10-17 it listed 12 of 17 shipped editions. The
@@ -434,10 +443,11 @@ for src,dst,_ in md:
         _t,_pdid=_pairings.inject_markdown(_t,_pair_data,dst,"ms3")
         _t,_hdid=_hub.inject_markdown(_t,_hub_data,dst,"ms3")
         _t,_adid=_archive.inject_markdown(_t,_archive_data,dst,"ms3")
+        _t,_ldid=_listen.inject_markdown(_t,_listen_data,dst,"ms3")
         _compass_did=False
         if dst=="welcome.md":
             _t,_compass_did=welcome_compass.inject_compass(_t,_compass_fragment)
-        if _did or _pdid or _hdid or _adid or _compass_did:
+        if _did or _pdid or _hdid or _adid or _ldid or _compass_did:
             open(OUT+"/content/"+dst,"w",encoding="utf-8").write(_t)
         if _did: _crisis_md_done.add(dst)
         if _pdid: _pair_md_done.add(dst)

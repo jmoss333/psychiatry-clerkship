@@ -140,13 +140,22 @@ import cotw_archive_block as _archive
 _archive_res_data=_archive.load(LIB)
 _archive_res_done=False
 
+# ---- LISTEN BLOCK on the resident side ----------------------------------------------
+# Not a no-op on inherited pages: a page whose shipped narration speaks on MS3 only arrives
+# from the copytree with the MS3 player, and this pass removes it; a resident-only page
+# written fresh by RES_EXTRA gets its player here. Nothing renders unless the manifest row's
+# audio.status is "shipped".
+import listen_block as _listen
+_listen_res_data=_listen.load(LIB)
+
 for _md_path in sorted(glob.glob(OUT+"/content/*.md")):
     _t=open(_md_path,encoding="utf-8").read()
     _t,_did=_crisis.inject_markdown(_t,_crisis_res_data)
     _t,_pdid=_pairings.inject_markdown(_t,_pair_res_data,os.path.basename(_md_path),"res")
     _t,_hdid=_hub.inject_markdown(_t,_hub_res_data,os.path.basename(_md_path),"res")
     _t,_adid=_archive.inject_markdown(_t,_archive_res_data,os.path.basename(_md_path),"res")
-    if _did or _pdid or _hdid or _adid:
+    _t,_ldid=_listen.inject_markdown(_t,_listen_res_data,os.path.basename(_md_path),"res")
+    if _did or _pdid or _hdid or _adid or _ldid:
         open(_md_path,"w",encoding="utf-8").write(_t)
     if _did: _crisis_res_done.add(os.path.basename(_md_path))
     if _pdid: _pair_res_done.add(os.path.basename(_md_path))
