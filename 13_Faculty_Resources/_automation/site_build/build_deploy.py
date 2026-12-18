@@ -835,14 +835,14 @@ if _spa_t.count(_media_needle)!=1:
     raise SystemExit(1)
 _spa_t=_spa_t.replace(_media_needle,"var FD_MEDIA=%s;"%frontdoor_catalog._inline_json(_media_ms3))
 # The Reader's "Listen" player (12_Media/narration/README.md): narration_index.py lists only the
-# narrations whose script the Clinical Review Queue approved AND whose page is still attested at
-# the hash the script was written from; a broken approved row (missing file, no duration) aborts
-# the build. The approved MP3s ship at /audio/narration/ (the LFS deploy gate scans them like any
-# other shipped .mp3). Inlined like FD_MEDIA so the player renders at first paint; the resident
-# build inherits both the files and this value through its MS3 copy.
+# narrations whose audio.status is "shipped" AND whose page is still attested at the hash the
+# script was written from; a broken shipped row (off-layout url, no duration) aborts the build.
+# The audio is not in the build: each player's src is a public object in the clerkship-listen
+# bucket, which media-src in the _headers below must allow before any row is set to shipped.
+# Inlined like FD_MEDIA so the player renders at first paint; the resident build inherits this
+# value through its MS3 copy.
 import narration_index as _narration_index
 _narration=_narration_index.build_or_abort(LIB,"ms3")
-_narration_index.copy_audio(LIB,OUT,_narration)
 _narration_needle="var FD_NARRATION=null;"
 if _spa_t.count(_narration_needle)!=1:
     print("BUILD ABORTED — FD_NARRATION needle missing or duplicated in spa_index.html")
