@@ -268,14 +268,22 @@ def _prose(text: str) -> str:
     text = re.sub(r"(?s)```.*?```", " ", text)                           # code
     text = re.sub(r"(?s)<!--.*?-->", " ", text)
     text = re.split(r"(?im)^#+\s*references\s*$", text)[0]               # reference list
-    keep = []
+    # A paragraph or list item ends a sentence even without a full stop, so
+    # bullet lists and link lists don't read as one 1,000-word sentence.
+    blocks, cur = [], []
     for ln in text.splitlines():
         s = ln.strip()
-        if not s or s.startswith(("|", "#", ">")) or re.match(r"^[-*_]{3,}$", s):
+        skip = not s or s.startswith(("|", "#", ">")) or re.match(r"^[-*_]{3,}$", s)
+        item = re.match(r"^\s*([-*+]|\d+\.)\s+", s) if not skip else None
+        if (skip or item) and cur:
+            blocks.append(" ".join(cur))
+            cur = []
+        if skip:
             continue
-        s = re.sub(r"^\s*([-*+]|\d+\.)\s+", "", s)
-        keep.append(s)
-    prose = " ".join(keep)
+        cur.append(re.sub(r"^\s*([-*+]|\d+\.)\s+", "", s))
+    if cur:
+        blocks.append(" ".join(cur))
+    prose = " ".join(b if re.search(r"[.!?][\"')\]]*$", b) else b + "." for b in blocks)
     prose = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", prose)               # links
     prose = re.sub(r"[*_`]", "", prose)
     return prose

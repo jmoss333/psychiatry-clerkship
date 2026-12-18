@@ -109,6 +109,12 @@ class Pieces(unittest.TestCase):
         with_refs = body + "\n## References\n1. " + "Extraordinarily polysyllabic bibliography. " * 80
         self.assertEqual(qa.readability(body)["fk_grade"], qa.readability(with_refs)["fk_grade"])
 
+    def test_list_items_without_full_stops_are_separate_sentences(self):
+        listy = "\n".join(f"- Trial {i} compared two drugs in adults" for i in range(40))
+        r = qa.readability(listy)
+        self.assertEqual(r["sentences"], 40)
+        self.assertLess(r["fk_grade"], 20)
+
     def test_identifiers_link_pages_to_stored_spans(self):
         dois, pmids = qa.page_identifiers("see doi:10.1002/wps.20533. PMID: 29792475")
         self.assertIn("10.1002/wps.20533", dois)
