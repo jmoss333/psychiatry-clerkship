@@ -40,3 +40,16 @@ professional voice clone. **Dec 2026: scripts for the Essentials reading pages, 
 
 Each `###` heading in the spoken script is one audio clip. Clips are voiced separately and
 joined into one file per page, so a later edit to one section re-voices only that clip.
+
+## Audio files
+
+Generated audio is not in this repo. Each page's joined file and its section clips are public
+objects in the `clerkship-listen` bucket, and the manifest row's `audio` block records where:
+
+- page file: `listen/v1/<page>/<page>--<blob7>.mp3`
+- section clip: `listen/v1/<page>/sections/NN--<blob7>.mp3`
+
+`blob7` is the first seven characters of the script's git blob at `audio.scriptCommit`, so an
+edited script gets a new file name and an old file is never overwritten. `audio.sha256` and
+`audio.bytes` are the file's own. The site build shows a player on a page only when its row's
+`audio.status` is `shipped`; `generated` means the file exists and nothing shows to learners.
