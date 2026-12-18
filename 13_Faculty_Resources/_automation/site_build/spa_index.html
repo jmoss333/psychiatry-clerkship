@@ -721,12 +721,6 @@
      Reader's optional podcast/book block. Same verified-needle injection as FD_PAIRINGS; the
      resident build swaps in its own value. A draft map inlines {pages:{}}, so nothing renders. */
   var FD_MEDIA=null;
-  /* The Reader's "Listen" player (narration_index.py over 12_Media/narration/narration_manifest.json),
-     READ-ONLY: {voice, pages:{ref:{src, minutes, reviewedAt}}}. Same verified-needle injection as
-     FD_MEDIA; the resident build inherits it through the MS3 copy. Only Clinical-Review-approved
-     narrations whose page is still attested at the hash they were written from are listed, so a
-     draft or stale narration renders nothing. */
-  var FD_NARRATION=null;
   /* The newest Case of the Week (cotw_archive_block.newest), READ-ONLY, for Today's "new this
      week" row (fd_today.js fdNewCase). Same verified-needle injection as FD_MEDIA, and the
      resident build swaps in its own edition. {slug, title, date}: the renderer shows it only for
@@ -3532,7 +3526,6 @@
     out.thread={caseArc:typeof FD_CASE_ARC!=='undefined'?FD_CASE_ARC:null,
       pairings:typeof FD_PAIRINGS!=='undefined'?FD_PAIRINGS:null,
       media:typeof FD_MEDIA!=='undefined'?FD_MEDIA:null,
-      narration:typeof FD_NARRATION!=='undefined'?FD_NARRATION:null,
       audience:typeof FD_AUDIENCE!=='undefined'?FD_AUDIENCE:''};
     /* Supervisor feedback notes: read fresh on every render, the store staying their single home
        (fd_state.js). The controller writes it above the render, so the list a save repaints is

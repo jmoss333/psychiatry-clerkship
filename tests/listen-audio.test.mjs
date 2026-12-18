@@ -1,18 +1,16 @@
-// Listen audio: the one host a narration player may load from, and the manifest that names
-// each page's audio.
+// Listen audio: the one host narration audio is served from, and the manifest that names each
+// page's audio. This file carries no player: the Reader's Listen box and its index are
+// site_build/narration_index.py (tests/fd-listen.test.mjs).
 //
-//   1. The host is in media-src of the learner _headers CSP, in no other directive, and is the
-//      same host narration_index.py builds player urls on.
+//   1. The host is in media-src of the learner _headers CSP and in no other directive. When
+//      narration_index.py is present and names an AUDIO_ORIGIN, it must be this same host.
 //   2. Every audio url in the real manifest matches the bucket key layout, and its blob7 is the
 //      git blob of the script it was voiced from.
-//
-// Which rows render a player (audio.status "shipped", page still attested at the script's hash)
-// is tests/fd-listen.test.mjs, on fixture manifests.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -21,13 +19,13 @@ const SITE_BUILD = join(ROOT, '13_Faculty_Resources/_automation/site_build');
 const NARRATION_INDEX = join(SITE_BUILD, 'narration_index.py');
 const MANIFEST = join(ROOT, '12_Media/narration/narration_manifest.json');
 
-const AUDIO_ORIGIN = readFileSync(NARRATION_INDEX, 'utf8').match(/^AUDIO_ORIGIN = "([^"]+)"$/m)?.[1];
+const AUDIO_ORIGIN = 'https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev';
 const STATUSES = ['none', 'pending-review', 'approved-script', 'generated', 'listened', 'shipped'];
 function gitBlobSha1(bytes) {
   return createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
 }
 
-test('the audio host is in media-src of the learner CSP and is the host the player uses', () => {
+test('the audio host is in media-src of the learner CSP and in no other directive', () => {
   assert.match(AUDIO_ORIGIN || '', /^https:\/\/pub-[0-9a-f]{32}\.r2\.dev$/);
   const buildScript = readFileSync(join(SITE_BUILD, 'build_deploy.py'), 'utf8');
   const literal = buildScript.match(
@@ -45,6 +43,13 @@ test('the audio host is in media-src of the learner CSP and is the host the play
     }
   }
   assert.ok(!directives['media-src'].includes('*'), 'media-src must not be a wildcard');
+});
+
+test('when the Reader\'s narration index is present, it builds urls on this same host', (t) => {
+  if (!existsSync(NARRATION_INDEX)) return t.skip('narration_index.py is not on this branch');
+  const origin = readFileSync(NARRATION_INDEX, 'utf8').match(/^AUDIO_ORIGIN = "([^"]+)"$/m)?.[1];
+  if (!origin) return t.skip('narration_index.py does not serve from a bucket yet');
+  assert.equal(origin, AUDIO_ORIGIN);
 });
 
 test('every manifest audio url matches the key layout and its blob7 is the script blob', () => {

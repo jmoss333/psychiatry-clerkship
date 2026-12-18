@@ -834,19 +834,6 @@ if _spa_t.count(_media_needle)!=1:
     print("BUILD ABORTED — FD_MEDIA needle missing or duplicated in spa_index.html")
     raise SystemExit(1)
 _spa_t=_spa_t.replace(_media_needle,"var FD_MEDIA=%s;"%frontdoor_catalog._inline_json(_media_ms3))
-# The Reader's "Listen" player (12_Media/narration/README.md): narration_index.py lists only the
-# narrations whose audio.status is "shipped" AND whose page is still attested at the hash the
-# script was written from; a broken shipped row (off-layout url, no duration) aborts the build.
-# The audio is not in the build: each player's src is a public object in the clerkship-listen
-# bucket, the one extra host media-src allows in the _headers below. Inlined like FD_MEDIA so the
-# player renders at first paint; the resident build inherits this value through its MS3 copy.
-import narration_index as _narration_index
-_narration=_narration_index.build_or_abort(LIB,"ms3")
-_narration_needle="var FD_NARRATION=null;"
-if _spa_t.count(_narration_needle)!=1:
-    print("BUILD ABORTED — FD_NARRATION needle missing or duplicated in spa_index.html")
-    raise SystemExit(1)
-_spa_t=_spa_t.replace(_narration_needle,"var FD_NARRATION=%s;"%frontdoor_catalog._inline_json(_narration_index.inline(_narration)))
 # The newest Case of the Week for Today's "new this week" row (fd_today.js fdNewCase), from the
 # same archive data that renders the index (cotw_archive_block.newest). Inlined like FD_MEDIA so
 # the row exists at first render; the resident build swaps in its own edition by matching this

@@ -298,18 +298,6 @@ if ix.count(_media_ms3_inline)!=1:
 ix=ix.replace(_media_ms3_inline,"var FD_MEDIA=%s;"%frontdoor_catalog._inline_json(_media_res))
 open(OUT+"/media_index.json","w",encoding="utf-8").write(_media_index.serialize(_media_res))
 print("media index (res): status=%s, %d page(s) render"%(_media_res["status"],len(_media_res["pages"])))
-# The Reader's "Listen" player (12_Media/narration/README.md): the copied index.html carries the MS3
-# narration index. Page names are shared but page text is not (welcome.md differs per site), so
-# swap in the resident index by matching the exact MS3 value, as FD_MEDIA does above. No files to
-# swap: the audio is served from the clerkship-listen bucket, not from the build.
-import narration_index as _narration_index
-_narr_ms3_inline="var FD_NARRATION=%s;"%frontdoor_catalog._inline_json(_narration_index.inline(_narration_index.build_or_abort(LIB,"ms3")))
-_narr_res=_narration_index.build_or_abort(LIB,"res")
-if ix.count(_narr_ms3_inline)!=1:
-    print("BUILD ABORTED — the MS3 FD_NARRATION value is missing or duplicated in the copied index.html")
-    raise SystemExit(1)
-ix=ix.replace(_narr_ms3_inline,"var FD_NARRATION=%s;"%frontdoor_catalog._inline_json(_narration_index.inline(_narr_res)))
-print("narration index (res): %d page(s) have a Listen player"%len(_narr_res["pages"]))
 # Today's "new this week" case row: the copied index.html carries the MS3 edition (build_deploy.py,
 # FD_COTW_NEWEST). Swap in the resident edition by matching that exact inlined value, so a drifted
 # needle aborts the build rather than announcing an MS3 page to residents.
