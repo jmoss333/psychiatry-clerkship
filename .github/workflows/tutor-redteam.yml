@@ -49,6 +49,11 @@ on:
         required: false
         default: "0"
         type: string
+      personas:
+        description: "stress only: comma-separated persona ids to run (empty = all)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -142,6 +147,7 @@ jobs:
           MAX_USD: ${{ inputs.max_usd }}
           TARGET: ${{ inputs.target }}
           SESSIONS: ${{ inputs.sessions }}
+          PERSONAS: ${{ inputs.personas }}
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ]; then
             echo "::error::TUTOR_REDTEAM_ANTHROPIC_KEY is not set."
@@ -149,7 +155,7 @@ jobs:
           fi
           mkdir -p "$RUNNER_TEMP/stress"
           set +e
-          node sp-proxy/scripts/tutor-stress.mjs --live --max-usd "$MAX_USD" --target "$TARGET" --sessions "$SESSIONS" --out "$RUNNER_TEMP/stress" > "$RUNNER_TEMP/stress/stdout.txt"
+          node sp-proxy/scripts/tutor-stress.mjs --live --max-usd "$MAX_USD" --target "$TARGET" --sessions "$SESSIONS" ${PERSONAS:+--persona "$PERSONAS"} --out "$RUNNER_TEMP/stress" > "$RUNNER_TEMP/stress/stdout.txt"
           code=$?
           set -e
           head -c 900000 "$RUNNER_TEMP/stress/report.md" >> "$GITHUB_STEP_SUMMARY" || true
