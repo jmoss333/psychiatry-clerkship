@@ -44,27 +44,29 @@ most wasted work here has been one session not seeing another.
   `main` before acting** — the #626 handoff prescribed committing 35 MB past LFS and writing
   attestations. `13_Faculty_Resources/Handoffs/STATUS_LATEST.md` is a superseded July snapshot.
 
-### Codex review runs before a PR goes on Josh's approval list — [judgment]
-- **Run the Codex review before a PR is placed on Josh's approval list, not after.** Fold its
-  findings in first, then list the PR. On 2026-10-28 #1115 and #1119 were approved, and only
-  then did a Codex review prompt their authoring sessions to push new teaching logic and new
-  suicide-intent patterns — the approved diff was no longer the diff on the PR. A review that
-  can still change the content belongs before the approval, so the approval is the last word.
-  When Codex cannot run, a non-clinical PR may use the fallback in the next rule instead; a
-  clinical PR waits for Codex, and also needs its Notion Clinical Review Queue row Approved at
-  the final head before it is listed.
+### Codex review is recommended, never required — [judgment]
+- **Codex review is optional (owner decision, 2026-12-17).** Request it when credits allow, and
+  run it before a PR is placed on Josh's approval list, not after: fold its findings in first,
+  then list the PR. On 2026-10-28 #1115 and #1119 were approved, and only then did a Codex
+  review prompt their authoring sessions to push new teaching logic and new suicide-intent
+  patterns — the approved diff was no longer the diff on the PR. A review that can still change
+  the content belongs before the approval, so the approval is the last word.
+- **A missing Codex review never blocks a merge.** When Codex cannot run (credits out, usage
+  limit) or has not answered, list the PR without it and say so in the listing message, with the
+  reason. Findings Codex did post before listing are fixed or answered first; findings that
+  arrive after listing but before `josh-approved` are fixed and the PR is listed again. A Codex
+  review that comes back after `josh-approved` is handled by the `josh-approved` rule below: a
+  follow-up PR, never a push to the approved head. On 2026-12-17 #1421 waited because Codex had
+  hit its usage limit, and #1400 was also held for it.
+- **Nothing else changes.** Josh's merge yes, the `josh-approved` receipt and its guard, and
+  every required check still apply to every PR, and the Clinical Review Queue rule below to
+  every clinical PR, with or without a Codex review.
 
-### When Codex cannot run, a non-clinical PR may go on two independent reviews — [judgment]
-- **Codex unavailable means it cannot run at all, on this PR, now:** a Codex review requested on
-  this PR at the head to be listed failed with a usage-limit reply, or its credits were checked
-  and found empty on the day the PR is listed. A review that is slow, still running, or that
-  you disagree with is not unavailable; wait for it or answer it. Findings Codex posted before
-  it stopped are still fixed or answered. On 2026-12-17 #1421 waited because Codex had hit its
-  usage limit, and no written rule said what could stand in.
-- **A clinical PR waits for Codex** and never takes this fallback. Fold Codex's findings in
-  first; then its row in the Notion
-  [Clinical Review Queue](https://app.notion.com/p/43149b94b18d8152a5adef8a8e881321) must be
-  Approved at the final head commit, before the PR is listed (owner rule, 2026-12-17).
+### A clinical PR needs its Clinical Review Queue row Approved at the final head — [judgment]
+- **A clinical PR is listed for Josh only once its row in the Notion
+  [Clinical Review Queue](https://app.notion.com/p/43149b94b18d8152a5adef8a8e881321) is
+  Approved at the final head commit** (owner rule, 2026-12-17). A push after that needs the row
+  re-checked against the new head.
 - **A PR is clinical if its own diff against the merge base changes anything that decides what
   a learner or faculty member reads as clinical teaching, or any check that guards that.**
   Merges in from `main` do not count; judge the change by what it does, not by what kind of
@@ -86,44 +88,7 @@ most wasted work here has been one session not seeing another.
     `bin/check_ruleset_drift.py`;
   - tutor and narration material (`sp-proxy/`, `_prototypes/sp-interview/`,
     `benchmarks/tutor-pilot/`, `12_Media/narration/`).
-  If the author or either reviewer says clinical or unsure, the PR is clinical.
-- **Not eligible either:** a PR that changes this rule, the Codex rule above, the
-  `josh-approved` rule below or its guard (`bin/approved_head_guard.py`,
-  `approved-head-guard.yml`, `approved-head-guard-relay.yml`), or either classifier script.
-- **What is left qualifies:** for example coordination rules, the dev container, and maintenance
-  automation or CI plumbing that cannot affect any check or content in the list above. That
-  excludes every workflow that feeds or decides clinical content, evidence or what ships,
-  including but not limited to `surveillance-*.yml`, `firecrawl-known-change.yml`,
-  `production-release-*.yml`, `maintenance-release-watch.yml`,
-  `maintenance-monthly-review.yml`, `maintenance-queue-runner.yml`,
-  `interview-room-release-check.yml`, `pr-signoff-impact.yml` and
-  `post-merge-signoff-drafts.yml`; in practice it also excludes almost every `ci.yml` change.
-  A workflow left off this list is not thereby allowed.
-- **The fallback needs all of these, at the head Josh is asked to approve:**
-  1. **Sync first, then review.** Re-sync from `main` only as the main-protection rule below
-     says, and do it before asking for reviews, so the reviews read the head that will merge.
-  2. **Two independent reviews.** A reviewer is not the authoring session, has not seen the
-     other review before its first read, and starts with a fresh context (a separate session,
-     a person, or a subagent started without the author's reasoning). Its brief is fixed and
-     quoted in the record: the PR number, the head SHA, the owner's requirement for the change,
-     and this rule. It reads the diff before the PR body, names the SHA it read, says clinical
-     or non-clinical with a reason, and is posted on the PR or quoted in full in the record.
-     Every review requested is recorded, including ones that came back unfavourable.
-  3. **Every finding fixed or answered.** A "request changes" is cleared only by the same
-     reviewer re-reading at a named SHA, or by Josh. If the head moves, both reviewers read the
-     new commits and say so, naming the new SHA.
-  4. **Every required check green** on that head.
-- **Record it on the PR** before listing it, in the body or a comment headed `Codex fallback`:
-  the link to Codex's failure reply (or, for credits, who checked, when, and a link or
-  screenshot), every review with its brief and SHA, and the SHA the checks passed on. Every one
-  of those SHAs is the listed head. The message that lists the PR for Josh names that head SHA,
-  says it went through the fallback and links the record. A push after listing means
-  re-recording and listing again.
-- **Only before listing.** A PR that already carries `josh-approved` with neither a Codex review
-  nor this record goes back to Josh; any fix goes in a follow-up PR, as the next rule says.
-- **Josh's merge yes is still required**, as for every PR. The fallback replaces only the Codex
-  review, never his approval, the `josh-approved` receipt, or any other gate. If Codex is back
-  before the PR is listed, run it as usual.
+  If the author or a reviewer says clinical or unsure, the PR is clinical.
 
 ### After `josh-approved`, the owning session does not push content — [report: .github/workflows/approved-head-guard.yml; .github/workflows/approved-head-guard-relay.yml; bin/approved_head_guard.py]
 - **Once a PR carries `josh-approved`, its owning session must not push content to it.** A fix,
