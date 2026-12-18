@@ -331,15 +331,6 @@ _pair_data=_pairings.resolve(_pairings.load(LIB), LIB)
 import topic_hub_block as _hub
 _hub_data=_hub.resolve(_hub.load(LIB))
 
-# ---- LISTEN BLOCK ------------------------------------------------------------------
-# An audio player for a page's narration (12_Media/narration/narration_manifest.json; the
-# audio is a public object in the clerkship-listen bucket, allowed by media-src below).
-# Renders ONLY for a row whose audio.status is "shipped" and whose `sites` lists this
-# site; any other status renders nothing. Injected into the BUILT copy only, no marker,
-# and resident_section.py's sweep replaces or removes it per the row's `sites`.
-import listen_block as _listen
-_listen_data=_listen.load(LIB)
-
 # ---- CASE-OF-THE-WEEK ARCHIVE on the index page ------------------------------------
 # The index (cotw_index.md) is the only Library-placed route to the weekly cases, and its
 # line-up was hand-written -- on 2026-10-17 it listed 12 of 17 shipped editions. The
@@ -443,11 +434,10 @@ for src,dst,_ in md:
         _t,_pdid=_pairings.inject_markdown(_t,_pair_data,dst,"ms3")
         _t,_hdid=_hub.inject_markdown(_t,_hub_data,dst,"ms3")
         _t,_adid=_archive.inject_markdown(_t,_archive_data,dst,"ms3")
-        _t,_ldid=_listen.inject_markdown(_t,_listen_data,dst,"ms3")
         _compass_did=False
         if dst=="welcome.md":
             _t,_compass_did=welcome_compass.inject_compass(_t,_compass_fragment)
-        if _did or _pdid or _hdid or _adid or _ldid or _compass_did:
+        if _did or _pdid or _hdid or _adid or _compass_did:
             open(OUT+"/content/"+dst,"w",encoding="utf-8").write(_t)
         if _did: _crisis_md_done.add(dst)
         if _pdid: _pair_md_done.add(dst)
@@ -845,14 +835,13 @@ if _spa_t.count(_media_needle)!=1:
     raise SystemExit(1)
 _spa_t=_spa_t.replace(_media_needle,"var FD_MEDIA=%s;"%frontdoor_catalog._inline_json(_media_ms3))
 # The Reader's "Listen" player (12_Media/narration/README.md): narration_index.py lists only the
-# narrations whose script the Clinical Review Queue approved AND whose page is still attested at
-# the hash the script was written from; a broken approved row (missing file, no duration) aborts
-# the build. The approved MP3s ship at /audio/narration/ (the LFS deploy gate scans them like any
-# other shipped .mp3). Inlined like FD_MEDIA so the player renders at first paint; the resident
-# build inherits both the files and this value through its MS3 copy.
+# narrations whose audio.status is "shipped" AND whose page is still attested at the hash the
+# script was written from; a broken shipped row (off-layout url, no duration) aborts the build.
+# The audio is not in the build: each player's src is a public object in the clerkship-listen
+# bucket, the one extra host media-src allows in the _headers below. Inlined like FD_MEDIA so the
+# player renders at first paint; the resident build inherits this value through its MS3 copy.
 import narration_index as _narration_index
 _narration=_narration_index.build_or_abort(LIB,"ms3")
-_narration_index.copy_audio(LIB,OUT,_narration)
 _narration_needle="var FD_NARRATION=null;"
 if _spa_t.count(_narration_needle)!=1:
     print("BUILD ABORTED — FD_NARRATION needle missing or duplicated in spa_index.html")

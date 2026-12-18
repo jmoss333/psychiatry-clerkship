@@ -5,9 +5,10 @@ Each row of the manifest is one listen-version script: an AI narration of one re
 Dr. Moss's cloned voice (12_Media/narration/README.md). A row renders a player on its page only
 when ALL of these hold, and is otherwise left out silently:
 
-  - audio.status is exactly "approved" -- the Clinical Review Queue's decision on the script,
-    recorded here by a content PR. Every other status (pending-review, generated, ...) is a draft
-    and never reaches a learner;
+  - audio.status is exactly "shipped" -- the last step of the manifest's ladder (none ->
+    pending-review -> approved-script -> generated -> listened -> shipped), set by a content PR
+    only after the script's Clinical Review Queue row is Approved and the owner has listened and
+    said yes. Every other status is a draft and never reaches a learner;
   - the page is attested in 13_Faculty_Resources/reviewed.json -- status exactly "reviewed" (a
     page reopened for review keeps its hash but goes "pending", and loses its player) -- with a
     nonempty contentHash EQUAL to the row's pageContentHash. A narration speaks for the page text it was written from; once the
@@ -17,26 +18,32 @@ when ALL of these hold, and is otherwise left out silently:
 
 Rows are scoped to a site by `sites` (["ms3"], ["res"] or both). The two learner sites share page
 names but not always page text -- the resident welcome.md is a different page from the MS3 one --
-so a row speaks only on the sites it lists, and an approved row with no `sites` aborts the build.
+so a row speaks only on the sites it lists, and a shipped row with no `sites` aborts the build.
 
-An approved row is then VALIDATED and a broken one aborts the build: its audio file must exist
-under 12_Media/narration/audio/, be an .mp3, and carry a positive integer `seconds`. The file is
-copied to /audio/narration/<file> in the built site. Git-LFS pointer stubs are caught by the
-existing deploy gate (check_lfs_media.py), which scans every shipped .mp3.
+The audio is NOT in this repo and nothing is copied into the build. Each page's joined file is a
+public object in the clerkship-listen bucket (12_Media/narration/README.md, "Audio files"), and
+the player's src is the row's audio.url. A shipped row is VALIDATED and a broken one aborts the
+build: audio.blob7 must be seven hex characters, audio.url must be exactly
+<AUDIO_ORIGIN>/listen/v1/<page>/<page>--<blob7>.mp3 (so a player can never point at another host
+or another page's file), and audio.duration_secs must be a positive number. AUDIO_ORIGIN is the
+one host allowed by media-src in the _headers CSP that build_deploy.py writes;
+tests/listen-audio.test.mjs pins the two together.
 
 Pure and offline: no network, no clock. Same inputs, byte-identical output.
 """
 
 import json
 import os
-import shutil
+import re
 import sys
 
 SITES = ("ms3", "res")
 MANIFEST = "12_Media/narration/narration_manifest.json"
-AUDIO_DIR = "12_Media/narration/audio"
 REVIEWED = "13_Faculty_Resources/reviewed.json"
-URL_PREFIX = "audio/narration/"
+SHIPPED = "shipped"
+AUDIO_ORIGIN = "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev"
+KEY_PREFIX = "listen/v1"
+BLOB7_RE = re.compile(r"^[0-9a-f]{7}$")
 
 
 class NarrationError(Exception):
@@ -48,8 +55,14 @@ def _load(path):
         return json.load(fh)
 
 
+def page_url(slug, blob7):
+    """The one url a page's joined audio file may have."""
+    stem = slug[:-3] if slug.endswith(".md") else slug
+    return "%s/%s/%s/%s--%s.mp3" % (AUDIO_ORIGIN, KEY_PREFIX, stem, stem, blob7)
+
+
 def build(lib, site="ms3"):
-    """Return {"voice": str, "pages": {ref: {...}}} for the approved, current rows of one site."""
+    """Return {"voice": str, "pages": {ref: {...}}} for the shipped, current rows of one site."""
     if site not in SITES:
         raise NarrationError("unknown site %r" % (site,))
     manifest_path = os.path.join(lib, MANIFEST)
@@ -61,14 +74,14 @@ def build(lib, site="ms3"):
     pages = {}
     for row in manifest.get("scripts") or []:
         audio = row.get("audio") or {}
-        if audio.get("status") != "approved":
+        if audio.get("status") != SHIPPED:
             continue
         slug = row.get("slug")
         if not isinstance(slug, str) or not slug.endswith(".md"):
-            raise NarrationError("approved row has no page slug: %r" % (slug,))
+            raise NarrationError("shipped row has no page slug: %r" % (slug,))
         sites = row.get("sites")
         if not isinstance(sites, list) or not sites or any(s not in SITES for s in sites):
-            raise NarrationError("%s: approved narration needs sites, a list from %s" % (slug, list(SITES)))
+            raise NarrationError("%s: shipped narration needs sites, a list from %s" % (slug, list(SITES)))
         if site not in sites:
             continue
         attested = reviewed.get(slug) or {}
@@ -77,17 +90,16 @@ def build(lib, site="ms3"):
         page_hash = attested.get("contentHash")
         if not isinstance(page_hash, str) or not page_hash or page_hash != row.get("pageContentHash"):
             continue  # stale: the page was re-attested since this narration was written
-        fname = audio.get("file")
-        seconds = audio.get("seconds")
-        if not isinstance(fname, str) or not fname.endswith(".mp3") or "/" in fname:
-            raise NarrationError("%s: approved narration needs audio.file, a bare .mp3 name" % slug)
-        if not os.path.isfile(os.path.join(lib, AUDIO_DIR, fname)):
-            raise NarrationError("%s: approved narration file is missing: %s/%s" % (slug, AUDIO_DIR, fname))
-        if not isinstance(seconds, int) or isinstance(seconds, bool) or seconds <= 0:
-            raise NarrationError("%s: approved narration needs audio.seconds, a positive integer" % slug)
+        blob7 = audio.get("blob7")
+        seconds = audio.get("duration_secs")
+        if not isinstance(blob7, str) or not BLOB7_RE.match(blob7):
+            raise NarrationError("%s: shipped narration needs audio.blob7, seven hex characters" % slug)
+        if audio.get("url") != page_url(slug, blob7):
+            raise NarrationError("%s: shipped narration needs audio.url to be %s" % (slug, page_url(slug, blob7)))
+        if not isinstance(seconds, (int, float)) or isinstance(seconds, bool) or seconds <= 0:
+            raise NarrationError("%s: shipped narration needs audio.duration_secs, a positive number" % slug)
         pages[slug] = {
-            "src": URL_PREFIX + fname,
-            "file": fname,
+            "src": audio["url"],
             "minutes": max(1, int(round(seconds / 60.0))),
             "reviewedAt": row.get("pageReviewedAt") or "",
         }
@@ -110,19 +122,6 @@ def inline(index, shipped_refs=None):
             continue
         pages[ref] = {"src": entry["src"], "minutes": entry["minutes"], "reviewedAt": entry["reviewedAt"]}
     return {"voice": index.get("voice") or "", "pages": pages}
-
-
-def copy_audio(lib, out, index, shipped_refs=None):
-    """Copy each approved file into <out>/audio/narration/. Returns the copied names."""
-    copied = []
-    for ref, entry in (index.get("pages") or {}).items():
-        if shipped_refs is not None and ref not in shipped_refs:
-            continue
-        dest_dir = os.path.join(out, "audio", "narration")
-        os.makedirs(dest_dir, exist_ok=True)
-        shutil.copy2(os.path.join(lib, AUDIO_DIR, entry["file"]), os.path.join(dest_dir, entry["file"]))
-        copied.append(entry["file"])
-    return copied
 
 
 if __name__ == "__main__":

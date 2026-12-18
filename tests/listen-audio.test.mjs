@@ -1,67 +1,28 @@
-// Listen audio: the narration player, its one allowed host, and the manifest that feeds it.
+// Listen audio: the one host a narration player may load from, and the manifest that names
+// each page's audio.
 //
-// Three contracts:
-//   1. The host a player points at is in media-src of the learner _headers CSP, and it is the
-//      same host listen_block.py names.
-//   2. A player renders only for a manifest row whose audio.status is "shipped" and whose
-//      `sites` lists the site being built. Every other status renders nothing.
-//   3. Every audio url in the real manifest matches the bucket key layout, and its blob7 is
-//      the git blob of the script it was voiced from.
+//   1. The host is in media-src of the learner _headers CSP, in no other directive, and is the
+//      same host narration_index.py builds player urls on.
+//   2. Every audio url in the real manifest matches the bucket key layout, and its blob7 is the
+//      git blob of the script it was voiced from.
 //
-// Contract 2 runs on a fixture manifest, never the real one: which pages are shipped is the
-// owner's decision and changes over time (gates.md, "A test may not depend on live
-// governance state").
+// Which rows render a player (audio.status "shipped", page still attested at the script's hash)
+// is tests/fd-listen.test.mjs, on fixture manifests.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_BUILD = join(ROOT, '13_Faculty_Resources/_automation/site_build');
-const LISTEN_BLOCK = join(SITE_BUILD, 'listen_block.py');
+const NARRATION_INDEX = join(SITE_BUILD, 'narration_index.py');
 const MANIFEST = join(ROOT, '12_Media/narration/narration_manifest.json');
 
-const listenSource = readFileSync(LISTEN_BLOCK, 'utf8');
-const AUDIO_ORIGIN = listenSource.match(/^AUDIO_ORIGIN = "([^"]+)"$/m)?.[1];
+const AUDIO_ORIGIN = readFileSync(NARRATION_INDEX, 'utf8').match(/^AUDIO_ORIGIN = "([^"]+)"$/m)?.[1];
 const STATUSES = ['none', 'pending-review', 'approved-script', 'generated', 'listened', 'shipped'];
-const PAGE = '# Catatonia\n\nFirst paragraph.\n\n## Second heading\n\nMore.\n';
-
-function fixtureRow(overrides = {}) {
-  return {
-    slug: 'catatonia.md',
-    sites: ['ms3', 'res'],
-    script: '12_Media/narration/catatonia.listen.md',
-    audio: {
-      status: 'shipped',
-      url: `${AUDIO_ORIGIN}/listen/v1/catatonia/catatonia--0015ffc.mp3`,
-      blob7: '0015ffc',
-      duration_secs: 352.8,
-    },
-    ...overrides,
-  };
-}
-
-function withManifest(t, rows) {
-  const dir = mkdtempSync(join(tmpdir(), 'listen-audio-'));
-  t.after(() => rmSync(dir, { recursive: true, force: true }));
-  const path = join(dir, 'narration_manifest.json');
-  writeFileSync(path, JSON.stringify({ scripts: rows }));
-  return path;
-}
-
-function inject(manifestPath, slug, site, text) {
-  const run = spawnSync(
-    'python3',
-    [LISTEN_BLOCK, '--manifest', manifestPath, '--inject', slug, '--site', site],
-    { input: text, encoding: 'utf8' },
-  );
-  return { status: run.status, stderr: run.stderr, out: run.status === 0 ? JSON.parse(run.stdout) : null };
-}
-
 function gitBlobSha1(bytes) {
   return createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
 }
@@ -84,76 +45,6 @@ test('the audio host is in media-src of the learner CSP and is the host the play
     }
   }
   assert.ok(!directives['media-src'].includes('*'), 'media-src must not be a wildcard');
-});
-
-test('no player renders while audio.status is anything but shipped', (t) => {
-  for (const status of [...STATUSES.filter((s) => s !== 'shipped'), undefined, 'Shipped', '']) {
-    const audio = { ...fixtureRow().audio };
-    if (status === undefined) delete audio.status;
-    else audio.status = status;
-    const manifest = withManifest(t, [fixtureRow({ audio })]);
-    for (const site of ['ms3', 'res']) {
-      const result = inject(manifest, 'catatonia.md', site, PAGE);
-      assert.equal(result.status, 0, result.stderr);
-      assert.deepEqual(result.out, { text: PAGE, changed: false }, `status ${status} on ${site}`);
-    }
-  }
-});
-
-test('a shipped row renders one player under the H1, with controls and preload="none"', (t) => {
-  const manifest = withManifest(t, [fixtureRow()]);
-  const { out, status, stderr } = inject(manifest, 'catatonia.md', 'ms3', PAGE);
-  assert.equal(status, 0, stderr);
-  assert.equal(out.changed, true);
-  const players = out.text.match(/<audio\b[^>]*>/g) || [];
-  assert.equal(players.length, 1);
-  assert.equal(
-    players[0],
-    `<audio controls preload="none" src="${AUDIO_ORIGIN}/listen/v1/catatonia/catatonia--0015ffc.mp3" aria-label="Listen to this page">`,
-  );
-  assert.ok(out.text.startsWith('# Catatonia\n\n<div class="listen-block" data-listen="catatonia.md">'));
-  assert.ok(out.text.endsWith('First paragraph.\n\n## Second heading\n\nMore.\n'));
-  assert.doesNotMatch(out.text, /autoplay/i);
-
-  const again = inject(manifest, 'catatonia.md', 'ms3', out.text);
-  assert.equal(again.out.text, out.text, 'a second pass must not add a second player');
-  const other = inject(manifest, 'delirium.md', 'ms3', PAGE);
-  assert.deepEqual(other.out, { text: PAGE, changed: false }, 'a page with no row is untouched');
-});
-
-test('a player follows the row\'s sites: the resident pass removes an MS3-only player', (t) => {
-  const manifest = withManifest(t, [fixtureRow({ sites: ['ms3'] })]);
-  const ms3 = inject(manifest, 'catatonia.md', 'ms3', PAGE).out;
-  assert.match(ms3.text, /<audio\b/);
-  const res = inject(manifest, 'catatonia.md', 'res', ms3.text).out;
-  assert.equal(res.changed, true);
-  assert.doesNotMatch(res.text, /<audio\b|listen-block/);
-  const fresh = inject(manifest, 'catatonia.md', 'res', PAGE).out;
-  assert.deepEqual(fresh, { text: PAGE, changed: false });
-});
-
-test('a shipped row with an off-layout or off-host url fails the build instead of rendering', (t) => {
-  const bad = [
-    'https://example.com/listen/v1/catatonia/catatonia--0015ffc.mp3',
-    `${AUDIO_ORIGIN}/catatonia/catatonia--0015ffc.mp3`,
-    `${AUDIO_ORIGIN}/listen/v1/catatonia/catatonia--abcdef0.mp3`,
-    `${AUDIO_ORIGIN}/listen/v1/suicide/suicide--0015ffc.mp3`,
-  ];
-  for (const url of bad) {
-    const manifest = withManifest(t, [fixtureRow({ audio: { ...fixtureRow().audio, url } })]);
-    const result = inject(manifest, 'catatonia.md', 'ms3', PAGE);
-    assert.notEqual(result.status, 0, url);
-    assert.match(result.stderr, /catatonia\.md is shipped but/);
-  }
-});
-
-test('both site builds run the listen block on every content page', () => {
-  const ms3 = readFileSync(join(SITE_BUILD, 'build_deploy.py'), 'utf8');
-  const res = readFileSync(join(SITE_BUILD, 'resident_section.py'), 'utf8');
-  assert.match(ms3, /_t,_ldid=_listen\.inject_markdown\(_t,_listen_data,dst,"ms3"\)/);
-  assert.match(ms3, /if _did or _pdid or _hdid or _adid or _ldid or _compass_did:/);
-  assert.match(res, /_t,_ldid=_listen\.inject_markdown\(_t,_listen_res_data,os\.path\.basename\(_md_path\),"res"\)/);
-  assert.match(res, /if _did or _pdid or _hdid or _adid or _ldid:/);
 });
 
 test('every manifest audio url matches the key layout and its blob7 is the script blob', () => {

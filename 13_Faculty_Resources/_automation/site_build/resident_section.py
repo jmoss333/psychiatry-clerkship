@@ -140,22 +140,13 @@ import cotw_archive_block as _archive
 _archive_res_data=_archive.load(LIB)
 _archive_res_done=False
 
-# ---- LISTEN BLOCK on the resident side ----------------------------------------------
-# Not a no-op on inherited pages: a page whose shipped narration speaks on MS3 only arrives
-# from the copytree with the MS3 player, and this pass removes it; a resident-only page
-# written fresh by RES_EXTRA gets its player here. Nothing renders unless the manifest row's
-# audio.status is "shipped".
-import listen_block as _listen
-_listen_res_data=_listen.load(LIB)
-
 for _md_path in sorted(glob.glob(OUT+"/content/*.md")):
     _t=open(_md_path,encoding="utf-8").read()
     _t,_did=_crisis.inject_markdown(_t,_crisis_res_data)
     _t,_pdid=_pairings.inject_markdown(_t,_pair_res_data,os.path.basename(_md_path),"res")
     _t,_hdid=_hub.inject_markdown(_t,_hub_res_data,os.path.basename(_md_path),"res")
     _t,_adid=_archive.inject_markdown(_t,_archive_res_data,os.path.basename(_md_path),"res")
-    _t,_ldid=_listen.inject_markdown(_t,_listen_res_data,os.path.basename(_md_path),"res")
-    if _did or _pdid or _hdid or _adid or _ldid:
+    if _did or _pdid or _hdid or _adid:
         open(_md_path,"w",encoding="utf-8").write(_t)
     if _did: _crisis_res_done.add(os.path.basename(_md_path))
     if _pdid: _pair_res_done.add(os.path.basename(_md_path))
@@ -308,9 +299,9 @@ ix=ix.replace(_media_ms3_inline,"var FD_MEDIA=%s;"%frontdoor_catalog._inline_jso
 open(OUT+"/media_index.json","w",encoding="utf-8").write(_media_index.serialize(_media_res))
 print("media index (res): status=%s, %d page(s) render"%(_media_res["status"],len(_media_res["pages"])))
 # The Reader's "Listen" player (12_Media/narration/README.md): the copied index.html carries the MS3
-# narration index and /audio/narration/ holds the MS3 files. Page names are shared but page text is
-# not (welcome.md differs per site), so swap in the resident index by matching the exact MS3 value,
-# as FD_MEDIA does above, and replace the copied files with the resident ones.
+# narration index. Page names are shared but page text is not (welcome.md differs per site), so
+# swap in the resident index by matching the exact MS3 value, as FD_MEDIA does above. No files to
+# swap: the audio is served from the clerkship-listen bucket, not from the build.
 import narration_index as _narration_index
 _narr_ms3_inline="var FD_NARRATION=%s;"%frontdoor_catalog._inline_json(_narration_index.inline(_narration_index.build_or_abort(LIB,"ms3")))
 _narr_res=_narration_index.build_or_abort(LIB,"res")
@@ -318,8 +309,6 @@ if ix.count(_narr_ms3_inline)!=1:
     print("BUILD ABORTED — the MS3 FD_NARRATION value is missing or duplicated in the copied index.html")
     raise SystemExit(1)
 ix=ix.replace(_narr_ms3_inline,"var FD_NARRATION=%s;"%frontdoor_catalog._inline_json(_narration_index.inline(_narr_res)))
-shutil.rmtree(os.path.join(OUT,"audio","narration"),ignore_errors=True)
-_narration_index.copy_audio(LIB,OUT,_narr_res)
 print("narration index (res): %d page(s) have a Listen player"%len(_narr_res["pages"]))
 # Today's "new this week" case row: the copied index.html carries the MS3 edition (build_deploy.py,
 # FD_COTW_NEWEST). Swap in the resident edition by matching that exact inlined value, so a drifted
