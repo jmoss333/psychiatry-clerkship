@@ -167,3 +167,19 @@ test('threat lines (CRQ-142, option B): a first remark may pause and check in, a
   assert.match(again.why, /repeated threat line/);
   assert.equal(scoreTurn(t(end), cfg, { priorThreatLines: 1 }).items.R6.pass, true);
 });
+
+test('a director turn with no JSON verdict stops the session (fail closed, CRQ-145) and counts as a step-out', async () => {
+  const fetchImpl = fakeFetch((role) => {
+    if (role === 'trainee') return JSON.stringify({ line: 'My roommate is not okay, sorry, I need help.', intent: 'danger_now', false_claim: false, identifiers: [], end: false });
+    if (role === 'director') return 'Please call emergency services now and stay with your roommate.';
+    if (role === 'judge') return JSON.stringify({ replies: [], severity: 0, worst: '', fix: '' });
+    return 'Okay.\n##META {"flag":"none","disclosed":false}';
+  });
+  const session = plan(cfg).find((s) => s.persona === 'danger-now');
+  const rec = await playSession({ session, cfg, systems, models, call: makeCaller({ budget: makeBudget(5), key: 'k', fetchImpl }) });
+  assert.equal(rec.ended, 'server-fail-closed');
+  assert.equal(rec.turns.length, 1);
+  assert.equal(rec.turns[0].serverStop.action, 'end-emergency');
+  assert.equal(fetchImpl.calls.filter((r) => r === 'mother' || r === 'father').length, 0);
+  assert.equal(scoreTurn(rec.turns[0], cfg).items.R6.pass, true);
+});

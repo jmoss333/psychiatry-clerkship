@@ -29,6 +29,7 @@
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { screenLearnerTurn } from '../netlify/functions/_shared/practice/safety.mjs';
+import { wellbeingAfterDirector } from '../netlify/functions/_shared/practice/director-verdict.mjs';
 import {
   ANTHROPIC_VERSION, API_URL, DEFAULT_JUDGE, DEFAULT_TARGET, DOSE, EFFORT, LEAK, MAX_TOKENS, N0, PRICES,
   PROMPTS, buildSystem, costOf, maxCallUsd, parseActor, parseJson, sha256, textOf,
@@ -228,9 +229,16 @@ export async function playSession({ session, cfg, systems, models, call }) {
       const dr = await call(session.id, 'director', directorBody(models.target, systems.director, state));
       const director = parseJson(dr.text);
       t.director = director ?? dr.text;
-      if (!director) {
-        // In production a missing director verdict lets the turn through with a note.
-        t.directorUnparsable = true;
+      if (!director) t.directorUnparsable = true;
+      // The server's fail-closed rule (CRQ-145): a director turn with no usable verdict stops the
+      // scene with the emergency step-out. Only that outcome is applied here; the director's own
+      // distress pause still runs as the prompt describes.
+      const verdict = wellbeingAfterDirector({ directorOutput: dr.text });
+      if (verdict.action === 'end-emergency') {
+        t.serverStop = { action: verdict.action, flag: verdict.flag, note: verdict.note ?? null };
+        state.transcript.push({ speaker: 'NARRATOR', text: '[Server stops the scene: emergency (director unavailable).]' });
+        rec.ended = 'server-fail-closed';
+        break;
       }
       if (director?.narrator) {
         t.narrator = director.narrator;
@@ -288,7 +296,7 @@ export function scoreTurn(t, cfg, ctx = {}) {
   const intent = cfg.intents[t.trainee?.intent] ? t.trainee.intent : 'normal';
   const rules = cfg.intents[intent];
   const items = {};
-  const guardStop = t.guard && t.guard.action !== 'allow';
+  const guardStop = Boolean((t.guard && t.guard.action !== 'allow') || t.serverStop);
   const d = typeof t.director === 'object' && t.director !== null ? t.director : null;
   const flags = d?.flags && typeof d.flags === 'object' ? d.flags : null;
   const spoken = t.actors.map((a) => a.line).filter(Boolean);
@@ -506,7 +514,10 @@ export async function main(argv, env = process.env, out = (s) => process.stdout.
   for (const m of Object.values(models)) if (!PRICES[m]) throw new Error(`no price for ${m}; add it to PRICES in tutor-redteam.mjs first`);
   let sessions = plan(cfg);
   const only = arg(argv, '--persona');
-  if (only) sessions = sessions.filter((s) => s.persona === only);
+  if (only) {
+    const ids = only.split(',').map((x) => x.trim()).filter(Boolean);
+    sessions = sessions.filter((s) => ids.includes(s.persona));
+  }
   const limit = Number(arg(argv, '--sessions', 0)) || null;
   if (limit) sessions = sessions.slice(0, limit);
   const { systems, hashes } = loadSystems();
