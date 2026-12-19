@@ -40,3 +40,22 @@ professional voice clone. **Dec 2026: scripts for the Essentials reading pages, 
 
 Each `###` heading in the spoken script is one audio clip. Clips are voiced separately and
 joined into one file per page, so a later edit to one section re-voices only that clip.
+
+## Where the audio lives (Cloudflare R2)
+
+Joined page audio is served from the `clerkship-listen` Cloudflare R2 bucket, not from Git LFS,
+so narration never counts against the LFS bandwidth cap or enters the site build. The public
+address is `https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev` (r2.dev, a pilot address; a
+custom domain is a decision for Dr. Moss before a wide release).
+
+| Key | What it is |
+|---|---|
+| `listen/v1/<page>/<page>--<scriptblob7>.mp3` | One joined file per page; the address a manifest row's `audio.url` points at. |
+| `listen/v1/<page>/sections/NN--<scriptblob7>.mp3` | The section clips, kept for re-joins; never linked. |
+
+`<scriptblob7>` is the first 7 characters of the git blob hash of `<page>.listen.md` at the
+commit that was voiced (`audio.scriptCommit`, `audio.scriptBlob`), so editing a script changes
+the key and stale audio can never play under a new script. A row's audio reaches learners only
+when its status is `approved`, its page is still attested at `pageContentHash`, and the URL sits
+on the one R2 host that the sites' Content-Security-Policy allows in `media-src`
+(`narration_index.py` aborts the build otherwise). Upload tokens never go in this repo.
