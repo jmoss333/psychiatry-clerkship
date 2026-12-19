@@ -35,6 +35,14 @@ user's approval, not independent proof of human identity or authorization. Every
 approval, not a control against a session that means to re-bless its own push. That needs the
 separate-identity cutover (T4) and CODEOWNERS.
 
+Returning a PR to draft is best effort. GitHub refuses `convertPullRequestToDraft` to the
+workflow's GITHUB_TOKEN ("Resource not accessible by integration"); there is no REST route for
+it. Until 2026-12-19 that refusal escaped as "could not check", so every real trip on a ready PR
+(#1400, 2026-12-17) ended red as exit 2 and replaced its `failure` status with `error`. Now a
+refused draft is reported (a short note beside the trip comment, the status text, the log) and
+the run still ends as a trip: exit 1 with a `failure` status. The label removal and the comment
+are what carry the revocation; the draft flag is a courtesy.
+
 Exit codes: 0 pass; 1 tripped / refused; 2 could not check (fails closed, changes nothing).
 Stdlib only; talks to GitHub through the `gh` CLI. No network in `fingerprint`.
 """
@@ -58,6 +66,7 @@ DEFAULT_RECEIPT_AUTHORS = ("jmoss333",)
 DEFAULT_TRIP_AUTHORS = ("github-actions[bot]",)
 TRIP_SENTENCE = "head changed after approval — re-approval needed"
 TRIP_MARKER = "<!-- approved-head-guard: tripped -->"
+DRAFT_REFUSED_MARKER = "<!-- approved-head-guard: draft-refused -->"
 CHAT_APPROVAL_REF_RE = re.compile(
     r"chat://thread/[A-Za-z0-9][A-Za-z0-9._-]{0,127}"
     r"#message/[A-Za-z0-9][A-Za-z0-9._-]{0,127}"
@@ -304,6 +313,15 @@ def trip_comment(decision: Decision, receipt: Optional[Receipt], head_sha: str,
     return "\n".join(lines)
 
 
+def draft_refused_comment() -> str:
+    return "\n".join([
+        DRAFT_REFUSED_MARKER,
+        "The guard could not return this PR to draft: GitHub does not let the workflow token do "
+        "that. Treat it as a draft until a fresh approval receipt is posted. The label removal "
+        "and the comment above still stand.",
+    ])
+
+
 # --------------------------------------------------------------------------- GitHub (via gh)
 
 Runner = Callable[[Sequence[str], Optional[str]], str]
@@ -495,15 +513,30 @@ def cmd_check(args, gh: Optional[GitHub] = None) -> int:
         with open(step_summary, "a", encoding="utf-8") as fh:
             fh.write(summary + "\n")
 
+    draft_refused = ""
     if args.apply and not decision.ok:
         if "comment" in decision.actions:
             gh.comment(args.pr, trip_comment(decision, receipt, head, current_fp))
         if "unlabel" in decision.actions:
             gh.remove_label(args.pr)
         if "draft" in decision.actions and not pull.get("draft"):
-            gh.to_draft(args.pr)
+            try:
+                gh.to_draft(args.pr)
+            except GuardError as exc:
+                # Best effort: the token may not convert to draft. The trip stands (exit 1).
+                draft_refused = str(exc)
+                print(f"approved-head-guard PR #{args.pr}: could not return to draft: {exc}",
+                      file=sys.stderr)
+                if step_summary:
+                    with open(step_summary, "a", encoding="utf-8") as fh:
+                        fh.write(f"PR #{args.pr}: could not return to draft: {exc}\n")
+                if "comment" in decision.actions:
+                    gh.comment(args.pr, draft_refused_comment())
     if args.status:
-        gh.status(head, decision.ok, decision.reason)
+        reason = decision.reason
+        if draft_refused:
+            reason = f"{reason} (not returned to draft: token refused)"
+        gh.status(head, decision.ok, reason)
     return 0 if decision.ok else 1
 
 
