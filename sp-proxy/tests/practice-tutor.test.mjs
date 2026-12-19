@@ -14,7 +14,7 @@ import {
   META_KEYS, REPLY_REJECTED_NOTICE, buildTurn, createRetriever, createTutor, escapeXml, nextSession,
   normalizeTurnInput, parseReply, validateMeta, validatePageSet,
 } from '../netlify/functions/_shared/practice/tutor.mjs';
-import { anchorFor, bindingFor, buildPageSet, chunkMarkdown } from '../scripts/tutor-pages.mjs';
+import { anchorFor, bindingFor, buildPageSet, chunkMarkdown, plainText } from '../scripts/tutor-pages.mjs';
 import { createTutorHandler, tutorConfig } from '../netlify/functions/practice-tutor.mjs';
 import {
   clinicalManifestForSlug, clinicalSourceSha, digestFromManifest, manifestForSlug, sourceBlobSha,
@@ -96,6 +96,10 @@ test('chunking: Markdown headings and the library\'s bold labels make anchored s
   assert.ok(long.length > 1 && long.every((c) => c.text.length <= 1000));
   assert.deepEqual(long.slice(0, 2).map((c) => c.anchor), ['big', 'big-part-2']);
   assert.equal(anchorFor("Differential & can't-miss mimics"), 'differential-and-can-t-miss-mimics');
+  // Entities decode once; nested or broken tags never survive as markup.
+  assert.equal(plainText('Write &amp;lt;b&amp;gt; and &lt;30'), 'Write &lt;b&gt; and <30');
+  assert.ok(!/<[a-z]/i.test(plainText('a <scr<script>x</script>ipt>alert(1)</script> b')));
+  assert.ok(!/<[a-z]/i.test(plainText('<<iframe>iframe src=x> and <iframe src=y')));
   // A comparator is clinical text, not a tag: nothing between "<30" and ">4.0" may be lost.
   const cmp = chunkMarkdown('## Doses\nAvoid at CrCl <30 and dialyze if the level is >4.0 mEq/L.', {});
   assert.equal(cmp[0].text, 'Avoid at CrCl <30 and dialyze if the level is >4.0 mEq/L.');

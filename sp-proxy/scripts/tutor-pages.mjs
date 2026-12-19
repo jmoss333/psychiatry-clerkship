@@ -63,24 +63,32 @@ export function anchorFor(heading) {
   return slug.slice(0, 60).replace(/-+$/, '') || 'section';
 }
 
+const ENTITIES = Object.freeze({ nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", rsquo: "'" });
+
+// Strips markup to plain text. The result is never HTML: the tutor sends it to the model
+// escaped (tutor.mjs escapeXml). Still, entities are decoded first and in ONE pass (so "&amp;lt;"
+// stays the text "&lt;"), tags are removed until none is left (so "<scr<script>ipt>" cannot
+// re-form), and a "<" still followed by a letter is spaced apart so no tag survives. A
+// comparator such as "CrCl <30" or ">4.0" is clinical text and is kept as it is.
 export function plainText(markdown) {
-  return String(markdown)
+  let text = String(markdown)
     .replace(/^---\n[\s\S]*?\n---\n/, '') // front matter
-    .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/^ {0,3}> ?/gm, '') // blockquote markers
-    .replace(/<(script|style|template)\b[\s\S]*?<\/\1>/gi, ' ')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ') // images
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1') // links keep their words
-    .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<\/(p|div|section|figure|figcaption|li|h[1-6]|summary|details|tr)>/gi, '\n')
-    .replace(/<\/?(?:em|strong|b|i|u|span|a|abbr|code|sup|sub|small|mark|kbd|time)\b[^>]*>/gi, '')
-    .replace(/<\/?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?\/?>/g, ' ') // tags only: "CrCl <30" is text
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&rsquo;/g, "'")
+    .replace(/&(nbsp|amp|lt|gt|quot|#39|rsquo);/g, (_, name) => ENTITIES[name]);
+  for (let previous = null; previous !== text;) {
+    previous = text;
+    text = text
+      .replace(/<!--[\s\S]*?-->/g, ' ')
+      .replace(/<(script|style|template)\b[\s\S]*?<\/\1\s*>/gi, ' ')
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<\/(p|div|section|figure|figcaption|li|h[1-6]|summary|details|tr)\s*>/gi, '\n')
+      .replace(/<\/?(?:em|strong|b|i|u|span|a|abbr|code|sup|sub|small|mark|kbd|time)\b[^<>]*>/gi, '')
+      .replace(/<\/?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?\/?>/g, ' '); // tags only: "CrCl <30" is text
+  }
+  return text
+    .replace(/<(?=[A-Za-z!\/?])/g, '< ')
     .replace(/[ \t]+/g, ' ')
     .replace(/ *\n */g, '\n')
     .replace(/\n{3,}/g, '\n\n')
