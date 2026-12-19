@@ -5,7 +5,7 @@ The complete contract between `frontdoor.css` and the markup that tasks 3–9 em
 **Normative (2026-10-03):** this inventory and `frontdoor.css` are the source of truth for visual values; the hi-fi prototype is history (see the handoff README).
 
 **Source of truth:** `13_Faculty_Resources/_automation/site_build/frontdoor/frontdoor.css`
-(879 distinct `fd-*` selector names, 36 `is-*` state classes). Every class below has a rule in that file unless
+(885 distinct `fd-*` selector names, 36 `is-*` state classes). Every class below has a rule in that file unless
 marked *(no rule)*.
 
 **One-thread redesign, Phase 3 (2026-10-05)** — focused reading: one status line, the reviewed
@@ -1027,6 +1027,7 @@ Resources opened from the ordinary navigation retain their tab return control.
 | `.fd-beyond__kicker` / `--family` | 12px/700. "For you" in `--fd-teal-deep`; "For the family" (`--family`) in `--fd-text-mid`. |
 | `.fd-beyond__link` / `.fd-beyond__practice` / `.fd-beyond__all a` | 44px-tall `--fd-teal-deep` 700 links. The episode link is external (`target=_blank`, `rel="noopener noreferrer"`, accessible name "Episode N on YouTube (opens in a new tab)"); the book and "All …" links are internal `?page=…#anchor` links carrying `data-media-anchor`, which the shell resolves against the target page's h2 labels after mount (`fdMediaHeadingFor`). No Amazon link is rendered. |
 | `.fd-beyond__offer` / `.fd-beyond__safety` / `.fd-beyond__note` | Guidance read verbatim from `topic_meta.json` (`book_library.md` / `podcast_library.md` → `clinicalWorkflow.say` / `.safety`) by the build: offer = `--fd-callout` with a 3px `--fd-teal` left rule; safety = `--fd-olive-wash` / `--fd-olive-deep`; note (listen side) = 13px `--fd-text-mid`. |
+| `.fd-listen` / `__head` / `__title` / `__meta` / `__audio` / `__note` | The Reader's "Listen" player (`fdReaderListen`, fed by the build-inlined `FD_NARRATION`): a bordered 12px-radius box under `.fd-article__lead`, or after `.fd-article__body` on a safety-kit or crisis-block page so nothing sits between the learner and the contacts. Head = 600-weight "Listen" + 13px `--fd-text-mid` meta ("AI narration in Dr. Moss's voice · N min"); `<audio controls preload="none">` full width; note 13px `--fd-text-mid`. No entry, no element: draft or stale narrations never render. No state, storage or counter. |
 | `.fd-beyond__bring` | Ghost button on `.fd-btn--ghost`: opens the existing capture dialog (`data-capture-open`) with `data-cap-prefill` = the books' "Title — Author" only. The dialog's own no-patient-details warning and PHI interstitial are unchanged; nothing is saved until Save. |
 | `.fd-reader .practice-panel:not([open])` | The practice panel follows the reading title, ahead of cases and guide navigation. Its closed state folds to one ≥52px row: `.practice-title` + `.practice-sub` (ellipsis) + `.practice-chev`. `.practice-tab` and `.practice-hint` are hidden in that state only; on phones the cue sits directly below the title and the chevron spans both lines. The panel's own rules live in `spa_index.html`. |
 | `.fd-tip` (Reader instance) | The `←`/`→`/`1`/`2`/`3` keyboard hint. Hidden below 1000px via the descendant selector `.fd-article .fd-tip` — **do not** hide the bare `.fd-tip` class, which would also blank the wizard's `.fd-tip--setup` line (§2). |
