@@ -1155,6 +1155,26 @@ class TestServiceWorkerEmission(unittest.TestCase):
         self.assertEqual(v1, v2)
         self.assertNotIn("/tool-governance.json", pre2)
 
+    def test_faculty_curator_and_share_card_are_not_precached(self):
+        """D-2026-11-29-01: the faculty edition builder and the social-preview image are kept
+        out of the offline cache. The match is on the exact path: a learner tool sitting next to
+        the curator, and an ordinary PNG at the root, are still precached, so the rule cannot
+        widen into dropping a whole directory or file type."""
+        d = self._site()
+        open(os.path.join(d, "tools", "rotation-curator.html"), "w").write("<!doctype html>c")
+        open(os.path.join(d, "og-card.png"), "wb").write(b"\x89PNG-card")
+        open(os.path.join(d, "icon.png"), "wb").write(b"\x89PNG-icon")
+        os.makedirs(os.path.join(d, "illustrations"))
+        open(os.path.join(d, "illustrations", "og-card.png"), "wb").write(b"\x89PNG-art")
+        common.emit_service_worker(d)
+        sw = open(os.path.join(d, "sw.js"), encoding="utf-8").read()
+        pre = json.loads(sw.split("/*__PRECACHE_START__*/")[1].split("/*__PRECACHE_END__*/")[0])
+        self.assertNotIn("/tools/rotation-curator.html", pre)
+        self.assertNotIn("/og-card.png", pre)
+        self.assertIn("/tools/t.html", pre)
+        self.assertIn("/icon.png", pre)
+        self.assertIn("/illustrations/og-card.png", pre)
+
     def test_every_precache_url_resolves_to_a_servable_file(self):
         """Regression for the 2026-10-16 P0: /_headers was precached, Netlify serves it
         as 404, cache.addAll() rejected and the worker never installed on either site.

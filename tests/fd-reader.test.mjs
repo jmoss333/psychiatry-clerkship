@@ -106,11 +106,11 @@ test('reader marks its mobile primary action once with its visible label', () =>
 // ---- back link ----------------------------------------------------------------------------
 
 test('the back link and the bottom ghost button name the originating tab', () => {
-  assert.match(F.fdReader(IDX, s({ fromTab: 'today' }), ''), /fd-reader__back" data-fd-back>‹ Today</);
-  assert.match(F.fdReader(IDX, s({ fromTab: 'today' }), ''), /fd-btn fd-btn--ghost" data-fd-back>Today</);
+  assert.match(F.fdReader(IDX, s({ fromTab: 'today' }), ''), /fd-reader__back" data-fd-back>‹ This week</);
+  assert.match(F.fdReader(IDX, s({ fromTab: 'today' }), ''), /fd-btn fd-btn--ghost" data-fd-back>This week</);
   assert.match(F.fdReader(IDX, s({ fromTab: 'path' }), ''), /‹ Path</);
   assert.match(F.fdReader(IDX, s({ fromTab: 'library' }), ''), /‹ Library</);
-  assert.match(F.fdReader(IDX, s({ fromTab: 'bogus' }), ''), /‹ Today</,
+  assert.match(F.fdReader(IDX, s({ fromTab: 'bogus' }), ''), /‹ This week</,
     'an unrecognised fromTab falls back to Today, matching fd_shell.js\'s fdTabs() fallback');
 });
 
@@ -242,7 +242,7 @@ test('the mobile action bar\'s primary label is wrapped in a bare <span>', () =>
 test('the icon-only mobile back control has an explicit accessible name', () => {
   const html = F.fdReader(IDX, s({ ref: 'a.md' }), '');
   const bar = html.slice(html.indexOf('class="fd-actionbar"'));
-  assert.match(bar, /class="fd-btn fd-btn--ghost" data-fd-back aria-label="Back to Today">‹<\/button>/,
+  assert.match(bar, /class="fd-btn fd-btn--ghost" data-fd-back aria-label="Back to This week">‹<\/button>/,
     'the compact mobile back glyph needs the same destination name as the visible desktop control');
 });
 
@@ -544,7 +544,7 @@ test('doneLabel: done, nothing left unread -> "Back to " + the ORIGINATING tab, 
   // reading "Library" -- visibly contradictory. This asserts the two can never drift apart:
   // doneLabel's fallback text is the SAME backLabel the ghost button renders, for three origins.
   const today = F.fdReader(IDX, s({ ref: 'd.md', week: 2, fromTab: 'today', done: { 'd.md': true } }), '');
-  assert.match(today, /data-fd-toggle="d\.md" aria-pressed="true">Back to Today</);
+  assert.match(today, /data-fd-toggle="d\.md" aria-pressed="true">Back to This week</);
 
   const library = F.fdReader(IDX, s({ ref: 'd.md', week: 2, fromTab: 'library', done: { 'd.md': true } }), '');
   assert.match(library, /data-fd-toggle="d\.md" aria-pressed="true">Back to Library</);

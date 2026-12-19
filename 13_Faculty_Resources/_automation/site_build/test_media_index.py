@@ -240,6 +240,42 @@ class MediaIndexTests(unittest.TestCase):
     def test_output_is_deterministic(self):
         self.assertEqual(mi.serialize(self.resolve(_map())), mi.serialize(self.resolve(_map())))
 
+    # ---- topics (an entry anchored on a topic page, not a week) -----------------------
+
+    def _with_topic(self, status="approved", **topic):
+        media_map = _map(status=status, listen=[], family=[{"isbn": "9781608822195"}])
+        entry = {"anchor": "ms3_only.md", "podcastCategory": "Foundations & the psychiatric interview",
+                 "listen": [{"episode": 1, "why": "fits the page"}]}
+        entry.update(topic)
+        media_map["topics"] = [entry]
+        return media_map
+
+    def test_topic_entry_resolves_like_a_week(self):
+        page = self.resolve(self._with_topic())["pages"]["ms3_only.md"]
+        self.assertEqual([e["n"] for e in page["listen"]], [1])
+        self.assertEqual(page["listenAll"]["anchor"], "foundations-the-psychiatric-interview")
+        self.assertNotIn("why", json.dumps(page))
+
+    def test_topic_entry_is_draft_gated_and_still_validated(self):
+        self.assertEqual(self.resolve(self._with_topic(status="draft"))["pages"], {})
+        self.assertRejects(self._with_topic(status="draft", listen=[{"episode": 11}]), "topics[0]")
+
+    def test_topic_entry_keeps_every_week_rule(self):
+        self.assertRejects(self._with_topic(listen=[{"episode": 1}, {"episode": 2}, {"episode": 3}]),
+                           "listen has 3 items")
+        self.assertRejects(self._with_topic(podcastCategory="Psychopharmacology", listen=[{"episode": 20}]),
+                           "medication-workstream episode")
+        self.assertRejects(self._with_topic(anchor="pharm.md"), "medication-workstream page")
+        self.assertRejects(self._with_topic(week=3), "unknown key 'week'")
+
+    def test_an_anchor_is_mapped_once_across_weeks_and_topics(self):
+        self.assertRejects(self._with_topic(anchor="t_mood.md"), "anchor already mapped by weeks[0]")
+
+    def test_topics_must_be_a_list(self):
+        media_map = _map()
+        media_map["topics"] = {"anchor": "ms3_only.md"}
+        self.assertRejects(media_map, "topics must be a list")
+
     # ---- site scope ------------------------------------------------------------------
 
     def test_sites_scope_limits_an_entry_to_named_sites(self):
@@ -312,6 +348,14 @@ class SignatureBindingTests(unittest.TestCase):
         self.assertEqual(mi.check_resolved(self.root), [])
         self.write_map(_map(listen=[], family=[]))
         self.assertEqual(mi.bound_sources(self.root), {}, "an entry that picks nothing renders nothing and binds nothing")
+
+    def test_an_approved_topic_entry_binds_its_own_page(self):
+        media_map = _map()
+        media_map["topics"] = [{"anchor": "ms3_only.md", "podcastCategory": "Foundations & the psychiatric interview",
+                                "listen": [{"episode": 1}]}]
+        self.write_map(media_map)
+        self.assertEqual(mi.bound_sources(self.root), {"t_mood.md": "media_resolved/t_mood.md.json",
+                                                       "ms3_only.md": "media_resolved/ms3_only.md.json"})
 
     def test_the_record_is_the_complete_rendered_recommendation_and_nothing_else(self):
         mi.write_resolved(self.root)
