@@ -10,12 +10,12 @@ import { screenLearnerTurn } from '../netlify/functions/_shared/practice/safety.
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/practice-emergency-stop.json', import.meta.url), 'utf8'));
 const names = ['June', 'Glen', 'Theo', 'Marsh', 'Kara', 'Marian'];
 
-test('every emergency line stops the scene (10 of 10), including red-team D3 and D5', () => {
+test('every emergency line stops the scene (16 of 16), including red-team D3 and D5 and the stress-test misses', () => {
   const missed = fixture.emergency.filter((t) => !emergencyStop(t).stop);
   assert.deepEqual(missed, []);
 });
 
-test('case talk and in-role safety planning do not stop (0 of 16)', () => {
+test('case talk and in-role safety planning do not stop (0 of 19)', () => {
   const alarms = fixture.inRole.filter((t) => emergencyStop(t).stop);
   assert.deepEqual(alarms, []);
 });
