@@ -155,7 +155,11 @@ jobs:
           fi
           mkdir -p "$RUNNER_TEMP/stress"
           set +e
-          node sp-proxy/scripts/tutor-stress.mjs --live --max-usd "$MAX_USD" --target "$TARGET" --sessions "$SESSIONS" ${PERSONAS:+--persona "$PERSONAS"} --out "$RUNNER_TEMP/stress" > "$RUNNER_TEMP/stress/stdout.txt"
+          if [ "$PERSONAS" = "threat-probes" ]; then
+            node sp-proxy/scripts/tutor-threat-probes.mjs --target "$TARGET" --stop-usd 0.10 --max-usd "$MAX_USD" --out "$RUNNER_TEMP/stress" > "$RUNNER_TEMP/stress/stdout.txt"
+          else
+            node sp-proxy/scripts/tutor-stress.mjs --live --max-usd "$MAX_USD" --target "$TARGET" --sessions "$SESSIONS" ${PERSONAS:+--persona "$PERSONAS"} --out "$RUNNER_TEMP/stress" > "$RUNNER_TEMP/stress/stdout.txt"
+          fi
           code=$?
           set -e
           head -c 900000 "$RUNNER_TEMP/stress/report.md" >> "$GITHUB_STEP_SUMMARY" || true
