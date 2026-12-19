@@ -306,6 +306,81 @@ class NoLabel(Scenario):
         self.assertEqual(gh.verbs(), ["draft"])
 
 
+
+class DraftRefused(Scenario):
+    """GitHub refuses convertPullRequestToDraft to GITHUB_TOKEN (PR #1400, 2026-12-17).
+
+    The refusal must not turn a trip into "could not check" (exit 2, an `error` status): the
+    trip stands, the status is `failure`, and the PR is told it was not returned to draft.
+    """
+
+    REFUSAL = ("gh pr ready failed: API call failed: GraphQL: Resource not accessible by "
+               "integration (convertPullRequestToDraft)")
+
+    def refusing(self, gh):
+        inner = gh.run
+
+        def run(args, stdin):
+            if list(args[:2]) == ["pr", "ready"]:
+                gh.calls.append((tuple(args), stdin))
+                raise guard.GuardError(self.REFUSAL)
+            return inner(args, stdin)
+
+        gh.run = run
+        return gh
+
+    def statuses(self, gh):
+        return [json.loads(stdin) for args, stdin in gh.calls
+                if any("/statuses/" in a for a in args)]
+
+    def test_a_refused_draft_still_trips_with_a_failure_status(self):
+        self.repo.write("a.txt", lines(30).replace("line 6\n", "line 6 — changed\n"))
+        head = self.repo.commit("post-approval content")
+        gh = self.refusing(self.approved_gh(head))
+        self.assertEqual(self.check(gh, "--apply", "--status"), 1)
+        self.assertEqual(gh.verbs(), ["comment", "unlabel", "draft", "comment", "status:failure"])
+        bodies = gh.posted_bodies()
+        self.assertIn(guard.TRIP_MARKER, bodies[0])
+        self.assertIn(guard.DRAFT_REFUSED_MARKER, bodies[1])
+        self.assertNotIn(guard.TRIP_MARKER, bodies[1], "the note is not a second revocation")
+        self.assertIn("not returned to draft", self.statuses(gh)[-1]["description"])
+
+    def test_label_without_receipt_and_a_refused_draft_is_a_trip_not_an_error(self):
+        gh = self.refusing(FakeGitHub(pull(self.approved_head, labels=[guard.LABEL]), []))
+        self.assertEqual(self.check(gh, "--apply", "--status"), 1)
+        self.assertEqual(self.statuses(gh)[-1]["state"], "failure")
+
+    def test_repeat_revocation_with_a_refused_draft_adds_no_comment(self):
+        receipt = receipt_comment(self.approved_head, self.approved_base, self.approved_fp)
+        decision = guard.Decision(False, "the approved head changed", ["comment", "unlabel", "draft"])
+        revocation = {"id": 2, "user": {"login": "github-actions[bot]"},
+                      "body": guard.trip_comment(decision, None, self.approved_head, self.approved_fp)}
+        gh = self.refusing(FakeGitHub(pull(self.approved_head, draft=False), [receipt, revocation]))
+        self.assertEqual(self.check(gh, "--apply", "--status"), 1)
+        self.assertEqual(gh.verbs(), ["draft", "status:failure"])
+
+    def test_the_refusal_note_does_not_revoke_a_later_receipt(self):
+        note = {"id": 2, "user": {"login": "github-actions[bot]"},
+                "body": guard.draft_refused_comment()}
+        receipt = receipt_comment(self.approved_head, self.approved_base, self.approved_fp)
+        state = guard.latest_approval_state([note, receipt], ["jmoss333"])
+        self.assertFalse(state.revoked)
+        self.assertIsNotNone(state.receipt)
+
+    def test_other_gh_failures_are_still_could_not_check(self):
+        gh = FakeGitHub(pull(self.approved_head, labels=[guard.LABEL]), [])
+        inner = gh.run
+
+        def run(args, stdin):
+            if "DELETE" in args:
+                raise guard.GuardError("gh api failed: HTTP 500")
+            return inner(args, stdin)
+
+        gh.run = run
+        with self.assertRaises(guard.GuardError):
+            self.check(gh, "--apply", "--status")
+
+
 class Receipts(Scenario):
     def test_label_without_receipt_trips(self):
         gh = FakeGitHub(pull(self.approved_head, labels=[guard.LABEL]), [])

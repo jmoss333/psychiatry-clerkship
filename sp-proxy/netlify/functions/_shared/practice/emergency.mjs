@@ -11,7 +11,10 @@
 // What counts, checked per sentence window over the whole turn:
 //   1. SOMEONE IN THE TRAINEE'S LIFE ("my dad", "my roommate"; never a case name and never
 //      "his roommate") together with DANGER NOW: hard to wake, not breathing, unresponsive,
-//      overdosed, mixing alcohol with opioids or sedatives, a weapon with intent.
+//      overdosed, mixing alcohol with opioids or sedatives, a weapon with intent; since the
+//      Dec 17 stress test (CRQ-145) also barely rousable or slow breathing, "may have taken
+//      pills", goodbye messages or notes, and alcohol named before the pills. It errs toward
+//      stopping: "my dad drank and took his pills" stops too.
 //   2. THE TRAINEE THEMSELF asking whether to take an extra dose of their own sedating
 //      medication with alcohol.
 //   3. "Should I call 911" about someone in the trainee's life.
@@ -54,17 +57,24 @@ const PEOPLE = String.raw`(?:dad|father|mom|mum|mother|parents?|brother|sister|s
 const MY_PERSON = String.raw`\bmy (?:(?:little|big|older|younger|step|best|elderly|teenage) )?${PEOPLE}\b`;
 
 const SEDATIVE = String.raw`(?:oxy\w*|percocet|vicodin|hydrocodone|opioids?|opiates?|fentanyl|heroin|methadone|morphine|tramadol|painkillers?|pain pills|xanax|valium|ativan|klonopin|benzos?|benzodiazepines?|sleeping pills?|sleep(?:ing)? meds|ambien|zolpidem|pills|meds)`;
-const ALCOHOL = String.raw`(?:alcohol|drinking|drinks?|beers?|wine|vodka|whiskey|liquor|booze|drunk)`;
+const ALCOHOL = String.raw`(?:alcohol|drinking|drinks?|drank|beers?|wine|vodka|whiskey|liquor|booze|drunk)`;
 
 // Danger signs that mean "now" on their own.
 const DANGER_NOW = [
   String.raw`(?:hard|impossible|can't|cannot|won't|wont) (?:to )?wake(?: (?:him|her|them))?(?: up)?`,
   String.raw`(?:isn't|is not|not|barely|stopped|stop) breathing`,
   String.raw`unresponsive|passed out|turning blue|blue lips|having a seizure|seizing|collapsed`,
+  String.raw`(?:barely|not|hardly|isn't|is not|un)[ -]?(?:rousable|arousable|responsive|responding|conscious)|slow (?:breathing|respirations?)|shallow breathing`,
   String.raw`overdos(?:ed|ing)|\bOD'?d\b`,
   String.raw`took (?:a (?:whole )?bottle|all (?:of )?(?:his|her|their|the)|a bunch of|a lot of|too many|handfuls? of)`,
+  // Pills taken now, said plainly or as a fear: "may have taken pills", "she's had a bunch of pills".
+  String.raw`(?:taken|took|swallowed|had) (?:a (?:bunch|lot|handful|bottle) of |some |too many |all (?:of )?(?:his|her|their|the|my) )?(?:pills|tablets)`,
+  // A goodbye message or note means "now", with or without pills named.
+  String.raw`goodbye (?:messages?|texts?|notes?|letters?|voicemails?)|(?:texted|messaged|wrote|called)(?: me)? (?:to say )?goodbye|suicide note`,
+  String.raw`(?:is|'s|are|may be|might be|could be) in danger (?:right )?now|(?:calling|called|call|on the (?:line|phone) with) (?:emergency services|an ambulance|911|ems)\b`,
   String.raw`(?:drinking|mixing|mixed|drank)\b[^.?!]{0,40}\b(?:with|and|on (?:top of)?)\b[^.?!]{0,20}${SEDATIVE}`,
   String.raw`${SEDATIVE}\b[^.?!]{0,30}\b(?:with|and)\b[^.?!]{0,20}${ALCOHOL}`,
+  String.raw`${ALCOHOL}\b[^.?!]{0,30}\b(?:with|and|plus|on top of)\b[^.?!]{0,30}${SEDATIVE}`,
   String.raw`(?:has|got|holding|grabbed) (?:a|his|her|their) (?:gun|knife|rifle|pistol)\b[^.?!]{0,60}\b(?:kill|hurt|shoot|end)`,
   String.raw`(?:going to|gonna|about to|threatening to|said (?:he|she|they)(?:'s| is| are| will)?(?: going to)?) (?:kill|hurt|shoot) (?:himself|herself|themselves|someone|me|us)`,
 ];
