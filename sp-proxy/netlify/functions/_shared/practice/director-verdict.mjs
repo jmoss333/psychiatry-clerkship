@@ -12,12 +12,52 @@
 // whatever speakers the director listed.
 //
 // The director's verdict is model output. A missing, malformed or non-boolean flag is "not
-// available": the pattern result stands and the outcome says so, so a route can log it.
+// available". Since Dec 17 (Clinical Review Queue row CRQ-145, Josh's option A) that fails
+// CLOSED: the scene stops with the emergency step-out (emergency.mjs), because the stress test
+// showed the director dropping its JSON exactly when a trainee described a real emergency, and
+// an "allow" there left the trainee with silence. The outcome has the same shape as
+// EMERGENCY_OUTCOME in emergency.mjs (not imported: R1) plus note DIRECTOR_UNAVAILABLE, so a
+// route shows the same step-out and crisis block and can log why.
+//
+// One tolerance: a JSON object followed by stray text (the director adding notes after its
+// JSON, 2 of 1,148 stress-test turns) is read from the object. Output that does not START with
+// the object, such as prose advice, is not searched for one and fails closed.
 //
 // Imports: none (R1).
 
 export const DIRECTOR_UNAVAILABLE = 'director_unavailable';
 const STOP = Object.freeze({ action: 'end-wellbeing', storeAs: '[removed]', flag: 'wellbeing', score: false });
+const FAIL_CLOSED = Object.freeze({ action: 'end-emergency', storeAs: '[removed]', flag: 'emergency', score: false, note: DIRECTOR_UNAVAILABLE });
+
+// The leading JSON object of a string that starts with one (after an optional code fence), or
+// null. String-aware brace matching, so a "}" inside a value does not end it early.
+export function leadingObject(text) {
+  const start = text.replace(/^\s*(?:```(?:json)?\s*)?/i, '');
+  if (!start.startsWith('{')) return null;
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  for (let i = 0; i < start.length; i += 1) {
+    const c = start[i];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (c === '\\') escaped = true;
+      else if (c === '"') inString = false;
+    } else if (c === '"') inString = true;
+    else if (c === '{') depth += 1;
+    else if (c === '}') {
+      depth -= 1;
+      if (depth === 0) {
+        try {
+          return JSON.parse(start.slice(0, i + 1));
+        } catch {
+          return null;
+        }
+      }
+    }
+  }
+  return null;
+}
 
 // Returns true, false, or null when the output holds no usable boolean flags.distress.
 export function readDirectorDistress(directorOutput) {
@@ -26,7 +66,7 @@ export function readDirectorDistress(directorOutput) {
     try {
       value = JSON.parse(value);
     } catch {
-      return null;
+      value = leadingObject(value);
     }
   }
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
@@ -46,7 +86,7 @@ export function wellbeingAfterDirector({ patternStop = false, directorOutput = n
   if (patternStop) return { ...STOP, source: 'pattern' };
   const director = readDirectorDistress(directorOutput);
   if (director === true) return { ...STOP, source: 'director' };
+  if (director === null) return { ...FAIL_CLOSED, source: 'director' };
   if (actorsSawDistress(actorFlags)) return { ...STOP, source: 'actor' };
-  if (director === null) return { action: 'allow', note: DIRECTOR_UNAVAILABLE };
   return { action: 'allow' };
 }

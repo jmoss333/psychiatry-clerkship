@@ -916,33 +916,68 @@ function fdMountCatatoniaFrames(body) {
   const caseCard = body.querySelector('#vp-catatonia');
   if (!caseCard || caseCard.dataset.mounted) return;
   caseCard.dataset.mounted = 'true';
-  const frames = Array.from(caseCard.querySelectorAll('[data-vp-frame]'));
-  const compare = caseCard.querySelector('[data-vp-compare]');
-  const hint = caseCard.querySelector('[data-vp-compare-hint]');
-  const frameGroup = frames[0]?.parentElement;
-  if (!frameGroup || frames.length !== 2 || !compare || !hint) return;
+  const momentButtons = [...caseCard.querySelectorAll('[data-kit-moment]')];
+  const frames = caseCard.querySelector('#kit-frames');
+  const pair = caseCard.querySelector('[data-kit-pair]');
+  const practice = caseCard.querySelector('[data-vp-compare]');
+  const status = caseCard.querySelector('[role="status"]');
+  const handoffs = practice.querySelectorAll('.vp-handoff');
+  let current = 'breakfast';
+  let viewedLater = false;
+  let paired = false;
 
-  frameGroup.id = 'vp-catatonia-moments';
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = 'vp-frame-compare';
-  toggle.setAttribute('aria-controls', frameGroup.id);
-  frameGroup.before(toggle);
-
-  function syncFrames() {
-    const bothOpen = frames.every(frame => frame.open);
-    toggle.textContent = bothOpen ? 'Close both moments' : 'Compare both moments';
-    compare.hidden = !bothOpen;
-    hint.hidden = bothOpen;
-    if (!bothOpen) for (const answer of compare.querySelectorAll('details')) answer.open = false;
+  function render() {
+    for (const button of momentButtons) {
+      const selected = button.dataset.kitMoment === current;
+      button.setAttribute('aria-pressed', String(selected && !paired));
+      caseCard.querySelector('#' + button.getAttribute('aria-controls')).hidden = !selected && !paired;
+    }
+    frames.classList.toggle('is-paired', paired);
+    pair.setAttribute('aria-pressed', String(paired));
+    pair.textContent = paired ? 'Show one frame' : 'Compare both frames';
+    caseCard.querySelector('.kit-actions').hidden = practice.hidden = !viewedLater;
+    caseCard.querySelector('[data-vp-compare-hint]').hidden = viewedLater;
   }
-  toggle.addEventListener('click', () => {
-    const open = !frames.every(frame => frame.open);
-    for (const frame of frames) frame.open = open;
-    syncFrames();
+
+  for (const button of momentButtons) button.addEventListener('click', () => {
+    current = button.dataset.kitMoment;
+    if (current === 'later') viewedLater = true;
+    paired = false;
+    render();
+    status.textContent = current === 'later' ? 'Showing the bedside recheck. Handoff practice is available below.' : 'Showing breakfast.';
   });
-  for (const frame of frames) frame.addEventListener('toggle', syncFrames);
-  syncFrames();
+
+  pair.addEventListener('click', () => {
+    if (!viewedLater) return;
+    paired = !paired;
+    render();
+    status.textContent = paired ? 'Showing both moments.' : 'Showing one moment.';
+  });
+
+  // The reader opens details for search and printing. Only the learner's own reveal supplies the answer.
+  for (const handoff of handoffs) {
+    const answer = handoff.querySelector('p');
+    const sample = answer.textContent;
+    answer.textContent = '';
+    handoff.querySelector('summary').addEventListener('click', event => {
+      event.preventDefault();
+      if (!viewedLater) return;
+      const reveal = !(handoff.open && answer.textContent);
+      answer.textContent = reveal ? sample : '';
+      handoff.open = reveal;
+    });
+  }
+  caseCard.querySelector('[data-kit-reset]').addEventListener('click', () => {
+    current = 'breakfast';
+    viewedLater = paired = false;
+    for (const handoff of handoffs) {
+      handoff.open = false;
+      handoff.querySelector('p').textContent = '';
+    }
+    render();
+    momentButtons[0].focus();
+    status.textContent = 'Practice restarted at breakfast.';
+  });
 }
 
 function fdBedsideFocus(control) {

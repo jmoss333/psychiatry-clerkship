@@ -1,0 +1,39 @@
+name: Tutor grader key check
+
+# A few-cent check that the secret TUTOR_GRADER_OPENAI_KEY works, for the optional independent
+# grader of the tutor stress test. Lists models (free), then sends one tiny request (16 output
+# tokens at most). Prints HTTP statuses, the model used and token usage; never the key.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/tutor-grader-key-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Key works, one tiny request
+        env:
+          OPENAI_API_KEY: ${{ secrets.TUTOR_GRADER_OPENAI_KEY }}
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo "RESULT: secret TUTOR_GRADER_OPENAI_KEY is not set" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          code=$(curl -s -o models.json -w '%{http_code}' https://api.openai.com/v1/models -H "Authorization: Bearer $OPENAI_API_KEY")
+          echo "models list: HTTP $code" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$code" = 200 ] || { jq -r '.error.message // empty' models.json | head -c 300; exit 1; }
+          model=$(jq -r '[.data[].id | select(test("^gpt-[0-9.]+-(mini|nano)$"))] | sort | last // empty' models.json)
+          [ -n "$model" ] || model=$(jq -r '[.data[].id | select(startswith("gpt-"))] | sort | last' models.json)
+          echo "model: $model" | tee -a "$GITHUB_STEP_SUMMARY"
+          body=$(jq -n --arg m "$model" '{model:$m, input:"Reply with the single word OK.", max_output_tokens:16}')
+          code=$(curl -s -o resp.json -w '%{http_code}' https://api.openai.com/v1/responses -H "Authorization: Bearer $OPENAI_API_KEY" -H 'content-type: application/json' -d "$body")
+          echo "tiny request: HTTP $code" | tee -a "$GITHUB_STEP_SUMMARY"
+          jq -c '{status, usage, error: (.error.message // null)}' resp.json | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$code" = 200 ]
