@@ -208,6 +208,14 @@ step "policy/content separation"            python3 bin/check_policy_content_sep
 # no network, so it cannot flake. docs/superpowers/specs/2026-09-27-citation-attribution-gate-ruling.md
 step "unit — citation attribution"          python3 bin/check_citation_attribution.py --self-test
 step "citation attribution"                 python3 bin/check_citation_attribution.py
+# The repository is public; the owner's Practice Studio is private. No studio address, project
+# identifier, recording, image or ElevenLabs voice identifier may enter a tracked file or a
+# commit being pushed (backlog I-05, 2026-12-12). The tree scan covers what is here now; the
+# range scan covers a secret added in one commit and removed in the next. Findings never echo
+# the matched text. Same base convention as the separation guards above.
+step "unit — studio boundary"               python3 bin/check_studio_boundary.py --self-test
+step "studio boundary (tracked tree)"       python3 bin/check_studio_boundary.py
+step "studio boundary (commits since base)" python3 bin/check_studio_boundary.py --range "${CLERKSHIP_PR_BASE:-origin/main}"
 # Option B is deliberately NOT a gate — it is a scheduled sweep whose job is working the
 # allowlist down (surveillance-citations.yml). Only its falsification runs here, because
 # check_vacuity.py is right that a --self-test nothing invokes is not a falsification.

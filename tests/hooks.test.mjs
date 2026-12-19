@@ -470,6 +470,34 @@ test('precommit_gate blocks raw media, parity drift, and machine paths in staged
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
+test('precommit_gate blocks a private studio address, project id or voice id in staged content', (t) => {
+  /* Backlog I-05 (2026-12-12): the repository is public and the owner's Practice Studio is not.
+     The strings are assembled here so this file passes bin/check_studio_boundary.py itself. */
+  const { dir, git } = tmpRepo();
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const run = () => spawnSync('python3', [path.join(hooks, 'precommit_gate.py')], { cwd: dir, encoding: 'utf8', env: cleanEnv() });
+  const domain = ['chat', 'gpt'].join('') + '.' + 'site';
+  const voice = ['Ab3dEf6hIj', '9kLm2nOp5q'].join('');
+  const seeds = [
+    ['plan.md', `Lesson lives at https://rooms.example-owner.${domain}/index.html\n`, /private-host/, `rooms.example-owner.${domain}`],
+    ['shell.json', `{"projectId":"${['app', 'g', 'prj'].join('')}_0123456789abcdef0123456789abcdef"}\n`, /project-id/, '0123456789abcdef'],
+    ['voices.json', `{"voice_id": "${voice}"}\n`, /voice-id/, voice],
+  ];
+  for (const [name, body, rule, secret] of seeds) {
+    fs.writeFileSync(path.join(dir, name), body);
+    git('add', name);
+    const p = run();
+    assert.equal(p.status, 1, `${name} should block: ${p.stdout}${p.stderr}`);
+    assert.match(p.stdout, rule);
+    assert.ok(!p.stdout.includes(secret), 'a finding must not echo the matched text');
+    git('rm', '-q', '-f', '--cached', name);
+    fs.rmSync(path.join(dir, name));
+  }
+  fs.writeFileSync(path.join(dir, 'ok.md'), 'Preview at https://une-ms3-psychiatry.netlify.app, voice "narrator-warm".\n');
+  git('add', 'ok.md');
+  assert.equal(run().status, 0);
+});
+
 test('precommit_gate passes a staged ledger whose only crisis digits sit inside its hashes', (t) => {
   const { dir, git } = tmpRepo();
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));

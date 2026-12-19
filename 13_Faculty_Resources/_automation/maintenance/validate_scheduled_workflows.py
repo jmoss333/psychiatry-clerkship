@@ -200,6 +200,7 @@ EXPECTED_STEP_INVENTORIES = {
             ("name", "Guard — governance/content separation"),
             ("name", "Guard — policy/content separation"),
             ("name", "Guard — citation attribution"),
+            ("name", "Guard — private studio boundary"),
             ("name", "Unit — media guard"),
             ("name", "Unit — shared build logic (common.py)"),
             ("name", "Unit — pairing block renderer"),
@@ -465,7 +466,7 @@ EXPECTED_WORKFLOW_CONTRACT_DIGESTS = {
     ESCALATION_FILE: (
         "c6db98eac6546a8002dfc81e0285ec07f7e430c17555fecb0adac5354c136996"
     ),
-    "ci.yml": "4534f5e42ce94afcebb11f2d2e159532617cf55957f4dafac63921ee27447f69",
+    "ci.yml": "a7cd180f1b6be4ac3ae46ef2c2dd23adbac668b6c811086c54a7eb2b3d891ce3",
     "maintenance-governance-digest.yml": (
         "fa69401d6a2ddbbf4d1b1fba20760ead231e953acf5d9e60d7ae1269e8dc853b"
     ),
@@ -702,6 +703,20 @@ CRITICAL_STEPS = {
                 "python3 bin/audit_citation_allowlist.py --self-test",
                 None,
                 "required CI gate",
+            ),
+            # The repository is public and the owner's Practice Studio is not. NOT PR-only: the
+            # tree scan runs on every event; the range scan needs a base, so it runs when there
+            # is one (a secret added in one commit and removed in the next is in public history
+            # and in neither tree). All three commands are pinned, the self-test first: its
+            # known-miss fixtures (KM-1 to KM-7) are what make this a gate under the gate rule.
+            (
+                "Guard — private studio boundary",
+                "python3 bin/check_studio_boundary.py --self-test\n"
+                "python3 bin/check_studio_boundary.py\n"
+                'if [ -n "$BASE_REF" ]; then python3 bin/check_studio_boundary.py '
+                '--range "origin/$BASE_REF"; fi',
+                None,
+                "private studio boundary gate",
             ),
             (
                 "Unit — root node regression tests (tests/*.test.mjs)",
