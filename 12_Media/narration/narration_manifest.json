@@ -75,7 +75,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/case_formulation/case_formulation--ee155c5.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "ee155c50a974a7f8692524536b7747a2445f9fa5"
+        "scriptBlob": "ee155c50a974a7f8692524536b7747a2445f9fa5",
+        "bytes": 4098657,
+        "sha256": "c0dfc44c2ba1c53d2ecb49273d9ee3c90e528ab91d5120b300610b3724890cb7",
+        "seconds": 342
       }
     },
     {
@@ -95,7 +98,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/catatonia/catatonia--0015ffc.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "0015ffc78bbd1c6475f9b41d260ab8bcb4004447"
+        "scriptBlob": "0015ffc78bbd1c6475f9b41d260ab8bcb4004447",
+        "bytes": 4234389,
+        "sha256": "63b1b13ee2974553d0ea62547d1c8a495acfdb35cffa32db014cd0fcc9cddc22",
+        "seconds": 353
       }
     },
     {
@@ -115,7 +121,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/pg_formulation/pg_formulation--5af17e0.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "5af17e020f16a034cb1939a4c0bda3accf4193de"
+        "scriptBlob": "5af17e020f16a034cb1939a4c0bda3accf4193de",
+        "bytes": 4177338,
+        "sha256": "256bd6c88ecd1987b61a736493aed1cc94c379a2083195b9749928b2ee3d16b4",
+        "seconds": 348
       }
     },
     {
@@ -135,7 +144,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/pg_suicide/pg_suicide--868a0db.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "868a0dbc8ccd9ab2118626899cac775589674ee3"
+        "scriptBlob": "868a0dbc8ccd9ab2118626899cac775589674ee3",
+        "bytes": 3796786,
+        "sha256": "2ba99704645cc55ccab011c1abdf546b3a986d34c111d3d273d732f9229325b6",
+        "seconds": 316
       }
     },
     {
@@ -154,7 +166,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/shelf/shelf--2f2e677.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "2f2e6773266c264c677b470ce2117d259a46b4f8"
+        "scriptBlob": "2f2e6773266c264c677b470ce2117d259a46b4f8",
+        "bytes": 4937187,
+        "sha256": "975c294d0620741831fd6e3ef7870ee383860e7da4bc1ff6db2c48cd11b7936f",
+        "seconds": 411
       }
     },
     {
@@ -171,7 +186,13 @@
       "spokenChars": 5920,
       "estMinutes": 5.9,
       "audio": {
-        "status": "pending-review"
+        "status": "generated",
+        "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/violence/violence--9321c58.mp3",
+        "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
+        "scriptBlob": "9321c584489b7b2a1d1d3967553319b608ad915d",
+        "bytes": 4381720,
+        "sha256": "bb388a50bb86f92c0ad0b5b034eaab9f8ededac5c877c6063a01b957d4842bcb",
+        "seconds": 365
       }
     },
     {
@@ -191,7 +212,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/suicide/suicide--611a462.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "611a46209e92d60a45fba437f67ca726e8351dbd"
+        "scriptBlob": "611a46209e92d60a45fba437f67ca726e8351dbd",
+        "bytes": 5489520,
+        "sha256": "e49802e90daced5f1e383fdc46438dcba32377e020532789ff1a3d3a874de3ab",
+        "seconds": 457
       }
     },
     {
@@ -211,7 +235,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/t_mood/t_mood--232d808.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "232d808acb909111ccc9d57978895fc2a62865ed"
+        "scriptBlob": "232d808acb909111ccc9d57978895fc2a62865ed",
+        "bytes": 7309210,
+        "sha256": "6ca90ec68a119f48e02e788ac77d112964abf054014879a5c015f1f7904efeca",
+        "seconds": 609
       }
     },
     {
@@ -231,7 +258,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/t_psychosis/t_psychosis--253ddc4.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "253ddc469141de42e11a7f40fb8199437021a946"
+        "scriptBlob": "253ddc469141de42e11a7f40fb8199437021a946",
+        "bytes": 8158399,
+        "sha256": "cf1df059169bcbd74fc03d008ae2c16240b3427349b43f3ad965b6cf709ddca3",
+        "seconds": 680
       },
       "audioParts": 2
     },
@@ -249,7 +279,13 @@
       "spokenChars": 10720,
       "estMinutes": 10.7,
       "audio": {
-        "status": "pending-review"
+        "status": "generated",
+        "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/t_sud/t_sud--5005e6d.mp3",
+        "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
+        "scriptBlob": "5005e6d7c1dd13fd3237177e658e55675fa55cd1",
+        "bytes": 7841481,
+        "sha256": "587ae61f928acd4f7984eef851a4d76ef4f6fd71d06c68df47457da0201362ba",
+        "seconds": 653
       },
       "audioParts": 2
     },
@@ -270,7 +306,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/agitation/agitation--a0b45f9.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "a0b45f9039b250cbe440e0601417d6acc0c3c424"
+        "scriptBlob": "a0b45f9039b250cbe440e0601417d6acc0c3c424",
+        "bytes": 7194480,
+        "sha256": "dae360b73fe2e6847909960b549035011680340a3b76ba0d29a2a0f811c87c20",
+        "seconds": 600
       },
       "audioParts": 2
     },
@@ -288,7 +327,13 @@
       "spokenChars": 8537,
       "estMinutes": 8.5,
       "audio": {
-        "status": "pending-review"
+        "status": "generated",
+        "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/toxidromes/toxidromes--42ae49a.mp3",
+        "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
+        "scriptBlob": "42ae49a66bb9c273d769adb2303992674b808eb1",
+        "bytes": 6667538,
+        "sha256": "fe61fecdc4898cab04bbf8f33aa02f90deda34a5f07beb24255148009dbac6a7",
+        "seconds": 556
       },
       "audioParts": 2
     },
@@ -309,7 +354,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/ddx/ddx--63d8433.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "63d843380e3780ceb608efa9c358c047f0122b8c"
+        "scriptBlob": "63d843380e3780ceb608efa9c358c047f0122b8c",
+        "bytes": 6429615,
+        "sha256": "e5340642af0d6419fd56c5ddb040b0e0109354c4ec3eace9c04c8f2524705bf9",
+        "seconds": 536
       }
     },
     {
@@ -329,7 +377,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/t_personality/t_personality--389f4b3.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "389f4b310ab8c8c900437f00928c9d74eb6186ca"
+        "scriptBlob": "389f4b310ab8c8c900437f00928c9d74eb6186ca",
+        "bytes": 7935836,
+        "sha256": "2c00be803c16ad478b347df7a2a4757e431425977247430e5fd1f1c1c4e9d30e",
+        "seconds": 661
       },
       "audioParts": 2
     },
@@ -350,7 +401,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/t_anxiety/t_anxiety--eb63306.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "eb6330638cb8d0a1bc66575028c76164a521ef27"
+        "scriptBlob": "eb6330638cb8d0a1bc66575028c76164a521ef27",
+        "bytes": 8801638,
+        "sha256": "b4ef4d7bf292e0aba531b557d4fcea6902c5af5a4fff96f9350d665d46f8254b",
+        "seconds": 733
       },
       "audioParts": 2
     },
@@ -371,7 +425,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/med_monitoring/med_monitoring--23953a2.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "23953a260c64de3ecfff5b6e7b6e0f9e2c1ea795"
+        "scriptBlob": "23953a260c64de3ecfff5b6e7b6e0f9e2c1ea795",
+        "bytes": 6432436,
+        "sha256": "0aa77a0a3bffac2bb3406779470db6ed771234ad67450c78f0aeb6951f8b0337",
+        "seconds": 536
       },
       "audioParts": 2
     },
@@ -392,7 +449,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/brief_psychotherapy/brief_psychotherapy--1bffde6.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "1bffde6f874d72c8f002edbd0a53b3d4437b0e89"
+        "scriptBlob": "1bffde6f874d72c8f002edbd0a53b3d4437b0e89",
+        "bytes": 6310497,
+        "sha256": "aa7e8776ad87c197a838192e9ddf03ab23b50bff6d60ec799b41c0fccfee67fc",
+        "seconds": 526
       },
       "audioParts": 2
     },
@@ -413,7 +473,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/collateral_workflow/collateral_workflow--93a8f98.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "93a8f98fb6cba388036660c3034fb0a2ab63a3ee"
+        "scriptBlob": "93a8f98fb6cba388036660c3034fb0a2ab63a3ee",
+        "bytes": 6332440,
+        "sha256": "742c0c2ba425f41ba13b2485284f8b0b56d34ea07ba420903dcb2ef9c5cf589e",
+        "seconds": 528
       },
       "audioParts": 2
     },
@@ -433,7 +496,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/exp_family/exp_family--59b98d2.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "59b98d2eebecb0e473da1489aabd6689526af702"
+        "scriptBlob": "59b98d2eebecb0e473da1489aabd6689526af702",
+        "bytes": 6625220,
+        "sha256": "43119734223a2d606130338000817a6edf9bfb6ae22ed45608241eeb2b0b6b3c",
+        "seconds": 552
       },
       "audioParts": 2
     },
@@ -453,7 +519,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/cl_reference/cl_reference--857fa21.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "857fa2138378daa9fcbbb71f5889be7d72d7d593"
+        "scriptBlob": "857fa2138378daa9fcbbb71f5889be7d72d7d593",
+        "bytes": 8411996,
+        "sha256": "aa3d4fd15b5172fb88a030c5235af89e3997fd289ef90d1750e017c4e2aec556",
+        "seconds": 701
       },
       "audioParts": 2
     },
@@ -473,7 +542,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/rotation/rotation--866be33.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "866be33227ca7bb5b09816436894b36f6ad95cd1"
+        "scriptBlob": "866be33227ca7bb5b09816436894b36f6ad95cd1",
+        "bytes": 1844498,
+        "sha256": "da8a8377b89e48bdaf08af539478ca2a26e508d3c29d14339e6678d5709bd929",
+        "seconds": 154
       }
     },
     {
@@ -492,7 +564,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/supervision_teaching/supervision_teaching--7bbc880.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "7bbc8808922043ad60bde6c477e30efa1094faa9"
+        "scriptBlob": "7bbc8808922043ad60bde6c477e30efa1094faa9",
+        "bytes": 5057560,
+        "sha256": "a9653686bdff407b20a92e9e4e93abfa828ea5764168272aaf44634ded4856f8",
+        "seconds": 421
       }
     },
     {
@@ -511,7 +586,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/systems_medlegal/systems_medlegal--9189ea2.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "9189ea257cd8c8e7558317745f03075811441064"
+        "scriptBlob": "9189ea257cd8c8e7558317745f03075811441064",
+        "bytes": 8375947,
+        "sha256": "d816368ccb4d8742428a7399b686009666d46a6e06017b6ae2ddb74558bb3e6c",
+        "seconds": 698
       },
       "audioParts": 2
     },
@@ -531,7 +609,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/adv_psychopharm/adv_psychopharm--841c94f.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "841c94fa1f36abfa555a958ef9e0bb06cd63eaf1"
+        "scriptBlob": "841c94fa1f36abfa555a958ef9e0bb06cd63eaf1",
+        "bytes": 7385697,
+        "sha256": "65a1de0fd47c8d014717dfb109828233f7ea6cdbacbee2f920979db1a95bb8c2",
+        "seconds": 615
       },
       "audioParts": 2
     },
@@ -552,7 +633,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/doc_oral/doc_oral--98e1d4c.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "98e1d4c911f2bd1057ffc9f6a1d3473cc9bc9483"
+        "scriptBlob": "98e1d4c911f2bd1057ffc9f6a1d3473cc9bc9483",
+        "bytes": 4853491,
+        "sha256": "c47a5b60c49a7226ce5d1a2d21a8dfb64e463795a9b8b0072023eca41530c1a2",
+        "seconds": 404
       }
     },
     {
@@ -572,7 +656,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/pg_interview/pg_interview--1250dd2.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "1250dd2db7e912ad4603f376afbf85a9e3896b2a"
+        "scriptBlob": "1250dd2db7e912ad4603f376afbf85a9e3896b2a",
+        "bytes": 6065677,
+        "sha256": "986c27da0fecf1ee3f3e18a1d60cb92766a90a1b4d9e3b83bc6d2e25b3ac0ddb",
+        "seconds": 505
       },
       "audioParts": 2
     },
@@ -593,7 +680,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/exp_consult/exp_consult--e58bc42.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "e58bc42d913a0165f484b948d7e2ff9b28288d98"
+        "scriptBlob": "e58bc42d913a0165f484b948d7e2ff9b28288d98",
+        "bytes": 6172257,
+        "sha256": "3951bb55f2875a6e905d6a299fb5bc0e3316ccc1bc075d58dfc8509d5deaa788",
+        "seconds": 514
       },
       "audioParts": 2
     },
@@ -614,7 +704,10 @@
         "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/psychopharm_primer/psychopharm_primer--8c55d80.mp3",
         "scriptCommit": "d56acdcdc6e2debba5b05760ec06c29043077cb6",
-        "scriptBlob": "8c55d801b3a7a8d71ef8188ff1e54e1ed4f1ce2e"
+        "scriptBlob": "8c55d801b3a7a8d71ef8188ff1e54e1ed4f1ce2e",
+        "bytes": 16633357,
+        "sha256": "52e47f080c481ab75a635ecc7dd089be40c1680ec3ece5579ee97057759b481f",
+        "seconds": 1386
       },
       "audioParts": 3
     }
