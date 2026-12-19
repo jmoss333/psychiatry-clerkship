@@ -153,7 +153,11 @@ most wasted work here has been one session not seeing another.
   Only the exact approved head → pass. Any new commit, a label without a current receipt, or a
   prior revocation → it writes a durable bot-authored revocation marker, removes the label,
   returns the PR to draft, comments "head changed after approval — re-approval needed", and
-  fails. It is **not**
+  fails. Returning to draft is best effort: GitHub refuses `convertPullRequestToDraft` to the
+  workflow token, so the guard adds a short "could not return this PR to draft" note, keeps the
+  trip (exit 1, `failure` status) and does not report "could not check". Until 2026-12-19 that
+  refusal turned every trip on a ready PR into a red `error` run on `main` (#1400, 2026-12-17).
+  A tripped PR still marked ready counts as a draft until a fresh receipt. It is **not**
   a required check (that is Josh's call), and it is a tripwire for honest sessions, not a lock:
   the shared account and a stored review URL do not authenticate a human reviewer.
 
