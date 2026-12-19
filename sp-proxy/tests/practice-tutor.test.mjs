@@ -24,7 +24,6 @@ const readRepo = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), 'ut
 const committed = JSON.parse(readFileSync(new URL('../practice/tutor-pages.json', import.meta.url), 'utf8'));
 const selection = JSON.parse(readFileSync(new URL('../practice/tutor-pageset.json', import.meta.url), 'utf8'));
 const crisis = JSON.parse(readRepo('crisis_resources.json'));
-const ledgerRows = JSON.parse(readRepo('13_Faculty_Resources/reviewed.json'));
 const TUTOR_SYSTEM_PROMPT = renderTutorPrompt(crisis);
 
 // ---------------------------------------------------------------------------------------------
@@ -56,12 +55,12 @@ test('the meta schema the server checks is the one the signed prompt asks for', 
 // ---------------------------------------------------------------------------------------------
 // The page set
 
-test('X2/T3: the committed page set holds signed pages only, each still reviewed in the ledger', () => {
+test('X2/T3: the committed page set holds signed pages only, each with its signer and date', () => {
+  // Structure only: whether each page is STILL reviewed is live governance state, which a test
+  // may not depend on (invariant 10). Binding is tested on fixtures below.
   assert.deepEqual(validatePageSet(committed), []);
   assert.ok(committed.pages.length >= 20, `only ${committed.pages.length} pages`);
-  for (const page of committed.pages) {
-    assert.equal(ledgerRows[page.slug]?.status, 'reviewed', `${page.slug} is no longer reviewed: regenerate the page set`);
-  }
+  assert.ok(committed.pages.every((p) => p.status === 'signed' && p.signedBy && p.signedOn));
 });
 
 test('G4: every chosen page is either in the page set or left out with its reason', () => {
@@ -263,6 +262,16 @@ test('P1/P4: real patient details are blocked before the model, with no charge (
     assert.equal(calls.length, 0);
     assert.equal((await ledger.usage(WHO)).daily.tutorTurns, 0);
   }
+});
+
+test('P1: a last question sent back with patient details is dropped before the model sees it', async () => {
+  const { tutor, calls, logs } = harness();
+  const out = await tutor.turn({ identity: WHO, body: { message: 'I do not know', session: { hintLevel: 1, lastQuestion: 'What should we do for MRN 12345678?' } } });
+  assert.equal(out.status, 200);
+  assert.equal(calls.length, 1);
+  assert.ok(!calls[0].user.includes('12345678'));
+  assert.match(calls[0].user, /last_question=""/);
+  assert.equal(logs[0].outcome, 'session_dropped');
 });
 
 test('S3: learner distress reaches the signed prompt with no library pages, and the page shows its crisis block', async () => {

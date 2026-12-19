@@ -4,7 +4,8 @@
 //
 // The server does the hard filtering; the signed prompt (tutor-prompt.mjs) is the second line:
 //   0. The system prompt is the signed text, rendered with crisis_resources.json (tutor-prompt.mjs).
-//   1. Every learner message is screened first (requirement P1, safety.mjs). A message that may
+//   1. Every learner message, and the last question the page sends back, is screened first
+//      (requirement P1, safety.mjs). A message that may
 //      hold real patient details is blocked with the guard's notice and never reaches the model
 //      (P4). A wellbeing or emergency hit is NOT blocked: the model gets the message with no
 //      library pages at all, the signed prompt's learner-distress rule answers it, and the reply
@@ -21,7 +22,7 @@
 //
 // Imports: this folder only (R1). The model call is injected, so this file never sees a key.
 
-import { BLOCK_NOTICE } from './guard.mjs';
+import { BLOCK_NOTICE, screenText } from './guard.mjs';
 import { screenLearnerTurn } from './safety.mjs';
 import { TraineeCapError } from './trainee-ledger.mjs';
 
@@ -288,6 +289,12 @@ export function createTutor({ systemPrompt, callModel, pageSet, ledger, price, m
     }
     // A wellbeing or emergency hit: no library pages, so the signed prompt's distress rule answers.
     const crisisScreen = screen.action === 'end-wellbeing' || screen.action === 'end-emergency';
+    // The page sends back the tutor's last question, so it is client text like the message and is
+    // screened too (P1). One that looks like it holds patient details is dropped, not sent.
+    if (input.lastQuestion && screenText(input.lastQuestion).flagged) {
+      log({ ...base, outcome: 'session_dropped', flag: 'deid' });
+      input.lastQuestion = '';
+    }
 
     const hits = crisisScreen ? [] : retrieve(input.lastQuestion ? `${input.lastQuestion} ${input.message}` : input.message);
     const user = buildTurn({ ...input, query: crisisScreen ? '' : input.message, hits });
