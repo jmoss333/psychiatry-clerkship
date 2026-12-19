@@ -1154,17 +1154,17 @@
       "id": "t_perinatal-pearl1",
       "source": "03_Core_Topics/Perinatal/perinatal_psychiatry_inpatient_teaching.md",
       "kind": "pearl",
-      "excerpt": "Postpartum psychosis is an emergency and is bipolar-spectrum until proven otherwise — screen for mania and admit. Reported incidence across population studies is ~0.9–2.6 per 1,000 women[^vanderkruik-2017-postpartum-psychosis-prevalence], usually within the first 1–4 weeks. In women with a prior postpartum psychosis, ~29% have a severe episode after a subsequent delivery; for women with both bipolar disorder and a prior postpartum episode the pooled data are insufficient to quote a number at all[^wesseloo-2016-postpartum-relapse] — so future pregnancies warrant advance planning either way.",
+      "excerpt": "Postpartum psychosis is an emergency and is bipolar-spectrum until proven otherwise — screen for mania and admit. Reported incidence across population studies is ~0.9–2.6 per 1,000 women[^vanderkruik-2017-postpartum-psychosis-prevalence], with onset typically within the first 4 postpartum weeks. In women with a prior postpartum psychosis, ~29% have a severe episode after a subsequent delivery; for women with both bipolar disorder and a prior postpartum episode the pooled data are insufficient to quote a number at all[^wesseloo-2016-postpartum-relapse] — so future pregnancies warrant advance planning either way.",
       "targets": [
         {
           "id": "t_perinatal-pearl1:1",
           "text": "Postpartum psychosis",
-          "contentRevision": 2
+          "contentRevision": 3
         },
         {
           "id": "t_perinatal-pearl1:2",
           "text": "bipolar-spectrum",
-          "contentRevision": 2
+          "contentRevision": 3
         }
       ]
     },
@@ -1459,14 +1459,15 @@
       "id": "t_sud-pearl1",
       "source": "03_Core_Topics/SUD_Withdrawal/substance_use_inpatient_teaching.md",
       "kind": "pearl",
-      "excerpt": "Alcohol and benzodiazepine withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal — match your urgency accordingly.",
+      "excerpt": "Alcohol and benzodiazepine withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal — match your urgency accordingly, and still ask about suicidal thoughts during the stimulant crash and plan for lost opioid tolerance at discharge.",
       "targets": [
         {
           "id": "t_sud-pearl1:1",
           "text": "Alcohol and benzodiazepine",
-          "contentRevision": 1
+          "contentRevision": 2
         }
-      ]
+      ],
+      "reviewNote": "FACULTY REVIEW REQUIRED: changed source wording replaces the published face; no clinical approval is recorded here."
     },
     {
       "id": "t_sud-pearl2",

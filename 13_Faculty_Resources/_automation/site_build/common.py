@@ -1455,7 +1455,11 @@ SW_NETLIFY_RESERVED_ROOT_NAMES = {"_headers", "_redirects", "netlify.toml"}
 # content PR (#1281) put the resident precache at 10,491,905 bytes, 6,145 over, and every
 # precached byte was pages, JSON, CSS or scripts. check-static-site.mjs (section 7c) enforces
 # the same number; test_common.py pins the two together.
-SW_PRECACHE_BUDGET_BYTES = 11 * 1024 * 1024
+# Raised 11 -> 12 MiB on 2026-12-19 (owner's decision, D-2026-12-19-01): with #1315 merged with
+# main, the resident precache came to 11,614,958 bytes, 80,622 over. Main had about 11 KB of
+# headroom, and the new file was a 91,646-byte case illustration (.webp). Case illustrations stay
+# precached so the exercises that use them keep their pictures offline.
+SW_PRECACHE_BUDGET_BYTES = 12 * 1024 * 1024
 SW_TEMPLATE_NAME = "sw_template.js"
 _SW_VERSION_ANCHOR = "VERSION='__VERSION__';"
 _SW_KILL_ANCHOR = "KILL=__KILL__;"
@@ -1597,7 +1601,7 @@ def emit_service_worker(out_dir, kill=None):
     - VERSION = sha256(one `path:sha256(bytes)` line per precached file, sorted,
       newline-joined)[:12] — deterministic and media-independent, so unrelated
       media re-encodes never bump the cache version (see module docstring).
-    - Budget: sum of precached byte sizes must stay <= 11 MiB, else the build
+    - Budget: sum of precached byte sizes must stay <= 12 MiB, else the build
       aborts via `sys.exit` with the offending size — a runaway precache list
       would make first-load worse for the offline win it's meant to buy.
     - `kill` (or env `SW_KILL=="1"`) emits `var KILL=true;`, which makes the
