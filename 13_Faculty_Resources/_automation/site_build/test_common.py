@@ -1124,12 +1124,13 @@ class TestServiceWorkerEmission(unittest.TestCase):
     def test_budget_is_raised_value_and_matches_static_check(self):
         """The precache budget is enforced twice: by the emitter here and again by
         check-static-site.mjs on the built site. If the two disagree, a build passes one and
-        fails the other. Pinned at 11 MiB by the owner's decision of 2026-11-22."""
-        self.assertEqual(common.SW_PRECACHE_BUDGET_BYTES, 11 * 1024 * 1024)
+        fails the other. Pinned at 12 MiB by the owner's decision of 2026-12-19 (was 11 MiB from
+        2026-11-22)."""
+        self.assertEqual(common.SW_PRECACHE_BUDGET_BYTES, 12 * 1024 * 1024)
         mjs = open(os.path.join(os.path.dirname(os.path.abspath(common.__file__)),
                                 "check-static-site.mjs"), encoding="utf-8").read()
         found = re.findall(r"const SW_PRECACHE_BUDGET_BYTES = (\d+) \* 1024 \* 1024;", mjs)
-        self.assertEqual(found, ["11"])
+        self.assertEqual(found, ["12"])
 
     def test_tool_governance_excluded_and_version_stable_across_revision_changes(self):
         """tool-governance.json embeds current_revision() = git rev-parse HEAD, so
