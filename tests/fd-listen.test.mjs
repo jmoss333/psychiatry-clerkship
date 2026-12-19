@@ -144,6 +144,54 @@ test('index: an approved row without sites aborts the build', () => {
   assert.match(r.out, /delirium\.md: approved narration needs sites/);
 });
 
+const R2 = 'https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/';
+const r2row = (slug, url, extra = {}) => ({ slug, sites: ['ms3', 'res'], pageContentHash: H,
+  pageReviewedAt: '2026-12-11', audio: { status: 'approved', url, seconds: 336, ...extra } });
+
+test('index: an approved R2 row streams from its URL and copies nothing', () => {
+  const url = R2 + 'catatonia/catatonia--0015ffc.mp3';
+  const root = fixture([r2row('catatonia.md', url)], { 'catatonia.md': { status: 'reviewed', contentHash: H } }, []);
+  const r = run(root);
+  assert.ok(r.ok, r.out);
+  assert.equal(r.out.pages['catatonia.md'].src, url);
+  assert.equal(r.out.pages['catatonia.md'].file, null);
+});
+
+test('index: an R2 URL off the allowed host or prefix aborts the build', () => {
+  for (const url of ['https://evil.example/listen/v1/catatonia/c.mp3',
+                     'https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/catatonia/catatonia--0015ffc.mp3',
+                     R2 + 'catatonia/c.mp3?x=1', R2 + 'catatonia/c.wav', R2 + '../c.mp3']) {
+    const root = fixture([r2row('catatonia.md', url)], { 'catatonia.md': { status: 'reviewed', contentHash: H } }, []);
+    const r = run(root);
+    assert.equal(r.ok, false, url);
+    assert.match(r.out, /audio\.url must be a plain \.mp3 URL/);
+  }
+});
+
+test('index: an approved row with both file and url, or neither, aborts the build', () => {
+  const both = r2row('catatonia.md', R2 + 'catatonia/catatonia--0015ffc.mp3', { file: 'catatonia.mp3' });
+  const neither = r2row('catatonia.md', R2 + 'x.mp3');
+  delete neither.audio.url;
+  for (const rw of [both, neither]) {
+    const root = fixture([rw], { 'catatonia.md': { status: 'reviewed', contentHash: H } }, ['catatonia.mp3']);
+    assert.match(run(root).out, /exactly one of audio\.file or audio\.url/);
+  }
+});
+
+test('index: a generated R2 row is a draft and renders no player', () => {
+  const root = fixture([r2row('catatonia.md', R2 + 'catatonia/catatonia--0015ffc.mp3', { status: 'generated' })],
+    { 'catatonia.md': { status: 'reviewed', contentHash: H } }, []);
+  assert.deepEqual(Object.keys(run(root).out.pages), []);
+});
+
+test('the sites\' Content-Security-Policy lets the R2 host play audio, and only in media-src', () => {
+  const src = readFileSync(fileURLToPath(new URL(`${BUILD}/build_deploy.py`, import.meta.url)), 'utf8');
+  const csp = src.match(/Content-Security-Policy: ([^\\]+)\\n/)[1];
+  const dirs = Object.fromEntries(csp.split(';').map((d) => d.trim().split(/\s+/)).map(([k, ...v]) => [k, v]));
+  assert.deepEqual(dirs['media-src'].filter((t) => t.includes('r2.dev')), [R2.replace('/listen/v1/', '')]);
+  for (const [k, v] of Object.entries(dirs)) if (k !== 'media-src') assert.ok(!v.some((t) => t.includes('r2.dev')), k);
+});
+
 test('index: the real manifest validates', () => {
   const repo = fileURLToPath(new URL('..', import.meta.url));
   assert.ok(run(repo, 'ms3').ok);
