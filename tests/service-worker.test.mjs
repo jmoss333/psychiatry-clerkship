@@ -23,6 +23,7 @@ function worker(options = {}) {
   const cache = { match(url, matchOptions) {
     matched.push([url, matchOptions]);
     if (options.matchError) return Promise.reject(new Error('cache match failed'));
+    if (options.match) return Promise.resolve(options.match(url, matchOptions));
     return Promise.resolve(hits.has(url) ? { ok: true } : undefined);
   } };
   const caches = { open(name) {
@@ -192,6 +193,33 @@ test('existing skip-waiting and media fetch behavior remain intact', () => {
       respondWith() { responded = true; } });
     assert.equal(responded, false);
   }
+});
+
+// Offline, a navigation must get the cached copy of the page it asked for. Tool frames load as
+// navigations (src tools/<f>?governed=1…), and until 2026-11-29 this branch answered every one
+// with the shell, so a cached tool rendered Setup inside its own frame. The fake cache keys on
+// path + query and drops the query only when asked (ignoreSearch), as the Cache API does.
+test('offline navigation answers with the cached page requested, and the shell only on a miss', async () => {
+  const stored = new Map([['/', 'shell'], ['/tools/practice.html', 'tool'],
+    ['/content/lesson.md', 'reading']]);
+  const w = worker({ match(request, matchOptions) {
+    const url = new URL(typeof request === 'string' ? request : request.url, 'https://library.example');
+    const key = url.pathname + (matchOptions?.ignoreSearch ? '' : url.search);
+    return stored.has(key) ? { body: stored.get(key) } : undefined;
+  } });
+  async function navigate(path) {
+    let response;
+    w.handlers.fetch({ request: { url: 'https://library.example' + path, mode: 'navigate' },
+      respondWith(promise) { response = promise; } });
+    return (await response)?.body;
+  }
+  assert.equal(await navigate('/tools/practice.html?governed=1&from=today'), 'tool',
+    'a framed tool load must get the tool, not the shell');
+  assert.equal(await navigate('/tools/practice.html'), 'tool');
+  assert.equal(await navigate('/content/lesson.md'), 'reading');
+  assert.equal(await navigate('/?tool=practice.html'), 'shell', 'shell routes still get the shell');
+  assert.equal(await navigate('/tools/not-cached.html?governed=1'), 'shell',
+    'an uncached page still falls back to the shell');
 });
 
 function registration(options = {}) {

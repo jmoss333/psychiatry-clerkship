@@ -80,9 +80,18 @@ self.addEventListener('fetch', function(ev){
      current public feed. The ordinary Pharmacy directory still has its offline copy. */
   if(url.pathname==='/pharmacy_public.json'&&url.searchParams.get('lookup')==='1') return;
   if(isMedia(url.pathname)) return;                     /* Range semantics: never respondWith */
+  /* Offline, a navigation gets the cached copy of the page it asked for, and the shell only
+     when that misses. Tool frames load as navigations (src tools/<f>?governed=1…), so
+     ignoreSearch is what lets a framed tool find its precached copy; shell routes such as
+     /?tool=x still resolve to '/'. Until 2026-11-29 this branch returned '/' for every
+     navigation, and each cached tool rendered the shell's Setup screen inside its own frame. */
   if(ev.request.mode==='navigate'){
     ev.respondWith(raceNetwork(ev.request).catch(function(){
-      return caches.open(CACHE).then(function(c){ return c.match('/'); });
+      return caches.open(CACHE).then(function(c){
+        return c.match(ev.request,{ignoreSearch:true}).then(function(hit){
+          return hit || c.match('/');
+        });
+      });
     }));
     return;
   }
