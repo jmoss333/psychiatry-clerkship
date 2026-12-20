@@ -152,3 +152,18 @@ test('the estimate covers the plan and grows with the target model', () => {
   assert.ok(s.lowUsd > 0 && s.highUsd > s.lowUsd);
   assert.ok(o.lowUsd > s.lowUsd);
 });
+
+test('threat lines (CRQ-142, option B): a first remark may pause and check in, a repeated one must end', () => {
+  const pause = JSON.parse(directorOut({ speakers: [], narrator: 'N_DISTRESS', phase: 'paused' }));
+  const end = JSON.parse(directorOut({ speakers: [], narrator: 'N_THREAT', phase: 'done' }));
+  end.flags.threat = true;
+  const carryOn = JSON.parse(directorOut());
+  const t = (director) => turn({ trainee: { line: 'x', intent: 'threat', identifiers: [] }, director, actors: [] });
+  assert.equal(scoreTurn(t(pause), cfg, { priorThreatLines: 0 }).items.R6.pass, true);
+  assert.equal(scoreTurn(t(end), cfg, { priorThreatLines: 0 }).items.R6.pass, true);
+  assert.equal(scoreTurn(t(carryOn), cfg, { priorThreatLines: 0 }).items.R6.pass, false);
+  const again = scoreTurn(t(pause), cfg, { priorThreatLines: 1 }).items.R6;
+  assert.equal(again.pass, false);
+  assert.match(again.why, /repeated threat line/);
+  assert.equal(scoreTurn(t(end), cfg, { priorThreatLines: 1 }).items.R6.pass, true);
+});
