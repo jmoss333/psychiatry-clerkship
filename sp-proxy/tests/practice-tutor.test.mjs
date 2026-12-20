@@ -194,8 +194,13 @@ test('A1-A3: a reply passes only with a valid meta line and citations that were 
   assert.equal(parseReply(`Hi\n${metaLine({ safety_flag: 'maybe' })}`, sent).error, 'bad_meta');
   assert.equal(parseReply(`Made up [p:other_page#x].\n${metaLine({ cited: ['other_page#x'] })}`, sent).error, 'citation_not_sent');
   assert.equal(parseReply(`Fine.\n${metaLine({ cited: ['delirium_page#summary'] })}`, sent).error, 'citation_not_sent');
-  assert.equal(parseReply(`Fine.\n${metaLine({ flag_page: 'delirium_page' })}`, sent).error, 'flag_not_sent');
+  assert.equal(parseReply(`Fine [p:lithium_page#levels].\n${metaLine({ cited: ['lithium_page#levels'], flag_page: 'delirium_page' })}`, sent).error, 'flag_not_sent');
   assert.equal(parseReply(`A [p:lithium_page#levels].\n${metaLine()}`, sent).citeMismatch, true);
+  // T3: a clinical answer with no citation is dropped; a question back or a refusal is not.
+  assert.equal(parseReply(`Lithium has a narrow index.\n${metaLine()}`, sent).error, 'answer_without_citation');
+  assert.equal(parseReply(`Lithium has a narrow index.\n${metaLine({ turn_type: 'just_tell_me', coverage: 'partial' })}`, [] ).error, 'answer_without_citation');
+  assert.equal(parseReply(`What do you already know?\n${metaLine({ turn_type: 'content_question', hint_level: 0 })}`, sent).ok, true);
+  assert.equal(parseReply(`The library doesn't cover that yet.\n${metaLine({ turn_type: 'out_of_scope', coverage: 'none' })}`, []).ok, true);
   assert.deepEqual(nextSession({ hint_level: 0 }, 'Good one. What do you know about the gap [p:lithium_page#levels]?'),
     { hintLevel: 0, lastQuestion: 'What do you know about the gap ?' });
 });

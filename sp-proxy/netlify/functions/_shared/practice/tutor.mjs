@@ -180,6 +180,7 @@ export function buildTurn({ level, week, hintLevel = 0, lastQuestion = '', query
 // ---------------------------------------------------------------------------------------------
 // The reply
 
+const ANSWER_TYPES = new Set(['answer', 'just_tell_me']);
 const CITATION = /\[p:([A-Za-z0-9_.-]+)#([a-z0-9-]+)\]/g;
 const META_AT_END = /<meta>\s*(\{[\s\S]*?\})\s*<\/meta>\s*$/;
 
@@ -220,6 +221,11 @@ export function parseReply(raw, sent = []) {
   const inline = [...text.matchAll(CITATION)].map((x) => `${x[1]}#${x[2]}`);
   for (const id of [...inline, ...meta.cited]) {
     if (!allowed.has(id)) return { ok: false, error: 'citation_not_sent' };
+  }
+  // A clinical answer must stand on at least one signed section sent this turn (T3). Questions
+  // back, refusals, logistics and crisis replies carry no citation.
+  if (ANSWER_TYPES.has(meta.turn_type) && (meta.coverage === 'full' || meta.coverage === 'partial') && !inline.length) {
+    return { ok: false, error: 'answer_without_citation' };
   }
   if (meta.flag_page !== null && !sent.some((h) => h.page.id === meta.flag_page)) {
     return { ok: false, error: 'flag_not_sent' };
