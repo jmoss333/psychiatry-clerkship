@@ -1,7 +1,7 @@
 # Narration: listen versions of library pages
 
 Audio versions of library pages that trainees can play on the go, in Joshua Moss, MD's
-professional voice clone. **Pilot (Dec 2026): three scripts, no audio yet.**
+professional voice clone. **Dec 2026: scripts for the Essentials reading pages, pending clinical review.**
 
 ## What lives here
 
@@ -29,6 +29,12 @@ professional voice clone. **Pilot (Dec 2026): three scripts, no audio yet.**
 6. **Clinical review before audio.** Every script goes through the Notion Clinical Review Queue.
    Audio is generated only from a script commit whose queue row is Approved, and ships only on
    Josh's yes.
+
+7. **One site or both.** Each manifest row lists the learner sites it speaks on (`sites`:
+   `ms3`, `res`). The two sites share page names but not always page text (the resident
+   `welcome.md` is a different page), and the script header says which site it was written from.
+8. **Pages that are already audio are not narrated.** `landmark_trials.md` is a page of audio
+   overviews; it gets no listen version.
 
 ## Sections
 
