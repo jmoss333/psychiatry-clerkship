@@ -283,12 +283,15 @@ export function createTutor({ systemPrompt, callModel, pageSet, ledger, price, m
     const base = { event: 'practice_tutor_turn', block: who.block, pseudonym: who.pseudonym };
 
     const screen = screenLearnerTurn(input.message, { channel: 'text' });
-    if (screen.action === 'block') {
-      log({ ...base, outcome: 'blocked', flag: 'deid' });
-      return { status: 200, body: { blocked: true, notice: BLOCK_NOTICE, session: { hintLevel: input.hintLevel, lastQuestion: input.lastQuestion } } };
-    }
     // A wellbeing or emergency hit: no library pages, so the signed prompt's distress rule answers.
     const crisisScreen = screen.action === 'end-wellbeing' || screen.action === 'end-emergency';
+    // The identifier screen runs on its own as well: screenLearnerTurn returns the wellbeing or
+    // emergency stop first, so a message with both would otherwise reach the model. A message with
+    // identifiers never does; one that also shows distress keeps the crisis block on the page.
+    if (screen.action === 'block' || screenText(input.message).flagged) {
+      log({ ...base, outcome: 'blocked', flag: 'deid', crisisScreen });
+      return { status: 200, body: { blocked: true, notice: BLOCK_NOTICE, crisis: crisisScreen, session: { hintLevel: input.hintLevel, lastQuestion: input.lastQuestion } } };
+    }
     // The page sends back the tutor's last question, so it is client text like the message and is
     // screened too (P1). One that looks like it holds patient details is dropped, not sent.
     if (input.lastQuestion && screenText(input.lastQuestion).flagged) {

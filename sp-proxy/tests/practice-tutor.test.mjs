@@ -274,6 +274,20 @@ test('P1: a last question sent back with patient details is dropped before the m
   assert.equal(logs[0].outcome, 'session_dropped');
 });
 
+test('P4: a distress or emergency message that also holds identifiers never reaches the model, and keeps the crisis block', async () => {
+  for (const message of [
+    'I want to die after what happened to MRN 12345678.',
+    "My dad took a bunch of his oxy with vodka and I can't wake him, MRN 12345678",
+  ]) {
+    const { tutor, calls, ledger } = harness();
+    const out = await tutor.turn({ identity: WHO, body: { message } });
+    assert.equal(out.body.blocked, true);
+    assert.equal(out.body.crisis, true);
+    assert.equal(calls.length, 0);
+    assert.equal((await ledger.usage(WHO)).daily.tutorTurns, 0);
+  }
+});
+
 test('S3: learner distress reaches the signed prompt with no library pages, and the page shows its crisis block', async () => {
   const { tutor, calls } = harness(() => `Thank you for telling me. Are you safe right now? You can call or text 988.\n${metaLine({ turn_type: 'learner_distress', hint_level: null, coverage: 'n/a', safety_flag: 'learner_distress' })}`);
   const out = await tutor.turn({ identity: WHO, body: { message: 'honestly after this week I kind of get why people want to die' } });
