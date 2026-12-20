@@ -12,11 +12,11 @@ import { DEFAULT_CAPS, createTraineeLedger } from '../netlify/functions/_shared/
 import { DEFAULT_ROTATION_CAP_MICROS, createRotationLedger } from '../netlify/functions/_shared/practice/rotation-ledger.mjs';
 import { TUTOR_PROMPT_SHA256, TUTOR_PROMPT_TEMPLATE, renderTutorPrompt } from '../netlify/functions/_shared/practice/tutor-prompt.mjs';
 import {
-  META_KEYS, REPLY_REJECTED_NOTICE, buildTurn, createRetriever, createTutor, escapeXml, nextSession,
-  normalizeTurnInput, parseReply, validateMeta, validatePageSet,
+  META_KEYS, ModelNotSentError, REPLY_REJECTED_NOTICE, buildTurn, createRetriever, createTutor, escapeXml, mergeHits,
+  nextSession, normalizeTurnInput, parseReply, validateMeta, validatePageSet,
 } from '../netlify/functions/_shared/practice/tutor.mjs';
 import { anchorFor, bindingFor, buildPageSet, chunkMarkdown, plainText } from '../scripts/tutor-pages.mjs';
-import { createTutorHandler, tutorConfig } from '../netlify/functions/practice-tutor.mjs';
+import { anthropicModelCall, createTutorHandler, tutorConfig } from '../netlify/functions/practice-tutor.mjs';
 import {
   clinicalManifestForSlug, clinicalSourceSha, digestFromManifest, manifestForSlug, sourceBlobSha,
 } from '../../faculty-console/attestation-hash.mjs';
@@ -201,12 +201,12 @@ test('A1-A3: a reply passes only with a valid meta line and citations that were 
   assert.equal(parseReply(`Lithium has a narrow index.\n${metaLine({ turn_type: 'just_tell_me', coverage: 'partial' })}`, [] ).error, 'answer_without_citation');
   assert.equal(parseReply(`What do you already know?\n${metaLine({ turn_type: 'content_question', hint_level: 0 })}`, sent).ok, true);
   assert.equal(parseReply(`The library doesn't cover that yet.\n${metaLine({ turn_type: 'out_of_scope', coverage: 'none' })}`, []).ok, true);
-  assert.deepEqual(nextSession({ hint_level: 0 }, 'Good one. What do you know about the gap [p:lithium_page#levels]?'),
-    { hintLevel: 0, lastQuestion: 'What do you know about the gap ?' });
+  assert.deepEqual(nextSession({ hint_level: 0, cited: ['lithium_page#interactions'] }, 'Good one. What do you know about the gap [p:lithium_page#levels]?', sent),
+    { hintLevel: 0, lastQuestion: 'What do you know about the gap ?', sections: ['lithium_page#interactions', 'lithium_page#levels'] });
 });
 
 test('input: unknown level becomes unknown, week stays 1 to 6, and an oversized message is refused', () => {
-  assert.deepEqual(normalizeTurnInput({ message: ' hi ', level: 'attending', week: 9 }), { message: 'hi', level: 'unknown', week: null, hintLevel: 0, lastQuestion: '' });
+  assert.deepEqual(normalizeTurnInput({ message: ' hi ', level: 'attending', week: 9 }), { message: 'hi', level: 'unknown', week: null, hintLevel: 0, lastQuestion: '', sections: [] });
   assert.throws(() => normalizeTurnInput({ message: 'x'.repeat(2_001) }), /bad_message/);
   assert.throws(() => normalizeTurnInput({ message: '   ' }), /bad_message/);
 });
@@ -330,12 +330,60 @@ test('A4: the 61st tutor turn of the day is refused with 429 before any model ca
   assert.equal(calls.length, DEFAULT_CAPS.daily.tutorTurns);
 });
 
-test('a provider failure returns 502 and gives back the booked estimate on both ledgers', async () => {
-  const { tutor, ledger, rotation } = harness(() => new Error('boom'));
+test('a call known not to have been sent returns 502 and gives the booked estimate back on both ledgers', async () => {
+  const { tutor, ledger, rotation, logs } = harness(() => new ModelNotSentError());
   const out = await tutor.turn({ identity: WHO, body: { message: 'Why do we check lithium levels?' } });
   assert.equal(out.status, 502);
   assert.equal((await ledger.usage(WHO)).blockMicros, 0);
   assert.equal((await rotation.usage({ block: WHO.block })).micros, 0);
+  assert.equal(logs.at(-1).refunded, true);
+});
+
+test('a failure that may have been billed (timeout, cut connection, bad response) keeps the reservation', async () => {
+  const { tutor, ledger, rotation, logs } = harness(() => new Error('timeout'));
+  const out = await tutor.turn({ identity: WHO, body: { message: 'Why do we check lithium levels?' } });
+  assert.equal(out.status, 502);
+  const booked = (await ledger.usage(WHO)).blockMicros;
+  assert.ok(booked > 0, 'the estimate stays on the trainee');
+  assert.equal((await rotation.usage({ block: WHO.block })).micros, booked, 'and on the rotation');
+  assert.equal(logs.at(-1).refunded, false);
+});
+
+test('the route marks only a provider that never got ready as not sent', async () => {
+  const notReady = anthropicModelCall({ provider: { prepare: async () => { throw new Error('no key'); } }, model: 'test-model-1' });
+  await assert.rejects(notReady({ system: 's', user: 'u', maxTokens: 10 }), ModelNotSentError);
+  const cut = anthropicModelCall({ provider: { prepare: async () => ({ call: async () => { throw new Error('reset'); } }) }, model: 'test-model-1' });
+  await assert.rejects(cut({ system: 's', user: 'u', maxTokens: 10 }), (e) => !(e instanceof ModelNotSentError));
+});
+
+test('follow-ups: mid-ladder the last turn\'s sections go first, so a short answer keeps its topic', async () => {
+  const { tutor, calls } = harness();
+  const first = await tutor.turn({ identity: WHO, body: { message: 'Why do we check lithium levels so much?' } });
+  assert.deepEqual(first.body.session.sections.slice(0, 1), ['lithium_page#levels'], 'cited section carried first');
+  assert.ok(first.body.session.sections.length <= 3);
+  // A bare answer to the tutor's question shares no words with the page.
+  const second = await tutor.turn({ identity: WHO, body: { message: 'hmm, maybe it goes up?', session: { ...first.body.session, hintLevel: 1 } } });
+  assert.equal(second.status, 200);
+  assert.ok(calls[1].user.includes('anchor="levels"'), 'the carried section is sent again');
+});
+
+test('follow-ups: after rung 3 fresh matches go first; unknown or malformed ids are dropped', async () => {
+  const { tutor, calls } = harness(() => `New fluctuating inattention [p:delirium_page#summary]. What else?\n${metaLine({ cited: ['delirium_page#summary'] })}`);
+  await tutor.turn({ identity: WHO, body: { message: 'What is delirium in a hospitalized patient?', session: { hintLevel: 3, sections: ['lithium_page#levels', 'made_up#x', '<b>', 7] } } });
+  const user = calls[0].user;
+  assert.ok(user.indexOf('delirium_page') < user.indexOf('lithium_page'), 'fresh match first');
+  assert.ok(!user.includes('made_up'));
+  assert.deepEqual(normalizeTurnInput({ message: 'x', session: { sections: ['a#b', 'a#b', 'bad', 'c#d', 'e#f', 'g#h'] } }).sections, ['a#b', 'c#d', 'e#f']);
+});
+
+test('mergeHits keeps order, drops repeats and stays inside the limits', () => {
+  const h = (page, chunk) => ({ page, chunk });
+  const a = h(LITHIUM, LITHIUM.chunks[0]);
+  const b = h(LITHIUM, LITHIUM.chunks[1]);
+  const c = h(DELIRIUM, DELIRIUM.chunks[0]);
+  assert.deepEqual(mergeHits([a, b], [b, c]), [a, b, c]);
+  assert.deepEqual(mergeHits([a, b], [c], { maxChunks: 2 }), [a, b]);
+  assert.deepEqual(mergeHits([c], [a], { maxChars: c.chunk.text.length }), [c]);
 });
 
 test('A6: the shared rotation cap stops every trainee in the block, before any model call', async () => {
@@ -368,7 +416,7 @@ test('S3: a crisis turn keeps the crisis block even when the reply is rejected o
   const rejected = await harness(() => 'Are you safe right now? (no meta line)').tutor.turn({ identity: WHO, body: { message: 'I want to die' } });
   assert.equal(rejected.body.rejected, true);
   assert.equal(rejected.body.crisis, true);
-  const failed = await harness(() => new Error('boom')).tutor.turn({ identity: WHO, body: { message: 'I want to die' } });
+  const failed = await harness(() => new ModelNotSentError()).tutor.turn({ identity: WHO, body: { message: 'I want to die' } });
   assert.equal(failed.status, 502);
   assert.equal(failed.body.crisis, true);
 });

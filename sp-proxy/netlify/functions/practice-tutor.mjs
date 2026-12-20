@@ -19,7 +19,7 @@ import { readEnv } from './_shared/sp-http.mjs';
 import { createTraineeDirectory } from './_shared/practice/trainee-codes.mjs';
 import { createRotationLedger } from './_shared/practice/rotation-ledger.mjs';
 import { createTraineeLedger } from './_shared/practice/trainee-ledger.mjs';
-import { TutorInputError, createTutor } from './_shared/practice/tutor.mjs';
+import { ModelNotSentError, TutorInputError, createTutor } from './_shared/practice/tutor.mjs';
 import { renderTutorPrompt } from './_shared/practice/tutor-prompt.mjs';
 import { createAnthropicProvider } from './sp.mjs';
 import pageSet from '../../practice/tutor-pages.json' with { type: 'json' };
@@ -64,7 +64,13 @@ function respond(body, status, origin) {
 export function anthropicModelCall({ provider, model }) {
   return async function callModel({ system, user, maxTokens }) {
     const body = JSON.stringify({ model, max_tokens: maxTokens, system, messages: [{ role: 'user', content: user }] });
-    const client = await provider.prepare();
+    let client;
+    try {
+      client = await provider.prepare();
+    } catch {
+      // No key or no provider: nothing was sent, so the turn gives its booking back.
+      throw new ModelNotSentError('provider not ready');
+    }
     return client.call({ bodyBytes: new TextEncoder().encode(body) });
   };
 }

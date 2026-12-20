@@ -22,6 +22,13 @@
 //      never learner or model words (L1).
 //   6. A turn the server screened as distress or an emergency keeps crisis: true on every answer,
 //      a refusal or an error included, so a model failure never hides the crisis block.
+//   7. The page sends back the ids of up to 3 sections from the last turn (ids only, kept only
+//      when they name a section in the page set). Mid-ladder (the last reply on rungs 0 to 2)
+//      they go first, so a short Socratic answer keeps its topic; after rung 3, fresh matches go
+//      first and the carried sections fill what room is left.
+//   8. A failed model call gives the booked estimate back only when the call is known not to
+//      have been sent (ModelNotSentError). A timeout, a cut connection or a bad response may
+//      still have been billed, so the reservation stays on both ledgers.
 //
 // Imports: this folder only (R1). The model call is injected, so this file never sees a key.
 
@@ -35,6 +42,8 @@ export const MAX_MESSAGE_CHARS = 2_000;
 export const MAX_LAST_QUESTION_CHARS = 400;
 export const MAX_CONTEXT_CHUNKS = 6;
 export const MAX_CONTEXT_CHARS = 16_000; // about 4,000 tokens
+export const MAX_CARRIED_SECTIONS = 3;
+const SECTION_ID = /^[A-Za-z0-9_.-]+#[a-z0-9-]+$/;
 export const DEFAULT_MAX_OUTPUT_TOKENS = 700;
 
 export const TURN_TYPES = Object.freeze([
@@ -50,6 +59,16 @@ export const META_KEYS = Object.freeze([
 
 export const REPLY_REJECTED_NOTICE = "The tutor's reply couldn't be checked against the library, so it wasn't shown. Please try again.";
 export const TUTOR_UNAVAILABLE_NOTICE = "The tutor isn't available right now. Please try again in a minute.";
+
+// Thrown by a callModel that failed before anything left the server (no key, provider not
+// configured). Only this failure gives the booked estimate back.
+export class ModelNotSentError extends Error {
+  constructor(message = 'model call not sent') {
+    super(message);
+    this.name = 'ModelNotSentError';
+    this.notSent = true;
+  }
+}
 
 export class TutorInputError extends Error {
   constructor(code) {
@@ -140,6 +159,22 @@ export function createRetriever(pageSet, { k1 = 1.2, b = 0.75 } = {}) {
     }
     return out;
   };
+}
+
+// Two ranked lists of hits into one, first list first, no repeats, inside the chunk and size limits.
+export function mergeHits(first, second, { maxChunks = MAX_CONTEXT_CHUNKS, maxChars = MAX_CONTEXT_CHARS } = {}) {
+  const out = [];
+  const seen = new Set();
+  let chars = 0;
+  for (const h of [...first, ...second]) {
+    const id = `${h.page.id}#${h.chunk.anchor}`;
+    if (seen.has(id) || out.length >= maxChunks) continue;
+    if (chars + h.chunk.text.length > maxChars) continue;
+    seen.add(id);
+    out.push(h);
+    chars += h.chunk.text.length;
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -238,11 +273,15 @@ export function parseReply(raw, sent = []) {
   return { ok: true, text, meta, citations, citeMismatch };
 }
 
-// The state the page sends back next turn: the rung reached and the tutor's last question.
-export function nextSession(meta, text) {
+// The state the page sends back next turn: the rung reached, the tutor's last question, and the
+// ids of up to 3 sections from this turn, the ones the reply cited first, then the best matches.
+export function nextSession(meta, text, sent = []) {
   const questions = String(text).replace(CITATION, '').match(/[^.?!\n]*\?/g) ?? [];
   const last = (questions.at(-1) ?? '').trim().slice(0, MAX_LAST_QUESTION_CHARS);
-  return { hintLevel: meta.hint_level ?? 0, lastQuestion: last };
+  const ids = sent.map((h) => `${h.page.id}#${h.chunk.anchor}`);
+  const cited = Array.isArray(meta.cited) ? meta.cited.filter((id) => ids.includes(id)) : [];
+  const sections = [...new Set([...cited, ...ids])].slice(0, MAX_CARRIED_SECTIONS);
+  return { hintLevel: meta.hint_level ?? 0, lastQuestion: last, sections };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -268,7 +307,10 @@ export function normalizeTurnInput(body) {
   const s = body.session && typeof body.session === 'object' ? body.session : {};
   const hintLevel = [0, 1, 2, 3].includes(s.hintLevel) ? s.hintLevel : 0;
   const lastQuestion = typeof s.lastQuestion === 'string' ? s.lastQuestion.slice(0, MAX_LAST_QUESTION_CHARS) : '';
-  return { message, level, week, hintLevel, lastQuestion };
+  const sections = Array.isArray(s.sections)
+    ? [...new Set(s.sections.filter((id) => typeof id === 'string' && id.length <= 200 && SECTION_ID.test(id)))].slice(0, MAX_CARRIED_SECTIONS)
+    : [];
+  return { message, level, week, hintLevel, lastQuestion, sections };
 }
 
 // systemPrompt: renderTutorPrompt(crisisResources) from tutor-prompt.mjs, the signed text.
@@ -287,6 +329,8 @@ export function createTutor({ systemPrompt, callModel, pageSet, ledger, rotation
   const errors = validatePageSet(pageSet);
   if (errors.length) throw new Error(`invalid tutor page set: ${errors.slice(0, 3).join('; ')}`);
   const retrieve = createRetriever(pageSet);
+  const sectionsById = new Map();
+  for (const page of pageSet.pages) for (const chunk of page.chunks) sectionsById.set(`${page.id}#${chunk.anchor}`, { page, chunk });
   const log = (event) => { try { logger(event); } catch { /* logging never changes the outcome */ } };
 
   async function turn({ identity, body }) {
@@ -302,7 +346,7 @@ export function createTutor({ systemPrompt, callModel, pageSet, ledger, rotation
     // identifiers never does; one that also shows distress keeps the crisis block on the page.
     if (screen.action === 'block' || screenText(input.message).flagged) {
       log({ ...base, outcome: 'blocked', flag: 'deid', crisisScreen });
-      return { status: 200, body: { blocked: true, notice: BLOCK_NOTICE, crisis: crisisScreen, session: { hintLevel: input.hintLevel, lastQuestion: input.lastQuestion } } };
+      return { status: 200, body: { blocked: true, notice: BLOCK_NOTICE, crisis: crisisScreen, session: { hintLevel: input.hintLevel, lastQuestion: input.lastQuestion, sections: input.sections } } };
     }
     // The page sends back the tutor's last question, so it is client text like the message and is
     // screened too (P1). One that looks like it holds patient details is dropped, not sent.
@@ -311,11 +355,18 @@ export function createTutor({ systemPrompt, callModel, pageSet, ledger, rotation
       input.lastQuestion = '';
     }
 
-    const hits = crisisScreen ? [] : retrieve(input.lastQuestion ? `${input.lastQuestion} ${input.message}` : input.message);
+    // Ids that name no section in the page set are dropped, so the page can only point at signed text.
+    input.sections = input.sections.filter((id) => sectionsById.has(id));
+    let hits = [];
+    if (!crisisScreen) {
+      const fresh = retrieve(input.lastQuestion ? `${input.lastQuestion} ${input.message}` : input.message);
+      const carried = input.sections.map((id) => sectionsById.get(id));
+      hits = input.hintLevel < 3 ? mergeHits(carried, fresh) : mergeHits(fresh, carried);
+    }
     const user = buildTurn({ ...input, query: crisisScreen ? '' : input.message, hits });
     const estimate = costMicros({ inputTokens: estimateInputTokens(systemPrompt, user), outputTokens: maxOutputTokens }, price);
 
-    const keep = { hintLevel: input.hintLevel, lastQuestion: input.lastQuestion };
+    const keep = { hintLevel: input.hintLevel, lastQuestion: input.lastQuestion, sections: input.sections };
     const fail = (status, code, message) => ({ status, body: { error: { code, message }, crisis: crisisScreen, session: keep } });
 
     // The shared rotation budget first (A6), then the trainee's own (A4, A5); a refusal by the
@@ -344,10 +395,14 @@ export function createTutor({ systemPrompt, callModel, pageSet, ledger, rotation
     let result;
     try {
       result = await callModel({ system: systemPrompt, user, maxTokens: maxOutputTokens });
-    } catch {
-      await ledger.settle({ ...who, microsDelta: -estimate }).catch(() => {});
-      await rotation.settle({ block: who.block, microsDelta: -estimate }).catch(() => {});
-      log({ ...base, outcome: 'provider_error' });
+    } catch (error) {
+      // Known not sent: give the estimate back. Anything else may have been billed: keep it.
+      const notSent = error instanceof ModelNotSentError || error?.notSent === true;
+      if (notSent) {
+        await ledger.settle({ ...who, microsDelta: -estimate }).catch(() => {});
+        await rotation.settle({ block: who.block, microsDelta: -estimate }).catch(() => {});
+      }
+      log({ ...base, outcome: 'provider_error', refunded: notSent });
       return fail(502, 'tutor_unavailable', TUTOR_UNAVAILABLE_NOTICE);
     }
     const usage = result?.usage ?? { inputTokens: 0, outputTokens: 0 };
@@ -390,7 +445,7 @@ export function createTutor({ systemPrompt, callModel, pageSet, ledger, rotation
         reply: parsed.text,
         citations: parsed.citations,
         crisis,
-        session: nextSession(meta, parsed.text),
+        session: nextSession(meta, parsed.text, hits),
         ...(booked?.warning ? { warning: 'trainee_block_warning' } : {}),
       },
     };
