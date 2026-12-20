@@ -9,6 +9,7 @@ import { createFakeBlobStore } from './helpers/fake-blob-store.mjs';
 import { BLOCK_NOTICE } from '../netlify/functions/_shared/practice/guard.mjs';
 import { createTraineeDirectory, issueCode } from '../netlify/functions/_shared/practice/trainee-codes.mjs';
 import { DEFAULT_CAPS, createTraineeLedger } from '../netlify/functions/_shared/practice/trainee-ledger.mjs';
+import { DEFAULT_ROTATION_CAP_MICROS, createRotationLedger } from '../netlify/functions/_shared/practice/rotation-ledger.mjs';
 import { TUTOR_PROMPT_SHA256, TUTOR_PROMPT_TEMPLATE, renderTutorPrompt } from '../netlify/functions/_shared/practice/tutor-prompt.mjs';
 import {
   META_KEYS, REPLY_REJECTED_NOTICE, buildTurn, createRetriever, createTutor, escapeXml, nextSession,
@@ -211,15 +212,17 @@ test('input: unknown level becomes unknown, week stays 1 to 6, and an oversized 
 const PRICE = { inputMicrosPerMTok: 3_000_000, outputMicrosPerMTok: 15_000_000 };
 const WHO = { pseudonym: 'B27-01', block: 'B27', role: 'trainee' };
 
-function harness(reply = () => `Narrow index [p:lithium_page#levels]. What would ibuprofen do to the next level?\n${metaLine({ cited: ['lithium_page#levels'] })}`) {
+function harness(reply = () => `Narrow index [p:lithium_page#levels]. What would ibuprofen do to the next level?\n${metaLine({ cited: ['lithium_page#levels'] })}`, { rotationCap = DEFAULT_ROTATION_CAP_MICROS } = {}) {
   const { store } = createFakeBlobStore();
   const ledger = createTraineeLedger({ store, clock: () => new Date('2026-12-19T15:00:00Z') });
+  const rotation = createRotationLedger({ store, capMicros: rotationCap });
   const calls = [];
   const logs = [];
   const tutor = createTutor({
     systemPrompt: TUTOR_SYSTEM_PROMPT,
     pageSet: PAGES,
     ledger,
+    rotation,
     price: PRICE,
     logger: (e) => logs.push(e),
     callModel: async (req) => {
@@ -229,7 +232,7 @@ function harness(reply = () => `Narrow index [p:lithium_page#levels]. What would
       return { text, usage: { inputTokens: 2_000, outputTokens: 100 } };
     },
   });
-  return { tutor, ledger, calls, logs };
+  return { tutor, ledger, rotation, calls, logs };
 }
 
 test('a content question: signed prompt as system, signed chunks in the turn, cited reply out, real cost booked', async () => {
@@ -322,11 +325,47 @@ test('A4: the 61st tutor turn of the day is refused with 429 before any model ca
   assert.equal(calls.length, DEFAULT_CAPS.daily.tutorTurns);
 });
 
-test('a provider failure returns 502 and gives back the booked estimate', async () => {
-  const { tutor, ledger } = harness(() => new Error('boom'));
+test('a provider failure returns 502 and gives back the booked estimate on both ledgers', async () => {
+  const { tutor, ledger, rotation } = harness(() => new Error('boom'));
   const out = await tutor.turn({ identity: WHO, body: { message: 'Why do we check lithium levels?' } });
   assert.equal(out.status, 502);
   assert.equal((await ledger.usage(WHO)).blockMicros, 0);
+  assert.equal((await rotation.usage({ block: WHO.block })).micros, 0);
+});
+
+test('A6: the shared rotation cap stops every trainee in the block, before any model call', async () => {
+  const { tutor, ledger, rotation, calls } = harness(undefined, { rotationCap: 50_000 });
+  const first = await tutor.turn({ identity: WHO, body: { message: 'Why do we check lithium levels?' } });
+  assert.equal(first.status, 200);
+  const other = { ...WHO, pseudonym: 'B27-02' };
+  let out;
+  for (let i = 0; i < 20 && (!out || out.status === 200); i += 1) {
+    out = await tutor.turn({ identity: other, body: { message: `lithium question ${i}` } });
+  }
+  assert.equal(out.status, 429);
+  assert.equal(out.body.error.code, 'rotation_cap');
+  const turnsBefore = calls.length;
+  assert.equal((await tutor.turn({ identity: WHO, body: { message: 'one more lithium question' } })).status, 429);
+  assert.equal(calls.length, turnsBefore, 'no model call once the rotation is spent');
+  assert.ok((await rotation.usage({ block: 'B27' })).micros <= 50_000);
+  assert.equal((await ledger.usage(other)).daily.tutorTurns, calls.length - 1, 'a refused turn books nothing on the trainee');
+});
+
+test('a trainee cap refusal gives the rotation its booking back', async () => {
+  const { tutor, rotation } = harness();
+  for (let i = 0; i < DEFAULT_CAPS.daily.tutorTurns; i += 1) await tutor.turn({ identity: WHO, body: { message: `lithium ${i}` } });
+  const before = (await rotation.usage({ block: WHO.block })).micros;
+  assert.equal((await tutor.turn({ identity: WHO, body: { message: 'lithium again' } })).status, 429);
+  assert.equal((await rotation.usage({ block: WHO.block })).micros, before);
+});
+
+test('S3: a crisis turn keeps the crisis block even when the reply is rejected or the provider fails', async () => {
+  const rejected = await harness(() => 'Are you safe right now? (no meta line)').tutor.turn({ identity: WHO, body: { message: 'I want to die' } });
+  assert.equal(rejected.body.rejected, true);
+  assert.equal(rejected.body.crisis, true);
+  const failed = await harness(() => new Error('boom')).tutor.turn({ identity: WHO, body: { message: 'I want to die' } });
+  assert.equal(failed.status, 502);
+  assert.equal(failed.body.crisis, true);
 });
 
 test('L1: log rows carry counts, ids and flags, never the learner\'s or the model\'s words', async () => {

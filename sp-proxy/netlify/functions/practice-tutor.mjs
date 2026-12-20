@@ -17,6 +17,7 @@ import { getStore } from '@netlify/blobs';
 
 import { readEnv } from './_shared/sp-http.mjs';
 import { createTraineeDirectory } from './_shared/practice/trainee-codes.mjs';
+import { createRotationLedger } from './_shared/practice/rotation-ledger.mjs';
 import { createTraineeLedger } from './_shared/practice/trainee-ledger.mjs';
 import { TutorInputError, createTutor } from './_shared/practice/tutor.mjs';
 import { renderTutorPrompt } from './_shared/practice/tutor-prompt.mjs';
@@ -107,6 +108,7 @@ export function createTutorHandler({ readEnv: read, getStore: openStore, callMod
         callModel: callModel ?? anthropicModelCall({ provider, model: cfg.model }),
         pageSet: pages,
         ledger: createTraineeLedger({ store, clock }),
+        rotation: createRotationLedger({ store }),
         price: cfg.price,
         logger,
       });

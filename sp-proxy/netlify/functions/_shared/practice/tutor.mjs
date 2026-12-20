@@ -17,13 +17,17 @@
 //   4. The reply's meta line must parse and match the schema, and every citation, inline or in
 //      the meta line, must name a chunk sent this turn. Otherwise the reply is dropped, never
 //      shown (the prompt's "server drops any reply citing an id it didn't send").
-//   5. Every turn books the trainee ledger before the call and settles the real cost after
-//      (A4, A5). Logs carry counts, ids and flags only, never learner or model words (L1).
+//   5. Every turn books the shared rotation ledger and the trainee ledger before the call and
+//      settles the real cost on both after (A4, A5, A6). Logs carry counts, ids and flags only,
+//      never learner or model words (L1).
+//   6. A turn the server screened as distress or an emergency keeps crisis: true on every answer,
+//      a refusal or an error included, so a model failure never hides the crisis block.
 //
 // Imports: this folder only (R1). The model call is injected, so this file never sees a key.
 
 import { BLOCK_NOTICE, screenText } from './guard.mjs';
 import { screenLearnerTurn } from './safety.mjs';
+import { RotationCapError } from './rotation-ledger.mjs';
 import { TraineeCapError } from './trainee-ledger.mjs';
 
 export const LEVELS = Object.freeze(['MS3', 'resident', 'unknown']);
@@ -263,11 +267,13 @@ export function normalizeTurnInput(body) {
 
 // systemPrompt: renderTutorPrompt(crisisResources) from tutor-prompt.mjs, the signed text.
 // callModel({ system, user, maxTokens }) -> { text, usage: { inputTokens, outputTokens } }
-// ledger: createTraineeLedger(...); price: { inputMicrosPerMTok, outputMicrosPerMTok }
-export function createTutor({ systemPrompt, callModel, pageSet, ledger, price, maxOutputTokens = DEFAULT_MAX_OUTPUT_TOKENS, logger = () => {} }) {
+// ledger: createTraineeLedger(...); rotation: createRotationLedger(...);
+// price: { inputMicrosPerMTok, outputMicrosPerMTok }
+export function createTutor({ systemPrompt, callModel, pageSet, ledger, rotation, price, maxOutputTokens = DEFAULT_MAX_OUTPUT_TOKENS, logger = () => {} }) {
   if (typeof systemPrompt !== 'string' || !systemPrompt) throw new Error('systemPrompt is required');
   if (typeof callModel !== 'function') throw new Error('callModel is required');
   if (!ledger) throw new Error('ledger is required');
+  if (!rotation) throw new Error('rotation is required');
   if (!price || !Number.isSafeInteger(price.inputMicrosPerMTok) || !Number.isSafeInteger(price.outputMicrosPerMTok)
     || price.inputMicrosPerMTok <= 0 || price.outputMicrosPerMTok <= 0) {
     throw new Error('price must give positive integer micro-dollars per million tokens');
@@ -303,13 +309,28 @@ export function createTutor({ systemPrompt, callModel, pageSet, ledger, price, m
     const user = buildTurn({ ...input, query: crisisScreen ? '' : input.message, hits });
     const estimate = costMicros({ inputTokens: estimateInputTokens(systemPrompt, user), outputTokens: maxOutputTokens }, price);
 
+    const keep = { hintLevel: input.hintLevel, lastQuestion: input.lastQuestion };
+    const fail = (status, code, message) => ({ status, body: { error: { code, message }, crisis: crisisScreen, session: keep } });
+
+    // The shared rotation budget first (A6), then the trainee's own (A4, A5); a refusal by the
+    // second gives the first its booking back.
+    try {
+      await rotation.charge({ block: who.block, micros: estimate });
+    } catch (error) {
+      if (error instanceof RotationCapError) {
+        log({ ...base, outcome: 'cap', code: error.code });
+        return fail(429, error.code, error.message);
+      }
+      throw error;
+    }
     let booked;
     try {
       booked = await ledger.charge({ ...who, kind: 'tutorTurn', micros: estimate });
     } catch (error) {
+      await rotation.settle({ block: who.block, microsDelta: -estimate }).catch(() => {});
       if (error instanceof TraineeCapError) {
         log({ ...base, outcome: 'cap', code: error.code });
-        return { status: 429, body: { error: { code: error.code, message: error.message } } };
+        return fail(429, error.code, error.message);
       }
       throw error;
     }
@@ -319,12 +340,14 @@ export function createTutor({ systemPrompt, callModel, pageSet, ledger, price, m
       result = await callModel({ system: systemPrompt, user, maxTokens: maxOutputTokens });
     } catch {
       await ledger.settle({ ...who, microsDelta: -estimate }).catch(() => {});
+      await rotation.settle({ block: who.block, microsDelta: -estimate }).catch(() => {});
       log({ ...base, outcome: 'provider_error' });
-      return { status: 502, body: { error: { code: 'tutor_unavailable', message: TUTOR_UNAVAILABLE_NOTICE } } };
+      return fail(502, 'tutor_unavailable', TUTOR_UNAVAILABLE_NOTICE);
     }
     const usage = result?.usage ?? { inputTokens: 0, outputTokens: 0 };
     const actual = costMicros(usage, price);
     await ledger.settle({ ...who, microsDelta: actual - estimate }).catch(() => {});
+    await rotation.settle({ block: who.block, microsDelta: actual - estimate }).catch(() => {});
 
     const parsed = parseReply(result?.text, hits);
     const row = {
@@ -336,7 +359,7 @@ export function createTutor({ systemPrompt, callModel, pageSet, ledger, price, m
     };
     if (!parsed.ok) {
       log({ ...row, outcome: 'rejected', reason: parsed.error });
-      return { status: 200, body: { rejected: true, notice: REPLY_REJECTED_NOTICE, session: { hintLevel: input.hintLevel, lastQuestion: input.lastQuestion } } };
+      return { status: 200, body: { rejected: true, notice: REPLY_REJECTED_NOTICE, crisis: crisisScreen, session: keep } };
     }
     const { meta } = parsed;
     const crisis = crisisScreen || meta.safety_flag === 'learner_distress';
