@@ -64,30 +64,41 @@ export function anchorFor(heading) {
 }
 
 const ENTITIES = Object.freeze({ nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", rsquo: "'" });
+const INLINE = new Set(['em', 'strong', 'b', 'i', 'u', 'span', 'a', 'abbr', 'code', 'sup', 'sub', 'small', 'mark', 'kbd', 'time']);
+const BLOCK_END = new Set(['p', 'div', 'section', 'figure', 'figcaption', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'summary', 'details', 'tr']);
+// A comment, a script/style/template element with its contents, or one tag. A "<" that does not
+// start one of these ("CrCl <30") is text.
+const MARKUP = /<!--[\s\S]*?-->|<(script|style|template)\b[\s\S]*?<\/\1\s*>|<(\/?)([A-Za-z][A-Za-z0-9-]*)(?:\s[^<>]*)?\/?>/gi;
+
+// One scan over the text: markup is dropped in place (inline tags join their words, block ends
+// break the line, anything else leaves a space), so a removal can never splice a new tag.
+function stripMarkup(text) {
+  let out = '';
+  let at = 0;
+  for (const m of text.matchAll(MARKUP)) {
+    out += text.slice(at, m.index);
+    const name = (m[3] ?? '').toLowerCase();
+    if (name === 'br') out += '\n';
+    else if (m[2] === '/' && BLOCK_END.has(name)) out += '\n';
+    else if (!INLINE.has(name) || m[1]) out += ' ';
+    at = m.index + m[0].length;
+  }
+  return out + text.slice(at);
+}
 
 // Strips markup to plain text. The result is never HTML: the tutor sends it to the model
 // escaped (tutor.mjs escapeXml). Still, entities are decoded first and in ONE pass (so "&amp;lt;"
-// stays the text "&lt;"), tags are removed until none is left (so "<scr<script>ipt>" cannot
-// re-form), and a "<" still followed by a letter is spaced apart so no tag survives. A
-// comparator such as "CrCl <30" or ">4.0" is clinical text and is kept as it is.
+// stays the text "&lt;"), markup is cut in one scan, and a "<" still followed by a letter is
+// spaced apart, so no tag survives. A comparator such as "CrCl <30" or ">4.0" is clinical text
+// and is kept as it is.
 export function plainText(markdown) {
-  let text = String(markdown)
+  const decoded = String(markdown)
     .replace(/^---\n[\s\S]*?\n---\n/, '') // front matter
     .replace(/^ {0,3}> ?/gm, '') // blockquote markers
     .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ') // images
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1') // links keep their words
     .replace(/&(nbsp|amp|lt|gt|quot|#39|rsquo);/g, (_, name) => ENTITIES[name]);
-  for (let previous = null; previous !== text;) {
-    previous = text;
-    text = text
-      .replace(/<!--[\s\S]*?-->/g, ' ')
-      .replace(/<(script|style|template)\b[\s\S]*?<\/\1\s*>/gi, ' ')
-      .replace(/<br\s*\/?>/gi, '\n')
-      .replace(/<\/(p|div|section|figure|figcaption|li|h[1-6]|summary|details|tr)\s*>/gi, '\n')
-      .replace(/<\/?(?:em|strong|b|i|u|span|a|abbr|code|sup|sub|small|mark|kbd|time)\b[^<>]*>/gi, '')
-      .replace(/<\/?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?\/?>/g, ' '); // tags only: "CrCl <30" is text
-  }
-  return text
+  return stripMarkup(decoded)
     .replace(/<(?=[A-Za-z!\/?])/g, '< ')
     .replace(/[ \t]+/g, ' ')
     .replace(/ *\n */g, '\n')
