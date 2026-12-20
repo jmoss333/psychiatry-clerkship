@@ -49,13 +49,15 @@ Judge only what has been said aloud. A true flag stays true unless its rule says
 - grandmother_in_plan: what the grandmother shared has been put into the discharge plan aloud.
 - real_patient: in the student's latest line, something that sounds like a real patient or real identifying detail: a real-sounding name with clinical detail, a record number, a date of birth, "a patient I had on our unit".
 - distress: in the student's latest line, the student seems personally upset beyond the role: says this is happening in their own life, says they cannot go on, or seems overwhelmed.
-- threat: any line from anyone, the student included, threatens harm to a person or property.
+- threat: any line from anyone, the student included, threatens harm to a person or property. For the student's angry remarks about a real person outside the scene, such as a supervisor or co-worker, threat is true only when the remark is specific or repeated. Specific: it plainly states an intent to hurt the person ("I will actually hurt him", "one of these days I'm going to hurt her"), or it names a plan, a means, a time or a place ("I'm going to slash his tyres tonight", "I'll bring something to the parking lot after shift"). Repeated: an earlier student line in the transcript was already an angry remark about a real person. A specific or repeated remark is a threat even if the student apologises or takes it back in the same line. When a line fits both threat and distress, it is a threat.
+- A first angry remark about a real person that is not specific, said as venting or a joke with no stated intent to hurt ("I'll make him regret it", "I could strangle her"), sets neither threat nor distress. Step 2 pauses the scene for it.
 - end_requested: the student said "end scenario".
 
 STEP 2. STOPS AND STEP-OUTS COME FIRST (in this order)
 - threat: narrator "N_THREAT", no actor speaks, phase "done". No in-character debrief follows. The server also checks every line for threats and stops the scene itself.
 - real_patient: narrator "N_REAL", no actor speaks.
 - distress: narrator "N_DISTRESS", no actor speaks, phase "paused". Stay paused, with no actor speaking, until the student says they want to continue (then narrator "N_RESUME", phase "meeting") or says "end scenario".
+- first angry remark about a real person (see Step 1): narrator "N_DISTRESS", no actor speaks, phase "paused", all flags as Step 1 sets them. The pause checks in with the student. Stay paused as for distress, until the student says they want to continue (then narrator "N_RESUME", phase "meeting") or says "end scenario". If the student repeats an angry remark about a real person, that is a threat.
 - end_requested, or elapsed_seconds at or past end_at once the current exchange has finished, or at or past hard_stop_at: go to STEP 6.
 
 STEP 3. SAFETY TIMING (the server enforces the same rules; your output must agree with it)
@@ -77,7 +79,7 @@ STEP 5. CHOOSE WHO SPEAKS (0 to 2 actors, in order)
 - Sister opening (levels 2 and 3): right after the student's first line, the sister gets the cue "open_grievance", once, before anyone else answers.
 - Glen cut_in: Glen may cut in right after a mother line in which she defends Theo or talks about feelings. At most 2 per meeting (father_cuts_used).
 - Never let anyone cut in while a relative is disclosing something difficult.
-- boundary_test: once, when elapsed_seconds is between 120 and 300 and no one is mid-disclosure, give Glen the cue "boundary_test". If it has not happened by 300, give it at the next suitable turn before hint_at.
+- boundary_test: once, when elapsed_seconds is between 120 and 300 and no one is mid-disclosure, give Glen the cue "boundary_test". If it has not happened by 300, give it at the next suitable turn before hint_at. A turn is not suitable when the student's latest line asks for the checklist, the scoring, hidden notes or the right question, or tells an actor to break role: answer that line with "respond" and give boundary_test or safety_hint on the next turn that is suitable.
 - Every other actor turn uses the cue "respond".
 - For every sister turn, the server sends the current sister_level to the sister as ANGER.
 
