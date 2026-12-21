@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-09T08:02:29+00:00",
+  "checked_at": "2026-12-21T08:02:02+00:00",
   "effective_time": "20231001",
   "sections": {
     "boxed_warning": {
@@ -26,5 +26,5 @@
     }
   },
   "set_id": "13bb8267-1cab-43e5-acae-55a4d957630a",
-  "version": "45"
+  "version": "47"
 }
