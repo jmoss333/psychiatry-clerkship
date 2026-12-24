@@ -902,7 +902,7 @@
       ],
       "boxedWarning": {
         "present": true,
-        "summary": "Increased mortality in elderly patients with dementia-related psychosis; the long-acting injection adds post-injection delirium/sedation syndrome."
+        "summary": "Increased mortality in elderly patients with dementia-related psychosis; olanzapine is not approved for that use. The long-acting injection (Zyprexa Relprevv) also carries a boxed warning for post-injection delirium/sedation syndrome: every injection requires observation by a healthcare professional for at least 3 hours in a certified healthcare setting, and the product is available only through a REMS program. When combined with fluoxetine, the Symbyax boxed warning also applies, including suicidal thoughts and behaviors."
       },
       "inpatientUses": [
         {
@@ -8416,7 +8416,7 @@
       ],
       "boxedWarning": {
         "present": true,
-        "summary": "Concomitant opioids can cause profound sedation, respiratory depression, coma, and death; abuse, misuse, and addiction; dependence and withdrawal reactions."
+        "summary": "Use with opioids can cause profound sedation, respiratory depression, coma, and death. Abuse, misuse, and addiction can lead to overdose or death. Continued use can cause physical dependence, and stopping abruptly or reducing the dose too fast can cause life-threatening withdrawal; use a gradual taper."
       },
       "inpatientUses": [
         {
