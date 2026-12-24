@@ -70,3 +70,24 @@ Every rule below is tagged with what enforces it: `[gate: …]` names the check 
   pinned page drops it or points at a copy hosted here. `bin/check_instrument_links.py` re-checks
   the far end by hand; it is not a gate.
   Audit and current disposition: `docs/superpowers/plans/2026-08-20-instrument-reproduction-audit.md`.
+
+### The private Practice Studio stays out of this repository — [gate: bin/check_studio_boundary.py]
+- **Nothing from the owner's private Practice Studio enters this repository except teaching
+  text, ported one case at a time from a list he approved.** The repository is public from the
+  first draft pull request (`decisions.json`, `public-repo-no-per-person-records`); the studio's
+  recordings include a cloned faculty voice, its portraits are unpublished, and its address and
+  hosting project identifier are private. `bin/check_studio_boundary.py` refuses five things,
+  by path and by content: a host under the studio's hosting domain, that platform's project
+  identifier, any of the studio's recordings and images **by identity** (SHA-256 prefix and
+  byte length, read from the bytes or from a Git-LFS pointer), a path or reference ending in
+  one of the studio's media file names (salted hashes; the proxy for a re-encoded copy), and an
+  ElevenLabs voice identifier in a voice context. It runs on staged content in the pre-commit
+  gate (`--staged`), on the tracked tree and on every commit since the base in `bin/verify.sh`
+  and `ci.yml` (`--range`: a secret added in one commit and removed in the next is in public
+  history and in neither tree). The script names nothing it protects, and a finding never
+  echoes the matched text, because CI logs are public too. Known-miss fixtures KM-1 to KM-7
+  are in `--self-test`.
+  **What it does not see:** pull-request titles, bodies, comments and commit messages (write
+  none of the above there either); studio wording, which is content review's question; a
+  recording re-encoded or re-recorded after 2026-12-12, whose identity is new — refresh the two
+  lists in the script after any re-recording. Backlog I-05 of the 2026-12-12 studio review.

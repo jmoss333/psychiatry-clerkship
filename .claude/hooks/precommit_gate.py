@@ -10,6 +10,8 @@ Checks STAGED content only, so it is exact about what would enter history:
   block  - a crisis contact hard-coded on a learner surface (crisis_resources.json only)
   block  - a dose literal in a staged rp-*/-trainer tool or *.pack.json
   block  - a localStorage key outside cw_*/rp_* on a learner surface
+  block  - anything from the owner's private Practice Studio: its address, project identifier,
+           recordings and images, or an ElevenLabs voice identifier (bin/check_studio_boundary.py)
   warn   - the PHI heuristic on a learner surface (judgment call; commit proceeds)
 
 Exit 1 blocks the commit. Bypass with `git commit --no-verify` and say so in the PR.
@@ -18,6 +20,7 @@ The full gate (validators, node suite, both builds) stays in bin/verify.sh at pr
 
 from __future__ import annotations
 
+import importlib.util
 import subprocess
 import sys
 from pathlib import Path
@@ -35,6 +38,22 @@ def git(args: list[str], root: Path, binary: bool = False):
 
 def staged_blob(rel: str, root: Path) -> bytes | None:
     return git(["show", ":" + rel], root, binary=True)
+
+
+def studio_boundary_findings(root: Path) -> list[str]:
+    """Staged-content findings from bin/check_studio_boundary.py, the same module verify.sh and
+    CI run. Loaded from THIS checkout's bin/ (the gate travels with the branch), scanning the
+    repository being committed to. A guard that cannot be loaded or cannot read the index
+    blocks: a boundary check that silently skips is the failure it exists to prevent."""
+    script = Path(__file__).resolve().parents[2] / "bin" / "check_studio_boundary.py"
+    try:
+        spec = importlib.util.spec_from_file_location("check_studio_boundary", script)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _, found = module.scan_staged(root)
+    except Exception as exc:  # noqa: BLE001 - any failure here must block, not pass
+        return ["[studio-boundary] could not run %s (%s)" % (script.name, type(exc).__name__)]
+    return found
 
 
 def main() -> int:
@@ -80,6 +99,8 @@ def main() -> int:
             elif rule == "phi-heuristic":
                 warns.append(line)
             # instrument-reproduction is an agent-time "ask"; at commit time a human is present.
+
+    blocks += studio_boundary_findings(root)
 
     for line in warns:
         print("pre-commit WARN  " + line)

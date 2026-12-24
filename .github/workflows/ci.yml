@@ -104,6 +104,14 @@ jobs:
           python3 bin/check_citation_attribution.py
           python3 bin/audit_citation_allowlist.py --self-test
 
+      - name: Guard — private studio boundary
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          python3 bin/check_studio_boundary.py --self-test
+          python3 bin/check_studio_boundary.py
+          if [ -n "$BASE_REF" ]; then python3 bin/check_studio_boundary.py --range "origin/$BASE_REF"; fi
+
       - name: Unit — media guard
         run: python3 13_Faculty_Resources/_automation/site_build/test_media_guard.py
 
