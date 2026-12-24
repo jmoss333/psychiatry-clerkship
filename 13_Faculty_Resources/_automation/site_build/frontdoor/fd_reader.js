@@ -55,16 +55,17 @@
    Copy rule: every string here ships to BOTH sites unrebranded -- audience-neutral, no
    MS3/clerkship/student/shelf/resident/UNE/MMC/Sanford. */
 
-var FD_READER_TAB_LABELS={ today:'Today', path:'Path', library:'Library', care:'Patient care resources' };
+var FD_READER_TAB_LABELS={ today:'This week', path:'Path', library:'Library', care:'Patient care resources' };
 
 /* backLabel names whichever tab the reader was opened FROM (state.fromTab), not the item's own
    week -- a page can be reached from Today, Path, or Library, and "back" always means "return to
    that tab", which fd_shell.js's data-fd-back handler reads from state.fromTab directly (this
-   file never needs to know the URL/routing mechanics, only the label). Defaults to 'Today',
+   file never needs to know the URL/routing mechanics, only the label). Defaults to 'This week'
+   (the 'today' tab's label since D53 option B, 2026-12-14),
    matching fd_shell.js's fdTabs() fallback for an unrecognised tab id. */
 function fdReaderBackLabel(fromTab, roleId, appMode){
   if(fromTab==='today'&&(roleId==='app'||appMode===true)) return 'On shift';
-  return FD_READER_TAB_LABELS[fromTab]||'Today';
+  return FD_READER_TAB_LABELS[fromTab]||'This week';
 }
 
 /* Pins the prev/next arithmetic the design brief calls out by name: the same lookup drives both
@@ -448,6 +449,29 @@ function fdReaderMedia(media, ref, quiet){
   out+='</section>';
   return out;
 }
+/* "Listen" (narration_index.py over 12_Media/narration/narration_manifest.json): an AI narration
+   of this page in Dr. Moss's cloned voice, for trainees on the move. The entry exists only when
+   the Clinical Review Queue approved the script and the page is still attested at the hash the
+   script was written from, so this renderer has no review logic of its own: no entry, no player.
+   The label says plainly that the voice is AI-generated (the recording also says so first), and
+   that the written page is the reference -- the audio is a listen version, not a substitute.
+   preload="none": nothing downloads until the learner presses play, so the reader costs a
+   phone on mobile data nothing. Nothing is stored or counted. */
+function fdReaderListen(narration, ref){
+  var pages=narration&&narration.pages;
+  var entry=pages&&Object.prototype.hasOwnProperty.call(pages, ref)?pages[ref]:null;
+  if(!entry||typeof entry.src!=='string'||!entry.src) return '';
+  var voice=(narration.voice&&String(narration.voice))?'Dr. Moss\'s voice':'';
+  var mins=(typeof entry.minutes==='number'&&entry.minutes>0)?(entry.minutes+' min'):'';
+  var meta=['AI narration'+(voice?' in '+voice:''), mins].filter(function(x){return !!x;}).join(' · ');
+  return '<section class="fd-listen" aria-label="Listen to this page">'+
+    '<p class="fd-listen__head"><span class="fd-listen__title">Listen</span>'+
+      '<span class="fd-listen__meta">'+fdEsc(meta)+'</span></p>'+
+    '<audio class="fd-listen__audio" controls preload="none" src="'+fdEsc(entry.src)+'">'+
+      '<a href="'+fdEsc(entry.src)+'">Download the narration</a></audio>'+
+    '<p class="fd-listen__note">A shorter listen version of this page. The written page is the reference.</p>'+
+  '</section>';
+}
 function fdReaderIsSafetyPage(idx, ref){
   var kit=(idx&&idx.kit)||[];
   for(var i=0;i<kit.length;i++){ if(kit[i]&&kit[i].item&&kit[i].item.ref===ref) return true; }
@@ -496,7 +520,7 @@ function fdNotFound(ref){
     '<div class="fd-article__source"><span>Requested:</span>'+
     '<span class="fd-src">'+fdEsc(ref||'')+'</span></div>'+
     '<div class="fd-article__actions">'+
-    '<button type="button" class="fd-btn fd-btn--primary" data-fd-tab="today">Back to Today</button>'+
+    '<button type="button" class="fd-btn fd-btn--primary" data-fd-tab="today">Back to This week</button>'+
     '<button type="button" class="fd-btn fd-btn--ghost" data-fd-tab="library">Browse the Library</button>'+
     '</div>'+
     '</div></div></article>';
@@ -576,10 +600,18 @@ function fdReader(index, state, bodyHtml){
     (split.notice&&!split.receipt?split.notice:'')+head+
     '<h1 class="fd-article__h1">'+fdEsc(station ? station.title : item.title)+'</h1>';
   if(!station)article+='<p class="fd-article__lead">'+fdEsc(item.summary)+'</p>';
+  /* The Listen player sits under the lead, except on a page that carries the build-injected crisis
+     block or is in the safety kit: there it follows the body, so nothing ever sits between the
+     learner and the crisis contacts (the same placement rule as "Beyond this page"). */
+  var listenHtml=(!station&&!isTool)?fdReaderListen((st.thread||{}).narration, item.ref):'';
+  var listenAfter=!!listenHtml&&(fdReaderIsSafetyPage(idx, item.ref)||
+    (typeof split.body==='string'&&split.body.indexOf('crisis-block')!==-1));
+  if(listenHtml&&!listenAfter) article+=listenHtml;
   /* bodyHtml: verbatim, unescaped -- see header comment. Omitted entirely (no empty wrapper) when
      the caller has none, e.g. a render taken before Plan 3 wires marked() in. */
   if(split.body) article+='<div class="fd-article__body"'+
     (isTool?' id="fd-tool-region"':'')+'>'+split.body+'</div>';
+  if(listenAfter) article+=listenHtml;
   // Station views have their own navigation and debrief. The full reading's study
   // aids name the clinical reasoning the interviewer is supposed to discover.
   if(!station){

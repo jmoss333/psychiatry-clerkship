@@ -36,7 +36,6 @@ import {
 import { createRealtimeProvider } from './_shared/sp-realtime-provider.mjs';
 import {
   createReceiptCodec,
-  credentialHash,
   receiptBinding,
 } from './_shared/sp-realtime-receipt.mjs';
 import {
@@ -1111,12 +1110,16 @@ export function createProductionRealtimeHandler(read = readEnv) {
     production: runtime.production,
   });
   const configValue = Object.freeze({
-    enabled: runtime.enabled,
+    // The hosted adapter gives the browser a direct provider command channel.
+    // Keep session admission closed until the server controls provider commands
+    // and verifies current privacy and case/voice approval. An env flag alone
+    // cannot establish either condition, including for the supervised pilot.
+    enabled: false,
     model: runtime.model,
     transcriptionModel: runtime.transcriptionModel,
     deadlineMinutes: runtime.deadlineMinutes,
     rotationId: runtime.rotationId,
-    credentialHash: runtime.enabled && hasReceiptSecret ? credentialHash(voiceKey, receiptSecret) : null,
+    credentialHash: null,
     pilotEndsAt,
     now,
   });

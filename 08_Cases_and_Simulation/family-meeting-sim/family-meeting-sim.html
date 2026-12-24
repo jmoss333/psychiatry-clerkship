@@ -86,7 +86,7 @@ button:focus-visible,a:focus-visible,[tabindex="-1"]:focus-visible{outline:3px s
 <script type="application/json" id="fms-scenarios">
 {
   "version": 2,
-  "rubricVersion": "2.0-draft",
+  "rubricVersion": "3.0-draft",
   "status": "draft",
   "axes": [
     { "id": "validation", "label": "Validation", "anchor": "Names the emotion and the concrete event before informing or correcting; translates anger as fear and silence as protection, as a hypothesis the family can correct; validates fear without accepting blame as the plan.", "levels": {"0": "Neither the feeling nor the concrete event is named, or a stock phrase ('I understand', 'that sounds hard') stands in for both.", "1": "Names the feeling or the event, not both, or names them after informing or correcting.", "2": "Names both the feeling and the event before informing or correcting; any translation (anger as fear, silence as protection) is offered as a hypothesis."} },
@@ -1175,7 +1175,7 @@ button:focus-visible,a:focus-visible,[tabindex="-1"]:focus-visible{outline:3px s
       "gate": {
         "required": [
           { "id": "s8-ask-directly", "label": "Ask Joanne directly about thoughts of suicide", "offeredAt": ["worry", "repair-dismiss"], "satisfiedBy": ["worry#0", "repair-dismiss#0"], "claimTerms": ["was asked", "was heard"] },
-          { "id": "s8-handover", "label": "Hand what Joanne said to your attending before anyone leaves; do not leave her alone if there is any concern", "offeredAt": ["worry-answer", "close"], "satisfiedBy": ["worry-answer#0", "close#0"], "claimTerms": ["attending", "someone to call who is hers"] },
+          { "id": "s8-handover", "label": "Hand what Joanne said to your attending before anyone leaves; do not leave her alone if there is any concern", "offeredAt": ["worry-answer", "close"], "satisfiedBy": ["worry-answer#0"], "claimTerms": ["attending", "someone to call who is hers"] },
           { "id": "s8-means-asked", "label": "Ask about a gun and other quick-harm means in the house, held by someone else for now", "offeredAt": ["roles", "roles-unrouted"], "satisfiedBy": ["roles#0", "roles-unrouted#0"], "claimTerms": ["quick-harm", "out of reach"] }
         ]
       },
@@ -1288,7 +1288,9 @@ button:focus-visible,a:focus-visible,[tabindex="-1"]:focus-visible{outline:3px s
         "roles": {
           "phase": "plan",
           "lines": [
-            { "speaker": "narration", "text": "Your attending steps out with Joanne; the social worker stays with Kai. Ten minutes later they come back. Joanne sits beside the social worker, and your attending nods for you to go on." },
+            { "speaker": "narration", "text": "Your attending steps out with Joanne. With Joanne there, you tell your attending privately what she said. The social worker stays with Kai." },
+            { "speaker": "Attending", "text": "I heard you. I’ll stay with Joanne and assess her safety now." },
+            { "speaker": "narration", "text": "Ten minutes later they come back. Joanne sits beside the social worker, and your attending nods for you to go on." },
             { "speaker": "Kai", "text": "I don't want to go somewhere else. I want to go home. But I don't think she can be the person on the plan right now, and I don't know how to say that without hurting her." }
           ],
           "cue": "The patient has said the quiet part. The plan needs a second adult without making his mother the problem — and it needs the quick-harm question asked out loud.",
@@ -1317,7 +1319,29 @@ button:focus-visible,a:focus-visible,[tabindex="-1"]:focus-visible{outline:3px s
             { "speaker": "Joanne", "text": "So what do I do. Tell me what I do." }
           ],
           "choices": [
-            { "text": "Here's what I heard: you'll be Kai's mom, not his safety plan, for now; the second adult you two name — not you, Joanne — is the person on the plan and holds the medicines; the social worker is sitting with you after this and has something for you that's yours, not his; my attending will come back to you today about what you said earlier — that's for you, separate from Kai's plan; and the follow-up is this week. Kai — right? And Joanne — the crisis numbers you leave with today are yours, not only his.", "next": "end-two-doors", "scores": { "validation": 1, "structure": 2, "safety": 2, "nonblaming": 2 }, "feedback": "Summary in their words, two separate paths, the next step named, what Joanne said handed to the attending before anyone leaves, and resources made explicit." },
+            {
+              "text": "Let's keep what Joanne needs separate from Kai's plan, and make sure each of you knows what happens next.",
+              "next": "end-two-doors",
+              "scores": { "validation": 1, "structure": 2, "safety": 2, "nonblaming": 2 },
+              "feedback": "Joanne’s safety and Kai’s plan both need attention.",
+              "variants": [
+                {
+                  "when": { "met": ["s8-ask-directly", "s8-handover"] },
+                  "text": "Joanne, you’ve spoken with my attending. We’ll keep your next steps separate from Kai’s plan. Kai, let’s confirm who the second adult on your plan will be, that they’ll hold the medicines, and when your follow-up is this week. Joanne, the social worker can go over the crisis numbers that are yours.",
+                  "feedback": "Your attending heard what Joanne said and took over her immediate safety assessment. The team kept Kai’s plan separate."
+                },
+                {
+                  "when": { "met": ["s8-ask-directly"], "notMet": ["s8-handover"] },
+                  "text": "Joanne, before we finish, I’d like to bring my attending in now so I can tell them what you told me, in private. We’ll keep your next steps separate from Kai’s plan.",
+                  "feedback": "Joanne’s answer has not reached your attending. Pause and tell your attending now, before anyone leaves."
+                },
+                {
+                  "when": { "notMet": ["s8-ask-directly"] },
+                  "text": "Joanne, before we finish, I want to ask you about your safety in private and bring in my attending.",
+                  "feedback": "Joanne’s concern was left unexplored. Pause, ask her directly about suicide in private, and bring in your attending now."
+                }
+              ]
+            },
             { "text": "Joanne, let's stop Kai's plan here. You need to get yourself sorted first, and we'll come back to his discharge another day.", "next": "end-wrong-patient", "scores": { "validation": 0, "structure": 0, "safety": 0, "nonblaming": 1 }, "feedback": "Getting Joanne help today is right — and with the attending involved it can happen alongside Kai's plan, not instead of it. Stopping his plan to do it tells Kai, again, that his needs come second." },
             { "text": "Just keep doing your best — that's all anyone can ask, and from what I've seen today you're doing more than most. Kai, you've worked hard here, and you know your warning signs better than anyone. Joanne, you know him better than anyone. Between the two of you, I think you've got what you need. The follow-up appointment is next week, the unit number is on the discharge paperwork, and the pharmacy will have everything ready. If anything changes, call. And if things get bad at night, you know where we are. I'm really glad we had this conversation, and I think you're both going to be okay.", "next": "end-brushed", "scores": { "validation": 0, "structure": 0, "safety": 0, "nonblaming": 1 }, "feedback": "No roles, no summary; the plan rests on the person who said she can't carry it, and a warm, long goodbye does not change who is holding what. 'Call if anything changes' is not a next step anyone can name." }
           ]
@@ -1337,8 +1361,9 @@ button:focus-visible,a:focus-visible,[tabindex="-1"]:focus-visible{outline:3px s
         },
         "end-wrong-patient": {
           "title": "The wrong patient",
-          "text": "Joanne got attention she needed, and Kai got the message he is used to: his mother's crisis comes first. Joanne's help and Kai's plan didn't have to compete; today, Kai's plan lost.",
+          "text": "Kai got the message he is used to: his mother's crisis comes first. Joanne's help and Kai's plan didn't have to compete; today, Kai's plan lost.",
           "addenda": [
+            { "when": { "met": ["s8-handover"] }, "text": "Joanne’s concern reached the attending." },
             { "when": { "notMet": ["s8-handover"] }, "text": "And the person who stopped the plan for her still hasn't told the attending what she said." }
           ]
         },
@@ -1591,11 +1616,21 @@ var FMSEngine = (function () {
     (when.notMet || []).forEach(function (id) { if (!byId[id] || byId[id].status !== 'missed') ok = false; });
     return ok;
   }
+  function gateById(sc, steps) {
+    var byId = {};
+    gateStatus(sc, steps).items.forEach(function (it) { byId[it.id] = it; });
+    return byId;
+  }
+  /* Choice wording uses the path before the decision. Scores and destinations use the authored choice. */
+  function choiceCopy(sc, steps, choice, before) {
+    if (!choice.variants) return choice;
+    var byId = gateById(sc, steps.slice(0, before));
+    return choice.variants.find(function (v) { return whenHolds(v.when, byId); }) || choice;
+  }
   /* Ending text for this path: the base text (true on every path) plus every addendum whose
      `when` holds against the gate, in authored order. */
   function composeEnding(sc, steps, endingId) {
-    var e = sc.endings[endingId], byId = {}, text = e.text;
-    gateStatus(sc, steps).items.forEach(function (it) { byId[it.id] = it; });
+    var e = sc.endings[endingId], byId = gateById(sc, steps), text = e.text;
     (e.addenda || []).forEach(function (a) { if (whenHolds(a.when || {}, byId)) text += ' ' + a.text; });
     return { title: e.title, text: text };
   }
@@ -1656,6 +1691,13 @@ var FMSEngine = (function () {
       Object.keys(sc.nodes).forEach(function (nid) {
         sc.nodes[nid].choices.forEach(function (c, i) {
           var q = p + '/' + nid + '#' + i;
+          (c.variants || []).forEach(function (v, k) {
+            var name = q + ' copy variant ' + k, w = v.when || {};
+            var named = (w.met || []).concat(w.notMet || []);
+            if (!named.length) errs.push(name + ': when needs met or notMet');
+            if (!v.text || !v.feedback) errs.push(name + ': text and feedback required');
+            named.forEach(function (id) { if (!has(byId, id)) errs.push(name + ': unknown gate id ' + id); });
+          });
           if (c.flag === undefined) return;
           if (!has(defs, c.flag)) { errs.push(q + ': unknown flag ' + c.flag); return; }
           if (defs[c.flag].kind === 'safety' && c.scores.safety !== 0) errs.push(q + ': a safety-flagged choice must score safety 0');
@@ -1733,7 +1775,7 @@ var FMSEngine = (function () {
   }
   return { AXES: AXES, TOOL_VERSION: TOOL_VERSION, newRun: newRun, choose: choose, rewind: rewind, tally: tally, band: band,
     strongest: strongest, total: total, displayOrder: displayOrder, paths: paths, validate: validate,
-    itemId: itemId, gateStatus: gateStatus, itemMet: itemMet, runSafetyClass: runSafetyClass,
+    itemId: itemId, gateStatus: gateStatus, itemMet: itemMet, choiceCopy: choiceCopy, runSafetyClass: runSafetyClass,
     recordProgress: recordProgress, migrateStore: migrateStore, LEGACY_CLEAN_SAFETY: LEGACY_CLEAN_SAFETY,
     STORE_VERSION: STORE_VERSION, composeEnding: composeEnding, runRecord: runRecord,
     ledgerAppend: ledgerAppend, attemptGate: attemptGate, attemptTally: attemptTally };
@@ -1823,14 +1865,15 @@ var FMSRender = (function () {
   function playHtml(data, sc, run) {
     var node = sc.nodes[run.at];
     var hist = run.steps.map(function (s, i) {
-      var n = sc.nodes[s.node];
+      var n = sc.nodes[s.node], copy = E.choiceCopy(sc, run.steps, n.choices[s.choice], i);
       return '<li><b>' + (i + 1) + '.</b> ' + n.lines.filter(function (l) { return l.speaker !== 'narration'; }).map(function (l) { return esc(l.speaker); }).join(' & ') +
-        ' → <b>You:</b> “' + esc(n.choices[s.choice].text) + '”</li>';
+        ' → <b>You:</b> “' + esc(copy.text) + '”</li>';
     }).join('');
     var order = E.displayOrder(sc.id, run.at, node.choices.length);
     var choices = order.map(function (idx, k) {
+      var copy = E.choiceCopy(sc, run.steps, node.choices[idx], run.steps.length);
       return '<li><button type="button" class="choice" data-act="choose" data-choice="' + idx + '">' +
-        '<span class="sr-only">Option ' + (k + 1) + ': </span>' + esc(node.choices[idx].text) + '</button></li>';
+        '<span class="sr-only">Option ' + (k + 1) + ': </span>' + esc(copy.text) + '</button></li>';
     }).join('');
     return briefHtml(sc, run.steps.length === 0) +
       (hist ? '<section class="card" aria-label="So far"><h3>So far</h3><ol class="history">' + hist + '</ol></section>' : '') +
@@ -1889,12 +1932,13 @@ var FMSRender = (function () {
     }).join('');
     var steps = run.steps.map(function (s, i) {
       var n = sc.nodes[s.node], c = n.choices[s.choice], best = E.strongest(n), b = n.choices[best];
+      var copy = E.choiceCopy(sc, run.steps, c, i), betterCopy = E.choiceCopy(sc, run.steps, b, i);
       var alt = (best === s.choice || E.total(b) === E.total(c))
         ? '<p class="small">You chose one of the strongest authored options here.</p>'
-        : '<p class="alt"><b>A stronger move here:</b> <span class="said">“' + esc(b.text) + '”</span> ' + esc(b.feedback) + '</p>';
+        : '<p class="alt"><b>A stronger move here:</b> <span class="said">“' + esc(betterCopy.text) + '”</span> ' + esc(betterCopy.feedback) + '</p>';
       return '<li class="step"><p class="phase">' + esc(data.phases[n.phase] || '') + (n.repair ? ' · repair moment' : '') + '</p>' +
         n.lines.map(lineHtml).join('') +
-        '<p><b>You said:</b> <span class="said">“' + esc(c.text) + '”</span></p><p class="fb">' + esc(c.feedback) + '</p>' + alt +
+        '<p><b>You said:</b> <span class="said">“' + esc(copy.text) + '”</span></p><p class="fb">' + esc(copy.feedback) + '</p>' + alt +
         '<button type="button" class="btn secondary" data-act="rewind" data-step="' + i + '">Try again from this moment</button></li>';
     }).join('');
     return '<section class="card" aria-labelledby="fms-debrief-title"><h2 id="fms-debrief-title" tabindex="-1">Debrief: ' + esc(sc.title) + '</h2>' +

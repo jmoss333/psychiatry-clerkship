@@ -3,7 +3,7 @@
   "generated_from": {
     "cotw_registry.json": "61d76028c4f8aebdb4a44052e80a93c994b16cfab9f0c46e8c74dcf62912ad18",
     "site_extras.py": "2ffc966d904a2e67c13b6d6c9951808098b76d02f0e4ec02d3e2b74924dae8ad",
-    "site_manifest.json": "9394524c3c7964d7332c05a76fb97667fdbf54fa4a65583c17c25a2fad85cbb4"
+    "site_manifest.json": "345ff339b1256810a8f37d5f21eb79368ac72c19eb5bc3768177e2550a80e230"
   },
   "pages": [
     {
@@ -801,6 +801,17 @@
         "ms3",
         "res"
       ],
+      "slug": "family-listening-lab.html",
+      "source": "08_Cases_and_Simulation/family-listening-lab.html",
+      "title": "The Next Sentence: Family Listening Lab"
+    },
+    {
+      "kind": "tool",
+      "producer": "site_manifest",
+      "sites": [
+        "ms3",
+        "res"
+      ],
       "slug": "family-meeting-sim.html",
       "source": "08_Cases_and_Simulation/family-meeting-sim/family-meeting-sim.html",
       "title": "Family Conversation Simulator"
@@ -1590,6 +1601,17 @@
       "slug": "therapy_reading_room.md",
       "source": "07_Evidence_and_Reading/Therapy_Reading_Room/therapy_reading_room.md",
       "title": "The Therapy Reading Room"
+    },
+    {
+      "kind": "tool",
+      "producer": "site_manifest",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "slug": "three-chairs.html",
+      "source": "08_Cases_and_Simulation/three-chairs.html",
+      "title": "Three Chairs"
     },
     {
       "kind": "page",

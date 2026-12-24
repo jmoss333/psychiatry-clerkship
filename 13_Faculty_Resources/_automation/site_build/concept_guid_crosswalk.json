@@ -1166,8 +1166,8 @@
       "reason": "Citation markers removed from tested face; revision advanced; evidence links moved to reveal. FACULTY REVIEW REQUIRED",
       "oldFront": "[…] is an emergency and is bipolar-spectrum until proven otherwise — screen for mania and admit. Reported incidence across population studies is ~0.9–2.6 per 1,000 women[^vanderkruik-2017-postpartum-psychosis-prevalence], usually within the first 1–4 weeks. In women with a prior postpartum psychosis, ~29% have a severe episode after a subsequent delivery; for women with both bipolar disorder and a prior postpartum episode the pooled data are insufficient to quote a number at all[^wesseloo-2016-postpartum-relapse] — so future pregnancies warrant advance planning either way.",
       "oldBack": "Postpartum psychosis is an emergency and is bipolar-spectrum until proven otherwise — screen for mania and admit. Reported incidence across population studies is ~0.9–2.6 per 1,000 women[^vanderkruik-2017-postpartum-psychosis-prevalence], usually within the first 1–4 weeks. In women with a prior postpartum psychosis, ~29% have a severe episode after a subsequent delivery; for women with both bipolar disorder and a prior postpartum episode the pooled data are insufficient to quote a number at all[^wesseloo-2016-postpartum-relapse] — so future pregnancies warrant advance planning either way.",
-      "newFront": "[…] is an emergency and is bipolar-spectrum until proven otherwise — screen for mania and admit. Reported incidence across population studies is ~0.9–2.6 per 1,000 women, usually within the first 1–4 weeks. In women with a prior postpartum psychosis, ~29% have a severe episode after a subsequent delivery; for women with both bipolar disorder and a prior postpartum episode the pooled data are insufficient to quote a number at all — so future pregnancies warrant advance planning either way.",
-      "newBack": "Postpartum psychosis is an emergency and is bipolar-spectrum until proven otherwise — screen for mania and admit. Reported incidence across population studies is ~0.9–2.6 per 1,000 women, usually within the first 1–4 weeks. In women with a prior postpartum psychosis, ~29% have a severe episode after a subsequent delivery; for women with both bipolar disorder and a prior postpartum episode the pooled data are insufficient to quote a number at all — so future pregnancies warrant advance planning either way."
+      "newFront": "[…] is an emergency and is bipolar-spectrum until proven otherwise — screen for mania and admit. Reported incidence across population studies is ~0.9–2.6 per 1,000 women, with onset typically within the first 4 postpartum weeks. In women with a prior postpartum psychosis, ~29% have a severe episode after a subsequent delivery; for women with both bipolar disorder and a prior postpartum episode the pooled data are insufficient to quote a number at all — so future pregnancies warrant advance planning either way.",
+      "newBack": "Postpartum psychosis is an emergency and is bipolar-spectrum until proven otherwise — screen for mania and admit. Reported incidence across population studies is ~0.9–2.6 per 1,000 women, with onset typically within the first 4 postpartum weeks. In women with a prior postpartum psychosis, ~29% have a severe episode after a subsequent delivery; for women with both bipolar disorder and a prior postpartum episode the pooled data are insufficient to quote a number at all — so future pregnancies warrant advance planning either way."
     },
     {
       "oldGuid": "M9nv-sR5_T",
@@ -1178,8 +1178,8 @@
       "reason": "Citation markers removed from tested face; revision advanced; evidence links moved to reveal. FACULTY REVIEW REQUIRED",
       "oldFront": "Postpartum psychosis is an emergency and is […] until proven otherwise — screen for mania and admit. Reported incidence across population studies is ~0.9–2.6 per 1,000 women[^vanderkruik-2017-postpartum-psychosis-prevalence], usually within the first 1–4 weeks. In women with a prior postpartum psychosis, ~29% have a severe episode after a subsequent delivery; for women with both bipolar disorder and a prior postpartum episode the pooled data are insufficient to quote a number at all[^wesseloo-2016-postpartum-relapse] — so future pregnancies warrant advance planning either way.",
       "oldBack": "Postpartum psychosis is an emergency and is bipolar-spectrum until proven otherwise — screen for mania and admit. Reported incidence across population studies is ~0.9–2.6 per 1,000 women[^vanderkruik-2017-postpartum-psychosis-prevalence], usually within the first 1–4 weeks. In women with a prior postpartum psychosis, ~29% have a severe episode after a subsequent delivery; for women with both bipolar disorder and a prior postpartum episode the pooled data are insufficient to quote a number at all[^wesseloo-2016-postpartum-relapse] — so future pregnancies warrant advance planning either way.",
-      "newFront": "Postpartum psychosis is an emergency and is […] until proven otherwise — screen for mania and admit. Reported incidence across population studies is ~0.9–2.6 per 1,000 women, usually within the first 1–4 weeks. In women with a prior postpartum psychosis, ~29% have a severe episode after a subsequent delivery; for women with both bipolar disorder and a prior postpartum episode the pooled data are insufficient to quote a number at all — so future pregnancies warrant advance planning either way.",
-      "newBack": "Postpartum psychosis is an emergency and is bipolar-spectrum until proven otherwise — screen for mania and admit. Reported incidence across population studies is ~0.9–2.6 per 1,000 women, usually within the first 1–4 weeks. In women with a prior postpartum psychosis, ~29% have a severe episode after a subsequent delivery; for women with both bipolar disorder and a prior postpartum episode the pooled data are insufficient to quote a number at all — so future pregnancies warrant advance planning either way."
+      "newFront": "Postpartum psychosis is an emergency and is […] until proven otherwise — screen for mania and admit. Reported incidence across population studies is ~0.9–2.6 per 1,000 women, with onset typically within the first 4 postpartum weeks. In women with a prior postpartum psychosis, ~29% have a severe episode after a subsequent delivery; for women with both bipolar disorder and a prior postpartum episode the pooled data are insufficient to quote a number at all — so future pregnancies warrant advance planning either way.",
+      "newBack": "Postpartum psychosis is an emergency and is bipolar-spectrum until proven otherwise — screen for mania and admit. Reported incidence across population studies is ~0.9–2.6 per 1,000 women, with onset typically within the first 4 postpartum weeks. In women with a prior postpartum psychosis, ~29% have a severe episode after a subsequent delivery; for women with both bipolar disorder and a prior postpartum episode the pooled data are insufficient to quote a number at all — so future pregnancies warrant advance planning either way."
     },
     {
       "oldGuid": "xuRE&G-ez/",
@@ -1462,12 +1462,12 @@
       "oldOrdinal": 0,
       "editorialId": "t_sud-pearl1:1",
       "noteId": "t_sud-pearl1",
-      "identityAction": "preserve-guid",
-      "reason": "Same tested target and normalized source excerpt",
+      "identityAction": "new-note-required",
+      "reason": "Changed source wording; FACULTY REVIEW REQUIRED",
       "oldFront": "[…] withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal — match your urgency accordingly.",
       "oldBack": "Alcohol and benzodiazepine withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal — match your urgency accordingly.",
-      "newFront": "[…] withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal — match your urgency accordingly.",
-      "newBack": "Alcohol and benzodiazepine withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal — match your urgency accordingly."
+      "newFront": "[…] withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal — match your urgency accordingly, and still ask about suicidal thoughts during the stimulant crash and plan for lost opioid tolerance at discharge.",
+      "newBack": "Alcohol and benzodiazepine withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal — match your urgency accordingly, and still ask about suicidal thoughts during the stimulant crash and plan for lost opioid tolerance at discharge."
     },
     {
       "oldGuid": "P>J6nXjZQH",
@@ -1486,12 +1486,12 @@
       "oldOrdinal": 0,
       "editorialId": "t_sud-pearl3:1",
       "noteId": "t_sud-pearl3",
-      "identityAction": "preserve-guid",
-      "reason": "Same tested target and normalized source excerpt",
+      "identityAction": "new-note-required",
+      "reason": "Changed tested target from thiamine sequencing to immediate treatment of hypoglycemia",
       "oldFront": "[…] before (or with) glucose in withdrawal and refeeding — but never delay dextrose for documented hypoglycemia; give the sugar immediately and the thiamine as soon as it is in hand.",
       "oldBack": "Thiamine before (or with) glucose in withdrawal and refeeding — but never delay dextrose for documented hypoglycemia; give the sugar immediately and the thiamine as soon as it is in hand.",
-      "newFront": "[…] before (or with) glucose in withdrawal and refeeding — but never delay dextrose for documented hypoglycemia; give the sugar immediately and the thiamine as soon as it is in hand.",
-      "newBack": "Thiamine before (or with) glucose in withdrawal and refeeding — but never delay dextrose for documented hypoglycemia; give the sugar immediately and the thiamine as soon as it is in hand."
+      "newFront": "Treat hypoglycemia […]. Give thiamine promptly when indicated.",
+      "newBack": "Treat hypoglycemia immediately. Give thiamine promptly when indicated."
     },
     {
       "oldGuid": "PKwx[r75rI",
@@ -1502,8 +1502,8 @@
       "reason": "Changed source wording or proposed exact recall target; FACULTY REVIEW REQUIRED",
       "oldFront": "Do not start buprenorphine until […] is on board (COWS roughly greater than or equal to 8 to 12) or you may precipitate withdrawal.",
       "oldBack": "Do not start buprenorphine until objective withdrawal is on board (COWS roughly greater than or equal to 8 to 12) or you may precipitate withdrawal.",
-      "newFront": "Do not start buprenorphine until […] is on board (COWS roughly greater than or equal to 8 to 12) or you may precipitate withdrawal. With fentanyl, precipitated withdrawal is uncommon; the first treatment is more buprenorphine. Low-dose and high-dose initiation are recognised alternatives your team may use.",
-      "newBack": "Do not start buprenorphine until objective withdrawal is on board (COWS roughly greater than or equal to 8 to 12) or you may precipitate withdrawal. With fentanyl, precipitated withdrawal is uncommon; the first treatment is more buprenorphine. Low-dose and high-dose initiation are recognised alternatives your team may use."
+      "newFront": "Do not start buprenorphine until […] is on board (COWS roughly greater than or equal to 8 to 12) or you may precipitate withdrawal. With fentanyl, precipitated withdrawal still happens in a minority of standard starts, so plan the start with your team; if it happens, the first treatment is more buprenorphine. Low-dose and high-dose initiation are recognised alternatives your team may use.",
+      "newBack": "Do not start buprenorphine until objective withdrawal is on board (COWS roughly greater than or equal to 8 to 12) or you may precipitate withdrawal. With fentanyl, precipitated withdrawal still happens in a minority of standard starts, so plan the start with your team; if it happens, the first treatment is more buprenorphine. Low-dose and high-dose initiation are recognised alternatives your team may use."
     },
     {
       "oldGuid": "vYDB:_zG?C",
@@ -1858,12 +1858,12 @@
       "oldOrdinal": 0,
       "editorialId": "ect_neuromodulation-pearl5:1",
       "noteId": "ect_neuromodulation-pearl5",
-      "identityAction": "preserve-guid",
-      "reason": "Same tested target and normalized source excerpt",
+      "identityAction": "new-note-required",
+      "reason": "Changed source wording or proposed exact recall target; FACULTY REVIEW REQUIRED",
       "oldFront": "[…] act within hours on depressive symptoms — they do not substitute for monitoring, means restriction, or safety planning, and effectiveness in reducing suicidal ideation itself is not established; esketamine needs REMS monitoring.",
       "oldBack": "Ketamine/esketamine act within hours on depressive symptoms — they do not substitute for monitoring, means restriction, or safety planning, and effectiveness in reducing suicidal ideation itself is not established; esketamine needs REMS monitoring.",
-      "newFront": "[…] act within hours on depressive symptoms — they do not substitute for monitoring, means restriction, or safety planning, and effectiveness in reducing suicidal ideation itself is not established; esketamine needs REMS monitoring.",
-      "newBack": "Ketamine/esketamine act within hours on depressive symptoms — they do not substitute for monitoring, means restriction, or safety planning, and effectiveness in reducing suicidal ideation itself is not established; esketamine needs REMS monitoring."
+      "newFront": "[…] act within hours on depressive symptoms — they do not substitute for monitoring, means restriction, or safety planning. Esketamine has no established effect on suicidality and needs REMS monitoring; IV ketamine (off-label) can lower suicidal-ideation scores short-term, but nothing shows it prevents suicidal behaviour.",
+      "newBack": "Ketamine/esketamine act within hours on depressive symptoms — they do not substitute for monitoring, means restriction, or safety planning. Esketamine has no established effect on suicidality and needs REMS monitoring; IV ketamine (off-label) can lower suicidal-ideation scores short-term, but nothing shows it prevents suicidal behaviour."
     },
     {
       "oldGuid": "PonhvP,m@,",

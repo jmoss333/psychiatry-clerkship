@@ -1568,17 +1568,17 @@
    "review": null,
    "page": "t_perinatal.md",
    "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
-   "claim": "Reported incidence across population studies is ~0.9–2.6 per 1,000 women, usually within the first 1–4 weeks.",
+   "claim": "Reported incidence across population studies is ~0.9–2.6 per 1,000 women, with onset typically within the first 4 postpartum weeks.",
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Carl et al. · 2020 · Cogn Behav Ther",
-     "sourceId": "carl-2020-gad-psychotherapy-medication",
+     "t": "Appelbaum et al. · 1988 · The New England Journal of Medicine",
+     "sourceId": "appelbaum-grisso-1988-capacity",
      "key": "A"
     },
     {
-     "t": "Nasreddine et al. · 2005 · Journal of the American Geriatrics Society",
-     "sourceId": "nasreddine-2005-moca",
+     "t": "Kleiman et al. · 2026 · JAMA Psychiatry",
+     "sourceId": "kleiman-2026",
      "key": "B"
     },
     {
@@ -1608,17 +1608,17 @@
    "review": null,
    "page": "t_perinatal.md",
    "sourceId": "wesseloo-2016-postpartum-relapse",
-   "claim": "In bipolar disorder, stopping maintenance medication nearly triples postpartum relapse (pooled ~35% overall; ~66% off medication vs ~23% on prophylaxis), so \"stop everything\" is itself a high-risk decision.",
+   "claim": "In women with bipolar disorder, pooled postpartum relapse was 66% among those medication-free during pregnancy vs 23% with prophylactic medication.",
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Hatcher et al. · 2011 · Br J Psychiatry",
-     "sourceId": "hatcher-2011-pst-self-harm",
+     "t": "Engel · 1977 · Science",
+     "sourceId": "engel-1977-biopsychosocial-model",
      "key": "A"
     },
     {
-     "t": "Miklowitz et al. · 2021 · JAMA Psychiatry",
-     "sourceId": "miklowitz-2021-bipolar-psychotherapy-nma",
+     "t": "Meyer · 2001 · J Clin Psychopharmacol",
+     "sourceId": "meyer-2001-clozapine-smoking-cessation",
      "key": "B"
     },
     {

@@ -214,7 +214,7 @@ for (const site of ['ms3', 'res']) {
           await expect(page.locator('.governance-badge, .fd-kit__pending')).toHaveCount(0);
           if (view !== 'today') await expect(
             view === 'full' ? page.locator('.fd-collink') : essentialsResources(page),
-          ).toHaveCount(view === 'full' ? (site === 'ms3' ? 91 : 96) : (site === 'ms3' ? 31 : 35)); // Full Library includes Anxiety in Clinic in both editions.
+          ).toHaveCount(view === 'full' ? (site === 'ms3' ? 93 : 98) : (site === 'ms3' ? 31 : 35)); // Three Chairs and Anxiety in Clinic each add one Everything tile per edition.
           await expect(page).toHaveScreenshot(`essentials-${site}-${view}-${viewport.label}.png`);
         });
       }

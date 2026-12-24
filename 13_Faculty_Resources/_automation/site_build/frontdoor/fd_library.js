@@ -183,7 +183,7 @@ function fdLibraryContinuity(index,opts){
       '<button type="button" class="fd-continuity__remove" data-fd-reading-place-remove="'+fdEsc(item.ref)+'" aria-label="Forget saved place for '+fdEsc(item.title)+'">Remove</button></div>';
   }
   if(o.readingPlaces&&Object.keys(o.readingPlaces).length)out+='<button type="button" class="fd-continuity__clear" data-fd-reading-places-clear>Clear saved places</button>';
-  out+='</div><div class="fd-continuity__group"><h3>Pinned tools</h3><p>Choose up to five tools using Pin in the Library. They appear first in Today’s Quick tools.</p>';
+  out+='</div><div class="fd-continuity__group"><h3>Pinned tools</h3><p>Choose up to five tools using Pin in the Library. They appear first in the Quick tools on This week.</p>';
   if(!pins.length)out+='<p>No tools pinned yet.</p>';
   for(var p=0;p<pins.length;p++){
     var tool=pins[p];

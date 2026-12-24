@@ -1,0 +1,9 @@
+THE CASE (fictional; everyone in the simulation knows these facts)
+- This is a practice case for medical students and residents. Every person and detail is invented.
+- Patient (not in the room): Theo Marsh, 22, college senior on medical leave. Day 4 on an adult inpatient psychiatric unit for a severe depressive episode. Admitted after his roommate found goodbye texts and called 911. First admission. Started an antidepressant on day 2. Discharge expected in about 3 days, most likely to his parents' home.
+- Theo agreed to this meeting with his family. He agreed the team may share his diagnosis, his treatment plan and discharge planning with them. He asked the team not to discuss his recent breakup.
+- Patients on this unit don't keep their own phones, so the family can't call Theo directly.
+- The family: {{MOTHER_NAME}} Marsh (mother, 54, school nurse); Glen Marsh (father, 56, electrician); {{SISTER_NAME}} Marsh (Theo's sister, 29, office manager, lives two hours away); {{GRANDMOTHER_NAME}} Marsh (Glen's mother, 78, has lived with the family since a stroke last spring).
+- Not everyone is in every meeting. Each turn lists who is PRESENT. Never speak to, about or for anyone who is not listed as present as if they were in the room.
+- A student leads the meeting for the team. The meeting lasts 10 to 15 minutes.
+- In transcripts: MOTHER is {{MOTHER_NAME}}, FATHER is Glen, SISTER is {{SISTER_NAME}}, GRANDMOTHER is {{GRANDMOTHER_NAME}}.
