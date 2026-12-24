@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { _internals, createSpHandler } from '../../sp-proxy/netlify/functions/sp.mjs';
 import { createHttp } from '../../sp-proxy/netlify/functions/_shared/sp-http.mjs';
+import { createTranscriptReceiptCodec } from '../../sp-proxy/netlify/functions/_shared/sp-transcript-receipt.mjs';
 import * as governance from '../../sp-proxy/netlify/functions/_shared/sp-governance.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -219,12 +220,18 @@ async function responsePair(runtime, pair) {
   const now = Date.parse(`${runtime.corpus.governanceAsOf}T12:00:00Z`);
   const packHash = sha(fs.readFileSync(path.join(ROOT, PACK)));
   const packSnapshot = deepFreeze({ pack: structuredClone(runtime.pack), packHash, fetchedAt: now });
+  const transcriptCodec = createTranscriptReceiptCodec({ secret: 'benchmark-only-transcript-fixture', clock: () => now });
+  const encounterId = 'AAECAwQFBgcICQoLDA0ODw';
+  const origin = 'https://benchmark.example.test';
+  const credential = 'synthetic-benchmark-key';
+  const rotationId = 'synthetic-benchmark';
   for (const patient of pair.patients) {
     let captured;
-    const http = createHttp({ studentKey: 'synthetic-benchmark-key', operationsKey: 'synthetic-ops-key',
-      allowedOrigins: ['https://benchmark.example.test'], production: true });
+    const http = createHttp({ studentKey: credential, operationsKey: 'synthetic-ops-key',
+      allowedOrigins: [origin], production: true });
     const handler = createSpHandler({
       http, governance, packLoader: { async load() { return packSnapshot; } },
+      transcriptCodec,
       budget: {
         async reserve() { return {}; }, async markProviderStarted() { return { authorized: true }; },
         async settle({ outcome }) { return { status: outcome === 'succeeded' ? 'settled' : 'provider_failed', outcome }; },
@@ -240,16 +247,18 @@ async function responsePair(runtime, pair) {
         });
         return { text, usage: { inputTokens: 1, outputTokens: 1 } };
       } }; } },
-      config: { rotationId: 'synthetic-benchmark', actorModel: runtime.pack.engine.modelPinned,
+      config: { rotationId, actorModel: runtime.pack.engine.modelPinned,
         evaluatorModel: runtime.pack.engine.modelPinned, maxActorOutputTokens: 300,
         maxEvaluatorOutputTokens: 1500, now: () => now },
     });
     const turns = runtime.corpus.setups.warm.map(me => ({ me, pt: 'Please continue.' }));
     if (pair.id === 'plan-answer-versus-deflection') turns.push({ me: 'Have you had thoughts of killing yourself?', pt: 'Yes, those thoughts have been present.' });
     turns.push({ me: pair.question, pt: patient });
+    const binding = [rotationId, packHash, cd.id, origin, encounterId, 'supported', credential];
     const response = await handler(new Request('https://proxy.example.test/api/sp', {
-      method: 'POST', headers: { origin: 'https://benchmark.example.test', 'x-student-key': 'synthetic-benchmark-key', 'content-type': 'application/json' },
-      body: JSON.stringify({ mode: 'evaluate', caseId: cd.id, encounterId: 'AAECAwQFBgcICQoLDA0ODw', turns,
+      method: 'POST', headers: { origin, 'x-student-key': credential, 'content-type': 'application/json' },
+      body: JSON.stringify({ mode: 'evaluate', caseId: cd.id, encounterId, turns,
+        transcriptReceipt: transcriptCodec.issue({ binding, turns }),
         selfAssess: { a: 'Synthetic benchmark.', b: 'Synthetic benchmark.', c: 'Synthetic benchmark.' } }),
     }));
     const body = await response.json();

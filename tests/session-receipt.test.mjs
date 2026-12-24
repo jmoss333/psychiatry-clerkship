@@ -46,7 +46,7 @@ test('the receipt renders headline, stats, re-reads, and the two actions without
   assert.match(r.html, /data-cw-receipt-search="\?page=t_mood\.md"/);
   assert.match(r.html, /Re-read: Mood →/);
   assert.match(r.html, /id="practiceMoreBtn"/);
-  assert.match(r.html, /data-cw-receipt-home id="goHomeBtn">Back to Today</);
+  assert.match(r.html, /data-cw-receipt-home id="goHomeBtn">Back to This week</);
   assert.doesNotMatch(r.html, AUDIENCE_TOKEN_RE);
 });
 
