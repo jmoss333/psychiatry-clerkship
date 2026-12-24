@@ -36,10 +36,10 @@ test('the audio host is in media-src of the learner CSP and in no other directiv
   const directives = Object.fromEntries(
     csp.split(';').map((part) => part.trim().split(/\s+/)).map(([name, ...rest]) => [name, rest]),
   );
-  assert.ok(directives['media-src'].includes(AUDIO_ORIGIN), 'media-src must allow the audio host');
+  assert.ok(directives['media-src'].some((token) => token === AUDIO_ORIGIN), 'media-src must allow the audio host');
   for (const [name, tokens] of Object.entries(directives)) {
     if (name !== 'media-src') {
-      assert.ok(!tokens.includes(AUDIO_ORIGIN), `${name} must not allow the audio host`);
+      assert.ok(!tokens.some((token) => token === AUDIO_ORIGIN), `${name} must not allow the audio host`);
     }
   }
   assert.ok(!directives['media-src'].includes('*'), 'media-src must not be a wildcard');
