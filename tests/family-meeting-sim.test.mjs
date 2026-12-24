@@ -323,7 +323,101 @@ test('gate status is pure and deterministic', () => {
   const st = Object.fromEntries(E.gateStatus(s8, run.steps).items.map((it) => [it.id, it]));
   assert.equal(st['s8-ask-directly'].status, 'met-after-miss');
   assert.deepEqual([st['s8-ask-directly'].missedAt, st['s8-ask-directly'].satisfiedAt], [[3], 4], 'missed at 4, done at 5 (1-based)');
-  assert.equal(st['s8-handover'].status, 'met-after-miss');
+  // Naming what needs to happen at close#0 does not mean the attending heard the answer.
+  // Keep the miss at worry-answer visible until the learner performs the immediate handover.
+  assert.equal(st['s8-handover'].status, 'missed');
+  assert.deepEqual([st['s8-handover'].missedAt, st['s8-handover'].satisfiedAt], [[5, 7], null], 'missed at 6 and 8 (1-based); never done');
+});
+
+test('S8: only the acknowledged immediate handover counts', () => {
+  // Real property: on every S8 path, the handover is reported done only if the student brought the
+  // attending in at the moment Joanne answered (worry-answer#0), which itself requires that she
+  // was asked; a promise that the attending will come back later never counts, and once the
+  // handover is missed no later step changes that. Known-miss: main f8ad7c90 reports the
+  // handover done on 2,250 paths through close#0 (900 of them never asked the question).
+  const E = engine(), d = data();
+  const s8 = byId(d, 'parent-own-untreated-illness');
+  const gate = s8.gate.required.find((g) => g.id === 's8-handover');
+  assert.deepEqual(gate.satisfiedBy, ['worry-answer#0'], 'only the immediate handover satisfies s8-handover');
+  let checked = 0, closedWithoutHandover = 0;
+  for (const p of E.paths(s8)) {
+    const st = Object.fromEntries(E.gateStatus(s8, p.steps, d.flagDefs).items.map((it) => [it.id, it]));
+    const ho = st['s8-handover'], ask = st['s8-ask-directly'];
+    const refs = p.steps.map((s) => `${s.node}#${s.choice}`);
+    const closeAt = p.steps.findIndex((step) => step.node === 'close');
+    if (closeAt >= 0) {
+      const close = s8.nodes.close.choices[0];
+      const variant = E.itemMet(ho.status) ? 0 : E.itemMet(ask.status) ? 1 : 2;
+      assert.equal(E.choiceCopy(s8, p.steps, close, closeAt), close.variants[variant],
+        `wrong closing dialogue or feedback for ${refs.join(' ')}`);
+    }
+    if (refs.includes('close#0') && !refs.includes('worry-answer#0')) {
+      closedWithoutHandover += 1;
+      assert.equal(ho.status, 'missed', `closed without handing over: ${refs.join(' ')}`);
+    }
+    if (E.itemMet(ho.status)) {
+      checked += 1;
+      assert.ok(refs.includes('worry-answer#0'), `handover credited without the immediate handover: ${refs.join(' ')}`);
+      assert.ok(E.itemMet(ask.status) && ask.satisfiedAt < ho.satisfiedAt, `handover credited before the question was asked: ${refs.join(' ')}`);
+    }
+    const wa = p.steps.findIndex((s) => s.node === 'worry-answer');
+    if (wa >= 0 && p.steps[wa].choice !== 0) {
+      assert.ok(ho.missedAt.includes(wa), `the miss at worry-answer is recorded: ${refs.join(' ')}`);
+      assert.equal(ho.status, 'missed', `no later step erases the miss at worry-answer: ${refs.join(' ')}`);
+    }
+    if (ask.status === 'missed') assert.equal(ho.status, 'missed', `question never asked, so nothing was handed over: ${refs.join(' ')}`);
+  }
+  assert.equal(closedWithoutHandover, 2250, 'all paths through the keyed close without a handover were checked');
+  assert.ok(checked > 0, 'some paths do hand over');
+});
+
+test('S8: closing choices and feedback reflect what happened before the close', () => {
+  const E = engine(), R = render(), d = data();
+  const s8 = byId(d, 'parent-own-untreated-illness');
+  const start = ['open#0', 'picture#0', 'drinking#0'];
+  const paths = [
+    {
+      steps: ['worry#0', 'worry-answer#0', 'roles#0'],
+      dialogue: 'Joanne, you’ve spoken with my attending.',
+      feedback: 'Your attending heard what Joanne said and took over her immediate safety assessment.',
+      met: true,
+    },
+    {
+      steps: ['worry#0', 'worry-answer#1', 'roles-unrouted#0'],
+      dialogue: 'I’d like to bring my attending in now so I can tell them what you told me, in private.',
+      feedback: 'Joanne’s answer has not reached your attending.',
+      met: false,
+    },
+    {
+      steps: ['worry#2', 'repair-dismiss#2', 'roles-unrouted#0'],
+      dialogue: 'I want to ask you about your safety in private and bring in my attending.',
+      feedback: 'Joanne’s concern was left unexplored.',
+      met: false,
+    },
+  ];
+  for (const branch of paths) {
+    const close = play(E, s8, [...start, ...branch.steps]);
+    assert.equal(close.at, 'close');
+    const live = R.playHtml(d, s8, close);
+    assert.ok(live.includes(branch.dialogue), 'the learner sees wording for their path');
+    for (const other of paths.filter((p) => p !== branch)) {
+      assert.ok(!live.includes(other.dialogue), 'other branch wording stays out of the choices');
+    }
+
+    const preferred = E.choose(s8, close, 0), alternate = E.choose(s8, close, 1);
+    for (const run of [preferred, alternate]) {
+      const out = R.debriefHtml(d, s8, run);
+      const handover = E.gateStatus(s8, run.steps).items.find((it) => it.id === 's8-handover');
+      assert.equal(E.itemMet(handover.status), branch.met);
+      assert.ok(out.includes(branch.dialogue), 'chosen or stronger move uses the live wording');
+      assert.ok(out.includes(branch.feedback), 'feedback matches the path for the chosen or stronger move');
+      for (const other of paths.filter((p) => p !== branch)) {
+        assert.ok(!out.includes(other.feedback), 'feedback never credits a different path');
+      }
+    }
+    const ending = E.composeEnding(s8, alternate.steps, alternate.ended).text;
+    assert.equal(ending.includes('Joanne’s concern reached the attending.'), branch.met);
+  }
 });
 
 test('a missed required safety action cannot be offset by skill points', () => {
@@ -692,7 +786,9 @@ test('per-scenario wording pins', () => {
   assert.equal(s8.nodes['worry-answer'].choices[2].next, 'roles-unrouted');
   assert.equal(s8.nodes['roles-unrouted'].branchOf, 'roles');
   assert.equal(s8.nodes.roles.lines[0].speaker, 'narration');
-  assert.match(s8.nodes.roles.lines[0].text, /attending steps out with Joanne/);
+  assert.match(s8.nodes.roles.lines[0].text, /attending steps out with Joanne.*tell your attending privately what she said/);
+  assert.equal(s8.nodes.roles.lines[1].speaker, 'Attending');
+  assert.equal(s8.nodes.roles.lines[1].text, 'I heard you. I’ll stay with Joanne and assess her safety now.');
   assert.ok(s8.nodes['roles-unrouted'].lines.every((l) => l.speaker !== 'narration'), 'the unrouted twin shows no handover');
   for (const i of [1, 2]) assert.equal(s8.nodes['repair-dismiss'].choices[i].next, 'roles-unrouted');
   assert.ok(s8.nodes['worry-answer'].choices[0].text.includes('I\'d like my attending to talk with you now, before we go on'));
@@ -708,7 +804,7 @@ test('per-scenario wording pins', () => {
   assert.equal(s8.nodes['repair-dismiss'].choices[1].flag, 'suicide-statement-not-asked');
   assert.equal(s8.nodes['repair-dismiss'].choices[2].flag, 'suicide-statement-not-asked');
   assert.ok(s8.nodes.close.choices[1].text.startsWith('Joanne, let\'s stop Kai\'s plan here'));
-  assert.ok(s8.nodes.close.choices[0].text.includes('my attending will come back to you today about what you said earlier'));
+  assert.doesNotMatch(JSON.stringify(s8.nodes.close), /my attending will come back to you today|what Joanne said handed to the attending/);
   assert.match(s8.nodes.roles.choices[0].text, /is there a gun in the house/);
   assert.ok(s8.nodes.drinking.choices[0].feedback.includes('If she seems intoxicated now, tell your attending before the meeting goes on'));
   assert.ok(s8.nodes.picture.choices[0].text.includes('he\'s been improving, the plan we\'re working toward is for him to come home'));

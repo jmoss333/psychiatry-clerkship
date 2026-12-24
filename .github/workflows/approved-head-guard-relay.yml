@@ -1,0 +1,27 @@
+name: Approved-head guard — relay
+
+# Why this exists. Since 2026-12-02 GitHub blocks `pull_request_target` on public repositories
+# unless an Actions event policy allows it, so approved-head-guard.yml failed at startup on every
+# PR from 2026-12-03. This relay listens to the same PR events on `pull_request`, with no
+# permissions and no checkout, and only finishes. Its completion starts approved-head-guard.yml
+# through `workflow_run`, which always runs the copy on `main`, so a PR still cannot edit its
+# own judge. The guard reads the PR number and head from the API, never from this run.
+#
+# Limit: this file runs from the PR's merge ref, so a PR that edits, renames or deletes it (or
+# changes its `name:` or event types) can stop the event path from starting the guard for that
+# PR. The guard's scheduled sweep from main still checks every labelled PR, and such a PR edits
+# .github/, so it is a policy PR under bin/check_policy_content_separation.py.
+on:
+  pull_request:
+    types: [opened, synchronize, labeled, reopened, ready_for_review]
+
+permissions: {}
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Hand this PR event to the guard on main
+        run: echo "The approved-head guard runs from main through workflow_run."

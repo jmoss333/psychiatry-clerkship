@@ -2177,7 +2177,7 @@ test('runtime keyboard wiring covers arrows, digits, slash, command-K, and Escap
   const target = { tagName: 'BUTTON', isContentEditable: false };
   h.windowHandlers.keydown({ key: 'ArrowRight', target, preventDefault() {} });
   assert.deepEqual(opened, ['b.md']);
-  h.windowHandlers.keydown({ key: '2', target, preventDefault() {} });
+  h.windowHandlers.keydown({ key: '3', target, preventDefault() {} });
   assert.equal(h.controller.getState().tab, 'path');
   assert.equal(h.controller.getState().openId, null);
   h.windowHandlers.keydown({ key: '/', target, preventDefault() {} });
@@ -5495,7 +5495,7 @@ test('landing: Home opens Library -> Essentials (was: Today), as the Library tab
   assert.equal(busy.route, '?tab=library');
   // The accessible action description follows the constant too.
   assert.equal(E.fdActionSemantic('data-fd-home'), 'return to Library Essentials');
-  assert.equal(T.fdActionSemantic('data-fd-home'), 'return to Today');
+  assert.equal(T.fdActionSemantic('data-fd-home'), 'return to This week');
 });
 
 test('landing: deep links reach their target, including through a role choice', () => {
@@ -5699,4 +5699,38 @@ test('selecting the already painted comfort choice does not take scroll ownershi
       readingPlaceSession:()=>({reflow:change=>{reflows++;change();}})});
   h.controller.dispatch({'data-fd-reading-size':'standard'});
   assert.equal(reflows,0);
+});
+
+test('collateral task choices open the workflow or the scoped communication case', () => {
+  const search = { ...roleContext, searchOpen: true, query: 'collateral' };
+  const launch = (ref, ctx = {}) => F.fdDispatch({ 'data-fd-open': ref, 'data-fd-search-task': 'collateral' }, ctx, search);
+  const practice = launch('communication-practice.html', { search: '?case=another_case' });
+  assert.deepEqual(new URLSearchParams(practice.route).getAll('case'), ['collateral_questions_001']);
+  const workflow = new URLSearchParams(launch('collateral_workflow.md', { search: practice.route }).route);
+  assert.equal(workflow.get('page'), 'collateral_workflow.md');
+  assert.ok(!workflow.has('guideFind') && !workflow.has('case'));
+  const normal = F.fdDispatch({ 'data-fd-open': 'communication-practice.html' }, {}, search);
+  assert.equal(new URLSearchParams(normal.route).has('case'), false);
+});
+
+test('the rounds search shortcut launches a generic rehearsal and scopes it to this opening', () => {
+  const routes = new Function(wire + ';return {resource:fdResourceRequest,tab:fdRouteForTab};')();
+  const state = { ...roleContext, tab: 'library', libraryView: 'full', searchOpen: true, query: '60-second update' };
+  const origin = { search: '?tool=mse.html&msecase=old&msepicks=1&format=collateral&view=guided' };
+  const open = (attrs, context) => F.fdDispatch(attrs, context, state).route;
+  const shortcut = open({ 'data-fd-open': 'oral.html', 'data-fd-search-task': 'rounds' }, origin);
+  const route = new URLSearchParams(shortcut);
+  assert.equal(route.get('tool'), 'oral.html');
+  assert.equal(route.get('library'), 'full');
+  assert.deepEqual(route.getAll('rehearsal'), ['rounds']);
+  for (const key of ['msecase', 'msepicks', 'format', 'view']) assert.equal(route.has(key), false, key);
+  const frame = (ref, url) => new URLSearchParams(routes.resource(ref, url).frameSuffix);
+  assert.equal(frame('oral.html', shortcut).get('rehearsal'), 'rounds');
+  assert.equal(frame('mse.html', shortcut).has('rehearsal'), false);
+  for (const url of [shortcut + '&rehearsal=rounds', '?tool=oral.html&rehearsal=other']) {
+    assert.equal(frame('oral.html', url).has('rehearsal'), false);
+  }
+  assert.equal(new URLSearchParams(routes.tab('library', shortcut)).has('rehearsal'), false);
+  const ordinary = open({ 'data-fd-open': 'oral.html' }, { search: shortcut });
+  assert.equal(new URLSearchParams(ordinary).has('rehearsal'), false);
 });

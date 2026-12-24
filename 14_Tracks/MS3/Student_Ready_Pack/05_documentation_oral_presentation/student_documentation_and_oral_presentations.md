@@ -41,6 +41,80 @@ Use patient language. Include:
 - Medication effects/adverse effects.
 - Goals or concerns for the day.
 
+<section id="quote-med-pass" class="bedside-case" aria-labelledby="qp-title">
+<h3 id="qp-title">What would you put in quotes?</h3>
+<div class="scene"><div><span class="kicker">8:10 p.m. · Evening med pass</span><p>The covering resident asks what happened with the evening antipsychotic. You find the patient by the dayroom phone.</p></div><img src="illustrations/therapy-chain-phone.avif" alt="The patient reaches for the dayroom phone." width="320" height="320"></div>
+<div class="slip"><div class="sliphead"><span>Sign-out draft</span><span>20:10</span></div>
+<p class="drafttext">Patient <button type="button" class="qp-word" data-flag="refused" aria-pressed="false" aria-controls="qp-evidence">refused</button> the evening dose because it <button type="button" class="qp-word" data-flag="quote" aria-pressed="false" aria-controls="qp-evidence">“knocked me out.”</button> <button type="button" class="qp-word" data-flag="promised" aria-pressed="false" aria-controls="qp-evidence">Will take it after the call.</button></p>
+<p class="slipfoot">Which part would you verify first? Tap a phrase.</p></div>
+<section id="qp-evidence" class="entry" hidden aria-labelledby="qp-ev-title"><div class="kicker">At the bedside</div><h4 id="qp-ev-title" tabindex="-1">Reconstruct the med pass</h4><p id="qp-lead" class="step-intro"></p>
+<details id="qp-nurse" class="nursing"><summary>Ask the nurse who offered the dose</summary><blockquote id="qp-rn-words">“I offered it at eight. They walked over to the phone. I still have the dose. It hasn’t been given.”</blockquote></details>
+<p class="srchint">Fictional patient · AI-generated voice</p>
+<figure class="qp-film" data-clip="opening" data-audio="audio/quote-med-pass/opening.mp3">
+  <figcaption>Your question at the phone · “What happened with your medicine?”</figcaption>
+  <div class="sound"><button type="button" class="qp-primary play">Play reply</button><button type="button" class="case-link read" aria-expanded="false" aria-controls="qp-transcript-opening">Read transcript</button></div>
+  <blockquote id="qp-transcript-opening" hidden>“<span data-start="0.08" data-end="3.9">Last night I could hardly keep my eyes open.</span> <span data-start="4.72" data-end="6.522" data-note-quote="">Let me call my daughter first.</span>”</blockquote>
+  <p class="feedback" role="status"></p>
+</figure>
+<div id="qp-follow" hidden><h5 class="subhead">What do you need to clarify?</h5>
+<div class="questions" role="group" aria-label="Choose a follow-up question"><button type="button" class="qp-secondary" data-ask="experience" aria-pressed="false">“What was last night like after you took it?”</button><button type="button" class="qp-secondary" data-ask="decision" aria-pressed="false">“What should I tell your nurse about tonight’s dose?”</button></div><figure class="qp-film" data-clip="experience" data-audio="audio/quote-med-pass/experience.mp3" hidden>
+  <figcaption>Patient · Last night</figcaption>
+  <div class="sound"><button type="button" class="qp-primary play">Play reply</button><button type="button" class="case-link read" aria-expanded="false" aria-controls="qp-transcript-experience">Read transcript</button></div>
+  <blockquote id="qp-transcript-experience" hidden>“<span data-start="0.08" data-end="3.78">I took the pill and fell asleep before she called.</span> <span data-start="4.12" data-end="10.762">I don't know if it was the pill or if I was just wiped out.</span>”</blockquote>
+  <p class="feedback" role="status"></p>
+</figure>
+<figure class="qp-film" data-clip="decision" data-audio="audio/quote-med-pass/decision.mp3" hidden>
+  <figcaption>Patient · Tonight’s dose</figcaption>
+  <div class="sound"><button type="button" class="qp-primary play">Play reply</button><button type="button" class="case-link read" aria-expanded="false" aria-controls="qp-transcript-decision">Read transcript</button></div>
+  <blockquote id="qp-transcript-decision" hidden>“<span data-start="0.16" data-end="2.82">Send her back when I'm off the phone.</span> <span data-start="3.04" data-end="4.86">I'll talk it over with her.</span> <span data-start="5.16" data-end="7.402" data-note-quote="">I haven't decided about the pill.</span>”</blockquote>
+  <p class="feedback" role="status"></p>
+</figure></div>
+<p class="srchint" id="qp-unlock" role="status">Hear the nurse’s account and the patient’s reply. Then ask a follow-up before revising.</p>
+</section>
+<section id="qp-editor" class="entry" hidden aria-labelledby="qp-edit-title"><div class="kicker">20:10 · Your entry</div><h4 id="qp-edit-title" tabindex="-1">Which note can you support?</h4>
+<p id="qp-rn-prefix">At 20:10, the RN reported that the 20:00 dose had been offered and not yet given.</p>
+<p id="qp-note-task">Choose the patient account that belongs with the nurse’s report.</p>
+<div class="choices" id="qp-note-options" role="group" aria-labelledby="qp-note-task"></div><p class="feedback" id="qp-note-feedback" role="status"></p></section>
+<section id="qp-review" class="entry" hidden aria-labelledby="qp-review-title"><div class="kicker">Chart timeline</div><h4 id="qp-review-title" tabindex="-1">20:10 · Initial entry</h4>
+<div class="working"><p id="qp-revision"></p>
+<details id="qp-trace"><summary>Hear the reply behind this quote</summary><blockquote id="qp-trace-words"></blockquote><audio id="qp-trace-audio" controls preload="none" aria-label="Patient reply behind the quoted words"></audio></details></div>
+<details id="qp-detail"><summary>Review the sources for this entry</summary><div id="qp-sources"></div></details>
+<button type="button" id="qp-edit-again" class="case-link">Choose another note</button>
+<div class="callback"><span class="label">20:40 · Resident follow-up</span><h5>A callback changes the record</h5>
+<button type="button" class="qp-secondary" id="qp-call" aria-expanded="false" aria-controls="qp-callback-body">Take the nurse’s callback</button>
+<div id="qp-callback-body" hidden><blockquote tabindex="-1" id="qp-rn-late">“I went back after the call. We talked it over, and I watched them take the dose at eight thirty-six. I just signed it off.”</blockquote><strong>Which line would you add now?</strong>
+<div class="choices" role="group" aria-label="Choose an addendum"><button type="button" class="qp-secondary" data-add="backdate" aria-pressed="false">20:10 — Patient agreed to take the dose after calling their daughter.</button><button type="button" class="qp-secondary" data-add="witness" aria-pressed="false">20:36 — I observed the patient take the scheduled dose.</button><button type="button" class="qp-secondary" data-add="report" aria-pressed="false">20:40 — RN reports observing the patient take the scheduled dose at 20:36.</button></div><p id="qp-add-feedback" role="status"></p><p class="final" id="qp-addendum" hidden></p></div></div></section>
+<footer><span>Fictional encounter</span><button type="button" id="qp-reset" class="case-link" hidden>Start again</button></footer>
+<audio id="qp-voice" preload="none"></audio><!-- Fictional AI patient voice. CapCut sentence cues follow the reviewed recording. -->
+<template id="qp-copy">
+  <span data-line="lead-refused">What did the nurse actually see when the dose was offered?</span>
+  <span data-line="lead-quote">Find the patient’s own words for what happened last night.</span>
+  <span data-line="lead-promised">Find out what the patient is asking the nurse to do after the call.</span>
+  <span data-line="unlock-opening">Hear or read the patient’s first reply to choose a follow-up.</span>
+  <span data-line="unlock-nurse">Check with the nurse who offered the dose before you choose an entry.</span>
+  <span data-line="unlock-follow">Hear or read a follow-up answer before choosing your entry.</span>
+  <span data-line="cause-error">The patient said last night’s medication “knocked me out” and attributed the sleepiness to the dose.</span>
+  <span data-line="intent-error">They asked the nurse to come back and agreed to take the dose after the phone call.</span>
+  <span data-line="caution-decided">Check the commitment in your note. The patient agreed to talk with the nurse and said they had not decided about the dose.</span>
+  <span data-line="caution-pending">Check the commitment in your note. The patient asked to call their daughter first. You have yet to clarify what they intend to do about tonight’s dose.</span>
+  <span data-line="caution-cause">Check the cause you assigned. The patient can describe sleepiness. This encounter does not establish what caused it.</span>
+  <span data-line="observed">The patient was by the dayroom phone. You did not witness the medication offer.</span>
+  <span data-line="rn">The 20:00 dose was offered and had not been given at 20:10.</span>
+  <span data-line="last-night">The patient recalls taking the pill and falling asleep. They are unsure why they were sleepy.</span>
+  <span data-line="tonight">The patient asked the nurse to return for a conversation and explicitly said the decision was still open.</span>
+  <span data-line="undecided">Whether the patient will ultimately take the dose.</span>
+  <span data-line="unasked">What the patient wants to do about tonight’s dose. That question has not been answered.</span>
+  <span data-line="sample-decided">They asked the nurse to come back and said, “I haven’t decided about the pill.”</span>
+  <span data-line="sample-pending">They asked, “Let me call my daughter first.” Their decision about tonight’s dose is unclear.</span>
+  <span data-line="sample-experience">The patient recalled falling asleep after last night’s pill and was unsure why.</span>
+  <span data-line="sample-opening">At the phone, the patient described feeling sleepy last night.</span>
+  <span data-line="add-backdate">The later dose tells you what happened at 20:36. It cannot establish what the patient had decided at 20:10.</span>
+  <span data-line="add-witness">You received the callback. The nurse was the witness. Who belongs in that sentence?</span>
+  <span data-line="add-report">The entry identifies the witness, the time the dose was taken, and when you learned about it.</span>
+  <span data-line="addendum">20:40 addendum — RN reports observing the patient take the evening dose at 20:36.</span>
+</template>
+</section>
+
 ### MSE
 
 Focus on changes and clinically relevant findings.
@@ -201,7 +275,7 @@ Use when handing off a psychiatric patient:
 <div><button type="button" data-pick="owner" aria-pressed="false" aria-controls="ns-source-owner">Who agreed to check in?</button><p id="ns-source-owner" hidden><strong>Maya, evening nurse</strong> · “I’m Sam’s nurse tonight. I can take the check-in.”</p></div>
 </div><button type="button" class="ns-primary" id="ns-send">Hand over to the night resident <span aria-hidden="true">→</span></button></section>
 <section id="ns-received" hidden aria-labelledby="ns-resident-label">
-<div class="ns-reader"><h4 class="case-kicker" id="ns-resident-label">Receiving resident</h4><blockquote id="ns-question" data-missing="none"></blockquote></div>
+<div class="ns-reader"><h4 class="case-kicker" id="ns-resident-label">Receiving resident</h4><blockquote id="ns-question" data-missing="none"></blockquote><div id="ns-recording"></div></div>
 <div id="ns-repair"><p class="ns-brief">Say what you’d add to the handoff. Then check the detail with the day team.</p><button type="button" class="ns-primary" id="ns-clarify">Clarify with the day team</button></div>
 <div class="case-choices"><button type="button" id="ns-edit" class="case-link">Edit handoff</button><button type="button" id="ns-reset" class="case-link">Start over</button></div></section>
 <footer>Fictional inpatient case · Evening sign-out</footer>
@@ -218,8 +292,9 @@ Use when handing off a psychiatric patient:
 <p data-heard="time-owner">“I’ve got the time, and Maya has the check-in. Does Sam want company during the call, or would they rather talk afterward?”</p>
 <p data-heard="wish">“Okay, I’ll give Sam some privacy. About what time is their sister calling?”</p>
 <p data-heard="wish-owner">“Maya’s checking in afterward. When is Sam expecting their sister to call?”</p>
-<p data-heard="wish-time">“Got it. Around seven, and Sam would like privacy. Who’s agreed to check in with them afterward?”</p>
-<p data-heard="wish-time-owner">“So, their sister’s calling around seven. Sam wants to take it alone, and Maya will check in afterward. Have I got that right?”</p>
+<p data-heard="wish-time" data-recording="audio/sam-evening-signout/SAM-07.mp3">“Got it. Around seven, and Sam would like privacy. Who’s agreed to check in with them afterward?”</p>
+<p data-heard="wish-time-owner" data-recording="audio/sam-evening-signout/SAM-08.mp3">“So, their sister’s calling around seven. Sam wants to take it alone, and Maya will check in afterward. Have I got that right?”</p>
+<div data-ns-player><p class="case-kicker">Receiving resident · Josh’s synthetic voice</p><audio controls preload="none" aria-label="Hear the receiving resident" aria-describedby="ns-question"></audio></div>
 <span data-ns-draft>Your handoff so far</span><span data-ns-sent>What you handed over</span><span data-ns-readback>Receiving resident · read-back</span>
 <span data-ns-editing>Editing your handoff.</span><span data-ns-restarted>New handoff. No details selected.</span><span data-ns-removed>Detail removed from the handoff.</span>
 </template>

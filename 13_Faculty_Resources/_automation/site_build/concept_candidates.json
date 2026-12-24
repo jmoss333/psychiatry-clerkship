@@ -1154,17 +1154,17 @@
       "id": "t_perinatal-pearl1",
       "source": "03_Core_Topics/Perinatal/perinatal_psychiatry_inpatient_teaching.md",
       "kind": "pearl",
-      "excerpt": "Postpartum psychosis is an emergency and is bipolar-spectrum until proven otherwise — screen for mania and admit. Reported incidence across population studies is ~0.9–2.6 per 1,000 women[^vanderkruik-2017-postpartum-psychosis-prevalence], usually within the first 1–4 weeks. In women with a prior postpartum psychosis, ~29% have a severe episode after a subsequent delivery; for women with both bipolar disorder and a prior postpartum episode the pooled data are insufficient to quote a number at all[^wesseloo-2016-postpartum-relapse] — so future pregnancies warrant advance planning either way.",
+      "excerpt": "Postpartum psychosis is an emergency and is bipolar-spectrum until proven otherwise — screen for mania and admit. Reported incidence across population studies is ~0.9–2.6 per 1,000 women[^vanderkruik-2017-postpartum-psychosis-prevalence], with onset typically within the first 4 postpartum weeks. In women with a prior postpartum psychosis, ~29% have a severe episode after a subsequent delivery; for women with both bipolar disorder and a prior postpartum episode the pooled data are insufficient to quote a number at all[^wesseloo-2016-postpartum-relapse] — so future pregnancies warrant advance planning either way.",
       "targets": [
         {
           "id": "t_perinatal-pearl1:1",
           "text": "Postpartum psychosis",
-          "contentRevision": 2
+          "contentRevision": 3
         },
         {
           "id": "t_perinatal-pearl1:2",
           "text": "bipolar-spectrum",
-          "contentRevision": 2
+          "contentRevision": 3
         }
       ]
     },
@@ -1459,14 +1459,15 @@
       "id": "t_sud-pearl1",
       "source": "03_Core_Topics/SUD_Withdrawal/substance_use_inpatient_teaching.md",
       "kind": "pearl",
-      "excerpt": "Alcohol and benzodiazepine withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal — match your urgency accordingly.",
+      "excerpt": "Alcohol and benzodiazepine withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal — match your urgency accordingly, and still ask about suicidal thoughts during the stimulant crash and plan for lost opioid tolerance at discharge.",
       "targets": [
         {
           "id": "t_sud-pearl1:1",
           "text": "Alcohol and benzodiazepine",
-          "contentRevision": 1
+          "contentRevision": 2
         }
-      ]
+      ],
+      "reviewNote": "FACULTY REVIEW REQUIRED: changed source wording replaces the published face; no clinical approval is recorded here."
     },
     {
       "id": "t_sud-pearl2",
@@ -1485,12 +1486,12 @@
       "id": "t_sud-pearl3",
       "source": "03_Core_Topics/SUD_Withdrawal/substance_use_inpatient_teaching.md",
       "kind": "pearl",
-      "excerpt": "Thiamine before (or with) glucose in withdrawal and refeeding — but never delay dextrose for documented hypoglycemia; give the sugar immediately and the thiamine as soon as it is in hand.",
+      "excerpt": "Treat hypoglycemia immediately. Give thiamine promptly when indicated.",
       "targets": [
         {
           "id": "t_sud-pearl3:1",
-          "text": "Thiamine",
-          "contentRevision": 1
+          "text": "immediately",
+          "contentRevision": 2
         }
       ]
     },
@@ -1498,7 +1499,7 @@
       "id": "t_sud-pearl4",
       "source": "03_Core_Topics/SUD_Withdrawal/substance_use_inpatient_teaching.md",
       "kind": "pearl",
-      "excerpt": "Do not start buprenorphine until objective withdrawal is on board (COWS roughly greater than or equal to 8 to 12) or you may precipitate withdrawal. With fentanyl, precipitated withdrawal is uncommon; the first treatment is more buprenorphine. Low-dose and high-dose initiation are recognised alternatives your team may use.",
+      "excerpt": "Do not start buprenorphine until objective withdrawal is on board (COWS roughly greater than or equal to 8 to 12) or you may precipitate withdrawal. With fentanyl, precipitated withdrawal still happens in a minority of standard starts, so plan the start with your team; if it happens, the first treatment is more buprenorphine. Low-dose and high-dose initiation are recognised alternatives your team may use.",
       "targets": [
         {
           "id": "t_sud-pearl4:1",
@@ -1860,14 +1861,15 @@
       "id": "ect_neuromodulation-pearl5",
       "source": "05_Psychopharmacology/ECT_Neuromodulation/ect_neuromodulation_inpatient_teaching.md",
       "kind": "pearl",
-      "excerpt": "Ketamine/esketamine act within hours on depressive symptoms — they do not substitute for monitoring, means restriction, or safety planning, and effectiveness in reducing suicidal ideation itself is not established; esketamine needs REMS monitoring.",
+      "excerpt": "Ketamine/esketamine act within hours on depressive symptoms — they do not substitute for monitoring, means restriction, or safety planning. Esketamine has no established effect on suicidality and needs REMS monitoring; IV ketamine (off-label) can lower suicidal-ideation scores short-term, but nothing shows it prevents suicidal behaviour.",
       "targets": [
         {
           "id": "ect_neuromodulation-pearl5:1",
           "text": "Ketamine/esketamine",
-          "contentRevision": 1
+          "contentRevision": 2
         }
-      ]
+      ],
+      "reviewNote": "FACULTY REVIEW REQUIRED: changed source wording or proposed target replaces the published face; no clinical approval is recorded here."
     },
     {
       "id": "ect_neuromodulation-pearl6",
