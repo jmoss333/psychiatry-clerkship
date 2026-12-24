@@ -214,7 +214,7 @@ for (const site of ['ms3', 'res']) {
           await expect(page.locator('.governance-badge, .fd-kit__pending')).toHaveCount(0);
           if (view !== 'today') await expect(
             view === 'full' ? page.locator('.fd-collink') : essentialsResources(page),
-          ).toHaveCount(view === 'full' ? (site === 'ms3' ? 91 : 95) : (site === 'ms3' ? 31 : 35)); // MS3 +1: Prepare for Tomorrow; MS3 full +1: ms3_book_catalog.md (2026-11-19); resident inventory unchanged.
+          ).toHaveCount(view === 'full' ? (site === 'ms3' ? 93 : 97) : (site === 'ms3' ? 31 : 35)); // Three Chairs adds one Everything tile per edition; MS3 full +1: ms3_book_catalog.md (2026-11-19).
           await expect(page).toHaveScreenshot(`essentials-${site}-${view}-${viewport.label}.png`);
         });
       }

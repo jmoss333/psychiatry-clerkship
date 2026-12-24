@@ -1088,17 +1088,17 @@
    "review": null,
    "page": "t_perinatal.md",
    "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
-   "claim": "Reported incidence across population studies is ~0.9–2.6 per 1,000 women, usually within the first 1–4 weeks.",
+   "claim": "Reported incidence across population studies is ~0.9–2.6 per 1,000 women, with onset typically within the first 4 postpartum weeks.",
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Brown et al. · 1972 · The British Journal of Psychiatry",
-     "sourceId": "brown-1972-expressed-emotion",
+     "t": "U.S. Food and Drug Administration · 2025",
+     "sourceId": "clozapine-rems",
      "key": "A"
     },
     {
-     "t": "Linehan et al. · 2006 · Arch Gen Psychiatry",
-     "sourceId": "linehan-2006-dbt-vs-experts",
+     "t": "Schwenker et al. · 2023 · Cochrane Database Syst Rev",
+     "sourceId": "schwenker-2023",
      "key": "B"
     },
     {
@@ -1128,17 +1128,17 @@
    "review": null,
    "page": "t_perinatal.md",
    "sourceId": "wesseloo-2016-postpartum-relapse",
-   "claim": "In bipolar disorder, stopping maintenance medication nearly triples postpartum relapse (pooled ~35% overall; ~66% off medication vs ~23% on prophylaxis), so \"stop everything\" is itself a high-risk decision.",
+   "claim": "In women with bipolar disorder, pooled postpartum relapse was 66% among those medication-free during pregnancy vs 23% with prophylactic medication.",
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Brodsky et al. · 2025 · Am J Psychiatry",
-     "sourceId": "brodsky-2025",
+     "t": "De et al. · 2025 · Clin Psychol Psychother",
+     "sourceId": "desalve-2025",
      "key": "A"
     },
     {
-     "t": "Strawn et al. · 2007 · The American Journal of Psychiatry",
-     "sourceId": "strawn-2007-neuroleptic-malignant-syndrome",
+     "t": "Mahon · 2024 · Community Ment Health J",
+     "sourceId": "mahon-2024",
      "key": "B"
     },
     {
