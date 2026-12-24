@@ -684,10 +684,11 @@ class FrontdoorCatalogTest(unittest.TestCase):
         ]
 
         # Keep the independent reviewed totals so a change in the authored source must
-        # be acknowledged. The single increment on each site is the shared listening lab.
+        # be acknowledged. Three Chairs and the Family Turn Map each
+        # add one entry to each full Library and none to Essentials.
         shared_refs = [ref for column in curriculum["libraryColumns"] for ref in column["refs"]]
         for site, payload, library_count, count in (
-            ("ms3", ms3, 92, 31), ("resident", resident, 97, 35),
+            ("ms3", ms3, 93, 31), ("resident", resident, 98, 35),
         ):
             selection = payload["curriculum"]["essentials"]
             essential_refs = [ref for section in selection for ref in section["refs"]]
@@ -701,6 +702,7 @@ class FrontdoorCatalogTest(unittest.TestCase):
             self.assertCountEqual(library_refs, expected_refs, site)
             self.assertEqual(library_refs.count("family-listening-lab.html"), 1, site)
             self.assertEqual(library_refs.count("family-turn-map.html"), 1, site)
+            self.assertEqual(library_refs.count("three-chairs.html"), 1, site)
             placed_refs = set(library_refs)
             self.assertEqual(selection, curriculum["essentials"][site])
             self.assertEqual(len(essential_refs), count)

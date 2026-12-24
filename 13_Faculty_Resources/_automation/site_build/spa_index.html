@@ -721,6 +721,12 @@
      Reader's optional podcast/book block. Same verified-needle injection as FD_PAIRINGS; the
      resident build swaps in its own value. A draft map inlines {pages:{}}, so nothing renders. */
   var FD_MEDIA=null;
+  /* The Reader's "Listen" player (narration_index.py over 12_Media/narration/narration_manifest.json),
+     READ-ONLY: {voice, pages:{ref:{src, minutes, reviewedAt}}}. Same verified-needle injection as
+     FD_MEDIA; the resident build inherits it through the MS3 copy. Only Clinical-Review-approved
+     narrations whose page is still attested at the hash they were written from are listed, so a
+     draft or stale narration renders nothing. */
+  var FD_NARRATION=null;
   /* The newest Case of the Week (cotw_archive_block.newest), READ-ONLY, for Today's "new this
      week" row (fd_today.js fdNewCase). Same verified-needle injection as FD_MEDIA, and the
      resident build swaps in its own edition. {slug, title, date}: the renderer shows it only for
@@ -2180,7 +2186,10 @@
     if(s.tab==='path')return {f:'__path__',t:'Path',k:'special'};
     if(s.tab==='library')return {f:'__library__',t:'Library',k:'special'};
     if(s.tab==='care')return {f:'__care__',t:'Patient care resources',k:'special'};
-    return {f:'__home__',t:'Today',k:'special'};
+    /* The 'today' tab's label (library-first, D53 option B, 2026-12-14). Inline rather than
+       fdAppMode(): this runs in the first script block, before fd_shell.js has loaded. */
+    var homeApp=s.appMode===true||s.appInvite===true||s.roleId==='app'||s.role==='app';
+    return {f:'__home__',t:homeApp?'On shift':'This week',k:'special'};
   }
   function fdAdoptSpecialContext(state){
     var item=fdSpecialItemForState(state);
@@ -2232,7 +2241,7 @@
   }
   function announceRoute(item){
     var rs=document.getElementById('routeStatus');
-    if(rs){ rs.textContent=!item?'':((item.f==='__home__'?'Today':(item.f==='__progress__'?'Progress':(item.f==='__start__'?'Start here':(item.f==='__path__'?'Path':item.t))))+' loaded'); }
+    if(rs){ rs.textContent=!item?'':((item.f==='__home__'?(item.t||'This week'):(item.f==='__progress__'?'Progress':(item.f==='__start__'?'Start here':(item.f==='__path__'?'Path':item.t))))+' loaded'); }
     var routeIdentity=fdRouteIdentity(item&&item.f);
     /* Resource completion can be the first announcement after a parameter-only route change.
        Treat that URL/ref change as navigation even when it did not require a new base scaffold. */
@@ -3207,7 +3216,7 @@
        shows the stored date, because a learner who came here looking for it deserves an answer
        rather than only a redirect -- reading the key is not a second home, writing it is. */
     var examSet=LS('cw_shelf_date')||'';
-    h+='<div class="hm-sec"><h2>Exam date</h2><div class="sub">'+(examSet?esc(examSet)+' — change it':'Not set — add it')+' in Settings, the ⚙ in the top bar. It paces what Today suggests.</div></div>';
+    h+='<div class="hm-sec"><h2>Exam date</h2><div class="sub">'+(examSet?esc(examSet)+' — change it':'Not set — add it')+' in Settings, the ⚙ in the top bar. It paces what This week suggests.</div></div>';
     var mb=masteryByBlueprint(); var mbStarted=mb.filter(function(x){return x.score!=null;});
     h+='<div class="hm-sec"><h2>Mastery by blueprint <span style="font-weight:400;color:var(--text-light)">· from your practice</span></h2>';
     if(!mbStarted.length){ h+='<div class="sub" style="margin:0 0 8px">Answer practice questions (or topic quizzes) and this fills in — one bar per exam blueprint area.</div>'; }
@@ -3523,6 +3532,7 @@
     out.thread={caseArc:typeof FD_CASE_ARC!=='undefined'?FD_CASE_ARC:null,
       pairings:typeof FD_PAIRINGS!=='undefined'?FD_PAIRINGS:null,
       media:typeof FD_MEDIA!=='undefined'?FD_MEDIA:null,
+      narration:typeof FD_NARRATION!=='undefined'?FD_NARRATION:null,
       audience:typeof FD_AUDIENCE!=='undefined'?FD_AUDIENCE:''};
     /* Supervisor feedback notes: read fresh on every render, the store staying their single home
        (fd_state.js). The controller writes it above the render, so the list a save repaints is

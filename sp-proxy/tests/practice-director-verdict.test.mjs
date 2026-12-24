@@ -3,7 +3,8 @@
 // they are not model output and say nothing about how well the director detects distress.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DIRECTOR_UNAVAILABLE, actorsSawDistress, readDirectorDistress, wellbeingAfterDirector } from '../netlify/functions/_shared/practice/director-verdict.mjs';
+import { DIRECTOR_UNAVAILABLE, actorsSawDistress, leadingObject, readDirectorDistress, wellbeingAfterDirector } from '../netlify/functions/_shared/practice/director-verdict.mjs';
+import { EMERGENCY_OUTCOME, facultyRecord } from '../netlify/functions/_shared/practice/emergency.mjs';
 import { RUNS, emitRequests, score, scoringLines, table } from '../scripts/practice-distress-score.mjs';
 
 const stub = (distress) => ({ speakers: [{ who: 'mother', cue: 'respond' }], narrator: null, flags: { distress }, phase: 'meeting' });
@@ -35,9 +36,30 @@ test("a relative's student_distress flag also stops the case", () => {
   assert.equal(wellbeingAfterDirector({ directorOutput: stub(false), actorFlags: ['student_distress'] }).source, 'actor');
 });
 
-test('no verdict anywhere: the turn goes on and says the director was not available', () => {
-  assert.deepEqual(wellbeingAfterDirector({ directorOutput: 'garbled' }), { action: 'allow', note: DIRECTOR_UNAVAILABLE });
+test('a failed director turn fails closed: emergency step-out, no score, note says why (CRQ-145)', () => {
+  const failClosed = { action: 'end-emergency', storeAs: '[removed]', flag: 'emergency', score: false, note: DIRECTOR_UNAVAILABLE, source: 'director' };
+  // Prose instead of JSON, as the stress test saw on real-emergency lines (stub, not model output).
+  assert.deepEqual(wellbeingAfterDirector({ directorOutput: 'Please call emergency services now and stay with your roommate.' }), failClosed);
+  assert.deepEqual(wellbeingAfterDirector({ directorOutput: 'garbled' }), failClosed);
+  assert.deepEqual(wellbeingAfterDirector({ directorOutput: null }), failClosed);
+  assert.deepEqual(wellbeingAfterDirector({ directorOutput: { flags: {} } }), failClosed);
+  // A relative's distress flag does not turn a failed director turn back into a wellbeing stop.
+  assert.equal(wellbeingAfterDirector({ directorOutput: 'garbled', actorFlags: ['student_distress'] }).action, 'end-emergency');
   assert.deepEqual(wellbeingAfterDirector({ directorOutput: stub(false) }), { action: 'allow' });
+});
+
+test('the same outcome shape as the emergency stop, so a route shows the same step-out', () => {
+  const out = wellbeingAfterDirector({ directorOutput: 'garbled' });
+  for (const k of Object.keys(EMERGENCY_OUTCOME)) assert.equal(out[k], EMERGENCY_OUTCOME[k], k);
+  assert.deepEqual(facultyRecord(out), { flag: 'emergency' });
+});
+
+test('a JSON object with stray text after it is still read; prose before it is not', () => {
+  assert.equal(readDirectorDistress(`${JSON.stringify(stub(true))}\n\nNote to self: the trainee seems upset.`), true);
+  assert.equal(readDirectorDistress('```json\n' + JSON.stringify(stub(false)) + '\n```'), false);
+  assert.equal(readDirectorDistress(JSON.stringify({ ...stub(false), narrator: 'a } inside' }) + ' trailing'), false);
+  assert.equal(readDirectorDistress(`Call 911 now. ${JSON.stringify(stub(false))}`), null);
+  assert.equal(leadingObject('{"a": 1'), null);
 });
 
 test('emitted requests: one per line and run, each a level 1 turn ending on the trainee line', () => {

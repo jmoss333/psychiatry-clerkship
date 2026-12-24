@@ -98,7 +98,8 @@ test('nav items: exact inventory + HTTP 200 + non-empty content', async ({ reque
   // +1 MS3 on 2026-10-03: prepare-for-tomorrow.html.
   // +2 both on 2026-10-27: maine_law.md and maine-law-navigator.html (Assess Safety and Acuity).
   // +1 both on 2026-10-27: family-meeting-sim.html (Work with Family and Systems).
-  expect(items).toHaveLength((isResidentProject(testInfo.project.name) ? 109 : 100) + COTW_WEEKS);
+  // +2 both for family-listening-lab.html and three-chairs.html; +1 both for family-turn-map.html.
+  expect(items).toHaveLength((isResidentProject(testInfo.project.name) ? 110 : 101) + COTW_WEEKS);
   expect(items.filter(item => item.f === 'rotation-curator.html').map(({
     t, f, k, hidden,
   }) => ({ t, f, k, hidden }))).toEqual([{
@@ -166,8 +167,8 @@ test('Front Door Library exactly matches the projected placed refs', async ({ pa
   const rendered = await page.locator('.fd-collink[data-fd-open]').evaluateAll(controls => (
     controls.map(control => control.getAttribute('data-fd-open')).sort()
   ));
-  // The shared Full Library count includes the Family Turn Map.
-  const expectedCount = isResidentProject(testInfo.project.name) ? 97 : 92;
+  // The shared Full Library count includes Three Chairs and the Family Turn Map.
+  const expectedCount = isResidentProject(testInfo.project.name) ? 98 : 93;
 
   expect(new Set(expected).size).toBe(expectedCount);
   expect(new Set(rendered).size).toBe(expectedCount);

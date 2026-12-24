@@ -220,6 +220,7 @@ _TOOLKW_MS3 = {
     "diagnostic-reasoning.html": "diagnostic reasoning workbench differential diagnosis problem representation illness script bayesian updating diagnostic humility anchoring premature closure syndrome formulation inpatient psychiatry case practice delirium catatonia mania psychosis substance trauma personality",
     "family-systems.html": "family systems practice collateral call family meeting discharge barrier map expressed emotion psychoeducation confidentiality boundaries means safety caregiver support inpatient psychiatry",
     "family-turn-map.html": "family meeting speaking turns patient voice interruption invite patient to finish student communication",
+    "three-chairs.html": "three chairs empty chair going home what stays private checking in rupture repair Sam Jo family meeting communication boundaries privacy listening consent expectations handoff support person",
     "family-listening-lab.html": "family meeting listening communication repair clarification patient voice support person student role-play",
     "family-meeting-sim.html": "family meeting simulator simulation rehearsal angry parent ambivalent spouse silent teen adolescent guardian discharge meeting involuntary hold interpreter household co-parents two homes older adult psychosis siblings struggling parent validation agenda safety planning means safety firearm non-blaming repair",
     "one-patient-six-weeks.html": "one patient six weeks longitudinal case arc six week rotation timeline alliance interview mental status exam differential diagnosis medical rule out medication ambivalence family collateral safety suicide discharge handoff reflection",
@@ -1455,7 +1456,11 @@ SW_NETLIFY_RESERVED_ROOT_NAMES = {"_headers", "_redirects", "netlify.toml"}
 # content PR (#1281) put the resident precache at 10,491,905 bytes, 6,145 over, and every
 # precached byte was pages, JSON, CSS or scripts. check-static-site.mjs (section 7c) enforces
 # the same number; test_common.py pins the two together.
-SW_PRECACHE_BUDGET_BYTES = 11 * 1024 * 1024
+# Raised 11 -> 12 MiB on 2026-12-19 (owner's decision, D-2026-12-19-01): with #1315 merged with
+# main, the resident precache came to 11,614,958 bytes, 80,622 over. Main had about 11 KB of
+# headroom, and the new file was a 91,646-byte case illustration (.webp). Case illustrations stay
+# precached so the exercises that use them keep their pictures offline.
+SW_PRECACHE_BUDGET_BYTES = 12 * 1024 * 1024
 SW_TEMPLATE_NAME = "sw_template.js"
 _SW_VERSION_ANCHOR = "VERSION='__VERSION__';"
 _SW_KILL_ANCHOR = "KILL=__KILL__;"
@@ -1597,7 +1602,7 @@ def emit_service_worker(out_dir, kill=None):
     - VERSION = sha256(one `path:sha256(bytes)` line per precached file, sorted,
       newline-joined)[:12] — deterministic and media-independent, so unrelated
       media re-encodes never bump the cache version (see module docstring).
-    - Budget: sum of precached byte sizes must stay <= 11 MiB, else the build
+    - Budget: sum of precached byte sizes must stay <= 12 MiB, else the build
       aborts via `sys.exit` with the offending size — a runaway precache list
       would make first-load worse for the offline win it's meant to buy.
     - `kill` (or env `SW_KILL=="1"`) emits `var KILL=true;`, which makes the
