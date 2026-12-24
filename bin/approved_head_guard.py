@@ -14,7 +14,10 @@ The two halves:
            reference and scope, THEN adds the `josh-approved` label. Receipt first, label
            second, so a `labeled` event never sees a label without its receipt.
 
-  check    (G2, run by .github/workflows/approved-head-guard.yml on every PR push)
+  check    (G2, run by .github/workflows/approved-head-guard.yml on every PR push; the PR
+           events reach it through approved-head-guard-relay.yml and `workflow_run`, see
+           `--from-workflow-run`; a scheduled sweep of every labelled PR runs
+           `--all-labelled`)
            No `josh-approved` label            -> pass.
            Label + full head matches receipt   -> pass.
            Label + changed head, or the label has no receipt
@@ -31,6 +34,14 @@ user's approval, not independent proof of human identity or authorization. Every
 `receipt` as the same account, so this is a tripwire against an honest session pushing after
 approval, not a control against a session that means to re-bless its own push. That needs the
 separate-identity cutover (T4) and CODEOWNERS.
+
+Returning a PR to draft is best effort. GitHub refuses `convertPullRequestToDraft` to the
+workflow's GITHUB_TOKEN ("Resource not accessible by integration"); there is no REST route for
+it. Until 2026-12-19 that refusal escaped as "could not check", so every real trip on a ready PR
+(#1400, 2026-12-17) ended red as exit 2 and replaced its `failure` status with `error`. Now a
+refused draft is reported (a short note beside the trip comment, the status text, the log) and
+the run still ends as a trip: exit 1 with a `failure` status. The label removal and the comment
+are what carry the revocation; the draft flag is a courtesy.
 
 Exit codes: 0 pass; 1 tripped / refused; 2 could not check (fails closed, changes nothing).
 Stdlib only; talks to GitHub through the `gh` CLI. No network in `fingerprint`.
@@ -55,6 +66,7 @@ DEFAULT_RECEIPT_AUTHORS = ("jmoss333",)
 DEFAULT_TRIP_AUTHORS = ("github-actions[bot]",)
 TRIP_SENTENCE = "head changed after approval — re-approval needed"
 TRIP_MARKER = "<!-- approved-head-guard: tripped -->"
+DRAFT_REFUSED_MARKER = "<!-- approved-head-guard: draft-refused -->"
 CHAT_APPROVAL_REF_RE = re.compile(
     r"chat://thread/[A-Za-z0-9][A-Za-z0-9._-]{0,127}"
     r"#message/[A-Za-z0-9][A-Za-z0-9._-]{0,127}"
@@ -301,6 +313,15 @@ def trip_comment(decision: Decision, receipt: Optional[Receipt], head_sha: str,
     return "\n".join(lines)
 
 
+def draft_refused_comment() -> str:
+    return "\n".join([
+        DRAFT_REFUSED_MARKER,
+        "The guard could not return this PR to draft: GitHub does not let the workflow token do "
+        "that. Treat it as a draft until a fresh approval receipt is posted. The label removal "
+        "and the comment above still stand.",
+    ])
+
+
 # --------------------------------------------------------------------------- GitHub (via gh)
 
 Runner = Callable[[Sequence[str], Optional[str]], str]
@@ -313,6 +334,10 @@ def gh_runner(args: Sequence[str], stdin: Optional[str] = None) -> str:
     return proc.stdout
 
 
+def _is_pr_number(value) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
 class GitHub:
     def __init__(self, repo: str, run: Runner = gh_runner):
         if not SAFE_REPO.fullmatch(repo or ""):
@@ -322,6 +347,12 @@ class GitHub:
 
     def pull(self, number: int) -> dict:
         return json.loads(self.run(["api", f"repos/{self.repo}/pulls/{number}"], None))
+
+    def pulls_for_commit(self, sha: str) -> list:
+        if not SAFE_SHA.fullmatch(sha or ""):
+            raise GuardError("commit SHA is invalid")
+        return json.loads(self.run(["api", f"repos/{self.repo}/commits/{sha}/pulls"], None)
+                          or "[]")
 
     def comments(self, number: int) -> list:
         out = self.run(["api", "--paginate", "--slurp",
@@ -348,11 +379,28 @@ class GitHub:
     def to_draft(self, number: int) -> None:
         self.run(["pr", "ready", str(number), "--undo", "-R", self.repo], None)
 
-    def status(self, sha: str, ok: bool, description: str) -> None:
-        payload = {"state": "success" if ok else "failure", "context": STATUS_CONTEXT,
-                   "description": description[:139]}
+    def status(self, sha: str, ok: bool, description: str, state: str = "") -> None:
+        state = state or ("success" if ok else "failure")
+        if state not in ("success", "failure", "error"):
+            raise GuardError(f"commit status state {state!r} is invalid")
+        payload = {"state": state, "context": STATUS_CONTEXT, "description": description[:139]}
         self.run(["api", "-X", "POST", f"repos/{self.repo}/statuses/{sha}", "--input", "-"],
                  json.dumps(payload))
+
+    def labelled_pulls(self) -> list:
+        """Open PR numbers that carry the label, read from the issues API (PRs are issues)."""
+        out = self.run(["api", "--paginate", "--slurp",
+                        f"repos/{self.repo}/issues?state=open&labels={LABEL}&per_page=100"], None)
+        pages = json.loads(out or "[]")
+        numbers = []
+        for page in pages:
+            for item in page if isinstance(page, list) else [page]:
+                if not isinstance(item, dict) or not isinstance(item.get("pull_request"), dict):
+                    continue
+                number = item.get("number")
+                if _is_pr_number(number) and number not in numbers:
+                    numbers.append(number)
+        return numbers
 
 
 def _fetch_pr(repo_dir: str, number: int, base_ref: str) -> tuple[str, str]:
@@ -465,16 +513,153 @@ def cmd_check(args, gh: Optional[GitHub] = None) -> int:
         with open(step_summary, "a", encoding="utf-8") as fh:
             fh.write(summary + "\n")
 
+    draft_refused = ""
     if args.apply and not decision.ok:
         if "comment" in decision.actions:
             gh.comment(args.pr, trip_comment(decision, receipt, head, current_fp))
         if "unlabel" in decision.actions:
             gh.remove_label(args.pr)
         if "draft" in decision.actions and not pull.get("draft"):
-            gh.to_draft(args.pr)
+            try:
+                gh.to_draft(args.pr)
+            except GuardError as exc:
+                # Best effort: the token may not convert to draft. The trip stands (exit 1).
+                draft_refused = str(exc)
+                print(f"approved-head-guard PR #{args.pr}: could not return to draft: {exc}",
+                      file=sys.stderr)
+                if step_summary:
+                    with open(step_summary, "a", encoding="utf-8") as fh:
+                        fh.write(f"PR #{args.pr}: could not return to draft: {exc}\n")
+                if "comment" in decision.actions:
+                    gh.comment(args.pr, draft_refused_comment())
     if args.status:
-        gh.status(head, decision.ok, decision.reason)
+        reason = decision.reason
+        if draft_refused:
+            reason = f"{reason} (not returned to draft: token refused)"
+        gh.status(head, decision.ok, reason)
     return 0 if decision.ok else 1
+
+
+RELAY_WORKFLOW_PATH = ".github/workflows/approved-head-guard-relay.yml"
+
+
+def prs_from_workflow_run(event: dict, gh: GitHub) -> list:
+    """The open PR numbers a relay run stands for, read from a `workflow_run` event.
+
+    The relay (approved-head-guard-relay.yml) runs on `pull_request` with no permissions and
+    does nothing but finish. Its completion starts the guard from `main`, so the PR's own copy of
+    this script and of the guard workflow is never what judges it. Only numbers and SHAs are
+    taken from the event, each checked against a strict pattern; everything the decision rests
+    on (labels, head, receipts) is re-read from the API.
+    """
+    run = event.get("workflow_run") or {}
+    if run.get("event") != "pull_request":
+        raise GuardError(f"workflow_run came from a {run.get('event')!r} run, not pull_request")
+    run_path = str(run.get("path") or "")
+    if run_path != RELAY_WORKFLOW_PATH and not run_path.startswith(RELAY_WORKFLOW_PATH + "@"):
+        raise GuardError(f"workflow_run came from {run_path!r}, not the relay")
+    numbers = []
+    pull_requests = run.get("pull_requests") or []
+    if not isinstance(pull_requests, list):
+        raise GuardError("workflow_run pull_requests is not a list")
+    for pr in pull_requests:
+        number = pr.get("number") if isinstance(pr, dict) else None
+        if _is_pr_number(number) and number not in numbers:
+            numbers.append(number)
+    if numbers:
+        return numbers
+    # GitHub leaves pull_requests empty in some cases (some stacked bases; heads in a fork, which
+    # this lookup may not find either); fall back to the PRs whose current head is the commit the
+    # relay ran on.
+    head_sha = _event_head_sha(event)
+    if not head_sha:
+        raise GuardError("workflow_run head SHA is missing")
+    for pr in gh.pulls_for_commit(head_sha):
+        if not isinstance(pr, dict):
+            continue
+        number = pr.get("number")
+        if (pr.get("state") == "open" and (pr.get("head") or {}).get("sha") == head_sha
+                and _is_pr_number(number) and number not in numbers):
+            numbers.append(number)
+    return numbers
+
+
+def _event_head_sha(event: dict) -> str:
+    run = event.get("workflow_run") if isinstance(event, dict) else None
+    sha = str((run or {}).get("head_sha") or "") if isinstance(run, dict) else ""
+    return sha if SAFE_SHA.fullmatch(sha) else ""
+
+
+def _post_could_not_check(args, gh: GitHub, sha: str, exc: Exception) -> None:
+    """Fail closed where the PR shows it: an `error` status on the head the run was about.
+
+    Runs started by `workflow_run` or `schedule` are not listed among a PR's checks, so a guard
+    that could not decide would otherwise be visible only in the Actions tab.
+    """
+    if not (args.status and SAFE_SHA.fullmatch(sha or "")):
+        return
+    try:
+        gh.status(sha, False, f"could not check: {exc}", state="error")
+    except Exception as post_exc:  # the exit code still says 2; never mask the first error
+        print(f"approved-head-guard: could not post the error status: {post_exc}",
+              file=sys.stderr)
+
+
+def _check_each(args, gh: GitHub, numbers: Sequence[int], fallback_sha: str = "") -> int:
+    """cmd_check for every PR; the worst result wins (2 > 1 > 0)."""
+    worst = 0
+    for number in numbers:
+        one = argparse.Namespace(**{**vars(args), "pr": number})
+        try:
+            code = cmd_check(one, gh)
+        except GuardError as exc:
+            print(f"approved-head-guard: PR #{number}: could not check: {exc}", file=sys.stderr)
+            sha = fallback_sha
+            try:
+                sha = (gh.pull(number).get("head") or {}).get("sha", "") or fallback_sha
+            except Exception:  # the head is unreadable too; use the event's, if any
+                pass
+            _post_could_not_check(args, gh, sha, exc)
+            code = 2
+        worst = max(worst, code)
+    return worst
+
+
+def cmd_check_workflow_run(args, gh: Optional[GitHub] = None) -> int:
+    """G2 for every PR a relay run stands for; the worst result wins (2 > 1 > 0)."""
+    gh = gh or GitHub(args.repo)
+    path = args.event_path or os.environ.get("GITHUB_EVENT_PATH", "")
+    if not path:
+        raise GuardError("no workflow_run event: set GITHUB_EVENT_PATH or --event-path")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            event = json.load(fh)
+    except (OSError, ValueError) as exc:
+        raise GuardError(f"workflow_run event is unreadable: {exc}") from exc
+    head_sha = _event_head_sha(event)
+    try:
+        numbers = prs_from_workflow_run(event, gh)
+    except GuardError as exc:
+        _post_could_not_check(args, gh, head_sha, exc)
+        raise
+    if not numbers:
+        print("approved-head-guard: no open PR has this head any more — nothing to guard")
+        return 0
+    return _check_each(args, gh, numbers, head_sha)
+
+
+def cmd_check_all_labelled(args, gh: Optional[GitHub] = None) -> int:
+    """The scheduled sweep: G2 for every open PR that carries the label.
+
+    It starts from main on a schedule, so a PR that edits, renames or removes the relay cannot
+    stop it; a labelled PR whose head moved is tripped by the next sweep at the latest.
+    """
+    gh = gh or GitHub(args.repo)
+    numbers = gh.labelled_pulls()
+    if not numbers:
+        print(f"approved-head-guard: no open PR carries `{LABEL}` — nothing to guard")
+        return 0
+    return _check_each(args, gh, numbers)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -493,7 +678,16 @@ def build_parser() -> argparse.ArgumentParser:
     ):
         s = sub.add_parser(name, help=helptext)
         s.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", ""))
-        s.add_argument("--pr", type=int, required=True)
+        if name == "receipt":
+            s.add_argument("--pr", type=int, required=True)
+        else:
+            target = s.add_mutually_exclusive_group(required=True)
+            target.add_argument("--pr", type=int)
+            target.add_argument("--from-workflow-run", action="store_true",
+                                help="check the PR(s) behind the relay run in GITHUB_EVENT_PATH")
+            target.add_argument("--all-labelled", action="store_true",
+                                help=f"check every open PR that carries `{LABEL}` (the sweep)")
+            s.add_argument("--event-path", default="", help=argparse.SUPPRESS)  # tests
         s.add_argument("--base-ref", default="main")
         s.add_argument("--local-refs", nargs=2, metavar=("BASE", "HEAD"),
                        help=argparse.SUPPRESS)  # tests: skip the fetch
@@ -521,6 +715,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     args = build_parser().parse_args(argv)
+    if getattr(args, "from_workflow_run", False):
+        args.func = cmd_check_workflow_run
+    elif getattr(args, "all_labelled", False):
+        args.func = cmd_check_all_labelled
     try:
         return args.func(args)
     except GuardError as exc:

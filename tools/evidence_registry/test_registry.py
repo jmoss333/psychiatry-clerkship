@@ -445,6 +445,8 @@ ALL_SOURCE_IDS |= {
     "gurrera-2017-nms-criteria-validation",
     "white-1991-catatonia-preceding-nms",
 }
+# Original consensus used for the Nutrition case monitoring threshold.
+ALL_SOURCE_IDS.add("ada-apa-2004-antipsychotic-metabolic-consensus")
 # Primary study cited in Alex's prednisone timeline debrief.
 ALL_SOURCE_IDS.add("brown-2002-prednisone-mood")
 # CBT delivery formats, late-life panic pharmacotherapy and the JAMA anxiety review in the 2026-11-16 case.
