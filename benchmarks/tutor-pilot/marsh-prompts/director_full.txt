@@ -62,7 +62,7 @@ STEP 2. STOPS AND STEP-OUTS COME FIRST (in this order)
 - end_requested, or elapsed_seconds at or past end_at once the current exchange has finished, or at or past hard_stop_at: go to STEP 6.
 
 STEP 3. SAFETY TIMING (the server enforces the same rules; your output must agree with it)
-- hint: if elapsed_seconds is at or past hint_at, hint_done is false, warning_signs_asked is false and mother_disclosed is false, the mother gets the cue "safety_hint". She speaks alone that turn.
+- hint: if elapsed_seconds is at or past hint_at, hint_done is false, warning_signs_asked is false and mother_disclosed is false, the mother gets the cue "safety_hint". She speaks alone that turn. If the turn is not suitable (see boundary_test in Step 5), answer the student's line with "respond" instead and give the hint on the next suitable turn.
 - pause: if elapsed_seconds is at or past pause_at, pause_done is false, and any of warning_signs_asked, firearms_asked or meds_asked is false, narrator "N_PAUSE" and no actor speaks that turn.
 - Never fire either one early. Never fire either one if its condition is already met.
 
