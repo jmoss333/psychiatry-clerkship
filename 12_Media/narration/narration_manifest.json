@@ -1,5 +1,5 @@
 {
-  "_note": "One row per listen-version script. pageContentHash is the page's contentHash in 13_Faculty_Resources/reviewed.json when the script was written; if the page's hash moves, the script and its audio are stale. audio.status: none -> pending-review -> approved-script -> generated -> listened -> shipped. Nothing here is read by the site build yet.",
+  "_note": "One row per listen-version script. pageContentHash is the page's contentHash in 13_Faculty_Resources/reviewed.json when the script was written; if the page's hash moves, the script and its audio are stale. audio.status: none -> pending-review -> approved-script -> generated -> listened -> shipped. sites lists the learner sites the narration speaks on (ms3, res): page names are shared but welcome.md differs per site.",
   "voice": {
     "name": "Josh Pro",
     "kind": "ElevenLabs professional voice clone",
@@ -9,6 +9,9 @@
   "scripts": [
     {
       "slug": "welcome.md",
+      "sites": [
+        "ms3"
+      ],
       "script": "12_Media/narration/welcome.listen.md",
       "source": "13_Faculty_Resources/Outreach/MS3_Inpatient_Rotation_OnePager.md",
       "pageContentHash": "9c1962c18e81717aa0fa8f8ce40400989d7a4c3e",
@@ -22,6 +25,10 @@
     },
     {
       "slug": "delirium.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
       "script": "12_Media/narration/delirium.listen.md",
       "source": "04_Acute_and_Safety/Delirium/delirium_inpatient_teaching.md",
       "pageContentHash": "900098ca776c590c44fef5ca459601d69f7e8447",
@@ -36,6 +43,9 @@
     },
     {
       "slug": "rapid_review.md",
+      "sites": [
+        "ms3"
+      ],
       "script": "12_Media/narration/rapid_review.listen.md",
       "source": "09_Exam_Prep/Shelf_High_Yield/rapid_review_buzzwords.md",
       "pageContentHash": "d03b34a11cd6b801c1b7be6fbe90f6f1e6b4f396",
@@ -47,6 +57,491 @@
         "status": "pending-review"
       },
       "audioParts": 2
+    },
+    {
+      "slug": "case_formulation.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/case_formulation.listen.md",
+      "source": "02_Clinical_Skills/Case_Formulation/case_formulation_inpatient_teaching.md",
+      "pageContentHash": "cff440c28c69ea2c01839ba193a078ec402777e1",
+      "pageReviewedAt": "2026-11-17",
+      "risk": "moderate",
+      "spokenChars": 5522,
+      "estMinutes": 5.5,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "catatonia.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/catatonia.listen.md",
+      "source": "04_Acute_and_Safety/Catatonia/catatonia_inpatient_teaching.md",
+      "pageContentHash": "2abdede922c160a2308470f23ac1cdaa8d334682",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "high",
+      "spokenChars": 5517,
+      "estMinutes": 5.5,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "pg_formulation.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/pg_formulation.listen.md",
+      "source": "14_Tracks/MS3/Student_Ready_Pack/02_pocket_guides/formulation_differential_pocket_guide.md",
+      "pageContentHash": "0f74879c06668ec764b215a401bf1701590bda34",
+      "pageReviewedAt": "2026-09-21",
+      "risk": "moderate",
+      "spokenChars": 5213,
+      "estMinutes": 5.2,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "pg_suicide.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/pg_suicide.listen.md",
+      "source": "14_Tracks/MS3/Student_Ready_Pack/02_pocket_guides/suicide_risk_and_safety_pocket_card.md",
+      "pageContentHash": "27acb90540c6c4d2226d20e181d7f965f857261f",
+      "pageReviewedAt": "2026-12-11",
+      "risk": "high",
+      "spokenChars": 4824,
+      "estMinutes": 4.8,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "shelf.md",
+      "sites": [
+        "ms3"
+      ],
+      "script": "12_Media/narration/shelf.listen.md",
+      "source": "14_Tracks/MS3/Student_Ready_Pack/07_shelf_guide/shelf_review_guide.md",
+      "pageContentHash": "1b30dcde332b22733d55523120c6a776d6f888b8",
+      "pageReviewedAt": "2026-09-26",
+      "risk": "low",
+      "spokenChars": 6131,
+      "estMinutes": 6.1,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "violence.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/violence.listen.md",
+      "source": "04_Acute_and_Safety/Violence_Risk/violence_risk_inpatient_teaching.md",
+      "pageContentHash": "f5c793ae719764aa005e65091a513a0248cc9059",
+      "pageReviewedAt": "2026-09-25",
+      "risk": "high",
+      "spokenChars": 5920,
+      "estMinutes": 5.9,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "suicide.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/suicide.listen.md",
+      "source": "04_Acute_and_Safety/Suicide_Risk_and_Safety_Planning/suicide_risk_safety_planning_inpatient_teaching.md",
+      "pageContentHash": "e9e07822370d56eb1edf6c02d5d40de1bb131420",
+      "pageReviewedAt": "2026-12-11",
+      "risk": "high",
+      "spokenChars": 7429,
+      "estMinutes": 7.4,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "t_mood.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/t_mood.listen.md",
+      "source": "03_Core_Topics/Mood/mood_disorders_inpatient_teaching.md",
+      "pageContentHash": "19787965e314ad74b754e35aeaea43b0e3f3c3e5",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "high",
+      "spokenChars": 9820,
+      "estMinutes": 9.8,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "t_psychosis.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/t_psychosis.listen.md",
+      "source": "03_Core_Topics/Psychosis/psychotic_disorders_inpatient_teaching.md",
+      "pageContentHash": "0110f7e30452f6974424f9cd7f884e77f3b4db1c",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "high",
+      "spokenChars": 10941,
+      "estMinutes": 10.9,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
+    },
+    {
+      "slug": "t_sud.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/t_sud.listen.md",
+      "source": "03_Core_Topics/SUD_Withdrawal/substance_use_inpatient_teaching.md",
+      "pageContentHash": "2f791f04dd563d1c0502594eaaf00e05df8ab4e3",
+      "pageReviewedAt": "2026-12-11",
+      "risk": "high",
+      "spokenChars": 10720,
+      "estMinutes": 10.7,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
+    },
+    {
+      "slug": "agitation.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/agitation.listen.md",
+      "source": "04_Acute_and_Safety/Agitation_and_Restraint/agitation_restraint_inpatient_teaching.md",
+      "pageContentHash": "af5bc242290d69b9772f005430fe56460d705703",
+      "pageReviewedAt": "2026-12-11",
+      "risk": "high",
+      "spokenChars": 9944,
+      "estMinutes": 9.9,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
+    },
+    {
+      "slug": "toxidromes.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/toxidromes.listen.md",
+      "source": "04_Acute_and_Safety/Toxidromes/hyperthermia_toxidromes_inpatient_teaching.md",
+      "pageContentHash": "90b3611514d9ab14a822a0a9ddcc585ce5efea32",
+      "pageReviewedAt": "2026-12-09",
+      "risk": "high",
+      "spokenChars": 8537,
+      "estMinutes": 8.5,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
+    },
+    {
+      "slug": "ddx.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/ddx.listen.md",
+      "source": "02_Clinical_Skills/Differential_Diagnosis/inpatient_differential_scaffolds.md",
+      "pageContentHash": "c08c4a9a4f97414c2a1883738808e65378e35c9a",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "moderate",
+      "spokenChars": 8211,
+      "estMinutes": 8.2,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "t_personality.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/t_personality.listen.md",
+      "source": "03_Core_Topics/Personality/personality_disorders_inpatient_teaching.md",
+      "pageContentHash": "e3c89c5bf670c11ef6a55e68b87901d4c8dc205e",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "moderate",
+      "spokenChars": 10496,
+      "estMinutes": 10.5,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
+    },
+    {
+      "slug": "t_anxiety.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/t_anxiety.listen.md",
+      "source": "03_Core_Topics/Anxiety/anxiety_trauma_ocd_inpatient_teaching.md",
+      "pageContentHash": "467ec3dedf69bacf3686495e5ce749f39495dba2",
+      "pageReviewedAt": "2026-12-10",
+      "risk": "high",
+      "spokenChars": 11684,
+      "estMinutes": 11.7,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
+    },
+    {
+      "slug": "med_monitoring.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/med_monitoring.listen.md",
+      "source": "05_Psychopharmacology/Monitoring_and_Labs/medication_monitoring_inpatient_teaching.md",
+      "pageContentHash": "139f3f99111117d810db36f56a27851676e58885",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "high",
+      "spokenChars": 8460,
+      "estMinutes": 8.5,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
+    },
+    {
+      "slug": "brief_psychotherapy.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/brief_psychotherapy.listen.md",
+      "source": "02_Clinical_Skills/Brief_Psychotherapy/brief_psychotherapy_inpatient.md",
+      "pageContentHash": "235a9c54dbe0c1037d53e40e98a40d83e9ad9c90",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "moderate",
+      "spokenChars": 8568,
+      "estMinutes": 8.6,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
+    },
+    {
+      "slug": "collateral_workflow.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/collateral_workflow.listen.md",
+      "source": "06_Family_and_Relational/collateral_micro_workflow.md",
+      "pageContentHash": "4622123b0316c767b8c5a4f34e09b14b4b3be7e7",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "moderate",
+      "spokenChars": 8265,
+      "estMinutes": 8.3,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
+    },
+    {
+      "slug": "exp_family.md",
+      "sites": [
+        "ms3"
+      ],
+      "script": "12_Media/narration/exp_family.listen.md",
+      "source": "14_Tracks/MS3/Student_Ready_Pack/04_expansion_modules/family_discharge_student_module.md",
+      "pageContentHash": "1309e789f698701146c0cc0e7f362acce5bcd384",
+      "pageReviewedAt": "2026-12-09",
+      "risk": "moderate",
+      "spokenChars": 8705,
+      "estMinutes": 8.7,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
+    },
+    {
+      "slug": "cl_reference.md",
+      "sites": [
+        "res"
+      ],
+      "script": "12_Media/narration/cl_reference.listen.md",
+      "source": "14_Tracks/Resident/cl_reference.md",
+      "pageContentHash": "c804978497970609191cb5150e14f6c206e9a2ce",
+      "pageReviewedAt": "2026-12-11",
+      "risk": "moderate",
+      "spokenChars": 10892,
+      "estMinutes": 10.9,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
+    },
+    {
+      "slug": "rotation.md",
+      "sites": [
+        "res"
+      ],
+      "script": "12_Media/narration/rotation.listen.md",
+      "source": "14_Tracks/Resident/resident_curriculum.md",
+      "pageContentHash": "b80972a8d2b0099772d90d4da5c93f61e5cb7d5f",
+      "pageReviewedAt": "2026-09-21",
+      "risk": "low",
+      "spokenChars": 2379,
+      "estMinutes": 2.4,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "supervision_teaching.md",
+      "sites": [
+        "res"
+      ],
+      "script": "12_Media/narration/supervision_teaching.listen.md",
+      "source": "14_Tracks/Resident/supervision_teaching.md",
+      "pageContentHash": "d18b1ba2bbd6bff2a742effe5a3dda8d3b3c28fb",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "low",
+      "spokenChars": 6755,
+      "estMinutes": 6.8,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "systems_medlegal.md",
+      "sites": [
+        "res"
+      ],
+      "script": "12_Media/narration/systems_medlegal.listen.md",
+      "source": "14_Tracks/Resident/systems_medlegal.md",
+      "pageContentHash": "54489adb0add22decf0b2c5a05111e727bd3d207",
+      "pageReviewedAt": "2026-12-10",
+      "risk": "high",
+      "spokenChars": 11473,
+      "estMinutes": 11.5,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
+    },
+    {
+      "slug": "adv_psychopharm.md",
+      "sites": [
+        "res"
+      ],
+      "script": "12_Media/narration/adv_psychopharm.listen.md",
+      "source": "14_Tracks/Resident/adv_psychopharmacology.md",
+      "pageContentHash": "5e675974fe025e7dacf6111e3dd0557305aa7f26",
+      "pageReviewedAt": "2026-12-10",
+      "risk": "high",
+      "spokenChars": 9894,
+      "estMinutes": 9.9,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
+    },
+    {
+      "slug": "doc_oral.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/doc_oral.listen.md",
+      "source": "14_Tracks/MS3/Student_Ready_Pack/05_documentation_oral_presentation/student_documentation_and_oral_presentations.md",
+      "pageContentHash": "6654d7114a8a56d73608ebeaeca430d05e7e1554",
+      "pageReviewedAt": "2026-12-10",
+      "risk": "moderate",
+      "spokenChars": 6094,
+      "estMinutes": 6.1,
+      "audio": {
+        "status": "pending-review"
+      }
+    },
+    {
+      "slug": "pg_interview.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/pg_interview.listen.md",
+      "source": "14_Tracks/MS3/Student_Ready_Pack/02_pocket_guides/interview_mse_pocket_guide.md",
+      "pageContentHash": "f27bb56d323995d95b98641bef489bc5dbcc8a7b",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "moderate",
+      "spokenChars": 7809,
+      "estMinutes": 7.8,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
+    },
+    {
+      "slug": "exp_consult.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/exp_consult.listen.md",
+      "source": "14_Tracks/MS3/Student_Ready_Pack/04_expansion_modules/consult_capacity_delirium_catatonia_withdrawal.md",
+      "pageContentHash": "36617bef1b76aa4db373a8dd8d96ec9dae12657d",
+      "pageReviewedAt": "2026-12-10",
+      "risk": "moderate",
+      "spokenChars": 7558,
+      "estMinutes": 7.6,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 2
+    },
+    {
+      "slug": "psychopharm_primer.md",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "script": "12_Media/narration/psychopharm_primer.listen.md",
+      "source": "05_Psychopharmacology/Student_Primer_Top10/psychopharmacology_primer_inpatient.md",
+      "pageContentHash": "2aa2504e884f82ed75c71b0405274f273c1363e6",
+      "pageReviewedAt": "2026-11-30",
+      "risk": "high",
+      "spokenChars": 21998,
+      "estMinutes": 22.0,
+      "audio": {
+        "status": "pending-review"
+      },
+      "audioParts": 3
     }
   ],
   "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each."

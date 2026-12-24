@@ -177,6 +177,10 @@ step "attestation authorship"               python3 bin/check_attestation_author
 step "unit — secret scan"                   python3 bin/check_secrets.py --self-test
 step "secret scan (tracked tree)"           python3 bin/check_secrets.py
 step "secret scan (commits since base)"     python3 bin/check_secrets.py --range "${CLERKSHIP_PR_BASE:-origin/main}"
+# The advisory second-opinion reviewer (.github/workflows/second-opinion-review.yml) sends patches
+# to an outside API: its self-test proves curriculum content is left out and secret- and
+# PHI-shaped strings are scrubbed before anything leaves. Offline; no key needed.
+step "unit — second-opinion review scrub"  python3 bin/second_opinion_review.py --self-test
 # The sibling question. Authorship asks WHO signed; this asks WHAT they signed — every
 # reviewed row must name the text it attested, and the name must still fit. Drift is a
 # notice here and exits 0 on purpose (see the tool's docstring); an unbound, malformed or
