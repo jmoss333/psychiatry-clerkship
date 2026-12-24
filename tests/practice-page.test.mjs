@@ -7,13 +7,15 @@ import { test } from 'node:test';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const html = read('_prototypes/practice/practice.html');
-const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-const script = scripts[0];
+// Read by position, not by pattern: the page has exactly one plain inline script (asserted below).
+const start = html.indexOf('<script>');
+const script = html.slice(start + '<script>'.length, html.indexOf('</script>', start));
 // Everything a learner can read or the page can send, without the comments.
 const code = script.replace(/\/\*[\s\S]*?\*\//g, '');
 
 test('one inline script, which parses', () => {
-  assert.equal(scripts.length, 1);
+  assert.notEqual(start, -1);
+  assert.equal(html.toLowerCase().split('<script').length, 2, 'exactly one script tag of any kind');
   assert.doesNotThrow(() => new Function(script));
 });
 
