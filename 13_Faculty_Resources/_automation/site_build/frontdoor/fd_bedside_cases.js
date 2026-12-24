@@ -35,6 +35,7 @@ function fdMountBedsideCases(body) {
   fdMountCatatoniaFrames(body);
   fdMountConsultCallback(body);
   fdMountGriefConsult(body);
+  fdMountLeahFamily(body);
   fdMountOvernightPlan(body);
   fdMountPerinatalComparison(body);
   fdMountEvidenceRails(body);
@@ -43,6 +44,115 @@ function fdMountBedsideCases(body) {
   fdMountElenaVisit(body);
   fdMountNellFamilyMeeting(body);
   fdMountWhoseAgenda(body);
+}
+
+function fdMountLeahFamily(body) {
+  const card = body.querySelector('#leah-family');
+  if (!card || card.dataset.mounted) return;
+  card.dataset.mounted = 'true';
+
+  const field = id => card.querySelector('#lf-' + id);
+  const people = Array.from(card.querySelectorAll('button[data-person]'));
+  const versions = Array.from(card.querySelectorAll('button[data-version]'));
+  const choices = Array.from(card.querySelectorAll('button[data-handoff]'));
+  const shared = card.querySelector('template[data-family-accounts]').content;
+  const text = (container, key) => container.querySelector('[data-text="' + key + '"]').textContent;
+  const initial = {};
+  for (const id of ['invite-help', 'speaker-name', 'speaker-quote', 'answer-route']) initial[id] = field(id).textContent;
+  const heard = new Set();
+  let script;
+
+  function select(buttons, current) {
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button === current));
+  }
+  function renderRoute() {
+    const route = field('answer-route');
+    if (!field('preference').hidden) {
+      route.replaceChildren(...script.content.querySelector('[data-route]').cloneNode(true).childNodes);
+    } else if (!field('brother-clarification').hidden) {
+      route.textContent = text(shared, 'clarified-route');
+    } else {
+      route.textContent = heard.has('brother') ? text(shared, 'brother-route') : initial['answer-route'];
+    }
+  }
+  function begin(key) {
+    script = card.querySelector('template[data-family-version="' + key + '"]');
+    heard.clear();
+    select(versions, versions.find(button => button.dataset.version === key));
+    select(people, null);
+    select(choices, null);
+    for (const button of people) {
+      delete button.dataset.heard;
+      button.setAttribute('aria-label', 'Replay ' + text(shared, 'name-' + button.dataset.person));
+    }
+    for (const [id, value] of Object.entries(initial)) field(id).textContent = value;
+    field('heard-count').textContent = '0 of 3 heard';
+    for (const id of ['ask-brother', 'invite']) {
+      field(id).disabled = true;
+      field(id).setAttribute('aria-expanded', 'false');
+    }
+    for (const id of ['brother-clarification', 'preference', 'handoffs', 'feedback', 'team-update']) field(id).hidden = true;
+    field('preference').replaceChildren();
+    field('feedback').textContent = '';
+    field('team-update').querySelector('p').textContent = '';
+    field('teaching').textContent = '';
+    field('debrief').open = false;
+    for (const button of choices) button.textContent = text(script.content, 'option-' + button.dataset.handoff);
+  }
+  for (const button of people) button.addEventListener('click', () => {
+    const who = button.dataset.person;
+    heard.add(who);
+    select(people, button);
+    button.dataset.heard = 'true';
+    const name = text(shared, 'name-' + who);
+    button.setAttribute('aria-label', name + ', heard. Replay');
+    field('heard-count').textContent = heard.size + ' of 3 heard';
+    field('speaker-name').textContent = name;
+    field('speaker-quote').textContent = text(shared, 'words-' + who);
+    if (heard.size === people.length && field('preference').hidden) {
+      field('invite').disabled = false;
+      field('ask-brother').disabled = false;
+      if (field('brother-clarification').hidden) field('invite-help').textContent = text(shared, 'ready');
+    }
+    renderRoute();
+  });
+  field('ask-brother').addEventListener('click', () => {
+    field('ask-brother').setAttribute('aria-expanded', 'true');
+    field('brother-clarification').hidden = false;
+    field('invite-help').textContent = text(shared, 'after-brother');
+    renderRoute();
+    field('brother-clarification').focus();
+  });
+  field('invite').addEventListener('click', () => {
+    field('invite').setAttribute('aria-expanded', 'true');
+    field('ask-brother').disabled = true;
+    const reply = field('preference');
+    reply.replaceChildren(...script.content.querySelector('[data-dialogue]').cloneNode(true).childNodes);
+    reply.hidden = false;
+    field('handoffs').hidden = false;
+    field('invite-help').textContent = text(shared, 'turn-back');
+    renderRoute();
+    reply.focus();
+  });
+  for (const button of choices) button.addEventListener('click', () => {
+    const choice = button.dataset.handoff;
+    const match = choice === script.dataset.match;
+    select(choices, button);
+    field('feedback').textContent = text(script.content, 'feedback-' + choice);
+    field('feedback').hidden = false;
+    field('team-update').hidden = !match;
+    field('team-update').querySelector('p').textContent = match ? text(script.content, 'update') : '';
+    field('teaching').textContent = match ? text(script.content, 'teaching') : '';
+    if (!match) field('debrief').open = false;
+  });
+  for (const button of versions) button.addEventListener('click', () => {
+    if (button.dataset.version !== script.dataset.familyVersion) begin(button.dataset.version);
+  });
+  field('reset').addEventListener('click', () => {
+    begin('a');
+    people[0].focus();
+  });
+  begin('a');
 }
 
 function fdMountGriefConsult(body) {
@@ -916,33 +1026,68 @@ function fdMountCatatoniaFrames(body) {
   const caseCard = body.querySelector('#vp-catatonia');
   if (!caseCard || caseCard.dataset.mounted) return;
   caseCard.dataset.mounted = 'true';
-  const frames = Array.from(caseCard.querySelectorAll('[data-vp-frame]'));
-  const compare = caseCard.querySelector('[data-vp-compare]');
-  const hint = caseCard.querySelector('[data-vp-compare-hint]');
-  const frameGroup = frames[0]?.parentElement;
-  if (!frameGroup || frames.length !== 2 || !compare || !hint) return;
+  const momentButtons = [...caseCard.querySelectorAll('[data-kit-moment]')];
+  const frames = caseCard.querySelector('#kit-frames');
+  const pair = caseCard.querySelector('[data-kit-pair]');
+  const practice = caseCard.querySelector('[data-vp-compare]');
+  const status = caseCard.querySelector('[role="status"]');
+  const handoffs = practice.querySelectorAll('.vp-handoff');
+  let current = 'breakfast';
+  let viewedLater = false;
+  let paired = false;
 
-  frameGroup.id = 'vp-catatonia-moments';
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = 'vp-frame-compare';
-  toggle.setAttribute('aria-controls', frameGroup.id);
-  frameGroup.before(toggle);
-
-  function syncFrames() {
-    const bothOpen = frames.every(frame => frame.open);
-    toggle.textContent = bothOpen ? 'Close both moments' : 'Compare both moments';
-    compare.hidden = !bothOpen;
-    hint.hidden = bothOpen;
-    if (!bothOpen) for (const answer of compare.querySelectorAll('details')) answer.open = false;
+  function render() {
+    for (const button of momentButtons) {
+      const selected = button.dataset.kitMoment === current;
+      button.setAttribute('aria-pressed', String(selected && !paired));
+      caseCard.querySelector('#' + button.getAttribute('aria-controls')).hidden = !selected && !paired;
+    }
+    frames.classList.toggle('is-paired', paired);
+    pair.setAttribute('aria-pressed', String(paired));
+    pair.textContent = paired ? 'Show one frame' : 'Compare both frames';
+    caseCard.querySelector('.kit-actions').hidden = practice.hidden = !viewedLater;
+    caseCard.querySelector('[data-vp-compare-hint]').hidden = viewedLater;
   }
-  toggle.addEventListener('click', () => {
-    const open = !frames.every(frame => frame.open);
-    for (const frame of frames) frame.open = open;
-    syncFrames();
+
+  for (const button of momentButtons) button.addEventListener('click', () => {
+    current = button.dataset.kitMoment;
+    if (current === 'later') viewedLater = true;
+    paired = false;
+    render();
+    status.textContent = current === 'later' ? 'Showing the bedside recheck. Handoff practice is available below.' : 'Showing breakfast.';
   });
-  for (const frame of frames) frame.addEventListener('toggle', syncFrames);
-  syncFrames();
+
+  pair.addEventListener('click', () => {
+    if (!viewedLater) return;
+    paired = !paired;
+    render();
+    status.textContent = paired ? 'Showing both moments.' : 'Showing one moment.';
+  });
+
+  // The reader opens details for search and printing. Only the learner's own reveal supplies the answer.
+  for (const handoff of handoffs) {
+    const answer = handoff.querySelector('p');
+    const sample = answer.textContent;
+    answer.textContent = '';
+    handoff.querySelector('summary').addEventListener('click', event => {
+      event.preventDefault();
+      if (!viewedLater) return;
+      const reveal = !(handoff.open && answer.textContent);
+      answer.textContent = reveal ? sample : '';
+      handoff.open = reveal;
+    });
+  }
+  caseCard.querySelector('[data-kit-reset]').addEventListener('click', () => {
+    current = 'breakfast';
+    viewedLater = paired = false;
+    for (const handoff of handoffs) {
+      handoff.open = false;
+      handoff.querySelector('p').textContent = '';
+    }
+    render();
+    momentButtons[0].focus();
+    status.textContent = 'Practice restarted at breakfast.';
+  });
 }
 
 function fdBedsideFocus(control) {

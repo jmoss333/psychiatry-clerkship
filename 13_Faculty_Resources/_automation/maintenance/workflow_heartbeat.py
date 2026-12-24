@@ -27,6 +27,8 @@ except ImportError:  # script - siblings are on sys.path
 REPO_ROOT = Path(__file__).resolve().parents[3]
 EXPECTATIONS = {
     "maintenance-sp-health-monitor.yml": 16,
+    # The approved-head guard's sweep fires twice an hour; 3 h tolerates GitHub's dropped slots.
+    "approved-head-guard.yml": 3,
     # Fires every 6 h; 14 h tolerates one missed slot before the heartbeat says so.
     "production-release-train.yml": 14,
     "maintenance-production-canary.yml": 30,
@@ -60,6 +62,7 @@ UNWATCHED_BY_DESIGN = {"maintenance-heartbeat.yml": "cannot assess its own fresh
 # one and not the other, so test_the_two_watch_lists_cannot_drift pins the parity.
 EXPECTED_CRONS = {
     "maintenance-sp-health-monitor.yml": "15 */12 * * *",
+    "approved-head-guard.yml": "17,47 * * * *",
     "production-release-train.yml": "5 9,15,21 * * *",
     "maintenance-production-canary.yml": "20 9 * * *",
     "maintenance-release-watch.yml": "5 10 * * *",

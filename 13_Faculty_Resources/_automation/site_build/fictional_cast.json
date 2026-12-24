@@ -496,6 +496,24 @@
       "pages": [
         "03_Core_Topics/Sexual_Gender/sexual_paraphilic_gender_inpatient_teaching.md"
       ]
+    },
+    {
+      "id": "leah-family-modalities",
+      "name": "Leah",
+      "pronouns": "she",
+      "role": "patient",
+      "pages": [
+        "06_Family_and_Relational/family_therapy_modalities_inpatient.md"
+      ]
+    },
+    {
+      "id": "dan-family-modalities",
+      "name": "Dan",
+      "pronouns": "he",
+      "role": "brother",
+      "pages": [
+        "06_Family_and_Relational/family_therapy_modalities_inpatient.md"
+      ]
     }
   ],
   "ignore": []
