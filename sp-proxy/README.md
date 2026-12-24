@@ -23,12 +23,16 @@ sp-proxy/
 
 ## What the function does
 
-- **Converse** (`POST /api/sp`): re-derives rapport/gates/intents from the full transcript
+- **Open** (`POST /api/sp` with `mode:"open"`): returns the authored opening and a
+  30-minute `transcriptReceipt`. The receipt contains an expiry and a keyed digest of the
+  encounter context and accepted turn pairs. Conversation text stays out of the receipt.
+- **Converse** (`POST /api/sp`): verifies `transcriptReceipt` against the submitted history, then
+  re-derives rapport/gates/intents from the full transcript
   server-side (the client is untrusted — a modified client cannot unlock Dana's disclosure),
   assembles the actor prompt from the **attested pack fetched from the repo**, and returns
-  `{reply, state}`. Locked disclosures are never placed in model context — only their
+  the reply, state, optional speech ticket and the receipt for the accepted history. Locked disclosures are never placed in model context — only their
   deflection lines — so injection cannot extract what the model was never given.
-- **Evaluate** (`POST` with `mode:"evaluate"`): deterministic coverage map + rubric context +
+- **Evaluate** (`POST` with `mode:"evaluate"`): verifies the same receipt before sending the deterministic coverage map, rubric context and
   the student's self-assessment → structured JSON feedback. Parse failure degrades gracefully
   to the tool's deterministic debrief.
 - **Health** (`GET /api/sp`): the versioned actor/evaluator model pins, pack version/status, and
@@ -38,13 +42,14 @@ sp-proxy/
 ## Scheduled health receipts
 
 The published proxy runs `sp-health-canary` every six hours. It reuses the server-side learner
-passcode, requires the exact canonical MS3 origin, and makes two authenticated calls in sequence:
+passcode, requires the exact canonical MS3 origin, and performs two authenticated checks in sequence.
 
 1. **Contract leg** — `GET /api/sp`. No provider call. Validates the model/pack contract and yields
    the reviewed case IDs. If this leg fails, the run stops here and no turn is spent.
-2. **Capability leg** — **only when `learnerReady` is true** — one `POST /api/sp` with
-   `mode:converse`, a throwaway 22-character `encounterId`, `turnId: 1`, `turns: []`, and a fixed
-   neutral opening question. The run succeeds only if a non-empty `reply` comes back.
+2. **Capability leg** — **only when `learnerReady` is true** — requests a receipt with an
+   opening POST on a throwaway encounter, then sends that receipt with the fixed first question.
+   The opening uses the authored case text. Only the first question calls the actor provider.
+   The run succeeds when the actor returns a non-empty reply.
 
 The gate on `learnerReady` is load-bearing. `sp.mjs` refuses every POST unless the pack status is in
 `POST_PACK_STATUSES` (`reviewed`, `attested`) — which is exactly the set that makes `learnerReady`
@@ -194,7 +199,14 @@ Do not turn managed voice on merely because automated tests pass. The release pa
 missing gates; it does not approve them. The current OpenAI server credential is associated
 operationally with the project named **Voice Over**, but only the server receives that credential.
 
-## Real-time spoken room (disabled by default)
+## Real-time spoken room (production admission suspended)
+
+The hosted handler rejects new sessions in both production modes while its direct browser
+connection can issue provider commands outside server enforcement. Resuming the pilot or
+broad access requires server control of billable and safety-relevant commands and a
+runtime check of current privacy and case/voice approval. The former activation steps
+below document the retired direct-channel path. Text and separately governed managed voice
+use their existing routes.
 
 `/api/sp/realtime` (`sp-realtime.mjs`) gives the learner tool a **speech-to-speech** patient: the
 browser opens a WebRTC session to OpenAI's Realtime API, but the SDP exchange is performed by this
@@ -247,6 +259,8 @@ route. Rollback is `SP_REALTIME_ENABLED=false` + redeploy: health reports `enabl
 offers the typed room, and sessions in flight end at their deadline. The reaper keys on
 `SP_ROTATION_ID`: end open spoken sessions (or run the reaper once) before turning a rotation over,
 or the previous rotation's open calls are stranded until the provider closes them.
+
+For a single supervised Dana admission interview, use the [Dana pilot procedure](DANA_PILOT.md). It uses a separate supervisor code, a closing time, and the production mode `dana-pilot`.
 
 ### Activation runbook (owner decisions of 2026-09-26)
 
@@ -328,6 +342,10 @@ source, screenshots, tickets, browser settings, test fixtures, logs, or the rele
 | `SP_REALTIME_ROTATION_CAP_USD` | Planning ceiling reserved-plus-spent per rotation for spoken sessions (default 20; accounting, not enforcement) |
 | `SP_REALTIME_STARTS_PER_DAY` | Spoken-session starts per UTC day (default 40) |
 | `SP_REALTIME_STARTS_PER_HALF_HOUR` | Spoken-session starts per rolling half hour (default 8) |
+| `PRACTICE_CODE_PEPPER` | Server-only secret (32+ characters) that keys the hash of each personal practice code; the roster script needs the same value. Practice routes only (decision `practice-trainee-codes`) |
+| `PRACTICE_TRANSCRIPTS_ENABLED` | Kill switch for the Practice faculty view; honoured only in production, `false` by default (decision `practice-transcripts-opt-in`) |
+| `PRACTICE_FACULTY_KEY` | Faculty-only credential (24+ characters) for `/api/practice/faculty` and `practice/faculty.html`; must differ from every learner and operations credential |
+| `PRACTICE_TRANSCRIPT_KEY` | 32 random bytes, base64; encrypts shared Practice transcripts at rest. Rotating it makes older shared transcripts unreadable, which is a deletion |
 
 ## Retention and deletion
 

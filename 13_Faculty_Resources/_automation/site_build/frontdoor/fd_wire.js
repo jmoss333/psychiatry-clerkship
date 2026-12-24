@@ -29,11 +29,11 @@ var FD_HANDLED_ATTRS=[
   'data-fd-app-practice-open','data-fd-app-practice-reveal','data-fd-app-practice-classify',
   'data-fd-app-practice-question','data-fd-app-practice-reset','data-fd-app-practice-close',
   'data-fd-clear-ask','data-fd-clear-cancel','data-fd-clear-confirm',
-  'data-fd-close-search','data-fd-search-expand','data-fd-search-return','data-fd-close-sheet','data-fd-close-nudge',
+  'data-fd-pharmacy-card','data-fd-pharmacy-back','data-fd-reading-pharmacy','data-fd-close-search','data-fd-search-expand','data-fd-search-return','data-fd-close-sheet','data-fd-close-nudge',
   'data-fd-try-now','data-fd-expand-tool','data-fd-library-view',
   'data-fd-kit-section','data-fd-kit-tool','data-fd-library-details','data-fd-library-task',
   'data-fd-tool-pin','data-fd-tool-pins-clear','data-fd-reading-place-remove','data-fd-reading-places-clear','data-fd-continuity-show',
-  'data-fd-library-filter','data-fd-library-filter-clear','data-fd-search-query',
+  'data-fd-library-filter','data-fd-library-filter-clear','data-fd-search-query','data-fd-search-task',
   'data-fd-reading-top','data-fd-care-intent','data-fd-care-clear',
   'data-fd-care-pack','data-fd-care-pack-clear',
   'data-fd-care-pack-print','data-fd-care-share','data-fd-care-share-close',
@@ -65,6 +65,7 @@ var FD_ACTION_SEMANTICS={
      seeds the dialog with the Library filter's query (zero results, filtered footer). */
   'data-fd-library-filter':'filter Library titles and hints',
   'data-fd-library-filter-clear':'clear the Library filter',
+  'data-fd-search-task':'open the activity named by a search result',
   'data-fd-search-query':'seed the search dialog with the Library filter query',
   'data-fd-care-intent':'choose a transient Care navigator task',
   'data-fd-care-clear':'clear the transient Care navigator task',
@@ -90,7 +91,7 @@ var FD_ACTION_SEMANTICS={
   'data-fd-role':'choose learner role',
   'data-fd-step':'toggle session protocol step',
   'data-fd-back':'return to originating tab',
-  'data-fd-home':fdLandsOnEssentials()?'return to Library Essentials':'return to Today',
+  'data-fd-home':fdLandsOnEssentials()?'return to Library Essentials':'return to This week',
   'data-fd-search':'open search dialog',
   'data-fd-search-return':'return to the saved search results',
   'data-fd-change-week':'reopen week setup',
@@ -117,6 +118,9 @@ var FD_ACTION_SEMANTICS={
   'data-fd-clear-cancel':'cancel device data erase',
   'data-fd-clear-confirm':'erase device data',
   'data-fd-close-search':'close search dialog',
+  'data-fd-pharmacy-card':'look up a reviewed Pharmacy card',
+  'data-fd-reading-pharmacy':'open a reviewed medication mentioned in a reading',
+  'data-fd-pharmacy-back':'return to medication search results',
   'data-fd-search-expand':'toggle all search matches for this query',
   'data-fd-close-sheet':'close side sheet',
   'data-fd-close-nudge':'dismiss protocol nudge',
@@ -342,10 +346,13 @@ function fdPrepareFrameParams(search){
   return 'prepareTask='+task[0]+'&prepareMinutes='+minutes[0];
 }
 
-function fdParamsWithoutRoute(search){
+function fdParamsWithoutRoute(search,frameRef){
   var params;
   try{ params=new URLSearchParams(String(search||'').replace(/^\?/,'')); }
   catch(_){ return new URLSearchParams(); }
+  /* A rehearsal entry belongs only to the oral trainer iframe opened by this route. */
+  if(frameRef!=='oral.html'||params.get('tool')!==frameRef||
+      params.getAll('rehearsal').length!==1||params.get('rehearsal')!=='rounds')params.delete('rehearsal');
   params.delete('page');
   params.delete('tool');
   params.delete('tab');
@@ -369,8 +376,10 @@ function fdExtraSearch(search){
   return q?'&'+q:'';
 }
 
-function fdSearchOutsideBlock(search){
+function fdSearchOutsideBlock(search,nextRef){
   var params=new URLSearchParams(String(search||'').replace(/^\?/,''));
+  /* The communication case belongs to its own tool, including on a shared deep link. */
+  if(params.get('tool')==='communication-practice.html'&&nextRef!=='communication-practice.html')params.delete('case');
   /* Review lane and one-card focus are route-local. Ordinary Back/tab/resource
      navigation must not carry either into a later direct Review visit. */
   params.delete('lane');
@@ -398,7 +407,7 @@ function fdStationForRoute(ref,params){
 
 function fdRouteForRef(ref, search, blockNavigation, origin, reviewNavigation){
   var key=/\.html$/.test(String(ref||''))?'tool':'page';
-  var params=fdParamsWithoutRoute(blockNavigation===true?search:fdSearchOutsideBlock(search));
+  var params=fdParamsWithoutRoute(blockNavigation===true?search:fdSearchOutsideBlock(search,ref));
   var previous=new URLSearchParams(String(search||'').replace(/^\?/,''));
   var station=fdStationForRoute(ref,previous);
   if(station){
@@ -471,6 +480,23 @@ function fdCloseSheet(state){
 function fdDispatch(attrs, context, state){
   var a=attrs||{}, c=context||{}, s=state||{}, ref, n, patch, done, raw, next, tab, picked;
 
+  if(fdOwn(a,'data-fd-reading-pharmacy')){
+    var medication=c.readingMedication;
+    if(s.searchOpen||s.sheet||s.careShareId||!/\.md$/.test(s.openId||'')||
+       !medication||medication.id!==a['data-fd-reading-pharmacy']) return {patch:{},route:null,effect:null};
+    return {patch:{searchOpen:true,pharmacyLookup:{id:medication.id,title:medication.title,fromReading:true}},route:null,effect:null};
+  }
+  if(fdOwn(a,'data-fd-pharmacy-card')){
+    var id=a['data-fd-pharmacy-card'];
+    var rows=s.searchOpen&&!s.pharmacyLookup&&c.searchMatches?c.searchMatches(s):[];
+    var card=rows.find(function(row){return row.kind==='pharmacy'&&row.item.id===id;});
+    if(!card||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) return {patch:{},route:null,effect:null};
+    return {patch:{pharmacyLookup:{id:id,title:card.item.title,matchedName:fdPharmacyName(s.query),scrollTop:c.searchScroll||0}},route:null,effect:null};
+  }
+  if(s.pharmacyLookup&&(fdOwn(a,'data-fd-pharmacy-back')||fdOwn(a,'close'))){
+    if(s.pharmacyLookup.fromReading)return {patch:{searchOpen:false,pharmacyLookup:null},route:null,effect:null};
+    return {patch:{pharmacyLookup:null},route:null,effect:{type:'restore-pharmacy-result'}};
+  }
   if(fdOwn(a,'close')){
     if(s.careShareId) return {patch:{careShareId:''},route:null,effect:null};
     if(s.searchOpen) return {patch:{searchOpen:false,query:'',searchExpanded:false},route:null,effect:null};
@@ -702,8 +728,17 @@ function fdDispatch(attrs, context, state){
       };
     }
     tab=fdValidTab(s.tab)?s.tab:'today';
-    var resourceRoute=fdRouteForRef(ref,c.search,c.blockNavigation,s,c.reviewNavigation);
-    if(s.searchOpen&&s.query&&!fdIsTool(ref)){
+    var task=s.searchOpen&&a['data-fd-search-task'];
+    var roundsRehearsal=task==='rounds'&&ref==='oral.html';
+    /* A standalone rehearsal uses the current tab, without the originating tool's case or format. */
+    var resourceRoute=fdRouteForRef(ref,roundsRehearsal?'':c.search,c.blockNavigation,s,c.reviewNavigation);
+    if(roundsRehearsal){
+      resourceRoute+='&rehearsal=rounds';
+    }else if(task==='collateral'&&ref==='communication-practice.html'){
+      var practiceRoute=new URLSearchParams(resourceRoute);
+      practiceRoute.set('case','collateral_questions_001');
+      resourceRoute='?'+practiceRoute.toString();
+    }else if(task!=='collateral'&&s.searchOpen&&s.query&&!fdIsTool(ref)){
       resourceRoute+='&guideFind='+encodeURIComponent(String(s.query).trim().slice(0,160));
     }
     return {
@@ -1135,7 +1170,7 @@ function fdClearDeviceData(store){
 
 function fdResourceRequest(ref, search){
   var r=String(ref||''), kind=/\.html$/.test(r)?'tool':'read';
-  var params=ref==='prepare-for-tomorrow.html'?new URLSearchParams(fdPrepareFrameParams(search)):fdParamsWithoutRoute(search);
+  var params=ref==='prepare-for-tomorrow.html'?new URLSearchParams(fdPrepareFrameParams(search)):fdParamsWithoutRoute(search,ref);
   var toolExtra='';
   if(kind==='tool'){
     if(typeof toolExtraFromParams==='function') toolExtra=toolExtraFromParams(params);
@@ -1376,7 +1411,7 @@ var FD_ACTION_SELECTOR='[data-fd-open],[data-fd-safety],[data-fd-toggle],[data-f
   '[data-fd-theme],[data-fd-settings],[data-fd-analytics],'+
   '[data-fd-clear-ask],[data-fd-clear-cancel],[data-fd-clear-confirm],'+
   '[data-fd-tree-answer],[data-fd-tree-back],[data-fd-tree-restart],[data-fd-escalate],[data-fd-escalate-close],'+
-  '[data-fd-close-search],[data-fd-search-expand],[data-fd-search-return],[data-fd-close-sheet],[data-fd-close-nudge],'+
+  '[data-fd-pharmacy-card],[data-fd-pharmacy-back],[data-fd-reading-pharmacy],[data-fd-close-search],[data-fd-search-expand],[data-fd-search-return],[data-fd-close-sheet],[data-fd-close-nudge],'+
   '[data-fd-try-now],[data-fd-expand-tool],[data-fd-reading-top]';
 
 /* The dock stopped forwarding the page's primary action on 2026-10-04 (one-thread redesign,
@@ -1681,7 +1716,7 @@ function fdWire(root, initialState, opts){
 
   function overlayIdentity(value){
     var s=value||{};
-    if(s.searchOpen) return 'search';
+    if(s.searchOpen) return s.pharmacyLookup?'pharmacy:'+s.pharmacyLookup.id:'search';
     if(s.sheet) return 'sheet:'+s.sheet;
     if(s.careShareId) return 'care-share:'+s.careShareId;
     return '';
@@ -1699,8 +1734,9 @@ function fdWire(root, initialState, opts){
     var first=(d.querySelector&&d.querySelector('.fd-searchpanel__input'))||fdFocusable(d)[0]||d;
     if(first&&first.focus) try{first.focus();}catch(_){}
   }
-  function restoreSearchPosition(){
-    var saved=state.searchReturn, d=dialog();
+  function restoreSearchPosition(saved){
+    var d=dialog();
+    saved=saved||state.searchReturn;
     var body=d&&d.querySelector&&d.querySelector('.fd-searchpanel__body');
     if(!saved||!body) return;
     var ref=String(saved.ref).replace(/["\\]/g,'\\$&');
@@ -1782,7 +1818,9 @@ function fdWire(root, initialState, opts){
         if(!isShown(el)) el=null;
       }
       if(el&&el.focus){
-        try{el.focus();}catch(_){}
+        if(original&&original.hasAttribute&&original.hasAttribute('data-fd-reading-pharmacy')){
+          try{el.focus({preventScroll:true});}catch(_){el.focus();}
+        }else try{el.focus();}catch(_){}
         return;
       }
     }
@@ -1917,7 +1955,7 @@ function fdWire(root, initialState, opts){
     /* settingsConfirmClear belongs here because arming the erase changes the PANEL and nothing
        under it. Left out, it falls to the else branch and is classed as a base change, so every
        arm and every cancel rebuilds contentEl.innerHTML beneath an open sheet. */
-    var overlayKeys={searchOpen:true,query:true,searchExpanded:true,searchReturn:true,searchRestored:true,sheet:true,sheetFrom:true,stepsDone:true,careShareId:true,
+    var overlayKeys={pharmacyLookup:true,searchOpen:true,query:true,searchExpanded:true,searchReturn:true,searchRestored:true,sheet:true,sheetFrom:true,stepsDone:true,careShareId:true,
       nudge:true,settingsConfirmClear:true,readingComfort:true,readingComfortNotice:true,treePath:true,escalate:true};
     var actionKeys={done:true,justDone:true,progressRaw:true};
     for(var key in patch){
@@ -2141,6 +2179,7 @@ function fdWire(root, initialState, opts){
       opener(effect.ref,{
         index:index,state:state,search:(win&&win.location&&win.location.search)||'',
         fromHistory:!!fromHistory,host:freshResourceHost(),focusOnRestore:focusOnRestore===true,
+        searchPassage:effect.searchPassage,
         getState:function(){ return state; },
         isCurrent:function(){
           return !destroyed&&generation===navGeneration&&state.openId===effect.ref;
@@ -2314,6 +2353,12 @@ function fdWire(root, initialState, opts){
       (result.effect.type==='open-resource'||result.effect.type==='open-protocol');
     if(leavingSearch){
       var searchAction=searchRow.hasAttribute('data-fd-safety')?'data-fd-safety':'data-fd-open';
+      if(searchAction==='data-fd-open'&&!fdIsTool(result.effect.ref)){
+        /* Use the excerpt actually shown on the tapped row, even if a newer index is ready.
+           This hint belongs only to this opening, never the URL or saved learner state. */
+        var excerpt=searchRow.querySelector&&searchRow.querySelector('.fd-result__excerpt');
+        result.effect.searchPassage={sentence:excerpt?excerpt.textContent:''};
+      }
       patch.searchReturn={
         query:before.query||'',expanded:before.searchExpanded===true,
         action:searchAction,ref:searchRow.getAttribute(searchAction),scrollTop:searchBody.scrollTop,
@@ -2386,6 +2431,10 @@ function fdWire(root, initialState, opts){
       var resourceInvoker=before.sheetFrom==='library'&&before.sheet==='item:'+state.openId
         ?libraryRowOpener(state.openId)||invoker:invoker;
       rememberOpener(state.openId,resourceInvoker);
+    }
+    if(state.pharmacyLookup&&(!state.searchOpen||(result.effect&&result.effect.type==='focus-search'))){
+      state.pharmacyLookup=null;
+      patch.pharmacyLookup=null;
     }
     var afterOverlay=overlayIdentity(state);
     if(!afterOverlay&&!beforeHadOverlay&&invokers.length) invokers.pop();
@@ -2567,6 +2616,9 @@ function fdWire(root, initialState, opts){
       if(!headed&&!refocusInvoker(invoker)&&invoker) focusDialog();
     }
     if(result.effect&&result.effect.type==='restore-search') restoreSearchPosition();
+    if(result.effect&&result.effect.type==='restore-pharmacy-result'){
+      restoreSearchPosition({ref:before.pharmacyLookup.id,action:'data-fd-pharmacy-card',scrollTop:before.pharmacyLookup.scrollTop});
+    }
     return state;
   }
   function context(extra){
@@ -2574,6 +2626,7 @@ function fdWire(root, initialState, opts){
       nowMs:Date.now(),theme:currentTheme(),
       search:(win&&win.location&&win.location.search)||'',
       progressRaw:progressRaw(),weekItems:fdItemsForWeek(index,fdProgressWeek(state,index)),index:index,
+      searchMatches:o.searchMatches,
       appPracticePacks:o.appPracticePacks||[],
       feedbackRisky:typeof o.feedbackRisky==='function'?o.feedbackRisky:null
     };
@@ -2606,7 +2659,15 @@ function fdWire(root, initialState, opts){
       if(readingSession)readingSession.startAtTop();
       return;
     }
-    apply(fdDispatch(attrs,context({inSheet:!!state.sheet}),state),target,false);
+    var extra={inSheet:!!state.sheet};
+    if(fdOwn(attrs,'data-fd-pharmacy-card')){
+      var list=target.closest('.fd-searchpanel__body');
+      extra.searchScroll=list?list.scrollTop:0;
+    }
+    if(fdOwn(attrs,'data-fd-reading-pharmacy')&&o.readingMedication&&target.closest('.fd-article__body')){
+      extra.readingMedication=o.readingMedication(target.textContent);
+    }
+    apply(fdDispatch(attrs,context(extra),state),target,false);
     /* Path rerenders its route and detail together, so the activated tab no longer exists after
        apply(). Restore its equivalent without scrolling the learner away from the route. */
     if(retainPathFocus){
@@ -2837,6 +2898,7 @@ function fdWire(root, initialState, opts){
     merged.searchOpen=false;
     merged.searchExpanded=false;
     merged.searchReturn=null;
+    merged.pharmacyLookup=null;
     merged.searchRestored=false;
     merged.query='';
     merged.sheet=null;
