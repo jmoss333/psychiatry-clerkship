@@ -346,6 +346,22 @@
         "t_sud.md",
         "pg_suicide.md"
       ]
+    },
+    {
+      "file": "deescalation-rehearsal.html",
+      "title": "De-escalation Rehearsal",
+      "sourcePath": "08_Cases_and_Simulation/deescalation-rehearsal.html",
+      "category": "acute-safety",
+      "riskLevel": "high",
+      "disclaimerType": "fictional-simulation-supervision-local-policy",
+      "storageKeys": [],
+      "evidenceIds": [
+        "project-beta-deescalation-2012"
+      ],
+      "relatedPages": [
+        "agitation.md",
+        "violence.md"
+      ]
     }
   ]
 }

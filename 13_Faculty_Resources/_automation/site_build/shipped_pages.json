@@ -3,7 +3,7 @@
   "generated_from": {
     "cotw_registry.json": "beaee5ec8018038afb24688f39263e5d3cf0fa095948f3d2f85f2d69723bb3cf",
     "site_extras.py": "2ffc966d904a2e67c13b6d6c9951808098b76d02f0e4ec02d3e2b74924dae8ad",
-    "site_manifest.json": "42f8805182639eab3c0290c7268fd2ef34da172bcea63dfbb1cd858607014a36"
+    "site_manifest.json": "80243bc54718ebc407e285232b02bbcab9ba9b7040c1da42c5c1a40c260bda36"
   },
   "pages": [
     {
@@ -736,6 +736,17 @@
       "title": "Algorithms & Decision Aids"
     },
     {
+      "kind": "tool",
+      "producer": "site_manifest",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "slug": "deescalation-rehearsal.html",
+      "source": "08_Cases_and_Simulation/deescalation-rehearsal.html",
+      "title": "De-escalation Rehearsal"
+    },
+    {
       "kind": "page",
       "producer": "site_manifest",
       "sites": [
@@ -1240,6 +1251,17 @@
       "slug": "reflection.html",
       "source": "02_Clinical_Skills/Reflection_PIF/reflection-and-pif-set.html",
       "title": "Reflection & Identity"
+    },
+    {
+      "kind": "page",
+      "producer": "site_manifest",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "slug": "restraint_case.md",
+      "source": "04_Acute_and_Safety/Agitation_and_Restraint/restraint_seclusion_practice_case.md",
+      "title": "Restraint & Seclusion: Practice Case"
     },
     {
       "extraSources": [
