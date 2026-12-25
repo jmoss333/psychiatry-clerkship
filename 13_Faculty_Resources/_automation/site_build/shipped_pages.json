@@ -3,7 +3,7 @@
   "generated_from": {
     "cotw_registry.json": "61d76028c4f8aebdb4a44052e80a93c994b16cfab9f0c46e8c74dcf62912ad18",
     "site_extras.py": "2ffc966d904a2e67c13b6d6c9951808098b76d02f0e4ec02d3e2b74924dae8ad",
-    "site_manifest.json": "3ba21072430841885715ad66d847e2feba981eb4025ec89210d59f7669bd1389"
+    "site_manifest.json": "472d2b6c0a73ab4f68ed21de7568c830a87161a1dde1a3cd7dc0ca4d9f35b66a"
   },
   "pages": [
     {
@@ -1196,6 +1196,17 @@
       "slug": "reflection.html",
       "source": "02_Clinical_Skills/Reflection_PIF/reflection-and-pif-set.html",
       "title": "Reflection & Identity"
+    },
+    {
+      "kind": "page",
+      "producer": "site_manifest",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "slug": "restraint_case.md",
+      "source": "04_Acute_and_Safety/Agitation_and_Restraint/restraint_seclusion_practice_case.md",
+      "title": "Restraint & Seclusion: Practice Case"
     },
     {
       "extraSources": [

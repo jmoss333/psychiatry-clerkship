@@ -723,6 +723,86 @@
    }
   },
   {
+   "id": "ed_restraint_case_chieze-2019-seclusion-restraint-effects",
+   "status": "draft",
+   "review": null,
+   "page": "restraint_case.md",
+   "sourceId": "chieze-2019-seclusion-restraint-effects",
+   "claim": "In one review of adult psychiatry, the estimated rate of post-traumatic stress disorder afterward ranged from 25% to 47%.",
+   "stem": "This claim on restraint_case.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
+   "options": [
+    {
+     "t": "Chieze et al. · 2019 · Front Psychiatry",
+     "c": true,
+     "sourceId": "chieze-2019-seclusion-restraint-effects",
+     "key": "A"
+    },
+    {
+     "t": "Shaffer et al. · 2015 · Psychiatr Serv",
+     "sourceId": "shaffer-2015-brief-cti",
+     "key": "B"
+    },
+    {
+     "t": "Talevski et al. · 2020 · PLoS One",
+     "sourceId": "talevski-2020-teach-back",
+     "key": "C"
+    },
+    {
+     "t": "Välimäki et al. · 2025 · Cochrane Database Syst Rev",
+     "sourceId": "valimaki-2025-post-incident-debriefing-cochrane",
+     "key": "D"
+    }
+   ],
+   "why": "Included studies were heterogeneous, which limits firm conclusions; the PTSD range is an estimate across different studies. Identity checked against the PubMed record. Annotation is AI-drafted from the abstract and awaits faculty signature.",
+   "pearl": "Check what a source concludes, not what it is remembered for.",
+   "citation": {
+    "title": "Effects of Seclusion and Restraint in Adult Psychiatry: A Systematic Review",
+    "doi": "10.3389/fpsyt.2019.00491",
+    "pmid": "31404294",
+    "url": "https://doi.org/10.3389/fpsyt.2019.00491"
+   }
+  },
+  {
+   "id": "ed_restraint_case_valimaki-2025-post-incident-debriefing-cochrane",
+   "status": "draft",
+   "review": null,
+   "page": "restraint_case.md",
+   "sourceId": "valimaki-2025-post-incident-debriefing-cochrane",
+   "claim": "Whether a debrief prevents harm or another episode is not known: a 2025 Cochrane review found a single trial, and its evidence was very uncertain.",
+   "stem": "This claim on restraint_case.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
+   "options": [
+    {
+     "t": "Keepers et al. · 2020 · Am J Psychiatry",
+     "sourceId": "apa-2020-schizophrenia",
+     "key": "A"
+    },
+    {
+     "t": "Chieze et al. · 2019 · Front Psychiatry",
+     "sourceId": "chieze-2019-seclusion-restraint-effects",
+     "key": "B"
+    },
+    {
+     "t": "D'Onofrio et al. · 2026 · JAMA",
+     "sourceId": "donofrio-2026-ed-bup",
+     "key": "C"
+    },
+    {
+     "t": "Välimäki et al. · 2025 · Cochrane Database Syst Rev",
+     "c": true,
+     "sourceId": "valimaki-2025-post-incident-debriefing-cochrane",
+     "key": "D"
+    }
+   ],
+   "why": "One included study (109 participants) in people with psychotic disorders; certainty of evidence very low. Identity checked against the PubMed record. Annotation is AI-drafted from the abstract and awaits faculty signature.",
+   "pearl": "Check what a source concludes, not what it is remembered for.",
+   "citation": {
+    "title": "Post-incident debriefing for people with schizophrenia after coercive measures",
+    "doi": "10.1002/14651858.CD014487.pub2",
+    "pmid": "40421603",
+    "url": "https://doi.org/10.1002/14651858.CD014487.pub2"
+   }
+  },
+  {
    "id": "ed_t_mood_canmat-isbd-bipolar-2018",
    "status": "draft",
    "review": null,
@@ -1092,13 +1172,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "U.S. Food and Drug Administration · 2025",
-     "sourceId": "clozapine-rems",
+     "t": "Border et al. · 2019 · American Journal of Psychiatry",
+     "sourceId": "border-2019-candidate-gene",
      "key": "A"
     },
     {
-     "t": "Schwenker et al. · 2023 · Cochrane Database Syst Rev",
-     "sourceId": "schwenker-2023",
+     "t": "Tham et al. · 2024 · Psychiatr Serv",
+     "sourceId": "tham-solomon-2024",
      "key": "B"
     },
     {
@@ -1132,13 +1212,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "De et al. · 2025 · Clin Psychol Psychother",
-     "sourceId": "desalve-2025",
+     "t": "Henken et al. · 2007 · Cochrane Database Syst Rev",
+     "sourceId": "henken-2007-family-therapy-depression-cochrane",
      "key": "A"
     },
     {
-     "t": "Mahon · 2024 · Community Ment Health J",
-     "sourceId": "mahon-2024",
+     "t": "Sullivan et al. · 2020 · Am J Emerg Med",
+     "sourceId": "sullivan-2020-ketamine-agitation-meta",
      "key": "B"
     },
     {
