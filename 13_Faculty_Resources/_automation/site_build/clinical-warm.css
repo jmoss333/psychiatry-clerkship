@@ -53,7 +53,7 @@
   --fd-line-hover:#9fb1ac;        /* hover border */
   --fd-text:#14211e;              /* body text */
   --fd-text-mid:#3f504b;          /* secondary */
-  --fd-text-dim:#566661;          /* tertiary / done — darkened 2026-09-10, see CONTRAST DECISIONS */
+  --fd-text-dim:#52625d;          /* tertiary / done — darkened 2026-09-10, see CONTRAST DECISIONS */
   --fd-terracotta:#a9634b;        /* primary action FILL — darkened 2026-09-10, see CONTRAST DECISIONS */
   --fd-terracotta-dark:#8f4d37;   /* primary hover */
   --fd-teal:#1f6f5f;              /* accent */
@@ -309,15 +309,16 @@
  * keep each tool's own values.
  *
  * Contrast (WCAG AA), worst ground of bg / bg-alt / surface / hover / primary-light: --text 14.1,
- * --text-mid 7.2, --text-light 5.1, --primary as ink 5.1, --primary-dark 7.1; white on --primary
+ * --text-mid 7.2, --text-light 5.4, --primary as ink 5.1, --primary-dark 7.1; white on --primary
  * 6.0. In dark: 10.1, 6.5, 4.7, 4.5, 6.5; dark ink on --primary 6.7.
+ * --text-light also clears 4.5 on --border, the fill of a disabled button in several tools.
  * MUST stay above the dark block: same specificity, source order decides.
  */
 :root{
   --bg:#f4f8f7;--bg-alt:#ecf3f1;--bg2:#ecf3f1;
   --surface:#ffffff;--surface2:#f7faf9;--surface-2:#f7faf9;--hover:#e6f1ee;
   --border:#d5e0dd;--border2:#e3ebe9;
-  --text:#14211e;--text-mid:#3f504b;--mid:#3f504b;--text-light:#566661;--light:#566661;
+  --text:#14211e;--text-mid:#3f504b;--mid:#3f504b;--text-light:#52625d;--light:#52625d;
   --primary:#1f6f5f;--primary-dark:#17574a;--primary-d:#17574a;
   --primary-light:#dff0eb;--primary-l:#dff0eb;--primary-ink:#17574a;
   --accent:#1f6f5f;--accent-dark:#17574a;--accent-d:#17574a;
@@ -333,7 +334,7 @@
  * Dark half: the html:root[data-theme] rule at the foot of the file. */
 html:root{
   --opf-paper:#f4f8f7;--opf-sheet:#ffffff;--opf-panel:rgba(255,255,255,.8);--opf-panel-solid:#ffffff;
-  --opf-ink:#14211e;--opf-muted:#566661;--opf-line:#bfcdc9;
+  --opf-ink:#14211e;--opf-muted:#52625d;--opf-line:#bfcdc9;
   --opf-teal:#1f6f5f;--opf-teal-pale:#dff0eb;
   --opf-folio-back:#dbe6e3;--opf-language:#f7f0e2;
   --opf-body-glow:rgba(31,111,95,.07);--opf-shadow:0 14px 32px rgba(20,33,30,.08);
