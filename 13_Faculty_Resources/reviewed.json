@@ -1706,5 +1706,15 @@
     "by": "Joshua Moss, MD",
     "contentHash": "53348a156ca564630563b7e721aff29da2f30a7c",
     "clinicalHash": "73127cbce277fb48200e2f9bc40034b90609c85b"
+  },
+  "family-turn-map.html": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New fictional speaking-turn exercise; pending faculty review.",
+    "at": "2026-12-09",
+    "by": "Pending faculty review"
   }
 }
