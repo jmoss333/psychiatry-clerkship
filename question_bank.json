@@ -10718,6 +10718,112 @@
       "why": "Two or more distinct personality states plus recurrent amnesia beyond ordinary forgetting, strongly associated with severe early trauma, defines dissociative identity disorder — commonly confused with (but distinct from) schizophrenia.",
       "pearl": "DID = ≥2 distinct identity states + amnesia, linked to severe early trauma; not schizophrenia.",
       "evidence": "t_dissociative.md — Dissociative identity disorder."
+    },
+    {
+      "id": "qb_saf_017",
+      "status": "draft",
+      "type": "sba",
+      "category": "safety",
+      "competency": [
+        "next-step",
+        "safety"
+      ],
+      "difficulty": 1,
+      "pages": [
+        "safety_events.md"
+      ],
+      "link": {
+        "label": "Open the Safety Events page",
+        "href": "?page=safety_events.md"
+      },
+      "stem": "During the evening medication round on an inpatient psychiatric unit, a 44-year-old man looks into the cup he was handed and says, \"That isn't my pill.\" The nurse finds the cup was poured for the patient in the next room. He has swallowed nothing and feels well. The nurse thanks him, gives him the right cup and moves on. A medical student is the only other witness. What is the student's best next step?",
+      "options": [
+        {
+          "key": "A",
+          "t": "Take no further action, because the error was caught and he was not harmed",
+          "trap": {
+            "name": "No harm, no report",
+            "note": "A near miss shows the same weak spot as an injury; only chance made the difference."
+          }
+        },
+        {
+          "key": "B",
+          "t": "Tell the supervising resident now and ask who is filing a safety report",
+          "c": true
+        },
+        {
+          "key": "C",
+          "t": "Write a note in his chart stating that the nurse made a medication error",
+          "trap": {
+            "name": "Chart as blame record",
+            "note": "The chart holds facts about his care, as the supervisor directs; it does not assign fault."
+          }
+        },
+        {
+          "key": "D",
+          "t": "Mention it to the clerkship director at the end-of-rotation evaluation",
+          "trap": {
+            "name": "Report later",
+            "note": "Telling someone and reporting both happen the same day, while the facts are fresh."
+          }
+        }
+      ],
+      "why": "\"No harm, no report\" misses that this is a near miss: it could have hurt someone, and only chance prevented it. \"Chart as blame record\" confuses the medical record with the safety report. \"Report later\" loses the facts and leaves the next patient exposed. The student tells the supervisor now and makes sure someone is putting in the report.",
+      "pearl": "A near miss is a free lesson. Report it.",
+      "evidence": "safety_events.md 'In 30 seconds' — Report near misses too. The cup was wrong, and only luck stopped the harm. The next patient may not look."
+    },
+    {
+      "id": "qb_saf_018",
+      "status": "draft",
+      "type": "sba",
+      "category": "safety",
+      "competency": [
+        "safety",
+        "psychosocial"
+      ],
+      "difficulty": 2,
+      "pages": [
+        "safety_events.md"
+      ],
+      "link": {
+        "label": "Open the Safety Events page",
+        "href": "?page=safety_events.md"
+      },
+      "stem": "A 63-year-old woman on an inpatient psychiatric unit is found sitting on a wet bathroom floor at 02:10. She has no injury. At the morning debrief, the team learns that the floor had been mopped and the warning sign was locked in a closet overnight. The attending asks the medical student to suggest one improvement. Which suggestion is best?",
+      "options": [
+        {
+          "key": "A",
+          "t": "Remind the night staff to watch patients more carefully after midnight",
+          "trap": {
+            "name": "Be more careful",
+            "note": "A reminder leaves the wet floor and the locked closet exactly as they were."
+          }
+        },
+        {
+          "key": "B",
+          "t": "Ask the person who mopped the floor to explain the lapse to the group",
+          "trap": {
+            "name": "Find the culprit",
+            "note": "Blaming one person hides the condition anyone on that shift could have met."
+          }
+        },
+        {
+          "key": "C",
+          "t": "Keep a warning sign where night staff can reach it when floors are mopped",
+          "c": true
+        },
+        {
+          "key": "D",
+          "t": "Close the review, because she was not injured and falls are common here",
+          "trap": {
+            "name": "No harm, no report",
+            "note": "A low-harm event still shows where the next injury could happen."
+          }
+        }
+      ],
+      "why": "\"Be more careful\" is not a system fix. \"Find the culprit\" assigns blame and teaches the team to stay quiet. \"No harm, no report\" wastes the lesson. The best suggestion changes the setup: it answers the condition that contributed, a warning sign nobody could reach.",
+      "pearl": "\"Be more careful\" is not a system fix. Change the setup.",
+      "evidence": "safety_events.md 'Remember' — \"Be more careful\" is not a system fix. Change the setup."
     }
   ]
 }

@@ -4371,6 +4371,33 @@
           ]
         }
       ]
+    },
+    {
+      "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:pubmed:29032707",
+        "retrievedAt": "2026-12-25",
+        "pmid": "29032707",
+        "doi": "10.1176/appi.ps.201700224",
+        "sourceSpan": "Approximately one in five patients experienced a patient safety event. The most frequently occurring events were medication errors (which include delayed and missed doses) (17.2%), followed by adverse drug events (4.1%), falls (2.8%), and assault (1.0%). Most patient safety events (94.9%) resulted in little harm or no harm, and more than half (56.6%) of the events were deemed preventable."
+      },
+      "claims": [
+        {
+          "claimId": "vha-psych-units-safety-events-common-low-harm",
+          "claimText": "On psychiatric units in the Veterans Health Administration, about one in five patients had a safety event; medication errors, including delayed and missed doses, were the most frequent; most events caused little or no harm, and more than half were judged preventable.",
+          "claimTerms": [
+            "one in five patients",
+            "medication errors (which include delayed and missed doses)",
+            "little harm or no harm",
+            "more than half"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "safety_events.md"
+          ]
+        }
+      ]
     }
   ]
 }
