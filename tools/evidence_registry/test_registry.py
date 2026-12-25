@@ -455,6 +455,8 @@ ALL_SOURCE_IDS |= {"papola-2023-cbt-formats-panic", "caldirola-2023-panic-older-
 ALL_SOURCE_IDS |= {"saini-2024-clozapine-catatonia", "hasoglu-2022-ect-resistant-catatonia"}
 # Safety-events page (safety_events.md, 2026-12-25).
 ALL_SOURCE_IDS |= {"marcus-2018-vha-psychiatric-inpatient-safety"}
+# Restraint and seclusion practice case (restraint_case.md, 2026-12-25).
+ALL_SOURCE_IDS |= {"chieze-2019-seclusion-restraint-effects", "valimaki-2025-post-incident-debriefing-cochrane"}
 # Published corrections are described in each identity note; these sources remain
 # pending faculty review. None changes the general claim used by the primer.
 PSYCHOPHARM_PRIMER_CORRECTED_IDS = {
