@@ -1,64 +1,79 @@
-// Red means safety in the tools (2026-10-03). Two copies of the tools' teal --primary family
-// exist on purpose: clinical-warm.css (linked tools and the shell) and common.py's
-// TOOL_PALETTE_STYLE (self-themed tools, which never link that stylesheet). These pins keep the
-// two identical, keep red out of --primary, and leave --danger alone.
+// One palette for the single-file tools (the Clear look, 2026-12-25). clinical-warm.css is linked
+// after each tool's own <style>, so its "Tools" :root block decides the light values and its dark
+// block the dark ones. The pins: a light value never leaks into dark mode, red means safety only
+// (2026-10-03), and every tool is linked, including those that ship a dark block of their own.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const BUILD = new URL('../13_Faculty_Resources/_automation/site_build/', import.meta.url);
-const warm = readFileSync(new URL('clinical-warm.css', BUILD), 'utf8');
-const common = readFileSync(new URL('common.py', BUILD), 'utf8');
+const read = (name) => readFileSync(new URL(name, BUILD), 'utf8');
+const warm = read('clinical-warm.css').replace(/\/\*[\s\S]*?\*\//g, '');
+const common = read('common.py');
 
-const KEYS = ['--primary', '--primary-dark', '--primary-d', '--primary-light', '--primary-l', '--primary-ink'];
-const pick = (block) => Object.fromEntries(KEYS.map((k) => {
-  const m = block.match(new RegExp(`${k}:([^;}]+)`));
-  return [k, m && m[1].trim()];
-}));
+// Every rule for one exact selector, in source order, with where it starts.
+const rules = (selector) => [...warm.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+  .filter((m) => m[1].trim() === selector)
+  .map((m) => ({ at: m.index, body: m[2] }));
+const declared = (body) => Object.fromEntries(
+  [...body.matchAll(/(--[\w-]+)\s*:\s*([^;]+)/g)].map((m) => [m[1], m[2].trim()]));
 
-const toolsLight = warm.match(/Tools: red means safety[\s\S]*?\*\/\s*:root\{([^}]*)\}/);
-const warmDark = warm.match(/\[data-theme="dark"\]\{(--bg:#1a1816;[^}]*)\}/);
-const injected = common.match(/TOOL_PALETTE_STYLE = \(([\s\S]*?)\n\)/);
-const injectedText = injected ? injected[1].replace(/'\s*'/g, '').replace(/^\s*'|'\s*$/g, '') : '';
+const toolsLight = rules(':root').find((r) => /--primary:/.test(r.body));
+const dark = rules('[data-theme="dark"]').find((r) => /--primary:/.test(r.body));
+const PRIMARY = ['--primary', '--primary-dark', '--primary-d', '--primary-light', '--primary-l', '--primary-ink'];
 
-test('the tools light override exists above the dark block and carries the whole --primary family', () => {
-  assert.ok(toolsLight, 'clinical-warm.css carries the tools :root override');
-  assert.ok(warm.indexOf('Tools: red means safety') < warm.indexOf('[data-theme="dark"]{--bg:#1a1816;'),
-    'the light override must sit above the dark block: same specificity, source order decides');
-  for (const [k, v] of Object.entries(pick(toolsLight[1]))) assert.ok(v, `${k} is set`);
+test('the tools light block exists above the dark block and carries the whole --primary family', () => {
+  assert.ok(toolsLight, 'clinical-warm.css carries the tools :root block');
+  assert.ok(dark, 'clinical-warm.css carries the dark block');
+  assert.ok(toolsLight.at < dark.at, 'the light block must sit above the dark one: same specificity, source order decides');
+  for (const k of PRIMARY) assert.ok(declared(toolsLight.body)[k], `${k} is set`);
 });
 
-test('the self-themed tool style is value-identical to clinical-warm.css, in both themes', () => {
-  assert.ok(injected, 'common.py defines TOOL_PALETTE_STYLE');
-  const light = injectedText.match(/:root\{([^}]*)\}/)[1];
-  const dark = injectedText.match(/\[data-theme="dark"\]\{([^}]*)\}/)[1];
-  assert.deepEqual(pick(light), pick(toolsLight[1]));
-  assert.deepEqual(pick(dark), pick(warmDark[1]));
-  assert.ok(injectedText.indexOf(':root{') < injectedText.indexOf('[data-theme="dark"]{'),
-    ':root first, so the dark rule wins in dark mode');
+test('every color the tools light block sets has a dark value', () => {
+  const light = declared(toolsLight.body);
+  const darkValues = declared(dark.body);
+  const colors = Object.keys(light).filter((k) => !k.startsWith('--font-'));
+  assert.ok(colors.length >= 30, `expected the tool palette, found ${colors.length} names`);
+  for (const k of colors) {
+    assert.ok(darkValues[k], `${k} has a light value and no dark one, so dark mode would render it light`);
+  }
 });
 
-test('--primary is no longer red-adjacent, and --danger is untouched', () => {
+test('the Case Journeys neutrals are set for both themes, at a weight that beats the tool', () => {
+  const light = rules('html:root');
+  const darkHalf = rules('html:root[data-theme="dark"]');
+  assert.equal(light.length, 1);
+  assert.equal(darkHalf.length, 1);
+  const names = Object.keys(declared(light[0].body));
+  assert.ok(names.length >= 10 && names.every((k) => k.startsWith('--opf-')));
+  assert.deepEqual(Object.keys(declared(darkHalf[0].body)).sort(), names.sort());
+});
+
+test('red is never the action color, and the safety colors stay with the tools in light', () => {
   const OLD_REDS = /#(bc573a|a84830|d4896e|dd9277|e6a98f)\b/i;
-  for (const [k, v] of Object.entries(pick(toolsLight[1]))) assert.doesNotMatch(v, OLD_REDS, k);
-  for (const [k, v] of Object.entries(pick(warmDark[1]))) assert.doesNotMatch(v, OLD_REDS, k);
-  assert.match(warmDark[1], /--danger:#da7c6e/, 'safety red keeps its dark value');
+  for (const block of [toolsLight, dark]) {
+    for (const k of PRIMARY) assert.doesNotMatch(declared(block.body)[k], OLD_REDS, k);
+  }
+  for (const k of ['--danger', '--warning', '--info']) {
+    assert.equal(declared(toolsLight.body)[k], undefined, `${k} keeps each tool's own light value`);
+  }
+  assert.equal(declared(dark.body)['--danger'], '#da7c6e', 'safety red keeps its dark value');
 });
 
-// 2026-10-03: the crisis block's left rule is the safety red in every tool, in both themes. Three
-// places carry it: clinical-warm.css (linked tools and the shell), crisis_block.py's literal
-// fallback (tools that link no stylesheet), and TOOL_PALETTE_STYLE (The Interview Room declares
-// --cw-accent itself, so only a later rule can reach it).
+// 2026-10-03: the crisis block's left rule is the safety red in every tool, in both themes. Two
+// places carry it: clinical-warm.css (every shipped page links it) and crisis_block.py's literal
+// fallback, for a page opened without its stylesheet.
 test('the crisis rule is the safety red everywhere it is defined', () => {
-  const light = warm.match(/:root\{[^}]*?--cw-accent:(#[0-9a-f]{6})/i);
-  const darkAccent = warm.match(/\[data-theme="dark"\]\{[^}]*?--cw-accent:(#[0-9a-f]{6})/i)
-    || warm.match(/--cw-surface:#2b2620;[\s\S]*?--cw-accent:(#[0-9a-f]{6})/i);
-  const danger = warm.match(/--fd-danger:(#[0-9a-f]{6})/i)[1];
-  const darkDanger = [...warm.matchAll(/--fd-danger:(#[0-9a-f]{6})/gi)].map((m) => m[1]).pop();
-  assert.equal(light[1].toLowerCase(), danger.toLowerCase(), 'light crisis rule = --fd-danger');
-  assert.equal(darkAccent[1].toLowerCase(), darkDanger.toLowerCase(), 'dark crisis rule = dark --fd-danger');
-  const crisis = readFileSync(new URL('crisis_block.py', BUILD), 'utf8');
-  assert.match(crisis, new RegExp(`border-left:4px solid var\\(--cw-accent,${danger}\\)`, 'i'), 'no-stylesheet fallback');
-  assert.match(injectedText, new RegExp(`:root\\{[^}]*--cw-accent:${danger}`, 'i'));
-  assert.match(injectedText, new RegExp(`\\[data-theme="dark"\\]\\{[^}]*--cw-accent:${darkDanger}`, 'i'));
+  const lightTokens = declared(rules(':root').find((r) => /--cw-accent:/.test(r.body)).body);
+  const darkTokens = declared(dark.body);
+  assert.match(lightTokens['--fd-danger'], /^#[0-9a-f]{6}$/i);
+  assert.equal(lightTokens['--cw-accent'], lightTokens['--fd-danger'], 'light crisis rule = --fd-danger');
+  assert.equal(darkTokens['--cw-accent'], darkTokens['--fd-danger'], 'dark crisis rule = dark --fd-danger');
+  assert.match(read('crisis_block.py'),
+    new RegExp(`border-left:4px solid var\\(--cw-accent,${lightTokens['--fd-danger']}\\)`, 'i'), 'no-stylesheet fallback');
+});
+
+test('the build links the shared stylesheet into every page and treats a page without it as broken', () => {
+  assert.match(common, /if not _links_clinical_css\(t\) and "<\/head>" in t:/, 'no exemption for a self-themed tool');
+  assert.match(common, /if not _links_clinical_css\(t\):\s*\n\s*missing\.append/, 'the asset check has no exemption either');
 });

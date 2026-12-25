@@ -2228,7 +2228,7 @@ test('Path detail titles truncate rather than set a horizontal floor at 320px', 
   await page.evaluate(() => document.fonts.ready);
   expect(await page.locator('.fd-path').evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
 
-  // Source Serif can fit the current title. Use a synthetic long title so this
+  // The current title can fit in the shipped font. Use a synthetic long title so this
   // checks clipping across fonts and audiences without weakening the overflow guard.
   const longTitle = 'Synthetic long Path detail title '.repeat(8);
   await page.locator('.fd-row__title').first().evaluate((el, text) => { el.textContent = text; }, longTitle);
