@@ -1726,5 +1726,15 @@
     "reason": "New practice case on restraint and seclusion with a federal-rule summary; pending faculty review.",
     "at": "2026-12-25",
     "by": "Pending faculty review"
+  },
+  "deescalation-rehearsal.html": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "high"
+    },
+    "reason": "New rehearsal tool for verbal de-escalation; pending faculty review.",
+    "at": "2026-12-25",
+    "by": "Pending faculty review"
   }
 }
