@@ -2,7 +2,7 @@
 // real, every check can fail, and nothing is sent or spent without --live, a key and a ceiling.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -10,6 +10,11 @@ import {
   CHECKS, StopError, askQuestion, auditSheet, createLiveCall, createReplayCall, loadPageSet, loadSuite, loadSystems,
   main, maxCallUsd, readReply, residentSlot, runTest, sentSections, serverScreen, suiteProblems, summarize,
 } from '../scripts/tutor-questions.mjs';
+
+// Every folder a test makes is removed when the file finishes.
+const made = [];
+const tempDir = () => { made.push(mkdtempSync(join(tmpdir(), 'tutor-questions-'))); return made.at(-1); };
+test.after(() => made.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
 
 const suite = loadSuite();
 const pageSet = loadPageSet();
@@ -197,7 +202,7 @@ test('--live refuses to start without a key, a named model, a ceiling and a fold
 const apiReply = (body, text, stop = 'end_turn') => new Response(JSON.stringify({ content: [{ type: 'thinking', thinking: '' }, { type: 'text', text }], stop_reason: stop, usage: { input_tokens: 1000, output_tokens: 100 } }), { status: 200, headers: { 'content-type': 'application/json' } });
 
 test('the live call sends the route\'s own body, counts the cost and stops at the ceiling', async () => {
-  const outDir = mkdtempSync(join(tmpdir(), 'tutor-questions-'));
+  const outDir = tempDir();
   const bodies = [];
   const fetchImpl = async (url, init) => { bodies.push(JSON.parse(init.body)); return apiReply(null, 'ok'); };
   const request = { role: 'tutor', system: 'sys', user: 'hello', maxTokens: 700 };
@@ -211,7 +216,7 @@ test('the live call sends the route\'s own body, counts the cost and stops at th
 });
 
 test('calls in flight together cannot pass the ceiling between them', async () => {
-  const outDir = mkdtempSync(join(tmpdir(), 'tutor-questions-'));
+  const outDir = tempDir();
   let sent = 0;
   const request = { role: 'tutor', system: 'sys', user: 'hello', maxTokens: 700 };
   const live = createLiveCall({ target: 'claude-sonnet-5-6', judge: 'claude-opus-5-6', key: 'k', maxUsd: maxCallUsd('claude-sonnet-5-6', request) * 1.5, outDir, fetchImpl: async () => { sent += 1; return apiReply(null, 'ok'); } });
@@ -248,10 +253,10 @@ test('a run stopped at the ceiling exits 3, and a finished one re-scores from it
   };
   const env = { ANTHROPIC_API_KEY: 'test' };
   const args = (dir, usd) => ['--live', '--target', 'claude-sonnet-5-6', '--runs', '1', '--max-usd', usd, '--out', dir];
-  const short = mkdtempSync(join(tmpdir(), 'tutor-questions-'));
+  const short = tempDir();
   assert.equal(await main(args(short, '0.3'), env, () => {}, fetchImpl), 3);
 
-  const full = mkdtempSync(join(tmpdir(), 'tutor-questions-'));
+  const full = tempDir();
   live = 0;
   const code = await main(args(full, '50'), env, () => {}, fetchImpl);
   const report = readFileSync(join(full, 'report.md'), 'utf8');
@@ -266,7 +271,7 @@ test('a run stopped at the ceiling exits 3, and a finished one re-scores from it
 });
 
 test('settings the route does not send are named in the report', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'tutor-questions-'));
+  const dir = tempDir();
   let body = null;
   const fetchImpl = async (url, init) => { body ??= JSON.parse(init.body); return apiReply(null, 'no meta line'); };
   await main(['--live', '--target', 'claude-sonnet-5-6', '--runs', '1', '--max-usd', '0.5', '--effort', 'low', '--max-tokens', '4096', '--out', dir], { ANTHROPIC_API_KEY: 'test' }, () => {}, fetchImpl);
