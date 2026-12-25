@@ -26,6 +26,7 @@ button.go{background:var(--p-act);border-color:var(--p-act);color:var(--p-on)}bu
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.8rem;margin:1rem 0}
 label{display:block;font-weight:600;font-size:.94rem}input,select,textarea{width:100%;margin-top:.25rem;padding:.65rem .75rem;border:1px solid var(--p-line);border-radius:.6rem;background:var(--p-card);font-size:16px;min-height:44px}
 .wide{grid-column:1/-1}
+summary{cursor:pointer;min-height:44px;display:list-item;padding:.6rem 0;font-weight:600}mark{background:var(--p-warm);color:inherit;padding:0 .2em}
 ul.rules{margin:.2rem 0 1rem;padding-left:1.15rem}ul.rules li{margin:.25rem 0}
 main{flex:1;display:flex;flex-direction:column;min-height:0;padding-bottom:max(.5rem,env(safe-area-inset-bottom,0px))}
 [role=tablist]{display:flex;gap:.4rem;border-bottom:1px solid var(--p-line);margin-bottom:.4rem}
@@ -63,6 +64,29 @@ footer{padding-block:.4rem .6rem}footer small{font-size:.8rem}
     <li>The tutor teaches only from library pages Dr. Moss has signed, and shows you which one.</li>
     <li>This is practice. It isn't graded, and it can't make decisions about anyone's care.</li>
   </ul>
+  <!-- DRAFT for the course owner. Each <mark> is a blank only the course owner can fill; the page may not ship while one is left. -->
+  <section id="records" class="card" aria-labelledby="recordsTitle">
+    <h2 id="recordsTitle">What the tutor records about you</h2>
+    <ul class="rules">
+      <li><strong>Your words go to Anthropic</strong>, the company whose AI writes the replies. We don't save what you type or what the tutor answers. Your practice code isn't sent.</li>
+      <li><strong>We log one line for each message</strong>, under your code name. The course keeps the list that matches code names to people, so this isn't anonymous.</li>
+      <li>That line can say <strong>you seemed to be in distress</strong>, asked about a real patient's care, or typed patient details.</li>
+      <li><strong>Nobody is watching, and no one gets an alert.</strong> If you need help, contact a person. Don't wait for the tutor to pass it on.</li>
+    </ul>
+    <details>
+      <summary>Everything in the record</summary>
+      <ul class="rules">
+        <li>Each line holds your block, your code name, the kind of question, how many hints you had, which library pages were cited, whether the library had an answer, and what the reply cost.</li>
+        <li>We also keep a daily count of your messages and your total cost for the block, because both have limits.</li>
+        <li>A filter tries to stop patient details before they're sent. It misses many, so don't rely on it.</li>
+        <li>This browser remembers the level and week you pick. It doesn't remember your code.</li>
+        <li>Who can read the record: <mark>[Dr. Moss to fill in]</mark></li>
+        <li>How long we keep it: <mark>[Dr. Moss to fill in]</mark></li>
+        <li>How long Anthropic keeps your words: <mark>[Dr. Moss to fill in]</mark></li>
+        <li>Who to ask about your record: <mark>[Dr. Moss to fill in]</mark></li>
+      </ul>
+    </details>
+  </section>
   <div class="fields">
     <label id="codeField" class="wide">Your practice code<input id="code" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
     <label>I'm a<select id="level"><option value="MS3">Medical student</option><option value="resident">Resident</option></select></label>
