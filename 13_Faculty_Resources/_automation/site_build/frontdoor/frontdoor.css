@@ -2021,7 +2021,8 @@ html:has([data-pharmacy-lookup]){overflow:hidden}
   .fd-dock__item[aria-current="page"]{color:var(--fd-teal-deep);background:var(--fd-teal-wash);font-weight:700}
   .fd-dock__item:disabled{opacity:.45;cursor:default}
   .fd-nudge{bottom:calc(80px + env(safe-area-inset-bottom))}
-  .fd-reader>.fd-reader__back{display:inline-flex}
+  /* The 44px target stays; the space around it goes to the reading. */
+  .fd-reader>.fd-reader__back{display:inline-flex;margin:calc(var(--fd-space-6) * -1) 0 var(--fd-space-1)}
   .fd-reader__toolbar{display:flex}
   .fd-article{padding:var(--fd-space-6) var(--fd-space-8)}
 }
@@ -2923,17 +2924,44 @@ html:has([data-pharmacy-lookup]){overflow:hidden}
 .fd-reader--guide [hidden]{display:none !important}
 @media (max-width:999px){
   .fd-reader--guide .fd-reader__cols{display:block}
-  .fd-reader--guide .fd-guide-header{margin:0 auto var(--fd-space-9)}
+  .fd-reader--guide .fd-guide-header{margin:0 auto var(--fd-space-6)}
+  .fd-reader--guide .fd-guide-header .fd-article__lead{padding-bottom:0;border-bottom:0}
   /* Wrapped shell controls are taller on narrow screens; keep focus and arrival cues below them. */
   .fd-reader--guide .fd-article__body :is(h2,h3,.fd-guide-lead,.fd-guide-match,.fd-guide-passage-review){
     scroll-margin-top:calc(var(--fd-target-touch) * 4 + var(--fd-space-9));
   }
   .fd-reader--guide .fd-article{margin-left:auto;margin-right:auto}
+  /* Reading first (2026-12-25). In a single column everything here stands between the summary and
+     the teaching, so it is one row: "On this page" and the practice shortcut. The finder and Print
+     belong to the opened disclosure. Results stay where a search or a search link put them. */
   .fd-reader--guide .fd-guide-margin{
     position:static;max-height:none;overflow:visible;max-width:720px;
-    margin:0 auto var(--fd-space-10);padding:0 0 var(--fd-space-8);border-bottom:1px solid var(--fd-line-strong);
+    display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--fd-space-4);align-items:stretch;
+    margin:0 auto var(--fd-space-9);padding:0;
   }
-  .fd-reader--guide .fd-guide-find{grid-template-columns:minmax(0,1fr) auto;margin-top:var(--fd-space-6)}
+  .fd-reader--guide .fd-guide-margin>:is(.fd-guide-contents[open],.fd-guide-find,.fd-guide-results,.fd-guide-print),
+  .fd-reader--guide .fd-guide-margin:not(:has(>.fd-guide-practice))>.fd-guide-contents{grid-column:1/-1}
+  .fd-reader--guide .fd-guide-contents[open]~.fd-guide-practice{grid-column:1/-1}
+  .fd-reader--guide .fd-guide-contents:not([open])~:is(.fd-guide-find,.fd-guide-print){display:none}
+  .fd-reader--guide .fd-guide-contents{
+    border:1px solid var(--fd-line-hover);border-radius:var(--fd-radius-xs);background:var(--fd-surface);
+  }
+  .fd-reader--guide .fd-guide-contents>summary{
+    display:flex;align-items:center;justify-content:space-between;gap:var(--fd-space-4);
+    box-sizing:border-box;height:100%;padding:var(--fd-space-4) var(--fd-space-6);
+    font-size:var(--fd-font-sm);line-height:1.5;color:var(--fd-teal-deep);
+  }
+  .fd-reader--guide .fd-guide-contents[open]>summary{height:auto}
+  .fd-reader--guide .fd-guide-contents>summary::-webkit-details-marker{display:none}
+  .fd-reader--guide .fd-guide-contents>summary::after{
+    content:"";flex:0 0 auto;width:7px;height:7px;margin-top:-4px;
+    border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);
+  }
+  .fd-reader--guide .fd-guide-contents[open]>summary::after{margin-top:4px;transform:rotate(-135deg)}
+  .fd-reader--guide .fd-guide-contents nav{padding:0 var(--fd-space-4) var(--fd-space-4)}
+  .fd-reader--guide .fd-guide-margin .fd-guide-practice{margin-bottom:0;font-weight:700}
+  .fd-reader--guide .fd-article__body>:is(.sec-c,.fd-guide-section):first-child{margin-top:0}
+  .fd-reader--guide .fd-guide-find{grid-template-columns:minmax(0,1fr) auto;margin:0;padding-top:0;border-top:0}
   .fd-reader--guide .fd-guide-contents a{min-height:var(--fd-target-touch);align-content:center}
   .fd-reader--guide .fd-railnav{max-width:720px;margin:var(--fd-space-10) auto 0}
 }

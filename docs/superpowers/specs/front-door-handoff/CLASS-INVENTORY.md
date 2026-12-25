@@ -5,7 +5,7 @@ The complete contract between `frontdoor.css` and the markup that tasks 3–9 em
 **Normative (2026-10-03):** this inventory and `frontdoor.css` are the source of truth for visual values; the hi-fi prototype is history (see the handoff README).
 
 **Source of truth:** `13_Faculty_Resources/_automation/site_build/frontdoor/frontdoor.css`
-(885 distinct `fd-*` selector names, 36 `is-*` state classes). Every class below has a rule in that file unless
+(886 distinct `fd-*` selector names, 36 `is-*` state classes). Every class below has a rule in that file unless
 marked *(no rule)*.
 
 **One-thread redesign, Phase 3 (2026-10-05)** — focused reading: one status line, the reviewed
@@ -1060,14 +1060,14 @@ preview. Full behavior and content-preservation contract:
   .fd-reader__cols
     .fd-guide-header                      (original identity, title and lead moved here)
     .fd-guide-margin                      (after orientation, before teaching)
-      .fd-guide-practice                   (canonical related activity, when available)
+      .fd-guide-practice                   (canonical related activity, when available; follows .fd-guide-contents below 1000px)
       .fd-guide-contents <details>
         <summary>On this page</summary>
         <nav> links[data-guide-section]
       .fd-guide-find <form>
         <label> / <input> / <button>
       .fd-guide-results
-      <button>Print guide</button>
+      .fd-guide-print <button>
     .fd-article                          (existing teaching and progress controls)
       .fd-article__body
         .fd-guide-arrival
@@ -1093,9 +1093,9 @@ preview. Full behavior and content-preservation contract:
 | `#nico-interview` | Immediately after the thought-process exercise in MSE Structure. The trace distinguishes interviewer turns from Nico’s answers. A quote and an observation unlock feedback and a worked rounds sentence for the selected exchange. |
 | `.fd-rounds-exercise`, `.fd-rounds-quote`, `.fd-rounds-jump` | The Mood reading places the two source disclosures in Initial workup and the tailored sample in What the student does. Jumps move focus within the mounted reading and preserve the sources opened there. |
 | `.fd-sleep-record` | The Mood case’s estimate of overnight sleep. The two bars and time labels share the same clock scale, with an accessible description naming both patients, their interval, and duration. |
-| `.fd-guide-margin` | Sticky 180–220px desktop column with bounded scrolling, spanning header/article rows. Natural document flow below 1000px. Follows `.fd-guide-header` and precedes `.fd-article` in DOM; CSS never reverses keyboard order. |
-| `.fd-guide-practice` | Full-width shortcut to the existing related activity; long canonical titles wrap. Uses the real `data-fd-open` route and carries no simulated activity. |
-| `.fd-guide-contents` | Native `<details>` containing a labeled section `<nav>`. Desktop starts expanded; narrow views start collapsed. Links expose current location with `aria-current="location"`. |
+| `.fd-guide-margin` | Sticky 180–220px desktop column with bounded scrolling, spanning header/article rows. Below 1000px it is one two-column row before the teaching (“On this page” and the practice shortcut); the finder and Print show only while the disclosure is open. Follows `.fd-guide-header` and precedes `.fd-article` in DOM; CSS never reverses keyboard order. |
+| `.fd-guide-practice` | Shortcut to the existing related activity: full width in the desktop margin, beside “On this page” below 1000px, where `fd_guide.js` moves the node so keyboard order matches. Long canonical titles wrap. Uses the real `data-fd-open` route and carries no simulated activity. |
+| `.fd-guide-contents` | Native `<details>` containing a labeled section `<nav>`. Desktop starts expanded; narrow views start collapsed, and opening spans the row and reveals `.fd-guide-find` and `.fd-guide-print` (sibling rule on `:not([open])`). Links expose current location with `aria-current="location"`. |
 | `.fd-guide-find` | Page-scoped finder form. The narrow desktop margin stacks its field and action; the wider mobile flow pairs them. The label spans all form columns; input shrinks safely and action remains visible. |
 | `.fd-guide-results` | Finder feedback/results. Result buttons fill their container and wrap text. |
 | `#elena-visit` | Two illustrated views from Elena’s chair show whom the student addresses. Replaying an opening controls the dialogue and repair. Each resident question supplies its own answer and rounds sentence. |

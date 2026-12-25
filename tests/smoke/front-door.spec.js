@@ -13,6 +13,14 @@ import { LANDING, TODAY_TAB } from './landing.js';
 const FROZEN_NOW = new Date('2026-08-17T12:00:00-04:00');
 const PHONE = { width: 390, height: 844 };
 const DOCK_PHONE = { width: 375, height: 812 };
+
+// Below 1000px the guide's finder and Print belong to the closed "On this page" disclosure, so the
+// teaching starts on the first screen (2026-12-25). Opening a passage closes it again.
+async function openGuideFinder(page) {
+  const contents = page.locator('.fd-guide-contents');
+  if (!await contents.evaluate(node => node.open)) await contents.locator(':scope > summary').click();
+  return page.locator('.fd-guide-find');
+}
 const DESKTOP = { width: 1280, height: 800 };
 const FAILURE_COPY = 'This safety protocol is unavailable right now—do not rely on this page for clinical guidance; use the crisis resources below and contact your supervising clinician.';
 const runtimeErrors = new WeakMap();
@@ -1802,12 +1810,23 @@ test('fixed mobile dock: enhanced Orientation guide keeps the dock and its own M
   const complete = page.locator('.fd-article__actions [data-fd-toggle]:visible');
   await expect(complete).toHaveText('Mark done');
   expect((await complete.boundingBox()).height).toBeGreaterThanOrEqual(44);
-  await expect(page.getByLabel('Find in this guide', { exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Print guide', exact: true })).toBeVisible();
-  await expect(page.locator('.fd-guide-practice[data-fd-open]')).toBeVisible();
+  // One row stands between the summary and the teaching; the rest opens from "On this page".
+  const find = page.getByLabel('Find in this guide', { exact: true });
+  const print = page.getByRole('button', { name: 'Print guide', exact: true });
+  const practice = page.locator('.fd-guide-practice[data-fd-open]');
   const contents = page.locator('.fd-guide-contents');
-  await expect(contents.locator('summary')).toBeVisible();
-  await contents.locator('summary').click();
+  const toggle = contents.locator(':scope > summary');
+  await expect(find).toBeHidden();
+  await expect(print).toBeHidden();
+  await expect(practice).toBeVisible();
+  const [toggleBox, practiceBox] = [await toggle.boundingBox(), await practice.boundingBox()];
+  expect(practiceBox.x, 'the practice shortcut sits beside the disclosure').toBeGreaterThan(toggleBox.x + toggleBox.width - 1);
+  for (const box of [toggleBox, practiceBox]) expect(box.height).toBeGreaterThanOrEqual(44);
+  expect(await contents.evaluate(node => node.nextElementSibling.matches('.fd-guide-practice')), 'keyboard order follows the row').toBe(true);
+  await toggle.click();
+  expect((await toggle.boundingBox()).y, 'opening the disclosure leaves its control in place').toBeCloseTo(toggleBox.y, 0);
+  await expect(find).toBeVisible();
+  await expect(print).toBeVisible();
   await expect(contents.getByRole('navigation', { name: 'On this page' })).toBeVisible();
   await complete.click();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('cw_progress_v1') || '{}')['orientation.md']?.done)).toBe(true);
@@ -6623,7 +6642,7 @@ test.describe('Clinical field guide', () => {
       .toMatch(/^Recognize and screen/);
 
     // A guide search must not pre-open a gated answer and expose it when a choice is made.
-    const find = page.locator('.fd-guide-find');
+    const find = await openGuideFinder(page);
     await find.getByRole('searchbox').fill('diagnostic score');
     await find.getByRole('button', { name: 'Find passages' }).click();
     await expect(comparison).not.toHaveAttribute('open');
@@ -6660,6 +6679,7 @@ test.describe('Clinical field guide', () => {
     await expect(comparison).toBeVisible();
     await expect(comparison).not.toHaveAttribute('open');
     await expect(patterns).toBeHidden();
+    await openGuideFinder(page);
     await find.getByRole('button', { name: 'Find passages' }).click();
     await expect(comparison).not.toHaveAttribute('open');
 
@@ -6881,7 +6901,7 @@ test.describe('Clinical field guide', () => {
         await page.evaluate(() => sessionStorage.setItem('__fd_test_preserve_seed', '1'));
         await page.reload();
         await checkReferral(page, []);
-        const find = page.locator('.fd-guide-find');
+        const find = await openGuideFinder(page);
         await find.getByRole('searchbox').fill('104/66');
         await find.getByRole('button', { name: 'Find passages' }).click();
         await expect(page.locator('#referral-call [data-referral-source="vitals"]')).toHaveAttribute('open', '');
@@ -7010,7 +7030,7 @@ test.describe('Clinical field guide', () => {
     await expect(card.locator('[data-personality-node="meaning"]')).toContainText('Not yet asked.');
     await expect(plan.locator('[data-personality-plan-body]')).toBeEmpty();
     await expect(follow.locator('textarea')).toHaveValue('');
-    const findAfterReset = page.locator('.fd-guide-find');
+    const findAfterReset = await openGuideFinder(page);
     await findAfterReset.getByRole('searchbox').fill('May miss the chance');
     await findAfterReset.getByRole('button', { name: 'Find passages' }).click();
     await expect(page.locator('.fd-guide-results button')).toHaveCount(0);
@@ -7020,7 +7040,7 @@ test.describe('Clinical field guide', () => {
     await page.reload();
     await expect(card.locator('[data-personality-node="meaning"]')).toContainText('Not yet asked.');
     await expect(plan.locator('[data-personality-plan-body]')).toBeEmpty();
-    const find = page.locator('.fd-guide-find');
+    const find = await openGuideFinder(page);
     await find.getByRole('searchbox').fill('only chance to speak');
     await find.getByRole('button', { name: 'Find passages' }).click();
     await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
@@ -7189,7 +7209,7 @@ test.describe('Clinical field guide', () => {
       expect(await follow.evaluate(node => node.closest('.fd-guide-section').querySelector('.fd-guide-lead').textContent.startsWith('What the student does'))).toBe(true);
 
       if (mask === 0) {
-        const find = page.locator('.fd-guide-find');
+        const find = await openGuideFinder(page);
         await find.getByRole('searchbox').fill('experience has changed over time');
         await find.getByRole('button', { name: 'Find passages' }).click();
         await expect(page.locator('.fd-guide-results [role="status"]')).toHaveText('No matching passage in this guide.');
@@ -7246,7 +7266,7 @@ test.describe('Clinical field guide', () => {
       await expect(note.locator('[data-culture-trace]')).toHaveCount(1);
 
       if (mask === 7) {
-        const find = page.locator('.fd-guide-find');
+        const find = await openGuideFinder(page);
         await find.getByRole('searchbox').fill('one way I stay close');
         await find.getByRole('button', { name: 'Find passages' }).click();
         await expect(interview).toHaveAttribute('open', '');
@@ -9418,6 +9438,24 @@ test('phone chrome: one dock stays at the bottom and the first screen belongs to
   await expect(dock).toHaveCount(1);
   await expectHealthy(page);
 });
+
+// Reading first (2026-12-25): before this, 61 of 63 MS3 readings opened with a phone screen of
+// controls. A high-risk pending warning may still push the text down; it is pinned away here.
+for (const ref of ['agitation.md', 'suicide.md', 'delirium.md']) {
+  test(`reading first: ${ref} shows teaching text on the first phone screen`, async ({ page }, testInfo) => {
+    await page.setViewportSize(PHONE);
+    await seedApp(page, testInfo);
+    await pinGovernance(page, ref, {
+      status: 'reviewed', riskLevel: 'low', reviewer: 'Test Faculty', reviewedAt: '2026-10-01',
+    });
+    await page.goto(`/?page=${ref}`);
+    await expect(page.locator('.fd-reader--guide .fd-guide-contents')).toBeVisible();
+    const dock = await page.locator('.fd-dock').boundingBox();
+    const text = await page.locator('.fd-article__body p:visible').first().boundingBox();
+    expect(text.y + 60, 'two lines of teaching clear the dock').toBeLessThanOrEqual(dock.y);
+    await expectHealthy(page);
+  });
+}
 
 test('one-thread Phase 3 reader: one status line, folded practice row, Next in this thread', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 800 });
