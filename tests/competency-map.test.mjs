@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import test, { after } from 'node:test';
 
 const repo = path.resolve(import.meta.dirname, '..');
 const SCRIPT = path.join(repo, '13_Faculty_Resources', '_automation', 'competency_coverage.py');
@@ -40,8 +40,12 @@ const run = (args, root = repo) =>
 
 /* A throwaway copy of exactly what the script reads, so a test can break the map without
    touching the real one. */
+const made = [];
+after(() => { for (const dir of made) fs.rmSync(dir, { recursive: true, force: true }); });
+
 function fixture(mutate) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'competency-map-'));
+  made.push(root);
   const map = JSON.parse(fs.readFileSync(path.join(repo, 'competency_map.json'), 'utf8'));
   const files = [
     ...REGISTRIES,
