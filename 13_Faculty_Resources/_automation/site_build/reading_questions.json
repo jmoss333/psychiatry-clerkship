@@ -1,0 +1,7 @@
+{
+  "_note": "Where a faculty-attested question sits inside a reading. Placement only: the question's words live in question_bank.json, and one that is not attested there is left off the page. `after` is the exact text of the page's ## heading the question tests. See site_build/reading_questions.py.",
+  "version": 1,
+  "placements": [
+    { "page": "agitation.md", "question": "qb_saf_009", "after": "Restraint and seclusion" }
+  ]
+}

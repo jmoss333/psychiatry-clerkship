@@ -329,6 +329,14 @@ if ix.count(_updates_ms3_inline)!=1:
     raise SystemExit(1)
 ix=ix.replace(_updates_ms3_inline,_content_updates.inline(OUT+"/content"))
 print("content updates (res): %d marked page(s)"%len(_content_updates.derive(OUT+"/content")))
+# "Check yourself" questions ship to both sites from the copied index.html and JSON file. A resident
+# edition of a page may be worded differently, so prove its heading is there too.
+import reading_questions as _reading_questions
+try:
+    _reading_questions.check_headings(_reading_questions.load_placements(),OUT+"/content")
+except ValueError as _rq_err:
+    print("BUILD ABORTED (res) —",_rq_err)
+    raise SystemExit(1)
 # "Presenting tomorrow" (F4): the copied index.html carries the MS3 payload; swap in the resident
 # one by matching that exact inlined value, so a drifted needle aborts rather than offering MS3's
 # syndrome list (and its case titles) to residents.
