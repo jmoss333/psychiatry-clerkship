@@ -363,7 +363,8 @@ test('every real library column item resolves', () => {
   // 89 = 88 + how-we-know.html (2026-11-10).
   // 91 = 89 + family-listening-lab.html + three-chairs.html.
   // 92 = 91 + safety_events.md (2026-12-25).
-  assert.equal(placed, 92, 'expected the 92 pages curriculum.json places');
+  // 93 = 92 + restraint_case.md (2026-12-25).
+  assert.equal(placed, 93, 'expected the 93 pages curriculum.json places');
 });
 
 // The kit is curriculum.json's safetyKit list, attested or not: fd_data.js never filters it by
@@ -470,7 +471,8 @@ print(json.dumps(out))
 // res Everything 94 -> 90 (C2, 2026-10-17): four MS3-track pages are siteLibrary.resident.exclusions.
 // +2 on both sites (2026-10-27): maine_law.md and maine-law-navigator.html; +1 family-meeting-sim.html.
 // +1 full on both sites (2026-12-25): safety_events.md.
-for (const [site, expectedKit, expectedFull] of [['ms3', 31, 93], ['res', 35, 98]]) {
+// +1 full on both sites (2026-12-25): restraint_case.md.
+for (const [site, expectedKit, expectedFull] of [['ms3', 31, 94], ['res', 35, 99]]) {
   test(`${site}: real projected Essentials resolves ${expectedKit} of ${expectedFull} Library pages`, () => {
     const payload = projections[site];
     const idx = F.fdBuildIndex(payload.curriculum, META, TOOLS, payload.manifest);

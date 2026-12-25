@@ -1716,5 +1716,15 @@
     "reason": "New page on recognizing, reporting and debriefing safety events; pending faculty review.",
     "at": "2026-12-25",
     "by": "Pending faculty review"
+  },
+  "restraint_case.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "high"
+    },
+    "reason": "New practice case on restraint and seclusion with a federal-rule summary; pending faculty review.",
+    "at": "2026-12-25",
+    "by": "Pending faculty review"
   }
 }
