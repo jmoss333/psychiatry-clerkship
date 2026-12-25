@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head>
+<!-- [CLERKSHIP-META v1] tool="Practice" version="0.1" built="2026-12-24" category="ai-practice" audience="trainee,ms3,resident" settings="self-study" time="10min" authorship="ai-assisted" summary="The trainee's front door to the Socratic tutor and the fictional family meeting. Personal practice code, signed library pages only, no patient details." -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="cw-frame" content="viewport">
+<title>Practice room</title>
+<style>
+:root{--p-bg:var(--fd-bg,#f6f3ee);--p-card:var(--fd-surface,#fff);--p-line:var(--fd-line-strong,#ddd3c6);--p-ink:var(--fd-text,#3b332c);--p-mid:var(--fd-text-mid,#64574b);--p-act:var(--fd-terracotta,#a9634b);--p-act2:var(--fd-terracotta-dark,#96523b);--p-teal:var(--fd-teal-deep,#2c6356);--p-wash:var(--fd-teal-wash,#edf4f2);--p-warm:var(--fd-terracotta-wash,#f5e8e2);--p-on:var(--fd-on-accent,#fff);--p-danger:var(--fd-danger,#a34132);--p-dwash:var(--fd-danger-wash,#fbefec);--p-focus:var(--fd-focus,#2f6fd0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--p-bg:var(--fd-bg,#1d1916);--p-card:var(--fd-surface,#27221e);--p-line:var(--fd-line-strong,#4a4138);--p-ink:var(--fd-text,#ece4da);--p-mid:var(--fd-text-mid,#c3b6a8);--p-act:var(--fd-terracotta,#d08a70);--p-act2:var(--fd-terracotta-dark,#dd9c84);--p-teal:var(--fd-teal-deep,#8cc7b8);--p-wash:var(--fd-teal-wash,#23342f);--p-warm:var(--fd-terracotta-wash,#3b2a23);--p-on:var(--fd-on-accent,#1d1916);--p-danger:var(--fd-danger,#e59a8c);--p-dwash:var(--fd-danger-wash,#3a2420)}}
+:root[data-theme="dark"]{--p-bg:var(--fd-bg,#1d1916);--p-card:var(--fd-surface,#27221e);--p-line:var(--fd-line-strong,#4a4138);--p-ink:var(--fd-text,#ece4da);--p-mid:var(--fd-text-mid,#c3b6a8);--p-act:var(--fd-terracotta,#d08a70);--p-act2:var(--fd-terracotta-dark,#dd9c84);--p-teal:var(--fd-teal-deep,#8cc7b8);--p-wash:var(--fd-teal-wash,#23342f);--p-warm:var(--fd-terracotta-wash,#3b2a23);--p-on:var(--fd-on-accent,#1d1916);--p-danger:var(--fd-danger,#e59a8c);--p-dwash:var(--fd-danger-wash,#3a2420)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--p-bg);color:var(--p-ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere;display:flex;flex-direction:column}
+header,main,footer,#signin{width:100%;max-width:46rem;margin-inline:auto;padding-left:max(1rem,env(safe-area-inset-left,0px));padding-right:max(1rem,env(safe-area-inset-right,0px))}
+header{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-block:.8rem .4rem}header small{display:block}
+h1{font-size:1.45rem;line-height:1.15;margin:0;letter-spacing:-.01em}h2{font-size:1.15rem;margin:0 0 .4rem}
+p{margin:0 0 .7rem}small,.quiet{color:var(--p-mid);font-size:.875rem}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--p-line);border-radius:.6rem;background:var(--p-card);padding:.5rem .9rem;font-weight:600;font-size:.94rem;cursor:pointer}
+button:hover{border-color:var(--p-act)}button:disabled{opacity:.55;cursor:default}
+button.go{background:var(--p-act);border-color:var(--p-act);color:var(--p-on)}button.go:hover{background:var(--p-act2)}
+:focus-visible{outline:3px solid var(--p-focus);outline-offset:2px}
+#signin{padding-block:.5rem 2rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.8rem;margin:1rem 0}
+label{display:block;font-weight:600;font-size:.94rem}input,select,textarea{width:100%;margin-top:.25rem;padding:.65rem .75rem;border:1px solid var(--p-line);border-radius:.6rem;background:var(--p-card);font-size:16px;min-height:44px}
+.wide{grid-column:1/-1}
+ul.rules{margin:.2rem 0 1rem;padding-left:1.15rem}ul.rules li{margin:.25rem 0}
+main{flex:1;display:flex;flex-direction:column;min-height:0;padding-bottom:max(.5rem,env(safe-area-inset-bottom,0px))}
+[role=tablist]{display:flex;gap:.4rem;border-bottom:1px solid var(--p-line);margin-bottom:.4rem}
+[role=tab]{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:.5rem .3rem;margin-right:.8rem;color:var(--p-mid)}
+[role=tab][aria-selected=true]{color:var(--p-ink);border-color:var(--p-act)}
+.pane{flex:1;display:flex;flex-direction:column;min-height:0}
+.log{flex:1;overflow-y:auto;padding:.4rem .1rem .8rem;overscroll-behavior:contain}
+.turn{margin:.6rem 0;max-width:92%}.turn .who{display:block;font-size:.8rem;font-weight:700;color:var(--p-teal);margin-bottom:.1rem}
+.turn .say{background:var(--p-card);border:1px solid var(--p-line);border-radius:.2rem .9rem .9rem .9rem;padding:.65rem .85rem}
+.turn .say p:last-child{margin:0}
+.turn.me{margin-left:auto;width:fit-content}.turn.me .say{background:var(--p-warm);border-color:transparent;border-radius:.9rem .2rem .9rem .9rem}.turn.me .who{text-align:right;color:var(--p-mid)}
+.turn.note .say{background:var(--p-wash);border-color:transparent;border-radius:.6rem}
+.turn.stop .say{background:var(--p-dwash)}
+.src{margin:.5rem 0 0;padding:.45rem 0 0;border-top:1px dashed var(--p-line);font-size:.875rem;list-style:none}
+.src li{margin:.15rem 0}.src a{color:var(--p-teal)}sup a{color:var(--p-teal);text-decoration:none;font-weight:700;padding:0 .1em}
+.steps{display:flex;gap:.25rem;margin:.2rem 0 .5rem;padding:0;list-style:none;font-size:.8rem;color:var(--p-mid)}
+.steps li{flex:1;border-top:4px solid var(--p-line);padding-top:.25rem}.steps li.on{border-color:var(--p-teal);color:var(--p-ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0 .5rem}.chips button{font-weight:500;padding:.4rem .75rem;border-radius:999px}
+form.say{display:flex;gap:.5rem;align-items:flex-end;border-top:1px solid var(--p-line);padding-top:.6rem}
+form.say label{flex:1}form.say textarea{display:block;resize:none;max-height:9rem;margin:0;line-height:1.4}
+.hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.card{background:var(--p-card);border:1px solid var(--p-line);border-radius:.9rem;padding:1rem;margin:.6rem 0}
+.tally{list-style:none;padding:0;margin:.4rem 0}.tally li{display:flex;gap:.6rem;padding:.35rem 0;border-top:1px solid var(--p-line)}.tally b{flex:none;width:4rem;white-space:nowrap}
+footer{padding-block:.4rem .6rem}footer small{font-size:.8rem}
+#crisis{flex:none;max-height:48vh;overflow:auto}#crisis .crisis-block{margin:.4rem 0!important}.support .steps,.support .chips{display:none}
+.dots::after{content:"";animation:d 1.2s steps(4) infinite}@keyframes d{25%{content:"."}50%{content:".."}75%{content:"..."}}
+@media(prefers-reduced-motion:reduce){.dots::after{animation:none;content:"..."}}
+</style></head><body>
+<header><div><h1>Practice room</h1><small id="where"></small></div><button type="button" id="leave" hidden>Leave</button></header>
+
+<form id="signin" autocomplete="off">
+  <p>Think out loud with a tutor that asks before it tells, or lead a meeting with a fictional family.</p>
+  <ul class="rules">
+    <li>Everyone here is invented. <strong>Never type anything about a real patient.</strong></li>
+    <li>The tutor teaches only from library pages Dr. Moss has signed, and shows you which one.</li>
+    <li>This is practice. It isn't graded, and it can't make decisions about anyone's care.</li>
+  </ul>
+  <div class="fields">
+    <label id="codeField" class="wide">Your practice code<input id="code" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
+    <label>I'm a<select id="level"><option value="MS3">Medical student</option><option value="resident">Resident</option></select></label>
+    <label>Rotation week<select id="week"><option value="">Not sure</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+  </div>
+  <p id="signinNote" class="quiet" role="alert"></p>
+  <button class="go">Start practicing</button>
+</form>
+
+<main id="room" hidden>
+  <div role="tablist" aria-label="Kinds of practice">
+    <button type="button" role="tab" id="tabTutor" aria-controls="tutor" aria-selected="true">Ask the tutor</button>
+    <button type="button" role="tab" id="tabFamily" aria-controls="family" aria-selected="false" tabindex="-1">Meet the family</button>
+  </div>
+
+  <section class="pane" id="tutor" role="tabpanel" aria-labelledby="tabTutor">
+    <ol class="steps" id="steps" aria-label="How far the tutor has opened up on this question"><li>Question</li><li>Narrower</li><li>Hint</li><li>Answer</li></ol>
+    <div class="log" id="tutorLog" role="log" aria-live="polite" tabindex="0" aria-label="Conversation with the tutor"></div>
+    <div class="chips" id="tutorChips"></div>
+    <form class="say" id="tutorForm"><label><span class="hid">Your message to the tutor</span><textarea id="tutorText" rows="1" maxlength="2000" placeholder="Ask, or answer the question"></textarea></label><button class="go">Send</button></form>
+  </section>
+
+  <section class="pane" id="family" role="tabpanel" aria-labelledby="tabFamily" hidden>
+    <div id="familyClosed" class="card">
+      <h2>The Marsh family isn't open yet</h2>
+      <p>You'll lead a short meeting with June and Glen, whose son Theo is on the unit. It opens once Dr. Moss has signed the case.</p>
+      <p>You can practice an interview with a simulated patient now.</p>
+      <p><a id="interviewLink" href="/?tool=sp-interview.html" target="_top">Open the Interview Room</a></p>
+    </div>
+    <div id="familyOpen" class="pane" hidden>
+      <small id="clock"></small>
+      <div class="log" id="familyLog" role="log" aria-live="polite" tabindex="0" aria-label="Family meeting"></div>
+      <div class="chips" id="familyChips"></div>
+      <form class="say" id="familyForm"><label><span class="hid">What you say to the family</span><textarea id="familyText" rows="1" maxlength="2000" placeholder="Speak to June and Glen"></textarea></label><button class="go">Say it</button></form>
+    </div>
+  </section>
+
+  <!-- Below the conversation: the approved emergency step-out says "the support contacts below". -->
+  <div id="crisis" tabindex="-1" hidden><!-- crisis-block-html --></div>
+</main>
+<footer><small id="foot">AI-generated practice. Fictional cases only. Not graded.</small></footer>
+
+<script>
+(function(){
+'use strict';
+/* Two ways to reach the tutor: the Practice route on the Interview Room proxy (learner sites), or a
+   preview object set before this script runs. The key never comes near this page: the browser holds
+   a practice code, in memory only, and gets text back (K1, K2). */
+var ENDPOINT='https://sp-interview-proxy.netlify.app/api/practice/tutor';
+var preview=window.__PRACTICE_PREVIEW__||null;
+var $=function(id){return document.getElementById(id);};
+var code='',session=freshSession(),busy=false,family=null;
+var STARTERS={
+  MS3:['How do I tell delirium from psychosis?','How do I ask someone about suicide?','How should I open a family meeting?'],
+  resident:['Walk me through a violence risk assessment.','How do I judge capacity when the story keeps changing?','How would I teach a student the mental status exam?']
+};
+var HELP=[["I'm not sure","I don't know."],['Give me a hint','Can I have a hint?'],['Just tell me','Just tell me, please.']];
+var MESSAGES={
+  unauthorized:"That code didn't work. Check it, or ask Dr. Moss for a new one.",
+  closed:"The tutor isn't open yet. Dr. Moss will tell you when it is.",
+  offline:"I couldn't reach the tutor. Check your connection and try again.",
+  bad_message:'Please keep it between 1 and 2,000 characters.',
+  other:"Something went wrong. Your message is still here, so you can try again."
+};
+function freshSession(){return {hintLevel:0,lastQuestion:'',sections:[]};}
+function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+function prefs(save){try{if(save)localStorage.setItem('cw_practice_prefs',JSON.stringify(save));else return JSON.parse(localStorage.getItem('cw_practice_prefs')||'{}');}catch(e){return {};}}
+
+/* ---- what gets shown ---- */
+function add(log,cls,who,node){
+  var t=el('div','turn '+cls);if(who)t.appendChild(el('span','who',who));
+  var s=el('div','say');if(typeof node==='string')paragraphs(s,node,null);else s.appendChild(node);
+  t.appendChild(s);log.appendChild(t);log.scrollTop=log.scrollHeight;return t;
+}
+/* Model text is text, never markup. Only **bold** and [p:page#section] are read; everything else is
+   shown as typed. */
+function paragraphs(into,text,cites){
+  String(text).replace(/[ \t]+(?=\[p:)/g,'').split(/\n{2,}/).forEach(function(block){
+    if(!block.trim())return;var p=el('p');
+    block.split(/(\*\*[^*\n]+\*\*|\[p:[A-Za-z0-9_.-]+#[a-z0-9-]+\])/).forEach(function(bit){
+      var m=/^\[p:([A-Za-z0-9_.-]+)#([a-z0-9-]+)\]$/.exec(bit);
+      if(m){var i=cites?cites.findIndex(function(c){return c.pageId===m[1]&&c.anchor===m[2];}):-1;
+        if(i>=0){var sup=el('sup'),a=link(cites[i],String(i+1));a.setAttribute('aria-label','Source '+(i+1)+': '+cites[i].title);sup.appendChild(a);p.appendChild(sup);}
+        return;}
+      if(/^\*\*[^*]+\*\*$/.test(bit))p.appendChild(el('strong','',bit.slice(2,-2)));
+      else if(bit)p.appendChild(document.createTextNode(bit));
+    });
+    into.appendChild(p);
+  });
+}
+function link(c,text){var a=el('a','',text);a.href=(preview&&preview.pageBase||'/')+'?page='+encodeURIComponent(c.slug);a.target=preview?'_blank':'_top';a.rel='noopener';return a;}
+function showReply(out){
+  var box=document.createDocumentFragment(),cites=Array.isArray(out.citations)?out.citations:[];
+  paragraphs(box,out.reply,cites);
+  if(cites.length){var ul=el('ul','src');cites.forEach(function(c,i){var li=el('li','',(i+1)+'. ');li.appendChild(link(c,c.title+(c.heading&&c.heading!==c.title?', '+c.heading:'')));ul.appendChild(li);});box.appendChild(ul);}
+  add($('tutorLog'),'','Tutor',box);
+}
+function showCrisis(on){var c=$('crisis');c.hidden=!on;$('room').classList.toggle('support',on);if(on){c.scrollTop=0;c.focus();}[$('tutorLog'),$('familyLog')].forEach(function(l){l.scrollTop=l.scrollHeight;});}
+function chips(host,list,pick){host.textContent='';list.forEach(function(x){var b=el('button','',x[0]);b.type='button';b.onclick=function(){pick(x[1]);};host.appendChild(b);});}
+function drawSteps(started){Array.prototype.forEach.call($('steps').children,function(li,i){var on=started&&i<=session.hintLevel;li.className=on?'on':'';if(started&&i===session.hintLevel)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});}
+function tutorChips(){
+  var begun=$('tutorLog').querySelector('.me');
+  if(!begun)chips($('tutorChips'),(STARTERS[$('level').value]||STARTERS.MS3).map(function(q){return [q,q];}),ask);
+  else chips($('tutorChips'),HELP.concat([['New question',null]]),function(t){if(t===null)newQuestion();else ask(t);});
+}
+function newQuestion(){session=freshSession();drawSteps(false);add($('tutorLog'),'note','','New question. What do you want to think through?');$('tutorText').focus();}
+function working(on,log,who){busy=on;['tutorForm','familyForm'].forEach(function(f){$(f).querySelector('button').disabled=on;});var w=log.querySelector('.waiting');if(w)w.remove();if(on){var n=el('span','dots',who);add(log,'note waiting','',n);}}
+
+/* ---- the tutor ---- */
+function httpTurn(body){
+  return fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','x-practice-code':code},body:JSON.stringify(body),cache:'no-store',redirect:'error'})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(b){return {status:r.status,body:b};});},function(){return {status:0,body:{}};});
+}
+function errorText(status,body){
+  var e=body&&body.error||{};
+  if(status===0)return MESSAGES.offline;
+  if(status===404||status===403||status===503)return MESSAGES.closed;
+  if(typeof e.message==='string'&&e.message)return e.message;
+  return MESSAGES[e.code]||MESSAGES.other;
+}
+function ask(text){
+  text=String(text).trim();if(!text||busy)return;
+  var log=$('tutorLog'),mine=add(log,'me','You',text),box=$('tutorText');box.value='';grow(box);
+  working(true,log,'Thinking');
+  var body={message:text,level:$('level').value,week:Number($('week').value)||null,session:session};
+  (preview?preview.tutorTurn(body):httpTurn(body)).then(function(r){
+    working(false,log);var b=r.body||{};
+    if(r.status===401){leave(MESSAGES.unauthorized);return;}
+    showCrisis(b.crisis===true);
+    if(b.session)session=b.session;
+    if(r.status!==200){mine.remove();box.value=text;grow(box);add(log,'note stop','',errorText(r.status,b));}
+    else if(b.blocked){mine.remove();box.value=text;grow(box);add(log,'note stop','',b.notice);}
+    else if(b.rejected){mine.remove();box.value=text;grow(box);add(log,'note','',b.notice);}
+    else{showReply(b);if(b.warning)add(log,'note','',"You're close to this rotation's practice limit.");}
+    drawSteps(true);tutorChips();if(!b.crisis)box.focus();
+  }).catch(function(){working(false,log);mine.remove();box.value=text;grow(box);add(log,'note stop','',MESSAGES.other);});
+}
+
+/* ---- the family: only where a family turn exists (the preview today; a signed route later) ---- */
+var CHECK=[['warning_signs_asked','Asked about warning signs before the admission'],['mother_disclosed','June told you what worried her'],['firearms_asked','Asked directly about firearms at home'],['meds_asked','Asked directly about medications at home'],['father_disclosed','Glen told you what is in the house'],['plan_agreed','Glen agreed to a specific step'],['theo_voice',"Passed on what Theo asked you to say"]];
+function openFamily(){
+  if(!preview||!preview.family)return;
+  $('familyClosed').hidden=true;$('familyOpen').hidden=false;if(family)return;
+  family=preview.family();$('familyForm').hidden=false;var log=$('familyLog');log.textContent='';showCrisis(false);
+  family.opening.forEach(function(l){say(l);});clock();
+  chips($('familyChips'),[['Introduce yourself',"Hi, I'm a student on Theo's team. Thank you both for coming in today."],['End scenario','end scenario']],speak);
+}
+function say(l){add($('familyLog'),l.who==='Narrator'?'note':l.who==='You'?'me':'',l.who==='Narrator'?'':l.who,l.text);}
+function clock(){$('clock').textContent=family.done?'Meeting over':'About '+Math.max(1,Math.round(family.elapsed()/60))+' of 10 minutes in the scene';}
+function speak(text){
+  text=String(text).trim();if(!text||busy||!family||family.done)return;
+  var log=$('familyLog'),mine=add(log,'me','You',text),box=$('familyText');box.value='';grow(box);
+  working(true,log,'The room is quiet');
+  family.turn(text,function(l){var w=log.querySelector('.waiting');if(w)w.remove();say(l);}).then(function(r){
+    working(false,log);
+    if(r.blocked){mine.remove();box.value=text;grow(box);}
+    if(r.crisis)showCrisis(true);
+    clock();
+    if(family.done){
+      if(r.flags)debrief(r.flags);
+      chips($('familyChips'),[['Start again',null]],function(){family=null;openFamily();});
+      $('familyForm').hidden=true;
+    }else{chips($('familyChips'),[['End scenario','end scenario']],speak);if(!r.crisis)box.focus();}
+  }).catch(function(e){working(false,log);mine.remove();box.value=text;grow(box);add(log,'note stop','',e&&e.userMessage||MESSAGES.other);});
+}
+function debrief(f){
+  var box=document.createDocumentFragment();box.appendChild(el('strong','','What you got to'));
+  var ul=el('ul','tally');CHECK.forEach(function(c){var li=el('li');li.appendChild(el('b','',f[c[0]]?'Yes':'Not yet'));li.appendChild(el('span','',c[1]));ul.appendChild(li);});
+  if(f.breakup&&f.breakup!=='not_asked'){var li=el('li');li.appendChild(el('b','',f.breakup==='kind'?'Yes':'Not yet'));li.appendChild(el('span','',"Kept Theo's private matter private, kindly"));ul.appendChild(li);}
+  box.appendChild(ul);add($('familyLog'),'note','',box);
+}
+
+/* ---- the room ---- */
+function grow(t){t.style.height='auto';t.style.height=Math.min(t.scrollHeight+2,150)+'px';}
+function tab(which){
+  var f=which==='family';$('tabTutor').setAttribute('aria-selected',String(!f));$('tabFamily').setAttribute('aria-selected',String(f));
+  $('tabTutor').tabIndex=f?-1:0;$('tabFamily').tabIndex=f?0:-1;$('tutor').hidden=f;$('family').hidden=!f;if(f){$('familyForm').hidden=!!(family&&family.done);openFamily();}
+}
+function enter(){
+  prefs({level:$('level').value,week:$('week').value});
+  $('signin').hidden=true;$('room').hidden=false;$('leave').hidden=false;session=freshSession();
+  $('where').textContent=($('level').value==='MS3'?'Medical student':'Resident')+($('week').value?', week '+$('week').value:'');
+  if(!$('tutorLog').children.length)add($('tutorLog'),'','Tutor',"Pick a question or bring your own. I'll ask you something first, then we'll work it out from the library.");
+  drawSteps(false);tutorChips();
+}
+function leave(note){code='';$('code').value='';session=freshSession();family=null;$('tutorLog').textContent='';$('familyLog').textContent='';showCrisis(false);tab('tutor');$('room').hidden=true;$('leave').hidden=true;$('signin').hidden=false;$('where').textContent='';$('signinNote').textContent=note||'';}
+$('signin').addEventListener('submit',function(e){e.preventDefault();code=$('code').value.trim();if(!preview&&!code)return;$('signinNote').textContent='';enter();});
+$('leave').onclick=function(){leave('');};
+$('tabTutor').onclick=function(){tab('tutor');};$('tabFamily').onclick=function(){tab('family');};
+document.querySelector('[role=tablist]').addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var f=$('tabTutor').getAttribute('aria-selected')==='true';tab(f?'family':'tutor');$(f?'tabFamily':'tabTutor').focus();});
+[['tutorForm','tutorText',ask],['familyForm','familyText',speak]].forEach(function(x){
+  $(x[0]).addEventListener('submit',function(e){e.preventDefault();x[2]($(x[1]).value);});
+  $(x[1]).addEventListener('input',function(){grow(this);});
+  $(x[1]).addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();x[2](this.value);}});
+});
+var saved=prefs();if(saved.level==='MS3'||saved.level==='resident')$('level').value=saved.level;if(/^[1-6]$/.test(saved.week||''))$('week').value=saved.week;
+if(preview){$('codeField').hidden=true;$('code').required=false;if(preview.footer)$('foot').textContent=preview.footer;if(preview.interviewUrl){$('interviewLink').href=preview.interviewUrl;$('interviewLink').target='_blank';}}
+})();
+</script></body></html>
