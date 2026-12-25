@@ -8,9 +8,10 @@ Committed PNGs that `share_assets.py` copies into both builds. Nothing draws the
 | `icon-192.png`, `icon-512.png` | 192, 512 | `site.webmanifest` icons (maskable-safe: glyph inside the centre 60%) |
 | `og-ms3.png`, `og-res.png` | 1200×630 | link-preview card, shipped as `/og-card.png` |
 
-Colours are the light Front Door tokens: teal `#3a7d6e` (`--fd-teal`), ground `#f6f3ee`
-(`--fd-bg`), ink `#3b332c` (`--fd-text`). The card title is Source Serif 4 (`../fonts/`).
+Colors are the light Front Door tokens: teal `#1f6f5f` (`--fd-teal`), ground `#f4f8f7`
+(`--fd-bg`), ink `#14211e` (`--fd-text`). The card text is Hanken Grotesk (`../fonts/`); the ψ is
+the Georgia wordmark.
 
 To change one: render the replacement at exactly the size above (headless Chromium screenshot of
-a small HTML page is how these were made, 2026-11-09), overwrite the file, and rebuild.
+a small HTML page is how these were made; last redrawn 2026-12-25), overwrite the file, and rebuild.
 `share_assets.install()` refuses a PNG of the wrong pixel size.

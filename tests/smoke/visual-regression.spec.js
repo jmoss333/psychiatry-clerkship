@@ -214,7 +214,7 @@ for (const site of ['ms3', 'res']) {
           await expect(page.locator('.governance-badge, .fd-kit__pending')).toHaveCount(0);
           if (view !== 'today') await expect(
             view === 'full' ? page.locator('.fd-collink') : essentialsResources(page),
-          ).toHaveCount(view === 'full' ? (site === 'ms3' ? 93 : 98) : (site === 'ms3' ? 31 : 35)); // Three Chairs and De-escalation Rehearsal each add one Everything tile per edition.
+          ).toHaveCount(view === 'full' ? (site === 'ms3' ? 95 : 100) : (site === 'ms3' ? 31 : 35)); // Three Chairs, Safety Events, Restraint and Seclusion, and De-escalation Rehearsal each add one Everything tile per edition.
           await expect(page).toHaveScreenshot(`essentials-${site}-${view}-${viewport.label}.png`);
         });
       }

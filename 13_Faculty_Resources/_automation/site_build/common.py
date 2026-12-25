@@ -630,26 +630,6 @@ CLINICAL_CSS_LINK = '<link rel="stylesheet" href="/clinical-warm.css">'
 _CLINICAL_CSS_LINK_RE = re.compile(r"<link[^>]+clinical-warm\.css", re.IGNORECASE)
 
 
-# Red means safety in the tools (2026-10-03). A tool that ships its own [data-theme="dark"] block
-# is never linked to clinical-warm.css (that would override its dark palette), so the teal
-# --primary override in that stylesheet cannot reach it. This style carries ONLY the --primary
-# family, with the SAME values as clinical-warm.css's "Tools: red means safety" block and its
-# dark block -- tests/tool-palette.test.mjs fails if the two drift. It also carries --cw-accent,
-# the crisis block's left rule: The Interview Room declares that token itself (as its green
-# accent), and the crisis rule must be the safety red on every tool (2026-10-03). It is injected before
-# </head>, after the tool's own <style>, and its :root comes before its dark rule: equal
-# specificity, so source order is what makes each theme pick the right value.
-TOOL_PALETTE_STYLE = (
-    '<style data-cw-palette="red-means-safety">'
-    ':root{--primary:#3a7d6e;--primary-dark:#2c6356;--primary-d:#2c6356;'
-    '--primary-light:#e8f2ef;--primary-l:#e8f2ef;--primary-ink:#2c6356;--cw-accent:#a34132}'
-    '[data-theme="dark"]{--primary:#5fa392;--primary-dark:#7fc0ae;--primary-d:#7fc0ae;'
-    '--primary-light:rgba(95,163,146,.16);--primary-l:rgba(95,163,146,.16);--primary-ink:#8fd0be;'
-    '--cw-accent:#d97a68}'
-    '</style>'
-)
-
-
 def _links_clinical_css(text):
     """True only when the shared dark-token stylesheet is linked as an ELEMENT.
 
@@ -1037,12 +1017,14 @@ def apply_dark_mode(path, is_index=False, cache_bust=None, page_slug=None, injec
     # skipped the injection. Nothing failed — the shell simply stayed light with data-theme="dark"
     # stamped on <html>. Same fix applied to the missing-asset check below, which was fooled
     # identically and so could not report it.
-    if '[data-theme="dark"]' not in t and not _links_clinical_css(t) and "</head>" in t:
+    #
+    # EVERY tool links it since 2026-12-25 (the Clear look), including the eight that ship their own
+    # [data-theme="dark"] block. Those used to be skipped so the shared sheet could not override
+    # their private palettes; one look across the library means it now should. Linked after the
+    # tool's own <style>, so the shared tokens win in both themes, and any token only that tool
+    # declares (The Interview Room's room colours) keeps its own light and dark values.
+    if not _links_clinical_css(t) and "</head>" in t:
         t = t.replace("</head>", CLINICAL_CSS_LINK + "\n</head>", 1)
-    elif (not is_index and not _links_clinical_css(t) and "</head>" in t
-          and 'data-cw-palette="red-means-safety"' not in t):
-        # Self-themed tool: it keeps its own palette, minus the red-adjacent brand accent.
-        t = t.replace("</head>", TOOL_PALETTE_STYLE + "\n</head>", 1)
 
     # Usage analytics. Injected here so every polished page carries it from one
     # source; the emitter itself sends only allowlisted keys. The default site
@@ -1354,8 +1336,8 @@ def page_contract_failures(out_dir):
             missing.append('#root anchor for the skip link')
         if "cw_theme" not in t:
             missing.append("pre-paint theme init (cw_theme)")
-        if not _links_clinical_css(t) and '[data-theme="dark"]' not in t:
-            missing.append("dark-mode tokens (clinical-warm.css link or inline block)")
+        if not _links_clinical_css(t):
+            missing.append("shared design tokens (clinical-warm.css link)")
         if 'rel="icon"' not in t:
             missing.append("favicon link")
         if not is_index and "<!--ifn-->" not in t:

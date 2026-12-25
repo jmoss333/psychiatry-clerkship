@@ -532,7 +532,7 @@ const REAL_PAIRINGS = readJson('../pairings.json');
 const REAL_SHIPPED = readJson('../13_Faculty_Resources/_automation/site_build/shipped_pages.json');
 const REAL_IDX = F.fdBuildIndex(REAL_CUR, REAL_META, REAL_TOOLS, REAL_MAN);
 
-test('the canonical curriculum places 92 pages across five columns and Everything renders each once', () => {
+test('the canonical curriculum places 94 pages across five columns and Everything renders each once', () => {
   const expected = (REAL_CUR.libraryColumns || []).reduce((n, c) => n + c.refs.length, 0);
   // 83 = 81 + the two 2026-08-21 therapy-curriculum pages (therapy_on_the_unit.md,
   // therapy_reading_room.md). 84 = 83 + pharmacy.html (2026-09-30, Interactive tools).
@@ -541,13 +541,15 @@ test('the canonical curriculum places 92 pages across five columns and Everythin
   // 88 = 87 + scale-chooser.html (2026-11-05).
   // 89 = 88 + how-we-know.html (2026-11-10).
   // 91 = 89 + family-listening-lab.html + three-chairs.html.
-  // 92 = 91 + deescalation-rehearsal.html (2026-12-25).
-  assert.equal(expected, 92, 'curriculum.json is expected to place 92 pages across the five columns');
+  // 92 = 91 + safety_events.md (2026-12-25).
+  // 93 = 92 + restraint_case.md (2026-12-25).
+  // 94 = 93 + deescalation-rehearsal.html (2026-12-25).
+  assert.equal(expected, 94, 'curriculum.json is expected to place 94 pages across the five columns');
   const html = F.fdLibrary(REAL_IDX);
   const refs = everythingRefs(html);
   assert.equal(refs.length, expected);
-  assert.equal(new Set(refs).size, 92);
-  assert.equal(status(html), 'Showing all 92 pages.');
+  assert.equal(new Set(refs).size, 94);
+  assert.equal(status(html), 'Showing all 94 pages.');
   // The canonical file keys essentials by audience ({ms3, resident}); only a projected payload
   // resolves them, so the canonical render has no Essentials and withholds the segmented control.
   assert.doesNotMatch(html, /data-fd-library-view=/);
@@ -667,8 +669,10 @@ print(json.dumps(out))
 // +1 shipped per site (2026-11-23): the borderline personality disorder CotW week (search-only, so full is unchanged).
 // +1 shipped per site (2026-11-16): the panic CotW week (search-only, so full is unchanged).
 // +1 shipped per site (2026-11-30): the catatonia CotW week (search-only, so full is unchanged).
+// +1 full and +1 shipped on both sites (2026-12-25): safety_events.md.
+// +1 full and +1 shipped on both sites (2026-12-25): restraint_case.md.
 // +1 full and +1 shipped on both sites (2026-12-25): deescalation-rehearsal.html.
-const SITES = { ms3: { kit: 31, full: 93, shipped: 122 }, res: { kit: 35, full: 98, shipped: 131 } };
+const SITES = { ms3: { kit: 31, full: 95, shipped: 124 }, res: { kit: 35, full: 100, shipped: 133 } };
 
 for (const site of ['ms3', 'res']) {
   const payload = projected[site];

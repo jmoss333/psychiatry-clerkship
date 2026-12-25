@@ -3,7 +3,7 @@
   "generated_from": {
     "cotw_registry.json": "61d76028c4f8aebdb4a44052e80a93c994b16cfab9f0c46e8c74dcf62912ad18",
     "site_extras.py": "2ffc966d904a2e67c13b6d6c9951808098b76d02f0e4ec02d3e2b74924dae8ad",
-    "site_manifest.json": "da7cdd5f95f11e46c508ba7d6dd187b347bb4b542b5ed02fb359414e5b077165"
+    "site_manifest.json": "80243bc54718ebc407e285232b02bbcab9ba9b7040c1da42c5c1a40c260bda36"
   },
   "pages": [
     {
@@ -1209,6 +1209,17 @@
       "title": "Reflection & Identity"
     },
     {
+      "kind": "page",
+      "producer": "site_manifest",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "slug": "restraint_case.md",
+      "source": "04_Acute_and_Safety/Agitation_and_Restraint/restraint_seclusion_practice_case.md",
+      "title": "Restraint & Seclusion: Practice Case"
+    },
+    {
       "extraSources": [
         "07_Evidence_and_Reading/Landmark_Trials/quizzes.json",
         "13_Faculty_Resources/_automation/site_build/concept_candidates.json",
@@ -1309,6 +1320,17 @@
       "slug": "rp-post-event-huddle.html",
       "source": "_prototypes/post-event-huddle/rp-post-event-huddle.html",
       "title": "Post-Event Learning Huddle (2 min)"
+    },
+    {
+      "kind": "page",
+      "producer": "site_manifest",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "slug": "safety_events.md",
+      "source": "04_Acute_and_Safety/Safety_Events/safety_event_reporting_inpatient_teaching.md",
+      "title": "Safety Events: What to Report and How"
     },
     {
       "kind": "tool",

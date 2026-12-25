@@ -1,0 +1,2668 @@
+{
+  "schemaVersion": 1,
+  "_note": "Tags that link each shipped page, case, quiz item and assessment form to the 44 competencies of the December 2026 library audit. Kept in this one file so that tagging never edits a signed page or question. Report: python3 13_Faculty_Resources/_automation/competency_coverage.py. Tags were drafted from the audit and are an editorial aid, not a faculty attestation.",
+  "coverageRule": "A competency is covered when it has a teaching page, a practice surface and an assessment (an observation form or OSCE station, or at least three attested quiz items). Partial means one or two of those. Gap means none.",
+  "competencies": [
+    {
+      "id": "C01",
+      "title": "Psychiatric interview and history, including collateral",
+      "level": "both",
+      "researchRank": 24,
+      "researchScore": 66,
+      "review": {
+        "verdict": "yes",
+        "gap": "None found.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C02",
+      "title": "Mental status examination",
+      "level": "both",
+      "researchRank": 16,
+      "researchScore": 72,
+      "review": {
+        "verdict": "yes",
+        "gap": "Only 1 quiz item mentions the MSE.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C03",
+      "title": "Differential diagnosis, formulation, assessment and plan",
+      "level": "both",
+      "researchRank": 17,
+      "researchScore": 72,
+      "review": {
+        "verdict": "yes",
+        "gap": "None found.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C04",
+      "title": "Selecting and interpreting diagnostic tests",
+      "level": "both",
+      "review": {
+        "verdict": "yes",
+        "gap": "No observed check beyond the note.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C05",
+      "title": "Documentation, including risk and capacity",
+      "level": "both",
+      "review": {
+        "verdict": "yes",
+        "gap": "Documenting a capacity assessment is not practiced on its own.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C06",
+      "title": "Oral presentation",
+      "level": "both",
+      "review": {
+        "verdict": "yes",
+        "gap": "None found.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C07",
+      "title": "Treatment planning and level of care",
+      "level": "both",
+      "review": {
+        "verdict": "yes",
+        "gap": "No single page on choosing level of care for students.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C08",
+      "title": "Disorder knowledge across settings and ages",
+      "level": "both",
+      "review": {
+        "verdict": "yes",
+        "gap": "Child and adolescent cases are marked planned, not built.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C09",
+      "title": "Psychopharmacology: indications, mechanisms, adverse effects",
+      "level": "both",
+      "review": {
+        "verdict": "yes",
+        "gap": "No observed assessment (knowledge item, so quiz is reasonable).",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C10",
+      "title": "Orders, prescriptions and medication reconciliation",
+      "level": "resident",
+      "researchRank": 18,
+      "researchScore": 72,
+      "review": {
+        "verdict": "partial",
+        "gap": "No teaching on medication reconciliation at admission or discharge, and nothing checks order writing.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "partial"
+      }
+    },
+    {
+      "id": "C11",
+      "title": "Psychotherapy basics, alliance, boundaries",
+      "level": "both",
+      "review": {
+        "verdict": "yes",
+        "gap": "None found.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C12",
+      "title": "ECT and neuromodulation: indications and consent",
+      "level": "both",
+      "review": {
+        "verdict": "partial",
+        "gap": "The ECT page never uses the word consent; the consent conversation is not taught or practiced.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C13",
+      "title": "Suicide risk assessment",
+      "level": "both",
+      "researchRank": 1,
+      "researchScore": 94,
+      "review": {
+        "verdict": "yes",
+        "gap": "None found.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C14",
+      "title": "Safety planning and means safety at discharge",
+      "level": "both",
+      "researchRank": 2,
+      "researchScore": 88,
+      "review": {
+        "verdict": "yes",
+        "gap": "Nothing checks that a real discharge had a risk reassessment and a completed plan.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C15",
+      "title": "Violence risk assessment and personal safety",
+      "level": "both",
+      "researchRank": 11,
+      "researchScore": 74,
+      "review": {
+        "verdict": "partial",
+        "gap": "No practice case, and incident reporting is not covered.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "partial"
+      }
+    },
+    {
+      "id": "C16",
+      "title": "Recognising escalation and verbal de-escalation",
+      "level": "both",
+      "researchRank": 6,
+      "researchScore": 80,
+      "review": {
+        "verdict": "partial",
+        "gap": "Students have no rehearsal surface (the library says so itself; a simulation is planned as WP-11). Residents have the Agitation Ladder trainer. No observed assessment exists for either group.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C17",
+      "title": "Emergency medication for agitation",
+      "level": "resident",
+      "researchRank": 9,
+      "researchScore": 74,
+      "review": {
+        "verdict": "partial",
+        "gap": "Residents can practise the decision in the Agitation Ladder trainer, which by design carries no doses. Thin for students, and nothing assesses the choice of agent or monitoring after it.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "partial"
+      }
+    },
+    {
+      "id": "C18",
+      "title": "Restraint and seclusion",
+      "level": "resident",
+      "researchRank": 8,
+      "researchScore": 76,
+      "review": {
+        "verdict": "partial",
+        "gap": "Residents have the Post-Event Learning Huddle for the debrief. No practice of the order and monitoring steps, nothing for students, and no assessment beyond quiz items.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C19",
+      "title": "Catatonia recognition",
+      "level": "both",
+      "researchRank": 5,
+      "researchScore": 80,
+      "review": {
+        "verdict": "yes",
+        "gap": "No scored video test of the exam itself.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C20",
+      "title": "Delirium and medical illness presenting as psychiatric",
+      "level": "both",
+      "researchRank": 20,
+      "researchScore": 70,
+      "review": {
+        "verdict": "yes",
+        "gap": "None found.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C21",
+      "title": "Alcohol and sedative withdrawal",
+      "level": "both",
+      "researchRank": 12,
+      "researchScore": 74,
+      "review": {
+        "verdict": "yes",
+        "gap": "Benzodiazepine withdrawal gets little space next to alcohol.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C22",
+      "title": "Wernicke encephalopathy",
+      "level": "both",
+      "researchRank": 21,
+      "researchScore": 68,
+      "review": {
+        "verdict": "yes",
+        "gap": "No page of its own (probably fine).",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C23",
+      "title": "Opioid withdrawal and overdose prevention at discharge",
+      "level": "both",
+      "researchRank": 10,
+      "researchScore": 74,
+      "review": {
+        "verdict": "partial",
+        "gap": "No OSCE or observation covers it, and the naloxone conversation is never practiced.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C24",
+      "title": "Substance use history, screening and brief intervention",
+      "level": "both",
+      "review": {
+        "verdict": "partial",
+        "gap": "No teaching on taking a substance history or using a screening tool.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "partial"
+      }
+    },
+    {
+      "id": "C25",
+      "title": "Psychotropic toxicity: NMS, serotonin syndrome, lithium",
+      "level": "both",
+      "researchRank": 19,
+      "researchScore": 70,
+      "review": {
+        "verdict": "yes",
+        "gap": "None found.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C26",
+      "title": "Clozapine safety",
+      "level": "resident",
+      "researchRank": 22,
+      "researchScore": 68,
+      "review": {
+        "verdict": "partial",
+        "gap": "Spread over three pages with no student case; bowel hypomotility gets one line.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C27",
+      "title": "Metabolic and QTc monitoring",
+      "level": "both",
+      "researchRank": 25,
+      "researchScore": 58,
+      "review": {
+        "verdict": "partial",
+        "gap": "Taught on three pages, but only one quiz item is about monitoring itself and no form assesses it. (The Dec 25 audit counted four items by keyword; read one by one, three were about other things.)",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "partial"
+      }
+    },
+    {
+      "id": "C28",
+      "title": "Decision-making capacity assessment",
+      "level": "both",
+      "researchRank": 13,
+      "researchScore": 72,
+      "review": {
+        "verdict": "yes",
+        "gap": "The capacity interview simulation is marked planned.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C29",
+      "title": "Informed consent for psychotropics and ECT",
+      "level": "both",
+      "researchRank": 23,
+      "researchScore": 66,
+      "review": {
+        "verdict": "partial",
+        "gap": "No practice of a consent conversation, and nothing for ECT consent.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "partial"
+      }
+    },
+    {
+      "id": "C30",
+      "title": "Civil commitment and legal status",
+      "level": "both",
+      "researchRank": 14,
+      "researchScore": 72,
+      "review": {
+        "verdict": "partial",
+        "gap": "Two signed-off quiz items and one draft, so assessment falls one short of the rule. No check of the resident skill of handling an involuntary hold. (The Dec 25 audit counted six items by keyword.)",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "partial"
+      }
+    },
+    {
+      "id": "C31",
+      "title": "Confidentiality, duty to warn, abuse reporting",
+      "level": "both",
+      "review": {
+        "verdict": "yes",
+        "gap": "None found.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C32",
+      "title": "Family meetings and work with families",
+      "level": "both",
+      "researchRank": 15,
+      "researchScore": 72,
+      "review": {
+        "verdict": "yes",
+        "gap": "None found; this is the best-built area.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C33",
+      "title": "Patient and family education",
+      "level": "both",
+      "review": {
+        "verdict": "yes",
+        "gap": "The patient and family education folder holds only a README.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C34",
+      "title": "Handoffs",
+      "level": "both",
+      "researchRank": 4,
+      "researchScore": 86,
+      "review": {
+        "verdict": "yes",
+        "gap": "I-PASS is not named anywhere, so the format is the library's own.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C35",
+      "title": "Discharge planning and follow-up linkage",
+      "level": "both",
+      "researchRank": 3,
+      "researchScore": 86,
+      "review": {
+        "verdict": "yes",
+        "gap": "No check on whether follow-up was actually booked.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C36",
+      "title": "Interprofessional teamwork and consultation",
+      "level": "both",
+      "review": {
+        "verdict": "partial",
+        "gap": "Assessed more than it is taught.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C37",
+      "title": "Recognising and reporting safety events",
+      "level": "both",
+      "researchRank": 7,
+      "researchScore": 78,
+      "review": {
+        "verdict": "partial",
+        "gap": "An objective and a form exist, and residents have the Post-Event Learning Huddle, but no page teaches what counts as an event or how to report one, and there are no quiz items.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "partial"
+      }
+    },
+    {
+      "id": "C38",
+      "title": "Recognising urgent situations and asking for help",
+      "level": "both",
+      "review": {
+        "verdict": "yes",
+        "gap": "None found.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "partial"
+      }
+    },
+    {
+      "id": "C39",
+      "title": "Forming clinical questions and using evidence",
+      "level": "both",
+      "review": {
+        "verdict": "partial",
+        "gap": "The assessment README already says \"no direct observation\".",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "partial"
+      }
+    },
+    {
+      "id": "C40",
+      "title": "Feedback, self-assessment, reflection",
+      "level": "both",
+      "review": {
+        "verdict": "yes",
+        "gap": "None found.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C41",
+      "title": "Professionalism, stigma, bias",
+      "level": "both",
+      "review": {
+        "verdict": "partial",
+        "gap": "No teaching on stigma and no attitude measure.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C42",
+      "title": "Cultural formulation and structural drivers",
+      "level": "both",
+      "review": {
+        "verdict": "yes",
+        "gap": "No observed assessment.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "yes"
+      }
+    },
+    {
+      "id": "C43",
+      "title": "Clinician well-being",
+      "level": "both",
+      "review": {
+        "verdict": "partial",
+        "gap": "Nothing on what to do after a patient suicide or an assault.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "partial"
+      }
+    },
+    {
+      "id": "C44",
+      "title": "Trauma-informed care",
+      "level": "both",
+      "review": {
+        "verdict": "partial",
+        "gap": "No page or case of its own.",
+        "reviewedAt": "2026-12-25",
+        "commit": "3f4c1c02",
+        "computedAtReview": "partial"
+      }
+    }
+  ],
+  "tags": {
+    "pages": {
+      "02_Clinical_Skills/Brief_Psychotherapy/brief_psychotherapy_inpatient.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C11",
+          "C14"
+        ]
+      },
+      "02_Clinical_Skills/Case_Formulation/case_formulation_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C03"
+        ]
+      },
+      "02_Clinical_Skills/Clinical_Reasoning/diagnostic-reasoning.html": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C03",
+          "C19",
+          "C20",
+          "C41"
+        ]
+      },
+      "02_Clinical_Skills/Communication_Practice/communication-practice.html": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C01",
+          "C11",
+          "C13",
+          "C32",
+          "C33",
+          "C35"
+        ]
+      },
+      "02_Clinical_Skills/Differential_Diagnosis/inpatient_differential_scaffolds.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C03",
+          "C04",
+          "C20"
+        ]
+      },
+      "02_Clinical_Skills/Interviewing/interview-circle.html": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C01"
+        ]
+      },
+      "02_Clinical_Skills/Mental_Status_Exam/mental-status-exam-module.html": {
+        "roles": [
+          "teach",
+          "practice"
+        ],
+        "competencies": [
+          "C02"
+        ]
+      },
+      "02_Clinical_Skills/Oral_Presentations/oral-presentation-module.html": {
+        "roles": [
+          "teach",
+          "practice"
+        ],
+        "competencies": [
+          "C06"
+        ]
+      },
+      "02_Clinical_Skills/Psychotherapy/psychotherapy_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C11"
+        ]
+      },
+      "02_Clinical_Skills/Psychotherapy/therapy_on_the_unit_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C11",
+          "C14",
+          "C33",
+          "C35"
+        ]
+      },
+      "02_Clinical_Skills/Reflection_PIF/reflection-and-pif-set.html": {
+        "roles": [
+          "teach",
+          "practice"
+        ],
+        "competencies": [
+          "C40",
+          "C41",
+          "C43"
+        ]
+      },
+      "02_Clinical_Skills/Scale_Chooser/scale-chooser.html": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C04",
+          "C13",
+          "C19",
+          "C20",
+          "C21",
+          "C23"
+        ]
+      },
+      "02_Clinical_Skills/Screeners/screeners.html": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C04"
+        ]
+      },
+      "03_Core_Topics/Adjustment/adjustment_disorders_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C08",
+          "C13"
+        ]
+      },
+      "03_Core_Topics/Anxiety/anxiety_trauma_ocd_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C08",
+          "C44"
+        ]
+      },
+      "03_Core_Topics/Cultural_Psychiatry/cultural_psychiatry_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C41",
+          "C42"
+        ]
+      },
+      "03_Core_Topics/Dissociative/dissociative_disorders_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C08",
+          "C44"
+        ]
+      },
+      "03_Core_Topics/Eating_Disorders/eating_disorders_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C08"
+        ]
+      },
+      "03_Core_Topics/Ethics_Legal/ethics_law_confidentiality_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C28",
+          "C29",
+          "C30",
+          "C31"
+        ]
+      },
+      "03_Core_Topics/Ethics_Legal/maine-law-navigator.html": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C28",
+          "C30",
+          "C31"
+        ]
+      },
+      "03_Core_Topics/Ethics_Legal/maine_law_capacity_navigator.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C28",
+          "C30",
+          "C31"
+        ]
+      },
+      "03_Core_Topics/Geriatric/geriatric_psychiatry_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C08",
+          "C20"
+        ]
+      },
+      "03_Core_Topics/Impulse_Control/impulse_control_conduct_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C08"
+        ]
+      },
+      "03_Core_Topics/Medical_Workup/medical_workup_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C04",
+          "C20"
+        ]
+      },
+      "03_Core_Topics/Mood/mood_disorders_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C08"
+        ]
+      },
+      "03_Core_Topics/Neurocognitive/neurocognitive_disorders_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C08",
+          "C20"
+        ]
+      },
+      "03_Core_Topics/Neurodevelopmental/neurodevelopmental_disorders_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C08"
+        ]
+      },
+      "03_Core_Topics/Nutrition/nutrition_metabolic_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C27"
+        ]
+      },
+      "03_Core_Topics/Perinatal/perinatal_psychiatry_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C08"
+        ]
+      },
+      "03_Core_Topics/Personality/personality_disorders_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C08",
+          "C11"
+        ]
+      },
+      "03_Core_Topics/Psychosis/psychotic_disorders_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C08",
+          "C25",
+          "C26"
+        ]
+      },
+      "03_Core_Topics/SUD_Withdrawal/substance_use_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C08",
+          "C21",
+          "C22",
+          "C23"
+        ]
+      },
+      "03_Core_Topics/SUD_Withdrawal/withdrawal-ciwa-cows-card.html": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C21",
+          "C23"
+        ]
+      },
+      "03_Core_Topics/Sexual_Gender/sexual_paraphilic_gender_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C08"
+        ]
+      },
+      "03_Core_Topics/Sleep/sleep_wake_disorders_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C08"
+        ]
+      },
+      "03_Core_Topics/Somatic/somatic_symptom_disorders_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C08"
+        ]
+      },
+      "04_Acute_and_Safety/Agitation_and_Restraint/agitation_restraint_inpatient_teaching.md": {
+        "roles": [
+          "teach",
+          "practice"
+        ],
+        "competencies": [
+          "C16",
+          "C17",
+          "C18"
+        ]
+      },
+      "04_Acute_and_Safety/Catatonia/bfcrs.html": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C19"
+        ]
+      },
+      "04_Acute_and_Safety/Catatonia/catatonia_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C19"
+        ]
+      },
+      "04_Acute_and_Safety/Decision_Aids/decision-aids.html": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C19",
+          "C20",
+          "C21",
+          "C25"
+        ]
+      },
+      "04_Acute_and_Safety/Decisional_Capacity/decisional-capacity-module.html": {
+        "roles": [
+          "teach",
+          "practice"
+        ],
+        "competencies": [
+          "C28"
+        ]
+      },
+      "04_Acute_and_Safety/Delirium/delirium_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C20"
+        ]
+      },
+      "04_Acute_and_Safety/Suicide_Risk_and_Safety_Planning/columbia-cssrs-screener.html": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C13"
+        ]
+      },
+      "04_Acute_and_Safety/Suicide_Risk_and_Safety_Planning/suicide_risk_safety_planning_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C13",
+          "C14"
+        ]
+      },
+      "04_Acute_and_Safety/Toxidromes/hyperthermia_toxidromes_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C19",
+          "C25"
+        ]
+      },
+      "04_Acute_and_Safety/Violence_Risk/violence-risk-one-pager.html": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C15"
+        ]
+      },
+      "04_Acute_and_Safety/Violence_Risk/violence_risk_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C15",
+          "C16"
+        ]
+      },
+      "05_Psychopharmacology/ECT_Neuromodulation/ect_neuromodulation_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C12"
+        ]
+      },
+      "05_Psychopharmacology/Monitoring_and_Labs/interaction-cards.html": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C09",
+          "C10"
+        ]
+      },
+      "05_Psychopharmacology/Monitoring_and_Labs/medication_monitoring_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C25",
+          "C26",
+          "C27"
+        ]
+      },
+      "05_Psychopharmacology/Pharmacy/pharmacy.html": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C09",
+          "C27"
+        ]
+      },
+      "05_Psychopharmacology/Protocol_Library/protocol_library_inpatient.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C10",
+          "C21",
+          "C22",
+          "C23"
+        ]
+      },
+      "05_Psychopharmacology/Student_Primer_Top10/psychopharmacology_primer_inpatient.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C09",
+          "C26"
+        ]
+      },
+      "06_Family_and_Relational/collateral_micro_workflow.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C01",
+          "C32"
+        ]
+      },
+      "06_Family_and_Relational/family-systems-practice.html": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C01",
+          "C32",
+          "C33",
+          "C35",
+          "C42"
+        ]
+      },
+      "06_Family_and_Relational/family_meeting_playbook_90min.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C32"
+        ]
+      },
+      "06_Family_and_Relational/family_therapy_modalities_inpatient.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C32",
+          "C33"
+        ]
+      },
+      "06_Family_and_Relational/motivational_interviewing_inpatient_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C24"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-07-09_serotonin-syndrome-vs-nms_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C08",
+          "C25"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-07-09_serotonin-syndrome-vs-nms_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C08",
+          "C25"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-07-13_acute-agitation-delirium_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C16",
+          "C18",
+          "C20"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-07-13_acute-agitation-delirium_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C16",
+          "C17",
+          "C18",
+          "C20"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-07-20_bipolar-mania_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C04",
+          "C08"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-07-20_bipolar-mania_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C04",
+          "C08",
+          "C30"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-07-20_mdd-treatment-selection-augmentation_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C07",
+          "C08",
+          "C09"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-07-20_mdd-treatment-selection-augmentation_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C07",
+          "C08",
+          "C09"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-07-23_suicide-risk-assessment-safety-planning_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C07",
+          "C13",
+          "C14"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-07-23_suicide-risk-assessment-safety-planning_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C03",
+          "C07",
+          "C13",
+          "C14"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-07-26_alcohol-withdrawal-delirium-tremens_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C20",
+          "C21",
+          "C22"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-07-26_alcohol-withdrawal-delirium-tremens_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C20",
+          "C21",
+          "C22"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-07-27_opioid-use-disorder_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C08",
+          "C23"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-07-27_opioid-use-disorder_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C08",
+          "C23"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-08-03_lithium-monitoring-toxicity-interactions_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C04",
+          "C09",
+          "C25"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-08-03_lithium-monitoring-toxicity-interactions_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C04",
+          "C09",
+          "C25"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-08-10_anxiety-panic-disorder_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C04",
+          "C08"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-08-10_anxiety-panic-disorder_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C04",
+          "C08"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-08-27_borderline-personality-disorder_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C08",
+          "C11",
+          "C14"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-08-27_borderline-personality-disorder_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C03",
+          "C08",
+          "C11",
+          "C14"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-08-31_catatonia-recognition-workup-treatment_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C04",
+          "C12",
+          "C19"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-08-31_catatonia-recognition-workup-treatment_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C04",
+          "C12",
+          "C19"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-09-07_first-episode-psychosis_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C04",
+          "C08",
+          "C27"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-09-07_first-episode-psychosis_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C04",
+          "C08",
+          "C26",
+          "C27"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-09-14_serotonin-syndrome-vs-nms_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C08",
+          "C25"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-09-14_serotonin-syndrome-vs-nms_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C08",
+          "C25"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-09-23_acute-agitation-delirium_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C16",
+          "C18",
+          "C20"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-09-23_acute-agitation-delirium_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C16",
+          "C17",
+          "C18",
+          "C20"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-09-28_bipolar-mania_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C04",
+          "C08"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-09-28_bipolar-mania_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C04",
+          "C08",
+          "C30"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-10-05_mdd-treatment-selection-augmentation_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C07",
+          "C08",
+          "C09"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-10-05_mdd-treatment-selection-augmentation_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C07",
+          "C08",
+          "C09"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-10-12_suicide-risk-assessment-safety-planning_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C07",
+          "C13",
+          "C14"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-10-12_suicide-risk-assessment-safety-planning_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C03",
+          "C07",
+          "C13",
+          "C14"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-11-09_lithium-monitoring-toxicity-interactions_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C04",
+          "C09",
+          "C25"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-11-09_lithium-monitoring-toxicity-interactions_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C04",
+          "C09",
+          "C25"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-11-16_panic-disorder-inpatient-late-onset_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C04",
+          "C08"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-11-16_panic-disorder-inpatient-late-onset_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C04",
+          "C08"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-11-23_borderline-personality-disorder_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C08",
+          "C11",
+          "C14"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-11-23_borderline-personality-disorder_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C03",
+          "C08",
+          "C11",
+          "C14"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-11-30_catatonia-recognition-ect-clozapine_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C04",
+          "C12",
+          "C19"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2026-11-30_catatonia-recognition-ect-clozapine_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C12",
+          "C19",
+          "C26"
+        ]
+      },
+      "08_Cases_and_Simulation/family-listening-lab.html": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C32"
+        ]
+      },
+      "08_Cases_and_Simulation/family-meeting-sim/family-meeting-sim.html": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C14",
+          "C32",
+          "C35",
+          "C36",
+          "C42"
+        ]
+      },
+      "08_Cases_and_Simulation/one-patient-six-weeks.html": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C03",
+          "C05",
+          "C11",
+          "C34"
+        ]
+      },
+      "08_Cases_and_Simulation/three-chairs.html": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C32",
+          "C34"
+        ]
+      },
+      "14_Tracks/MS3/Student_Ready_Pack/01_orientation/MS3_orientation_packet.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C38",
+          "C41"
+        ]
+      },
+      "14_Tracks/MS3/Student_Ready_Pack/02_pocket_guides/formulation_differential_pocket_guide.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C03"
+        ]
+      },
+      "14_Tracks/MS3/Student_Ready_Pack/02_pocket_guides/interview_mse_pocket_guide.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C01",
+          "C02",
+          "C44"
+        ]
+      },
+      "14_Tracks/MS3/Student_Ready_Pack/02_pocket_guides/suicide_risk_and_safety_pocket_card.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C13",
+          "C14",
+          "C38"
+        ]
+      },
+      "14_Tracks/MS3/Student_Ready_Pack/04_expansion_modules/consult_capacity_delirium_catatonia_withdrawal.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C19",
+          "C20",
+          "C21",
+          "C28",
+          "C36"
+        ]
+      },
+      "14_Tracks/MS3/Student_Ready_Pack/04_expansion_modules/family_discharge_student_module.md": {
+        "roles": [
+          "teach",
+          "practice"
+        ],
+        "competencies": [
+          "C32",
+          "C33",
+          "C35"
+        ]
+      },
+      "14_Tracks/MS3/Student_Ready_Pack/04_expansion_modules/treatment_basics_digest.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C07",
+          "C09"
+        ]
+      },
+      "14_Tracks/MS3/Student_Ready_Pack/05_documentation_oral_presentation/student_documentation_and_oral_presentations.md": {
+        "roles": [
+          "teach",
+          "practice"
+        ],
+        "competencies": [
+          "C05",
+          "C06",
+          "C34"
+        ]
+      },
+      "14_Tracks/MS3/Student_Ready_Pack/06_osce_cases/osce_station_set.md": {
+        "roles": [
+          "assess"
+        ],
+        "competencies": [
+          "C01",
+          "C06",
+          "C13",
+          "C19",
+          "C21",
+          "C28",
+          "C32"
+        ]
+      },
+      "14_Tracks/MS3/Student_Ready_Pack/08_synthetic_cases/synthetic_practice_cases.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C03",
+          "C08",
+          "C20",
+          "C28"
+        ]
+      },
+      "14_Tracks/MS3/Student_Ready_Pack/09_prepare_for_tomorrow/prepare-for-tomorrow.html": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C02",
+          "C03",
+          "C05",
+          "C06"
+        ]
+      },
+      "14_Tracks/Resident/adv_psychopharmacology.md": {
+        "roles": [
+          "teach",
+          "practice"
+        ],
+        "competencies": [
+          "C09",
+          "C10",
+          "C26",
+          "C27"
+        ]
+      },
+      "14_Tracks/Resident/cl_reference.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C19",
+          "C20",
+          "C21",
+          "C25",
+          "C28"
+        ]
+      },
+      "14_Tracks/Resident/resident_curriculum.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C40"
+        ]
+      },
+      "14_Tracks/Resident/supervision_teaching.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C40",
+          "C41",
+          "C43"
+        ]
+      },
+      "14_Tracks/Resident/systems_medlegal.md": {
+        "roles": [
+          "teach"
+        ],
+        "competencies": [
+          "C07",
+          "C18",
+          "C28",
+          "C30",
+          "C31",
+          "C36"
+        ]
+      },
+      "_prototypes/agitation-trainer/rp-agitation.html": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C16",
+          "C17"
+        ]
+      },
+      "_prototypes/brief-psych/rp-brief-psych.html": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C11"
+        ]
+      },
+      "_prototypes/post-event-huddle/rp-post-event-huddle.html": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C18",
+          "C37"
+        ]
+      },
+      "_prototypes/sp-interview/sp-interview.html": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C01",
+          "C02",
+          "C13"
+        ]
+      }
+    },
+    "communicationCases": {
+      "suicide_direct_question_001": [
+        "C01",
+        "C13"
+      ],
+      "psychosis_validation_001": [
+        "C01",
+        "C11"
+      ],
+      "guardedness_privacy_001": [
+        "C01",
+        "C11"
+      ],
+      "rupture_limit_setting_001": [
+        "C11"
+      ],
+      "bpd_rupture_repair_001": [
+        "C11"
+      ],
+      "medication_ambivalence_001": [
+        "C09",
+        "C33"
+      ],
+      "mania_limit_sleep_001": [
+        "C11",
+        "C16"
+      ],
+      "family_meeting_opening_001": [
+        "C32"
+      ],
+      "collateral_questions_001": [
+        "C01",
+        "C32"
+      ],
+      "family_conflict_discharge_001": [
+        "C16",
+        "C32",
+        "C35"
+      ],
+      "interview_motive_suspicion_001": [
+        "C01"
+      ],
+      "rounds_naming_uncertainty_001": [
+        "C06"
+      ],
+      "family_hallway_confidentiality_001": [
+        "C31",
+        "C32"
+      ],
+      "discharge_demand_elicit_001": [
+        "C30",
+        "C35"
+      ],
+      "teach_back_closing_001": [
+        "C33",
+        "C35"
+      ],
+      "student_jargon_rupture_001": [
+        "C11",
+        "C33"
+      ]
+    },
+    "reasoningCases": {
+      "mania_psychosis_substance_001": [
+        "C03",
+        "C08"
+      ],
+      "delirium_vs_psychosis_001": [
+        "C03",
+        "C20"
+      ],
+      "catatonia_vs_refusal_001": [
+        "C03",
+        "C19"
+      ],
+      "trauma_bpd_mood_001": [
+        "C03",
+        "C08",
+        "C41"
+      ],
+      "trd_augmentation_choice_001": [
+        "C07",
+        "C09"
+      ]
+    },
+    "familyScenarios": {
+      "collateral_baseline_safety_001": [
+        "C01",
+        "C13"
+      ],
+      "family_meeting_opening_001": [
+        "C32"
+      ],
+      "discharge_barrier_map_001": [
+        "C35"
+      ],
+      "high_expressed_emotion_001": [
+        "C32"
+      ],
+      "psychosis_family_psychoeducation_001": [
+        "C32",
+        "C33"
+      ],
+      "family_involvement_boundaries_001": [
+        "C31",
+        "C32"
+      ],
+      "caregiver_baseline_adaptations_001": [
+        "C01",
+        "C32"
+      ],
+      "culture_interpreter_family_001": [
+        "C32",
+        "C42"
+      ]
+    },
+    "caseJourneys": {
+      "08_Cases_and_Simulation/case-journeys/eli-psychosis.json": [
+        "C03",
+        "C08",
+        "C34"
+      ],
+      "08_Cases_and_Simulation/case-journeys/leah-depression-trauma.json": [
+        "C03",
+        "C08",
+        "C14",
+        "C44"
+      ],
+      "08_Cases_and_Simulation/case-journeys/marisol-delirium-capacity.json": [
+        "C20",
+        "C28",
+        "C34"
+      ]
+    },
+    "assessmentForms": {
+      "13_Faculty_Resources/Assessment/DO-1_interview_mse.md": [
+        "C01",
+        "C02",
+        "C13",
+        "C38"
+      ],
+      "13_Faculty_Resources/Assessment/DO-2_admission_note.md": [
+        "C03",
+        "C04",
+        "C05",
+        "C07",
+        "C35"
+      ],
+      "13_Faculty_Resources/Assessment/DO-3_oral_presentation.md": [
+        "C06",
+        "C07"
+      ],
+      "13_Faculty_Resources/Assessment/DO-4_team_family_communication.md": [
+        "C32",
+        "C33",
+        "C34",
+        "C36",
+        "C37"
+      ],
+      "13_Faculty_Resources/Assessment/mid_clerkship_feedback.md": [
+        "C39",
+        "C40"
+      ],
+      "13_Faculty_Resources/Assessment/required_encounters.md": [
+        "C08",
+        "C16",
+        "C20",
+        "C21",
+        "C28",
+        "C32"
+      ],
+      "13_Faculty_Resources/Assessment/encounter_card.md": [
+        "C01"
+      ],
+      "13_Faculty_Resources/Assessment/clerkship_objectives.md": [
+        "C15",
+        "C39",
+        "C40",
+        "C41",
+        "C42"
+      ]
+    },
+    "questions": {
+      "qb_anx_001": [
+        "C09"
+      ],
+      "qb_anx_002": [
+        "C08",
+        "C11"
+      ],
+      "qb_anx_003": [
+        "C09"
+      ],
+      "qb_anx_004": [
+        "C08",
+        "C41"
+      ],
+      "qb_anx_005": [
+        "C08",
+        "C09"
+      ],
+      "qb_anx_006": [
+        "C08",
+        "C11"
+      ],
+      "qb_anx_007": [
+        "C08",
+        "C19"
+      ],
+      "qb_anx_008": [
+        "C08"
+      ],
+      "qb_anx_009": [
+        "C08",
+        "C44"
+      ],
+      "qb_anx_010": [
+        "C08",
+        "C44"
+      ],
+      "qb_anx_011": [
+        "C08",
+        "C35"
+      ],
+      "qb_anx_012": [
+        "C08",
+        "C11"
+      ],
+      "qb_anx_013": [
+        "C08",
+        "C11"
+      ],
+      "qb_anx_014": [
+        "C08",
+        "C11"
+      ],
+      "qb_anx_015": [
+        "C08",
+        "C11"
+      ],
+      "qb_anx_016": [
+        "C08",
+        "C11"
+      ],
+      "qb_cdev_001": [
+        "C08",
+        "C41"
+      ],
+      "qb_cdev_002": [
+        "C08"
+      ],
+      "qb_cdev_003": [
+        "C08"
+      ],
+      "qb_cdev_004": [
+        "C19"
+      ],
+      "qb_cdev_005": [
+        "C08"
+      ],
+      "qb_cdev_006": [
+        "C08"
+      ],
+      "qb_cdev_007": [
+        "C08"
+      ],
+      "qb_cdev_008": [
+        "C08"
+      ],
+      "qb_cdev_009": [
+        "C08"
+      ],
+      "qb_cdev_010": [
+        "C08"
+      ],
+      "qb_cdev_011": [
+        "C08"
+      ],
+      "qb_cdev_012": [
+        "C08"
+      ],
+      "qb_cdev_013": [
+        "C08"
+      ],
+      "qb_cdev_014": [
+        "C08"
+      ],
+      "qb_chd_001": [
+        "C08"
+      ],
+      "qb_chd_002": [
+        "C08"
+      ],
+      "qb_cog_001": [
+        "C08",
+        "C20"
+      ],
+      "qb_cog_002": [
+        "C19"
+      ],
+      "qb_cog_003": [
+        "C20"
+      ],
+      "qb_cog_004": [
+        "C20"
+      ],
+      "qb_cog_005": [
+        "C08"
+      ],
+      "qb_cog_006": [
+        "C08"
+      ],
+      "qb_cog_007": [
+        "C04",
+        "C08"
+      ],
+      "qb_cog_008": [
+        "C20"
+      ],
+      "qb_cog_009": [
+        "C04",
+        "C08"
+      ],
+      "qb_cog_010": [
+        "C08",
+        "C20"
+      ],
+      "qb_cog_011": [
+        "C08"
+      ],
+      "qb_cog_012": [
+        "C08",
+        "C20"
+      ],
+      "qb_cog_013": [
+        "C12",
+        "C19"
+      ],
+      "qb_cog_014": [
+        "C19",
+        "C25"
+      ],
+      "qb_cog_015": [
+        "C08"
+      ],
+      "qb_cog_016": [
+        "C08"
+      ],
+      "qb_eth_001": [
+        "C28"
+      ],
+      "qb_eth_002": [
+        "C31"
+      ],
+      "qb_eth_003": [
+        "C28",
+        "C30"
+      ],
+      "qb_eth_004": [
+        "C28",
+        "C29"
+      ],
+      "qb_eth_005": [
+        "C12",
+        "C29"
+      ],
+      "qb_eth_006": [
+        "C31"
+      ],
+      "qb_eth_007": [
+        "C31"
+      ],
+      "qb_eth_008": [
+        "C31"
+      ],
+      "qb_eth_009": [
+        "C30"
+      ],
+      "qb_eth_010": [
+        "C28"
+      ],
+      "qb_eth_011": [
+        "C29"
+      ],
+      "qb_eth_012": [
+        "C28",
+        "C29"
+      ],
+      "qb_eth_013": [
+        "C28"
+      ],
+      "qb_eth_014": [
+        "C31"
+      ],
+      "qb_eth_015": [
+        "C31"
+      ],
+      "qb_eth_016": [
+        "C11",
+        "C41"
+      ],
+      "qb_mood_001": [
+        "C08"
+      ],
+      "qb_mood_002": [
+        "C09",
+        "C25"
+      ],
+      "qb_mood_003": [
+        "C08"
+      ],
+      "qb_mood_004": [
+        "C01",
+        "C08"
+      ],
+      "qb_mood_005": [
+        "C08",
+        "C13"
+      ],
+      "qb_mood_006": [
+        "C04",
+        "C08",
+        "C20"
+      ],
+      "qb_mood_007": [
+        "C08",
+        "C09"
+      ],
+      "qb_mood_008": [
+        "C08",
+        "C12"
+      ],
+      "qb_mood_009": [
+        "C08",
+        "C09"
+      ],
+      "qb_mood_010": [
+        "C08"
+      ],
+      "qb_mood_011": [
+        "C08",
+        "C09"
+      ],
+      "qb_mood_012": [
+        "C09",
+        "C25"
+      ],
+      "qb_mood_013": [
+        "C08"
+      ],
+      "qb_mood_014": [
+        "C08"
+      ],
+      "qb_mood_015": [
+        "C13",
+        "C14",
+        "C35"
+      ],
+      "qb_mood_016": [
+        "C08",
+        "C12"
+      ],
+      "qb_oth_001": [
+        "C08",
+        "C22"
+      ],
+      "qb_oth_002": [
+        "C08"
+      ],
+      "qb_otherdx_001": [
+        "C08",
+        "C22"
+      ],
+      "qb_otherdx_002": [
+        "C08"
+      ],
+      "qb_otherdx_003": [
+        "C08",
+        "C35"
+      ],
+      "qb_otherdx_004": [
+        "C08"
+      ],
+      "qb_otherdx_005": [
+        "C08"
+      ],
+      "qb_otherdx_006": [
+        "C08",
+        "C32"
+      ],
+      "qb_otherdx_007": [
+        "C08",
+        "C42"
+      ],
+      "qb_otherdx_008": [
+        "C08",
+        "C42"
+      ],
+      "qb_otherdx_009": [
+        "C08",
+        "C14"
+      ],
+      "qb_otherdx_010": [
+        "C08"
+      ],
+      "qb_otherdx_011": [
+        "C08"
+      ],
+      "qb_otherdx_012": [
+        "C08"
+      ],
+      "qb_otherdx_013": [
+        "C08"
+      ],
+      "qb_otherdx_014": [
+        "C08"
+      ],
+      "qb_per_001": [
+        "C08",
+        "C11"
+      ],
+      "qb_per_002": [
+        "C08",
+        "C11"
+      ],
+      "qb_per_003": [
+        "C08",
+        "C11",
+        "C13",
+        "C14"
+      ],
+      "qb_per_004": [
+        "C08",
+        "C41"
+      ],
+      "qb_per_005": [
+        "C08",
+        "C13"
+      ],
+      "qb_per_006": [
+        "C11",
+        "C36"
+      ],
+      "qb_per_007": [
+        "C08"
+      ],
+      "qb_per_008": [
+        "C08"
+      ],
+      "qb_per_009": [
+        "C08"
+      ],
+      "qb_per_010": [
+        "C08",
+        "C11"
+      ],
+      "qb_per_011": [
+        "C08"
+      ],
+      "qb_per_012": [
+        "C08"
+      ],
+      "qb_per_013": [
+        "C08"
+      ],
+      "qb_per_014": [
+        "C08"
+      ],
+      "qb_per_015": [
+        "C08"
+      ],
+      "qb_per_016": [
+        "C08"
+      ],
+      "qb_pha_001": [
+        "C25"
+      ],
+      "qb_pha_002": [
+        "C26"
+      ],
+      "qb_pha_003": [
+        "C09",
+        "C39"
+      ],
+      "qb_pha_004": [
+        "C27"
+      ],
+      "qb_pha_005": [
+        "C09",
+        "C39"
+      ],
+      "qb_pha_006": [
+        "C09"
+      ],
+      "qb_pha_007": [
+        "C09"
+      ],
+      "qb_pha_008": [
+        "C09",
+        "C33"
+      ],
+      "qb_pha_009": [
+        "C09",
+        "C33"
+      ],
+      "qb_pha_010": [
+        "C09"
+      ],
+      "qb_pha_011": [
+        "C26"
+      ],
+      "qb_pha_012": [
+        "C25"
+      ],
+      "qb_pha_013": [
+        "C25"
+      ],
+      "qb_pha_014": [
+        "C12"
+      ],
+      "qb_pha_015": [
+        "C12"
+      ],
+      "qb_pha_016": [
+        "C12"
+      ],
+      "qb_psy_001": [
+        "C08",
+        "C20"
+      ],
+      "qb_psy_002": [
+        "C09",
+        "C25"
+      ],
+      "qb_psy_003": [
+        "C04",
+        "C08"
+      ],
+      "qb_psy_004": [
+        "C04",
+        "C08"
+      ],
+      "qb_psy_005": [
+        "C09",
+        "C39"
+      ],
+      "qb_psy_006": [
+        "C08",
+        "C30"
+      ],
+      "qb_psy_007": [
+        "C26"
+      ],
+      "qb_psy_008": [
+        "C25"
+      ],
+      "qb_psy_009": [
+        "C04",
+        "C20"
+      ],
+      "qb_psy_010": [
+        "C08",
+        "C33"
+      ],
+      "qb_psy_011": [
+        "C20"
+      ],
+      "qb_psy_012": [
+        "C26"
+      ],
+      "qb_psy_013": [
+        "C08"
+      ],
+      "qb_psy_014": [
+        "C09",
+        "C26"
+      ],
+      "qb_psy_015": [
+        "C08"
+      ],
+      "qb_psy_016": [
+        "C08"
+      ],
+      "qb_rel_001": [
+        "C14",
+        "C32",
+        "C35"
+      ],
+      "qb_rel_002": [
+        "C32"
+      ],
+      "qb_rel_003": [
+        "C24"
+      ],
+      "qb_rel_004": [
+        "C32",
+        "C33"
+      ],
+      "qb_rel_005": [
+        "C24"
+      ],
+      "qb_rel_006": [
+        "C32",
+        "C39"
+      ],
+      "qb_rel_007": [
+        "C14"
+      ],
+      "qb_rel_008": [
+        "C11"
+      ],
+      "qb_rel_009": [
+        "C11",
+        "C35"
+      ],
+      "qb_rel_010": [
+        "C32"
+      ],
+      "qb_rel_011": [
+        "C11",
+        "C41"
+      ],
+      "qb_rel_012": [
+        "C24",
+        "C32"
+      ],
+      "qb_rel_013": [
+        "C14",
+        "C39"
+      ],
+      "qb_rel_014": [
+        "C32",
+        "C33"
+      ],
+      "qb_rel_015": [
+        "C24"
+      ],
+      "qb_rel_016": [
+        "C31",
+        "C32"
+      ],
+      "qb_saf_001": [
+        "C13",
+        "C14"
+      ],
+      "qb_saf_002": [
+        "C16"
+      ],
+      "qb_saf_003": [
+        "C13",
+        "C14"
+      ],
+      "qb_saf_004": [
+        "C13"
+      ],
+      "qb_saf_005": [
+        "C13"
+      ],
+      "qb_saf_006": [
+        "C05",
+        "C13"
+      ],
+      "qb_saf_007": [
+        "C13"
+      ],
+      "qb_saf_008": [
+        "C11"
+      ],
+      "qb_saf_009": [
+        "C18"
+      ],
+      "qb_saf_010": [
+        "C18",
+        "C37",
+        "C41"
+      ],
+      "qb_saf_011": [
+        "C15",
+        "C16"
+      ],
+      "qb_saf_012": [
+        "C18",
+        "C20"
+      ],
+      "qb_saf_013": [
+        "C14"
+      ],
+      "qb_saf_014": [
+        "C13",
+        "C35"
+      ],
+      "qb_saf_015": [
+        "C25"
+      ],
+      "qb_saf_016": [
+        "C15"
+      ],
+      "qb_sud_001": [
+        "C08",
+        "C23"
+      ],
+      "qb_sud_002": [
+        "C21",
+        "C22"
+      ],
+      "qb_sud_003": [
+        "C22"
+      ],
+      "qb_sud_004": [
+        "C21"
+      ],
+      "qb_sud_005": [
+        "C23"
+      ],
+      "qb_sud_006": [
+        "C08"
+      ],
+      "qb_sud_007": [
+        "C21"
+      ],
+      "qb_sud_008": [
+        "C23",
+        "C35"
+      ],
+      "qb_sud_009": [
+        "C08",
+        "C09"
+      ],
+      "qb_sud_010": [
+        "C24"
+      ],
+      "qb_sud_011": [
+        "C23"
+      ],
+      "qb_sud_012": [
+        "C08",
+        "C22"
+      ],
+      "qb_sud_013": [
+        "C21"
+      ],
+      "qb_sud_014": [
+        "C21"
+      ],
+      "qb_sud_015": [
+        "C22"
+      ],
+      "qb_sud_016": [
+        "C08",
+        "C09"
+      ]
+    }
+  },
+  "untagged": {
+    "pages": {
+      "01_Six_Week_Curriculum/Week_1_Foundations/README.md": "Weekly curriculum map; points to other pages.",
+      "01_Six_Week_Curriculum/Week_2_Mood_Psychosis_Pharm/README.md": "Weekly curriculum map; points to other pages.",
+      "01_Six_Week_Curriculum/Week_3_Psychotherapy_Personality/README.md": "Weekly curriculum map; points to other pages.",
+      "01_Six_Week_Curriculum/Week_4_Family_Systems_EE/README.md": "Weekly curriculum map; points to other pages.",
+      "01_Six_Week_Curriculum/Week_5_Acute_Emergency/README.md": "Weekly curriculum map; points to other pages.",
+      "01_Six_Week_Curriculum/Week_6_Integration_Exam/README.md": "Weekly curriculum map; points to other pages.",
+      "03_Core_Topics/OMM_Resources/omm_in_psychiatry_resources.md": "Resource list outside the competency map.",
+      "07_Evidence_and_Reading/Book_Summaries/ms3_book_library.md": "Reading list.",
+      "07_Evidence_and_Reading/How_We_Know/how-we-know.html": "Explains how the library checks its sources.",
+      "07_Evidence_and_Reading/Inpatient_Evidence/evidence_inpatient.md": "Evidence digest spanning many competencies.",
+      "07_Evidence_and_Reading/Landmark_Trials/landmark_trials_page.md": "Reading list.",
+      "07_Evidence_and_Reading/Landmark_Trials/review.html": "Flashcard review of landmark trials.",
+      "07_Evidence_and_Reading/Landmark_Trials/shelf-mode.html": "Exam review mode spanning many competencies.",
+      "07_Evidence_and_Reading/Rounds_Questions/rounds_questions.md": "Question prompts spanning many competencies.",
+      "07_Evidence_and_Reading/Therapy_Reading_Room/therapy_reading_room.md": "Reading list.",
+      "08_Cases_and_Simulation/case-of-the-week/index_ms3.md": "Index of Case of the Week pages.",
+      "09_Exam_Prep/Shelf_High_Yield/rapid_review_buzzwords.md": "Exam review spanning many competencies.",
+      "09_Exam_Prep/anki_export/anki.md": "Flashcard deck download page.",
+      "12_Media/psychiatry_psychotherapy_podcast_library.md": "Podcast list.",
+      "13_Faculty_Resources/Feedback/feedback.html": "Feedback form about the library.",
+      "13_Faculty_Resources/Outreach/MS3_Inpatient_Rotation_OnePager.md": "Welcome page.",
+      "13_Faculty_Resources/Rotation_Curation/rotation-curator.html": "Faculty curation tool.",
+      "13_Faculty_Resources/_automation/site_build/question-bank-practice.html": "Hosts the question bank; items are tagged one by one.",
+      "14_Tracks/MS3/Student_Ready_Pack/03_weekly_map/week_by_week_reading_map.md": "Reading map; points to other pages.",
+      "14_Tracks/MS3/Student_Ready_Pack/07_shelf_guide/shelf_review_guide.md": "Exam review spanning many competencies.",
+      "14_Tracks/MS3/Student_Ready_Pack/core_reading_list.md": "Reading list.",
+      "14_Tracks/Resident/canon_200.md": "Reading list.",
+      "_prototypes/canon-quiz/rp-canon-quiz.html": "Quiz on the reading list."
+    }
+  }
+}
