@@ -17,4 +17,4 @@ Notes for Claude Cowork:
 
 ## Holding a recording back
 
-To keep a recording off the learner sites without deleting it, set `served` to `false` on its record in `media_manifest.json` and say why in `heldBack`. The next site build leaves out the file and its player; the quiz keeps its questions. Set `served` back to `true` to restore it.
+To keep a recording off the learner sites without deleting it, set `served` to `false` on its record in `media_manifest.json` and say why in `heldBack`. The next site build leaves out the file and its player; the quiz keeps its questions. If a weekly page also plays the recording, take it out of `pairings.json` too; the build stops and names the page if you forget. Set `served` back to `true` to restore it.

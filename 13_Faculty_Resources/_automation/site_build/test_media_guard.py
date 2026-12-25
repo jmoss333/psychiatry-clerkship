@@ -133,6 +133,29 @@ def test_mistyped_flag_stops_the_build():
             shutil.rmtree(out, ignore_errors=True)
 
 
+def test_page_that_still_plays_a_held_recording_stops_the_build():
+    # Known miss: six paper recordings also play on weekly pages, which the hold does not edit.
+    # The file came off the site, the page kept its player, and pressing play did nothing.
+    out = tempfile.mkdtemp(prefix="mediaguard_test_")
+    try:
+        listing = _built_site(out, [{"file": "audio_oe/OE-01_held.m4a", "served": False},
+                                    {"file": "audio_oe/OE-02_kept.m4a", "served": True}], [])
+        media_guard.strip_held_audio(out, listing, verbose=False)
+        page = os.path.join(out, "content", "week5.md")
+        player = '<li>Listen<br><audio controls preload="none" src="audio_oe/%s"></audio></li>\n'
+
+        _w(page, player % "OE-02_kept.m4a")
+        assert _stops(lambda: strip_missing_media(out, verbose=False)) is None, \
+            "a page whose recording is on the site must build"
+
+        _w(page, player % "OE-01_held.m4a")
+        message = _stops(lambda: strip_missing_media(out, verbose=False))
+        assert message and "week5.md" in message and "OE-01_held.m4a" in message, \
+            "a page playing a held recording must stop the build and name both, got %r" % (message,)
+    finally:
+        shutil.rmtree(out, ignore_errors=True)
+
+
 def test_site_build_applies_the_hold_between_linking_and_fingerprinting():
     # Too early and the player is added back afterwards; too late and the quiz file changes
     # after its cache key was taken.
