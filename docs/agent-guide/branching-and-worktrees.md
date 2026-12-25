@@ -70,7 +70,8 @@ most wasted work here has been one session not seeing another.
   needed: the label records an approval Josh actually gave, so never add it to a PR he did not
   approve. "Clinical" is defined in the next rule; if unsure, treat the PR as clinical.
 - **A clinical PR merges only while its Clinical Review Queue row reads Approved at the PR's
-  current head commit.**
+  current head commit**, or at an earlier head when the only change since is a sync with `main`
+  and the clinical text is identical (next rule).
 - **Still Josh's, whatever the PR:** spending money, deleting anything for good, signatures,
   submissions, bookings, public posts and sharing outside.
 
@@ -79,6 +80,11 @@ most wasted work here has been one session not seeing another.
   [Clinical Review Queue](https://app.notion.com/p/43149b94b18d8152a5adef8a8e881321) is
   Approved at the final head commit** (owner rule, 2026-12-17). A push after that needs the row
   re-checked against the new head.
+- **Josh's Approved on a Clinical Review Queue row survives a sync with `main`, as long as the
+  PR's clinical text is identical to what he approved** (owner rule, 2026-12-25; from 2026-12-24
+  it covered five named PRs only). The row must be Approved first. Before merging, check that
+  the clinical text matches and record both commits on the row. If any clinical text changed, or
+  it's unclear, ask Josh again.
 - **A PR is clinical if its own diff against the merge base changes anything that decides what
   a learner or faculty member reads as clinical teaching, or any check that guards that.**
   Merges in from `main` do not count; judge the change by what it does, not by what kind of
@@ -166,7 +172,8 @@ most wasted work here has been one session not seeing another.
   green on that synced head, so after anything merges, every other open PR needs a re-sync (merge
   `main` into the branch, never a rebase; the "Update branch" button is off in this repo,
   `allow_update_branch: false`) before it can merge. A re-sync moves the head, so on a PR that
-  carries `josh-approved` it trips the approved-head guard and needs a fresh approval: when a
+  carries `josh-approved` it trips the approved-head guard and needs a fresh receipt, and a
+  fresh approval too unless the clinical-text rule above covers the sync: when a
   PR needs his approval, sync and get every check green before asking, then merge straight after
   the receipt. Josh turned strict mode on 2026-12-17; it had been off since September 2026 (the history is in
   `bin/check_ruleset_drift.py`).
