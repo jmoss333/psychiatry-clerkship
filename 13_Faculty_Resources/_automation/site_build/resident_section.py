@@ -699,6 +699,9 @@ common.inject_review_qb_inventory(
 )
 common.inject_review_source_digests(Path(OUT))
 
+# ---------- SLIM SHELL ----------
+common.slim_shell(OUT)
+
 # ---------- SERVICE WORKER ----------
 # Very end of the artifact steps: the resident build starts as a copytree of
 # the finished MS3 build (which already has its own sw.js precaching MS3

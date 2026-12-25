@@ -8197,7 +8197,7 @@ test.describe('Clinical field guide', () => {
 // frozen at FROZEN_NOW: a block created an hour earlier is live (12 h TTL) and an SRS card due
 // an hour earlier counts as due. Landmark-deck ids (`<deck>#<index>`, as review.html builds them)
 // land in the daily bucket and are not TOPIC# cards, so srsDropPhantomTopics leaves them alone
-// once topic_meta loads. Both audience projects run every
+// at boot. Both audience projects run every
 // test here with the same seed, which is A4 (same primary kind for the same seed) by construction.
 const OTF_NOW = FROZEN_NOW.getTime();
 const OTF_HOUR = 60 * 60 * 1000;
@@ -10548,7 +10548,6 @@ for (const theme of ['light', 'dark']) {
     const section = page.locator('.hm-sec', { hasText: 'Mastery by blueprint' });
     const row = section.locator('.hm-bars .brow').filter({ has: page.locator('.lab', { hasText: /^Mood$/ }) });
     await expect(row).toHaveCount(1);
-    // TOPIC_META arrives after boot and specialRefresh() repaints the page; wait for the score.
     await expect(row.locator('.pc')).toHaveText(/^\d+%/);
     const pct = parseInt((await row.locator('.pc').textContent()).trim(), 10);
     expect(pct).toBeGreaterThan(0);

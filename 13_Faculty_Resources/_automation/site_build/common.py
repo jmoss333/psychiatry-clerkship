@@ -34,6 +34,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import time
 
@@ -1567,6 +1568,18 @@ def inject_review_source_digests(out_dir):
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(text)
     return digests
+
+
+def slim_shell(out):
+    """Leave the source comments out of the shell's published copy (slim_shell.mjs).
+
+    Call it once the shell is finished and before emit_service_worker, whose VERSION hashes the
+    published bytes. The resident build starts from the slimmed MS3 shell, so none of its text
+    anchors may be a comment; one that is stops that build with its usual missing-needle error.
+    """
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "slim_shell.mjs")
+    done = subprocess.run(["node", script, str(out)], check=True, stdout=subprocess.PIPE, text=True)
+    print(done.stdout.strip())
 
 
 def emit_service_worker(out_dir, kill=None):
