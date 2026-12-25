@@ -103,6 +103,11 @@ test('a page cannot be both tagged and listed as untagged', () => {
 });
 
 test('a shipped page the map does not mention is reported, and fails only --strict', () => {
+  // Count from what is untagged today: a new page may land untagged (point 3 above), and
+  // that must not turn this test red.
+  const before = run([], fixture(() => {})).stdout.match(/^## Not yet tagged \((\d+)\)/m);
+  const expected = Number(before?.[1] ?? 0) + 1;
+
   let dropped;
   const root = fixture(map => {
     dropped = Object.keys(map.tags.pages)[0];
@@ -110,11 +115,11 @@ test('a shipped page the map does not mention is reported, and fails only --stri
   });
   const check = run(['--check'], root);
   assert.equal(check.status, 0, check.stderr);
-  assert.match(check.stdout, /1 shipped item\(s\) not yet tagged/);
+  assert.ok(check.stdout.includes(`${expected} shipped item(s) not yet tagged`), check.stdout);
 
   const report = run([], root);
   assert.equal(report.status, 0, report.stderr);
-  assert.ok(report.stdout.includes('## Not yet tagged (1)'));
+  assert.ok(report.stdout.includes(`## Not yet tagged (${expected})`));
   assert.ok(report.stdout.includes(dropped));
 
   const strict = run(['--strict'], root);
