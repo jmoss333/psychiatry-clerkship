@@ -5,7 +5,7 @@ The complete contract between `frontdoor.css` and the markup that tasks 3–9 em
 **Normative (2026-10-03):** this inventory and `frontdoor.css` are the source of truth for visual values; the hi-fi prototype is history (see the handoff README).
 
 **Source of truth:** `13_Faculty_Resources/_automation/site_build/frontdoor/frontdoor.css`
-(885 distinct `fd-*` selector names, 36 `is-*` state classes). Every class below has a rule in that file unless
+(887 distinct `fd-*` selector names, 36 `is-*` state classes). Every class below has a rule in that file unless
 marked *(no rule)*.
 
 **One-thread redesign, Phase 3 (2026-10-05)** — focused reading: one status line, the reviewed
@@ -91,7 +91,7 @@ instead — see their surfaces.)
 | `.fd-sectionhead` | `<h2>` | 19px (`--fd-font-section`, 2026-10-04) sentence-case serif heading in mid ink ("Also today", "This week", "Quick tools", "Safety kit"); was 15px, and before 2026-10-01 a 12px tracked-caps label. |
 | `.fd-tip` | `<p>` | 11.5px keyboard hint. |
 | `.fd-logo` | `<span>` | 30px terracotta ψ tile. |
-| `.fd-attested` | `<span>` | "✓ faculty-attested" pill. Reader + sheet item preview. |
+| `.fd-attested` | `<span>` | "✓ faculty-attested" pill. Sheet item preview, and a reading only while it has no governance notice: the notice states review status once (2026-12-25). |
 | `.fd-src` | `<span>` | Monospace source-path chip. Not-found reader only ("Requested:") — the Reader's and sheet item preview's "Source:" chips were removed 2026-09-29; the ref rides on `.fd-article[data-ref]` instead. |
 | `.fd-btn` | `<button>` | Base. **Always pair with a modifier** — `.fd-btn` alone has no colour. |
 | `.fd-btn--primary` | + `.fd-btn` | Filled terracotta. |
@@ -759,14 +759,15 @@ the bare `.fd-library`.
       input.fd-library__filter-input[data-fd-library-filter]
       button.fd-library__filter-clear[data-fd-library-filter-clear]   (only with a query)
       .fd-kbd.fd-library__filter-key     ("/", desktop only, only without a query)
-  .fd-library__tasks [role=group]         (Library tasks: All / Interview / Rounds)
-    button.fd-library__task[data-fd-library-task][aria-pressed] ×3 + .is-active
-  p.fd-library__status [role=status]     (visible 13px dim line)
   .fd-library__body                      + .has-preview (Essentials with a previewed item)
-    nav.fd-kit__index                    (aria-label="Essentials sections" | "Catalogue sections")
-      .fd-kit__index-track
-        button.fd-kit__index-item[data-fd-kit-section][aria-pressed] ×N   + .is-active
-          span / .fd-kit__index-count
+    p.fd-library__status [role=status]   (13px dim line; visually hidden at ≤640px without a query)
+    .fd-library__filters                 (one scrolling row below 1000px; display:contents on desktop)
+      .fd-library__tasks [role=group]    (Library tasks: All / Interview / Rounds)
+        button.fd-library__task[data-fd-library-task][aria-pressed] ×3 + .is-active
+      nav.fd-kit__index                  (aria-label="Essentials sections" | "Catalogue sections")
+        .fd-kit__index-track
+          button.fd-kit__index-item[data-fd-kit-section][aria-pressed] ×N   + .is-active
+            span / .fd-kit__index-count
     .fd-kit__readings
       .fd-kit__review                    (only with pending readings; compact olive notice)
         details > summary "Faculty re-review · N of M readings" + p
@@ -805,14 +806,24 @@ the bare `.fd-library`.
       .fd-kit__preview-note
 ```
 
-Layout. Below 1000px `.fd-library__body` is one column: the index is a horizontally scrolling chip
-row (`.fd-kit__index-track{display:flex;overflow-x:auto}`, 44px pill chips), the preview pane and
-every `.fd-kit__peek` are `display:none`. At 1000px and wider the body is `200px | minmax(0,1fr)`
+Layout. Below 1000px `.fd-library__body` is one column: `.fd-library__filters` is one horizontally
+scrolling row of 44px pill chips (Interview and Rounds, a hairline, then the sections), the preview
+pane and every `.fd-kit__peek` are `display:none`. At 1000px and wider `.fd-library__filters`
+dissolves (`display:contents`): tasks take the first line, the status the second, and below them
+the body is `200px | minmax(0,1fr)`
 (index sidebar of 9×12 rows, active row on teal-wash), or `200px | 1fr | 320px` with
 `.has-preview`, which also shows the pane and the per-row Preview control. `.fd-kit__item.is-selected`
 is styled only inside `.has-preview`. The row itself (`data-fd-open`) opens the page at every width;
 the Preview control (`data-fd-kit-tool`) only changes the pane. No row animation: the list repaints on
 every keystroke of the filter.
+
+Phone (≤640px, 2026-12-25): one search, one filter row, short rows. The header's Search is the one
+visible search field. `.fd-library__filter` is parked off screen at full size, like a skip link, and
+returns when focused ("/" or Tab) or while it holds a query. `.fd-library__status` is clipped until
+there is a query. Neither leaves the accessibility tree.
+`.fd-library__lede` is hidden, rows show title, marks and meta, `.fd-kit__summary` shows only when it
+holds a `<mark>`, `.fd-chip.is-tool` is hidden because the meta names the kind, and Details and Pin
+share the row's line. Review badges and the re-review notice are unchanged.
 
 State. Section (`kitSection`), filter (`libraryFilter`) and preview (`kitToolPreview`) are controller
 memory only (fd_wire.js): never persisted, never in the URL. Section and filter ride on the Library's
@@ -834,8 +845,8 @@ badges are byte-identical to their sources; `<mark>` wraps the matched run witho
 | `.fd-continuity__notice` | Polite live status for successful changes, a full pin list, or unavailable storage. A failed mutation never claims a saved change. |
 | `.fd-library__views` | Re-valued (was a row of ghost buttons): `inline-grid 2 cols; padding:3px; radius 10` on `--fd-chip`; the active option lifts onto `--fd-surface` with a 1px/3px shadow, teal-deep 700. |
 | `.fd-library__filter` | The bordered box is the control (`flex:1 1 320px; min-height:44px; 1.5px --fd-line-strong; radius 10`); the input inside is borderless and `:focus-within` paints the ring on the box. |
-| `.fd-library__tasks` / `.fd-library__task` | Wrapping task buttons with 44px touch targets. All preserves the full view; Interview and Rounds intersect the selected section and title filter. Task results use curated order, with Suicide Risk & Safety first in Interview; Rounds selects the audience’s formulation guide. Counts and the desktop preview follow the final visible results. Task state is visit-only and rides the Library history entry for Open/Back; reload resets it. |
-| `.fd-library__status` | Replaces the visually-hidden status paragraph: visible 13px `--fd-text-dim`, still `role="status" aria-live="polite"`. At ≤640px, it and `.fd-library__head` use 4px bottom margins. Controls use a 4px row gap and bottom margin; tasks use 4px gaps/margin and 4px inline button padding to fit wider system fonts at 320px, retaining minimum 44×44px targets and wrapping at enlarged text sizes. The body uses an 8px row gap. Text and review notices remain intact so the first reading fits above the dock. |
+| `.fd-library__tasks` / `.fd-library__task` | Task buttons with 44px touch targets: a wrapping line on desktop, the start of `.fd-library__filters` below 1000px, where the label and All are hidden because a pressed task releases on a second tap. All preserves the full view; Interview and Rounds intersect the selected section and title filter. Task results use curated order, with Suicide Risk & Safety first in Interview; Rounds selects the audience’s formulation guide. Counts and the desktop preview follow the final visible results. Task state is visit-only and rides the Library history entry for Open/Back; reload resets it. |
+| `.fd-library__status` | Replaces the visually-hidden status paragraph: visible 13px `--fd-text-dim`, still `role="status" aria-live="polite"`. At ≤640px it is clipped until the list holds a query, because the view, section and group counts already say the same thing. |
 | `.fd-kit__index-item` | One markup, two shapes: pill chip (phone) or sidebar row (desktop). `.is-active` is teal-wash + teal-deep 700 in both. Counts show matches while a query is live. |
 | `.fd-kit__review` | Existing string verbatim, now on `--fd-olive-wash` with `border-left:3px solid --fd-olive`; the summary is olive-deep 700 underlined. |
 | `.fd-kit__group > summary` | "Name · count", 13px/700 `--fd-text-mid`, `border-bottom:1px solid --fd-line-strong`; every group starts open. |
@@ -883,7 +894,7 @@ Resources opened from the ordinary navigation retain their tab return control.
       [read only] .governance-notice.pending-compact | .pending-high | .unavailable
                                          (relocated above the status line; bytes unchanged)
       .fd-article__head                  (tool: display:none at EVERY width — the tool titles itself)
-        .fd-eyebrow / .fd-article__dot / .fd-article__meta / .fd-article__pos / .fd-attested
+        .fd-eyebrow / .fd-article__dot / .fd-article__meta / .fd-article__pos / .fd-attested (only without a notice)
         [read only] .governance-notice.reviewed-receipt   (the one status line)
       .fd-article__h1                    (tool: clipped, never removed — the outer document keeps its heading)
       .fd-article__lead                  (tool: hidden when empty)
@@ -1060,14 +1071,14 @@ preview. Full behavior and content-preservation contract:
   .fd-reader__cols
     .fd-guide-header                      (original identity, title and lead moved here)
     .fd-guide-margin                      (after orientation, before teaching)
-      .fd-guide-practice                   (canonical related activity, when available)
+      .fd-guide-practice                   (canonical related activity, when available; follows .fd-guide-contents below 1000px)
       .fd-guide-contents <details>
         <summary>On this page</summary>
         <nav> links[data-guide-section]
       .fd-guide-find <form>
         <label> / <input> / <button>
       .fd-guide-results
-      <button>Print guide</button>
+      .fd-guide-print <button>
     .fd-article                          (existing teaching and progress controls)
       .fd-article__body
         .fd-guide-arrival
@@ -1093,9 +1104,9 @@ preview. Full behavior and content-preservation contract:
 | `#nico-interview` | Immediately after the thought-process exercise in MSE Structure. The trace distinguishes interviewer turns from Nico’s answers. A quote and an observation unlock feedback and a worked rounds sentence for the selected exchange. |
 | `.fd-rounds-exercise`, `.fd-rounds-quote`, `.fd-rounds-jump` | The Mood reading places the two source disclosures in Initial workup and the tailored sample in What the student does. Jumps move focus within the mounted reading and preserve the sources opened there. |
 | `.fd-sleep-record` | The Mood case’s estimate of overnight sleep. The two bars and time labels share the same clock scale, with an accessible description naming both patients, their interval, and duration. |
-| `.fd-guide-margin` | Sticky 180–220px desktop column with bounded scrolling, spanning header/article rows. Natural document flow below 1000px. Follows `.fd-guide-header` and precedes `.fd-article` in DOM; CSS never reverses keyboard order. |
-| `.fd-guide-practice` | Full-width shortcut to the existing related activity; long canonical titles wrap. Uses the real `data-fd-open` route and carries no simulated activity. |
-| `.fd-guide-contents` | Native `<details>` containing a labeled section `<nav>`. Desktop starts expanded; narrow views start collapsed. Links expose current location with `aria-current="location"`. |
+| `.fd-guide-margin` | Sticky 180–220px desktop column with bounded scrolling, spanning header/article rows. Below 1000px it is one two-column row before the teaching (“On this page” and the practice shortcut); the finder and Print show only while the disclosure is open. Follows `.fd-guide-header` and precedes `.fd-article` in DOM; CSS never reverses keyboard order. |
+| `.fd-guide-practice` | Shortcut to the existing related activity: full width in the desktop margin, beside “On this page” below 1000px, where `fd_guide.js` moves the node so keyboard order matches. Long canonical titles wrap. Uses the real `data-fd-open` route and carries no simulated activity. |
+| `.fd-guide-contents` | Native `<details>` containing a labeled section `<nav>`. Desktop starts expanded; narrow views start collapsed, and opening spans the row and reveals `.fd-guide-find` and `.fd-guide-print` (sibling rule on `:not([open])`). Links expose current location with `aria-current="location"`. |
 | `.fd-guide-find` | Page-scoped finder form. The narrow desktop margin stacks its field and action; the wider mobile flow pairs them. The label spans all form columns; input shrinks safely and action remains visible. |
 | `.fd-guide-results` | Finder feedback/results. Result buttons fill their container and wrap text. |
 | `#elena-visit` | Two illustrated views from Elena’s chair show whom the student addresses. Replaying an opening controls the dialogue and repair. Each resident question supplies its own answer and rounds sentence. |

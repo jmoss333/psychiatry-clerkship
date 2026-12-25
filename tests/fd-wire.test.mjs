@@ -4968,7 +4968,7 @@ test('Essentials horizontal controls reveal both clipped edges without route, st
   h.fakeWindow.getComputedStyle=node=>node===strip ? {paddingLeft:'6px',paddingRight:'6px'} : {outlineWidth:'2px',outlineOffset:'2px'};
   const strip={scrollLeft:0,clientLeft:0,clientWidth:362,getBoundingClientRect:()=>({left:14,right:376})};
   let bounds={left:308,right:588};
-  const target={closest:selector=>selector==='.fd-kit__tool-tabs [data-fd-kit-tool],.fd-kit__index-track [data-fd-kit-section],.fd-quicktools--pills [data-fd-open]'?target:strip,getBoundingClientRect:()=>bounds};
+  const target={closest:selector=>selector==='.fd-kit__tool-tabs [data-fd-kit-tool],.fd-library__filters [data-fd-kit-section],.fd-library__filters [data-fd-library-task],.fd-quicktools--pills [data-fd-open]'?target:strip,getBoundingClientRect:()=>bounds};
   const state=JSON.stringify(h.controller.getState()), saved=storage.dump(); routes.length=0;
   assert.equal(typeof h.rootHandlers.focusin,'function');
   h.rootHandlers.focusin({target}); assert.equal(strip.scrollLeft,218);
@@ -5156,6 +5156,11 @@ test('Library task actions accept only exact choices in the active Library list'
     assert.deepEqual(F.fdDispatch({ 'data-fd-library-task': value }, {}, initial), {
       patch: { libraryTask: value }, route: null, effect: null,
     });
+  }
+  for (const value of ['interview', 'rounds']) {
+    assert.deepEqual(F.fdDispatch({ 'data-fd-library-task': value }, {}, { ...initial, libraryTask: value }), {
+      patch: { libraryTask: 'all' }, route: null, effect: null,
+    }, `a second tap releases ${value}; the phone row shows no separate All chip`);
   }
   for (const value of ['', 'Interview', 'unknown', null, undefined, ['rounds'], { toString: () => 'rounds' }]) {
     assert.deepEqual(F.fdDispatch({ 'data-fd-library-task': value }, {}, initial),
