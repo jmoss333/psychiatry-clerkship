@@ -13918,6 +13918,126 @@
           }
         ]
       }
+    },
+    {
+      "id": "chieze-2019-seclusion-restraint-effects",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Effects of Seclusion and Restraint in Adult Psychiatry: A Systematic Review",
+        "authors": [
+          {
+            "family": "Chieze",
+            "given": "M"
+          },
+          {
+            "family": "Hurst",
+            "given": "S"
+          },
+          {
+            "family": "Kaiser",
+            "given": "S"
+          },
+          {
+            "family": "Sentissi",
+            "given": "O"
+          }
+        ],
+        "organization": "",
+        "year": 2019,
+        "journal": "Front Psychiatry",
+        "volume": "10",
+        "pages": "491",
+        "doi": "10.3389/fpsyt.2019.00491",
+        "pmid": "31404294",
+        "url": "https://doi.org/10.3389/fpsyt.2019.00491"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 31404294: title, authors, journal, year and DOI match.",
+        "verifiedAt": "2026-12-25",
+        "note": "Included studies were heterogeneous, which limits firm conclusions; the PTSD range is an estimate across different studies. Identity checked against the PubMed record. Annotation is AI-drafted from the abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "Systematic review of 35 interventional and prospective observational studies",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-25",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "restraint",
+          "seclusion",
+          "inpatient"
+        ],
+        "clerkshipRelevance": "Shows why restraint and seclusion are a last resort: the review found harms, including post-traumatic stress disorder.",
+        "noteHistory": [
+          {
+            "date": "2026-12-25",
+            "note": "Included studies were heterogeneous, which limits firm conclusions; the PTSD range is an estimate across different studies. Identity checked against the PubMed record. Annotation is AI-drafted from the abstract and awaits faculty signature.",
+            "reason": "New restraint and seclusion practice case (restraint_case.md, 2026-12-25)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "valimaki-2025-post-incident-debriefing-cochrane",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Post-incident debriefing for people with schizophrenia after coercive measures",
+        "authors": [
+          {
+            "family": "Välimäki",
+            "given": "M"
+          },
+          {
+            "family": "Varpula",
+            "given": "J"
+          },
+          {
+            "family": "Lantta",
+            "given": "T"
+          }
+        ],
+        "organization": "",
+        "year": 2025,
+        "journal": "Cochrane Database Syst Rev",
+        "volume": "5",
+        "pages": "CD014487",
+        "doi": "10.1002/14651858.CD014487.pub2",
+        "pmid": "40421603",
+        "url": "https://doi.org/10.1002/14651858.CD014487.pub2"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 40421603: title, authors, journal, year and DOI match.",
+        "verifiedAt": "2026-12-25",
+        "note": "One included study (109 participants) in people with psychotic disorders; certainty of evidence very low. Identity checked against the PubMed record. Annotation is AI-drafted from the abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "Cochrane review; one included trial, very low-certainty evidence",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-25",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "restraint",
+          "seclusion",
+          "debriefing"
+        ],
+        "clerkshipRelevance": "Keeps the debrief honest: it is done because the patient is owed it, not because it is proven to prevent another episode.",
+        "noteHistory": [
+          {
+            "date": "2026-12-25",
+            "note": "One included study (109 participants) in people with psychotic disorders; certainty of evidence very low. Identity checked against the PubMed record. Annotation is AI-drafted from the abstract and awaits faculty signature.",
+            "reason": "New restraint and seclusion practice case (restraint_case.md, 2026-12-25)."
+          }
+        ]
+      }
     }
   ]
 }

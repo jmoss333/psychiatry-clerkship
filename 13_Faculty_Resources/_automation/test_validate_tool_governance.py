@@ -1004,6 +1004,19 @@ class PreparationInventoryTests(unittest.TestCase):
             ), self.assertRaises(governance.GovernanceError):
                 governance.expected_tool_count(ROOT, "ms3")
 
+    def test_deescalation_rehearsal_counts_once_per_edition(self):
+        rehearsal = {"slug": "deescalation-rehearsal.html", "kind": "tool", "sites": ["ms3", "res"],
+                     "source": "08_Cases_and_Simulation/deescalation-rehearsal.html"}
+        with patch.object(governance, "load_shipped_pages", return_value={"pages": [rehearsal]}):
+            self.assertEqual(governance.expected_tool_count(ROOT, "ms3"), 28)
+            self.assertEqual(governance.expected_tool_count(ROOT, "resident"), 32)
+        for pages in ([rehearsal, rehearsal], [{**rehearsal, "source": "wrong.html"}],
+                      [{**rehearsal, "sites": ["ms3"]}], [{**rehearsal, "kind": "md"}]):
+            with self.subTest(pages=pages), patch.object(
+                governance, "load_shipped_pages", return_value={"pages": pages}
+            ), self.assertRaises(governance.GovernanceError):
+                governance.expected_tool_count(ROOT, "ms3")
+
     def test_unknown_site_and_unavailable_canonical_inventory_fail_closed(self):
         with self.assertRaises(governance.GovernanceError):
             governance.expected_tool_count(ROOT, "unknown")
@@ -1016,7 +1029,8 @@ class PreparationInventoryTests(unittest.TestCase):
                 governance.expected_tool_count(ROOT, "ms3")
 
     def test_source_drop_cannot_change_independently_declared_preparation_count(self):
-        family_tools = {"family-listening-lab.html", "family-turn-map.html", "three-chairs.html"}
+        family_tools = {"family-listening-lab.html", "family-turn-map.html", "three-chairs.html",
+                        "deescalation-rehearsal.html"}
         entries = [entry for entry in governance._tool_entries(ROOT, "ms3")
                    if entry[1] not in family_tools]
         ledger = synthetic_ledger_for_site_entries(ROOT)

@@ -1532,6 +1532,46 @@
           "C26"
         ]
       },
+      "08_Cases_and_Simulation/case-of-the-week/2027-01-04_agitation-in-mania-de-escalation_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C08",
+          "C16"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2027-01-04_agitation-in-mania-de-escalation_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C08",
+          "C16",
+          "C17"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2027-01-11_alcohol-withdrawal-surgical-ward_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C20",
+          "C21",
+          "C24"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2027-01-11_alcohol-withdrawal-surgical-ward_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C20",
+          "C21",
+          "C24",
+          "C28"
+        ]
+      },
       "08_Cases_and_Simulation/family-listening-lab.html": {
         "roles": [
           "practice"
