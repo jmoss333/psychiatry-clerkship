@@ -1064,6 +1064,9 @@ common.inject_review_qb_inventory(
 )
 common.inject_review_source_digests(Path(OUT))
 
+# ---------- SLIM SHELL ----------
+common.slim_shell(OUT)
+
 # ---------- SERVICE WORKER ----------
 # Last artifact step: the precache manifest must reflect the completed,
 # published-artifact file tree, not an intermediate one.

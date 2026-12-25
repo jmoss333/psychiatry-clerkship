@@ -697,9 +697,9 @@
     .then(function(d){GOVERNANCE={status:'ready',items:d.items||{}};rerenderCurrent();})
     .catch(function(){GOVERNANCE={status:'unavailable',items:{}};rerenderCurrent();});
   var TOPIC_META={};
-  /* Metadata is also injected as FD_TOPIC_META. Keep the fetch for canonical quiz/SRS helpers,
-     then refresh only the currently mounted Front Door surface. */
-  fetch('topic_meta.json').then(function(r){return r.ok?r.json():{}}).then(function(d){ TOPIC_META=d||{}; srsDropPhantomTopics(); try{ specialRefresh(); }catch(_){ } }).catch(function(){});
+  /* Set once, from the copy the build inlines as FD_TOPIC_META (see where that is declared). The
+     shell used to fetch topic_meta.json as well: the same object, downloaded twice, while the rest
+     of this page was still arriving. The file still ships, because the tools fetch it. */
   /* The longitudinal case (Case Journeys, "One Patient, Six Weeks"), READ-ONLY, for Today's "On the
      unit this week" (one-thread redesign, Phase 1). Build-injected by build_deploy.py through the
      same verified-needle mechanism as RELEASED_QB_IDS (the resident build inherits it), so the
@@ -1668,10 +1668,9 @@
   function seedSRS(file){ try{ if(!topicHasQuiz(file))return false; var s=JSON.parse(localStorage.getItem('cw_srs_v1')||'null'); if(!s||s.v!==1){ s={v:1,cards:{},day:{lastDay:'',newToday:0},stats:{streak:0,lastStudy:'',totalReviews:0,correct:0,seen:0},settings:{newPerDay:12}}; } var id='TOPIC#'+file; if(!s.cards[id]){ s.cards[id]={ease:2.5,ivl:0,reps:0,lapses:0,due:Date.now(),last:0}; localStorage.setItem('cw_srs_v1',JSON.stringify(s)); } return true; }catch(_){ return false; } }
   /* One-time self-healing migration: drop never-graded TOPIC# cards whose topic has no
      servable quiz — they were seeded by the unguarded seedSRS, can never be graded in
-     Daily Review, and inflate "Due today" forever. Runs whenever topic_meta loads;
-     idempotent; deliberately refuses to run on an empty TOPIC_META (failed fetch). */
+     Daily Review, and inflate "Due today" forever. Runs once per page load, before the
+     first render; idempotent; deliberately refuses to run on an empty TOPIC_META. */
   function srsDropPhantomTopics(){ try{ if(typeof TOPIC_META==='undefined'||!TOPIC_META||!Object.keys(TOPIC_META).length)return; var s=JSON.parse(localStorage.getItem('cw_srs_v1')||'null'); if(!s||s.v!==1||!s.cards)return; var changed=false; for(var id in s.cards){ if(id.indexOf('TOPIC#')!==0)continue; var c=s.cards[id]; if(c&&!c.reps&&!topicHasQuiz(id.slice(6))){ delete s.cards[id]; changed=true; } } if(changed){ localStorage.setItem('cw_srs_v1',JSON.stringify(s)); } }catch(_){ } }
-  /* The topic_meta fetch above refreshes the live guarded surface after this migration. */
   /* ---- end srs seed + phantom migration ---- */
   function ctaHref(h){ h=h||''; var mt=h.match(/^tools\/([^\/?#]+\.html)$/); return mt?('?tool='+mt[1]):h; }
   function ctaAttrs(h){ return /^\?(page|tool)=/.test(h)?'':' target="_blank" rel="noopener"'; }
@@ -3102,6 +3101,9 @@
   var FD_AUDIENCE="";
   var FD_CORE_REVISION="";
   var FD_ROTATION_EDITION_CATALOG={};
+  /* Before anything renders, so quiz, review and progress counts are right the first time. */
+  TOPIC_META=FD_TOPIC_META;
+  srsDropPhantomTopics();
 
   /*__FD_DATA__*/
 
