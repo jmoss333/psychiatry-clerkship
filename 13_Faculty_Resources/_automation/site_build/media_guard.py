@@ -8,7 +8,7 @@
 # (week-intro-N.mp4) and per-tool (tool-spotlight-X.mp4) clips that were never exported —
 # only the two combined reels were. Those 12 embeds otherwise ship pointing at 404s.
 # The QA gate (check-static-site.mjs) independently HARD-fails on any surviving broken ref.
-import os, re
+import json, os, re
 
 # Media referenced by a <video>/<source> src; poster/img are intentionally out of scope
 # (a missing poster still plays; a missing video is the broken-player case we strip).
@@ -74,3 +74,48 @@ def strip_missing_media(out_dir, verbose=True):
         else:
             print("media guard: no broken video embeds found")
     return files_changed, blocks_removed
+
+
+def strip_held_audio(out_dir, media_manifest_path, verbose=True):
+    """Take paper-overview recordings marked "served": false back out of a built site.
+
+    media_manifest.json already says, per recording, whether learners are served it. This makes
+    the build obey that flag: the audio file is removed (its direct link would still play) and
+    the matching quiz deck loses its player but keeps its questions. SOURCE is untouched, so
+    setting the flag back to true puts the recording back on the next build.
+
+    Stops the build when a hold could not take effect: a flag that is not true or false, or a
+    held file the build does not contain (it was probably renamed). Returns the held file names.
+    """
+    with open(media_manifest_path, encoding='utf-8') as fh:
+        records = [r for r in json.load(fh)['audio'] if r['file'].startswith('audio_oe/')]
+
+    held = []
+    for record in records:
+        if not isinstance(record.get('served'), bool):
+            raise SystemExit('media_manifest.json: "served" must be true or false for %s, not %r'
+                             % (record['file'], record.get('served')))
+        if not record['served']:
+            path = os.path.join(out_dir, record['file'])
+            if not os.path.isfile(path):
+                raise SystemExit('media_manifest.json holds back %s, but the build has no such '
+                                 'recording. If it was renamed, update its record too.'
+                                 % record['file'])
+            os.remove(path)
+            held.append(os.path.basename(path))
+
+    if held:
+        quizzes_path = os.path.join(out_dir, 'tools', 'quizzes.json')
+        with open(quizzes_path, encoding='utf-8') as fh:
+            quizzes = json.load(fh)
+        for deck in quizzes['decks']:
+            if deck.get('audio') in held:
+                for key in ('audio', 'audioDur', 'oe'):
+                    deck.pop(key, None)
+        with open(quizzes_path, 'w', encoding='utf-8') as fh:
+            json.dump(quizzes, fh)
+
+    if verbose:
+        print('OE audio: held back %d recording(s)%s'
+              % (len(held), ': ' + ', '.join(held) if held else ''))
+    return held

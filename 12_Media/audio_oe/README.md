@@ -14,3 +14,7 @@ Notes for Claude Cowork:
 - The accidental non-brief 20:07 family-focused audio artifact was intentionally excluded.
 - Quiz and flashcard artifacts in NotebookLM were not downloaded here.
 - Source numbering follows the 50-source OpenEvidence NotebookLM source list order used during creation.
+
+## Holding a recording back
+
+To keep a recording off the learner sites without deleting it, set `served` to `false` on its record in `media_manifest.json` and say why in `heldBack`. The next site build leaves out the file and its player; the quiz keeps its questions. Set `served` back to `true` to restore it.

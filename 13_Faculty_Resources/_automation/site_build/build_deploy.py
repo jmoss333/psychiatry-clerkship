@@ -206,6 +206,9 @@ if os.path.isdir(_oedir) and os.path.exists(_oedir+"/MANIFEST.csv"):
     print("OE audio: copied",len(_oemap),"files | deck-aligned",_na,"quiz decks")
 else:
     _abort_missing([_oedir+"/MANIFEST.csv"])
+# Recordings marked "served": false in media_manifest.json come back out, player and file.
+from media_guard import strip_held_audio
+strip_held_audio(OUT, LIB+"/media_manifest.json")
 # NOTE: reviewed.json (the raw internal review ledger) is deliberately NOT copied
 # here. Surface governance (risk-aware-publishing-warnings) publishes only the
 # sanitized projection — governance.json, built further down from this same
