@@ -3,7 +3,7 @@
   "generated_from": {
     "cotw_registry.json": "61d76028c4f8aebdb4a44052e80a93c994b16cfab9f0c46e8c74dcf62912ad18",
     "site_extras.py": "2ffc966d904a2e67c13b6d6c9951808098b76d02f0e4ec02d3e2b74924dae8ad",
-    "site_manifest.json": "3ba21072430841885715ad66d847e2feba981eb4025ec89210d59f7669bd1389"
+    "site_manifest.json": "da7cdd5f95f11e46c508ba7d6dd187b347bb4b542b5ed02fb359414e5b077165"
   },
   "pages": [
     {
@@ -690,6 +690,17 @@
       "slug": "decision-aids.html",
       "source": "04_Acute_and_Safety/Decision_Aids/decision-aids.html",
       "title": "Algorithms & Decision Aids"
+    },
+    {
+      "kind": "tool",
+      "producer": "site_manifest",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "slug": "deescalation-rehearsal.html",
+      "source": "08_Cases_and_Simulation/deescalation-rehearsal.html",
+      "title": "De-escalation Rehearsal"
     },
     {
       "kind": "page",
