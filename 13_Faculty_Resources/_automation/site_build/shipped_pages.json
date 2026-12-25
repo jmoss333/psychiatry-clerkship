@@ -3,7 +3,7 @@
   "generated_from": {
     "cotw_registry.json": "beaee5ec8018038afb24688f39263e5d3cf0fa095948f3d2f85f2d69723bb3cf",
     "site_extras.py": "2ffc966d904a2e67c13b6d6c9951808098b76d02f0e4ec02d3e2b74924dae8ad",
-    "site_manifest.json": "3ba21072430841885715ad66d847e2feba981eb4025ec89210d59f7669bd1389"
+    "site_manifest.json": "42f8805182639eab3c0290c7268fd2ef34da172bcea63dfbb1cd858607014a36"
   },
   "pages": [
     {
@@ -1342,6 +1342,17 @@
       "slug": "rp-post-event-huddle.html",
       "source": "_prototypes/post-event-huddle/rp-post-event-huddle.html",
       "title": "Post-Event Learning Huddle (2 min)"
+    },
+    {
+      "kind": "page",
+      "producer": "site_manifest",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "slug": "safety_events.md",
+      "source": "04_Acute_and_Safety/Safety_Events/safety_event_reporting_inpatient_teaching.md",
+      "title": "Safety Events: What to Report and How"
     },
     {
       "kind": "tool",
