@@ -514,24 +514,6 @@
       "pages": [
         "06_Family_and_Relational/family_therapy_modalities_inpatient.md"
       ]
-    },
-    {
-      "id": "gordon-restraint-case",
-      "name": "Gordon",
-      "pronouns": "he",
-      "role": "patient",
-      "pages": [
-        "04_Acute_and_Safety/Agitation_and_Restraint/restraint_seclusion_practice_case.md"
-      ]
-    },
-    {
-      "id": "odette-restraint-case",
-      "name": "Odette",
-      "pronouns": "she",
-      "role": "nurse",
-      "pages": [
-        "04_Acute_and_Safety/Agitation_and_Restraint/restraint_seclusion_practice_case.md"
-      ]
     }
   ],
   "ignore": []
