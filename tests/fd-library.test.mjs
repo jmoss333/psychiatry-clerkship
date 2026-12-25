@@ -666,7 +666,7 @@ print(json.dumps(out))
 // +1 shipped per site (2026-11-23): the borderline personality disorder CotW week (search-only, so full is unchanged).
 // +1 shipped per site (2026-11-16): the panic CotW week (search-only, so full is unchanged).
 // +1 shipped per site (2026-11-30): the catatonia CotW week (search-only, so full is unchanged).
-const SITES = { ms3: { kit: 31, full: 92, shipped: 121 }, res: { kit: 35, full: 97, shipped: 130 } };
+const SITES = { ms3: { kit: 31, full: 92, shipped: 123 }, res: { kit: 35, full: 97, shipped: 132 } };
 
 for (const site of ['ms3', 'res']) {
   const payload = projected[site];
