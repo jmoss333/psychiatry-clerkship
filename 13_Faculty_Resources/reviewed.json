@@ -1,4 +1,44 @@
 {
+  "cotw_20270111_etohsurg_ms3.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New Case of the Week drafted 2026-12-25; not yet read by faculty.",
+    "at": "2026-12-25",
+    "by": "Pending faculty review"
+  },
+  "cotw_20270111_etohsurg_res.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New Case of the Week drafted 2026-12-25; not yet read by faculty.",
+    "at": "2026-12-25",
+    "by": "Pending faculty review"
+  },
+  "cotw_20270104_deescalation_ms3.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New Case of the Week drafted 2026-12-25; not yet read by faculty.",
+    "at": "2026-12-25",
+    "by": "Pending faculty review"
+  },
+  "cotw_20270104_deescalation_res.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New Case of the Week drafted 2026-12-25; not yet read by faculty.",
+    "at": "2026-12-25",
+    "by": "Pending faculty review"
+  },
   "cotw_20261005_mddaug_ms3.md": {
     "status": "reviewed",
     "risk": {
