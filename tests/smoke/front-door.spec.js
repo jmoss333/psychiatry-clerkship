@@ -10287,15 +10287,29 @@ test.describe('Essentials Phase 2', () => {
         expect(index.x + index.width).toBeLessThanOrEqual(list.x + 1);
         expect(list.x + list.width).toBeLessThanOrEqual(pane.x + 1);
       } else {
-        const track = page.locator('.fd-kit__index-track');
-        expect(await track.evaluate(el => getComputedStyle(el).overflowX)).toBe('auto');
+        const row = page.locator('.fd-library__filters');
+        expect(await row.evaluate(el => getComputedStyle(el).overflowX)).toBe('auto');
+        const [task, section] = [await page.locator('.fd-library__task:visible').first().boundingBox(), await page.locator('[data-fd-kit-section]').first().boundingBox()];
+        expect(section.y, 'tasks and sections share one row').toBeCloseTo(task.y, 0);
         if (width <= 390) {
+          // One search: the header's. The title filter waits off screen until it is focused.
+          const parked = await page.locator('.fd-library__filter').boundingBox();
+          expect(parked.x + parked.width).toBeLessThanOrEqual(0);
+          await page.keyboard.press('/');
+          await expect(filterField(page)).toBeFocused();
+          const shown = await page.locator('.fd-library__filter').boundingBox();
+          expect(shown.x).toBeGreaterThanOrEqual(0); expect(shown.x + shown.width).toBeLessThanOrEqual(width);
+          expect(Math.round(shown.height)).toBeGreaterThanOrEqual(44);
+          await filterField(page).blur();
+          await expect(page.locator('.fd-kit__reading .fd-kit__summary').first()).toBeHidden();
           const first = await page.locator('.fd-kit__reading').first().boundingBox();
           const dock = await page.locator('.fd-dock:visible').boundingBox();
           expect(first.y + first.height, 'the first reading is whole on the first phone screen, above the dock').toBeLessThanOrEqual(dock.y);
+          const third = await page.locator('.fd-kit__reading').nth(2).boundingBox();
+          expect(third.y + third.height, 'at least three rows fit above the dock').toBeLessThanOrEqual(dock.y);
         }
       }
-      const controls = '.fd-kit__reading, .fd-library__view, .fd-library__task, .fd-library__filter, .fd-kit__group > summary, [data-fd-kit-section], .fd-kit__peek:visible, .fd-kit__preview-open:visible';
+      const controls = '.fd-kit__reading, .fd-library__view, .fd-library__task:visible, ' + (width <= 640 ? '' : '.fd-library__filter, ') + '.fd-kit__group > summary, [data-fd-kit-section], .fd-kit__peek:visible, .fd-kit__preview-open:visible';
       for (const control of await page.locator(controls).all()) {
         if (!(await control.evaluate(el => el.matches('.fd-library__filter')))) { await control.focus(); await expect(control).toBeFocused(); }
         const box = await control.boundingBox();

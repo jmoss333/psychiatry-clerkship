@@ -1305,6 +1305,9 @@
 /* Body grid. Phone: one column; the index becomes a horizontally scrolling chip row. Desktop:
  * 200px index | list | (320px preview in Essentials). */
 .fd-library__body{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--fd-space-8) var(--fd-space-11);align-items:start}
+/* One filter row below 1000px: tasks, a hairline, then sections, scrolling sideways together. The
+ * task "All" chip is redundant here because a pressed task releases on a second tap. */
+.fd-library__filters{display:flex;gap:var(--fd-space-4);min-width:0;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;padding:var(--fd-space-1) 0 var(--fd-space-3)}
 /* Groups: "Name · count" heading on a control-line rule, every group open by default. */
 .fd-kit__group{margin:0 0 var(--fd-space-10)}
 .fd-kit__group > summary{display:flex;gap:var(--fd-space-3);align-items:center;min-height:var(--fd-target-touch);cursor:pointer;list-style:none;padding:0 0 var(--fd-space-4);font-size:var(--fd-font-sm);font-weight:700;color:var(--fd-text-mid);border-bottom:1px solid var(--fd-line-strong)}
@@ -3010,8 +3013,8 @@ html:has([data-pharmacy-lookup]){overflow:hidden}
  * review banner, the preview pane and the responsive layout (one-thread redesign, Phase 2). */
 /* Section index. Phone: a horizontally scrolling chip row (min-height 40, pill chips). Desktop
  * (below): a sidebar of rows, 9×12 padding, active row on teal-wash. One markup, two shapes. */
-.fd-kit__index{position:relative;min-width:0}
-.fd-kit__index-track{display:flex;gap:var(--fd-space-4);max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;padding:2px 0 var(--fd-space-3)}
+.fd-kit__index{position:relative;flex:none;min-width:0}
+.fd-kit__index-track{display:flex;gap:var(--fd-space-4)}
 .fd-kit__index-item{display:inline-flex;flex:0 0 auto;align-items:center;gap:var(--fd-space-3);min-height:var(--fd-target-touch);padding:0 var(--fd-space-7);border:1.5px solid var(--fd-line-strong);border-radius:var(--fd-radius-pill);background:var(--fd-surface);color:var(--fd-text-mid);font:inherit;font-size:var(--fd-font-sm);font-weight:600;white-space:nowrap;cursor:pointer;transition:color var(--fd-dur-fast) var(--fd-ease-standard),background-color var(--fd-dur-fast) var(--fd-ease-standard),border-color var(--fd-dur-fast) var(--fd-ease-standard)}
 .fd-kit__index-item:hover{border-color:var(--fd-line-hover);color:var(--fd-text)}
 .fd-kit__index-item.is-active{border-color:var(--fd-teal);background:var(--fd-teal-wash);color:var(--fd-teal-deep);font-weight:700}
@@ -3048,7 +3051,13 @@ html:has([data-pharmacy-lookup]){overflow:hidden}
 .fd-teachinglink__note{margin:var(--fd-space-3) 0 0;color:var(--fd-text-dim);font-size:var(--fd-font-xs);line-height:1.45}
 @media (min-width:1000px){
   /* Desktop body grid: 200px index | list | 320px preview (Essentials only, .has-preview). */
-  .fd-library__body{grid-template-columns:200px minmax(0,1fr);gap:var(--fd-space-11) 36px}
+  .fd-library__body{grid-template-columns:200px minmax(0,1fr);gap:0 calc(var(--fd-space-11) + var(--fd-space-2))}
+  .fd-library__filters{display:contents}
+  .fd-library__tasks{grid-area:1/1/auto/-1}
+  .fd-library__status{grid-area:2/1/auto/-1}
+  .fd-kit__index{grid-area:3/1}
+  .fd-kit__readings{grid-area:3/2}
+  .fd-kit__tool-preview{grid-area:3/3}
   .fd-library__body.has-preview{grid-template-columns:200px minmax(0,1fr) 320px}
   .fd-library__body.has-preview .fd-kit__tool-preview{display:block}
   .fd-library__body.has-preview .fd-kit__peek{display:inline-flex;align-items:center;align-self:center;min-height:var(--fd-target-touch);margin-left:var(--fd-space-4);padding:0 var(--fd-space-5);border:1px solid var(--fd-line-strong);border-radius:var(--fd-radius-pill);background:var(--fd-surface);color:var(--fd-text-mid);font:inherit;font-size:var(--fd-font-xs);font-weight:700;cursor:pointer;transition:color var(--fd-dur-fast) var(--fd-ease-standard),border-color var(--fd-dur-fast) var(--fd-ease-standard)}
@@ -3069,17 +3078,38 @@ html:has([data-pharmacy-lookup]){overflow:hidden}
 @media (max-width:999px){
   /* The segmented option is 38px on desktop (spec); on touch widths every control is 44px. */
   .fd-library__view{min-height:var(--fd-target-touch)}
+  .fd-library__tasks{flex:none;flex-wrap:nowrap;gap:var(--fd-space-4);margin:0;padding-right:var(--fd-space-4);border-right:1px solid var(--fd-line-strong)}
+  .fd-library__tasks>span,.fd-library__task[data-fd-library-task="all"]{display:none}
+  .fd-library__status{margin:0}
   .fd-kit .fd-library__footer{padding-bottom:calc(var(--fd-target-touch) + var(--fd-space-10))}
 }
 @media (max-width:640px){
-  /* Leave room for a pending-review notice and wrapped titles above the dock.
-   * Compact the spaces between sections, not the text or 44px touch controls. */
-  .fd-library__head,.fd-library__status{margin-bottom:var(--fd-space-2)}
-  .fd-library__controls{row-gap:var(--fd-space-2);margin-bottom:var(--fd-space-2)}
-  .fd-library__tasks{gap:var(--fd-space-2);margin-bottom:var(--fd-space-2)}
-  .fd-library__task{padding-inline:var(--fd-space-2)}
-  .fd-library__body{row-gap:var(--fd-space-4)}
-  .fd-kit__reading{padding-block:var(--fd-space-4)}
+  /* One search, one filter row, short rows (2026-12-25). The header's Search reads titles,
+   * summaries and related terms, so the title filter steps back until it is focused ("/" or Tab)
+   * or holds a query, parked off screen at full size like a skip link. The status line is clipped
+   * until there is a query. Both stay in the accessibility tree throughout. */
+  .fd-library__lede{display:none}
+  .fd-library__head{margin-bottom:var(--fd-space-3)}
+  .fd-library__controls{gap:var(--fd-space-4);margin-bottom:var(--fd-space-4)}
+  .fd-library__views{width:100%}
+  .fd-library__view{padding-inline:var(--fd-space-4)}
+  .fd-library__filter:not(:focus-within):not(:has(>.fd-library__filter-clear)){position:absolute;left:-200vw;width:90vw}
+  .fd-library:not(:has(.fd-library__filter-clear)) .fd-library__status{
+    position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;
+  }
+  .fd-library__body{row-gap:var(--fd-space-3)}
+  .fd-kit__group{margin-bottom:var(--fd-space-8)}
+  .fd-kit__reading,.fd-collink{padding-block:var(--fd-space-4)}
+  .fd-library__filters,.fd-kit__index-track{gap:var(--fd-space-3)}
+  .fd-library__tasks{gap:var(--fd-space-3);padding-right:var(--fd-space-3)}
+  .fd-library__task,.fd-kit__index-item{padding-inline:var(--fd-space-5)}
+  /* Details and Pin share the row's line; the meta already says "Tool" or "Reference". */
+  .fd-kit__item{grid-template-columns:minmax(0,1fr);grid-auto-columns:auto;grid-auto-flow:column}
+  .fd-library__pin{grid-column:auto;align-self:center;margin-bottom:0}
+  .fd-kit__titlerow .fd-chip.is-tool{display:none}
+  /* A row is its name, its marks and one line of facts. The summary opens the reading itself; a
+   * tool's hint returns when it is the reason the row matched. */
+  .fd-kit__summary:not(:has(mark)){display:none}
 }
 
 @media print{
