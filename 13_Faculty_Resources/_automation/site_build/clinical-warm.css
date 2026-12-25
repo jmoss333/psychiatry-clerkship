@@ -5,13 +5,13 @@
  * lives here once and is linked (before </head>, so it wins the cascade) into each page
  * that doesn't already ship its own dark theme. Change a dark token in ONE place.
  *
- * Light-mode tokens for the ORIGINAL palette still live inline per page (values are
- * consistent, but centralizing them is the next increment of #100 — do it once cross-tool
- * light values are confirmed identical, to avoid shifting any tool's colors).
+ * LIGHT tokens for the tools are here too since 2026-12-25 (the Clear look; the increment #100
+ * left open). Each tool still declares its own light :root inline, and those inline values are now
+ * only the no-stylesheet fallback: this file is linked after the tool's own <style>, so the
+ * "Tools" :root block below wins. That is deliberate. A tool's sign-off is bound to a hash of its
+ * source, so restyling 30 tools by editing them would have reopened 30 sign-offs for a colour.
  *
- * The front-door tokens (--fd-*) below are the exception and are centralized from the start:
- * they are new, no page carries an inline copy to conflict with, and the front door needs
- * both halves of the palette in one place so the theme toggle survives.
+ * The filename keeps its old name on purpose: it is a URL that every page, test and cache names.
  *
  * ORDER IS LOAD-BEARING: the light root block and the dark block have identical
  * specificity (0,1,0) and both match <html>, so source order alone decides the winner.
@@ -19,32 +19,49 @@
  */
 
 /* ── Front door: light palette ──────────────────────────────────────────────
- * Values are verbatim from the design handoff prototype
- * (docs/superpowers/specs/front-door-handoff/Front-Door-Hi-Fi-v2.dc.html), which is
- * normative for every visual value. Do not "correct" these — see the KNOWN CONTRAST
- * DEBT note under the dark block.
+ * THE CLEAR LOOK (owner decision, 2026-12-25): cool near-white ground, white cards, near-black
+ * green ink, one deep teal for "act / you are here", red for safety only, one typeface. It
+ * replaced the warm cream palette the design handoff prototype
+ * (docs/superpowers/specs/front-door-handoff/Front-Door-Hi-Fi-v2.dc.html) shipped with; that
+ * file is history now, not a source. Token NAMES did not change, including the two that read
+ * oddly under a cool palette (--fd-surface-warm is the header and sheet ground;
+ * --fd-terracotta is still used by a few single-file tools). Every painted pair is gated by
+ * tests/fd-contrast.test.mjs, in both themes, with no exceptions.
  */
+
+/* Typeface: Hanken Grotesk, self-hosted (the site's policy allows only its own files, and the
+ * service worker precaches it, so it works offline). Latin subset, variable weight 100-900, one
+ * roman and one true italic; the italic is fetched only by a page that sets italic text.
+ * SIL Open Font License 1.1: site_build/fonts/hanken-grotesk-OFL.txt, shipped beside the files. */
+@font-face{
+  font-family:'Hanken Grotesk';font-style:normal;font-weight:100 900;font-display:swap;
+  src:url('fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Hanken Grotesk';font-style:italic;font-weight:100 900;font-display:swap;
+  src:url('fonts/hanken-grotesk-latin-wght-italic.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
 :root{
-  --fd-bg:#f6f3ee;                /* page background */
+  --fd-bg:#f4f8f7;                /* page background */
   --fd-surface:#ffffff;           /* cards */
-  --fd-surface-warm:#fffdf9;      /* header, sheet */
-  --fd-line:#ebe5da;              /* hairline border */
-  --fd-line-strong:#ddd3c6;       /* control border */
-  --fd-line-hover:#c8baa7;        /* hover border */
-  --fd-text:#3b332c;              /* body text */
-  --fd-text-mid:#64574b;          /* secondary */
-  --fd-text-dim:#76695d;          /* tertiary / done — darkened 2026-09-10, see CONTRAST DECISIONS */
+  --fd-surface-warm:#fbfdfc;      /* header, sheet */
+  --fd-line:#d5e0dd;              /* hairline border */
+  --fd-line-strong:#bfcdc9;       /* control border */
+  --fd-line-hover:#9fb1ac;        /* hover border */
+  --fd-text:#14211e;              /* body text */
+  --fd-text-mid:#3f504b;          /* secondary */
+  --fd-text-dim:#566661;          /* tertiary / done — darkened 2026-09-10, see CONTRAST DECISIONS */
   --fd-terracotta:#a9634b;        /* primary action FILL — darkened 2026-09-10, see CONTRAST DECISIONS */
-  --fd-terracotta-dark:#96523b;   /* primary hover */
-  --fd-teal:#3a7d6e;              /* accent */
-  --fd-teal-deep:#2c6356;         /* accent text */
-  --fd-teal-wash:#edf4f2;         /* accent background */
+  --fd-terracotta-dark:#8f4d37;   /* primary hover */
+  --fd-teal:#1f6f5f;              /* accent */
+  --fd-teal-deep:#17574a;         /* accent text */
+  --fd-teal-wash:#dff0eb;         /* accent background */
   --fd-terracotta-wash:#f5e8e2;   /* primary-accent background — completes the -wash family
-                                   * (teal / danger / olive already had one). Added 2026-09-10
-                                   * for migration step 6; value is the light --terracotta-soft
-                                   * the five private-palette pages already shipped, so their
-                                   * light rendering is unchanged. */
-  --fd-success:#3a7d6e;           /* done state. Owner decision D6 (one-thread redesign,
+                                   * (teal / danger / olive already had one). Added 2026-09-10. */
+  --fd-success:#1f6f5f;           /* done state. Owner decision D6 (one-thread redesign,
                                    * 2026-10-04): done is TEAL -- the same value as --fd-teal, so
                                    * "done" and "act / you are here" are one colour and the
                                    * palette has three status roles (teal, olive, red), not four.
@@ -55,9 +72,9 @@
   --fd-danger-dark:#8f372a;       /* safety hover */
   --fd-danger-wash:#fbefec;       /* safety background */
   --fd-olive:#8b7040;             /* daily pick */
-  --fd-selected:#f3ebe5;          /* selected row */
-  --fd-chip:#f1ece6;              /* chip background */
-  --fd-callout:#fbf8f3;           /* key-points callout */
+  --fd-selected:#e6f1ee;          /* selected row */
+  --fd-chip:#e9f0ee;              /* chip background */
+  --fd-callout:#eef5f3;           /* key-points callout */
 
   /* Derived — not in the design's 22, but required because frontdoor.css may carry no raw
    * colour of its own and because each of these has to invert for dark mode. */
@@ -71,19 +88,19 @@
                                    * body ink — 2.56:1 on --fd-teal, in LIGHT mode. Declaring it
                                    * here makes the token whole for every page, whatever it calls
                                    * its surface. Found 2026-09-10 by the ?theme-audit probe. */
-  --fd-olive-wash:#f7f0e2;        /* "Document:" callout background — prototype value */
-  --fd-olive-deep:#725b35;        /* "Document:" callout text — prototype value; 5.67:1 on the
+  --fd-olive-wash:#f7f0e2;        /* "Document:" callout background */
+  --fd-olive-deep:#6b5531;        /* "Document:" callout text; 6.21:1 on the
                                    * wash above. A separate token because the callout is the one
                                    * place the design pairs an olive ground with olive text, and
                                    * --fd-olive is a good deal lighter than the text it used. */
-  --fd-ring-track:#dde8e4;        /* unfilled arc of the progress ring */
+  --fd-ring-track:#cfe2dc;        /* unfilled arc of the progress ring */
   --fd-focus:#2f6fd0;             /* :focus-visible ring */
-  --fd-backdrop:rgba(51,41,35,.38);
-  --fd-shadow-sm:0 1px 3px rgba(59,51,44,.06);
-  --fd-shadow-card:0 1px 2px rgba(59,51,44,.05),0 8px 24px rgba(59,51,44,.04);
-  --fd-shadow-lift:0 2px 6px rgba(59,51,44,.07),0 14px 32px rgba(59,51,44,.06);
-  --fd-shadow-over:0 6px 18px rgba(59,51,44,.10),0 24px 56px rgba(59,51,44,.12);
-  --fd-shadow-bar:0 -4px 16px rgba(59,51,44,.08);
+  --fd-backdrop:rgba(20,33,30,.38);
+  --fd-shadow-sm:0 1px 3px rgba(20,33,30,.06);
+  --fd-shadow-card:0 1px 2px rgba(20,33,30,.05),0 8px 24px rgba(20,33,30,.04);
+  --fd-shadow-lift:0 2px 6px rgba(20,33,30,.07),0 14px 32px rgba(20,33,30,.06);
+  --fd-shadow-over:0 6px 18px rgba(20,33,30,.10),0 24px 56px rgba(20,33,30,.12);
+  --fd-shadow-bar:0 -4px 16px rgba(20,33,30,.08);
 
   /* ── Injected crisis block (--cw-*) ────────────────────────────────────────
    * crisis_block.py renders one inline-styled <section class="crisis-block"> into the
@@ -104,11 +121,11 @@
    * literals stay as the no-stylesheet path; these values are what wins when the
    * stylesheet is present, which is every shipped page.
    */
-  --cw-surface:#faf6f1;   /* block ground */
-  --cw-text:#2c2622;      /* block ink — 13.87:1 on the ground */
-  --cw-border:#d8cfc4;    /* hairline */
+  --cw-surface:#fbfdfc;   /* block ground */
+  --cw-text:#14211e;      /* block ink — 16.24:1 on the ground */
+  --cw-border:#bfcdc9;    /* hairline */
   --cw-accent:#a34132;    /* 4px left rule — the safety red, = --fd-danger (2026-10-03; was brown
-                           * #8c5a3b). 5.81:1 on the ground, non-text. */
+                           * #8c5a3b). 6.12:1 on the ground, non-text. */
 
   /* ── Dimension layer (theme-invariant) ─────────────────────────────────────
    * Added 2026-09-10. The colour layer above has had a single source of truth
@@ -149,7 +166,10 @@
   --fd-font-section:19px; /* section heading on a learner page (.fd-sectionhead) */
   --fd-font-input-min:16px; /* mobile field floor; prevents iOS focus zoom */
 
-  --fd-font-input-min:16px; /* mobile field floor; prevents iOS focus zoom */
+  /* Family. Two roles, one face today: text and headings. Name the role, never the family, so a
+   * future change of either is one line here. Theme-invariant like the rest of this layer. */
+  --fd-font-face:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --fd-font-face-head:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 
   /* Glyph sizes. NOT the type scale: these are the em-box of a single character
    * centred inside a fixed-size circle or square — a check mark in a 20px dot, the
@@ -277,53 +297,109 @@
  *   carry no meaning alone; :focus-visible (--fd-focus) carries the a11y weight instead.
  *   These are deliberately absent from the PAIRS list, not allowlisted.
  */
-/* ── Tools: red means safety (2026-10-03) ─────────────────────────────────────
- * The single-file tools' brand accent, --primary, was an orange-red (#bc573a light, #d4896e
- * dark) a few degrees of hue from --danger (#a34132), so every tool's primary button, active tab
- * and highlight read as an alarm -- the same problem the Front Door fixed in #942. It is now the
- * Front Door's action teal (--fd-teal / --fd-teal-deep). Tools set their light tokens inline, but
- * this file is linked after each tool's own <style> (common.py), so this :root block overrides
- * them without touching a tool's source -- and so without reopening any faculty attestation.
- * The dark values are set in the dark block below. --danger and its family are untouched: red
- * stays for safety, crisis and errors. Contrast (WCAG AA): white on #3a7d6e 4.84; #2c6356 text
- * 5.9-6.9 on every light tool ground and its own wash; dark #211d1a ink on #5fa392 5.69.
+/* ── Tools: the shared light palette ──────────────────────────────────────────
+ * Every single-file tool reads the same dozen token names (--bg, --surface, --text, --primary ...)
+ * and declares its own light values inline. This block is linked after that inline <style>
+ * (common.py), so it decides, and one edit here moves all of them together. A tool's source is
+ * never touched, so no sign-off reopens. Values are the --fd-* ones above under the tools' names.
+ *
+ * Tools: red means safety (2026-10-03). --primary was an orange-red a few degrees of hue from
+ * --danger, so every tool's primary button read as an alarm. It is the Front Door's action teal.
+ * --danger, --warning and --info are NOT restated here: safety red, caution amber and note blue
+ * keep each tool's own values.
+ *
+ * Contrast (WCAG AA), worst ground of bg / bg-alt / surface / hover / primary-light: --text 14.1,
+ * --text-mid 7.2, --text-light 5.1, --primary as ink 5.1, --primary-dark 7.1; white on --primary
+ * 6.0. In dark: 10.1, 6.5, 4.7, 4.5, 6.5; dark ink on --primary 6.7.
  * MUST stay above the dark block: same specificity, source order decides.
  */
 :root{
-  --primary:#3a7d6e;--primary-dark:#2c6356;--primary-d:#2c6356;
-  --primary-light:#e8f2ef;--primary-l:#e8f2ef;--primary-ink:#2c6356;
+  --bg:#f4f8f7;--bg-alt:#ecf3f1;--bg2:#ecf3f1;
+  --surface:#ffffff;--surface2:#f7faf9;--surface-2:#f7faf9;--hover:#e6f1ee;
+  --border:#d5e0dd;--border2:#e3ebe9;
+  --text:#14211e;--text-mid:#3f504b;--mid:#3f504b;--text-light:#566661;--light:#566661;
+  --primary:#1f6f5f;--primary-dark:#17574a;--primary-d:#17574a;
+  --primary-light:#dff0eb;--primary-l:#dff0eb;--primary-ink:#17574a;
+  --accent:#1f6f5f;--accent-dark:#17574a;--accent-d:#17574a;
+  --accent-light:#dff0eb;--accent-l:#dff0eb;--accent-border:#a9cfc4;
+  --success:#1f6f5f;--success-light:#dff0eb;--success-l:#dff0eb;
+  --shadow:0 1px 3px rgba(20,33,30,.06);--shadow-sm:0 1px 3px rgba(20,33,30,.06);
+  --font-body:var(--fd-font-face);--font-head:var(--fd-font-face-head);
 }
 
-[data-theme="dark"]{--bg:#1a1816;--bg-alt:#211d1a;--bg2:#211d1a;--surface:#2a2520;--surface2:#332e28;--hover:#3d3630;--border:#3d3630;--border2:#2f2a25;--text:#e8e2da;--text-mid:#b3a596;--mid:#b3a596;--text-light:#a09488;--light:#a09488;--primary:#5fa392;--primary-dark:#7fc0ae;--primary-d:#7fc0ae;--primary-light:rgba(95,163,146,.16);--primary-l:rgba(95,163,146,.16);--primary-ink:#8fd0be;--accent:#5aad9a;--accent-dark:#6cbcaa;--accent-d:#6cbcaa;--accent-light:rgba(90,173,154,.16);--accent-l:rgba(90,173,154,.16);--accent-border:rgba(90,173,154,.38);--success:#5aad8e;--success-light:rgba(90,173,142,.16);--success-l:rgba(90,173,142,.16);--good:#5aad8e;--good-bg:rgba(90,173,142,.16);--warning:#c4a45c;--warning-light:rgba(196,164,92,.16);--warning-l:rgba(196,164,92,.16);--warn:#c4a45c;--warn-bg:rgba(196,164,92,.16);--danger:#da7c6e;--danger-light:rgba(212,104,88,.16);--danger-l:rgba(212,104,88,.16);--bad:#da7c6e;--bad-bg:rgba(212,104,88,.16);--info:#7a9ec4;--info-light:rgba(122,158,196,.16);--info-l:rgba(122,158,196,.16);--on-brand:#211d1a;--focus:#7aa2ff;--shadow:0 1px 3px rgba(0,0,0,.35);--shadow-sm:0 1px 3px rgba(0,0,0,.35);--shadow-md:0 2px 10px rgba(0,0,0,.4);--shadow-lg:0 8px 28px rgba(0,0,0,.45);
-  --fd-bg:#211d1a;
-  --fd-surface:#2a2521;
-  --fd-surface-warm:#2f2a25;
-  --fd-line:#3a332c;
-  --fd-line-strong:#4a4139;
-  --fd-line-hover:#5d5248;
-  --fd-text:#ece5db;
-  --fd-text-mid:#bcb0a2;
-  --fd-text-dim:#a2968a;
+/* Case Journeys keeps a palette of its own (--opf-*). Its ground, sheet, ink, hairline and teal
+ * follow the library; its hero and the four case colours are how a learner tells the cases apart,
+ * so they stay the tool's. html:root because that tool links this file ABOVE its own <style>.
+ * Dark half: the html:root[data-theme] rule at the foot of the file. */
+html:root{
+  --opf-paper:#f4f8f7;--opf-sheet:#ffffff;--opf-panel:rgba(255,255,255,.8);--opf-panel-solid:#ffffff;
+  --opf-ink:#14211e;--opf-muted:#566661;--opf-line:#bfcdc9;
+  --opf-teal:#1f6f5f;--opf-teal-pale:#dff0eb;
+  --opf-folio-back:#dbe6e3;--opf-language:#f7f0e2;
+  --opf-body-glow:rgba(31,111,95,.07);--opf-shadow:0 14px 32px rgba(20,33,30,.08);
+}
+
+/* Tool type. These are element rules, so a tool's own class rules still win and only the plain
+ * page text and headings move. The two alias faces catch the tools that write 'Source Serif 4' or
+ * 'Source Sans 3' straight into a class rule: neither font has ever been shipped (those pages fell
+ * back to Georgia and the system font), so the names resolve to the library's face instead. */
+body{font-family:var(--fd-font-face)}
+h1,h2,h3,h4{font-family:var(--fd-font-face-head)}
+/* Titles are bold in this face. A few tools set theirs at 400-500 for Georgia, which reads thin here. */
+body h1,body h2,body h3{font-weight:700}
+button,input,select,textarea{font-family:inherit}
+/* The build's own strips on every tool page (the review banner and the "Library" link) and the three
+ * tool rules that name Georgia in a class. One extra element in each selector outranks them. */
+body .surface-governance-direct,body .cw-hub,
+main .line,main .quote,main .panel h2{font-family:var(--fd-font-face)}
+@font-face{
+  font-family:'Source Serif 4';font-style:normal;font-weight:100 900;font-display:swap;
+  src:url('fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Source Sans 3';font-style:normal;font-weight:100 900;font-display:swap;
+  src:url('fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2');
+}
+
+/* COWS tool, tablet and up: its answer menu sizes to the longest option and squeezed the item's
+ * description to one word a line. The description takes its own row, as the tool already does on a
+ * phone, and the menu gets the width beside the bar and the score. */
+@media(min-width:481px){
+  main .scaleWrap .item{grid-template-columns:minmax(0,1fr) 90px 46px}
+  main .scaleWrap .itemName{grid-column:1/-1}
+  main .scaleWrap .item select{min-width:0;width:100%}
+}
+
+[data-theme="dark"]{--bg:#101917;--bg-alt:#172321;--bg2:#172321;--surface:#1b2826;--surface2:#20302c;--surface-2:#20302c;--hover:#263a35;--border:#34463f;--border2:#263531;--text:#e4edea;--text-mid:#b3c2bd;--mid:#b3c2bd;--text-light:#94a6a0;--light:#94a6a0;--primary:#4fae98;--primary-dark:#7fcdb9;--primary-d:#7fcdb9;--primary-light:rgba(79,174,152,.16);--primary-l:rgba(79,174,152,.16);--primary-ink:#8fd6c4;--accent:#4fae98;--accent-dark:#7fcdb9;--accent-d:#7fcdb9;--accent-light:rgba(79,174,152,.16);--accent-l:rgba(79,174,152,.16);--accent-border:rgba(79,174,152,.38);--success:#5bb8a3;--success-light:rgba(79,174,152,.16);--success-l:rgba(79,174,152,.16);--good:#5bb8a3;--good-bg:rgba(79,174,152,.16);--warning:#c4a45c;--warning-light:rgba(196,164,92,.16);--warning-l:rgba(196,164,92,.16);--warn:#c4a45c;--warn-bg:rgba(196,164,92,.16);--danger:#da7c6e;--danger-light:rgba(212,104,88,.16);--danger-l:rgba(212,104,88,.16);--bad:#da7c6e;--bad-bg:rgba(212,104,88,.16);--info:#8aabce;--info-light:rgba(122,158,196,.16);--info-l:rgba(122,158,196,.16);--on-brand:#101917;--focus:#7aa2ff;--shadow:0 1px 3px rgba(0,0,0,.35);--shadow-sm:0 1px 3px rgba(0,0,0,.35);--shadow-md:0 2px 10px rgba(0,0,0,.4);--shadow-lg:0 8px 28px rgba(0,0,0,.45);
+  --fd-bg:#101917;
+  --fd-surface:#172321;
+  --fd-surface-warm:#1b2826;
+  --fd-line:#2a3936;
+  --fd-line-strong:#3a4d48;
+  --fd-line-hover:#4f655f;
+  --fd-text:#e4edea;
+  --fd-text-mid:#b3c2bd;
+  --fd-text-dim:#94a6a0;
   --fd-terracotta:#d08a6f;
   --fd-terracotta-dark:#e0a184;
-  --fd-teal:#5fa392;
-  --fd-teal-deep:#7fc0ae;
-  --fd-teal-wash:#1d332e;
-  --fd-terracotta-wash:#3a2b24;
-  --fd-success:#5fa392;           /* = dark --fd-teal (D6, 2026-10-04); was #5aa48f */
+  --fd-teal:#4fae98;
+  --fd-teal-deep:#7fcdb9;
+  --fd-teal-wash:#17352e;
+  --fd-terracotta-wash:#33261f;
+  --fd-success:#4fae98;           /* = dark --fd-teal (D6, 2026-10-04); was #5aa48f */
   --fd-danger:#d97a68;
   --fd-danger-dark:#e8917f;
   --fd-danger-wash:#3a231f;
   --fd-olive:#c0a06a;
-  --fd-selected:#3a2b24;
-  --fd-chip:#332c26;
-  --fd-callout:#2b2620;
-  --fd-on-accent:#211d1a;
-  --fd-olive-wash:#332a1c;
+  --fd-selected:#1c332d;
+  --fd-chip:#20302c;
+  --fd-callout:#192725;
+  --fd-on-accent:#101917;
+  --fd-olive-wash:#2d281a;
   --fd-olive-deep:#d8bb87;
-  --fd-ring-track:#2f4a43;
+  --fd-ring-track:#29463f;
   --fd-focus:#7aa2ff;
-  --fd-backdrop:rgba(8,6,5,.62);
+  --fd-backdrop:rgba(4,8,7,.62);
   --fd-shadow-sm:0 1px 3px rgba(0,0,0,.35);
   --fd-shadow-card:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.3);
   --fd-shadow-lift:0 2px 6px rgba(0,0,0,.42),0 14px 32px rgba(0,0,0,.38);
@@ -335,25 +411,34 @@
    * light values, so the panel stayed a light island here. contrast.spec.js measured 42 elements
    * below AA on ?page=suicide.md, worst 1.23:1 — dark ink on a 247,250,249 wash. Light halves
    * are declared in spa_index.html's :root, verbatim as they shipped. 2026-09-10. */
-  --panel-wash-a:rgba(29,51,46,.92);    /* teal end, from --fd-teal-wash dark */
-  --panel-wash-b:rgba(47,42,37,.96);    /* warm end */
-  --panel-line:#3a4b47;
-  --panel-step-bg:rgba(47,42,37,.86);   /* --text 11.48:1 over --bg */
-  --panel-tree-bg:rgba(42,37,32,.72);   /* --text 12.39:1 over --bg */
-  --panel-sheer:rgba(42,37,32,.55);
-  --panel-solid:rgba(42,37,32,.86);
-  --panel-warm:#2b2620;
-  --chip-line-safety:#3a4b47;   /* teal-tinted hairline */
-  --chip-line-case:#4a4139;     /* warm hairline */
+  --panel-wash-a:rgba(23,53,46,.92);    /* teal end, from --fd-teal-wash dark */
+  --panel-wash-b:rgba(27,40,38,.96);    /* neutral end */
+  --panel-line:#34504a;
+  --panel-step-bg:rgba(27,40,38,.86);   /* --text 11.48:1 over --bg */
+  --panel-tree-bg:rgba(23,35,33,.72);   /* --text 12.39:1 over --bg */
+  --panel-sheer:rgba(23,35,33,.55);
+  --panel-solid:rgba(23,35,33,.86);
+  --panel-warm:#192725;
+  --chip-line-safety:#34504a;   /* teal-tinted hairline */
+  --chip-line-case:#3a4d48;     /* neutral hairline */
   --chip-line-drill:#4d4130;    /* gold-tinted hairline */
-  --panel-line-soft:#33403c;    /* practice section / mode note */
-  --panel-line-open:#2f3a37;    /* open practice summary underline */
-  --panel-line-warm:#463d33;    /* practice hint pill */
+  --panel-line-soft:#2c4039;    /* practice section / mode note */
+  --panel-line-open:#2a3936;    /* open practice summary underline */
+  --panel-line-warm:#3a4d48;    /* practice hint pill */
 
   /* Injected crisis block — see the light block for why this namespace exists. */
-  --cw-surface:#2b2620;   /* 11.99:1 under --cw-text */
-  --cw-text:#ece5db;
-  --cw-border:#3a332c;    /* hairline, same exemption as --fd-line */
-  --cw-accent:#d97a68;    /* = dark --fd-danger (2026-10-03); 4.95:1 on the ground, non-text */
+  --cw-surface:#192725;   /* 12.96:1 under --cw-text */
+  --cw-text:#e4edea;
+  --cw-border:#2a3936;    /* hairline, same exemption as --fd-line */
+  --cw-accent:#d97a68;    /* = dark --fd-danger (2026-10-03); 5.11:1 on the ground, non-text */
 }
 
+/* Case Journeys, dark. That tool declares its dark palette on :root[data-theme="dark"], so its shared
+ * half needs one step more than that. */
+html:root[data-theme="dark"]{
+  --opf-paper:#101917;--opf-sheet:#172321;--opf-panel:rgba(27,40,38,.8);--opf-panel-solid:#1b2826;
+  --opf-ink:#e4edea;--opf-muted:#b3c2bd;--opf-line:#3a4d48;
+  --opf-teal:#4fae98;--opf-teal-pale:#17352e;
+  --opf-folio-back:#20302c;--opf-language:#2d281a;
+  --opf-body-glow:rgba(79,174,152,.08);--opf-shadow:0 14px 32px rgba(0,0,0,.38);
+}

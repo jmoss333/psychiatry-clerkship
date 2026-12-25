@@ -37,6 +37,41 @@ the gate can see.** Colour proved the mechanism works here. This applies it to t
 
 ---
 
+### 1.1 The look: Clear (owner decision, 2026-12-25)
+
+One look for the shell, the readings and every single-file tool, on both sites: a cool near-white
+ground (`#f4f8f7`), white cards, near-black green ink, one deep teal for "act / you are here", red
+for safety only, and one typeface. It replaced the warm cream palette and the serif headings. The
+file and this document keep the "Clinical Warm" name because pages, tests and caches point at it;
+the name is history, the look is not warm.
+
+Changing the look again is a change to one file:
+
+| To change | Edit in `clinical-warm.css` | Reaches |
+|---|---|---|
+| A color | the `--fd-*` value, light and dark | the shell, the readings and the crisis block |
+| The same color in the tools | the "Tools" `:root` block, and its name in the dark block | every tool on both sites |
+| The typeface | `--fd-font-face` (text), `--fd-font-face-head` (headings), the `@font-face` rules | everything |
+
+Three rules keep it one look:
+
+- **A tool's source is never edited for style.** A tool's sign-off is bound to a hash of its source, so
+  a color changed there reopens the sign-off. `common.py` links the stylesheet after each tool's own
+  `<style>`, in every tool since 2026-12-25, including the ones that ship a dark block of their own.
+- **A name set in the Tools block must also be set in the dark block.** Otherwise the light value wins in
+  dark mode. `tests/tool-palette.test.mjs` fails on a missing one.
+- **Name the token, never the font.** `tests/fd-display-font.test.mjs` fails on a font named in
+  `frontdoor.css`, apart from the ψ wordmark and the printed care packet.
+
+**Typeface:** Hanken Grotesk, latin subset, variable weight 100-900 with a true italic, self-hosted
+under the SIL Open Font License (`site_build/fonts/`). Headings are 650-700. A heading at 400-500, which
+suited the old serif, reads as body text in this face.
+
+**Case Journeys** (`one-patient-six-weeks.html`) keeps its hero and its four case colors, which tell the
+cases apart. Its ground, sheet, ink, hairline and teal come from the two `html:root` rules.
+
+---
+
 ## 2. Token layers
 
 ### 2.1 Colour — roles, not names
@@ -283,7 +318,7 @@ C4 reads the **built** pages (`_build/ms3/**`, `_build/res/**`), not the sources
 is the finding.
 
 `common.py::polish_html` injects `<link href="/clinical-warm.css">` into any tool page that does
-not already ship a dark block. So a tool's **source** declares a private light palette, uses it
+not already ship a dark block *(into every tool page since 2026-12-25; see §1.1)*. So a tool's **source** declares a private light palette, uses it
 consistently, and passes every source-level check — while the page that actually **ships** has
 `--bg` and `--surface` flipped to dark by the injected stylesheet and its own `--ink`, `--muted`,
 `--line` still at their near-black light values.
