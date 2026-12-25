@@ -1,6 +1,6 @@
 {
   "_note": "Resolved citation metadata, written by bin/refresh_citation_attribution_cache.py and read by bin/check_citation_attribution.py, which never touches the network. Keyed by lowercased DOI and by PMID. status 'not-found' is a verdict (the service answered and there is no such paper) and FAILS the gate; an identifier absent from this file also fails, because a gate that skips what it cannot resolve rebuilds the hole PR #672 walked through. Refresh is a deliberate human act, never a CI step.",
-  "refreshedAt": "2026-12-25",
+  "refreshedAt": "2026-12-07",
   "dois": {
     "10.1001/archinte.166.10.1092": {
       "title": "A Brief Measure for Assessing Generalized Anxiety Disorder",
@@ -141,44 +141,6 @@
       "status": "resolved",
       "resolvedAt": "2026-09-27",
       "pmid": "28697253"
-    },
-    "10.1001/jama.2018.10574": {
-      "title": "Will This Hospitalized Patient Develop Severe Alcohol Withdrawal Syndrome?",
-      "container": "JAMA",
-      "containerAlt": [
-        "JAMA"
-      ],
-      "year": 2018,
-      "authors": [
-        "Wood",
-        "Albarqouni",
-        "Tkachuk",
-        "Green",
-        "Ahamad",
-        "Nolan",
-        "McLean",
-        "Klimas"
-      ],
-      "source": "crossref+pubmed",
-      "status": "resolved",
-      "resolvedAt": "2026-12-25",
-      "pmid": "30167704"
-    },
-    "10.1001/jama.2018.11406": {
-      "title": "Diagnosis and Pharmacotherapy of Alcohol Use Disorder",
-      "container": "JAMA",
-      "containerAlt": [
-        "JAMA"
-      ],
-      "year": 2018,
-      "authors": [
-        "Kranzler",
-        "Soyka"
-      ],
-      "source": "crossref+pubmed",
-      "status": "resolved",
-      "resolvedAt": "2026-12-25",
-      "pmid": "30167705"
     },
     "10.1001/jama.2022.22744": {
       "title": "Anxiety Disorders",
@@ -502,55 +464,6 @@
       "status": "resolved",
       "resolvedAt": "2026-09-27",
       "pmid": "25806661"
-    },
-    "10.1001/jamapsychiatry.2015.0584": {
-      "title": "Epidemiology of DSM-5 Alcohol Use Disorder",
-      "container": "JAMA Psychiatry",
-      "containerAlt": [
-        "JAMA Psychiatry",
-        "JAMA psychiatry"
-      ],
-      "year": 2015,
-      "authors": [
-        "Grant",
-        "Goldstein",
-        "Saha",
-        "Chou",
-        "Jung",
-        "Zhang",
-        "Pickering",
-        "Ruan",
-        "Smith",
-        "Huang",
-        "Hasin"
-      ],
-      "source": "crossref+pubmed",
-      "status": "resolved",
-      "resolvedAt": "2026-12-25",
-      "pmid": "26039070"
-    },
-    "10.1001/jamapsychiatry.2016.0501": {
-      "title": "Interventions to Reduce Compulsory Psychiatric Admissions",
-      "container": "JAMA Psychiatry",
-      "containerAlt": [
-        "JAMA Psychiatry",
-        "JAMA psychiatry"
-      ],
-      "year": 2016,
-      "authors": [
-        "de Jong",
-        "Kamperman",
-        "Oorschot",
-        "Priebe",
-        "Bramer",
-        "van de Sande",
-        "Van Gool",
-        "Mulder"
-      ],
-      "source": "crossref+pubmed",
-      "status": "resolved",
-      "resolvedAt": "2026-12-25",
-      "pmid": "27249180"
     },
     "10.1001/jamapsychiatry.2016.4287": {
       "title": "Efficacy of Psychotherapies for Borderline Personality Disorder",
@@ -1969,27 +1882,6 @@
       "resolvedAt": "2026-09-27",
       "pmid": "41620355"
     },
-    "10.1016/j.drugalcdep.2017.09.028": {
-      "title": "Prevalence and pathways of recovery from drug and alcohol problems in the United States population: Implications for practice, research, and policy",
-      "container": "Drug and Alcohol Dependence",
-      "containerAlt": [
-        "Drug Alcohol Depend",
-        "Drug and Alcohol Dependence",
-        "Drug and alcohol dependence"
-      ],
-      "year": 2017,
-      "authors": [
-        "Kelly",
-        "Bergman",
-        "Hoeppner",
-        "Vilsaint",
-        "White"
-      ],
-      "source": "crossref+pubmed",
-      "status": "resolved",
-      "resolvedAt": "2026-12-25",
-      "pmid": "29055821"
-    },
     "10.1016/j.ecl.2019.08.004": {
       "title": "Pseudopheochromocytoma",
       "container": "Endocrinology and Metabolism Clinics of North America",
@@ -2170,29 +2062,6 @@
       "status": "resolved",
       "resolvedAt": "2026-09-27",
       "pmid": "39837259"
-    },
-    "10.1016/j.ijnurstu.2015.05.001": {
-      "title": "Reducing conflict and containment rates on acute psychiatric wards: The Safewards cluster randomised controlled trial",
-      "container": "International Journal of Nursing Studies",
-      "containerAlt": [
-        "Int J Nurs Stud",
-        "International Journal of Nursing Studies",
-        "International journal of nursing studies"
-      ],
-      "year": 2015,
-      "authors": [
-        "Bowers",
-        "James",
-        "Quirk",
-        "Simpson",
-        "SUGAR",
-        "Stewart",
-        "Hodsoll"
-      ],
-      "source": "crossref+pubmed",
-      "status": "resolved",
-      "resolvedAt": "2026-12-25",
-      "pmid": "26166187"
     },
     "10.1016/j.jaclp.2022.07.003": {
       "title": "Electroconvulsive Therapy-Resistant Catatonia: Case Report and Literature Review",
@@ -3828,30 +3697,6 @@
       "resolvedAt": "2026-09-27",
       "pmid": "39008306"
     },
-    "10.1093/alcalc/agv043": {
-      "title": "Prospective Validation Study of the Prediction of Alcohol Withdrawal Severity Scale (PAWSS) in Medically Ill Inpatients: A New Scale for the Prediction of Complicated Alcohol Withdrawal Syndrome",
-      "container": "Alcohol and Alcoholism",
-      "containerAlt": [
-        "Alcohol Alcohol",
-        "Alcohol and Alcoholism",
-        "Alcohol and alcoholism (Oxford, Oxfordshire)"
-      ],
-      "year": 2015,
-      "authors": [
-        "Maldonado",
-        "Sher",
-        "Das",
-        "Hills-Evans",
-        "Frenklach",
-        "Lolak",
-        "Talley",
-        "Neri"
-      ],
-      "source": "crossref+pubmed",
-      "status": "resolved",
-      "resolvedAt": "2026-12-25",
-      "pmid": "25999438"
-    },
     "10.1093/ijnp/pyaa068": {
       "title": "Esketamine Nasal Spray for Rapid Reduction of Depressive Symptoms in Patients With Major Depressive Disorder Who Have Active Suicide Ideation With Intent: Results of a Phase 3, Double-Blind, Randomized Study (ASPIRE II)",
       "container": "International Journal of Neuropsychopharmacology",
@@ -4109,29 +3954,6 @@
       "status": "resolved",
       "resolvedAt": "2026-09-27",
       "pmid": "30873690"
-    },
-    "10.1111/acem.14327": {
-      "title": "Racial and ethnic disparities in emergency department restraint use: A multicenter retrospective analysis",
-      "container": "Academic Emergency Medicine",
-      "containerAlt": [
-        "Acad Emerg Med",
-        "Academic Emergency Medicine",
-        "Academic emergency medicine : official journal of the Society for Academic Emergency Medicine"
-      ],
-      "year": 2021,
-      "authors": [
-        "Carreras Tartak",
-        "Brisbon",
-        "Wilkie",
-        "Sequist",
-        "Aisiku",
-        "Raja",
-        "Macias‐Konstantopoulos"
-      ],
-      "source": "crossref+pubmed",
-      "status": "resolved",
-      "resolvedAt": "2026-12-25",
-      "pmid": "34533261"
     },
     "10.1111/acem.14825": {
       "title": "Phenobarbital treatment of alcohol withdrawal in the emergency department: A systematic review and meta‐analysis",
@@ -4850,25 +4672,6 @@
       "status": "resolved",
       "resolvedAt": "2026-10-05",
       "pmid": "17074942"
-    },
-    "10.1176/appi.ajp.161.3.459": {
-      "title": "Gender Differences in Violent Behaviors: Relationship to Clinical Symptoms and Psychosocial Factors",
-      "container": "AJP",
-      "containerAlt": [
-        "AJP",
-        "Am J Psychiatry",
-        "American Journal of Psychiatry",
-        "The American journal of psychiatry"
-      ],
-      "year": 2004,
-      "authors": [
-        "Krakowski",
-        "Czobor"
-      ],
-      "source": "crossref+pubmed",
-      "status": "resolved",
-      "resolvedAt": "2026-12-25",
-      "pmid": "14992971"
     },
     "10.1176/appi.ajp.2009.09010039": {
       "title": "A Randomized Trial of Dialectical Behavior Therapy Versus General Psychiatric Management for Borderline Personality Disorder",
@@ -5855,46 +5658,6 @@
       "resolvedAt": "2026-09-27",
       "pmid": "25583292"
     },
-    "10.3109/15622975.2015.1132007": {
-      "title": "Assessment and management of agitation in psychiatry: Expert consensus",
-      "container": "The World Journal of Biological Psychiatry",
-      "containerAlt": [
-        "The World Journal of Biological Psychiatry",
-        "The world journal of biological psychiatry : the official journal of the World Federation of Societies of Biological Psychiatry",
-        "World J Biol Psychiatry"
-      ],
-      "year": 2016,
-      "authors": [
-        "Garriga",
-        "Pacchiarotti",
-        "Kasper",
-        "Zeller",
-        "Allen",
-        "Vázquez",
-        "Baldaçara",
-        "San",
-        "McAllister-Williams",
-        "Fountoulakis",
-        "Courtet",
-        "Naber",
-        "Chan",
-        "Fagiolini",
-        "Möller",
-        "Grunze",
-        "Llorca",
-        "Jaffe",
-        "Yatham",
-        "Hidalgo-Mazzei",
-        "Passamar",
-        "Messer",
-        "Bernardo",
-        "Vieta"
-      ],
-      "source": "crossref+pubmed",
-      "status": "resolved",
-      "resolvedAt": "2026-12-25",
-      "pmid": "26912127"
-    },
     "10.3310/ncfr5074": {
       "title": "Treatment effect modifiers of cognitive behaviour therapy in people with psychosis: an individual participant data meta-analysis of RCTs",
       "container": "Health Technol Assess",
@@ -5940,24 +5703,6 @@
       "status": "resolved",
       "resolvedAt": "2026-11-16",
       "pmid": "33424664"
-    },
-    "10.35946/arcr.v40.2.01": {
-      "title": "Gender Differences in the Epidemiology of Alcohol Use and Related Harms in the United States",
-      "container": "ARCR",
-      "containerAlt": [
-        "ARCR",
-        "Alcohol Res",
-        "Alcohol Research: Current Reviews",
-        "Alcohol research : current reviews"
-      ],
-      "year": 2020,
-      "authors": [
-        "White"
-      ],
-      "source": "crossref+pubmed",
-      "status": "resolved",
-      "resolvedAt": "2026-12-25",
-      "pmid": "33133878"
     },
     "10.4088/jcp.19m13191": {
       "title": "Esketamine Nasal Spray for Rapid Reduction of Major Depressive Disorder Symptoms in Patients Who Have Active Suicidal Ideation With Intent",
