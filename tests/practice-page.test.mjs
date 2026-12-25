@@ -67,6 +67,20 @@ test('it says what it is: AI, fictional, ungraded, no real patients', () => {
   for (const line of ['Never type anything about a real patient', 'AI-generated practice', 'Fictional cases only', "It isn't graded"]) assert.ok(html.includes(line), line);
 });
 
+test('before sign-in it says what is recorded, distress included', () => {
+  const notice = html.slice(html.indexOf('<section id="records"'), html.indexOf('<div class="fields">'));
+  const open = notice.slice(0, notice.indexOf('<details>'));
+  for (const line of ['Your words go to Anthropic', 'under your code name', "this isn't anonymous", 'you seemed to be in distress', 'no one gets an alert']) assert.ok(open.includes(line), line);
+  assert.match(notice, /It misses many, so don't rely on it/);
+});
+
+test('the page cannot ship while the notice has a blank', () => {
+  const blanks = html.match(/<mark>\[/g) ?? [];
+  const placed = ['site_manifest.json', 'shipped_pages.json']
+    .filter((file) => read(`13_Faculty_Resources/_automation/site_build/${file}`).includes('practice/practice.html'));
+  assert.ok(blanks.length === 0 || placed.length === 0, `${blanks.length} blank(s) left, but the page is listed in ${placed.join(', ')}`);
+});
+
 test('no dose literals', () => {
   assert.doesNotMatch(html, /\b\d+(?:\.\d+)?\s?(?:mg|mcg|µg)\b/i);
 });
