@@ -675,10 +675,11 @@ for posture in ("lying", "sitting", "standing"):
     scene = f"duarte-{posture}.webp"
     _copy_required(os.path.join(LIB, "03_Core_Topics", "Geriatric", "illustrations", scene),
                    os.path.join(OUT, "illustrations", scene), _missing_req)
-# The Front Door's self-hosted display face and its licence (frontdoor.css @font-face). The
-# resident build derives from this tree, so this one copy serves both sites.
+# The library's self-hosted typeface, roman and italic, and its licence (clinical-warm.css
+# @font-face). The resident build derives from this tree, so this one copy serves both sites.
 os.makedirs(OUT+"/fonts", exist_ok=True)
-for _font in ("source-serif-4-latin-opsz-wght600-700.woff2", "source-serif-4-OFL.txt"):
+for _font in ("hanken-grotesk-latin-wght-normal.woff2", "hanken-grotesk-latin-wght-italic.woff2",
+              "hanken-grotesk-OFL.txt"):
     _copy_required(os.path.join(HERE,"fonts",_font), OUT+"/fonts/"+_font, _missing_req)
 _copy_required(os.path.join(LIB, "03_Core_Topics", "Eating_Disorders", "illustrations", "referral-call.webp"),
                os.path.join(OUT, "illustrations", "referral-call.webp"), _missing_req)
@@ -955,13 +956,13 @@ import icon_sprite as _icon_sprite
 print("icon sprite injected: shell index, %d glyph(s)"%_icon_sprite.inject_sprite_file(OUT+"/index.html"))
 
 
-open(OUT+"/favicon.svg","w",encoding="utf-8").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#9f3f2a"/><text x="32" y="45" font-family="Georgia,serif" font-size="40" fill="#fff" text-anchor="middle">\u03c8</text></svg>')
+open(OUT+"/favicon.svg","w",encoding="utf-8").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1f6f5f"/><text x="32" y="45" font-family="Georgia,serif" font-size="40" fill="#fff" text-anchor="middle">\u03c8</text></svg>')
 open(OUT+"/robots.txt","w",encoding="utf-8").write("User-agent: *\nDisallow: /\n")
 # Link-preview card, home-screen icon and web manifest (share_assets.py). After the favicon so
 # the whole "what does this site look like from outside" surface is written in one place.
 import share_assets as _share_assets
 print("share assets: %d file(s) + share block in the shell index (ms3)"%_share_assets.install(OUT,"ms3"))
-open(OUT+"/404.html","w",encoding="utf-8").write('<!doctype html><meta charset="utf-8"><title>Not found</title><meta name="robots" content="noindex,nofollow"><style>body{font-family:system-ui,sans-serif;background:#f6f3ee;color:#2f2924;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:#174d43}</style><div><h1 style="color:#9f3f2a">Page not found</h1><p><a href="/">Return to the clerkship hub</a></p></div>')
+open(OUT+"/404.html","w",encoding="utf-8").write('<!doctype html><meta charset="utf-8"><title>Not found</title><meta name="robots" content="noindex,nofollow"><style>body{font-family:system-ui,sans-serif;background:#f4f8f7;color:#14211e;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:#17574a}</style><div><h1>Page not found</h1><p><a href="/">Return to the clerkship hub</a></p></div>')
 open(OUT+"/_headers","w",encoding="utf-8").write("/*\n  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: geolocation=(), camera=(), microphone=(self)\n  Content-Security-Policy: default-src 'self'; img-src 'self' data:; media-src 'self' blob: https://sp-interview-proxy.netlify.app https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://sp-interview-proxy.netlify.app https://clerkship-metrics.netlify.app https://clerkship-faculty-attest.netlify.app; frame-src 'self'; frame-ancestors 'self' https://clerkship-faculty-attest.netlify.app\n/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n/content/*\n  Cache-Control: public, max-age=0, must-revalidate\n/audio/*\n  Cache-Control: public, max-age=604800\n/audio_oe/*\n  Cache-Control: public, max-age=604800\n/media/*\n  Cache-Control: public, max-age=604800\n/tools/quizzes.json\n  Cache-Control: public, max-age=86400\n/search-index.json\n  Cache-Control: public, max-age=86400\n/evidence_registry.json\n  Cache-Control: public, max-age=0, must-revalidate\n/tool_registry.json\n  Cache-Control: public, max-age=0, must-revalidate\n/tool-governance.json\n  Cache-Control: public, max-age=0, must-revalidate\n/communication_cases.json\n  Cache-Control: public, max-age=0, must-revalidate\n/reasoning_cases.json\n  Cache-Control: public, max-age=0, must-revalidate\n/family_systems_scenarios.json\n  Cache-Control: public, max-age=0, must-revalidate\n/governance.json\n  Cache-Control: public, max-age=0, must-revalidate\n/favicon.svg\n  Cache-Control: public, max-age=604800\n/sw.js\n  Cache-Control: public, max-age=0, must-revalidate\n")
 
 # Deploy-preview only (#430): Netlify injects /.netlify/scripts/cdp into preview HTML, whose
