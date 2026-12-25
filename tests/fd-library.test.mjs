@@ -547,8 +547,8 @@ test('the canonical curriculum places 93 pages across five columns and Everythin
   const html = F.fdLibrary(REAL_IDX);
   const refs = everythingRefs(html);
   assert.equal(refs.length, expected);
-  assert.equal(new Set(refs).size, 92);
-  assert.equal(status(html), 'Showing all 92 pages.');
+  assert.equal(new Set(refs).size, 93);
+  assert.equal(status(html), 'Showing all 93 pages.');
   // The canonical file keys essentials by audience ({ms3, resident}); only a projected payload
   // resolves them, so the canonical render has no Essentials and withholds the segmented control.
   assert.doesNotMatch(html, /data-fd-library-view=/);
