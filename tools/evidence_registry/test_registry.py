@@ -453,6 +453,8 @@ ALL_SOURCE_IDS.add("brown-2002-prednisone-mood")
 ALL_SOURCE_IDS |= {"papola-2023-cbt-formats-panic", "caldirola-2023-panic-older-adults", "szuhany-2022-anxiety-review"}
 # Clozapine-for-catatonia and ECT-resistant catatonia reviews in the 2026-11-30 resident case.
 ALL_SOURCE_IDS |= {"saini-2024-clozapine-catatonia", "hasoglu-2022-ect-resistant-catatonia"}
+# Safety-events page (safety_events.md, 2026-12-25).
+ALL_SOURCE_IDS |= {"marcus-2018-vha-psychiatric-inpatient-safety"}
 # Restraint and seclusion practice case (restraint_case.md, 2026-12-25).
 ALL_SOURCE_IDS |= {"chieze-2019-seclusion-restraint-effects", "valimaki-2025-post-incident-debriefing-cochrane"}
 # Published corrections are described in each identity note; these sources remain

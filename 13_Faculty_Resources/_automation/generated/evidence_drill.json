@@ -732,19 +732,19 @@
    "stem": "This claim on restraint_case.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Chieze et al. · 2019 · Front Psychiatry",
-     "c": true,
-     "sourceId": "chieze-2019-seclusion-restraint-effects",
+     "t": "American Diabetes Association; American Psychiatric Association; American Association of Clinical Endocrinologists; North American Association for the Study of Obesity · 2004 · Diabetes Care",
+     "sourceId": "ada-apa-2004-antipsychotic-metabolic-consensus",
      "key": "A"
     },
     {
-     "t": "Shaffer et al. · 2015 · Psychiatr Serv",
-     "sourceId": "shaffer-2015-brief-cti",
+     "t": "Chieze et al. · 2019 · Front Psychiatry",
+     "c": true,
+     "sourceId": "chieze-2019-seclusion-restraint-effects",
      "key": "B"
     },
     {
-     "t": "Talevski et al. · 2020 · PLoS One",
-     "sourceId": "talevski-2020-teach-back",
+     "t": "SPRAVATO REMS · 2026",
+     "sourceId": "spravato-rems",
      "key": "C"
     },
     {
@@ -772,18 +772,18 @@
    "stem": "This claim on restraint_case.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Keepers et al. · 2020 · Am J Psychiatry",
-     "sourceId": "apa-2020-schizophrenia",
+     "t": "Crone et al. · 2023 · The American Journal of Psychiatry",
+     "sourceId": "apa-eating-disorders-2023",
      "key": "A"
+    },
+    {
+     "t": "Brodsky et al. · 2025 · Am J Psychiatry",
+     "sourceId": "brodsky-2025",
+     "key": "B"
     },
     {
      "t": "Chieze et al. · 2019 · Front Psychiatry",
      "sourceId": "chieze-2019-seclusion-restraint-effects",
-     "key": "B"
-    },
-    {
-     "t": "D'Onofrio et al. · 2026 · JAMA",
-     "sourceId": "donofrio-2026-ed-bup",
      "key": "C"
     },
     {
@@ -800,6 +800,46 @@
     "doi": "10.1002/14651858.CD014487.pub2",
     "pmid": "40421603",
     "url": "https://doi.org/10.1002/14651858.CD014487.pub2"
+   }
+  },
+  {
+   "id": "ed_safety_events_marcus-2018-vha-psychiatric-inpatient-safety",
+   "status": "draft",
+   "review": null,
+   "page": "safety_events.md",
+   "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
+   "claim": "Most events caused little or no harm, and more than half were judged preventable.",
+   "stem": "This claim on safety_events.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
+   "options": [
+    {
+     "t": "Caldirola et al. · 2023 · Expert Rev Neurother",
+     "sourceId": "caldirola-2023-panic-older-adults",
+     "key": "A"
+    },
+    {
+     "t": "Hong et al. · 2025 · PLoS One",
+     "sourceId": "hong-2025",
+     "key": "B"
+    },
+    {
+     "t": "Marcus et al. · 2018 · Psychiatr Serv",
+     "c": true,
+     "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
+     "key": "C"
+    },
+    {
+     "t": "Uphoff et al. · 2020 · Cochrane Database Syst Rev",
+     "sourceId": "uphoff-2020-behavioural-activation",
+     "key": "D"
+    }
+   ],
+   "why": "Veterans Health Administration psychiatric units only; rates come from chart review of ten event types and may not transfer to a community unit. Identity checked against the PubMed record. Annotation is AI-drafted from the abstract and awaits faculty signature.",
+   "pearl": "Check what a source concludes, not what it is remembered for.",
+   "citation": {
+    "title": "Safety of Psychiatric Inpatients at the Veterans Health Administration",
+    "doi": "10.1176/appi.ps.201700224",
+    "pmid": "29032707",
+    "url": "https://doi.org/10.1176/appi.ps.201700224"
    }
   },
   {
@@ -1172,13 +1212,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Border et al. · 2019 · American Journal of Psychiatry",
-     "sourceId": "border-2019-candidate-gene",
+     "t": "Henken et al. · 2007 · Cochrane Database Syst Rev",
+     "sourceId": "henken-2007-family-therapy-depression-cochrane",
      "key": "A"
     },
     {
-     "t": "Tham et al. · 2024 · Psychiatr Serv",
-     "sourceId": "tham-solomon-2024",
+     "t": "Nasreddine et al. · 2005 · Journal of the American Geriatrics Society",
+     "sourceId": "nasreddine-2005-moca",
      "key": "B"
     },
     {
@@ -1212,24 +1252,24 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Henken et al. · 2007 · Cochrane Database Syst Rev",
-     "sourceId": "henken-2007-family-therapy-depression-cochrane",
+     "t": "American Psychiatric Association · 2011",
+     "sourceId": "apa-violence-risk-assessment-2011",
      "key": "A"
-    },
-    {
-     "t": "Sullivan et al. · 2020 · Am J Emerg Med",
-     "sourceId": "sullivan-2020-ketamine-agitation-meta",
-     "key": "B"
     },
     {
      "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
      "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
-     "key": "C"
+     "key": "B"
     },
     {
      "t": "Wesseloo et al. · 2016 · The American Journal of Psychiatry",
      "c": true,
      "sourceId": "wesseloo-2016-postpartum-relapse",
+     "key": "C"
+    },
+    {
+     "t": "Wienicke et al. · 2023 · Clin Psychol Rev",
+     "sourceId": "wienicke-2023",
      "key": "D"
     }
    ],

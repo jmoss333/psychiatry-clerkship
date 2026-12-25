@@ -38,6 +38,16 @@
         "lowLight": 0,
         "lowDark": 0
       },
+      "tools/family-listening-lab.html": {
+        "frozen": 0,
+        "lowLight": 0,
+        "lowDark": 0
+      },
+      "tools/family-meeting-sim.html": {
+        "frozen": 0,
+        "lowLight": 0,
+        "lowDark": 0
+      },
       "tools/family-systems.html": {
         "frozen": 0,
         "lowLight": 0,
@@ -48,12 +58,22 @@
         "lowLight": 0,
         "lowDark": 0
       },
+      "tools/how-we-know.html": {
+        "frozen": 0,
+        "lowLight": 0,
+        "lowDark": 0
+      },
       "tools/interaction-cards.html": {
         "frozen": 0,
         "lowLight": 0,
-        "lowDark": 1
+        "lowDark": 0
       },
       "tools/interview-circle.html": {
+        "frozen": 0,
+        "lowLight": 0,
+        "lowDark": 0
+      },
+      "tools/maine-law-navigator.html": {
         "frozen": 0,
         "lowLight": 0,
         "lowDark": 0
@@ -69,7 +89,17 @@
         "lowDark": 0
       },
       "tools/oral.html": {
-        "frozen": 4,
+        "frozen": 0,
+        "lowLight": 0,
+        "lowDark": 0
+      },
+      "tools/pharmacy.html": {
+        "frozen": 0,
+        "lowLight": 0,
+        "lowDark": 0
+      },
+      "tools/prepare-for-tomorrow.html": {
+        "frozen": 0,
         "lowLight": 0,
         "lowDark": 0
       },
@@ -93,6 +123,11 @@
         "lowLight": 0,
         "lowDark": 0
       },
+      "tools/scale-chooser.html": {
+        "frozen": 0,
+        "lowLight": 0,
+        "lowDark": 0
+      },
       "tools/screeners.html": {
         "frozen": 0,
         "lowLight": 0,
@@ -104,7 +139,12 @@
         "lowDark": 0
       },
       "tools/sp-interview.html": {
-        "frozen": 19,
+        "frozen": 0,
+        "lowLight": 0,
+        "lowDark": 0
+      },
+      "tools/three-chairs.html": {
+        "frozen": 0,
         "lowLight": 0,
         "lowDark": 0
       },
@@ -114,8 +154,8 @@
         "lowDark": 0
       },
       "tools/withdrawal.html": {
-        "frozen": 11,
-        "lowLight": 11,
+        "frozen": 0,
+        "lowLight": 0,
         "lowDark": 0
       }
     },
@@ -155,6 +195,16 @@
         "lowLight": 0,
         "lowDark": 0
       },
+      "tools/family-listening-lab.html": {
+        "frozen": 0,
+        "lowLight": 0,
+        "lowDark": 0
+      },
+      "tools/family-meeting-sim.html": {
+        "frozen": 0,
+        "lowLight": 0,
+        "lowDark": 0
+      },
       "tools/family-systems.html": {
         "frozen": 0,
         "lowLight": 0,
@@ -165,12 +215,22 @@
         "lowLight": 0,
         "lowDark": 0
       },
+      "tools/how-we-know.html": {
+        "frozen": 0,
+        "lowLight": 0,
+        "lowDark": 0
+      },
       "tools/interaction-cards.html": {
         "frozen": 0,
         "lowLight": 0,
-        "lowDark": 1
+        "lowDark": 0
       },
       "tools/interview-circle.html": {
+        "frozen": 0,
+        "lowLight": 0,
+        "lowDark": 0
+      },
+      "tools/maine-law-navigator.html": {
         "frozen": 0,
         "lowLight": 0,
         "lowDark": 0
@@ -186,7 +246,12 @@
         "lowDark": 0
       },
       "tools/oral.html": {
-        "frozen": 4,
+        "frozen": 0,
+        "lowLight": 0,
+        "lowDark": 0
+      },
+      "tools/pharmacy.html": {
+        "frozen": 0,
         "lowLight": 0,
         "lowDark": 0
       },
@@ -213,22 +278,27 @@
       "tools/rp-agitation.html": {
         "frozen": 0,
         "lowLight": 0,
-        "lowDark": 2
+        "lowDark": 0
       },
       "tools/rp-brief-psych.html": {
         "frozen": 0,
         "lowLight": 0,
-        "lowDark": 6
+        "lowDark": 0
       },
       "tools/rp-canon-quiz.html": {
         "frozen": 0,
         "lowLight": 0,
-        "lowDark": 52
+        "lowDark": 0
       },
       "tools/rp-post-event-huddle.html": {
         "frozen": 0,
         "lowLight": 0,
         "lowDark": 1
+      },
+      "tools/scale-chooser.html": {
+        "frozen": 0,
+        "lowLight": 0,
+        "lowDark": 0
       },
       "tools/screeners.html": {
         "frozen": 0,
@@ -241,7 +311,12 @@
         "lowDark": 0
       },
       "tools/sp-interview.html": {
-        "frozen": 19,
+        "frozen": 0,
+        "lowLight": 0,
+        "lowDark": 0
+      },
+      "tools/three-chairs.html": {
+        "frozen": 0,
         "lowLight": 0,
         "lowDark": 0
       },
@@ -251,8 +326,8 @@
         "lowDark": 0
       },
       "tools/withdrawal.html": {
-        "frozen": 11,
-        "lowLight": 11,
+        "frozen": 0,
+        "lowLight": 0,
         "lowDark": 0
       }
     }

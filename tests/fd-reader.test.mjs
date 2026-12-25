@@ -127,6 +127,14 @@ test('the attested pill appears only when item.attested', () => {
   assert.doesNotMatch(F.fdReader(IDX, s({ ref: 'b.md' }), ''), /fd-attested/);
 });
 
+test('a reading states its review status once: the governance notice replaces the pill', () => {
+  for (const [kind, notice] of Object.entries(NOTICES)) {
+    const html = F.fdReader(IDX, s({ ref: 'a.md' }), notice + '<p>Body</p>');
+    assert.doesNotMatch(html, /fd-attested|faculty-attested/, `${kind}: no second statement beside the notice`);
+    assert.equal(html.split('class="governance-notice').length - 1, 1, kind);
+  }
+});
+
 // ---- Key points -----------------------------------------------------------------------------
 
 test('the Key points callout is omitted when points is empty, present when not', () => {

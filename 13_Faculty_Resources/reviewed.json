@@ -1707,6 +1707,16 @@
     "contentHash": "53348a156ca564630563b7e721aff29da2f30a7c",
     "clinicalHash": "73127cbce277fb48200e2f9bc40034b90609c85b"
   },
+  "safety_events.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New page on recognizing, reporting and debriefing safety events; pending faculty review.",
+    "at": "2026-12-25",
+    "by": "Pending faculty review"
+  },
   "restraint_case.md": {
     "status": "pending",
     "risk": {

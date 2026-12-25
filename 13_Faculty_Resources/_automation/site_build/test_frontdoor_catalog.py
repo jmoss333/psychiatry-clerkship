@@ -685,10 +685,11 @@ class FrontdoorCatalogTest(unittest.TestCase):
 
         # Keep the independent reviewed totals so a change in the authored source must
         # be acknowledged. Three Chairs adds one entry to each full Library and none to Essentials.
+        # Safety Events adds one more to each full Library and none to Essentials.
         # Restraint and Seclusion adds one more to each full Library and none to Essentials.
         shared_refs = [ref for column in curriculum["libraryColumns"] for ref in column["refs"]]
         for site, payload, library_count, count in (
-            ("ms3", ms3, 93, 31), ("resident", resident, 98, 35),
+            ("ms3", ms3, 94, 31), ("resident", resident, 99, 35),
         ):
             selection = payload["curriculum"]["essentials"]
             essential_refs = [ref for section in selection for ref in section["refs"]]

@@ -13858,6 +13858,68 @@
       }
     },
     {
+      "id": "marcus-2018-vha-psychiatric-inpatient-safety",
+      "type": "primary-study",
+      "citation": {
+        "title": "Safety of Psychiatric Inpatients at the Veterans Health Administration",
+        "authors": [
+          {
+            "family": "Marcus",
+            "given": "SC"
+          },
+          {
+            "family": "Hermann",
+            "given": "RC"
+          },
+          {
+            "family": "Frankel",
+            "given": "MR"
+          },
+          {
+            "family": "Cullen",
+            "given": "SW"
+          }
+        ],
+        "organization": "",
+        "year": 2018,
+        "journal": "Psychiatr Serv",
+        "volume": "69",
+        "pages": "204-210",
+        "doi": "10.1176/appi.ps.201700224",
+        "pmid": "29032707",
+        "url": "https://doi.org/10.1176/appi.ps.201700224"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 29032707: title, authors, journal, year and DOI match.",
+        "verifiedAt": "2026-12-25",
+        "note": "Veterans Health Administration psychiatric units only; rates come from chart review of ten event types and may not transfer to a community unit. Identity checked against the PubMed record. Annotation is AI-drafted from the abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "Retrospective chart review of a random sample of 40 psychiatric units (8,005 hospitalizations)",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-25",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "patient-safety",
+          "inpatient",
+          "medication-errors"
+        ],
+        "clerkshipRelevance": "Shows that inpatient psychiatric safety events are common, usually low-harm and often preventable, which is the case for reporting near misses.",
+        "noteHistory": [
+          {
+            "date": "2026-12-25",
+            "note": "Veterans Health Administration psychiatric units only; rates come from chart review of ten event types and may not transfer to a community unit. Identity checked against the PubMed record. Annotation is AI-drafted from the abstract and awaits faculty signature.",
+            "reason": "New safety-events page (safety_events.md, 2026-12-25)."
+          }
+        ]
+      }
+    },
+    {
       "id": "chieze-2019-seclusion-restraint-effects",
       "type": "systematic-review",
       "citation": {
