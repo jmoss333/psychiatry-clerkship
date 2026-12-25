@@ -6,6 +6,8 @@
      [Essentials · N | Everything · M] [filter] <- segmented control + filter field
      status line (role="status")
      section index | grouped rows | preview    <- 200px | 1fr | 320px on desktop
+     tasks and sections become one scrolling filter row below 1000px; at 640px and narrower the
+     header's Search is the one search field and rows show title and meta (2026-12-25)
 
    Essentials (the curator's sections, from curriculum.essentials) and Everything (every page
    placed in curriculum.libraryColumns) are two views of ONE Library: both resolve through
@@ -447,16 +449,18 @@ function fdLibraryShell(model, opts){
      back to this view), so the segmented control is withheld rather than offering a dead option. */
   var views=(m.counts&&m.counts.essentials)||m.view==='essentials'?fdLibraryViews(m.view,m.counts):'';
   out+='<div class="fd-library__controls">'+views+fdLibraryFilter(o.filter)+'</div>';
-  out+=fdLibraryTasks(task);
-  out+='<p class="fd-library__status" role="status" aria-live="polite">'+fdEsc(status)+'</p>';
   var showPreview=!!preview&&!(query&&!matched);
   out+='<div class="fd-library__body'+(showPreview?' has-preview':'')+'">';
+  out+='<p class="fd-library__status" role="status" aria-live="polite">'+fdEsc(status)+'</p>';
+  /* Tasks and sections share one wrapper: one scrolling filter row below 1000px. Desktop dissolves
+     it (display:contents), so the tasks keep their own line and the index stays a sidebar. */
+  out+='<div class="fd-library__filters">'+fdLibraryTasks(task);
   out+='<nav class="fd-kit__index" aria-label="'+(m.view==='essentials'?'Essentials sections':'Catalogue sections')+'"><div class="fd-kit__index-track">';
   for(i=0;i<m.sections.length;i++){
     var sec=m.sections[i];
     out+=fdKitIndexButton(sec.key,sec.label,(query||taskRefs)?sectionMatches[sec.key]:sec.count,m.selected);
   }
-  out+='</div></nav>';
+  out+='</div></nav></div>';
   out+='<div class="fd-kit__readings">';
   var review=m.readings;
   if(taskRefs){
