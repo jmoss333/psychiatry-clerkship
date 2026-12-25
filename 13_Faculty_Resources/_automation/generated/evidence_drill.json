@@ -723,6 +723,46 @@
    }
   },
   {
+   "id": "ed_safety_events_marcus-2018-vha-psychiatric-inpatient-safety",
+   "status": "draft",
+   "review": null,
+   "page": "safety_events.md",
+   "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
+   "claim": "Most events caused little or no harm, and more than half were judged preventable.",
+   "stem": "This claim on safety_events.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
+   "options": [
+    {
+     "t": "Marcus et al. · 2018 · Psychiatr Serv",
+     "c": true,
+     "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
+     "key": "A"
+    },
+    {
+     "t": "Stanley et al. · 2012 · Cognitive and Behavioral Practice",
+     "sourceId": "stanley-brown-2012-safety-planning",
+     "key": "B"
+    },
+    {
+     "t": "Stanley et al. · 2018 · JAMA Psychiatry",
+     "sourceId": "stanley-brown-2018",
+     "key": "C"
+    },
+    {
+     "t": "Tham et al. · 2024 · Psychiatr Serv",
+     "sourceId": "tham-solomon-2024",
+     "key": "D"
+    }
+   ],
+   "why": "Veterans Health Administration psychiatric units only; rates come from chart review of ten event types and may not transfer to a community unit. Identity checked against the PubMed record. Annotation is AI-drafted from the abstract and awaits faculty signature.",
+   "pearl": "Check what a source concludes, not what it is remembered for.",
+   "citation": {
+    "title": "Safety of Psychiatric Inpatients at the Veterans Health Administration",
+    "doi": "10.1176/appi.ps.201700224",
+    "pmid": "29032707",
+    "url": "https://doi.org/10.1176/appi.ps.201700224"
+   }
+  },
+  {
    "id": "ed_t_mood_canmat-isbd-bipolar-2018",
    "status": "draft",
    "review": null,
@@ -1092,13 +1132,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "U.S. Food and Drug Administration · 2025",
-     "sourceId": "clozapine-rems",
+     "t": "Butzlaff et al. · 1998 · Arch Gen Psychiatry",
+     "sourceId": "butzlaff-hooley-1998-ee-meta",
      "key": "A"
     },
     {
-     "t": "Schwenker et al. · 2023 · Cochrane Database Syst Rev",
-     "sourceId": "schwenker-2023",
+     "t": "Flückiger et al. · 2018 · Psychotherapy (Chic)",
+     "sourceId": "fluckiger-2018",
      "key": "B"
     },
     {
@@ -1132,13 +1172,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "De et al. · 2025 · Clin Psychol Psychother",
-     "sourceId": "desalve-2025",
+     "t": "British Association for Psychopharmacology · 2023",
+     "sourceId": "bap-catatonia-2023",
      "key": "A"
     },
     {
-     "t": "Mahon · 2024 · Community Ment Health J",
-     "sourceId": "mahon-2024",
+     "t": "Brown et al. · 1972 · The British Journal of Psychiatry",
+     "sourceId": "brown-1972-expressed-emotion",
      "key": "B"
     },
     {
