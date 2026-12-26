@@ -674,7 +674,8 @@ print(json.dumps(out))
 // +1 full and +1 shipped on both sites (2026-12-25): deescalation-rehearsal.html.
 // +2 shipped per site (2026-12-25): the Jan 4 and Jan 11 CotW weeks (search-only, so full is unchanged).
 // +1 full and +1 shipped on MS3 only (2026-11-19): ms3_book_catalog.md, the MS3-only OUR Place catalog.
-const SITES = { ms3: { kit: 31, full: 96, shipped: 127 }, res: { kit: 35, full: 100, shipped: 135 } };
+// +1 shipped per site (2026-11-02): the opioid use disorder CotW week (search-only, so full is unchanged).
+const SITES = { ms3: { kit: 31, full: 96, shipped: 128 }, res: { kit: 35, full: 100, shipped: 136 } };
 
 for (const site of ['ms3', 'res']) {
   const payload = projected[site];
