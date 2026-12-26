@@ -291,8 +291,12 @@ function fdPlayerInstall(opts){
     });
   }
 
+  /* While a Safety sheet is open the shell makes this mount inert and stops every sound, and it stays
+     stopped. That puts the bar out of reach, but not the lock screen or the button on a headphone. */
+  function stilled(){ return mount.hasAttribute('inert'); }
+
   function play(){
-    if(!track||!ui) return;
+    if(!track||!ui||stilled()) return;
     var a=ui.audio;
     hushOthers();
     if(state==='error') { startAt=startAt||fdPlayerPlace(saved,track.src); a.load(); }
@@ -462,8 +466,9 @@ function fdPlayerInstall(opts){
     });
   }
 
-  /* Media events do not bubble but they are captured: any other voice on the page wins. */
-  doc.addEventListener('play',function(event){ if(ui&&event.target!==ui.audio) pause(); },true);
+  /* Media events do not bubble but they are captured: any other voice on the page wins, and a phone
+     that restarts this one by itself while Safety is open is stopped again. */
+  doc.addEventListener('play',function(event){ if(ui&&(event.target!==ui.audio||stilled())) pause(); },true);
   if(win.addEventListener) win.addEventListener('pagehide',function(){ if(track&&state!=='ended'&&state!=='error') keep(position()); });
 
   return {enhance:enhance,watch:watch,pause:pause,forget:forget};

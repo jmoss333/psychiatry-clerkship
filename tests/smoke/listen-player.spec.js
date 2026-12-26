@@ -135,16 +135,37 @@ test('the place and the speed survive a reload, and finishing clears the place',
   expect((await saved(page)).places).toEqual({});
 });
 
-test('Safety stops the sound and takes the bar out of reach until it closes', async ({ page }, testInfo) => {
+test('Safety stops the sound, and nothing starts it again until it closes, the lock screen included', async ({ page }, testInfo) => {
+  // What the lock screen and a headphone button call: the handlers the bar gives the browser.
+  await page.addInitScript(() => {
+    const real = navigator.mediaSession.setActionHandler.bind(navigator.mediaSession);
+    window.__lockScreen = {};
+    navigator.mediaSession.setActionHandler = (name, handler) => { window.__lockScreen[name] = handler; real(name, handler); };
+  });
   await open(page, testInfo, '/?page=suicide.md', { narrated: ['suicide.md'], size: PHONE });
   await page.locator('.fd-playbtn--head').click();
   await inState(page, 'playing');
   await page.locator('.fd-safetybtn[data-fd-safety]').click();
   await inState(page, 'paused');
   expect(await page.locator('#fdPlayerMount').evaluate((mount) => mount.inert)).toBe(true);
+
+  const heard = await page.evaluate(async () => {
+    const audio = document.querySelector('#fdPlayerMount audio'), settle = () => new Promise((done) => { setTimeout(done, 300); });
+    window.__lockScreen.play();
+    await settle();
+    const pressed = !audio.paused;
+    audio.play().catch(() => {}); // an older phone skips the handler and restarts the element itself
+    await settle();
+    return { pressed, restarted: !audio.paused };
+  });
+  expect(heard).toEqual({ pressed: false, restarted: false });
+  await inState(page, 'paused');
+
   await page.keyboard.press('Escape');
   await expect.poll(() => page.locator('#fdPlayerMount').evaluate((mount) => mount.inert)).toBe(false);
   expect((await sound(page)).paused).toBe(true);
+  await page.evaluate(() => window.__lockScreen.play());
+  await inState(page, 'playing');
 });
 
 for (const [label, size] of [['phone', PHONE], ['320px', { width: 320, height: 568 }], ['desktop', { width: 1280, height: 800 }]]) {
