@@ -645,6 +645,7 @@ for topic, scene in (
     ("Anxiety", "pacing-hallway.webp"),
     ("Mood", "mood-breakfast.webp"),
     ("Impulse_Control", "impulse-breakfast.avif"),
+    ("Impulse_Control", "impulse-group-handoff.avif"),
     ("Anxiety", "ocd-drawer-breakfast.webp"),
     ("Anxiety", "ocd-drawer-later.webp"),
 ):
