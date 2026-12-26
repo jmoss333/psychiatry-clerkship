@@ -6,8 +6,8 @@
 // section index | grouped rows | preview. This file pins the layout rules that make that grid
 // behave at both breakpoints, because the renderer emits identical markup at every width and the
 // stylesheet alone decides what a phone and a desktop show:
-//   * below 1000px the body is one column, the index is a horizontally scrolling chip row, and
-//     the preview pane and the per-row Preview controls are display:none (the preview is a
+//   * below 1000px the body is one column, tasks and sections share one horizontally scrolling
+//     filter row (2026-12-25), and the preview pane and the per-row Preview controls are display:none (the preview is a
 //     desktop Essentials affordance; a phone row opens the page directly);
 //   * at 1000px and wider the body is `200px | minmax(0,1fr)`, or `200px | 1fr | 320px` when the
 //     Essentials renderer sets .has-preview, which is also what reveals the pane and the controls;
@@ -62,13 +62,16 @@ test('the per-row Preview control exists only where the preview pane does', () =
   assert.match(lib, /if\(c\.preview\)\{\s*out\+='<button type="button" class="fd-kit__peek"/);
 });
 
-test('the section index is a scrolling chip row on phones and a sidebar of rows on desktop', () => {
+test('the section index shares one scrolling chip row on phones and is a sidebar of rows on desktop', () => {
+  const row = rule('.fd-library__filters');
+  assert.match(row, /display:flex/); assert.match(row, /overflow-x:auto/);
   const track = rule('.fd-kit__index-track');
-  assert.match(track, /display:flex/); assert.match(track, /overflow-x:auto/);
+  assert.match(track, /display:flex/); assert.doesNotMatch(track, /overflow/, 'one row scrolls, never a row inside it');
   const chip = rule('.fd-kit__index-item');
   assert.match(chip, /min-height:var\(--fd-target-touch\)/, 'chips keep the 44px touch target');
   assert.match(chip, /border-radius:var\(--fd-radius-pill\)/);
   const desktop = mediaBlock('min-width:1000px', '.fd-kit__index-track');
+  assert.match(rule('.fd-library__filters', desktop), /display:contents/, 'tasks keep their own line, sections their column');
   assert.match(rule('.fd-kit__index-track', desktop), /display:grid/);
   assert.match(rule('.fd-kit__index-item', desktop), /padding:calc\(var\(--fd-space-4\) \+ 1px\) var\(--fd-space-6\)/, '9×12 from the dimension tokens');
   assert.match(rule('.fd-kit__index-item.is-active', desktop), /background:var\(--fd-teal-wash\)/);
@@ -83,6 +86,21 @@ test('the "/" chip is desktop-only and the filter box is the 44px control', () =
   assert.match(box, /flex:1 1 320px/);
   assert.match(lib, /<span class="fd-kbd fd-library__filter-key" aria-hidden="true">\/<\/span>/);
   assert.doesNotMatch(bare, /(?:^|[{}\n])\s*\.fd-kbd\{[^}]*display:none/, 'never the bare kbd chip (the header scopes its own .fd-searchbtn .fd-kbd rule)');
+});
+
+// One search, one filter row, short rows (2026-12-25). Before this the first phone screen held two
+// search fields, three rows of filters and one reading.
+test('a phone shows one search, no duplicate All, and rows without their summaries', () => {
+  const narrow = mediaBlock('max-width:999px', '.fd-library__tasks');
+  assert.match(narrow, /\.fd-library__task\[data-fd-library-task="all"\]\{display:none\}/);
+  assert.match(lib, /<div class="fd-library__filters">'\+fdLibraryTasks\(task\);\s*out\+='<nav class="fd-kit__index"/, 'tasks lead the row the sections finish');
+  const phone = mediaBlock('max-width:640px', '.fd-library__filter');
+  const parked = phone.slice(phone.indexOf('.fd-library__filter:not('), phone.indexOf('.fd-library__body'));
+  assert.match(parked, /^\.fd-library__filter:not\(:focus-within\):not\(:has\(>\.fd-library__filter-clear\)\)/,
+    'the title filter returns on focus and while it holds a query');
+  assert.match(parked, /position:absolute;left:-200vw/, 'parked like a skip link, at full size');
+  assert.doesNotMatch(parked, /display:none|visibility:hidden/, '"/" and Tab must still reach the field');
+  assert.match(phone, /\.fd-kit__summary:not\(:has\(mark\)\)\{display:none\}/, 'a hint that explains the match stays');
 });
 
 test('the Library has no entrance animation: the list repaints on every keystroke', () => {

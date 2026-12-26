@@ -42,8 +42,9 @@ cd tests/smoke && npm ci && npx playwright test
 
 ### What CI runs on every PR — [gate: .github/workflows/ci.yml]
 - CI (`.github/workflows/ci.yml`) runs on every PR: path-lint → governance/policy separation →
-  citation attribution → media/topic_meta/longitudinal validators → build+QA gate (ms3 & res) →
-  smoke tests. It mirrors Netlify, so breakage turns a PR red instead of only failing at deploy.
+  citation attribution → media/topic_meta/longitudinal validators → question-bank drafts,
+  answer-length cue ratchet and canonical claims → build+QA gate (ms3 & res) → smoke tests.
+  It mirrors Netlify, so breakage turns a PR red instead of only failing at deploy.
 - **A PR's range in CI is measured from the merge-base of `origin/<base branch>` and the
   checkout, never from `github.event.pull_request.base.sha` alone.** GitHub refreshes that pointer
   only when the merge-base moves, so on a PR held open while `main` advances it is stale and a
