@@ -532,7 +532,7 @@ const REAL_PAIRINGS = readJson('../pairings.json');
 const REAL_SHIPPED = readJson('../13_Faculty_Resources/_automation/site_build/shipped_pages.json');
 const REAL_IDX = F.fdBuildIndex(REAL_CUR, REAL_META, REAL_TOOLS, REAL_MAN);
 
-test('the canonical curriculum places 95 pages across five columns and Everything renders each once', () => {
+test('the canonical curriculum places 96 pages across five columns and Everything renders each once', () => {
   const expected = (REAL_CUR.libraryColumns || []).reduce((n, c) => n + c.refs.length, 0);
   // 83 = 81 + the two 2026-08-21 therapy-curriculum pages (therapy_on_the_unit.md,
   // therapy_reading_room.md). 84 = 83 + pharmacy.html (2026-09-30, Interactive tools).
@@ -545,12 +545,13 @@ test('the canonical curriculum places 95 pages across five columns and Everythin
   // 93 = 92 + restraint_case.md (2026-12-25).
   // 94 = 93 + deescalation-rehearsal.html (2026-12-25).
   // 95 = 94 + t_gad.md (2026-11-26, Core topics).
-  assert.equal(expected, 95, 'curriculum.json is expected to place 95 pages across the five columns');
+  // 96 = 95 + family-turn-map.html.
+  assert.equal(expected, 96, 'curriculum.json is expected to place 96 pages across the five columns');
   const html = F.fdLibrary(REAL_IDX);
   const refs = everythingRefs(html);
   assert.equal(refs.length, expected);
-  assert.equal(new Set(refs).size, 95);
-  assert.equal(status(html), 'Showing all 95 pages.');
+  assert.equal(new Set(refs).size, 96);
+  assert.equal(status(html), 'Showing all 96 pages.');
   // The canonical file keys essentials by audience ({ms3, resident}); only a projected payload
   // resolves them, so the canonical render has no Essentials and withholds the segmented control.
   assert.doesNotMatch(html, /data-fd-library-view=/);
@@ -677,7 +678,8 @@ print(json.dumps(out))
 // +1 full and +1 shipped on MS3 only (2026-11-19): ms3_book_catalog.md, the MS3-only OUR Place catalog.
 // +1 shipped per site (2026-11-02): the opioid use disorder CotW week (search-only, so full is unchanged).
 // +1 full and +1 shipped on both sites (2026-11-26): t_gad.md.
-const SITES = { ms3: { kit: 31, full: 97, shipped: 129 }, res: { kit: 35, full: 101, shipped: 137 } };
+// +1 full and +1 shipped on both sites: family-turn-map.html.
+const SITES = { ms3: { kit: 31, full: 98, shipped: 130 }, res: { kit: 35, full: 102, shipped: 138 } };
 
 for (const site of ['ms3', 'res']) {
   const payload = projected[site];
