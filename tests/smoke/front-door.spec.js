@@ -24,6 +24,8 @@ async function openGuideFinder(page) {
 const DESKTOP = { width: 1280, height: 800 };
 const FAILURE_COPY = 'This safety protocol is unavailable right now—do not rely on this page for clinical guidance; use the crisis resources below and contact your supervising clinician.';
 const runtimeErrors = new WeakMap();
+const READING_PLACEMENTS = JSON.parse(readFileSync(new URL(
+  '../../13_Faculty_Resources/_automation/site_build/reading_questions.json', import.meta.url), 'utf8')).placements;
 const READING_REF = 't_mood.md';
 const READING_SUCCESS = 'Reading place saved on this device only';
 const READING_FAILURE = 'Reading place could not be saved on this device';
@@ -9538,6 +9540,37 @@ test('reading question: a failed load says so and reopening tries again', async 
   await toggle.click();
   await expect(card.locator('.fd-rq__option')).toHaveCount(4);
 });
+
+// Placement only, with stand-in ids: whether a placed question is attested today is live
+// governance state, and one that is not is left off the page. This holds the reader to the build's
+// reading of each section title (section_titles in reading_questions.py), on both kinds of page.
+for (const page_ of [...new Set(READING_PLACEMENTS.map(row => row.page))]) {
+  test(`reading question: each card on ${page_} ends the section it is placed after`, async ({ page }, testInfo) => {
+    const rows = READING_PLACEMENTS.filter(row => row.page === page_);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.route(url => url.pathname === '/', async route => {
+      const response = await route.fetch();
+      const index = JSON.stringify({ [page_]: rows.map((row, i) => ({ id: `stub_${i}`, after: row.after })) });
+      const body = (await response.text()).replace(/var FD_READING_QUESTIONS=.*;/, () => `var FD_READING_QUESTIONS=${index};`);
+      await route.fulfill({ response, body });
+    });
+    await seedApp(page, testInfo);
+    await page.goto(`/?page=${page_}`);
+    await expect(page.locator('.fd-article__body .fd-rq')).toHaveCount(rows.length);
+    const placed = await page.locator('.fd-article__body .fd-rq').evaluateAll(cards => cards.map(card => {
+      const section = card.closest('.fd-guide-section,.sec-c');
+      const title = section.querySelector('h2,.fd-guide-lead');
+      return {
+        id: card.dataset.readingQuestion,
+        title: (title.tagName === 'H2' ? title : title.querySelector('strong,b')).textContent.replace(/^[\s▸]+/, '').trim(),
+        last: !card.nextElementSibling,
+      };
+    }));
+    expect(placed.sort((a, b) => a.id.localeCompare(b.id)))
+      .toEqual(rows.map((row, i) => ({ id: `stub_${i}`, title: row.after, last: true })));
+    await expectHealthy(page);
+  });
+}
 
 test('one-thread Phase 3 reader: one status line, folded practice row, Next in this thread', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 800 });
