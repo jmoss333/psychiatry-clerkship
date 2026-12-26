@@ -72,3 +72,9 @@
   to = "/.netlify/functions/practice-faculty"
   status = 200
   force = true
+
+[[redirects]]
+  from = "/api/practice/tutor"
+  to = "/.netlify/functions/practice-tutor"
+  status = 200
+  force = true
