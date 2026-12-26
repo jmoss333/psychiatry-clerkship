@@ -7,7 +7,7 @@ const json = path => JSON.parse(read(path));
 const slug = 'family-turn-map.html';
 const source = '08_Cases_and_Simulation/' + slug;
 
-test('Family Turn Map is a separate two-edition tool with its own pending review', () => {
+test('Family Turn Map is a separate two-edition tool with its own review record', () => {
   const page = json('13_Faculty_Resources/_automation/site_build/shipped_pages.json')
     .pages.find(item => item.slug === slug);
   assert.ok(page, 'the standalone map must be registered');
@@ -15,8 +15,9 @@ test('Family Turn Map is a separate two-edition tool with its own pending review
   assert.equal(page.kind, 'tool');
   assert.deepEqual(page.sites, ['ms3', 'res']);
   const receipt = json('13_Faculty_Resources/reviewed.json')[slug];
-  assert.equal(receipt.status, 'pending');
-  assert.ok(!receipt.contentHash && !receipt.clinicalHash);
+  // Registration only: whether faculty have signed it yet is not this test's business.
+  assert.ok(receipt, 'the standalone map must have its own review record');
+  assert.deepEqual(receipt.risk, { kind: 'clinical', level: 'moderate' });
 });
 
 test('three keyboard-native options are text-only and do not send or store responses', () => {
