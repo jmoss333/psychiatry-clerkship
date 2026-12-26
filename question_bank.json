@@ -2499,7 +2499,7 @@
     },
     {
       "id": "qb_saf_009",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "safety",
       "competency": [
@@ -2515,7 +2515,7 @@
         "label": "Open the Agitation & Restraint page",
         "href": "?page=agitation.md"
       },
-      "stem": "A patient placed in physical restraints 4 hours ago following an agitation episode is now calm, cooperative, and asking to be released. His nurse pages the on-call student. Which of the following best reflects the correct management principle?",
+      "stem": "A patient placed in physical restraints 2 hours ago following an agitation episode is now calm, cooperative, and asking to be released. His nurse pages the on-call student. Which of the following best reflects the correct management principle?",
       "options": [
         {
           "key": "A",
@@ -3471,7 +3471,7 @@
     },
     {
       "id": "qb_pha_004",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "pharm",
       "competency": [
@@ -3514,13 +3514,13 @@
         },
         {
           "key": "D",
-          "t": "Baseline weight, fasting glucose, and lipid profile — then ongoing tracking; metabolic monitoring is part of the antipsychotic prescription for every agent.",
+          "t": "Baseline weight, blood pressure, glucose or A1c, and lipids — then ongoing tracking; metabolic monitoring is part of the antipsychotic prescription for every agent.",
           "c": true
         }
       ],
-      "why": "QTc always, Drug levels = necessary, and Most relevant test first all substitute a different monitoring task for the universal one. Metabolic monitoring — baseline weight, glucose, and lipids, then tracking — is built into the antipsychotic prescription regardless of the agent chosen. The page explicitly states: 'metabolic monitoring is part of the prescription.'",
-      "pearl": "Every antipsychotic: baseline weight, fasting glucose, lipids — then ongoing tracking. Metabolic monitoring is part of the prescription.",
-      "evidence": "psychopharm_primer.md — Whatever the choice, metabolic monitoring is part of the prescription: baseline weight, glucose, and lipids, then ongoing tracking."
+      "why": "QTc always, Drug levels = necessary, and Most relevant test first all substitute a different monitoring task for the universal one. Metabolic monitoring — baseline weight, blood pressure, glucose or A1c, and lipids, then tracking — is built into the antipsychotic prescription regardless of the agent chosen. The page lists these for antipsychotics as a class and adds: 'Lower metabolic risk does not remove monitoring.'",
+      "pearl": "Every antipsychotic: baseline weight, blood pressure, glucose or A1c, and lipids — then ongoing tracking. Lower metabolic risk does not remove monitoring.",
+      "evidence": "psychopharm_primer.md 'Monitoring: know the purpose, result, and next owner' — Antipsychotics: Weight/BMI, blood pressure, glucose or A1c, lipids, movement symptoms and relevant sexual/prolactin symptoms. ECG/electrolytes according to agent and patient risk."
     },
     {
       "id": "qb_pha_005",
@@ -3655,7 +3655,7 @@
     },
     {
       "id": "qb_pha_007",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "pharm",
       "competency": [
@@ -3702,9 +3702,9 @@
           }
         }
       ],
-      "why": "Diagnosis by symptom alone, Treat before diagnose, and Precautionary polypharmacy all bypass the screening step. The page states: 'screen for bipolarity before starting' an antidepressant — an antidepressant alone can destabilize bipolar illness. A positive family history, especially multiple affected relatives (here two second-degree relatives), makes this screening step particularly important.",
+      "why": "Diagnosis by symptom alone, Treat before diagnose, and Precautionary polypharmacy all bypass the screening step. The page states: 'Don't start an SSRI without screening for bipolarity.' An antidepressant alone can destabilize bipolar illness, and the page notes that for bipolar I depression 'antidepressant monotherapy is not recommended.' A positive family history, especially multiple affected relatives (here two second-degree relatives), makes this screening step particularly important.",
       "pearl": "Screen for prior hypomania or mania before every first antidepressant prescription — family history of bipolar disorder elevates the index of suspicion.",
-      "evidence": "psychopharm_primer.md — Two cautions matter on an inpatient unit: screen for bipolarity before starting (an antidepressant alone can destabilize bipolar illness)."
+      "evidence": "psychopharm_primer.md 'Antidepressants: match the burden to the person' and 'Bipolar treatment: the phase comes first' — Don't start an SSRI without screening for bipolarity, and expect delayed onset. For bipolar I depression, antidepressant monotherapy is not recommended."
     },
     {
       "id": "qb_pha_008",
@@ -3761,7 +3761,7 @@
     },
     {
       "id": "qb_pha_009",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "pharm",
       "competency": [
@@ -3795,7 +3795,7 @@
           "t": "The black box applies only to patients under 18 — your son at 21 is no longer in the warning category.",
           "trap": {
             "name": "Partial citation",
-            "note": "The warning explicitly spans all antidepressants through age 24, not just through 18 — the page specifically notes 'relevant to your young-adult admissions.'"
+            "note": "The warning explicitly spans all antidepressants through age 24, not just through 18 — the page's advice is to 'monitor young adults closely early.'"
           }
         },
         {
@@ -3809,7 +3809,7 @@
       ],
       "why": "Selective citation and Partial citation (in two forms) misread the warning's scope. The FDA black box warning covers all antidepressants through age 24 — not just TCAs, not just under-18 patients. The correct framing is that it mandates close monitoring early in treatment, not that it prohibits treatment. In pediatric depression trials (Bridge et al., JAMA 2007) the absolute increase in suicidal ideation/behavior was roughly 1 per 110 treated, against an NNT near 10 for response.",
       "pearl": "FDA black box: all antidepressants + all ages through 24 = monitor closely early; it is a monitoring mandate, not a contraindication.",
-      "evidence": "psychopharm_primer.md — The FDA black-box warning for suicidality spans all antidepressants through age 24, not just children — relevant to your young-adult admissions."
+      "evidence": "psychopharm_primer.md 'Antidepressants: match the burden to the person' — The suicidality black-box covers antidepressants through age 24 — monitor young adults closely early. Monitor clinical worsening and suicidal thinking in all ages, especially after initiation or changes; the warning calls for follow-up, not blanket withholding."
     },
     {
       "id": "qb_pha_010",
@@ -4314,7 +4314,7 @@
     },
     {
       "id": "qb_mood_005",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "mood",
       "competency": [
@@ -4330,14 +4330,14 @@
         "label": "Open the Mood Disorders page",
         "href": "?page=t_mood.md"
       },
-      "stem": "A 29-year-old man is admitted with depressed mood, anhedonia, and feelings of worthlessness. On detailed MSE, he also has racing thoughts, psychomotor agitation, and is sleeping only 3 hours per night despite feeling exhausted. He endorses passive suicidal ideation. Which statement about his presentation is most clinically important?",
+      "stem": "A 29-year-old man is admitted with depressed mood, anhedonia, and feelings of worthlessness. He also has racing thoughts and pressured speech, and he sleeps only 3 hours a night yet wakes feeling rested. He has had no elevated or irritable mood. He endorses passive suicidal ideation. Which statement about his presentation is most clinically important?",
       "options": [
         {
           "key": "A",
           "t": "The racing thoughts indicate that mania is the predominant syndrome and the depression is secondary — treat for mania first.",
           "trap": {
             "name": "One syndrome at a time",
-            "note": "Mixed features by definition include both depressive and activating symptoms simultaneously — framing this as 'mania predominating' misses the dangerous combination."
+            "note": "Mixed features by definition include both depressive and manic symptoms simultaneously — framing this as 'mania predominating' misses the dangerous combination."
           }
         },
         {
@@ -4350,7 +4350,7 @@
         },
         {
           "key": "C",
-          "t": "Mixed features — concurrent depressive and activating symptoms — carry elevated suicide risk and are easy to miss; this combination warrants heightened safety vigilance.",
+          "t": "Mixed features — concurrent depressive and manic symptoms — carry elevated suicide risk and are easy to miss; this combination warrants heightened safety vigilance.",
           "c": true
         },
         {
@@ -4362,9 +4362,9 @@
           }
         }
       ],
-      "why": "One syndrome at a time, Side effect attribution, and Bipolar required for mixed all delay recognition of the dangerous phenotype. Mixed features — concurrent depression and activation — are explicitly called out on the mood page as easy to miss and carrying elevated suicide risk. This patient's passive SI plus mixed features is the classic high-risk presentation.",
-      "pearl": "Mixed features (depression + racing thoughts/agitation/decreased sleep) carry elevated suicide risk and are easy to miss — heighten safety vigilance.",
-      "evidence": "t_mood.md — Mixed features (depressed mood with concurrent activation/agitation) are easy to miss and carry elevated suicide risk."
+      "why": "One syndrome at a time, Side effect attribution, and Bipolar required for mixed all delay recognition of the dangerous phenotype. He has a depressive episode plus three non-overlapping manic symptoms: racing thoughts, pressured speech, and decreased need for sleep. Agitation or insomnia would not have counted. The mood page calls mixed features easy to miss and says they carry elevated suicide risk. This patient's passive SI plus mixed features is the classic high-risk presentation.",
+      "pearl": "Mixed features (a depressive episode plus ≥3 non-overlapping manic symptoms, such as racing thoughts, pressured speech, or decreased need for sleep) carry elevated suicide risk and are easy to miss — heighten safety vigilance. Agitation and insomnia don't count toward the three.",
+      "evidence": "t_mood.md — Mixed features (a depressive episode plus ≥3 non-overlapping manic symptoms such as racing thoughts, pressured speech or decreased need for sleep, or a manic episode plus ≥3 non-overlapping depressive symptoms; DSM-5-TR does not count psychomotor agitation, insomnia, irritability or distractibility) are easy to miss and carry elevated suicide risk."
     },
     {
       "id": "qb_mood_006",
@@ -5853,7 +5853,7 @@
     },
     {
       "id": "qb_anx_006",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "anxiety",
       "competency": [
@@ -5867,7 +5867,7 @@
         "label": "Open the Anxiety, OCD & Trauma page",
         "href": "?page=t_anxiety.md"
       },
-      "stem": "A 32-year-old man with OCD spends 4–6 hours daily performing handwashing and checking rituals that he recognizes as excessive. He asks what the most effective treatment for his OCD is. Which response is most accurate?",
+      "stem": "A 32-year-old man with OCD spends 4–6 hours daily performing handwashing and checking rituals that he recognizes as excessive. He asks which type of psychotherapy is first-line for OCD. Which response is most accurate?",
       "options": [
         {
           "key": "A",
@@ -5890,7 +5890,7 @@
           "t": "Mindfulness-based stress reduction — cultivating non-judgmental awareness of obsessional thoughts reduces their power over the patient's behavior.",
           "trap": {
             "name": "Mindfulness over ERP",
-            "note": "Mindfulness may be a helpful adjunct, but ERP has the strongest evidence for OCD; mindfulness alone does not address the exposure-response chain that maintains OCD."
+            "note": "Mindfulness may be a helpful adjunct, but ERP is the first-line behavioral treatment for OCD; mindfulness alone does not address the exposure-response chain that maintains OCD."
           }
         },
         {
@@ -5899,9 +5899,9 @@
           "c": true
         }
       ],
-      "why": "Cognitive restructuring over ERP, ERP confused with PE, and Mindfulness over ERP all substitute adjacent techniques for the specific evidence-based intervention. The page states: 'Definitive treatment is behavioral — ERP for OCD.' The mechanism of ERP (exposure + ritual prevention breaks the anxiety-reduction cycle) is what distinguishes it from general cognitive or mindfulness work.",
+      "why": "Cognitive restructuring over ERP, ERP confused with PE, and Mindfulness over ERP all substitute adjacent techniques for the specific evidence-based intervention. The page states: 'OCD is treated first-line with ERP and an SSRI.' ERP is the psychotherapy half of that answer. The mechanism of ERP (exposure + ritual prevention breaks the anxiety-reduction cycle) is what distinguishes it from general cognitive or mindfulness work.",
       "pearl": "First-line behavioral treatment for OCD is ERP (exposure and response prevention) — not PE (which is PTSD), not generic CBT, not mindfulness alone.",
-      "evidence": "t_anxiety.md — Pair pharmacology with disorder-specific behavioral work: exposure and response prevention (ERP) for OCD."
+      "evidence": "t_anxiety.md 'Acute inpatient management' and 'Exam treatment anchors' — Plan disorder-specific behavioral care: exposure and response prevention (ERP) for OCD. OCD is treated first-line with ERP and an SSRI, often at higher doses than depression."
     },
     {
       "id": "qb_anx_007",
@@ -6139,7 +6139,7 @@
     },
     {
       "id": "qb_anx_011",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "anxiety",
       "competency": [
@@ -6153,27 +6153,27 @@
         "label": "Open the Anxiety, OCD & Trauma page",
         "href": "?page=t_anxiety.md"
       },
-      "stem": "A 39-year-old woman with PTSD is ready for discharge after a brief inpatient stay. She was started on sertraline. The resident says, 'She's on an SSRI — she's set.' The attending asks the student to identify what is missing from this discharge plan.",
+      "stem": "A 39-year-old woman with PTSD is ready for discharge after a brief inpatient stay. She was started on sertraline. The resident says, 'She's on an SSRI — she's set.' What is missing from this discharge plan?",
       "options": [
         {
           "key": "A",
           "t": "She should also have a benzodiazepine prescription for acute anxiety management in the first few weeks after discharge.",
           "trap": {
             "name": "Discharge benzo for anxiety",
-            "note": "The page explicitly advises against leaving patients on standing benzodiazepines without an explicit time-limited rationale — adding a new benzodiazepine at discharge for PTSD is not the answer."
+            "note": "The page says benzodiazepines are not recommended for PTSD, and that no patient should leave on a new standing benzodiazepine without an explicit, time-limited rationale and taper."
           }
         },
         {
           "key": "B",
           "t": "The discharge plan is complete — SSRIs are the evidence-based treatment for PTSD, and outpatient titration will complete the course.",
           "trap": {
-            "name": "Medication alone is sufficient",
-            "note": "SSRIs are first-line pharmacotherapy for PTSD, but the page emphasizes that 'medication rarely finishes the job alone' — definitive treatment requires behavioral therapy (PE or CPT) delivered by a qualified outpatient clinician."
+            "name": "SSRI = plan complete",
+            "note": "Sertraline is a recommended medication for PTSD, but individual trauma-focused psychotherapy (CPT, PE, or EMDR) is preferred over medication. A plan that never raises it with her is not complete."
           }
         },
         {
           "key": "C",
-          "t": "She needs a referral to outpatient therapy that can deliver prolonged exposure (PE) or cognitive processing therapy (CPT) — medication alone does not finish the job; the behavioral component is the definitive treatment for PTSD.",
+          "t": "A plan for outpatient trauma-focused psychotherapy (CPT, PE, or EMDR) that fits her preferences and access — for PTSD it is preferred over medication, and starting an SSRI does not replace it.",
           "c": true
         },
         {
@@ -6181,13 +6181,13 @@
           "t": "The sertraline dose should be maximized before discharge — achieving therapeutic dosing during inpatient stay makes outpatient follow-up less urgent.",
           "trap": {
             "name": "Maximize dose before discharge",
-            "note": "Maximizing the dose before discharge is not the standard; the missing component is the behavioral therapy referral — the discharge checklist requires confirming outpatient follow-up that can deliver evidence-based PTSD therapy, not just dose adjustment."
+            "note": "Maximizing the dose before discharge is not the standard; the page asks for a tolerated dose, a clear titration plan, and a feasible plan for the evidence-based PTSD treatment she chooses."
           }
         }
       ],
-      "why": "Discharge benzo for anxiety, Medication alone is sufficient, and Maximize dose before discharge all miss the key gap. The page states: 'Confirm the SSRI/SNRI is at a tolerated dose with a clear titration plan, and verify outpatient follow-up that can deliver ERP, PE, or CPT — the medication rarely finishes the job alone.' PE or CPT referral is the explicit discharge requirement.",
-      "pearl": "Medication alone rarely finishes the PTSD treatment job — discharge requires a referral to outpatient PE or CPT; confirming the behavioral therapy access is a discharge criterion.",
-      "evidence": "t_anxiety.md — Confirm the SSRI/SNRI is at a tolerated dose with a clear titration plan, and verify outpatient follow-up that can deliver ERP, PE, or CPT — the medication rarely finishes the job alone."
+      "why": "Discharge benzo for anxiety, SSRI = plan complete, and Maximize dose before discharge all miss the key gap: this plan never addresses trauma-focused psychotherapy, the preferred treatment for PTSD. The page asks for 'a feasible plan for the patient's chosen evidence-based PTSD treatment, such as CPT, PE, or EMDR.' Not every patient with PTSD must receive both medication and psychotherapy, but she should be offered the choice before she leaves.",
+      "pearl": "For PTSD, individual trauma-focused psychotherapy (CPT, PE, or EMDR) is preferred over medication — before discharge, discuss preference and access and set up a feasible plan for the treatment the patient chooses.",
+      "evidence": "t_anxiety.md 'Disposition & discharge essentials' — If medication is prescribed, confirm a tolerated dose and a clear titration plan. Arrange disorder-specific follow-up, including access to ERP for OCD and a feasible plan for the patient's chosen evidence-based PTSD treatment, such as CPT, PE, or EMDR. Discuss preference and access without implying that every patient with PTSD must receive both medication and psychotherapy."
     },
     {
       "id": "qb_anx_012",
@@ -6741,7 +6741,7 @@
     },
     {
       "id": "qb_per_004",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "personality",
       "competency": [
@@ -6762,7 +6762,7 @@
           "t": "BPD should not be diagnosed in women under 35 — the patient's age makes the diagnosis questionable.",
           "trap": {
             "name": "Age-based BPD exclusion",
-            "note": "There is no age restriction on BPD diagnosis below 35; DSM-5 allows the diagnosis from age 18 onward, and the clinical question here is about diagnostic overshadowing, not diagnostic validity."
+            "note": "There is no such age cutoff: the page describes a pattern that 'begins by adolescence or early adulthood,' and she is 31. The error here is diagnostic overshadowing, not an invalid diagnosis."
           }
         },
         {
@@ -6783,11 +6783,11 @@
         },
         {
           "key": "D",
-          "t": "The student is using diagnostic overshadowing — attributing the depressive symptoms to the BPD diagnosis and under-investigating a potentially treatable mood episode; a BPD diagnosis does not protect a patient from also having major depression.",
+          "t": "The student is using diagnostic overshadowing: attributing the depressive symptoms to BPD and under-investigating a treatable mood episode that can coexist with it.",
           "c": true
         }
       ],
-      "why": "Age-based BPD exclusion and Sequence error miss the core error. Option C is the error itself in clinical clothing — its accurate opening (BPD mood lability is transient and reactive) is used to license the false conclusion that sustained anhedonia and neurovegetative symptoms need no evaluation for superimposed major depression; key D names that error and its mechanism. The page calls this 'the cardinal error: diagnostic overshadowing — letting a personality label cause you to under-treat a real, acute, treatable illness.'",
+      "why": "Age-based BPD exclusion and Sequence error miss the core error. Option C is the error itself in clinical clothing — its accurate opening (BPD mood lability is transient and reactive) is used to license the false conclusion that sustained anhedonia and neurovegetative symptoms need no evaluation for superimposed major depression; key D names that error and its mechanism. The page states: 'The cardinal error is diagnostic overshadowing: letting a personality label cause you to under-treat a real, acute, treatable illness.'",
       "pearl": "Diagnostic overshadowing in BPD: never let a personality diagnosis suppress investigation of a treatable comorbid mood, psychotic, or substance disorder.",
       "evidence": "t_personality.md — The cardinal error is diagnostic overshadowing: letting a personality label cause you to under-treat a real, acute, treatable illness. A BPD diagnosis does not protect a patient from also having a serious mood, psychotic, or medical condition."
     },
