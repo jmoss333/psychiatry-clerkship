@@ -732,8 +732,8 @@
    "stem": "This claim on restraint_case.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "American Diabetes Association; American Psychiatric Association; American Association of Clinical Endocrinologists; North American Association for the Study of Obesity · 2004 · Diabetes Care",
-     "sourceId": "ada-apa-2004-antipsychotic-metabolic-consensus",
+     "t": "Brodsky et al. · 2025 · Am J Psychiatry",
+     "sourceId": "brodsky-2025",
      "key": "A"
     },
     {
@@ -743,8 +743,8 @@
      "key": "B"
     },
     {
-     "t": "SPRAVATO REMS · 2026",
-     "sourceId": "spravato-rems",
+     "t": "Gurrera et al. · 2017 · J Clin Psychopharmacol",
+     "sourceId": "gurrera-2017-nms-criteria-validation",
      "key": "C"
     },
     {
@@ -772,18 +772,18 @@
    "stem": "This claim on restraint_case.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Crone et al. · 2023 · The American Journal of Psychiatry",
-     "sourceId": "apa-eating-disorders-2023",
+     "t": "Chieze et al. · 2019 · Front Psychiatry",
+     "sourceId": "chieze-2019-seclusion-restraint-effects",
      "key": "A"
     },
     {
-     "t": "Brodsky et al. · 2025 · Am J Psychiatry",
-     "sourceId": "brodsky-2025",
+     "t": "Linehan et al. · 2006 · Arch Gen Psychiatry",
+     "sourceId": "linehan-2006-dbt-vs-experts",
      "key": "B"
     },
     {
-     "t": "Chieze et al. · 2019 · Front Psychiatry",
-     "sourceId": "chieze-2019-seclusion-restraint-effects",
+     "t": "Links et al. · 2025 · Am J Psychother",
+     "sourceId": "links-ross-2025",
      "key": "C"
     },
     {
@@ -812,13 +812,13 @@
    "stem": "This claim on safety_events.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Caldirola et al. · 2023 · Expert Rev Neurother",
-     "sourceId": "caldirola-2023-panic-older-adults",
+     "t": "Brunner et al. · 2025 · J Gen Intern Med",
+     "sourceId": "brunner-2025-benzodiazepine-taper",
      "key": "A"
     },
     {
-     "t": "Hong et al. · 2025 · PLoS One",
-     "sourceId": "hong-2025",
+     "t": "Cuijpers et al. · 2007 · Clin Psychol Rev",
+     "sourceId": "cuijpers-2007",
      "key": "B"
     },
     {
@@ -828,8 +828,8 @@
      "key": "C"
     },
     {
-     "t": "Uphoff et al. · 2020 · Cochrane Database Syst Rev",
-     "sourceId": "uphoff-2020-behavioural-activation",
+     "t": "Nasreddine et al. · 2005 · Journal of the American Geriatrics Society",
+     "sourceId": "nasreddine-2005-moca",
      "key": "D"
     }
    ],
@@ -1212,13 +1212,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Henken et al. · 2007 · Cochrane Database Syst Rev",
-     "sourceId": "henken-2007-family-therapy-depression-cochrane",
+     "t": "American Academy of Child and Adolescent Psychiatry · 2026",
+     "sourceId": "aacap-parameters",
      "key": "A"
     },
     {
-     "t": "Nasreddine et al. · 2005 · Journal of the American Geriatrics Society",
-     "sourceId": "nasreddine-2005-moca",
+     "t": "Rodolico et al. · 2022 · Lancet Psychiatry",
+     "sourceId": "rodolico-2022-family-nma",
      "key": "B"
     },
     {
@@ -1252,24 +1252,24 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "American Psychiatric Association · 2011",
-     "sourceId": "apa-violence-risk-assessment-2011",
-     "key": "A"
-    },
-    {
      "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
      "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
-     "key": "B"
+     "key": "A"
     },
     {
      "t": "Wesseloo et al. · 2016 · The American Journal of Psychiatry",
      "c": true,
      "sourceId": "wesseloo-2016-postpartum-relapse",
+     "key": "B"
+    },
+    {
+     "t": "Williams et al. · 2022 · Cochrane Database Syst Rev",
+     "sourceId": "williams-2022-cochrane-ptsd-pharmacotherapy",
      "key": "C"
     },
     {
-     "t": "Wienicke et al. · 2023 · Clin Psychol Rev",
-     "sourceId": "wienicke-2023",
+     "t": "Winkelman et al. · 2025 · J Clin Sleep Med",
+     "sourceId": "winkelman-2025-aasm-rls",
      "key": "D"
     }
    ],
