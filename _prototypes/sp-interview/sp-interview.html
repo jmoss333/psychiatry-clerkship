@@ -2138,7 +2138,7 @@ function App(){
     e(Ribbon,{line:ribbonLine}),
     (showSettings&&cfg)?e('div',{className:'card'},
       e('h2',null,'Connect to the live AI patient'),
-      e('p',{style:{fontSize:'.82rem',color:'var(--text-mid)',marginTop:0}},'Enter the passcode from Dr. Moss. It is kept only for this browser tab.'),
+      e('p',{style:{fontSize:'.82rem',color:'var(--text-mid)',marginTop:0}},'Enter the passcode from Dr. Moss. The passcode is kept only for this browser tab.'),
       e('label',{style:{fontWeight:600,fontSize:'.82rem'},htmlFor:'cfg_pc'},'Passcode'),
       e('input',{id:'cfg_pc',ref:passcodeRef,type:'password',className:'cfgin',value:cfg.pc,autoComplete:'off',
         onChange:function(ev){setCfg(Object.assign({},cfg,{pc:ev.target.value}));}}),
