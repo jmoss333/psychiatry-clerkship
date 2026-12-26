@@ -205,9 +205,9 @@
       "researchScore": 80,
       "review": {
         "verdict": "partial",
-        "gap": "Students have no rehearsal surface (the library says so itself; a simulation is planned as WP-11). Residents have the Agitation Ladder trainer. No observed assessment exists for either group.",
+        "gap": "Students and residents now have the De-escalation Rehearsal, and the restraint practice case opens with the escalation. Still no observed assessment of de-escalation itself; the required-encounters row only records exposure.",
         "reviewedAt": "2026-12-25",
-        "commit": "3f4c1c02",
+        "commit": "65ce287e",
         "computedAtReview": "yes"
       }
     },
@@ -232,10 +232,10 @@
       "researchRank": 8,
       "researchScore": 76,
       "review": {
-        "verdict": "partial",
-        "gap": "Residents have the Post-Event Learning Huddle for the debrief. No practice of the order and monitoring steps, nothing for students, and no assessment beyond quiz items.",
+        "verdict": "yes",
+        "gap": "The practice case walks the decision, the order, the face-to-face evaluation, release, documentation and debrief on both sites; three signed-off quiz items assess it. No observed assessment, which fits a resident-level skill students only watch.",
         "reviewedAt": "2026-12-25",
-        "commit": "3f4c1c02",
+        "commit": "65ce287e",
         "computedAtReview": "yes"
       }
     },
@@ -315,10 +315,10 @@
       "level": "both",
       "review": {
         "verdict": "partial",
-        "gap": "No teaching on taking a substance history or using a screening tool.",
+        "gap": "The Jan 11 alcohol-withdrawal case on a surgical ward now gives practice at asking about drinking. Still no teaching page on taking a substance history or using a screening tool.",
         "reviewedAt": "2026-12-25",
-        "commit": "3f4c1c02",
-        "computedAtReview": "partial"
+        "commit": "65ce287e",
+        "computedAtReview": "yes"
       }
     },
     {
@@ -490,11 +490,11 @@
       "researchRank": 7,
       "researchScore": 78,
       "review": {
-        "verdict": "partial",
-        "gap": "An objective and a form exist, and residents have the Post-Event Learning Huddle, but no page teaches what counts as an event or how to report one, and there are no quiz items.",
+        "verdict": "yes",
+        "gap": "A teaching page with a debrief exercise now covers what counts and how to report, and the DO-4 form assesses it. Its two quiz items are drafts awaiting sign-off.",
         "reviewedAt": "2026-12-25",
-        "commit": "3f4c1c02",
-        "computedAtReview": "partial"
+        "commit": "65ce287e",
+        "computedAtReview": "yes"
       }
     },
     {
@@ -928,6 +928,16 @@
           "C18"
         ]
       },
+      "04_Acute_and_Safety/Agitation_and_Restraint/restraint_seclusion_practice_case.md": {
+        "roles": [
+          "teach",
+          "practice"
+        ],
+        "competencies": [
+          "C16",
+          "C18"
+        ]
+      },
       "04_Acute_and_Safety/Catatonia/bfcrs.html": {
         "roles": [
           "teach"
@@ -970,6 +980,15 @@
         ],
         "competencies": [
           "C20"
+        ]
+      },
+      "04_Acute_and_Safety/Safety_Events/safety_event_reporting_inpatient_teaching.md": {
+        "roles": [
+          "teach",
+          "practice"
+        ],
+        "competencies": [
+          "C37"
         ]
       },
       "04_Acute_and_Safety/Suicide_Risk_and_Safety_Planning/columbia-cssrs-screener.html": {
@@ -1530,6 +1549,54 @@
           "C12",
           "C19",
           "C26"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2027-01-04_agitation-in-mania-de-escalation_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C08",
+          "C16"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2027-01-04_agitation-in-mania-de-escalation_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C08",
+          "C16",
+          "C17"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2027-01-11_alcohol-withdrawal-surgical-ward_MS3.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C20",
+          "C21",
+          "C24"
+        ]
+      },
+      "08_Cases_and_Simulation/case-of-the-week/2027-01-11_alcohol-withdrawal-surgical-ward_Resident.md": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C20",
+          "C21",
+          "C24",
+          "C28"
+        ]
+      },
+      "08_Cases_and_Simulation/deescalation-rehearsal.html": {
+        "roles": [
+          "practice"
+        ],
+        "competencies": [
+          "C16"
         ]
       },
       "08_Cases_and_Simulation/family-listening-lab.html": {
@@ -2576,6 +2643,12 @@
       ],
       "qb_saf_016": [
         "C15"
+      ],
+      "qb_saf_017": [
+        "C37"
+      ],
+      "qb_saf_018": [
+        "C37"
       ],
       "qb_sud_001": [
         "C08",
