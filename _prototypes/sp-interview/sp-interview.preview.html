@@ -1857,7 +1857,7 @@ function App(){
   }
   function loadCfg(){ var ep=previewConfig.endpoint===null?'https://sp-interview-proxy.netlify.app/api/sp':previewConfig.endpoint; clearLegacyPasscode();
     try{ep=localStorage.getItem('cw_sp_endpoint')||ep;}catch(x){}
-    return {ep:ep,pc:readPasscode(),pilotCode:pilotCodeFor(ep),msg:''}; }
+    return {ep:ep,pc:readPasscode(),pilotCode:pilotCodeFor(ep),msg:'',detail:'',showAddress:!ep}; }
   function openSettings(){ setCfg(loadCfg()); setShowSettings(true); }
   function cancelProviderCheck(){
     var generation=providerCheckRef.current.generation+1;
@@ -1873,14 +1873,14 @@ function App(){
     pilotAccessRef.current=null;
     writePasscode(pc);setShowSpokenConsent(false);pendingBeginRef.current=null;
     refreshRealtimeHealth('', '');
-    setCfg(Object.assign({},cfg,{msg:'Testing…'}));
+    setCfg(Object.assign({},cfg,{msg:'Testing…',detail:''}));
     fetch(ep,{headers:{'x-student-key':pc},cache:'no-store',signal:abortController?abortController.signal:undefined})
       .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j,status:r.status};});})
       .then(function(res){
         if(providerCheckRef.current.generation!==generation||(abortController&&abortController.signal.aborted)||providerModeRef.current!=='live')return null;
         providerCheckRef.current.abort=null;
         var detail=res.j&&res.j.error,setupError=typeof detail==='string'?detail:detail&&typeof detail.message==='string'?detail.message:'HTTP '+res.status;
-        setCfg(function(c){return Object.assign({},c,{msg:res.ok?('✓ Connected — pack v'+res.j.packVersion+' ('+res.j.packStatus+'), actor '+res.j.actorModel):('✗ '+setupError)});});
+        setCfg(function(c){return Object.assign({},c,{msg:res.ok?'✓ Connected. Close this panel and choose a patient.':('✗ '+setupError),detail:res.ok?('Case pack v'+res.j.packVersion+' ('+res.j.packStatus+'), patient model '+res.j.actorModel):''});});
         if(!res.ok)return null;
         if(E&&E.provider&&('passcode' in E.provider)){E.provider.endpoint=ep;E.provider.passcode=pc;}
         setActorIssue(function(issue){var auth=issue&&issue.error&&(issue.error.status===401||issue.error.code==='unauthorized');return auth?Object.assign({},issue,{authRecovered:true,error:Object.assign({},issue.error,{message:'Connection restored. Restart this room before sending another live turn.'})}):issue;});
@@ -1892,7 +1892,7 @@ function App(){
           setCfg(function(c){return Object.assign({},c,{msg:message});});
         });
       })
-      .catch(function(err){if(providerCheckRef.current.generation!==generation||(abortController&&abortController.signal.aborted))return;providerCheckRef.current.abort=null;setCfg(function(c){return Object.assign({},c,{msg:'✗ Could not reach endpoint ('+err.message+')'});});});
+      .catch(function(err){if(providerCheckRef.current.generation!==generation||(abortController&&abortController.signal.aborted))return;providerCheckRef.current.abort=null;setCfg(function(c){return Object.assign({},c,{msg:'✗ Could not reach the live AI patient ('+err.message+')'});});});
   }
   function clearPasscode(){ cancelProviderCheck();pilotAccessRef.current=null;writePasscode(''); clearLegacyPasscode();setShowSpokenConsent(false);pendingBeginRef.current=null;
     if(E&&E.provider&&('passcode' in E.provider)){E.provider.passcode='';}
@@ -2129,9 +2129,9 @@ function App(){
         onClick:function(){var nx=provMode==='mock'?'live':'mock';cancelProviderCheck();providerModeRef.current=nx;setProvMode(nx);setShowSpokenConsent(false);pendingBeginRef.current=null;
           if(nx!=='live'){setShowSettings(false);refreshRealtimeHealth('', '');}
           if(nx==='live'){var ep='';try{ep=localStorage.getItem('cw_sp_endpoint')||'';}catch(x){} if(!ep)openSettings();}},
-        title:'Mock runs offline. Live uses the sp-proxy endpoint (key stays on the server).'},
-        provMode==='mock'?'● Mock patient (offline)':'● Live patient (LLM proxy)'),
-      provMode==='live'?e('button',{className:'badge mode',disabled:S.screen!=='select'||showSpokenConsent,onClick:openSettings,title:'Configure live endpoint + passcode'},'⚙ setup'):null,
+        title:'The live AI patient answers in its own words and needs the passcode. The offline patient follows a script and needs nothing.'},
+        provMode==='mock'?'● Scripted patient (offline)':'● Live AI patient'),
+      provMode==='live'?e('button',{className:'badge mode',disabled:S.screen!=='select'||showSpokenConsent,onClick:openSettings,title:'Enter the passcode for the live AI patient'},'⚙ setup'):null,
       e('label',{className:'visually-hidden',htmlFor:'room_mode'},'Room'),
       e('select',{id:'room_mode',ref:roomModeRef,className:'audiosel','aria-label':'Room',value:roomMode,disabled:S.screen==='selfassess'||S.screen==='debrief'||showSpokenConsent,onChange:function(ev){chooseRoomMode(ev.target.value);}},
         e('option',{value:'spoken'},'Spoken room — talk with the patient'),
@@ -2139,11 +2139,8 @@ function App(){
         e('option',{value:'typed-device'},'Typed room · replies read aloud')))),
     e(Ribbon,{line:ribbonLine}),
     (showSettings&&cfg)?e('div',{className:'card'},
-      e('h2',null,'Live mode setup'),
-      e('p',{style:{fontSize:'.82rem',color:'var(--text-mid)',marginTop:0}},'Paste the sp-proxy endpoint URL and the passcode from Dr. Moss. The endpoint is saved in this browser. The passcode is kept only for this browser tab. The API key never leaves the server.'),
-      e('label',{style:{fontWeight:600,fontSize:'.82rem'},htmlFor:'cfg_ep'},'Endpoint URL'),
-      e('input',{id:'cfg_ep',type:'url',className:'cfgin',placeholder:'https://<sp-proxy-site>.netlify.app/api/sp',value:cfg.ep,
-        onChange:function(ev){setCfg(Object.assign({},cfg,{ep:ev.target.value,pilotCode:'',msg:''}));}}),
+      e('h2',null,'Connect to the live AI patient'),
+      e('p',{style:{fontSize:'.82rem',color:'var(--text-mid)',marginTop:0}},'Enter the passcode from Dr. Moss. It is kept only for this browser tab.'),
       e('label',{style:{fontWeight:600,fontSize:'.82rem'},htmlFor:'cfg_pc'},'Passcode'),
       e('input',{id:'cfg_pc',ref:passcodeRef,type:'password',className:'cfgin',value:cfg.pc,autoComplete:'off',
         onChange:function(ev){setCfg(Object.assign({},cfg,{pc:ev.target.value}));}}),
@@ -2153,6 +2150,14 @@ function App(){
         e('input',{id:'cfg_pilot',type:'password',className:'cfgin',value:cfg.pilotCode,autoComplete:'off','aria-describedby':'cfg_pilot_help',
           onChange:function(ev){setCfg(Object.assign({},cfg,{pilotCode:ev.target.value,msg:''}));}}),
         e('p',{id:'cfg_pilot_help',style:{fontSize:'.82rem'}},'Enter the code from your supervisor for a spoken visit with Dana. Refreshing this page clears the pilot code.')),
+      /* The address is already filled in for learners, so it stays folded; it opens by itself only
+         when there is no address to connect to. */
+      e('details',{open:cfg.showAddress},
+        e('summary',null,'Connection details (for faculty)'),
+        e('label',{style:{fontWeight:600,fontSize:'.82rem'},htmlFor:'cfg_ep'},'Endpoint URL'),
+        e('input',{id:'cfg_ep',type:'url',className:'cfgin',placeholder:'https://<sp-proxy-site>.netlify.app/api/sp',value:cfg.ep,
+          onChange:function(ev){setCfg(Object.assign({},cfg,{ep:ev.target.value,pilotCode:'',msg:''}));}}),
+        cfg.detail?e('p',{style:{fontSize:'.82rem'}},cfg.detail):null),
       cfg.msg?e('p',{style:{fontSize:'.82rem',fontWeight:600,color:cfg.msg.indexOf('✓')===0?'var(--success)':'var(--warning)'}},cfg.msg):null,
       e('div',{style:{display:'flex',gap:'10px',flexWrap:'wrap'}},
         e('button',{className:'btn primary',onClick:saveAndTest,disabled:!(cfg.ep||'').trim()},'Save & test connection'),
