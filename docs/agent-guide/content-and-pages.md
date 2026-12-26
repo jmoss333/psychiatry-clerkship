@@ -41,6 +41,23 @@ Every rule below is tagged with what enforces it: `[gate: …]` names the check 
   audience) for external clinical review. Reads the **builds**, not the source tree, so it
   reflects nav order and audience scoping. Report-only; regenerate after building both sites.
 
+### Competency tags live in one file, never in a page or a question — [gate: tests/competency-map.test.mjs]
+- `competency_map.json` (repo root) labels every shipped page, practice case, assessment form
+  and quiz item with the competency codes (C01–C44) it serves. **Do not put a competency tag
+  inside a page or a question**: the text there is bound to an attestation hash, and a tag in
+  it would reopen a faculty sign-off for a label. Renaming or removing a tagged page, case or
+  question means renaming or removing it in the map in the same PR; the test fails on a
+  reference to something that no longer exists.
+- `python3 13_Faculty_Resources/_automation/competency_coverage.py` rebuilds the coverage
+  table (taught / practiced / assessed, students and residents) and lists what is **not yet
+  tagged**. Completeness is report-only: a new page may land untagged (`--strict` fails on it
+  and is not wired into CI). A page that serves no competency (a reading list, a week map)
+  goes under `untagged.pages` with a reason.
+- The computed verdict only knows a tag exists. `review.verdict` is the human reading of the
+  row and `review.computedAtReview` the computed verdict it was read against; the report marks
+  a row "changed since review" when today's differs. Re-read the row and update all three
+  together. Tags are an editorial aid, not a faculty attestation.
+
 ### Every claim about a paper needs that paper's own words — [gate: 13_Faculty_Resources/_automation/validate_evidence_annotations.py]
 - **Every claim the library makes about a paper needs that paper's own words.**
   `evidence_annotations.json` stores a verbatim `sourceSpan` per source and
