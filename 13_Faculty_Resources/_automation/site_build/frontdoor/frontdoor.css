@@ -143,6 +143,11 @@
  * line 166) -- this modifier corrects both without duplicating the shared color/token. */
 .fd-tip--setup{margin:22px 0 0;font-size:var(--fd-font-sm)}
 
+/* Step 1's way in for someone with no role: one line and one link, below the learner's choices. */
+.fd-setup__visit{margin-top:var(--fd-space-8);padding-top:var(--fd-space-6);border-top:1px solid var(--fd-line);font-size:var(--fd-font-md);color:var(--fd-text-mid)}
+.fd-setup__visit p{margin:0}
+.fd-setup__visit a{display:inline-flex;align-items:center;min-height:44px;color:var(--fd-teal-deep);font-weight:600}
+
 /* ═══ Shell: header and tabs ═════════════════════════════════════════════════ */
 
 .fd-header{

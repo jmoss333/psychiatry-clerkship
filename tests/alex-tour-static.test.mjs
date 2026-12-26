@@ -191,7 +191,7 @@ test('preserves the standardized-patient setup runbook and safety language', () 
   for (const text of [
     'Open The Interview Room.',
     'Select ⚙ setup.',
-    'Live patient (LLM proxy)',
+    'Live AI patient',
     'Enter the passcode sent separately by Joshua.',
     'Save & test connection',
     'After Connected, choose Supported or Realistic.',
