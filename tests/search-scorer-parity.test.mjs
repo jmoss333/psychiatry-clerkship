@@ -61,3 +61,14 @@ test("both scorers fall back to no normalisation on a pre-avgLen index", () => {
   assert.match(spa, /if\s*\(\s*avg\s*<=\s*0\s*\|\|\s*L\s*<=\s*0\s*\)\s*return\s+1\s*;/);
   assert.match(gate, /if\s+avg_len\s*<=\s*0\s+or\s+length\s*<=\s*0\s*:\s*\n\s*return\s+1\.0/);
 });
+
+test("the Case of the Week factor is the same number in both scorers, and both apply it", () => {
+  const inSpa = spa.match(/var\s+COTW_SCORE_FACTOR\s*=\s*([0-9.]+)\s*;/);
+  const inGate = gate.match(/^COTW_SCORE_FACTOR\s*=\s*([0-9.]+)\s*$/m);
+  assert.ok(inSpa, "spa_index.html must declare `var COTW_SCORE_FACTOR=<number>;`");
+  assert.ok(inGate, "check_search_quality.py must declare `COTW_SCORE_FACTOR = <number>`");
+  assert.equal(Number(inSpa[1]), Number(inGate[1]), "COTW_SCORE_FACTOR diverged between the scorers");
+  assert.ok(Number(inSpa[1]) > 0 && Number(inSpa[1]) < 1, "the factor must demote, not remove or boost");
+  assert.match(spa, /indexOf\('cotw_'\)===0\) s\*=COTW_SCORE_FACTOR;/, "the SPA scorer must apply the factor to cotw_ pages");
+  assert.match(gate, /startswith\("cotw_"\):\n\s+final_score \*= COTW_SCORE_FACTOR/, "the gate must apply the factor to cotw_ pages");
+});

@@ -12,7 +12,7 @@
  *   - FD_SITE_MANIFEST (inlined)     the {status,riskKind,riskLevel} triplet behind Library,
  *                                    Essentials, Today and search badges
  *   - FD_TOPIC_META (inlined) and
- *     topic_meta.json (fetched)      facultyReview, behind the "✓ faculty-attested" lines
+ *     topic_meta.json (tools only)   facultyReview, behind the "✓ faculty-attested" lines
  *   - search-index.json (fetched)    the same triplet on legacy search rows
  * tool-governance.json is not listed: no Front Door surface reads it (tools do, and no visual
  * baseline opens a tool). Anything else carrying review state would be a new channel; the

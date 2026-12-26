@@ -1,4 +1,44 @@
 {
+  "cotw_20270111_etohsurg_ms3.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New Case of the Week drafted 2026-12-25; not yet read by faculty.",
+    "at": "2026-12-25",
+    "by": "Pending faculty review"
+  },
+  "cotw_20270111_etohsurg_res.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New Case of the Week drafted 2026-12-25; not yet read by faculty.",
+    "at": "2026-12-25",
+    "by": "Pending faculty review"
+  },
+  "cotw_20270104_deescalation_ms3.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New Case of the Week drafted 2026-12-25; not yet read by faculty.",
+    "at": "2026-12-25",
+    "by": "Pending faculty review"
+  },
+  "cotw_20270104_deescalation_res.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New Case of the Week drafted 2026-12-25; not yet read by faculty.",
+    "at": "2026-12-25",
+    "by": "Pending faculty review"
+  },
   "cotw_20261005_mddaug_ms3.md": {
     "status": "reviewed",
     "risk": {
@@ -1651,6 +1691,16 @@
     "contentHash": "c55c0ea6c0554e268b90303e25b7218b3f0b029b",
     "clinicalHash": "d335c609a86be8e8e7799e25085b8e3dbbb75b40"
   },
+  "ms3_book_catalog.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "general",
+      "level": "low"
+    },
+    "reason": "New MS3-only OUR Place reading catalog; awaiting initial faculty review.",
+    "at": "2026-11-19",
+    "by": "Pending faculty review"
+  },
   "cotw_20261123_bpd_ms3.md": {
     "status": "reviewed",
     "risk": {
@@ -1716,5 +1766,55 @@
     "by": "Joshua Moss, MD",
     "contentHash": "53348a156ca564630563b7e721aff29da2f30a7c",
     "clinicalHash": "73127cbce277fb48200e2f9bc40034b90609c85b"
+  },
+  "safety_events.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New page on recognizing, reporting and debriefing safety events; pending faculty review.",
+    "at": "2026-12-25",
+    "by": "Pending faculty review"
+  },
+  "restraint_case.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "high"
+    },
+    "reason": "New practice case on restraint and seclusion with a federal-rule summary; pending faculty review.",
+    "at": "2026-12-25",
+    "by": "Pending faculty review"
+  },
+  "deescalation-rehearsal.html": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "high"
+    },
+    "reason": "New rehearsal tool for verbal de-escalation; pending faculty review.",
+    "at": "2026-12-25",
+    "by": "Pending faculty review"
+  },
+  "cotw_20261102_moud_ms3.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New Case of the Week (Opioid use disorder - intoxication, withdrawal, MOUD; MS3) added 2026-11-02; awaiting faculty attestation.",
+    "at": "2026-11-02",
+    "by": "Pending faculty review"
+  },
+  "cotw_20261102_moud_res.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New Case of the Week (Opioid use disorder - intoxication, withdrawal, MOUD; resident) added 2026-11-02; awaiting faculty attestation.",
+    "at": "2026-11-02",
+    "by": "Pending faculty review"
   }
 }

@@ -22,7 +22,9 @@ type scale.
 At **1000px and wider**, a 180–220px sticky contents/finder margin sits beside the header and
 reading column. Week navigation remains accessible after the article. At every width, DOM order
 is the original identity/title/lead, then the contents/finder margin, then teaching and week
-navigation. Below 1000px these follow natural single-column flow; the contents disclosure starts collapsed. The
+navigation. Below 1000px these follow natural single-column flow; the contents disclosure starts collapsed.
+Since 2026-12-25 it shares one row with the practice shortcut, and the finder and Print appear when
+it opens, so the teaching starts on the first phone screen. The
 breakpoint deliberately matches the existing shell policy. At 640px and narrower, comparison
 tables retain enough column width to remain understandable inside their own scrolling region;
 the first column stays visible while scrolling. The alternate row view remains available by

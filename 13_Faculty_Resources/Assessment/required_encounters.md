@@ -37,7 +37,7 @@ ward, the matching card (last column) documents it.
 | 5 | Delirium or cognitive disorder | Consult service, emergency department, or inpatient unit | participate | Reasoning case in the Diagnostic Reasoning Workbench: `diagnostic-reasoning.html`, case `delirium_vs_psychosis_001` | DO-1 row 7; DO-2 row 6 | 1–2 |
 | 6 | Capacity question | Inpatient unit or consult service | observe | Capacity interview simulation (planned: WP-11). Until it exists: OSCE station 2, capacity to refuse medical treatment (`osce.md`), with a faculty rater, after the capacity module (`capacity.html`) | No DO card; discuss at the midpoint | 5 |
 | 7 | Family meeting or collateral call | Inpatient unit | participate | Family sim and communication cases: `family-systems.html`; `communication-practice.html` cases `family_meeting_opening_001` and `collateral_questions_001`; OSCE station 5, family meeting agenda before discharge (`osce.md`) | DO-4 variant A or B | 4–5 |
-| 8 | Agitation event (observed) | Inpatient unit or emergency department | observe | Agitation de-escalation simulation (planned: WP-11). Until it exists there is no rehearsal surface: the student reads `agitation.md` and debriefs an observed event with the preceptor | DO-4 variant D, if a team debrief follows | 1 (recognition), 5 |
+| 8 | Agitation event (observed) | Inpatient unit or emergency department | observe | De-escalation Rehearsal (`deescalation-rehearsal.html`, pending faculty review), said aloud with a preceptor or resident watching, after `agitation.md` | DO-4 variant D, if a team debrief follows | 1 (recognition), 5 |
 | 9 | A child or adolescent case | Emergency department, consult service, or outpatient clinic | observe | Child and adolescent module cases (planned: WP-9) | DO-1, if the student interviews | 4 |
 
 ## Notes for the clerkship director
@@ -55,9 +55,9 @@ ward, the matching card (last column) documents it.
 - **Attestation status of the simulated alternatives (as of 2026-09-24).** The Interview Room
   case pack (Dana, Marcus, Ray) is faculty-reviewed. The communication, reasoning, and
   family-practice pages are attested, but the scenarios inside them are still drafts; WP-10 binds
-  scenario content to attestation. Three alternatives do not exist yet and are labelled with the
-  work package that builds them (WP-11 for the capacity and de-escalation simulations, WP-9 for
-  the child cases).
+  scenario content to attestation. The De-escalation Rehearsal was drafted on 2026-12-25 and is
+  pending faculty review. Two alternatives do not exist yet and are labelled with the work package
+  that builds them (WP-11 for the capacity simulation, WP-9 for the child cases).
 - **An encounter met only in simulation** should be named in the student's end-of-rotation
   record in the school's system, so that the school's monitoring (LCME 8.6) can see which
   experiences were simulated.

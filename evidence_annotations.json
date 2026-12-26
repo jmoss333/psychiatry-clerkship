@@ -4690,6 +4690,83 @@
           ]
         }
       ]
+    },
+    {
+      "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:pubmed:29032707",
+        "retrievedAt": "2026-12-25",
+        "pmid": "29032707",
+        "doi": "10.1176/appi.ps.201700224",
+        "sourceSpan": "Approximately one in five patients experienced a patient safety event. The most frequently occurring events were medication errors (which include delayed and missed doses) (17.2%), followed by adverse drug events (4.1%), falls (2.8%), and assault (1.0%). Most patient safety events (94.9%) resulted in little harm or no harm, and more than half (56.6%) of the events were deemed preventable."
+      },
+      "claims": [
+        {
+          "claimId": "vha-psych-units-safety-events-common-low-harm",
+          "claimText": "On psychiatric units in the Veterans Health Administration, about one in five patients had a safety event; medication errors, including delayed and missed doses, were the most frequent; most events caused little or no harm, and more than half were judged preventable.",
+          "claimTerms": [
+            "one in five patients",
+            "medication errors (which include delayed and missed doses)",
+            "little harm or no harm",
+            "more than half"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "safety_events.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "chieze-2019-seclusion-restraint-effects",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:pubmed:31404294",
+        "retrievedAt": "2026-12-25",
+        "pmid": "31404294",
+        "doi": "10.3389/fpsyt.2019.00491",
+        "sourceSpan": "Estimation of post-traumatic stress disorder incidence after intervention varies from 25% to 47% and, thus, is not negligible, especially for patients with past traumatic experiences."
+      },
+      "claims": [
+        {
+          "claimId": "restraint-seclusion-ptsd-range",
+          "claimText": "In a systematic review of seclusion and restraint in adult psychiatry, the estimated incidence of post-traumatic stress disorder after the intervention ranged from 25% to 47%.",
+          "claimTerms": [
+            "post-traumatic stress disorder incidence after intervention",
+            "25% to 47%"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "restraint_case.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "valimaki-2025-post-incident-debriefing-cochrane",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:pubmed:40421603",
+        "retrievedAt": "2026-12-25",
+        "pmid": "40421603",
+        "doi": "10.1002/14651858.CD014487.pub2",
+        "sourceSpan": "Considering the available evidence, it is not possible to arrive at definitive conclusions that post-incident debriefing after coercive measures is effective for people with schizophrenia or schizophrenia-type psychosis."
+      },
+      "claims": [
+        {
+          "claimId": "post-incident-debriefing-effect-unknown",
+          "claimText": "A Cochrane review could not conclude that post-incident debriefing after coercive measures is effective for people with schizophrenia-type psychosis.",
+          "claimTerms": [
+            "not possible to arrive at definitive conclusions",
+            "post-incident debriefing after coercive measures"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "restraint_case.md"
+          ]
+        }
+      ]
     }
   ]
 }
