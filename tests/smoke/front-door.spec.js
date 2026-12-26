@@ -3540,8 +3540,9 @@ async function guideRenderedInventory(page) {
     // Exclude enhancement-only controls and the alternative table view, never authored nodes.
     // .fd-ref-evidence is the collapsed verified-excerpt box the reader appends inside a cited
     // reference (fd_ref_evidence.js) and .fd-page-changed the one-time changed-page notice
-    // (fd_page_changed.js): both are added by the reader, not authored on the page.
-    root.querySelectorAll('.sec-chev, .sec-toolbar, .pgfb, .fd-guide-table-controls, .fd-guide-table-rows, .table-scroll-hint, .fd-ref-evidence, .fd-page-changed')
+    // (fd_page_changed.js): both are added by the reader, not authored on the page. So is .fd-rq,
+    // the "Check yourself" question after a section (fd_reading_question.js).
+    root.querySelectorAll('.sec-chev, .sec-toolbar, .pgfb, .fd-guide-table-controls, .fd-guide-table-rows, .table-scroll-hint, .fd-ref-evidence, .fd-page-changed, .fd-rq')
       .forEach(el => el.remove());
     const normalize = text => text.replace(/\s+/g, ' ').trim();
     const text = element => normalize(element.textContent);
@@ -9456,6 +9457,87 @@ for (const ref of ['agitation.md', 'suicide.md', 'delirium.md']) {
     await expectHealthy(page);
   });
 }
+
+// "Check yourself" (2026-12-25): one attested question after the section it tests. The question is
+// stubbed, so this never depends on which bank items are attested today.
+async function openReadingQuestion(page, testInfo, { fail = 0 } = {}) {
+  const item = {
+    pages: ['agitation.md'], category: 'safety', stem: 'Stub stem?', why: 'Stub reason.', pearl: 'Stub pearl.',
+    options: ['A', 'B', 'C', 'D'].map(key => ({
+      key, t: `Choice ${key}`, ...(key === 'B' ? { c: true } : {}),
+      ...(key === 'A' ? { trap: { name: 'Stub trap', note: 'Stub note.' } } : {}),
+    })),
+  };
+  let requests = 0;
+  await page.route('**/reading_questions.json', async route => {
+    requests += 1;
+    if (requests <= fail) return route.fulfill({ status: 503, body: '' });
+    return route.fulfill({ json: { schemaVersion: 1, questions: { stub: item } } });
+  });
+  await page.route(url => url.pathname === '/', async route => {
+    const response = await route.fetch();
+    const html = await response.text();
+    expect(html).toMatch(/var FD_READING_QUESTIONS=/);
+    await route.fulfill({ response, body: html.replace(/var FD_READING_QUESTIONS=.*;/,
+      'var FD_READING_QUESTIONS={"agitation.md":[{"id":"stub","after":"Restraint and seclusion"}]};') });
+  });
+  await seedApp(page, testInfo);
+  await page.goto('/?page=agitation.md');
+  const card = page.locator('.fd-article__body .fd-rq');
+  await expect(card).toHaveCount(1);
+  return { card, requests: () => requests };
+}
+
+for (const [name, viewport] of [['phone', PHONE], ['laptop', { width: 1280, height: 800 }]]) {
+  test(`reading question: closed until tapped, then answered in place (${name})`, async ({ page }, testInfo) => {
+    await page.setViewportSize(viewport);
+    const { card, requests } = await openReadingQuestion(page, testInfo);
+    // The last thing in its section, whether or not this page folds its sections.
+    expect(await card.evaluate(el => {
+      const before = [...el.closest('.fd-article__body').querySelectorAll('h2')]
+        .filter(h => h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+      return {
+        heading: before.at(-1).textContent.trim(),
+        last: !el.nextElementSibling || el.nextElementSibling.tagName === 'H2',
+      };
+    })).toEqual({ heading: expect.stringContaining('Restraint and seclusion'), last: true });
+    expect(requests(), 'reading the page asks for nothing').toBe(0);
+
+    const toggle = card.locator('.fd-rq__toggle');
+    expect((await toggle.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    await toggle.click();
+    const options = card.locator('.fd-rq__option');
+    await expect(options).toHaveCount(4);
+    for (const height of await options.evaluateAll(els => els.map(el => el.getBoundingClientRect().height))) {
+      expect(height).toBeGreaterThanOrEqual(44);
+    }
+    await options.nth(0).focus();
+    await page.keyboard.press('Enter');
+    await expect(card.locator('.fd-rq__verdict')).toHaveText('Not quite. The answer is B.');
+    await expect(card.locator('.fd-rq__feedback')).toContainText('Stub trap');
+    await expect(options.nth(0)).toBeFocused();
+    await expect(options.nth(0)).toContainText('Your answer. Trap: Stub trap');
+    await expect(options.nth(1)).toContainText('Correct answer');
+    // dispatchEvent, because Playwright's click waits for an aria-disabled button to be enabled.
+    await options.nth(1).dispatchEvent('click');
+    await expect(card.locator('.fd-rq__verdict'), 'the first answer stands').toHaveText('Not quite. The answer is B.');
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('cw_qb_v1')).stub))
+      .toMatchObject({ correct: false, source: 'reading', confidence: null, cat: 'safety' });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    await expectHealthy(page);
+  });
+}
+
+test('reading question: a failed load says so and reopening tries again', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const { card } = await openReadingQuestion(page, testInfo, { fail: 1 });
+  const toggle = card.locator('.fd-rq__toggle');
+  await toggle.click();
+  await expect(card.locator('.fd-rq__wait')).toContainText('didn’t load');
+  await toggle.click();
+  await toggle.click();
+  await expect(card.locator('.fd-rq__option')).toHaveCount(4);
+});
 
 test('one-thread Phase 3 reader: one status line, folded practice row, Next in this thread', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 800 });

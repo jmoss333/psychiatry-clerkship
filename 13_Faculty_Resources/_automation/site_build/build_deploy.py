@@ -874,6 +874,20 @@ if _spa_t.count(_content_updates.NEEDLE)!=1:
     raise SystemExit(1)
 _spa_t=_spa_t.replace(_content_updates.NEEDLE,_content_updates.inline(OUT+"/content"))
 print("content updates (ms3): %d marked page(s)"%len(_content_updates.derive(OUT+"/content")))
+# "Check yourself" inside a reading (fd_reading_question.js): placements from
+# reading_questions.json, words from the released bank only. Checked against the BUILT pages, so a
+# renamed heading aborts here instead of quietly losing the question.
+import reading_questions as _reading_questions
+if _spa_t.count(_reading_questions.NEEDLE)!=1:
+    print("BUILD ABORTED — FD_READING_QUESTIONS needle missing or duplicated in spa_index.html")
+    raise SystemExit(1)
+try:
+    _rq_index,_rq_withheld=_reading_questions.build(OUT,_qb_public,json.load(open(LIB+"/question_bank.json",encoding="utf-8")))
+except ValueError as _rq_err:
+    print("BUILD ABORTED —",_rq_err)
+    raise SystemExit(1)
+_spa_t=_spa_t.replace(_reading_questions.NEEDLE,"var FD_READING_QUESTIONS=%s;"%frontdoor_catalog._inline_json(_rq_index))
+print("reading questions: %d page(s)%s"%(len(_rq_index),"; withheld until attested: "+", ".join(_rq_withheld) if _rq_withheld else ""))
 # "Presenting tomorrow" (F4, 2026-10-18): which fields and links each hospital phase shows, and
 # the syndromes that qualify on this site (presenting_tomorrow.py over topic_hubs.json, topic_meta
 # and the case registries). Validated here -- a syndrome x phase cell that would render fewer than

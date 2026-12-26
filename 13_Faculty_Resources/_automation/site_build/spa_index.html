@@ -737,6 +737,11 @@
      since you read it" rows (fd_today.js fdUpdatedReads). Same verified-needle injection as
      FD_COTW_NEWEST; the resident build swaps in its own list. Null or [] renders nothing. */
   var FD_CONTENT_UPDATES=null;
+  /* Which readings carry a "Check yourself" question, and the heading it follows
+     (reading_questions.py over the attested bank): {page: [{id, after}]}, READ-ONLY, for
+     fd_reading_question.js. Same verified-needle injection as FD_COTW_NEWEST; both sites share one
+     value. The question itself is fetched on tap. Null or {} renders nothing. */
+  var FD_READING_QUESTIONS=null;
   /* "Presenting tomorrow" (presenting_tomorrow.py, F4): which attested fields and which links each
      hospital phase shows, and the syndromes that qualify on this site. Same verified-needle
      injection as FD_MEDIA; the resident build swaps in its own value. The clinical lines come from
@@ -2314,6 +2319,7 @@
   /*__FD_FEVER_EXAMS__*/
   /*__FD_BEDSIDE_CASES__*/
   /*__FD_REF_EVIDENCE__*/
+  /*__FD_READING_QUESTION__*/
   /*__FD_PAGE_CHANGED__*/
   /*__FD_CASE_ROUNDS__*/
   function fdFacultyPreviewMedia(ref){
@@ -2359,6 +2365,7 @@
       fdMountDeliriumShift(contentEl);
       fdMountSleepNight(contentEl);
       fdMountRefEvidence(contentEl);
+      fdMountReadingQuestions(contentEl,(FD_READING_QUESTIONS||{})[item.f]);
       makeCollapsible(contentEl); enhanceTables(contentEl); fdFacultyPreviewMedia(item.f); var _fb=document.createElement('div'); _fb.className='pgfb'; _fb.innerHTML='<button type="button" class="pgfb-b">Feedback on this page →</button>'; contentEl.appendChild(_fb); announceRoute(item); focusGovernanceNotice(opts); postFacultyPreviewStatus('ready','page');
     }).catch(function(err){contentEl.innerHTML='<div class="error" role="alert"><h1>Page unavailable</h1><p>Could not load '+esc(item.t)+'. Check your connection and try again.</p></div>';postFacultyPreviewStatus((err&&err.facultyPreviewStatus)||'error','page');});
     return true;
@@ -4383,6 +4390,7 @@
           fdMountDeliriumShift(body);
           fdMountSleepNight(body);
           fdMountRefEvidence(body);
+          fdMountReadingQuestions(body,(FD_READING_QUESTIONS||{})[ref],{save:facultyPreviewRequest?null:fdReadingQuestionSave});
           if(!facultyPreviewRequest&&item.kind==='read'){ var _seenProg=progLoad(); fdMountPageChanged(body,ref,renderedMarkdown,!!(_seenProg[ref]&&_seenProg[ref].done)); }
           makeCollapsible(body); enhanceTables(body);
           if(item.kind==='read'&&!body.querySelector('.pgfb')){

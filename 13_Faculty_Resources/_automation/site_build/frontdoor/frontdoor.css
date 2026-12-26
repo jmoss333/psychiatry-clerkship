@@ -5042,6 +5042,32 @@ html:has(.fd-circuit__timer){scroll-padding-bottom:8rem}
    exception applies; the focus ring does not. */
 .fd-cite{display:inline;margin:0;padding:0 .08em;border:0;background:none;color:var(--fd-teal-deep);font:inherit;text-decoration:underline;text-underline-offset:.15em;cursor:pointer}
 .fd-cite:focus-visible{outline:3px solid var(--fd-focus);outline-offset:2px}
+/* "Check yourself" (fd_reading_question.js, 2026-12-25): one attested question, closed, at the end
+   of the section it tests. Right is teal; a missed choice is a heavier neutral line plus words,
+   never red, which is reserved for safety. Hover changes only the line, so no choice looks marked
+   before it is answered. Unopened, the card stays off paper. */
+.fd-rq{margin:var(--fd-space-7) 0;border:1px solid var(--fd-line-strong);border-radius:var(--fd-radius-lg);background:var(--fd-surface);font-size:calc(var(--fd-font-base) * var(--fd-reading-scale,1));line-height:var(--fd-leading-normal)}
+.fd-rq__toggle{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--fd-space-5);min-height:var(--fd-target-touch);padding:var(--fd-space-4) var(--fd-space-7);cursor:pointer;border-radius:var(--fd-radius-lg);list-style:none}
+.fd-rq__toggle::-webkit-details-marker{display:none}
+.fd-rq__toggle::after{content:"+";margin-inline-start:auto;color:var(--fd-teal-deep);font-size:var(--fd-font-lg);font-weight:700}
+.fd-rq[open]>.fd-rq__toggle::after{content:"\2013"}
+.fd-rq__kicker{color:var(--fd-teal-deep);font-weight:700}
+.fd-rq__title{color:var(--fd-text-mid);font-size:calc(var(--fd-font-md) * var(--fd-reading-scale,1))}
+.fd-rq__body{padding:0 var(--fd-space-7) var(--fd-space-7)}
+.fd-rq p.fd-rq__stem{margin:0 0 var(--fd-space-6);color:var(--fd-text)}
+.fd-rq p.fd-rq__wait{margin:0;color:var(--fd-text-mid)}
+.fd-rq__options{display:grid;gap:var(--fd-space-4)}
+.fd-rq__option{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--fd-space-4);width:100%;min-height:var(--fd-target-touch);padding:var(--fd-space-5) var(--fd-space-6);border:1.5px solid var(--fd-line-strong);border-radius:var(--fd-radius-md);background:var(--fd-surface);color:var(--fd-text);font:inherit;text-align:start;cursor:pointer}
+@media(hover:hover){.fd-rq__option:hover:not([aria-disabled]){border-color:var(--fd-text-mid)}}
+.fd-rq__option[aria-disabled]{cursor:default}
+:is(.fd-rq__toggle,.fd-rq__option):focus-visible{outline:3px solid var(--fd-focus);outline-offset:2px}
+.fd-rq__key{color:var(--fd-text-mid);font-weight:700}
+.fd-rq__option.is-right{border-color:var(--fd-teal);background:var(--fd-teal-wash)}
+.fd-rq__option.is-missed{border-color:var(--fd-text-mid);border-width:2px}
+.fd-rq__tag{grid-column:2;margin-top:var(--fd-space-2);color:var(--fd-text);font-size:var(--fd-font-sm);font-weight:700}
+.fd-rq p.fd-rq__verdict{margin:var(--fd-space-7) 0 0;color:var(--fd-text);font-weight:700}
+.fd-rq p.fd-rq__note{margin:var(--fd-space-4) 0 0;color:var(--fd-text)}
+@media print{.fd-rq:not([open]){display:none}}
 /* "Updated since you last opened it" (fd_page_changed.js): a one-time status line under the title
    of a reading the learner marked read whose text has since changed. Information, not a warning:
    olive, never danger. */
