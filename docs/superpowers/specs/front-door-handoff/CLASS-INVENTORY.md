@@ -991,6 +991,7 @@ Resources opened from the ordinary navigation retain their tab return control.
 | `#celia-family-call` | Celia’s privacy choice changes the phone replies and rounds handoffs. After a suitable reply, two labeled rows show the sister’s observation and the information shared with her. |
 | `#family-pause` | A three-frame illustrated check-in. Learners replay the pause, then tap Lee and Devon in the scene to hear both accounts and open three clinician responses. Each conversation has its own three notes and feedback. |
 | `#night-signout` | Sam’s sign-out slip shows the details selected by the learner. The receiving resident asks about one missing detail or reads back the complete plan. |
+| `#impulse-history` | Patient and sister interviews add source-labeled observations to the timeline under Initial workup. A revised note links back to the words used in each opened account. |
 | `#fern-trial` | Two eight-week prescription tracks can be reconstructed independently. The selected handoff follows the matched timelines. |
 | `#overnight-discharge-map` | Two patients share one day-program intake. Overnight support and handoff feedback follow the selected patient and callback. |
 | `#lang-culture` | In Medical Workup, the full portrait stacks above the quote on phones. Each interview remembers which questions and handoff the learner selected. The comparison opens after both handoffs fit. |

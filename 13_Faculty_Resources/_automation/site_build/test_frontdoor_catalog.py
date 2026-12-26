@@ -690,7 +690,7 @@ class FrontdoorCatalogTest(unittest.TestCase):
         # De-escalation Rehearsal adds one more to each full Library and none to Essentials.
         shared_refs = [ref for column in curriculum["libraryColumns"] for ref in column["refs"]]
         for site, payload, library_count, count in (
-            ("ms3", ms3, 95, 31), ("resident", resident, 100, 35),
+            ("ms3", ms3, 96, 31), ("resident", resident, 100, 35),  # ms3 +1: ms3_book_catalog.md (MS3-only OUR Place catalog, 2026-11-19)
         ):
             selection = payload["curriculum"]["essentials"]
             essential_refs = [ref for section in selection for ref in section["refs"]]

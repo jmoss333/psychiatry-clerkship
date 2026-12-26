@@ -206,6 +206,9 @@ if os.path.isdir(_oedir) and os.path.exists(_oedir+"/MANIFEST.csv"):
     print("OE audio: copied",len(_oemap),"files | deck-aligned",_na,"quiz decks")
 else:
     _abort_missing([_oedir+"/MANIFEST.csv"])
+# Recordings marked "served": false in media_manifest.json come back out, player and file.
+from media_guard import strip_held_audio
+strip_held_audio(OUT, LIB+"/media_manifest.json")
 # NOTE: reviewed.json (the raw internal review ledger) is deliberately NOT copied
 # here. Surface governance (risk-aware-publishing-warnings) publishes only the
 # sanitized projection — governance.json, built further down from this same
@@ -523,7 +526,7 @@ nav=[
  {"section":"Present and Work with the Team","items":[_md("Documentation & Oral Presentation","doc_oral.md"),_tool("oral.html","Treatment Team Rounding Prep"),_md("High-Yield Rounds Questions","rounds_questions.md")]},
  {"section":"Practice and Exam Prep","items":[_tool("question-bank-practice.html","Practice Questions — Question Bank"),_tool("one-patient-six-weeks.html","Case Journeys"),_tool("prepare-for-tomorrow.html","Prepare for tomorrow"),_tool("review.html","Daily Review (Spaced Repetition)"),_tool("shelf-mode.html","Shelf Mode — Exam Simulation"),_md("COMAT & Shelf Review","shelf.md"),_md("Rapid Review — Buzzwords","rapid_review.md"),_md("OSCE Stations","osce.md"),_md("Practice Cases","cases.md"),_md("Landmark Trials — Listen & Test","landmark_trials.md"),_md("Anki Flashcard Decks","anki.md")]},
  {"section":"Case of the Week","items":[_md("Index — All Cases","cotw_index.md")]+[_md(w["label"],_cotw_slug(w,"ms3")) for w in _cotw_weeks]},
- {"section":"Evidence and Reference","items":[_md("Weekly Reading Map","reading_map.md"),_tool("how-we-know.html","How We Know"),_md("Evidence-Based Inpatient Psychiatry","evidence_inpatient.md"),_md("The Therapy Reading Room","therapy_reading_room.md"),_md("MS3 Book Library","book_library.md"),_md("Podcast Library (Psychiatry & Psychotherapy)","podcast_library.md")]},
+ {"section":"Evidence and Reference","items":[_md("Weekly Reading Map","reading_map.md"),_tool("how-we-know.html","How We Know"),_md("Evidence-Based Inpatient Psychiatry","evidence_inpatient.md"),_md("The Therapy Reading Room","therapy_reading_room.md"),_md("OUR Place Book Catalog (66 titles)","ms3_book_catalog.md"),_md("MS3 Book Library","book_library.md"),_md("Podcast Library (Psychiatry & Psychotherapy)","podcast_library.md")]},
  {"section":"Feedback","items":[_tool("feedback.html","Improve this library — send feedback"),_tool("rotation-curator.html","Faculty: Curate a rotation edition",True)]},
 ]
 _navorder=["Orientation","Start the Encounter","Understand the Problem","Assess Safety and Acuity","Make a Plan","Communicate with Patients","Work with Family and Systems","Present and Work with the Team","Practice and Exam Prep","Case of the Week","Evidence and Reference","Feedback"]
@@ -642,6 +645,7 @@ for topic, scene in (
     ("Anxiety", "pacing-hallway.webp"),
     ("Mood", "mood-breakfast.webp"),
     ("Impulse_Control", "impulse-breakfast.avif"),
+    ("Impulse_Control", "impulse-group-handoff.avif"),
     ("Anxiety", "ocd-drawer-breakfast.webp"),
     ("Anxiety", "ocd-drawer-later.webp"),
 ):

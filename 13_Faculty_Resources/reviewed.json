@@ -1681,6 +1681,16 @@
     "contentHash": "c55c0ea6c0554e268b90303e25b7218b3f0b029b",
     "clinicalHash": "d335c609a86be8e8e7799e25085b8e3dbbb75b40"
   },
+  "ms3_book_catalog.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "general",
+      "level": "low"
+    },
+    "reason": "New MS3-only OUR Place reading catalog; awaiting initial faculty review.",
+    "at": "2026-11-19",
+    "by": "Pending faculty review"
+  },
   "cotw_20261123_bpd_ms3.md": {
     "status": "reviewed",
     "risk": {
@@ -1775,6 +1785,26 @@
     },
     "reason": "New rehearsal tool for verbal de-escalation; pending faculty review.",
     "at": "2026-12-25",
+    "by": "Pending faculty review"
+  },
+  "cotw_20261102_moud_ms3.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New Case of the Week (Opioid use disorder - intoxication, withdrawal, MOUD; MS3) added 2026-11-02; awaiting faculty attestation.",
+    "at": "2026-11-02",
+    "by": "Pending faculty review"
+  },
+  "cotw_20261102_moud_res.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New Case of the Week (Opioid use disorder - intoxication, withdrawal, MOUD; resident) added 2026-11-02; awaiting faculty attestation.",
+    "at": "2026-11-02",
     "by": "Pending faculty review"
   }
 }
