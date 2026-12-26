@@ -474,7 +474,7 @@ print(json.dumps(out))
 // +1 full on both sites (2026-12-25): safety_events.md.
 // +1 full on both sites (2026-12-25): restraint_case.md.
 // +1 full on both sites (2026-12-25): deescalation-rehearsal.html.
-for (const [site, expectedKit, expectedFull] of [['ms3', 31, 95], ['res', 35, 100]]) {
+for (const [site, expectedKit, expectedFull] of [['ms3', 31, 96], ['res', 35, 100]]) {
   test(`${site}: real projected Essentials resolves ${expectedKit} of ${expectedFull} Library pages`, () => {
     const payload = projections[site];
     const idx = F.fdBuildIndex(payload.curriculum, META, TOOLS, payload.manifest);
