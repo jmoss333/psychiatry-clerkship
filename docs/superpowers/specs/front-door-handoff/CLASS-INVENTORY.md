@@ -5,7 +5,7 @@ The complete contract between `frontdoor.css` and the markup that tasks 3–9 em
 **Normative (2026-10-03):** this inventory and `frontdoor.css` are the source of truth for visual values; the hi-fi prototype is history (see the handoff README).
 
 **Source of truth:** `13_Faculty_Resources/_automation/site_build/frontdoor/frontdoor.css`
-(887 distinct `fd-*` selector names, 36 `is-*` state classes). Every class below has a rule in that file unless
+(900 distinct `fd-*` selector names, 39 `is-*` state classes). Every class below has a rule in that file unless
 marked *(no rule)*.
 
 **One-thread redesign, Phase 3 (2026-10-05)** — focused reading: one status line, the reviewed
@@ -1557,6 +1557,24 @@ Four selectors, no new colour, no state class:
 
 ⚠ trap: the excerpt lives inside the `li`, so any rule that styles `li > *` in a reading also
 reaches it. It carries text only: no links, buttons or storage.
+
+### Question inside a reading — "Check yourself" (2026-12-25)
+
+`fd_reading_question.js` puts one closed `<details class="fd-rq">` at the end of the section a
+faculty-attested question tests. `site_build/reading_questions.json` says which page and heading;
+the words come from the released question bank and are fetched on the first open.
+
+| Class | Element | Notes |
+|---|---|---|
+| `.fd-rq` | `details` | Last thing in its section, before the next `h2`. Mounted before `makeCollapsible`, so it folds with the section. Not printed while closed. |
+| `.fd-rq__toggle` | `summary` | Holds `.fd-rq__kicker` ("Check yourself") and `.fd-rq__title`. 44px, shared focus ring, `+` / `–` drawn in CSS. |
+| `.fd-rq__body` | `div` | Empty until opened. `data-state` is `loading` then `ready`; it is removed when a load fails, so reopening tries again. |
+| `.fd-rq__stem`, `.fd-rq__wait` | `p` | The question, or the loading / could-not-load line. |
+| `.fd-rq__options` | `div[role=group]` | One `.fd-rq__option` button per choice, each with `.fd-rq__key` and `.fd-rq__text` *(no rule)*. |
+| `.fd-rq__option.is-right`, `.is-missed` | `button` | Set once, after an answer. Teal for right, a heavier neutral line for missed, and always a `.fd-rq__tag` in words. Every other wrong choice is tagged with its trap name. |
+| `.fd-rq__feedback` | `div[role=status]` *(no rule)* | Holds `.fd-rq__verdict`, then `.fd-rq__note` paragraphs. |
+
+⚠ trap: answered buttons use `aria-disabled`, not `disabled`, so keyboard focus is not dropped.
 
 **Tappable citations.** `fdRefCiteMarkup` gives each entry of the page's closing References list
 `id="fd-ref-N"` and `tabindex="-1"`, and turns each bracketed number in the text above it that
