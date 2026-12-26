@@ -435,7 +435,7 @@ test('a reading its week\'s pairing says to listen to plays from that line, and 
 <details class="pairing-block">
 <summary><strong>This week's pairing</strong> — A topic</summary>
 <ul class="pairing-items">
-  <li><strong>Listen (1:30)</strong> — <a href="?page=t_mood.md" data-narration="${narration('t_mood.md')}">A reading</a> <span class="pairing-src">— AI narration</span></li>
+  <li><strong>Listen (1:30)</strong> — <a href="?page=t_mood.md" data-narration>A reading</a> <span class="pairing-src">— AI narration</span></li>
 </ul>
 </details>
 ` }));

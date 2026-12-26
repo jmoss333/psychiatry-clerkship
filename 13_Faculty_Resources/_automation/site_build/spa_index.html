@@ -4410,7 +4410,7 @@
           fdMountReadingQuestions(body,(FD_READING_QUESTIONS||{})[ref],{save:facultyPreviewRequest?null:fdReadingQuestionSave});
           if(!facultyPreviewRequest&&item.kind==='read'){ var _seenProg=progLoad(); fdMountPageChanged(body,ref,renderedMarkdown,!!(_seenProg[ref]&&_seenProg[ref].done)); }
           if(fdPlayer){
-            var spoken=((FD_NARRATION&&FD_NARRATION.pages)||{})[ref];
+            var spoken=fdVoiceOf(ref);
             fdPlayer.enhance(contentEl.querySelector('.fd-reader'),{ref:ref,title:item.title,minutes:spoken&&spoken.minutes});
           }
           makeCollapsible(body); enhanceTables(body);
@@ -4520,12 +4520,15 @@
     });
   }
 
+  /* A reading's narration {src, minutes}, when it has a live one on this site. */
+  function fdVoiceOf(ref){return ((FD_NARRATION&&FD_NARRATION.pages)||{})[ref];}
+
   /* The listening bar (fd_player.js). The faculty preview keeps the plain players: what faculty
      sign there is the page, not this chrome. A failure here leaves the plain players too. */
   var fdPlayer=null;
   if(!facultyPreviewRequest)try{
     fdPlayer=fdPlayerInstall({document:document,window:window,mount:document.getElementById('fdPlayerMount'),weeks:FD_WEEK_LISTENING,
-      nameOf:function(ref){return ((FD_INDEX.byRef||{})[ref]||{}).title||ref;},
+      nameOf:function(ref){return ((FD_INDEX.byRef||{})[ref]||{}).title||ref;},voiceOf:fdVoiceOf,
       open:function(ref){fdOpenRef(ref,'');},page:function(){return fdController&&fdController.getState().openId||'';}});
   }catch(ignorePlayer){fdPlayer=null;}
 

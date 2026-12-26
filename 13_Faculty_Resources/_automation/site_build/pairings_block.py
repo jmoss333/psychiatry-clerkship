@@ -21,8 +21,9 @@ A "listen" item may also name a page (2026-12-26, Dr. Moss's choice for Week 6):
 library's own readings, heard in its AI narration. Whether a narration is live depends on the
 site and on the page's signature, so resolve() is given the live ones and leaves the line out
 while there is none, and the build log names it. The line links to the reading, which has its own
-Listen box, and carries the recording's address so that the listening bar (fd_player.js) can put
-a Play button beside it, as every other week's line has.
+Listen box, and is marked data-narration, so that the listening bar (fd_player.js) puts a Play
+button beside it, as every other week's line has. The page names the reading, never the file: the
+bar takes that from the site's own list of live narrations (narration_index.py).
 
 Collapsible by faculty decision (Dr. Moss, 2026-09-04): the block ships as a <details>
 element collapsed by default, so a week page a learner skims is not made longer by it,
@@ -202,13 +203,12 @@ def _render_item(item):
 
     if item.get("_voice"):
         return (
-            '<li><strong>%s (%s)</strong> — <a href="?page=%s" data-narration="%s">%s</a> '
+            '<li><strong>%s (%s)</strong> — <a href="?page=%s" data-narration>%s</a> '
             '<span class="pairing-src">— AI narration</span></li>'
             % (
                 _esc(label),
                 "%d:%02d" % divmod(item["_voice"]["secs"], 60),
                 _attr(item["ref"]),
-                _attr(item["_voice"]["src"]),
                 _esc(item["title"]),
             )
         )

@@ -7,10 +7,10 @@
    WHAT IT TAKES OVER: the library's own recordings only -- the landmark paper overviews
    (audio/NN_LM_...), the landmark briefs on the week pages (audio_oe/OE-...) and the Reader's
    "Listen" narration (.fd-listen__audio). Each native player on a mounted reading becomes one Play
-   button that drives the shared bar. A link to a reading that carries the address of its narration,
-   as a week's pairing can write one (pairings_block.py), gets the same button beside it. The voices
-   inside teaching cases keep their own controls: a case clip belongs to the exact line it sits
-   beside. Starting any of them still pauses the bar.
+   button that drives the shared bar. A link to a reading that is marked data-narration, as a week's
+   pairing can write one (pairings_block.py), gets the same button beside it. The voices inside
+   teaching cases keep their own controls: a case clip belongs to the exact line it sits beside.
+   Starting any of them still pauses the bar.
 
    A page with a narration also gets a small Listen button above its title: on the status line, or on
    a phone in the back link's row. On the pages that carry the crisis block the Listen box sits under
@@ -193,13 +193,15 @@ function fdPlayerTrack(audio, ctx){
     length:narration?0:fdPlayerSeconds(around)};
 }
 
-/* The recording to offer beside a link that carries the address of its reading's narration, or null.
-   nameOf(ref) is what the site calls that reading, so a recording has one name wherever it starts. */
-function fdPlayerReading(link, nameOf){
-  var src=link.getAttribute('data-narration'), page=/[?&]page=([^&#]+)/.exec(link.getAttribute('href')||'');
-  if(!src||!page) return null;
-  var ref=decodeURIComponent(page[1]);
-  return {src:src, title:nameOf(ref), ref:ref, page:'', narration:true, by:'AI narration',
+/* The recording to offer beside a link to a reading, or null when this site has none of it. The page
+   only names the reading: which file that is comes from voiceOf(ref), the site's own list of its
+   narrations. nameOf(ref) is what the site calls the reading, so a recording has one name wherever
+   it starts. */
+function fdPlayerReading(link, nameOf, voiceOf){
+  var page=/[?&]page=([^&#]+)/.exec(link.getAttribute('href')||''), ref=page?decodeURIComponent(page[1]):'';
+  var voice=ref&&voiceOf(ref);
+  if(!voice||!voice.src) return null;
+  return {src:voice.src, title:nameOf(ref), ref:ref, page:'', narration:true, by:'AI narration',
     length:fdPlayerSeconds(link.parentNode.textContent)};
 }
 
@@ -247,8 +249,9 @@ function fdPlayerStore(win){
   try{ return win&&win.localStorage?win.localStorage:null; }catch(_){ return null; }
 }
 
-/* The DOM half. opts: {document, window, mount, open(ref), nameOf(ref), page?(), weeks?, store?,
-   now?()}: page() is the page that is open, weeks the lists by week number, nameOf(ref) a page's name.
+/* The DOM half. opts: {document, window, mount, open(ref), nameOf(ref), voiceOf(ref), page?(), weeks?,
+   store?, now?()}: page() is the page that is open, weeks the lists by week number, nameOf(ref) a
+   page's name, voiceOf(ref) its narration {src}, when it has one.
    Returns {enhance(root,ctx), weekHtml(number), playWeek(number), watch(frame), giveWay(),
    forget()}, or null with nothing to mount on. */
 function fdPlayerInstall(opts){
@@ -601,8 +604,8 @@ function fdPlayerInstall(opts){
     return button;
   }
 
-  /* Swap the native players under `root` for Play buttons, put one beside each link that carries a
-     narration, and on a week's own page add its list.
+  /* Swap the native players under `root` for Play buttons, put one beside each link marked
+     data-narration, and on a week's own page add its list.
      ctx: {ref, title, minutes} of the page (minutes: how long its narration runs, when it has one).
      Returns how many buttons it made. */
   function enhance(root,ctx){
@@ -630,7 +633,7 @@ function fdPlayerInstall(opts){
       done++;
     });
     each(root.querySelectorAll('a[data-narration]'),function(link){
-      var next=fdPlayerReading(link,o.nameOf);
+      var next=fdPlayerReading(link,o.nameOf,o.voiceOf);
       if(!next) return;
       tracks[next.src]=next;
       link.parentNode.appendChild(doc.createElement('br'));

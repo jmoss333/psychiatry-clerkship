@@ -103,15 +103,16 @@ test('it takes over the library\'s own recordings and leaves the voices inside c
   assert.equal(F.fdPlayerTrack(null, page), null);
 });
 
-test('a link that carries the address of its reading\'s narration is a recording with the name the site gives that page', () => {
+test('a link to a reading becomes the recording and the name this site has for it, or nothing', () => {
   const src = 'https://pub-example.r2.dev/listen/v1/a_reading/a_reading--abc1234.mp3';
-  const link = (attrs) => ({ getAttribute: (name) => attrs[name] ?? null,
+  const link = (href) => ({ getAttribute: (name) => (name === 'href' ? href : null),
     parentNode: { textContent: 'Listen (5:48) — A Reading, in Full — AI narration' } });
   const nameOf = (ref) => ({ 'a_reading.md': 'A Reading' })[ref];
-  assert.deepEqual(F.fdPlayerReading(link({ href: '?page=a_reading.md', 'data-narration': src }), nameOf),
+  const voiceOf = (ref) => ({ 'a_reading.md': { src, minutes: 6 } })[ref];
+  assert.deepEqual(F.fdPlayerReading(link('?page=a_reading.md'), nameOf, voiceOf),
     { src, title: 'A Reading', ref: 'a_reading.md', page: '', narration: true, by: 'AI narration', length: 348 });
-  for (const attrs of [{ href: '?page=a_reading.md' }, { href: 'tools/a.html', 'data-narration': src }, { 'data-narration': src }]) {
-    assert.equal(F.fdPlayerReading(link(attrs), nameOf), null, JSON.stringify(attrs));
+  for (const href of ['?page=no_voice_here.md', '?page=toString', 'tools/a.html', null]) {
+    assert.equal(F.fdPlayerReading(link(href), nameOf, voiceOf), null, String(href));
   }
 });
 
