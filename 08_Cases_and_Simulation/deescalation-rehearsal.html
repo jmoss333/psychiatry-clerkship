@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head>
+<!-- [CLERKSHIP-META v1] tool="De-escalation Rehearsal" version="1.0" built="2026-12-25" category="acute-safety" audience="trainee,ms3,resident" settings="inpatient,self-study,observed-practice" time="8min" authorship="ai-assisted" summary="Say it aloud and choose: one frightened fictional patient, seven moments, a repair for every misstep, and a list an observer can use. Nothing is saved." -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>De-escalation Rehearsal | Practice the words</title>
+<style>
+/* Layout only. Every color, size and radius is a shared token, so the page follows the Library theme. */
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;margin:0 auto;padding:var(--fd-radius-xl);max-width:72rem;color:var(--fd-text);background:var(--fd-bg);line-height:var(--fd-leading-normal);overflow-wrap:anywhere}
+button,summary{font:inherit;color:inherit;cursor:pointer;min-height:var(--fd-target-touch)}
+:focus-visible{outline:3px solid var(--fd-focus);outline-offset:2px}
+[tabindex="-1"]:focus-visible{outline:none}
+h1,h2,h3{line-height:var(--fd-leading-snug);margin:0 0 .6rem}
+h1{font-size:var(--fd-font-xl)}
+h2{font-size:var(--fd-font-xl)}
+h3{font-size:var(--fd-font-lg);margin-top:1.2rem}
+p,li{font-size:var(--fd-font-lg)}
+p{margin:0 0 .8rem}
+a{color:var(--fd-teal-deep)}
+.de-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;border-bottom:1px solid var(--fd-line);padding:.6rem 0}
+.de-head h1{margin:0}
+.de-steps{display:flex;gap:.35rem;list-style:none;margin:1rem 0 .4rem;padding:0}
+.de-steps li{flex:1;height:.4rem;border-radius:var(--fd-radius-pill);background:var(--fd-ring-track)}
+.de-steps .de-done{background:var(--fd-teal)}
+.de-count{font-size:var(--fd-font-md);color:var(--fd-text-mid)}
+.de-main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2rem;align-items:start}
+.de-scene{width:100%;height:auto;display:block;border-radius:var(--fd-radius-xl);background:var(--fd-teal-wash)}
+.de-floor{fill:var(--fd-chip)}.de-door{fill:var(--fd-olive-wash);stroke:var(--fd-line-strong);stroke-width:3}
+.de-thea{fill:var(--fd-terracotta)}.de-you{fill:var(--fd-teal)}.de-nurse{fill:var(--fd-olive)}
+.de-gap{stroke:var(--fd-text-dim);stroke-width:2;stroke-dasharray:6 6}
+.de-label{font-size:15px;fill:var(--fd-text);text-anchor:middle}
+.de-look{color:var(--fd-text-mid);font-size:var(--fd-font-base);margin-top:.6rem}
+.de-reply{background:var(--fd-teal-wash);border-radius:var(--fd-radius-lg);padding:1rem 1.1rem;margin:0 0 1rem}
+.de-reply p:last-child{margin-bottom:0}
+.de-who{font-weight:700;font-size:var(--fd-font-base);margin-bottom:.2rem}
+.de-choices{display:grid;gap:.7rem;margin:.8rem 0 1.2rem}
+.de-choice{width:100%;min-height:54px;text-align:left;padding:.8rem 1rem;border:1px solid var(--fd-line-strong);border-radius:var(--fd-radius-lg);background:var(--fd-surface);font-size:var(--fd-font-lg)}
+.de-choice[aria-pressed=true]{border-color:var(--fd-teal-deep);background:var(--fd-teal-wash)}
+.de-chosen{display:block;font-size:var(--fd-font-md);font-weight:700;color:var(--fd-teal-deep)}
+.de-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0}
+.de-btn{padding:.7rem 1.2rem;border:1px solid var(--fd-line-strong);border-radius:var(--fd-radius-lg);background:var(--fd-surface);font-size:var(--fd-font-base);font-weight:600}
+.de-primary{background:var(--fd-teal-deep);border-color:var(--fd-teal-deep);color:var(--fd-on-accent)}
+summary{padding:.6rem 0;font-weight:600;color:var(--fd-teal-deep);font-size:var(--fd-font-base)}
+.de-help summary{color:var(--fd-danger)}
+.de-check{display:flex;gap:.7rem;align-items:flex-start;min-height:var(--fd-target-touch);padding:.4rem 0;font-size:var(--fd-font-lg)}
+.de-check input{width:1.3rem;height:1.3rem;margin-top:.2rem;flex:none;accent-color:var(--fd-teal-deep)}
+footer{border-top:1px solid var(--fd-line);margin-top:2rem;padding-top:.8rem}
+footer p{font-size:var(--fd-font-md);color:var(--fd-text-mid)}
+[hidden]{display:none}
+@media(max-width:760px){.de-main{display:block}.de-scene{max-height:11rem;margin-bottom:.4rem}}
+</style></head>
+<body>
+<header class="de-head"><h1>De-escalation Rehearsal</h1><button type="button" class="de-btn" id="restart">Start over</button></header>
+<ol class="de-steps" id="steps" aria-hidden="true"></ol>
+<p class="de-count" id="count"></p>
+<main class="de-main">
+<section aria-label="The hallway">
+<svg class="de-scene" id="scene" viewBox="0 0 400 260" role="img" aria-labelledby="scenetitle"><title id="scenetitle">A hallway. Thea stands near a locked door. You stand well back, at an angle, and the hallway beside her is open.</title>
+<rect class="de-floor" y="190" width="400" height="70"/><rect class="de-door" x="22" y="58" width="70" height="132"/>
+<g class="de-thea"><circle cx="130" cy="112" r="17"/><rect x="112" y="133" width="36" height="72" rx="15"/></g>
+<g class="de-you"><circle cx="285" cy="112" r="17"/><rect x="267" y="133" width="36" height="72" rx="15"/></g>
+<g class="de-nurse"><circle cx="368" cy="98" r="13"/><rect x="354" y="115" width="28" height="58" rx="12"/></g>
+<path class="de-gap" d="M158 170H258"/>
+<text class="de-label" x="130" y="232">Thea</text><text class="de-label" x="285" y="232">You</text><text class="de-label" x="366" y="200">Anders</text></svg>
+<p class="de-look" id="look" role="status"></p>
+<details class="de-help"><summary>When to stop and get help</summary>
+<p>Step back and call for trained staff if she has something she could use as a weapon, swings at anyone, or blocks your way out, or if you feel unsafe. You never need permission to leave.</p>
+<p>A student does not handle this alone and does not go hands-on. A patient who is confused may not be able to take part in this conversation. Get medical help early.</p></details>
+</section>
+<section aria-labelledby="title">
+<noscript><p>Turn on JavaScript to rehearse. Without it, try this line aloud: “I’m the medical student. We met this morning. You look frightened. You’re safe here.”</p></noscript>
+<h2 id="title" tabindex="-1"></h2>
+<div id="story"></div><div id="work"></div><div class="de-actions" id="actions"></div>
+</section>
+</main>
+<footer>
+<p>Fictional practice with a made-up patient. It does not certify a skill, replace your hospital’s de-escalation training or tell you what is safe on your unit. Follow local policy and your supervisor. Nothing is recorded or saved, and reloading clears your choices.</p>
+<p>The approach follows the ten domains in the Project BETA consensus statement (<a href="https://doi.org/10.5811/westjem.2011.9.6864">Richmond et al., 2012</a>). It is expert consensus: a 2017 Cochrane review found no randomized trials of de-escalation for psychosis-related aggression that it could include (<a href="https://doi.org/10.1002/14651858.CD009922.pub2">Du et al., 2017</a>). Teaching page: <a href="/?page=agitation.md">Agitation &amp; Restraint</a>.</p>
+</footer>
+<script>
+'use strict';
+// One row per moment. A choice is {say, reply, look, note, repair}. `repair` marks a misstep and is the line that mends it.
+const LOOKS={wary:'Pacing fast. She keeps looking at the door.',loud:'Louder. Her back is against the door.',slower:'Still pacing, but slower. She looks at you when you talk.',still:'She has stopped pacing. Her feet keep shifting.',seated:'Sitting. One leg is still moving.'};
+const moments=[
+{id:'setup',name:'Before you speak',principle:'Make space',
+ scene:['It is 7:40 in the evening. Thea is 34 and came in last night. She is pacing by the unit’s locked door. The TV is loud and two patients are watching her. Anders, her nurse, is at the desk.'],
+ ask:'What do you do first?',aloud:false,
+ choices:[
+ {say:'Walk over quickly and stand right beside her, so that you don’t have to shout over the noise of the TV.',look:'loud',reply:'Get back! Get away from me!',note:'You closed the space around someone who is already frightened. Two arm’s lengths is the least to leave.',repair:'I came too close. I’m sorry. I’m stepping back.'},
+ {say:'Ask Anders to stay nearby and turn the TV down. Then stand well back, leaving the hallway open.',look:'wary',reply:'What do you want?',note:'Someone knows where you are, the noise is lower, and you can both leave. Now there is room to talk.'},
+ {say:'Ask three staff members to come and stand beside you.',look:'loud',reply:'Why are there so many of you? What are you going to do?',note:'She is frightened, and a line of people looks like force. Keep help close and out of her face unless there is danger now.',repair:'It’s just me talking. They’re going to give us some room.'}]},
+{id:'contact',name:'First words',principle:'One person, few words',
+ scene:['Your hands are where she can see them. You stand at a slight angle.'],line:'They’re coming tonight. I know they are.',
+ ask:'Say your first line aloud. Then choose the closest one.',aloud:true,
+ choices:[
+ {say:'I’m the medical student. We met this morning. You look frightened. You’re safe here.',look:'slower',reply:'I am frightened. Nobody’s listening.',note:'You said who you are, named the feeling and kept it short. You did not argue about who is coming.'},
+ {say:'Nobody is coming tonight, Thea. There’s nothing here to be afraid of, I promise you that.',look:'loud',reply:'You’re in on it. You’re one of them.',note:'Arguing with the belief put you on the other side of it. You can answer the fear without agreeing or disagreeing.',repair:'I can hear how scared you are. I’d like to help with that.'},
+ {say:'Thea, you need to calm down and go back to your room.',look:'loud',reply:'Don’t tell me what to do!',note:'An order gives a frightened person something to push against. “Calm down” rarely helps anyone do it.',repair:'That came out wrong. You look frightened. I’d like to help.'}]},
+{id:'want',name:'Find what she wants',principle:'Wants and feelings',
+ scene:[],line:'I have to get out of here. I have to get out.',
+ ask:'What do you say next? Aloud first.',aloud:true,
+ choices:[
+ {say:'Who do you think is coming, and what makes you so sure it’s tonight?',look:'wary',reply:'The car. The gray car. It was there yesterday and it was there today and …',note:'Those questions belong in an interview. Right now they take her further into the fear.',repair:'That sounds terrifying. What would help most right now?'},
+ {say:'You can’t leave. The doors are locked and that isn’t going to change tonight.',look:'loud',reply:'(She hits the door with her open hand.) Open it!',note:'It may be true, but it tells her only what she can’t have. Find out what leaving would do for her.',repair:'You want out. What do you need out there? Maybe I can help with that.'},
+ {say:'What do you need most right now?',look:'slower',reply:'My sister. She doesn’t know where I am. They took my phone.',note:'Leaving was the demand. Reaching her sister is the need, and that one can be worked on.'}]},
+{id:'reflect',name:'Check what you heard',principle:'Listen closely',
+ scene:['You have learned that she wants to reach her sister. Then she says something else.'],line:'And I can’t stop moving. It’s my legs. It’s been like this since this morning.',
+ ask:'How do you show that you heard all of it?',aloud:true,
+ choices:[
+ {say:'Tell me if I have this right. Your sister doesn’t know where you are, and your legs won’t keep still.',look:'still',reply:'Yes. Yes. That’s it.',note:'You said both parts back. New restlessness can come from a medication, pain, withdrawal or illness, so her nurse and the resident need to hear it tonight.'},
+ {say:'All this pacing is wearing you out. Try to sit down and rest.',look:'wary',reply:'I can’t sit. I just told you. I can’t.',note:'She gave you a symptom and it was treated as a behavior. A person who can’t keep still may need a medical answer.',repair:'You did tell me. Your legs won’t stop, and it started this morning. I’ll tell your nurse.'},
+ {say:'I’ll get your sister on the phone for you right now.',look:'still',reply:'Now? Where’s the phone?',note:'Kind, but you don’t yet know whether you can. A promise that breaks will cost you the trust you just built. And her legs got lost.',repair:'I spoke too soon. I’ll ask Anders about the phone. And I heard you about your legs.'}]},
+{id:'limit',name:'Set a limit',principle:'Clear, respectful limits',
+ scene:['Another patient shouts from down the hall. Thea turns and hits the door twice with her open hand. Anders comes closer, still well back.'],line:'Open it! Open it!',
+ ask:'What do you do?',aloud:true,
+ choices:[
+ {say:'If you hit that door one more time, they’ll have to put you in restraints, and nobody wants that.',look:'loud',reply:'Go ahead! Do it!',note:'A threat dares her to answer it. A limit says what you need and what you can do together.',repair:'I don’t want that. I want to help you reach your sister. Would you step away from the door with me?'},
+ {say:'I want to help you reach your sister. I need you to stop hitting the door. Walk this way with me?',look:'still',reply:'(She drops her hands.) Okay. Okay.',note:'You named the shared goal, one limit and one thing to do. You did not raise your voice.'},
+ {say:'Step in and take hold of her arm before she hurts her hand.',look:'loud',reply:'Don’t touch me! (She pulls away. Anders says, “I’ve got it. Step back, please.”)',note:'Never go hands-on. Touch can frighten her more and put you both at risk. Anders was right to take over, and stepping back was the right thing to do next.',repair:'(Step back, hands open.) I’m sorry I touched you. Anders is here. I’m staying back.',touched:true}]},
+{id:'choices',name:'Offer choices',principle:'Real choices',
+ scene:['Anders nods to you both. She can use the desk phone, and the dining room is empty. Food is still out.'],line:'So what happens now?',
+ ask:'What do you offer?',aloud:true,
+ choices:[
+ {say:'If you can sit quietly for an hour without hitting anything, you can call your sister.',look:'wary',reply:'An hour? You said you’d help.',note:'You turned help into a prize. She has already done something hard. The call can happen now.',repair:'You’re right. The phone is free now. Shall we go?'},
+ {say:'It’s up to you. What would you like to do?',look:'still',reply:'I don’t know. I don’t know!',note:'An open question is hard to answer when you’re this frightened. Two real options are easier to hold.',repair:'Let’s make it simple. Would you like to call your sister first, or eat first?'},
+ {say:'Phone first, or food first? You can do both, and Anders can help.',look:'seated',reply:'Phone. Then food.',note:'Both options were real, and Anders had agreed to them. She got to decide something.'}]},
+{id:'pass',name:'Pass it on',principle:'Tell the team',
+ scene:['Thea has talked with her sister. She is eating crackers in the dining room. The resident comes by and asks, “How is she?”'],
+ ask:'What do you say?',aloud:true,
+ choices:[
+ {say:'She was agitated earlier, but she’s fine now.',look:'seated',reply:'“Good to hear,” says the resident, and starts to walk away.',note:'She is calmer. The restless legs, and what helped her, have just been lost.',repair:'One more thing. She says her legs haven’t stopped moving since this morning. Could someone look at that tonight?'},
+ {say:'She was frightened and hit the door. Calling her sister helped. She says her legs haven’t kept still since this morning. Could you see her tonight?',look:'seated',reply:'“Since this morning? I’ll go now, and I’ll check what she’s been given.”',note:'What happened, what helped, what still worries you and what you’re asking for. The restlessness can now be examined.'},
+ {say:'She’s paranoid. I think she needs something to settle her down.',look:'seated',reply:'“What did you see?” asks the resident.',note:'A label and a request, with nothing the resident can use. It also skips a symptom that needs an examination before anyone picks a medicine.',repair:'She was frightened and hit the door. Her sister’s call helped. Her legs have been restless since this morning.'}]}
+];
+const observer=['Told staff before starting, and kept help close','Left at least two arm’s lengths and an open way out for both','Said who they were, one voice, short sentences','Named the feeling without arguing about the belief','Asked what she wanted','Said it back and checked it was right','Set one clear limit, without a threat','Offered two choices that were both real','Did not touch her, and knew when to step back','Told the team what helped and what still needs a look'];
+const $=id=>document.getElementById(id);
+function el(host,tag,text='',cls=''){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;host.append(n);return n}
+function button(host,text,fn,cls='de-btn'){const b=el(host,'button',text,cls);b.type='button';b.onclick=fn;return b}
+let at=0,picked=null,log=[],replyNode=null;
+const clear=()=>['story','work','actions'].forEach(id=>$(id).replaceChildren());
+function bar(done,label){$('steps').replaceChildren();moments.forEach((_,i)=>el($('steps'),'li','',i<done?'de-done':''));$('count').textContent=label}
+function speech(who,text){const box=el($('story'),'div','','de-reply');el(box,'p',who,'de-who');el(box,'p',text)}
+function begin(){at=0;picked=null;log=[];draw(false)}
+function draw(focus=true){
+ clear();const m=moments[at];
+ bar(at+(picked===null?0:1),'Moment '+(at+1)+' of '+moments.length+' · '+m.principle);
+ $('title').textContent=m.name;
+ const before=log.at(-1)?.choice;
+ $('look').textContent='How she looks: '+LOOKS[picked===null?(before&&!before.repair?before.look:before?'slower':'wary'):m.choices[picked].look];
+ m.scene.forEach(t=>el($('story'),'p',t));
+ if(m.line)speech('Thea',m.line);
+ el($('work'),'h3',m.ask);
+ const list=el($('work'),'div','','de-choices');
+ m.choices.forEach((c,i)=>{
+  if(picked!==null&&i!==picked)return;
+  const b=button(list,'',()=>choose(i),'de-choice');
+  b.setAttribute('aria-pressed',String(i===picked));
+  if(i===picked)el(b,'span','Chosen','de-chosen');
+  el(b,'span',c.say);
+ });
+ if(picked!==null)respond(m,m.choices[picked]);
+ if(focus)(picked===null?$('title'):replyNode).focus();
+}
+function respond(m,c){
+ const box=el($('work'),'div','','de-reply');box.tabIndex=-1;replyNode=box;
+ el(box,'p',m.id==='pass'?'What happens':'Thea','de-who');el(box,'p',c.reply);
+ el($('work'),'p',c.note);
+ if(c.repair){el($('work'),'h3','Mend it. Say this aloud:');el($('work'),'p',c.repair)}
+ button($('actions'),at<moments.length-1?(c.repair?'I said it. Keep going':'Keep going'):'See the debrief',next,'de-btn de-primary');
+ button($('actions'),'Try another line',()=>{picked=null;draw()});
+}
+function choose(i){if(picked!==null)return;picked=i;draw()}
+function next(){log.push({moment:moments[at],choice:moments[at].choices[picked]});picked=null;at++;at<moments.length?draw():debrief()}
+function ending(entries){
+ if(entries.some(e=>e.choice.touched))return'You grabbed my arm, and that scared me. Then you said sorry and backed up. You asked about my sister. That helped.';
+ const missed=entries.filter(e=>e.choice.repair).length;
+ if(missed>=3)return'It started badly. You kept fixing it, though. And you got me the phone.';
+ if(missed)return'You got something wrong, and you said so. People don’t usually do that.';
+ return'You didn’t crowd me. You asked what I needed, and you listened about my legs.';
+}
+function debrief(){
+ clear();bar(moments.length,'Debrief');
+ $('title').textContent='How it ended';
+ $('look').textContent='How she looks: '+LOOKS.seated;
+ el($('story'),'p','The resident examined Thea that evening and changed her treatment plan. By breakfast her legs were quieter. No one was hurt, and no restraints were used.');
+ speech('The next morning, you ask Thea what it was like.',ending(log));
+ const missed=log.filter(e=>e.choice.repair);
+ el($('work'),'h3','What you chose');
+ el($('work'),'p',missed.length?'You used a repair in '+missed.length+' of '+moments.length+' moments. That is practice, not a score.':'You chose the steadying line every time. Now try it without reading the choices.');
+ const list=el($('work'),'ul');
+ (missed.length?missed:log).forEach(e=>el(list,'li',e.moment.name+': “'+(e.choice.repair||e.choice.say)+'”'));
+ el($('work'),'h3','Talk it through');
+ const ask=el($('work'),'ul');
+ ['Which line was hardest to say aloud?','When did you want to argue, explain or take over?','What on this unit made it harder for her, and what one change would help the next person?'].forEach(t=>el(ask,'li',t));
+ const box=el($('work'),'details');el(box,'summary','For an observer: one watched rehearsal');
+ el(box,'p','One person plays Thea from the lines on screen. The learner speaks without reading the choices. Tick what you saw, then name one strength and one thing to try next. This is a teaching list, not a validated scale or a grade.');
+ observer.forEach(t=>{const row=el(box,'label','','de-check');const tick=el(row,'input');tick.type='checkbox';el(row,'span',t)});
+ button($('actions'),'Rehearse again',()=>{begin();$('title').focus()},'de-btn de-primary');
+ $('title').focus();
+}
+$('restart').onclick=()=>{begin();$('title').focus()};
+begin();
+</script></body></html>

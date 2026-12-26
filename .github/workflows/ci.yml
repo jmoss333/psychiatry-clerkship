@@ -311,6 +311,19 @@ jobs:
           node bin/check-qbank-drafts.mjs --self-test
           node bin/check-qbank-drafts.mjs
 
+      # Both ran only in bin/verify.sh until 2026-12-24, so a PR pushed without the pre-push
+      # hook (the GitHub UI, a bot, some cloud sessions) skipped them. Each step runs its
+      # self-test beside the live check, so neither can pass without being able to fail.
+      - name: Validate — question-bank answer-length cue ratchet
+        run: |
+          python3 bin/check_qbank_length_cue.py --self-test
+          python3 bin/check_qbank_length_cue.py
+
+      - name: Validate — canonical clinical claims
+        run: |
+          python3 bin/validate_canonical_claims.py --self-test
+          python3 bin/validate_canonical_claims.py
+
       - name: Install — managed SP proxy dependencies
         run: npm --prefix sp-proxy ci
 

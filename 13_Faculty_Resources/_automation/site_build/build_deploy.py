@@ -206,6 +206,9 @@ if os.path.isdir(_oedir) and os.path.exists(_oedir+"/MANIFEST.csv"):
     print("OE audio: copied",len(_oemap),"files | deck-aligned",_na,"quiz decks")
 else:
     _abort_missing([_oedir+"/MANIFEST.csv"])
+# Recordings marked "served": false in media_manifest.json come back out, player and file.
+from media_guard import strip_held_audio
+strip_held_audio(OUT, LIB+"/media_manifest.json")
 # NOTE: reviewed.json (the raw internal review ledger) is deliberately NOT copied
 # here. Surface governance (risk-aware-publishing-warnings) publishes only the
 # sanitized projection — governance.json, built further down from this same
@@ -516,14 +519,14 @@ nav=[
  {"section":"Orientation","pinned":True,"items":[_md("Welcome to the Rotation","welcome.md"),_md("Orientation Packet","orientation.md"),_md("Core Reading List","core_readings.md")]+_week_items},
  {"section":"Start the Encounter","items":[_md("Interview & MSE","pg_interview.md"),_tool("mse.html","Mental Status Exam"),_tool("interview-circle.html","The Interview Circle"),_tool("sp-interview.html","The Interview Room — AI Standardized Patient"),_tool("screeners.html","Screeners: PHQ-9 & GAD-7"),_tool("scale-chooser.html","Which Scale?")]},
  {"section":"Understand the Problem","items":[_md("Differential Dx Scaffolds","ddx.md"),_tool("diagnostic-reasoning.html","Diagnostic Reasoning Workbench"),_md("Formulation & DDx","pg_formulation.md"),_md("Case Formulation","case_formulation.md"),_md("Medical Workup & Mimics","medical_workup.md"),_md("Mood","t_mood.md"),_md("Psychosis","t_psychosis.md"),_md("Anxiety/Trauma/OCD","t_anxiety.md"),_md("Personality","t_personality.md"),_md("Substance Use","t_sud.md"),_md("Geriatric","t_geri.md"),_md("Perinatal","t_perinatal.md"),_md("Neurodevelopmental Disorders","t_neurodev.md"),_md("Eating Disorders","t_eating.md"),_md("Neurocognitive (Dementia)","t_neurocog.md"),_md("Somatic Symptom & Related","t_somatic.md"),_md("Sleep-Wake Disorders","t_sleep.md"),_md("Dissociative Disorders","t_dissociative.md"),_md("Sexual, Paraphilic & Gender","t_sexual.md"),_md("Impulse-Control & Conduct","t_impulse.md"),_md("Adjustment Disorders","t_adjustment.md"),_md("Culture, Disparities & Formulation","cultural_psychiatry.md")]},
- {"section":"Assess Safety and Acuity","pinned":True,"items":[_md("Suicide Risk & Safety","pg_suicide.md"),_md("Suicide Risk & Safety Planning","suicide.md"),_tool("cssrs.html","Columbia C-SSRS — Official Form & Training"),_md("Violence Risk","violence.md"),_tool("violence.html","Violence Risk (FRST)"),_md("Agitation & Restraint","agitation.md"),_md("Catatonia","catatonia.md"),_tool("bfcrs.html","Bush-Francis Catatonia Scale (BFCRS) — Official Form & Training"),_md("Hyperthermia & Toxidromes","toxidromes.md"),_md("Delirium","delirium.md"),_tool("withdrawal.html","Withdrawal: COWS Tool · CIWA-Ar Official Form & Training"),_tool("capacity.html","Decisional Capacity"),_md("Consult Questions: Capacity, Delirium, Catatonia, Withdrawal","exp_consult.md"),_md("Ethics & the Law: Confidentiality, Tarasoff, Reporting","ethics_legal.md"),_md("Maine Law & Capacity: Statute Navigator","maine_law.md"),_tool("maine-law-navigator.html","Maine Law Navigator")]},
+ {"section":"Assess Safety and Acuity","pinned":True,"items":[_md("Suicide Risk & Safety","pg_suicide.md"),_md("Suicide Risk & Safety Planning","suicide.md"),_tool("cssrs.html","Columbia C-SSRS — Official Form & Training"),_md("Violence Risk","violence.md"),_md("Safety Events: What to Report and How","safety_events.md"),_tool("violence.html","Violence Risk (FRST)"),_md("Agitation & Restraint","agitation.md"),_md("Restraint & Seclusion: Practice Case","restraint_case.md"),_md("Catatonia","catatonia.md"),_tool("bfcrs.html","Bush-Francis Catatonia Scale (BFCRS) — Official Form & Training"),_md("Hyperthermia & Toxidromes","toxidromes.md"),_md("Delirium","delirium.md"),_tool("withdrawal.html","Withdrawal: COWS Tool · CIWA-Ar Official Form & Training"),_tool("capacity.html","Decisional Capacity"),_md("Consult Questions: Capacity, Delirium, Catatonia, Withdrawal","exp_consult.md"),_md("Ethics & the Law: Confidentiality, Tarasoff, Reporting","ethics_legal.md"),_md("Maine Law & Capacity: Statute Navigator","maine_law.md"),_tool("maine-law-navigator.html","Maine Law Navigator")]},
  {"section":"Make a Plan","items":[_md("Psychopharmacology Primer","psychopharm_primer.md"),_md("Medication Monitoring & Labs","med_monitoring.md"),_md("Protocol Library","protocol_library.md"),_md("ECT & Neuromodulation","ect_neuromodulation.md"),_md("Treatment Basics","exp_tx.md"),_tool("decision-aids.html","Algorithms & Decision Aids"),_tool("interaction-cards.html","Interaction Cards — One Action"),_tool("pharmacy.html","Psychiatric Pharmacy"),_md("Nutrition & Metabolic Health","nutrition_metabolic.md"),_md("Osteopathic (OMM) Resources","omm_resources.md")]},
  {"section":"Communicate with Patients","items":[_tool("communication-practice.html","What Do You Say Next?"),_md("Psychotherapies at a Glance","psychotherapy.md"),_md("Motivational Interviewing","motivational_interviewing.md"),_md("Brief Psychotherapy on the Unit","brief_psychotherapy.md"),_md("Therapy on the Unit","therapy_on_the_unit.md"),_tool("reflection.html","Reflection & Identity")]},
- {"section":"Work with Family and Systems","items":[_tool("family-systems.html","Family Systems Practice"),_tool("family-meeting-sim.html","Family Conversation Simulator"),_tool("family-listening-lab.html","The Next Sentence: Family Listening Lab"),_tool("three-chairs.html","Three Chairs"),_md("I Need Collateral: 10-Minute Workflow","collateral_workflow.md"),_md("Family & Discharge","exp_family.md"),_md("Family Meeting Playbook (90-min)","family_playbook.md"),_md("Family Therapy Modalities","family_modalities.md")]},
+ {"section":"Work with Family and Systems","items":[_tool("family-systems.html","Family Systems Practice"),_tool("family-meeting-sim.html","Family Conversation Simulator"),_tool("family-listening-lab.html","The Next Sentence: Family Listening Lab"),_tool("three-chairs.html","Three Chairs"),_tool("deescalation-rehearsal.html","De-escalation Rehearsal"),_md("I Need Collateral: 10-Minute Workflow","collateral_workflow.md"),_md("Family & Discharge","exp_family.md"),_md("Family Meeting Playbook (90-min)","family_playbook.md"),_md("Family Therapy Modalities","family_modalities.md")]},
  {"section":"Present and Work with the Team","items":[_md("Documentation & Oral Presentation","doc_oral.md"),_tool("oral.html","Treatment Team Rounding Prep"),_md("High-Yield Rounds Questions","rounds_questions.md")]},
  {"section":"Practice and Exam Prep","items":[_tool("question-bank-practice.html","Practice Questions — Question Bank"),_tool("one-patient-six-weeks.html","Case Journeys"),_tool("prepare-for-tomorrow.html","Prepare for tomorrow"),_tool("review.html","Daily Review (Spaced Repetition)"),_tool("shelf-mode.html","Shelf Mode — Exam Simulation"),_md("COMAT & Shelf Review","shelf.md"),_md("Rapid Review — Buzzwords","rapid_review.md"),_md("OSCE Stations","osce.md"),_md("Practice Cases","cases.md"),_md("Landmark Trials — Listen & Test","landmark_trials.md"),_md("Anki Flashcard Decks","anki.md")]},
  {"section":"Case of the Week","items":[_md("Index — All Cases","cotw_index.md")]+[_md(w["label"],_cotw_slug(w,"ms3")) for w in _cotw_weeks]},
- {"section":"Evidence and Reference","items":[_md("Weekly Reading Map","reading_map.md"),_tool("how-we-know.html","How We Know"),_md("Evidence-Based Inpatient Psychiatry","evidence_inpatient.md"),_md("The Therapy Reading Room","therapy_reading_room.md"),_md("MS3 Book Library","book_library.md"),_md("Podcast Library (Psychiatry & Psychotherapy)","podcast_library.md")]},
+ {"section":"Evidence and Reference","items":[_md("Weekly Reading Map","reading_map.md"),_tool("how-we-know.html","How We Know"),_md("Evidence-Based Inpatient Psychiatry","evidence_inpatient.md"),_md("The Therapy Reading Room","therapy_reading_room.md"),_md("OUR Place Book Catalog (66 titles)","ms3_book_catalog.md"),_md("MS3 Book Library","book_library.md"),_md("Podcast Library (Psychiatry & Psychotherapy)","podcast_library.md")]},
  {"section":"Feedback","items":[_tool("feedback.html","Improve this library — send feedback"),_tool("rotation-curator.html","Faculty: Curate a rotation edition",True)]},
 ]
 _navorder=["Orientation","Start the Encounter","Understand the Problem","Assess Safety and Acuity","Make a Plan","Communicate with Patients","Work with Family and Systems","Present and Work with the Team","Practice and Exam Prep","Case of the Week","Evidence and Reference","Feedback"]
@@ -675,10 +678,11 @@ for posture in ("lying", "sitting", "standing"):
     scene = f"duarte-{posture}.webp"
     _copy_required(os.path.join(LIB, "03_Core_Topics", "Geriatric", "illustrations", scene),
                    os.path.join(OUT, "illustrations", scene), _missing_req)
-# The Front Door's self-hosted display face and its licence (frontdoor.css @font-face). The
-# resident build derives from this tree, so this one copy serves both sites.
+# The library's self-hosted typeface, roman and italic, and its licence (clinical-warm.css
+# @font-face). The resident build derives from this tree, so this one copy serves both sites.
 os.makedirs(OUT+"/fonts", exist_ok=True)
-for _font in ("source-serif-4-latin-opsz-wght600-700.woff2", "source-serif-4-OFL.txt"):
+for _font in ("hanken-grotesk-latin-wght-normal.woff2", "hanken-grotesk-latin-wght-italic.woff2",
+              "hanken-grotesk-OFL.txt"):
     _copy_required(os.path.join(HERE,"fonts",_font), OUT+"/fonts/"+_font, _missing_req)
 _copy_required(os.path.join(LIB, "03_Core_Topics", "Eating_Disorders", "illustrations", "referral-call.webp"),
                os.path.join(OUT, "illustrations", "referral-call.webp"), _missing_req)
@@ -837,14 +841,14 @@ if _spa_t.count(_media_needle)!=1:
     raise SystemExit(1)
 _spa_t=_spa_t.replace(_media_needle,"var FD_MEDIA=%s;"%frontdoor_catalog._inline_json(_media_ms3))
 # The Reader's "Listen" player (12_Media/narration/README.md): narration_index.py lists only the
-# narrations whose script the Clinical Review Queue approved AND whose page is still attested at
-# the hash the script was written from; a broken approved row (missing file, no duration) aborts
-# the build. The approved MP3s ship at /audio/narration/ (the LFS deploy gate scans them like any
-# other shipped .mp3). Inlined like FD_MEDIA so the player renders at first paint; the resident
-# build inherits both the files and this value through its MS3 copy.
+# narrations whose audio.status is "shipped" AND whose page is still attested at the hash the
+# script was written from; a broken shipped row (off-layout url, no duration) aborts the build.
+# The audio is not in the build: each player's src is a public object in the clerkship-listen
+# bucket, which media-src in the _headers below must allow before any row is set to shipped.
+# Inlined like FD_MEDIA so the player renders at first paint; the resident build inherits this
+# value through its MS3 copy.
 import narration_index as _narration_index
 _narration=_narration_index.build_or_abort(LIB,"ms3")
-_narration_index.copy_audio(LIB,OUT,_narration)
 _narration_needle="var FD_NARRATION=null;"
 if _spa_t.count(_narration_needle)!=1:
     print("BUILD ABORTED — FD_NARRATION needle missing or duplicated in spa_index.html")
@@ -870,6 +874,20 @@ if _spa_t.count(_content_updates.NEEDLE)!=1:
     raise SystemExit(1)
 _spa_t=_spa_t.replace(_content_updates.NEEDLE,_content_updates.inline(OUT+"/content"))
 print("content updates (ms3): %d marked page(s)"%len(_content_updates.derive(OUT+"/content")))
+# "Check yourself" inside a reading (fd_reading_question.js): placements from
+# reading_questions.json, words from the released bank only. Checked against the BUILT pages, so a
+# renamed heading aborts here instead of quietly losing the question.
+import reading_questions as _reading_questions
+if _spa_t.count(_reading_questions.NEEDLE)!=1:
+    print("BUILD ABORTED — FD_READING_QUESTIONS needle missing or duplicated in spa_index.html")
+    raise SystemExit(1)
+try:
+    _rq_index,_rq_withheld=_reading_questions.build(OUT,_qb_public,json.load(open(LIB+"/question_bank.json",encoding="utf-8")))
+except ValueError as _rq_err:
+    print("BUILD ABORTED —",_rq_err)
+    raise SystemExit(1)
+_spa_t=_spa_t.replace(_reading_questions.NEEDLE,"var FD_READING_QUESTIONS=%s;"%frontdoor_catalog._inline_json(_rq_index))
+print("reading questions: %d page(s)%s"%(len(_rq_index),"; withheld until attested: "+", ".join(_rq_withheld) if _rq_withheld else ""))
 # "Presenting tomorrow" (F4, 2026-10-18): which fields and links each hospital phase shows, and
 # the syndromes that qualify on this site (presenting_tomorrow.py over topic_hubs.json, topic_meta
 # and the case registries). Validated here -- a syndrome x phase cell that would render fewer than
@@ -955,14 +973,14 @@ import icon_sprite as _icon_sprite
 print("icon sprite injected: shell index, %d glyph(s)"%_icon_sprite.inject_sprite_file(OUT+"/index.html"))
 
 
-open(OUT+"/favicon.svg","w",encoding="utf-8").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#9f3f2a"/><text x="32" y="45" font-family="Georgia,serif" font-size="40" fill="#fff" text-anchor="middle">\u03c8</text></svg>')
+open(OUT+"/favicon.svg","w",encoding="utf-8").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1f6f5f"/><text x="32" y="45" font-family="Georgia,serif" font-size="40" fill="#fff" text-anchor="middle">\u03c8</text></svg>')
 open(OUT+"/robots.txt","w",encoding="utf-8").write("User-agent: *\nDisallow: /\n")
 # Link-preview card, home-screen icon and web manifest (share_assets.py). After the favicon so
 # the whole "what does this site look like from outside" surface is written in one place.
 import share_assets as _share_assets
 print("share assets: %d file(s) + share block in the shell index (ms3)"%_share_assets.install(OUT,"ms3"))
-open(OUT+"/404.html","w",encoding="utf-8").write('<!doctype html><meta charset="utf-8"><title>Not found</title><meta name="robots" content="noindex,nofollow"><style>body{font-family:system-ui,sans-serif;background:#f6f3ee;color:#2f2924;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:#174d43}</style><div><h1 style="color:#9f3f2a">Page not found</h1><p><a href="/">Return to the clerkship hub</a></p></div>')
-open(OUT+"/_headers","w",encoding="utf-8").write("/*\n  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: geolocation=(), camera=(), microphone=(self)\n  Content-Security-Policy: default-src 'self'; img-src 'self' data:; media-src 'self' blob: https://sp-interview-proxy.netlify.app; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://sp-interview-proxy.netlify.app https://clerkship-metrics.netlify.app https://clerkship-faculty-attest.netlify.app; frame-src 'self'; frame-ancestors 'self' https://clerkship-faculty-attest.netlify.app\n/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n/content/*\n  Cache-Control: public, max-age=0, must-revalidate\n/audio/*\n  Cache-Control: public, max-age=604800\n/audio_oe/*\n  Cache-Control: public, max-age=604800\n/media/*\n  Cache-Control: public, max-age=604800\n/tools/quizzes.json\n  Cache-Control: public, max-age=86400\n/search-index.json\n  Cache-Control: public, max-age=86400\n/evidence_registry.json\n  Cache-Control: public, max-age=0, must-revalidate\n/tool_registry.json\n  Cache-Control: public, max-age=0, must-revalidate\n/tool-governance.json\n  Cache-Control: public, max-age=0, must-revalidate\n/communication_cases.json\n  Cache-Control: public, max-age=0, must-revalidate\n/reasoning_cases.json\n  Cache-Control: public, max-age=0, must-revalidate\n/family_systems_scenarios.json\n  Cache-Control: public, max-age=0, must-revalidate\n/governance.json\n  Cache-Control: public, max-age=0, must-revalidate\n/favicon.svg\n  Cache-Control: public, max-age=604800\n/sw.js\n  Cache-Control: public, max-age=0, must-revalidate\n")
+open(OUT+"/404.html","w",encoding="utf-8").write('<!doctype html><meta charset="utf-8"><title>Not found</title><meta name="robots" content="noindex,nofollow"><style>body{font-family:system-ui,sans-serif;background:#f4f8f7;color:#14211e;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:#17574a}</style><div><h1>Page not found</h1><p><a href="/">Return to the clerkship hub</a></p></div>')
+open(OUT+"/_headers","w",encoding="utf-8").write("/*\n  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: geolocation=(), camera=(), microphone=(self)\n  Content-Security-Policy: default-src 'self'; img-src 'self' data:; media-src 'self' blob: https://sp-interview-proxy.netlify.app https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://sp-interview-proxy.netlify.app https://clerkship-metrics.netlify.app https://clerkship-faculty-attest.netlify.app; frame-src 'self'; frame-ancestors 'self' https://clerkship-faculty-attest.netlify.app\n/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n/content/*\n  Cache-Control: public, max-age=0, must-revalidate\n/audio/*\n  Cache-Control: public, max-age=604800\n/audio_oe/*\n  Cache-Control: public, max-age=604800\n/media/*\n  Cache-Control: public, max-age=604800\n/tools/quizzes.json\n  Cache-Control: public, max-age=86400\n/search-index.json\n  Cache-Control: public, max-age=86400\n/evidence_registry.json\n  Cache-Control: public, max-age=0, must-revalidate\n/tool_registry.json\n  Cache-Control: public, max-age=0, must-revalidate\n/tool-governance.json\n  Cache-Control: public, max-age=0, must-revalidate\n/communication_cases.json\n  Cache-Control: public, max-age=0, must-revalidate\n/reasoning_cases.json\n  Cache-Control: public, max-age=0, must-revalidate\n/family_systems_scenarios.json\n  Cache-Control: public, max-age=0, must-revalidate\n/governance.json\n  Cache-Control: public, max-age=0, must-revalidate\n/favicon.svg\n  Cache-Control: public, max-age=604800\n/sw.js\n  Cache-Control: public, max-age=0, must-revalidate\n")
 
 # Deploy-preview only (#430): Netlify injects /.netlify/scripts/cdp into preview HTML, whose
 # drawer frames https://app.netlify.com/ and trips the frame-src above. The literal written
@@ -1062,6 +1080,9 @@ common.inject_review_qb_inventory(
     review_companions.feed_bytes(Path(LIB), "ms3")
 )
 common.inject_review_source_digests(Path(OUT))
+
+# ---------- SLIM SHELL ----------
+common.slim_shell(OUT)
 
 # ---------- SERVICE WORKER ----------
 # Last artifact step: the precache manifest must reflect the completed,

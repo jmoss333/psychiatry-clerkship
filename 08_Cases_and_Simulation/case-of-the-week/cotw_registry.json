@@ -2,6 +2,24 @@
   "_note": "Case of the Week registry - the single source of truth for the weekly case section. To add a week, PREPEND one object to 'weeks' (newest first) and drop the two source .md files (ms3_src, res_src) into this folder. build_deploy.py (MS3 site) and resident_section.py (resident site) read this file to copy the pages and generate the nav section; no edits to those scripts or to site_manifest.json are needed. Built slugs are derived deterministically: cotw_<YYYYMMDD>_<topic>_ms3.md and cotw_<YYYYMMDD>_<topic>_res.md. Keep 'topic' short, lowercase, and unique per date. OPTIONAL per-week fields, all defaulted so an entry written without them still builds: 'blueprint' (list of shelfBlueprint codes - this is what puts the case on the curriculum crosswalk; vocabulary in CROSSWALK_TAXONOMY.md), 'epa' (AAMC EPA1..EPA13), 'read' (int, estimated read minutes), 'tldr' (one-line summary shown above the prose). These feed cotw_meta.py, which derives each case's topic_meta entry at build time so topic_meta.json never needs a weekly hand-edit.",
   "weeks": [
     {
+      "date": "2027-01-11",
+      "topic": "etohsurg",
+      "label": "Unrecognized Heavy Drinking on a Surgical Ward (Jan 11)",
+      "ms3_src": "2027-01-11_alcohol-withdrawal-surgical-ward_MS3.md",
+      "res_src": "2027-01-11_alcohol-withdrawal-surgical-ward_Resident.md",
+      "tldr_ms3": "New agitation three days after surgery in a woman whose drinking was recorded as “social”: recognize alcohol withdrawal delirium, keep looking for a second cause, and ask everyone the same plain questions about alcohol.",
+      "tldr_res": "Reframe an “anxiety” consult as withdrawal delirium, account for what masked it, apply the guideline’s treatment principles, and use the admission to start treatment for alcohol use disorder."
+    },
+    {
+      "date": "2027-01-04",
+      "topic": "deescalation",
+      "label": "Agitation in Mania: De-escalation Without Restraint (Jan 4)",
+      "ms3_src": "2027-01-04_agitation-in-mania-de-escalation_MS3.md",
+      "res_src": "2027-01-04_agitation-in-mania-de-escalation_Resident.md",
+      "tldr_ms3": "A woman with mania is shouting at the nursing station for a reason that turns out to be fair: describe behavior without judging words, look for the cause, and follow one nurse through a verbal de-escalation that ends with no restraint.",
+      "tldr_res": "Lead a de-escalation by assigning one voice, decide about medication without threatening it, check your response for bias, and use the debrief to write a plan with the patient and fix the ward-level cause."
+    },
+    {
       "date": "2026-11-30",
       "topic": "catatonia",
       "label": "Catatonia: Overshadowing, ECT & Clozapine (Nov 30)",
