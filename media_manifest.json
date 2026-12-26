@@ -666,7 +666,9 @@
       "kind": "paper-overview-audio",
       "sourceDoc": "07_Evidence_and_Reading/Landmark_Trials/review.html",
       "onDisk": true,
-      "served": true,
+      "assetShipped": false,
+      "served": false,
+      "heldBack": "2026-12-24, pending faculty decision: the recording says to reassess 1-2 hours after IV lorazepam; quiz AR-25 question 4 says about 5 minutes after IV, 15 after IM and 30 after oral. To put it back, set served to true and delete assetShipped and heldBack.",
       "captions": false,
       "textAlt": null,
       "note": "audio_card_title (MANIFEST.csv) is faculty-side NotebookLM promo copy, not faculty-attested clinical content. C1 fix (final whole-branch review, 2026-07-16): WP-13 wrongly surfaced it to learners as visible text + a title-based audio aria-label in review.html; that plumbing has been reverted (build_deploy.py no longer writes audioTitle into quizzes.json; review.html no longer renders <p class=\"oealt\"> and uses a static \"Paper overview audio\" aria-label). audio_card_title remains in MANIFEST.csv as legitimate faculty-side metadata only. No transcript or text alternative exists for this audio — none is claimed here."

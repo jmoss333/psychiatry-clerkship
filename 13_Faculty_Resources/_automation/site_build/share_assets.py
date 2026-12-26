@@ -28,8 +28,8 @@ import struct
 HERE = os.path.dirname(os.path.abspath(__file__))
 BRAND = os.path.join(HERE, "brand")
 
-THEME_COLOR = "#3a7d6e"       # --fd-teal (light)
-BACKGROUND_COLOR = "#f6f3ee"  # --fd-bg (light)
+THEME_COLOR = "#1f6f5f"       # --fd-teal (light)
+BACKGROUND_COLOR = "#f4f8f7"  # --fd-bg (light)
 
 SITES = {
     "ms3": {

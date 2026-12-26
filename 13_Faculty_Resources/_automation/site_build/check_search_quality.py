@@ -35,6 +35,9 @@ STOP = set("a an and are as at be by for from has in is it of on or that the to 
 # assert against a ranking nobody sees. tests/search-scorer-parity.test.mjs pins them.
 LEN_NORM_B = 0.5
 
+# Mirror of the SPA's COTW_SCORE_FACTOR (spa_index.html): a Case of the Week keeps 90% of
+# its score so it ranks under the page that teaches the topic. Must stay the same number.
+COTW_SCORE_FACTOR = 0.9
 REQUIRED_SYNONYMS = {
     "ss": {"serotonin", "syndrome"},
     "td": {"tardive", "dyskinesia"},
@@ -184,6 +187,8 @@ def run_search(index: dict, query: str) -> list[dict]:
         title = doc.get("t", "").lower()
         if ql in title or (len(qs) > 2 and qs in " " + singular_words(title) + " "):
             final_score += 25
+        if str(doc.get("f") or "").startswith("cotw_"):
+            final_score *= COTW_SCORE_FACTOR
         results.append({"score": final_score, **doc})
     return sorted(results, key=lambda item: item["score"], reverse=True)
 
