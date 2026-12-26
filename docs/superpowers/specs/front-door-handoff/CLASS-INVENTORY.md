@@ -228,7 +228,7 @@ focus to the exact dock button that opened it.
 | `.fd-weektile.is-sel` | Terracotta border on the chosen week. |
 | `.fd-weekgrid__browse` | "Not on rotation — just browse". Dashed full-width button, **inside** `.fd-weekgrid`'s parent, after the grid. |
 | `.fd-tip--setup` | Modifier: `margin:22px 0 0; font-size:12.5px` — step 1's closing tip sits further off and a touch larger than the shared `.fd-tip` (11.5px, authored for the Reader's keyboard hint). **Apply alongside `.fd-tip`** (`class="fd-tip fd-tip--setup"`), not instead of it — colour/token stay on the base class. |
-| `.fd-setup__visit` | Step 1's way in for a visitor with no role: hairline above, a `<p>` and one 44px-tall text link that opens How We Know as a guest. Stores nothing. |
+| `.fd-setup__visit` | Step 1's way in for a visitor with no role: hairline above, a `<p>` and one 44px-tall text link that opens How We Know as a guest. Stores no role. |
 
 ⚠ `.fd-setup__brand .fd-logo` — the logo inside a setup brand block grows 30px → 38px. Keyed on the
 ancestor; there is no modifier class for it.
