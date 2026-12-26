@@ -237,8 +237,8 @@ function fdPlayerStore(win){
 
 /* The DOM half. opts: {document, window, mount, open(ref), page?(), weeks?, nameOf?(ref), store?,
    now?()}: page() is the page that is open, weeks the lists by week number, nameOf(ref) a page's name.
-   Returns {enhance(root,ctx), weekHtml(number), watch(frame), giveWay(), forget()}, or null with
-   nothing to mount on. */
+   Returns {enhance(root,ctx), weekHtml(number), playWeek(number), watch(frame), giveWay(),
+   forget()}, or null with nothing to mount on. */
 function fdPlayerInstall(opts){
   var o=opts||{}, doc=o.document, win=o.window||{}, mount=o.mount;
   if(!doc||!mount) return null;
@@ -454,8 +454,9 @@ function fdPlayerInstall(opts){
     return !!next;
   }
 
-  /* A week's button: play its list from where it stopped, or pause it. */
-  function startWeek(number){
+  /* A week's button: play its list from where it stopped, or pause it. The button is redrawn with
+     the screen it stands on, so the page's own click handler (fdAuxClick) calls this. */
+  function playWeek(number){
     if(track&&queue&&queue.week===number&&state!=='ended'){ toggle(); return; }
     var list=weeks[number].list, at=fdPlayerListAt(saved,number,list), next={week:number,list:list,at:at};
     /* That recording is already playing, from its own button: carry on, with the rest to follow. */
@@ -652,11 +653,6 @@ function fdPlayerInstall(opts){
     });
   }
 
-  /* A week's button is redrawn with the screen it stands on, so it is the page that listens for it. */
-  doc.addEventListener('click',function(event){
-    var button=event.target&&event.target.closest?event.target.closest('[data-player-week]'):null;
-    if(button) startWeek(button.getAttribute('data-player-week'));
-  });
   /* Media events do not bubble but they are captured: any other voice on the page wins, and a phone
      that restarts this one by itself while Safety is open is stopped again. */
   doc.addEventListener('play',function(event){
@@ -665,5 +661,5 @@ function fdPlayerInstall(opts){
   },true);
   if(win.addEventListener) win.addEventListener('pagehide',function(){ if(track&&state!=='ended'&&state!=='error') keep(position()); });
 
-  return {enhance:enhance,weekHtml:weekHtml,watch:watch,giveWay:giveWay,forget:forget};
+  return {enhance:enhance,weekHtml:weekHtml,playWeek:playWeek,watch:watch,giveWay:giveWay,forget:forget};
 }

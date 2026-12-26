@@ -98,5 +98,10 @@ test('each site gets the lists for its own path, and the shell hands them to the
   const shell = read('spa_index.html');
   assert.equal(shell.split('var FD_WEEK_LISTENING=null;').length, 2, 'the needle both builds replace');
   assert.match(shell, /fdPlayerInstall\(\{[^}]*weeks:FD_WEEK_LISTENING,/);
-  assert.match(shell, /live\.listeningHtml=fdPlayer&&hasWeek\?fdPlayer\.weekHtml\(weekN\):'';/);
+  assert.match(shell, /live\.listeningHtml=fdPlayer&&hasWeek&&!FD_INDEX\.edition\?fdPlayer\.weekHtml\(weekN\):'';/);
+});
+
+test("a week's button is heard by the shell's own click handler, which a refused rotation edition undoes", () => {
+  assert.match(read('spa_index.html'), /closest\('\[data-player-week\]'\);\s*if\(el\)\{event\.preventDefault\(\);if\(fdPlayer\)fdPlayer\.playWeek\(el\.getAttribute\('data-player-week'\)\);return;\}/);
+  assert.doesNotMatch(read('frontdoor/fd_player.js'), /doc\.addEventListener\('click'/);
 });

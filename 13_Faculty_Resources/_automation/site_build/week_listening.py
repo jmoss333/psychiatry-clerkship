@@ -30,7 +30,8 @@ WHAT IT WRITES
   index.html   var FD_WEEK_LISTENING={week: {"page"?, "items": [paper or reading, ...]}}
                "page" where the week has one; a paper is {"name","src","secs"}, a reading
                {"ref","src","secs"}, because the app already knows what it calls its own page.
-               fd_player.js draws the button, on the week's page and on the This week screen.
+               fd_player.js draws the button, on the week's page and on the This week screen
+               (there, only while the standard path sets the week, not a rotation edition).
 
 Usage:
   python3 week_listening.py --check     # validate the list against the week pages (no build)

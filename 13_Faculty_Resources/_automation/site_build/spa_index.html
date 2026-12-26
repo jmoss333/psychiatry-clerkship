@@ -3721,7 +3721,8 @@
     live.alsoRows=rows;
     live.purposeHtml=facultyPreviewRequest?'':fdTodayPurpose(FD_INDEX,fdTodayPurposeId,fdTodayPurposeOpen,{prep:FD_PRESENTING,meta:FD_TOPIC_META,prepRef:fdTodayPrepRef,prepPhase:fdTodayPrepPhase,audience:FD_AUDIENCE});
     live.caseWeek=fdWeekCaseStep(FD_INDEX,FD_CASE_ARC,weekN);
-    live.listeningHtml=fdPlayer&&hasWeek?fdPlayer.weekHtml(weekN):'';
+    /* The recordings follow this site's standard path, so an edition's own week shows none. */
+    live.listeningHtml=fdPlayer&&hasWeek&&!FD_INDEX.edition?fdPlayer.weekHtml(weekN):'';
     /* The newest case, handed in raw: fdNewCase (fd_today.js) decides from live.nowMs and the
        registry date whether Today announces it this week. Build data, not a device store, so it
        is shown in a faculty preview too. */
@@ -4605,6 +4606,8 @@
     }
     el=target.closest&&target.closest('[data-media-side]');
     if(el){event.preventDefault();fdMediaSwitch(el);return;}
+    el=target.closest&&target.closest('[data-player-week]');
+    if(el){event.preventDefault();if(fdPlayer)fdPlayer.playWeek(el.getAttribute('data-player-week'));return;}
     el=target.closest&&target.closest('[data-capture-open]');
     if(el){
       event.preventDefault();
