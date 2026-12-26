@@ -428,6 +428,34 @@ test('a week\'s own page has the same button under its reading line; the faculty
   await expect(page.locator('.fd-weekly, .fd-playbtn')).toHaveCount(0);
 });
 
+test('a reading its week\'s pairing says to listen to plays from that line, and without the bar the line leads to it', async ({ page }, testInfo) => {
+  // The block pairings_block.py writes (test_pairings_block.py pins this line), on a page both sites have.
+  await page.route('**/content/t_psychosis.md', (route) => route.fulfill({ contentType: 'text/markdown', body: `# A Week
+
+<details class="pairing-block">
+<summary><strong>This week's pairing</strong> — A topic</summary>
+<ul class="pairing-items">
+  <li><strong>Listen (1:30)</strong> — <a href="?page=t_mood.md" data-narration="${narration('t_mood.md')}">A reading</a> <span class="pairing-src">— AI narration</span></li>
+</ul>
+</details>
+` }));
+  await open(page, testInfo, '/?page=t_psychosis.md', { narrated: ['t_mood.md'], size: PHONE });
+  const line = page.locator('.pairing-items li');
+  await page.locator('.pairing-block > summary').click();
+  await line.getByRole('button', { name: 'Play' }).click();
+  await inState(page, 'playing');
+  await expect(line.locator('.fd-playbtn')).toHaveText('Pause');
+  const reading = await control(page, 'page').textContent();
+  await control(page, 'page').click();
+  await expect(page.locator('.fd-article__h1'), 'the bar calls the reading what its page is called').toHaveText(reading);
+  await expect(page.locator('.fd-playbtn--head'), 'the reading\'s own button knows it is playing').toHaveText('Pause');
+
+  await page.goto(`/?page=t_psychosis.md&reviewKey=page:t_psychosis.md&reviewToken=${'a1'.repeat(16)}`);
+  await page.locator('.pairing-block > summary').click();
+  await expect(line.getByRole('link', { name: 'A reading' })).toBeVisible();
+  await expect(page.locator('.fd-playbtn')).toHaveCount(0);
+});
+
 for (const [label, size] of [['phone', PHONE], ['320px', { width: 320, height: 568 }], ['desktop', { width: 1280, height: 800 }]]) {
   test(`the week's button and the bar with Next fit · ${label}`, async ({ page }, testInfo) => {
     const long = [{ ...LISTENING[0], name: 'A Paper With a Much Longer Name Than Any Of Them 1970' }, ...LISTENING.slice(1)];

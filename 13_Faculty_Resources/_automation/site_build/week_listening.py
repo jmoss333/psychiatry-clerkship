@@ -5,15 +5,17 @@ WHY THIS EXISTS
 A week's page names the papers to read, and for some of them the library already holds a short
 recording; the week's path names readings, and some of those have a narration. A learner had to
 find each one on a different page and start it by hand. This puts them behind one button, in
-order: the week's papers, then one reading.
+order: the week's papers, then one or two readings.
 
 WHAT DECIDES THE LIST
 Nothing here is a new curricular choice.
   - Which papers, and in what order: the "Suggested reading" line of the week's own page. A paper
     is playable when week_listening.json gives its recording. The resident path's weeks have no
     page, so they name no papers.
-  - Which reading: the first one on that week of the site's own path (curriculum.json) with a
-    narration that is live on this site and as new as its page.
+  - Which reading: the one the week page's pairing says to listen to (pairings.json), when that is
+    a reading and not a paper's brief; then, unless it is the same one, the first on that week of
+    the site's own path (curriculum.json). Only one whose narration is live on this site and as new
+    as its page counts.
 
 WHAT IT NEVER DOES
 It does not touch a page's Markdown, so no attestation is reopened and search is unchanged. It
@@ -46,6 +48,7 @@ import sys
 from pathlib import Path
 
 import narration_index
+import pairings_block
 import shipped_pages
 
 HERE = Path(__file__).resolve().parent
@@ -86,6 +89,17 @@ def load_weeks(lib, site: str) -> list:
             for week in _load(Path(lib) / "curriculum.json")["learningPaths"][PATHS[site]]["weeks"]]
 
 
+def load_asked(lib, site: str, weeks: list) -> dict:
+    """{week: the readings its page's pairing says to listen to}. Papers' briefs are not readings."""
+    pairings = pairings_block.load(str(lib))
+    asked = {}
+    for number, page, _readings in weeks:
+        pairing = pairings_block.pairing_for(pairings, int(number), site) if page else None
+        items = pairing["items"] if pairing else []
+        asked[number] = [item["ref"] for item in items if item["role"] == "listen" and item["kind"] == "page"]
+    return asked
+
+
 def seconds(lib, papers: dict) -> dict:
     """How long each listed recording runs, from the record the repo already keeps of it."""
     with open(Path(lib) / SOURCES["audio_oe"] / "MANIFEST.csv", encoding="utf-8") as handle:
@@ -121,7 +135,7 @@ def named(papers: dict, line: str) -> list:
 
 def narrations(lib, site: str) -> dict:
     """{reading: {src, secs}} for the narrations live on this site and as new as their page."""
-    live = narration_index.build(str(lib), site)["pages"]
+    live = narration_index.build_or_abort(str(lib), site)["pages"]
     edited = narration_index.edited_since(str(lib))
     lengths = {(row.get("audio") or {}).get("url"): (row.get("audio") or {}).get("duration_secs")
                for row in _load(Path(lib) / narration_index.MANIFEST)["scripts"]}
@@ -129,10 +143,11 @@ def narrations(lib, site: str) -> dict:
             for ref, entry in live.items() if ref not in edited}
 
 
-def derive(papers: dict, lengths: dict, weeks: list, lines: dict, shipped, voices: dict):
+def derive(papers: dict, lengths: dict, weeks: list, lines: dict, shipped, voices: dict, asked: dict):
     """(index, left out) from already-loaded facts. Pure.
 
     lines: {week's page: its reading line}. shipped(src): is this recording in the build?
+    asked: load_asked().
     """
     index, left_out, used = {}, [], set()
     for number, page, readings in weeks:
@@ -143,9 +158,12 @@ def derive(papers: dict, lengths: dict, weeks: list, lines: dict, shipped, voice
                 items.append({"name": name, "src": papers[name], "secs": lengths[papers[name]]})
             else:
                 left_out.append("%s (%s)" % (name, page))
-        ref = next((ref for ref in readings if ref in voices), None)
-        if ref:
-            items.append({"ref": ref, **voices[ref]})
+        wanted, own = asked.get(number, []), next((ref for ref in readings if ref in voices), None)
+        left_out += ["%s (%s)" % (ref, page) for ref in wanted if ref not in voices]
+        heard = [ref for ref in wanted if ref in voices]
+        if own and own not in heard:
+            heard.append(own)
+        items += [{"ref": ref, **voices[ref]} for ref in heard]
         if items:
             index[number] = {"page": page, "items": items} if page else {"items": items}
     unused = [name for name in papers if name not in used]
@@ -155,18 +173,19 @@ def derive(papers: dict, lengths: dict, weeks: list, lines: dict, shipped, voice
 
 
 def build(lib, out, site: str) -> tuple[dict, list]:
-    """The lists for one built site, and the papers they had to leave out."""
+    """The lists for one built site, and what they had to leave out."""
     papers, weeks = load_papers(), load_weeks(lib, site)
     content = Path(out) / "content"
     lines = {page: reading_line((content / page).read_text(encoding="utf-8"), page) for _n, page, _refs in weeks if page}
     voices = {ref: voice for ref, voice in narrations(lib, site).items() if (content / ref).is_file()}
-    return derive(papers, seconds(lib, papers), weeks, lines, lambda src: (Path(out) / src).is_file(), voices)
+    return derive(papers, seconds(lib, papers), weeks, lines, lambda src: (Path(out) / src).is_file(), voices,
+                  load_asked(lib, site, weeks))
 
 
 def build_or_abort(lib, out, site: str) -> tuple[dict, list]:
     try:
         return build(lib, out, site)
-    except (narration_index.NarrationError, OSError, ValueError) as error:
+    except (OSError, ValueError) as error:
         print("BUILD ABORTED — %s" % error)
         raise SystemExit(1)
 
@@ -179,7 +198,7 @@ def main(argv=None) -> int:
         papers, weeks = load_papers(), load_weeks(LIB, "ms3")
         sources = {page["slug"]: page["source"] for page in shipped_pages.load_shipped_pages(str(LIB))["pages"]}
         lines = {page: reading_line((LIB / sources[page]).read_text(encoding="utf-8"), page) for _n, page, _refs in weeks}
-        index, _left_out = derive(papers, seconds(LIB, papers), weeks, lines, lambda _src: True, {})
+        index, _left_out = derive(papers, seconds(LIB, papers), weeks, lines, lambda _src: True, {}, {})
     except (shipped_pages.ShippedPagesError, OSError, ValueError) as error:
         print("week-listening:", error, file=sys.stderr)
         return 1

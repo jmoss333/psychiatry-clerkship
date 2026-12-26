@@ -7,8 +7,10 @@
    WHAT IT TAKES OVER: the library's own recordings only -- the landmark paper overviews
    (audio/NN_LM_...), the landmark briefs on the week pages (audio_oe/OE-...) and the Reader's
    "Listen" narration (.fd-listen__audio). Each native player on a mounted reading becomes one Play
-   button that drives the shared bar. The voices inside teaching cases keep their own controls: a
-   case clip belongs to the exact line it sits beside. Starting any of them still pauses the bar.
+   button that drives the shared bar. A link to a reading that carries the address of its narration,
+   as a week's pairing can write one (pairings_block.py), gets the same button beside it. The voices
+   inside teaching cases keep their own controls: a case clip belongs to the exact line it sits
+   beside. Starting any of them still pauses the bar.
 
    A page with a narration also gets a small Listen button above its title: on the status line, or on
    a phone in the back link's row. On the pages that carry the crisis block the Listen box sits under
@@ -25,7 +27,7 @@
    point into different words. Nothing is sent or counted.
 
    "THIS WEEK'S LISTENING" is one button for several recordings: the papers a week's page names, then
-   one reading (week_listening.py decides which). It stands on the This week screen, and on the week's
+   one or two readings (week_listening.py decides which). It stands on the This week screen, and on the week's
    own page where there is one. The bar plays the list in order, says which part it is on and offers
    Next; the button picks up at the part the learner had reached.
 
@@ -191,6 +193,16 @@ function fdPlayerTrack(audio, ctx){
     length:narration?0:fdPlayerSeconds(around)};
 }
 
+/* The recording to offer beside a link that carries the address of its reading's narration, or null.
+   nameOf(ref) is what the site calls that reading, so a recording has one name wherever it starts. */
+function fdPlayerReading(link, nameOf){
+  var src=link.getAttribute('data-narration'), page=/[?&]page=([^&#]+)/.exec(link.getAttribute('href')||'');
+  if(!src||!page) return null;
+  var ref=decodeURIComponent(page[1]);
+  return {src:src, title:nameOf(ref), ref:ref, page:'', narration:true, by:'AI narration',
+    length:fdPlayerSeconds(link.parentNode.textContent)};
+}
+
 /* The words on a Play button for a recording in a given state. `idle` is what the button beside a
    page's title says before anything has played ("Listen · 8 min"). */
 function fdPlayerButtonText(state, place, idle){
@@ -235,7 +247,7 @@ function fdPlayerStore(win){
   try{ return win&&win.localStorage?win.localStorage:null; }catch(_){ return null; }
 }
 
-/* The DOM half. opts: {document, window, mount, open(ref), page?(), weeks?, nameOf?(ref), store?,
+/* The DOM half. opts: {document, window, mount, open(ref), nameOf(ref), page?(), weeks?, store?,
    now?()}: page() is the page that is open, weeks the lists by week number, nameOf(ref) a page's name.
    Returns {enhance(root,ctx), weekHtml(number), playWeek(number), watch(frame), giveWay(),
    forget()}, or null with nothing to mount on. */
@@ -589,7 +601,8 @@ function fdPlayerInstall(opts){
     return button;
   }
 
-  /* Swap the native players under `root` for Play buttons, and on a week's own page add its list.
+  /* Swap the native players under `root` for Play buttons, put one beside each link that carries a
+     narration, and on a week's own page add its list.
      ctx: {ref, title, minutes} of the page (minutes: how long its narration runs, when it has one).
      Returns how many buttons it made. */
   function enhance(root,ctx){
@@ -614,6 +627,14 @@ function fdPlayerInstall(opts){
         var line=root.querySelector('.fd-article__head'), min=fdPlayerNum(ctx&&ctx.minutes);
         if(line) line.appendChild(makeButton(next,'Listen'+(min?' · '+min+' min':'')));
       }
+      done++;
+    });
+    each(root.querySelectorAll('a[data-narration]'),function(link){
+      var next=fdPlayerReading(link,o.nameOf);
+      if(!next) return;
+      tracks[next.src]=next;
+      link.parentNode.appendChild(doc.createElement('br'));
+      link.parentNode.appendChild(makeButton(next,''));
       done++;
     });
     if(done) sync();

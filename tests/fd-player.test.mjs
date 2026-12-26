@@ -19,7 +19,7 @@ const F = new Function(`
   return { FD_PLAYER_KEY, FD_PLAYER_MAX, FD_PLAYER_RATES, fdPlayerClock, fdPlayerSpoken, fdPlayerSeconds,
     fdPlayerNextRate, fdPlayerParse, fdPlayerKeep, fdPlayerPlace, fdPlayerTrack, fdPlayerButtonText,
     fdPlayerButtonHtml, fdPlayerMarkup, fdPlayerStore, fdPlayerInstall, fdPlayerList, fdPlayerListAt,
-    fdPlayerListText, fdPlayerListIdle, fdPlayerListHtml, fdPlayerReadingLine };
+    fdPlayerListText, fdPlayerListIdle, fdPlayerListHtml, fdPlayerReadingLine, fdPlayerReading };
 `)();
 
 // A native player the way the markdown leaves it: an <audio> beside the words that name it.
@@ -101,6 +101,18 @@ test('it takes over the library\'s own recordings and leaves the voices inside c
     assert.equal(F.fdPlayerTrack(native(other), page), null, other);
   }
   assert.equal(F.fdPlayerTrack(null, page), null);
+});
+
+test('a link that carries the address of its reading\'s narration is a recording with the name the site gives that page', () => {
+  const src = 'https://pub-example.r2.dev/listen/v1/a_reading/a_reading--abc1234.mp3';
+  const link = (attrs) => ({ getAttribute: (name) => attrs[name] ?? null,
+    parentNode: { textContent: 'Listen (5:48) — A Reading, in Full — AI narration' } });
+  const nameOf = (ref) => ({ 'a_reading.md': 'A Reading' })[ref];
+  assert.deepEqual(F.fdPlayerReading(link({ href: '?page=a_reading.md', 'data-narration': src }), nameOf),
+    { src, title: 'A Reading', ref: 'a_reading.md', page: '', narration: true, by: 'AI narration', length: 348 });
+  for (const attrs of [{ href: '?page=a_reading.md' }, { href: 'tools/a.html', 'data-narration': src }, { 'data-narration': src }]) {
+    assert.equal(F.fdPlayerReading(link(attrs), nameOf), null, JSON.stringify(attrs));
+  }
 });
 
 test('every overview on the landmark page, and every brief, is one it takes over', () => {

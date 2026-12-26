@@ -124,7 +124,8 @@ _crisis_res_done=set()
 # strip/contrast passes so a resident-rendered block gets the same treatment its MS3
 # counterpart did.
 import pairings_block as _pairings
-_pair_res_data=_pairings.resolve(_pairings.load(LIB), LIB)
+import week_listening as _week_listening
+_pair_res_data=_pairings.resolve(_pairings.load(LIB), LIB, _week_listening.narrations(LIB,"res"))
 _pair_res_done=set()
 
 # ---- TOPIC HUB BLOCK on the resident side ------------------------------------------
@@ -348,7 +349,6 @@ except ValueError as _rq_err:
 # "This week's listening" (week_listening.py): the copied index.html carries the MS3 path's lists.
 # Swap in the ones for the resident path, derived from THIS tree, by matching that exact inlined
 # value.
-import week_listening as _week_listening
 _wl_ms3_inline="var FD_WEEK_LISTENING=%s;"%frontdoor_catalog._inline_json(_week_listening.build_or_abort(LIB,MS3,"ms3")[0])
 _wl_index,_wl_left=_week_listening.build_or_abort(LIB,OUT,"res")
 if ix.count(_wl_ms3_inline)!=1:

@@ -5,7 +5,9 @@
 // not asserted here; `--check` reads the registry and the week pages only.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 
 const SITE = new URL('../13_Faculty_Resources/_automation/site_build/', import.meta.url);
@@ -32,9 +34,10 @@ const FACTS = {
   },
   built: Object.values(PAPERS),
   voices: { 'second.md': { src: 'https://x/second.mp3', secs: 400 }, 'first.md': { src: 'https://x/first.mp3', secs: 300 } },
+  asked: {},
 };
 function derive(over = {}) {
-  const run = python('wl.derive(data["papers"],data["lengths"],data["weeks"],data["lines"],lambda src: src in data["built"],data["voices"])',
+  const run = python('wl.derive(data["papers"],data["lengths"],data["weeks"],data["lines"],lambda src: src in data["built"],data["voices"],data["asked"])',
     { ...FACTS, ...over });
   return run.status === 0 ? JSON.parse(run.stdout) : run.stdout.trim();
 }
@@ -58,6 +61,33 @@ test('a held recording is not in the build, so it comes off the list and is name
 test('a reading whose narration is not live gives way to the next one', () => {
   const [index] = derive({ voices: { 'second.md': FACTS.voices['second.md'] } });
   assert.equal(index['1'].items.at(-1).ref, 'second.md');
+});
+
+test('the reading a week\'s pairing says to listen to comes before the path\'s own, and never twice', () => {
+  const readings = (asked, over) => {
+    const [index, leftOut] = derive({ asked: { 1: asked }, ...over });
+    return [index['1'].items.filter((item) => item.ref).map((item) => item.ref), leftOut];
+  };
+  assert.deepEqual(readings(['second.md']), [['second.md', 'first.md'], []]);
+  assert.deepEqual(readings(['first.md']), [['first.md'], []]);
+  assert.deepEqual(readings(['silent.md']), [['first.md'], ['silent.md (week1.md)']], 'one with no live narration is named in the log');
+});
+
+test('a pairing asks for the page it says to listen to: not a paper\'s brief, a page to read, or another site\'s pairing', () => {
+  const lib = mkdtempSync(join(tmpdir(), 'week-listening-'));
+  const pairing = (week, audience, items) => ({ id: `pair_${week}`, topic: 'A topic', weeks: [week], audiences: [audience], items });
+  const page = (role, ref) => ({ role, kind: 'page', ref });
+  try {
+    writeFileSync(join(lib, 'pairings.json'), JSON.stringify({ renderMode: 'collapsible', pairings: [
+      pairing(1, 'ms3', [page('read', 'read.md'), page('listen', 'heard.md')]),
+      pairing(2, 'ms3', [page('read', 'read.md'), { role: 'listen', kind: 'audio_oe', ref: '1' }]),
+      pairing(3, 'res', [page('listen', 'theirs.md')]),
+      pairing(4, 'ms3', [page('listen', 'pageless.md')]),
+    ] }));
+    const run = python('wl.load_asked(data["lib"],"ms3",data["weeks"])',
+      { lib, weeks: [['1', 'week1.md', []], ['2', 'week2.md', []], ['3', 'week3.md', []], ['4', null, []]] });
+    assert.deepEqual(JSON.parse(run.stdout), { 1: ['heard.md'], 2: [], 3: [], 4: [] });
+  } finally { rmSync(lib, { recursive: true }); }
 });
 
 test('a path whose weeks have no page plays its readings and names no papers', () => {
@@ -95,6 +125,8 @@ test('the list in this repo matches its week pages', () => {
 test('each site gets the lists for its own path, and the shell hands them to the player', () => {
   assert.match(read('build_deploy.py'), /build_or_abort\(LIB,OUT,"ms3"\)/);
   assert.match(read('resident_section.py'), /build_or_abort\(LIB,OUT,"res"\)/);
+  assert.match(read('build_deploy.py'), /_pairings\.resolve\(_pairings\.load\(LIB\), LIB, _week_listening\.narrations\(LIB,"ms3"\)\)/);
+  assert.match(read('resident_section.py'), /_pairings\.resolve\(_pairings\.load\(LIB\), LIB, _week_listening\.narrations\(LIB,"res"\)\)/);
   const shell = read('spa_index.html');
   assert.equal(shell.split('var FD_WEEK_LISTENING=null;').length, 2, 'the needle both builds replace');
   assert.match(shell, /fdPlayerInstall\(\{[^}]*weeks:FD_WEEK_LISTENING,/);
