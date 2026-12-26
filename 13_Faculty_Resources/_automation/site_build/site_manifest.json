@@ -47,6 +47,11 @@
    "Three Chairs"
   ],
   [
+   "08_Cases_and_Simulation/deescalation-rehearsal.html",
+   "deescalation-rehearsal.html",
+   "De-escalation Rehearsal"
+  ],
+  [
    "08_Cases_and_Simulation/one-patient-six-weeks.html",
    "one-patient-six-weeks.html",
    "Case Journeys"
@@ -432,6 +437,11 @@
    "Agitation & Restraint"
   ],
   [
+   "04_Acute_and_Safety/Agitation_and_Restraint/restraint_seclusion_practice_case.md",
+   "restraint_case.md",
+   "Restraint & Seclusion: Practice Case"
+  ],
+  [
    "04_Acute_and_Safety/Suicide_Risk_and_Safety_Planning/suicide_risk_safety_planning_inpatient_teaching.md",
    "suicide.md",
    "Suicide Risk & Safety Planning"
@@ -440,6 +450,11 @@
    "04_Acute_and_Safety/Violence_Risk/violence_risk_inpatient_teaching.md",
    "violence.md",
    "Violence Risk"
+  ],
+  [
+   "04_Acute_and_Safety/Safety_Events/safety_event_reporting_inpatient_teaching.md",
+   "safety_events.md",
+   "Safety Events: What to Report and How"
   ],
   [
    "05_Psychopharmacology/Student_Primer_Top10/psychopharmacology_primer_inpatient.md",

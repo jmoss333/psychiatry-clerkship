@@ -6557,6 +6557,150 @@
     ],
     "safetyLevel": "moderate"
   },
+  "safety_events.md": {
+    "read": 5,
+    "tldr": "Make people safe, tell the nurse and your supervisor, and make sure a report goes in the same day. Near misses count: they show the weak spot before someone is hurt.",
+    "points": [
+      "Report near misses and unsafe conditions as well as events that caused harm.",
+      "The chart records this patient's care. The safety report asks how it could happen. Neither assigns blame.",
+      "In a debrief, give the facts, one system condition and one improvement."
+    ],
+    "cant": "Don't wait for rounds, don't decide alone that an event is too small to mention, and don't name a person as the cause.",
+    "quiz": {
+      "q": "A nurse hands a patient the wrong medication cup. He notices and takes nothing. What should the student do?",
+      "o": [
+        {
+          "t": "Let it go, because nobody was harmed"
+        },
+        {
+          "t": "Write in the chart that the nurse made an error"
+        },
+        {
+          "t": "Tell the supervisor and make sure a safety report goes in",
+          "c": true
+        },
+        {
+          "t": "Raise it at the end-of-rotation evaluation"
+        }
+      ],
+      "why": "This is a near miss: only chance prevented harm. Tell your supervisor now and make sure it is reported, using facts rather than blame."
+    },
+    "cta": {
+      "label": "Review Agitation & Restraint",
+      "href": "?page=agitation.md"
+    },
+    "workflowStages": [
+      "safety",
+      "communication",
+      "team"
+    ],
+    "workflowModes": [
+      "ward",
+      "safety",
+      "5min"
+    ],
+    "clinicalWorkflow": {
+      "ask": "Is everyone safe? What happened, when, and who has been told?",
+      "safety": "Call for help, stay with the patient if it is safe to, and leave the hands-on response to trained staff.",
+      "say": "I need to tell you about something that just happened. Has anyone started a report?",
+      "rounds": "State the facts, the patient's condition now, who was notified and what is being done.",
+      "exam": "A near miss is reported even when nobody was harmed, and the analysis looks at the system before the individual.",
+      "actions": [
+        {
+          "label": "Review Agitation & Restraint",
+          "href": "?page=agitation.md"
+        }
+      ]
+    },
+    "shelfBlueprint": [
+      "safety"
+    ],
+    "epa": [
+      "EPA9",
+      "EPA13"
+    ],
+    "safetyLevel": "moderate",
+    "evidenceIds": [
+      "marcus-2018-vha-psychiatric-inpatient-safety"
+    ],
+    "facultyReview": {
+      "status": "pending"
+    }
+  },
+  "restraint_case.md": {
+    "read": 12,
+    "tldr": "Restraint is an emergency safety measure for immediate danger, never a treatment or a punishment. New confusion plus agitation is a medical question first, and release comes at the earliest possible time.",
+    "points": [
+      "Restraint needs immediate physical danger and less restrictive steps that won't work.",
+      "For violent or self-destructive behavior, the patient is evaluated in person within 1 hour.",
+      "Release when the danger ends, whatever time is left on the order."
+    ],
+    "cant": "Don't write restraint as needed, don't wait out the order, and don't call confusion behavioral before the vital signs are back.",
+    "quiz": {
+      "q": "A man in restraints is calm, following requests and no longer trying to strike anyone. His order has three hours left. What should the team do?",
+      "o": [
+        {
+          "t": "Keep them on until the order expires"
+        },
+        {
+          "t": "Release him now, with a plan to keep him safe",
+          "c": true
+        },
+        {
+          "t": "Wait until he is asleep"
+        },
+        {
+          "t": "Ask him to apologize first"
+        }
+      ],
+      "why": "The federal rule says restraint ends at the earliest possible time, whatever time is left on the order. He is no longer an immediate danger."
+    },
+    "cta": {
+      "label": "Review Agitation & Restraint",
+      "href": "?page=agitation.md"
+    },
+    "workflowStages": [
+      "safety",
+      "communication",
+      "team"
+    ],
+    "workflowModes": [
+      "ward",
+      "safety"
+    ],
+    "clinicalWorkflow": {
+      "ask": "Is anyone in immediate danger, what has been tried, and could this be medical?",
+      "safety": "Call for trained staff, get vital signs, and stay out of the hands-on work.",
+      "say": "He was clear this morning and now he is confused. Could we get vital signs and see him together?",
+      "rounds": "State the behavior, what was tried, start and end times, the in-person evaluation and the plan.",
+      "exam": "New confusion with agitation is delirium until proven otherwise.",
+      "actions": [
+        {
+          "label": "Review Agitation & Restraint",
+          "href": "?page=agitation.md"
+        },
+        {
+          "label": "Review Delirium",
+          "href": "?page=delirium.md"
+        }
+      ]
+    },
+    "shelfBlueprint": [
+      "safety"
+    ],
+    "epa": [
+      "EPA10",
+      "EPA13"
+    ],
+    "safetyLevel": "moderate",
+    "evidenceIds": [
+      "chieze-2019-seclusion-restraint-effects",
+      "valimaki-2025-post-incident-debriefing-cochrane"
+    ],
+    "facultyReview": {
+      "status": "pending"
+    }
+  },
   "ms3_book_catalog.md": {
     "read": 5,
     "tldr": "Browse 66 books in ten themes, including memoirs, practical guides, poetry and reflection. Availability is not confirmed.",
