@@ -119,7 +119,7 @@ The goal is validation plus a steady frame, not either/or.
 
 **Pair with** — the [suicide-risk & safety pocket card](?page=pg_suicide.md), the <a href="tools/reflection.html" target="_blank" rel="noopener">Reflection & Identity tool</a>, the [Family Therapy Modalities](?page=family_modalities.md) material, and the [What Do You Say Next? rupture-repair cases](?tool=communication-practice.html&case=bpd_rupture_repair_001).
 
-## References
+### References
 
 1. Lieslehto J, Tiihonen J, Lähteenvuo M, Mittendorfer-Rutz E, Tanskanen A, Taipale H. Comparative Effectiveness of Pharmacotherapies for the Risk of Attempted or Completed Suicide Among Persons With Borderline Personality Disorder. *JAMA Netw Open*. 2023;6(6):e2317130. PMID: 37285156. [DOI: 10.1001/jamanetworkopen.2023.17130](https://doi.org/10.1001/jamanetworkopen.2023.17130)
 2. Kujovic M, Benz D, Riesbeck M, et al. Comparison of 8-vs-12 weeks, adapted dialectical behavioral therapy (DBT) for borderline personality disorder in routine psychiatric inpatient treatment—A naturalistic study. *Sci Rep*. 2024;14(1):11264. PMID: 38760498. [DOI: 10.1038/s41598-024-61795-9](https://doi.org/10.1038/s41598-024-61795-9)
