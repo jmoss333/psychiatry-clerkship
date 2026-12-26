@@ -156,7 +156,7 @@ test('the shell mounts it beside the page, not in it, and never in the faculty p
   const content = shell.indexOf('<main id="content"'), mount = shell.indexOf('<div id="fdPlayerMount" hidden></div>');
   assert.ok(content > -1 && mount > shell.indexOf('</main>', content), 'a page change replaces #content and must not reach the bar');
   assert.match(shell, /var fdPlayer=null;\s*if\(!facultyPreviewRequest\)try\{\s*fdPlayer=fdPlayerInstall\(/);
-  assert.match(shell, /if\(ref==='sp-interview\.html'\)fdPlayer\.pause\(\);/);
+  assert.match(shell, /if\(ref==='sp-interview\.html'\)fdPlayer\.giveWay\(\);/);
   const enhance = shell.indexOf('fdPlayer.enhance('), fold = shell.indexOf('makeCollapsible(body); enhanceTables(body);', enhance);
   assert.ok(enhance > -1 && fold > enhance, 'the players are swapped before the sections fold');
 });

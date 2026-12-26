@@ -37,6 +37,7 @@ var FD_PLAYER_RATES=[1,1.25,1.5,0.85];
 /* A place this close to either end is not worth keeping: the first seconds are the disclosure line,
    and the last ones are the sign-off. */
 var FD_PLAYER_EDGE=10;
+var FD_PLAYER_ACTIONS=['play','pause','stop','seekbackward','seekforward','seekto'];
 var FD_PLAYER_PAPER_RE=/^(?:audio\/\d+_LM_[^\/?#]+|audio_oe\/OE-\d+_[^\/?#]+)\.m4a$/;
 
 function fdPlayerNum(value){ return typeof value==='number'&&isFinite(value)&&value>=0?value:0; }
@@ -169,13 +170,13 @@ function fdPlayerStore(win){
 }
 
 /* The DOM half. opts: {document, window, mount, open(ref), store?, now?()}.
-   Returns {enhance(root,ctx), watch(frame), pause(), forget()}, or null with nothing to mount on. */
+   Returns {enhance(root,ctx), watch(frame), giveWay(), forget()}, or null with nothing to mount on. */
 function fdPlayerInstall(opts){
   var o=opts||{}, doc=o.document, win=o.window||{}, mount=o.mount;
   if(!doc||!mount) return null;
   var store=o.store===undefined?fdPlayerStore(win):o.store;
   var clock=typeof o.now==='function'?o.now:function(){ return Date.now(); };
-  var saved=fdPlayerParse(readStore()), track=null, state='idle', ui=null, startAt=0, savedAt=0, tracks={}, wanted='';
+  var saved=fdPlayerParse(readStore()), track=null, state='idle', ui=null, startAt=-1, savedAt=0, tracks={}, wanted='', holds=null, heard=0;
 
   function readStore(){ try{ return store?store.getItem(FD_PLAYER_KEY):null; }catch(_){ return null; } }
   function writeStore(){ try{ if(store) store.setItem(FD_PLAYER_KEY,JSON.stringify(saved)); }catch(_){} }
@@ -190,7 +191,7 @@ function fdPlayerInstall(opts){
 
   function length(){ var d=ui?ui.audio.duration:0; return isFinite(d)&&d>0?d:(track?fdPlayerNum(track.length):0); }
   /* Before the file has answered, the place is where it will start, not zero. */
-  function position(){ return ui?(startAt||fdPlayerNum(ui.audio.currentTime)):0; }
+  function position(){ return ui?(startAt<0?fdPlayerNum(ui.audio.currentTime):startAt):0; }
   function each(list,fn){ for(var i=0;i<list.length;i++) fn(list[i]); }
 
   function build(){
@@ -204,6 +205,7 @@ function fdPlayerInstall(opts){
     ui.seek.addEventListener('input',function(){ jump(+ui.seek.value); });
     var a=ui.audio;
     a.addEventListener('loadedmetadata',function(){ settle(); paint(); });
+    a.addEventListener('canplay',settle);
     a.addEventListener('playing',function(){ settle(); set('playing'); });
     a.addEventListener('waiting',function(){ if(!a.paused) set('loading'); });
     a.addEventListener('pause',function(){ if(a.ended||state==='error'||state==='idle') return; keep(position()); set('paused'); });
@@ -211,18 +213,26 @@ function fdPlayerInstall(opts){
     a.addEventListener('error',function(){ if(track&&a.getAttribute('src')) set('error'); });
     a.addEventListener('durationchange',paint);
     a.addEventListener('timeupdate',function(){
-      if(startAt) return;
+      var now=a.currentTime, moved=now-heard;
+      heard=now;
+      settle();
+      /* Two seconds of sound and still nowhere to move to: go on from here. */
+      if(startAt>=0&&now>2) startAt=-1;
+      if(startAt>=0) return;
+      /* After a jump WebKit can say "waiting" and never "playing" again. A clock that moves is playing. */
+      if(state==='loading'&&!a.paused&&!a.seeking&&moved>0&&moved<2) set('playing');
       paintTime();
       if(state==='playing'&&clock()-savedAt>5000) keep(position());
     });
   }
 
-  /* Safari ignores a position set before the file's metadata has arrived, so the saved place is
-     applied here, once, when there is a file to move within. */
+  /* Safari drops a move made before it knows what it can move within, and that can come after the
+     metadata, so a move waits here until the range reaches it, and is then made once. */
   function settle(){
-    if(!startAt||!ui||ui.audio.readyState<1) return;
-    var at=startAt; startAt=0;
-    try{ ui.audio.currentTime=at; }catch(_){}
+    var a=ui&&ui.audio, range=a&&a.seekable;
+    if(startAt<0||!range||a.readyState<1||!range.length||range.end(range.length-1)<startAt-1) return;
+    var at=startAt; startAt=-1;
+    try{ a.currentTime=at; }catch(_){}
   }
 
   function set(next){ state=next; paint(); }
@@ -259,27 +269,38 @@ function fdPlayerInstall(opts){
     tellSystem(t,d);
   }
 
-  /* Lock screen, headphones, car: the browser's media session. Absent in older browsers. */
+  /* Lock screen, headphones, car: the browser's media session. Absent in older browsers. The bar
+     holds it from the moment it plays until it closes or another voice starts. From then on those
+     buttons belong to the other voice, and must not reach this recording. */
+  function session(){ return win.navigator&&win.navigator.mediaSession||null; }
   function tellSystem(t,d){
-    var ms=win.navigator&&win.navigator.mediaSession;
-    if(!ms) return;
+    var ms=session();
+    if(!ms||!holds) return;
     try{
-      ms.playbackState=state==='playing'||state==='loading'?'playing':(track?'paused':'none');
+      ms.playbackState=state==='playing'||state==='loading'?'playing':'paused';
       if(d&&ms.setPositionState) ms.setPositionState({duration:d,playbackRate:saved.rate,position:Math.min(t,d)});
     }catch(_){}
   }
   function claimSystem(){
-    var ms=win.navigator&&win.navigator.mediaSession;
-    if(!ms) return;
+    var ms=session();
+    if(!ms||holds===track) return;
+    holds=track;
     try{
       if(typeof win.MediaMetadata==='function') ms.metadata=new win.MediaMetadata({title:track.title,artist:track.by,
         album:track.page,artwork:[{src:'icon-192.png',sizes:'192x192',type:'image/png'},{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
     }catch(_){}
-    var on=function(name,fn){ try{ ms.setActionHandler(name,fn); }catch(_){} };
-    on('play',play); on('pause',pause); on('stop',close);
-    on('seekbackward',function(e){ jump(position()-((e&&e.seekOffset)||FD_PLAYER_BACK)); });
-    on('seekforward',function(e){ jump(position()+((e&&e.seekOffset)||FD_PLAYER_AHEAD)); });
-    on('seekto',function(e){ if(e&&typeof e.seekTime==='number') jump(e.seekTime); });
+    var does={play:play,pause:pause,stop:close,
+      seekbackward:function(e){ jump(position()-((e&&e.seekOffset)||FD_PLAYER_BACK)); },
+      seekforward:function(e){ jump(position()+((e&&e.seekOffset)||FD_PLAYER_AHEAD)); },
+      seekto:function(e){ if(e&&typeof e.seekTime==='number') jump(e.seekTime); }};
+    each(FD_PLAYER_ACTIONS,function(name){ try{ ms.setActionHandler(name,does[name]); }catch(_){} });
+  }
+  function releaseSystem(){
+    var ms=session();
+    if(!ms||!holds) return;
+    holds=null;
+    try{ ms.metadata=null; ms.playbackState='none'; if(ms.setPositionState) ms.setPositionState(); }catch(_){}
+    each(FD_PLAYER_ACTIONS,function(name){ try{ ms.setActionHandler(name,null); }catch(_){} });
   }
 
   /* One voice at a time: every other sound on the page, and inside an open tool, stops. */
@@ -299,7 +320,8 @@ function fdPlayerInstall(opts){
     if(!track||!ui||stilled()) return;
     var a=ui.audio;
     hushOthers();
-    if(state==='error') { startAt=startAt||fdPlayerPlace(saved,track.src); a.load(); }
+    claimSystem();
+    if(state==='error'){ if(startAt<0) startAt=placeOf(track.src); a.load(); }
     a.defaultPlaybackRate=saved.rate; a.playbackRate=saved.rate;
     set('loading');
     var going=a.play();
@@ -310,12 +332,16 @@ function fdPlayerInstall(opts){
     });
   }
   function pause(){ if(ui&&track&&!ui.audio.paused) ui.audio.pause(); }
+  /* Another voice has the floor: stop, and leave the lock screen to it. */
+  function giveWay(){ pause(); releaseSystem(); }
+
+  /* The saved place as a move to make, or -1 for none: a recording never played starts by itself. */
+  function placeOf(src){ return fdPlayerPlace(saved,src)||-1; }
 
   function jump(to){
     if(!ui||!track) return;
     var d=length(), t=Math.max(0,d?Math.min(to,d):to);
-    if(ui.audio.readyState<1) startAt=t;
-    else { startAt=0; try{ ui.audio.currentTime=t; }catch(_){} }
+    startAt=t; settle();
     if(state==='ended'&&t<d) state='paused';
     paint();
   }
@@ -328,10 +354,9 @@ function fdPlayerInstall(opts){
     build();
     if(track&&state!=='ended') keep(position());
     state='idle';
-    track=next; startAt=fdPlayerPlace(saved,next.src); savedAt=clock();
+    track=next; startAt=placeOf(next.src); savedAt=clock();
     mount.hidden=false;
     ui.audio.setAttribute('src',next.src);
-    claimSystem();
     play();
   }
 
@@ -341,10 +366,9 @@ function fdPlayerInstall(opts){
     if(state!=='ended'&&state!=='error') keep(position());
     state='idle'; ui.audio.pause();
     ui.audio.removeAttribute('src'); ui.audio.load();
-    track=null; startAt=0;
+    track=null; startAt=-1;
     mount.hidden=true;
-    var ms=win.navigator&&win.navigator.mediaSession;
-    if(ms) try{ ms.metadata=null; ms.playbackState='none'; }catch(_){}
+    releaseSystem();
     sync();
     /* A keyboard user who closed the bar goes back to the button that opened it, when it is here. */
     if(held){
@@ -458,18 +482,21 @@ function fdPlayerInstall(opts){
     return done;
   }
 
-  /* A tool with its own sound: starting it pauses the bar, like any other voice on the page. */
+  /* A tool with its own sound: starting it stops the bar, like any other voice on the page. */
   function watch(frame){
     if(!frame||!frame.addEventListener) return;
     frame.addEventListener('load',function(){
-      try{ frame.contentDocument.addEventListener('play',pause,true); }catch(_){}
+      try{ frame.contentDocument.addEventListener('play',giveWay,true); }catch(_){}
     });
   }
 
   /* Media events do not bubble but they are captured: any other voice on the page wins, and a phone
      that restarts this one by itself while Safety is open is stopped again. */
-  doc.addEventListener('play',function(event){ if(ui&&(event.target!==ui.audio||stilled())) pause(); },true);
+  doc.addEventListener('play',function(event){
+    if(ui&&event.target!==ui.audio) giveWay();
+    else if(stilled()) pause();
+  },true);
   if(win.addEventListener) win.addEventListener('pagehide',function(){ if(track&&state!=='ended'&&state!=='error') keep(position()); });
 
-  return {enhance:enhance,watch:watch,pause:pause,forget:forget};
+  return {enhance:enhance,watch:watch,giveWay:giveWay,forget:forget};
 }

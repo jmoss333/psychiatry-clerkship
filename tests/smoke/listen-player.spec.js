@@ -40,6 +40,12 @@ function serveSound(route) {
 /** A returning learner on `path`, with narrations for exactly the pages in `narrated`. */
 async function open(page, testInfo, path, { narrated = [], theme = 'light', size } = {}) {
   if (size) await page.setViewportSize(size);
+  // What the lock screen and a headphone button would call: the handlers the bar gives the browser.
+  await page.addInitScript(() => {
+    const real = navigator.mediaSession.setActionHandler.bind(navigator.mediaSession);
+    window.__lockScreen = {};
+    navigator.mediaSession.setActionHandler = (name, handler) => { window.__lockScreen[name] = handler; real(name, handler); };
+  });
   await page.addInitScript(({ role, theme: value }) => {
     if (sessionStorage.getItem('__listen_seeded')) return;
     sessionStorage.setItem('__listen_seeded', '1');
@@ -66,6 +72,12 @@ const sound = (page) => page.evaluate(() => {
   const a = document.querySelector('#fdPlayerMount audio');
   return { paused: a.paused, at: a.currentTime, rate: a.playbackRate };
 });
+/** Whose name and buttons the lock screen shows: the bar's recording, or nobody's. */
+const lockScreen = (page) => page.evaluate(() => ({
+  title: navigator.mediaSession.metadata?.title ?? null,
+  buttons: Object.keys(window.__lockScreen).filter((name) => window.__lockScreen[name]).sort(),
+}));
+const NOT_THE_BAR = { title: null, buttons: [] };
 const saved = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('cw_listen_v1') || 'null'));
 const box = async (locator) => { const b = await locator.boundingBox(); return { ...b, bottom: b.y + b.height, right: b.x + b.width }; };
 
@@ -92,19 +104,52 @@ test('a paper overview plays on while the learner moves around, and the bar lead
   await inState(page, 'playing');
 });
 
-test('one voice at a time: a clip on the page pauses the bar, and the bar pauses the clip', async ({ page }, testInfo) => {
+test('one voice at a time, and the lock screen belongs to the one that is playing', async ({ page }, testInfo) => {
   await open(page, testInfo, '/?page=landmark_trials.md');
   await page.locator('.fd-article__body .fd-playbtn').first().click();
   await inState(page, 'playing');
+  const ours = await lockScreen(page);
+  expect(ours.title).toBe(await control(page, 'page').textContent());
+  expect(ours.buttons).toEqual(['pause', 'play', 'seekbackward', 'seekforward', 'seekto', 'stop']);
   await page.evaluate(() => {
     const clip = Object.assign(document.createElement('audio'), { id: 'caseClip', src: 'audio/01_LM_clip.m4a' });
     document.querySelector('.fd-article__body').append(clip);
     return clip.play();
   });
   await inState(page, 'paused');
+  expect(await lockScreen(page)).toEqual(NOT_THE_BAR);
   await control(page, 'toggle').click();
   await inState(page, 'playing');
   expect(await page.evaluate(() => document.getElementById('caseClip').paused)).toBe(true);
+  expect(await lockScreen(page)).toEqual(ours);
+  await control(page, 'close').click();
+  expect(await lockScreen(page)).toEqual(NOT_THE_BAR);
+});
+
+test('the Interview Room stops the sound, and a headphone tap cannot start it again', async ({ page }, testInfo) => {
+  await open(page, testInfo, '/?page=suicide.md', { narrated: ['suicide.md'], size: PHONE });
+  await page.locator('.fd-playbtn--head').click();
+  await inState(page, 'playing');
+  await page.evaluate(() => {
+    history.pushState({}, '', '/?page=sp-interview.html');
+    dispatchEvent(new PopStateEvent('popstate', { state: {} }));
+  });
+  await expect(page.locator('.toolframe')).toBeAttached();
+  await inState(page, 'paused');
+  expect(await lockScreen(page)).toEqual(NOT_THE_BAR);
+});
+
+test('the bar reads "playing" from the clock when the browser never says it after a jump', async ({ page }, testInfo) => {
+  await open(page, testInfo, '/?page=t_mood.md', { narrated: ['t_mood.md'] });
+  await page.locator('.fd-playbtn--head').click();
+  await inState(page, 'playing');
+  // WebKit: "waiting" after a seek, then sound, and no "playing" event.
+  const stuck = await page.evaluate(() => {
+    document.querySelector('#fdPlayerMount audio').dispatchEvent(new Event('waiting'));
+    return document.querySelector('.fd-player').getAttribute('data-state');
+  });
+  expect(stuck).toBe('loading');
+  await inState(page, 'playing');
 });
 
 test('the place and the speed survive a reload, and finishing clears the place', async ({ page }, testInfo) => {
@@ -136,12 +181,6 @@ test('the place and the speed survive a reload, and finishing clears the place',
 });
 
 test('Safety stops the sound, and nothing starts it again until it closes, the lock screen included', async ({ page }, testInfo) => {
-  // What the lock screen and a headphone button call: the handlers the bar gives the browser.
-  await page.addInitScript(() => {
-    const real = navigator.mediaSession.setActionHandler.bind(navigator.mediaSession);
-    window.__lockScreen = {};
-    navigator.mediaSession.setActionHandler = (name, handler) => { window.__lockScreen[name] = handler; real(name, handler); };
-  });
   await open(page, testInfo, '/?page=suicide.md', { narrated: ['suicide.md'], size: PHONE });
   await page.locator('.fd-playbtn--head').click();
   await inState(page, 'playing');

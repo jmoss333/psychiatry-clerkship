@@ -4379,8 +4379,9 @@
         if(toolFrame&&!facultyPreviewRequest&&typeof fdSizeToolFrame==='function')fdSizeToolFrame(toolFrame);
         if(toolFrame&&fdPlayer){
           fdPlayer.watch(toolFrame);
-          /* The Interview Room listens and speaks: a recording left running would answer the patient. */
-          if(ref==='sp-interview.html')fdPlayer.pause();
+          /* The Interview Room listens and speaks: a recording left running, or started again by a
+             tap on a headphone, would answer the patient. */
+          if(ref==='sp-interview.html')fdPlayer.giveWay();
         }
         if(toolFrame&&!facultyPreviewRequest&&ref==='one-patient-six-weeks.html')fdCaseRestoreScroll(!!options.fromHistory);
         if(body){
