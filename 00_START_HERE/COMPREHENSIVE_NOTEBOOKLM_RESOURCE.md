@@ -421,8 +421,9 @@ Core student tasks:
   seizures or delirium tremens, overdose history, and current symptoms.
 - Use CIWA-Ar or COWS only as supervised local tools, not as independent dosing
   calculators.
-- Remember thiamine before or with glucose when alcohol-related thiamine deficiency is
-  plausible.
+- Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is
+  urgently needed, give it immediately. Thiamine and glucose may be given in either order
+  or together.
 - Link opioid-risk patients to naloxone and MOUD planning before discharge.
 - Use motivational interviewing and nonjudgmental language.
 
