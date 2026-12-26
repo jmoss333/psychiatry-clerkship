@@ -156,6 +156,54 @@ def test_page_that_still_plays_a_held_recording_stops_the_build():
         shutil.rmtree(out, ignore_errors=True)
 
 
+def test_held_landmark_recording_leaves_a_note_beside_its_paper():
+    # Known miss: the hold only knew the quiz recordings, so a landmark overview that got its own
+    # paper's result backwards could not be taken off the reading that plays it.
+    out = tempfile.mkdtemp(prefix="mediaguard_test_")
+    try:
+        listing = _built_site(out, [{"file": "audio/09_LM_held.m4a", "served": False}], [])
+        _w(os.path.join(out, "audio", "01_LM_kept.m4a"), "sound")
+        page = os.path.join(out, "content", "landmark_trials.md")
+        entry = ('**%s**  \u00b7  _1:48_\n%s\n'
+                 '<a href="https://doi.org/10.1/%s" target="_blank" rel="noopener">Paper (DOI)</a>\n\n')
+        player = '<audio controls preload="none" src="audio/%s"></audio>'
+        kept = entry % ("Kept 2005", player % "01_LM_kept.m4a", "kept")
+        _w(page, "# Landmarks\n\n" + entry % ("Held 2006", player % "09_LM_held.m4a", "held") + kept)
+
+        held = media_guard.strip_held_audio(out, listing, verbose=False)
+        noted = media_guard.note_held_audio(out, held, verbose=False)
+
+        assert not os.path.exists(os.path.join(out, "audio", "09_LM_held.m4a")), \
+            "a held recording must not stay on the site, where its direct link still plays"
+        assert os.path.exists(os.path.join(out, "audio", "01_LM_kept.m4a")), \
+            "a recording with no hold must stay"
+        with open(page, encoding="utf-8") as fh:
+            assert fh.read() == ("# Landmarks\n\n"
+                                 + entry % ("Held 2006", media_guard.HELD_NOTE, "held") + kept), \
+                "only the held player may change, and its title and paper link must stay"
+        assert noted == 1, "must count the players it replaced, got %r" % (noted,)
+        assert _stops(lambda: strip_missing_media(out, verbose=False)) is None, \
+            "a reading whose held players are all text must build"
+    finally:
+        shutil.rmtree(out, ignore_errors=True)
+
+
+def test_note_never_replaces_a_weekly_page_player():
+    # A weekly page's Listen line holds only the recording, so its hold must keep stopping the build.
+    out = tempfile.mkdtemp(prefix="mediaguard_test_")
+    try:
+        listing = _built_site(out, [{"file": "audio_oe/OE-01_held.m4a", "served": False}], [])
+        page = os.path.join(out, "content", "week5.md")
+        _w(page, '<li>Listen<br><audio controls src="audio_oe/OE-01_held.m4a"></audio></li>\n')
+        held = media_guard.strip_held_audio(out, listing, verbose=False)
+        assert media_guard.note_held_audio(out, held, verbose=False) == 0
+        message = _stops(lambda: strip_missing_media(out, verbose=False))
+        assert message and "week5.md" in message, \
+            "a weekly page playing a held recording must still stop the build, got %r" % (message,)
+    finally:
+        shutil.rmtree(out, ignore_errors=True)
+
+
 def test_site_build_applies_the_hold_between_linking_and_fingerprinting():
     # Too early and the player is added back afterwards; too late and the quiz file changes
     # after its cache key was taken.
