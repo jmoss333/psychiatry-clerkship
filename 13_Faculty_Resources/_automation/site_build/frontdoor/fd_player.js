@@ -176,7 +176,7 @@ function fdPlayerInstall(opts){
   if(!doc||!mount) return null;
   var store=o.store===undefined?fdPlayerStore(win):o.store;
   var clock=typeof o.now==='function'?o.now:function(){ return Date.now(); };
-  var saved=fdPlayerParse(readStore()), track=null, state='idle', ui=null, startAt=-1, savedAt=0, tracks={}, wanted='', holds=null, heard=0;
+  var saved=fdPlayerParse(readStore()), track=null, state='idle', ui=null, startAt=-1, savedAt=0, tracks={}, wanted='', holds=null, heard=0, loose=[];
 
   function readStore(){ try{ return store?store.getItem(FD_PLAYER_KEY):null; }catch(_){ return null; } }
   function writeStore(){ try{ if(store) store.setItem(FD_PLAYER_KEY,JSON.stringify(saved)); }catch(_){} }
@@ -304,12 +304,13 @@ function fdPlayerInstall(opts){
   }
 
   /* One voice at a time: every other sound on the page, and inside an open tool, stops. */
+  function quiet(m){ if(m!==(ui&&ui.audio)&&m.paused===false) try{ m.pause(); }catch(_){} }
   function hushOthers(){
-    var stop=function(m){ if(m!==ui.audio&&m.paused===false) try{ m.pause(); }catch(_){} };
-    each(doc.querySelectorAll('audio,video'),stop);
+    each(doc.querySelectorAll('audio,video'),quiet);
     each(doc.querySelectorAll('iframe'),function(frame){
-      try{ if(frame.contentDocument) each(frame.contentDocument.querySelectorAll('audio,video'),stop); }catch(_){}
+      try{ if(frame.contentDocument) each(frame.contentDocument.querySelectorAll('audio,video'),quiet); }catch(_){}
     });
+    each(loose,quiet);
   }
 
   /* While a Safety sheet is open the shell makes this mount inert and stops every sound, and it stays
@@ -482,11 +483,33 @@ function fdPlayerInstall(opts){
     return done;
   }
 
-  /* A tool with its own sound: starting it stops the bar, like any other voice on the page. */
+  /* A tool with its own sound: starting it stops the bar, like any other voice on the page.
+     A tool can also play a sound it never puts on its page, as Canon Quiz does with
+     new Audio(file).play(). The document hears nothing from that one and no selector finds it, so
+     play() itself is watched in the tool's window, and what it starts is kept in `loose`: for the
+     bar to stop, and for Safety, whose cw-pause that tool does not act on. A live voice (srcObject)
+     stops the bar too but is never stopped from here: nothing in the Interview Room would start it
+     again. */
   function watch(frame){
     if(!frame||!frame.addEventListener) return;
     frame.addEventListener('load',function(){
-      try{ frame.contentDocument.addEventListener('play',giveWay,true); }catch(_){}
+      loose=[];
+      try{
+        frame.contentDocument.addEventListener('play',giveWay,true);
+        var tool=frame.contentWindow, media=tool.HTMLMediaElement.prototype, real=media.play;
+        media.play=function(){
+          var sound=this;
+          if(!sound.isConnected){
+            loose=loose.filter(function(other){ return other!==sound&&!other.paused; });
+            if(!sound.srcObject) loose.push(sound);
+            giveWay();
+          }
+          return real.apply(sound,arguments);
+        };
+        tool.addEventListener('message',function(event){
+          if(event.data&&event.data.type==='cw-pause') each(loose,quiet);
+        });
+      }catch(_){}
     });
   }
 

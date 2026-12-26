@@ -126,6 +126,45 @@ test('one voice at a time, and the lock screen belongs to the one that is playin
   expect(await lockScreen(page)).toEqual(NOT_THE_BAR);
 });
 
+test('a sound that a tool never puts on its page takes turns with the bar, and Safety stops it', async ({ page }, testInfo) => {
+  // Canon Quiz (residents) plays a deck's recording with new Audio(file).play(). The student site has
+  // no tool that does, so there the same call is made inside one.
+  const resident = isResidentProject(testInfo.project.name);
+  await page.addInitScript(() => {
+    const Real = window.Audio;
+    window.Audio = function Audio(src) { window.__sound = new Real(src); return window.__sound; };
+  });
+  await open(page, testInfo, '/?page=landmark_trials.md');
+  await page.locator('.fd-article__body .fd-playbtn').first().click();
+  await inState(page, 'playing');
+  await page.evaluate((ref) => {
+    history.pushState({}, '', `/?page=${ref}`);
+    dispatchEvent(new PopStateEvent('popstate', { state: {} }));
+  }, resident ? 'rp-canon-quiz.html' : 'mse.html');
+  await expect(page.locator('.toolframe')).toBeAttached();
+  const tool = await (await page.locator('.toolframe').elementHandle()).contentFrame();
+  await tool.waitForLoadState('load');
+  const startTool = () => (resident ? tool.locator('button.aud').first().click()
+    : tool.evaluate(() => new Audio('../audio_oe/OE-01_clip.m4a').play()));
+  const toolPlays = () => tool.evaluate(() => Boolean(window.__sound) && !window.__sound.paused);
+  await inState(page, 'playing');
+
+  await startTool();
+  await inState(page, 'paused');
+  expect(await toolPlays()).toBe(true);
+  expect(await tool.evaluate(() => window.__sound.isConnected)).toBe(false);
+  expect(await lockScreen(page)).toEqual(NOT_THE_BAR);
+
+  await control(page, 'toggle').click();
+  await inState(page, 'playing');
+  expect(await toolPlays()).toBe(false);
+
+  await startTool();
+  await inState(page, 'paused');
+  await page.locator('.fd-safetybtn[data-fd-safety]').click();
+  await expect.poll(toolPlays).toBe(false);
+});
+
 test('the Interview Room stops the sound, and a headphone tap cannot start it again', async ({ page }, testInfo) => {
   await open(page, testInfo, '/?page=suicide.md', { narrated: ['suicide.md'], size: PHONE });
   await page.locator('.fd-playbtn--head').click();
