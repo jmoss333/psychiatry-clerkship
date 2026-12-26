@@ -8446,11 +8446,13 @@
       "monitoring": {
         "baseline": [
           "LFTs",
-          "Respiratory status"
+          "Respiratory status",
+          "Assess depression, suicide risk and glaucoma history"
         ],
         "ongoing": [
           "Sedation",
-          "Withdrawal scores"
+          "Withdrawal scores",
+          "New or worsening depression or suicidality"
         ]
       },
       "adverseEffects": {
@@ -8472,6 +8474,11 @@
             "name": "Withdrawal seizures after abrupt stop",
             "recognize": "Alcohol and benzodiazepine withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal \u2014 match your urgency accordingly.",
             "firstMove": "Taper; never stop abruptly after regular use."
+          },
+          {
+            "name": "Paradoxical reaction",
+            "recognize": "Agitation, aggression, anger, hallucinations, anxiety or nightmares; more likely in children and older adults.",
+            "firstMove": "Tell the team; the label says to discontinue gradually."
           }
         ]
       },
@@ -8484,7 +8491,8 @@
         },
         "keyTraps": [
           "Opioids, alcohol, and other sedatives",
-          "In hepatic impairment, reach for a LOT drug (Lorazepam, Oxazepam, Temazepam) \u2014 glucuronidation is preserved in cirrhosis; the oxidative CYP450 pathway (chlordiazepoxide, diazepam) is not."
+          "In hepatic impairment, reach for a LOT drug (Lorazepam, Oxazepam, Temazepam) \u2014 glucuronidation is preserved in cirrhosis; the oxidative CYP450 pathway (chlordiazepoxide, diazepam) is not.",
+          "Contraindicated in acute narrow-angle glaucoma; in open-angle glaucoma, use only with appropriate glaucoma therapy."
         ]
       },
       "populations": {
@@ -8634,12 +8642,16 @@
           "adverseEffects.dangerous[0].firstMove",
           "adverseEffects.dangerous[0].recognize",
           "adverseEffects.dangerous[1].firstMove",
+          "adverseEffects.dangerous[2].firstMove",
+          "adverseEffects.dangerous[2].name",
+          "adverseEffects.dangerous[2].recognize",
           "attendingAsks",
           "dosing.forms",
           "dosing.titration",
           "familyExplainer.text",
           "interactions.cyp",
           "interactions.keyTraps[0]",
+          "interactions.keyTraps[2]",
           "mechanism.t1",
           "monitoring",
           "populations.hepatic"
