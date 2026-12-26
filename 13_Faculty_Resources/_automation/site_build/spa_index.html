@@ -743,6 +743,11 @@
      fd_reading_question.js. Same verified-needle injection as FD_COTW_NEWEST; both sites share one
      value. The question itself is fetched on tap. Null or {} renders nothing. */
   var FD_READING_QUESTIONS=null;
+  /* "This week's listening" (week_listening.py): the recordings each week of this site's path plays,
+     in order -- {week: {page?, items: [{name|ref, src, secs}]}}, READ-ONLY, for fd_player.js. Same
+     verified-needle injection as FD_COTW_NEWEST; the resident build swaps in its own, because the
+     two sites have different paths. Null or {} renders nothing. */
+  var FD_WEEK_LISTENING=null;
   /* "Presenting tomorrow" (presenting_tomorrow.py, F4): which attested fields and which links each
      hospital phase shows, and the syndromes that qualify on this site. Same verified-needle
      injection as FD_MEDIA; the resident build swaps in its own value. The clinical lines come from
@@ -3716,6 +3721,7 @@
     live.alsoRows=rows;
     live.purposeHtml=facultyPreviewRequest?'':fdTodayPurpose(FD_INDEX,fdTodayPurposeId,fdTodayPurposeOpen,{prep:FD_PRESENTING,meta:FD_TOPIC_META,prepRef:fdTodayPrepRef,prepPhase:fdTodayPrepPhase,audience:FD_AUDIENCE});
     live.caseWeek=fdWeekCaseStep(FD_INDEX,FD_CASE_ARC,weekN);
+    live.listeningHtml=fdPlayer&&hasWeek?fdPlayer.weekHtml(weekN):'';
     /* The newest case, handed in raw: fdNewCase (fd_today.js) decides from live.nowMs and the
        registry date whether Today announces it this week. Build data, not a device store, so it
        is shown in a faculty preview too. */
@@ -4517,8 +4523,9 @@
      sign there is the page, not this chrome. A failure here leaves the plain players too. */
   var fdPlayer=null;
   if(!facultyPreviewRequest)try{
-    fdPlayer=fdPlayerInstall({document:document,window:window,mount:document.getElementById('fdPlayerMount'),
-      open:function(ref){fdOpenRef(ref,'');}});
+    fdPlayer=fdPlayerInstall({document:document,window:window,mount:document.getElementById('fdPlayerMount'),weeks:FD_WEEK_LISTENING,
+      nameOf:function(ref){return ((FD_INDEX.byRef||{})[ref]||{}).title||ref;},
+      open:function(ref){fdOpenRef(ref,'');},page:function(){return fdController&&fdController.getState().openId||'';}});
   }catch(ignorePlayer){fdPlayer=null;}
 
   function fdCaptureAction(el){

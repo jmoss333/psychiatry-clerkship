@@ -15,6 +15,7 @@ import { isResidentProject } from './audience.js';
 const PHONE = { width: 390, height: 664 };
 const VOICES = 'https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev';
 const NARRATION_RE = /var FD_NARRATION=\{.*?\};/;
+const WEEKS_RE = /var FD_WEEK_LISTENING=\{.*?\};/;
 const narration = (ref) => `${VOICES}/listen/v1/${ref.replace('.md', '')}/${ref.replace('.md', '')}--abc1234.mp3`;
 
 /** Ninety seconds of silence (8 kHz, 8-bit, mono), so a jump has somewhere to go. */
@@ -37,8 +38,19 @@ function serveSound(route) {
   return route.fulfill({ status: range ? 206 : 200, headers, body: SOUND.subarray(from, to + 1) });
 }
 
-/** A returning learner on `path`, with narrations for exactly the pages in `narrated`. */
-async function open(page, testInfo, path, { narrated = [], theme = 'light', size } = {}) {
+/** The same three recordings for every week, so no test depends on which week today is. Only the
+    student path has a page for each week. */
+const LISTENING = [
+  { name: 'Paper One 1970', src: 'audio/01_LM_One_1_00.m4a', secs: 60 },
+  { name: 'Paper Two 1980', src: 'audio_oe/OE-02_Two.m4a', secs: 60 },
+  { ref: 't_mood.md', src: narration('t_mood.md'), secs: 120 },
+];
+const everyWeek = (testInfo, items) => Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) =>
+  [n, isResidentProject(testInfo.project.name) ? { items } : { page: `week${n}.md`, items }]));
+
+/** A returning learner on `path`, with narrations for exactly the pages in `narrated`. With a
+    `listening` list they are in their first week, and it is every week's list. */
+async function open(page, testInfo, path, { narrated = [], listening = [], theme = 'light', size } = {}) {
   if (size) await page.setViewportSize(size);
   // What the lock screen and a headphone button would call: the handlers the bar gives the browser.
   await page.addInitScript(() => {
@@ -46,19 +58,22 @@ async function open(page, testInfo, path, { narrated = [], theme = 'light', size
     window.__lockScreen = {};
     navigator.mediaSession.setActionHandler = (name, handler) => { window.__lockScreen[name] = handler; real(name, handler); };
   });
-  await page.addInitScript(({ role, theme: value }) => {
+  await page.addInitScript(({ role, theme: value, inWeekOne }) => {
     if (sessionStorage.getItem('__listen_seeded')) return;
     sessionStorage.setItem('__listen_seeded', '1');
     localStorage.setItem('cw_theme', value);
-    localStorage.setItem('cw_rotation_start', '2026-08-17');
+    localStorage.setItem('cw_rotation_start', inWeekOne ? new Date(Date.now() - 864e5).toISOString().slice(0, 10) : '2026-08-17');
     localStorage.setItem('cw_frontdoor_v1', JSON.stringify({ role, tab: 'today', viewWeek: 1 }));
-  }, { role: isResidentProject(testInfo.project.name) ? 'pgy1' : 'student', theme });
+  }, { role: isResidentProject(testInfo.project.name) ? 'pgy1' : 'student', theme, inWeekOne: listening.length > 0 });
   const pages = Object.fromEntries(narrated.map((ref) => [ref, { src: narration(ref), minutes: 2, reviewedAt: '2026-12-11' }]));
   await page.route((url) => url.pathname === '/', async (route) => {
     const response = await routeFetchWithRetry(route);
     const html = await response.text();
     expect(html.match(NARRATION_RE), 'the inlined narration index').not.toBeNull();
-    await route.fulfill({ response, body: html.replace(NARRATION_RE, () => `var FD_NARRATION=${JSON.stringify({ voice: 'Fixture', pages })};`) });
+    expect(html.match(WEEKS_RE), 'the inlined weekly listening').not.toBeNull();
+    await route.fulfill({ response, body: html
+      .replace(NARRATION_RE, () => `var FD_NARRATION=${JSON.stringify({ voice: 'Fixture', pages })};`)
+      .replace(WEEKS_RE, () => `var FD_WEEK_LISTENING=${JSON.stringify(listening.length ? everyWeek(testInfo, listening) : {})};`) });
   });
   await page.route(/\/audio(_oe)?\/[^/?]+\.m4a/, serveSound);
   await page.route(`${VOICES}/**`, serveSound);
@@ -79,6 +94,11 @@ const lockScreen = (page) => page.evaluate(() => ({
 }));
 const NOT_THE_BAR = { title: null, buttons: [] };
 const saved = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('cw_listen_v1') || 'null'));
+/** Move the playing recording to its last second. */
+const nearTheEnd = (page) => page.locator('[data-player-seek]').evaluate((input) => {
+  input.value = String(Number(input.max) - 1);
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+});
 const box = async (locator) => { const b = await locator.boundingBox(); return { ...b, bottom: b.y + b.height, right: b.x + b.width }; };
 
 test('a paper overview plays on while the learner moves around, and the bar leads back to it', async ({ page }, testInfo) => {
@@ -209,12 +229,10 @@ test('the place and the speed survive a reload, and finishing clears the place',
   expect(resumed.at).toBeGreaterThan(24);
   expect(resumed.rate).toBe(1.25);
 
-  await page.locator('[data-player-seek]').evaluate((input) => {
-    input.value = String(Number(input.max) - 1);
-    input.dispatchEvent(new Event('input', { bubbles: true }));
-  });
+  await nearTheEnd(page);
   await inState(page, 'ended');
   await expect(page.locator('[data-player-note]')).toHaveText('Finished');
+  await expect(control(page, 'next'), 'a recording on its own is not part of a list').toBeHidden();
   await expect(listen).toHaveText('Listen · 2 min');
   expect((await saved(page)).places).toEqual({});
 });
@@ -333,6 +351,107 @@ test('"Clear this device" forgets where recordings stopped, and the reload does 
   expect(await saved(page)).toBeNull();
 });
 
+// ---------- "This week's listening" ----------
+
+const weekButton = (page) => page.locator('.fd-weekly .fd-playbtn');
+const part = (page) => page.locator('[data-player-part]');
+
+test('one button plays the week in order, and goes on by itself while the learner moves around', async ({ page }, testInfo) => {
+  await open(page, testInfo, '/', { listening: LISTENING, narrated: ['t_mood.md'], size: PHONE });
+  await expect(weekButton(page)).toHaveText("This week's listening · 4 min");
+  const reading = await page.locator('.fd-weekly__note a').textContent();
+  await expect(page.locator('.fd-weekly__note')).toHaveText(
+    `In order: Paper One 1970, Paper Two 1980, then ${reading}. AI voices; the written versions are the reference.`);
+  await weekButton(page).click();
+  await inState(page, 'playing');
+  await expect(weekButton(page)).toHaveText('Pause');
+  await expect(control(page, 'page')).toHaveText('Paper One 1970');
+  await expect(part(page)).toHaveText('Part 1 of 3');
+  await control(page, 'more').click();
+  await expect(control(page, 'next')).toHaveAttribute('aria-label', 'Next: Paper Two 1980');
+
+  await page.locator('.fd-dock__item[data-fd-tab="library"]').click();
+  await expect(page.locator('.fd-library')).toBeVisible();
+  await nearTheEnd(page);
+  await expect(part(page), 'the end of one part starts the next').toHaveText('Part 2 of 3');
+  await inState(page, 'playing');
+  await control(page, 'next').click();
+  await expect(part(page)).toHaveText('Part 3 of 3');
+  await expect(control(page, 'next')).toBeHidden();
+  await inState(page, 'playing');
+
+  await control(page, 'page').click();
+  await expect(page.locator('.fd-article__h1'), 'the list calls a reading what its page is called').toHaveText(reading);
+  await expect(page.locator('.fd-playbtn--head'), 'the reading\'s own button knows it is playing').toHaveText('Pause');
+  await nearTheEnd(page);
+  await inState(page, 'ended');
+  await expect(page.locator('[data-player-note]')).toHaveText('Finished');
+  await page.locator('.fd-dock__item[data-fd-tab="today"]').click();
+  await expect(weekButton(page), 'a finished week starts again').toHaveText("This week's listening · 4 min");
+  expect((await saved(page)).lists).toEqual({});
+});
+
+test('after a reload the week goes on from the part it had reached', async ({ page }, testInfo) => {
+  await open(page, testInfo, '/', { listening: LISTENING });
+  await weekButton(page).click();
+  await inState(page, 'playing');
+  await control(page, 'next').click();
+  await expect(part(page)).toHaveText('Part 2 of 3');
+  await inState(page, 'playing');
+  await control(page, 'ahead').click();
+  await weekButton(page).click();
+  await inState(page, 'paused');
+  await expect(weekButton(page)).toHaveText(/^Resume Paper Two 1980 at 0:3\d$/);
+  await page.reload();
+  await expect(weekButton(page)).toHaveText(/^Resume Paper Two 1980 at 0:(2|3)\d$/);
+  await expect(page.locator('#fdPlayerMount')).toBeHidden();
+  await weekButton(page).click();
+  await inState(page, 'playing');
+  await expect(part(page)).toHaveText('Part 2 of 3');
+  expect((await sound(page)).at).toBeGreaterThan(24);
+});
+
+test('a week\'s own page has the same button under its reading line; the faculty preview shows the page alone', async ({ page }, testInfo) => {
+  test.skip(isResidentProject(testInfo.project.name), 'the resident path has no page for each week');
+  await open(page, testInfo, '/?page=week3.md', { listening: LISTENING, size: PHONE });
+  await expect(page.locator('p:has(> strong:text-is("Suggested reading:")) + .fd-weekly')).toHaveCount(1);
+  await weekButton(page).click();
+  await inState(page, 'playing');
+  await page.locator('.fd-dock__item[data-fd-tab="library"]').click();
+  await expect(page.locator('.fd-library')).toBeVisible();
+  await control(page, 'page').click();
+  await expect(weekButton(page), 'a paper leads back to the week that names it').toBeFocused();
+  await expect(weekButton(page)).toHaveText('Pause');
+
+  await page.goto(`/?page=week3.md&reviewKey=page:week3.md&reviewToken=${'a1'.repeat(16)}`);
+  await expect(page.locator('#content p > strong:text-is("Suggested reading:")')).toBeVisible();
+  await expect(page.locator('.fd-weekly, .fd-playbtn')).toHaveCount(0);
+});
+
+for (const [label, size] of [['phone', PHONE], ['320px', { width: 320, height: 568 }], ['desktop', { width: 1280, height: 800 }]]) {
+  test(`the week's button and the bar with Next fit · ${label}`, async ({ page }, testInfo) => {
+    const long = [{ ...LISTENING[0], name: 'A Paper With a Much Longer Name Than Any Of Them 1970' }, ...LISTENING.slice(1)];
+    await open(page, testInfo, '/', { listening: long, size });
+    const fits = async (name, locator) => {
+      const b = await box(locator);
+      expect(Math.min(b.width, b.height), name).toBeGreaterThanOrEqual(44);
+      expect(b.x, name).toBeGreaterThanOrEqual(0);
+      expect(b.right, name).toBeLessThanOrEqual(size.width);
+    };
+    await fits('idle', weekButton(page));
+    await weekButton(page).click();
+    await inState(page, 'playing');
+    if (await control(page, 'more').isVisible()) await control(page, 'more').click();
+    for (const name of ['toggle', 'page', 'back', 'ahead', 'rate', 'next', 'close']) await fits(name, control(page, name));
+    await expect.poll(async () => (await sound(page)).at).toBeGreaterThan(0);
+    await control(page, 'ahead').click();
+    await control(page, 'toggle').click();
+    await expect(weekButton(page)).toHaveText(/^Resume A Paper With .* at 0:3\d$/);
+    await fits('resume', weekButton(page));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
+}
+
 test('the faculty preview keeps the plain players', async ({ page }, testInfo) => {
   await open(page, testInfo, `/?page=landmark_trials.md&reviewKey=page:landmark_trials.md&reviewToken=${'a1'.repeat(16)}`);
   await expect(page.locator('#content audio[controls]').first()).toBeAttached();
@@ -348,6 +467,18 @@ for (const theme of ['light', 'dark']) {
     await control(page, 'more').click();
     const results = await new AxeBuilder({ page }).include('#fdPlayerMount').include('.fd-playbtn').analyze();
     expect(results.passes.length, 'axe examined the bar').toBeGreaterThan(5);
+    expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+  });
+}
+
+for (const theme of ['light', 'dark']) {
+  test(`axe — the week's listening · ${theme}: no violations`, async ({ page }, testInfo) => {
+    await open(page, testInfo, '/', { listening: LISTENING, theme, size: PHONE });
+    await weekButton(page).click();
+    await inState(page, 'playing');
+    await control(page, 'more').click();
+    const results = await new AxeBuilder({ page }).include('#fdPlayerMount').include('.fd-weekly').analyze();
+    expect(results.passes.length, 'axe examined the block').toBeGreaterThan(5);
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
   });
 }

@@ -4960,6 +4960,12 @@ html:has(.fd-circuit__timer){scroll-padding-bottom:8rem}
 .fd-playbtn .fd-icon,.fd-player__btn--main .fd-icon{fill:currentColor}
 .fd-playbtn.is-playing{background:var(--fd-teal-wash);border-color:var(--fd-teal)}
 .fd-playbtn+a{margin-left:var(--fd-space-6)}
+/* "This week's listening": one button for a week's recordings, and what it plays. */
+.fd-weekly{margin:0 0 var(--fd-space-8)}
+.fd-listhead+.fd-weekly{margin-top:var(--fd-space-4)}
+.fd-weekly .fd-playbtn{padding-block:var(--fd-space-3);line-height:1.35;text-align:left}
+.fd-weekly__note{margin:var(--fd-space-3) 0 0;font-size:var(--fd-font-sm);line-height:1.5;color:var(--fd-text-mid)}
+.fd-weekly__note a{text-decoration:underline}
 @media (min-width:641px){.fd-playbtn__br{display:none}}
 /* Beside a title, where it must not push the page down (a crisis block may be the next thing on it):
    the 44px target overhangs the status line, and on a phone, where that line is full, the button
@@ -4979,6 +4985,7 @@ html:has(.fd-circuit__timer){scroll-padding-bottom:8rem}
   padding:0 var(--fd-space-3);border:0;border-radius:var(--fd-radius-sm);background:transparent;color:var(--fd-text-mid);
   font:inherit;font-size:var(--fd-font-md);font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;
 }
+.fd-player__btn[hidden]{display:none}
 .fd-player__btn--main{border-radius:var(--fd-radius-pill);background:var(--fd-teal);color:var(--fd-on-accent)}
 .fd-player__text{position:relative;min-width:0}
 /* Title above, time below, and the whole block is the title's target: the time is painted over the
@@ -4993,7 +5000,7 @@ html:has(.fd-circuit__timer){scroll-padding-bottom:8rem}
   position:absolute;left:0;right:0;bottom:3px;display:flex;gap:var(--fd-space-4);overflow:hidden;white-space:nowrap;pointer-events:none;
   font-size:var(--fd-font-xs);line-height:17px;color:var(--fd-text-mid);font-variant-numeric:tabular-nums;
 }
-.fd-player__time:empty{display:none}
+.fd-player__time:empty,.fd-player__part:empty{display:none}
 .fd-player__note{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .fd-player[data-state="error"] .fd-player__meta{color:var(--fd-text)}
 .fd-player__more .fd-icon{transform:rotate(180deg)}
@@ -5048,7 +5055,7 @@ body:has(#fdPlayerMount:not([hidden])) .sw-toast{bottom:120px}
   .fd-player::before{background:Highlight}
   .fd-player__btn,.fd-playbtn{border:1px solid ButtonText}
 }
-@media print{#fdPlayerMount,.fd-playbtn{display:none !important}}
+@media print{#fdPlayerMount,.fd-playbtn,.fd-weekly{display:none !important}}
 
 /* Noor's two conversations live in separate sections of the Brief Psychotherapy reading. */
 .noor-case{

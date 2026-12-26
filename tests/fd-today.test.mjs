@@ -769,6 +769,14 @@ test('Also-today rows render in the shell\'s order with their status marks, the 
   assert.match(html, /<h2 class="fd-sectionhead fd-also">Also today<\/h2><div class="fd-alsolist">/);
 });
 
+test('the week\'s listening opens the week\'s list, and is absent where there is none', () => {
+  const listeningHtml = '<section class="fd-weekly" data-test-listening></section>';
+  assert.match(F.fdToday(IDX, s({ listeningHtml })),
+    /<div class="fd-listhead"><h2 class="fd-sectionhead">[^<]*<\/h2><span class="fd-listhead__count">[^<]*<\/span><\/div><section class="fd-weekly" data-test-listening><\/section><div class="fd-list">/);
+  assert.doesNotMatch(F.fdToday(IDX, s({ week: null, listeningHtml })), /fd-weekly/, 'no week set');
+  assert.equal(F.fdToday(IDX, s({ listeningHtml: '' })), F.fdToday(IDX, s({})));
+});
+
 test('a row with no html is skipped, and the share is clamped to 0-100 and rounded', () => {
   assert.equal(F.fdAlsoRow({ mark: 'progress', share: 150, html: 'x' }), '<div class="fd-also__row" data-fd-mark="progress" style="--mark-share:100%">x</div>');
   assert.equal(F.fdAlsoRow({ mark: 'progress', share: -4, html: 'x' }), '<div class="fd-also__row" data-fd-mark="progress" style="--mark-share:0%">x</div>');

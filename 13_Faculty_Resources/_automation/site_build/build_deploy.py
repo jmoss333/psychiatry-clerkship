@@ -890,6 +890,17 @@ except ValueError as _rq_err:
     raise SystemExit(1)
 _spa_t=_spa_t.replace(_reading_questions.NEEDLE,"var FD_READING_QUESTIONS=%s;"%frontdoor_catalog._inline_json(_rq_index))
 print("reading questions: %d page(s)%s"%(len(_rq_index),"; withheld until attested: "+", ".join(_rq_withheld) if _rq_withheld else ""))
+# "This week's listening" (week_listening.py, fd_player.js): the papers a week's page names and one
+# reading from that week's path, as one list. Read against the BUILT site, after held recordings
+# came out of it, so the list can never name one that is not here. The resident build swaps in its
+# own by matching this exact value.
+import week_listening as _week_listening
+if _spa_t.count(_week_listening.NEEDLE)!=1:
+    print("BUILD ABORTED — FD_WEEK_LISTENING needle missing or duplicated in spa_index.html")
+    raise SystemExit(1)
+_wl_index,_wl_left=_week_listening.build_or_abort(LIB,OUT,"ms3")
+_spa_t=_spa_t.replace(_week_listening.NEEDLE,"var FD_WEEK_LISTENING=%s;"%frontdoor_catalog._inline_json(_wl_index))
+print("week listening (ms3): %d week(s)%s"%(len(_wl_index),"; left out, not on this site: "+", ".join(_wl_left) if _wl_left else ""))
 # "Presenting tomorrow" (F4, 2026-10-18): which fields and links each hospital phase shows, and
 # the syndromes that qualify on this site (presenting_tomorrow.py over topic_hubs.json, topic_meta
 # and the case registries). Validated here -- a syndrome x phase cell that would render fewer than

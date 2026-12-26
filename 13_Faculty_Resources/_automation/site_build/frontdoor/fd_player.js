@@ -19,9 +19,15 @@
    route. The one <audio> element is attached there (never detached), so the safety drawer's
    fdPauseMedia(document) finds it and stops it like every other sound on the page.
 
-   WHAT IT KEEPS on this device (cw_listen_v1): the chosen speed, and for each unfinished recording
-   the second it stopped at. The key is the recording's own address, and a re-voiced narration has a
-   new address, so a saved place can never point into different words. Nothing is sent or counted.
+   WHAT IT KEEPS on this device (cw_listen_v1): the chosen speed, for each unfinished recording the
+   second it stopped at, and for each week's list the recording it had reached. The key is the
+   recording's own address, and a re-voiced narration has a new address, so a saved place can never
+   point into different words. Nothing is sent or counted.
+
+   "THIS WEEK'S LISTENING" is one button for several recordings: the papers a week's page names, then
+   one reading (week_listening.py decides which). It stands on the This week screen, and on the week's
+   own page where there is one. The bar plays the list in order, says which part it is on and offers
+   Next; the button picks up at the part the learner had reached.
 
    Speed starts at normal and changes only when the learner changes it: in the one trial the library
    leans on, 1.5x cost recall on one of two quizzes (doi 10.5811/westjem.2017.10.36027).
@@ -73,7 +79,7 @@ function fdPlayerNextRate(rate){
 
 /* The stored record, or an empty one. Anything malformed is dropped row by row. */
 function fdPlayerParse(raw){
-  var out={rate:1,places:{}}, parsed=null;
+  var out={rate:1,places:{},lists:{}}, parsed=null;
   try{ parsed=raw?JSON.parse(raw):null; }catch(_){ parsed=null; }
   if(!parsed||typeof parsed!=='object'||Array.isArray(parsed)) return out;
   if(FD_PLAYER_RATES.indexOf(parsed.rate)>-1) out.rate=parsed.rate;
@@ -85,13 +91,17 @@ function fdPlayerParse(raw){
       if(row&&typeof row==='object'&&fdPlayerNum(row.t)>0) out.places[src]={t:row.t,at:fdPlayerNum(row.at)};
     }
   }
+  var lists=parsed.lists;
+  if(lists&&typeof lists==='object'&&!Array.isArray(lists)){
+    for(var ref in lists) if(Object.prototype.hasOwnProperty.call(lists,ref)&&lists[ref]&&typeof lists[ref]==='string') out.lists[ref]=lists[ref];
+  }
   return out;
 }
 
 /* Pure: the record after the learner stopped `src` at second t of d. A recording barely started or
    practically finished keeps no place. Past the cap the longest-untouched rows go first. */
 function fdPlayerKeep(saved, src, t, d, nowMs){
-  var next={rate:saved.rate,places:{}}, k;
+  var next={rate:saved.rate,places:{},lists:saved.lists||{}}, k;
   for(k in saved.places) if(Object.prototype.hasOwnProperty.call(saved.places,k)&&k!==src) next.places[k]=saved.places[k];
   var at=fdPlayerNum(t), length=fdPlayerNum(d);
   if(src&&at>=FD_PLAYER_EDGE&&(!length||at<=length-FD_PLAYER_EDGE)) next.places[src]={t:Math.floor(at),at:nowMs};
@@ -107,6 +117,60 @@ function fdPlayerKeep(saved, src, t, d, nowMs){
 function fdPlayerPlace(saved, src){
   var row=saved&&saved.places&&Object.prototype.hasOwnProperty.call(saved.places,src)?saved.places[src]:null;
   return row?Math.max(0,row.t-3):0;
+}
+
+/* A week's list as recordings the bar can play. week: {page?, items} in playing order, each item a
+   paper {name, src, secs} or a reading {ref, src, secs} (week_listening.py). nameOf(ref) is what the
+   library calls that reading. The bar's title opens a reading's own page, and for a paper the week
+   page that names it. */
+function fdPlayerList(week, nameOf){
+  var out=[];
+  for(var i=0;i<week.items.length;i++){
+    var row=week.items[i], reading=row.ref;
+    out.push({src:row.src, title:reading?nameOf(reading):row.name, ref:reading||week.page||'',
+      page:"This week's listening", narration:!!reading, by:reading?'AI narration':'AI-voiced paper summary',
+      length:fdPlayerNum(row.secs)});
+  }
+  return out;
+}
+
+/* Which recording a week's list goes on from: the one it had reached, or the first. One that has
+   since been taken off the list starts it again. */
+function fdPlayerListAt(saved, week, list){
+  var lists=saved&&saved.lists, src=lists&&Object.prototype.hasOwnProperty.call(lists,week)?lists[week]:'';
+  for(var i=0;i<list.length;i++) if(list[i].src===src) return i;
+  return 0;
+}
+
+/* The words on a week's button: what the list is, or where pressing it will go on. */
+function fdPlayerListText(state, title, at, place, idle){
+  if(state==='playing'||state==='loading') return 'Pause';
+  if(!at&&!place) return idle;
+  return 'Resume '+title+(place?' at '+fdPlayerClock(place):'');
+}
+function fdPlayerListIdle(list){
+  var total=0;
+  for(var i=0;i<list.length;i++) total+=list[i].length;
+  return "This week's listening · "+Math.max(1,Math.round(total/60))+' min';
+}
+
+/* "This week's listening" as a block: its button, and a line that names what it plays, in order. */
+function fdPlayerListHtml(list, button){
+  var names=[], one=list.length===1;
+  for(var i=0;i<list.length;i++){
+    var name=fdEsc(list[i].title);
+    names.push(list[i].narration?'<a href="?page='+encodeURIComponent(list[i].ref)+'">'+name+'</a>':name);
+  }
+  var order=one?names[0]:'In order: '+names.slice(0,-1).join(', ')+', then '+names[names.length-1];
+  return '<section class="fd-weekly" aria-label="This week\'s listening">'+button+
+    '<p class="fd-weekly__note">'+order+'. '+(one?'An AI voice; the written version is':'AI voices; the written versions are')+' the reference.</p></section>';
+}
+
+/* The "Suggested reading" line of a week's own page, which the block answers, or null. */
+function fdPlayerReadingLine(root){
+  var leads=root.querySelectorAll('p > strong:first-child');
+  for(var i=0;i<leads.length;i++) if(/^\s*Suggested reading:/.test(leads[i].textContent||'')) return leads[i].parentNode;
+  return null;
 }
 
 /* What the bar calls a recording, read from the native player it replaces and the words beside it.
@@ -151,6 +215,7 @@ function fdPlayerMarkup(){
     '<div class="fd-player__text">'+
       '<button type="button" class="fd-player__title" data-player="page"></button>'+
       '<span class="fd-player__meta"><span class="fd-player__time" data-player-time></span>'+
+        '<span class="fd-player__part" data-player-part></span>'+
         '<span class="fd-player__note" data-player-note role="status"></span></span>'+
     '</div>'+
     '<button type="button" class="fd-player__btn fd-player__more" data-player="more" aria-expanded="false" aria-controls="fdPlayerPanel" aria-label="Player controls">'+fdPlayerIcon('chevron-down')+'</button>'+
@@ -159,6 +224,7 @@ function fdPlayerMarkup(){
       '<input type="range" class="fd-player__seek" data-player-seek min="0" max="0" step="1" value="0" aria-label="Position in the recording">'+
       '<button type="button" class="fd-player__btn" data-player="ahead" aria-label="Ahead '+FD_PLAYER_AHEAD+' seconds">+'+FD_PLAYER_AHEAD+'</button>'+
       '<button type="button" class="fd-player__btn" data-player="rate"></button>'+
+      '<button type="button" class="fd-player__btn" data-player="next" hidden>Next</button>'+
     '</div>'+
     '<button type="button" class="fd-player__btn fd-player__close" data-player="close" aria-label="Close the player">'+fdPlayerIcon('x')+'</button>'+
   '</section>';
@@ -169,14 +235,23 @@ function fdPlayerStore(win){
   try{ return win&&win.localStorage?win.localStorage:null; }catch(_){ return null; }
 }
 
-/* The DOM half. opts: {document, window, mount, open(ref), store?, now?()}.
-   Returns {enhance(root,ctx), watch(frame), giveWay(), forget()}, or null with nothing to mount on. */
+/* The DOM half. opts: {document, window, mount, open(ref), page?(), weeks?, nameOf?(ref), store?,
+   now?()}: page() is the page that is open, weeks the lists by week number, nameOf(ref) a page's name.
+   Returns {enhance(root,ctx), weekHtml(number), watch(frame), giveWay(), forget()}, or null with
+   nothing to mount on. */
 function fdPlayerInstall(opts){
   var o=opts||{}, doc=o.document, win=o.window||{}, mount=o.mount;
   if(!doc||!mount) return null;
   var store=o.store===undefined?fdPlayerStore(win):o.store;
   var clock=typeof o.now==='function'?o.now:function(){ return Date.now(); };
   var saved=fdPlayerParse(readStore()), track=null, state='idle', ui=null, startAt=-1, savedAt=0, tracks={}, wanted='', holds=null, heard=0, loose=[];
+  /* weeks: each week's list, {page, list, idle}, by its number. queue: the one the bar is playing,
+     {week, list, at}, or null for a recording on its own. */
+  var weeks={}, queue=null, n, rows;
+  for(n in o.weeks||{}) if(Object.prototype.hasOwnProperty.call(o.weeks,n)){
+    rows=fdPlayerList(o.weeks[n],o.nameOf);
+    weeks[n]={page:o.weeks[n].page||'',list:rows,idle:fdPlayerListIdle(rows)};
+  }
 
   function readStore(){ try{ return store?store.getItem(FD_PLAYER_KEY):null; }catch(_){ return null; } }
   function writeStore(){ try{ if(store) store.setItem(FD_PLAYER_KEY,JSON.stringify(saved)); }catch(_){} }
@@ -184,7 +259,10 @@ function fdPlayerInstall(opts){
   function keep(t){
     if(!track) return;
     var disk=fdPlayerParse(readStore());
-    saved=fdPlayerKeep({rate:saved.rate,places:disk.places},track.src,t,length(),clock());
+    saved=fdPlayerKeep({rate:saved.rate,places:disk.places,lists:disk.lists},track.src,t,length(),clock());
+    if(queue){
+      if(state==='ended'&&!following()) delete saved.lists[queue.week]; else saved.lists[queue.week]=track.src;
+    }
     savedAt=clock();
     writeStore();
   }
@@ -193,6 +271,9 @@ function fdPlayerInstall(opts){
   /* Before the file has answered, the place is where it will start, not zero. */
   function position(){ return ui?(startAt<0?fdPlayerNum(ui.audio.currentTime):startAt):0; }
   function each(list,fn){ for(var i=0;i<list.length;i++) fn(list[i]); }
+  function busy(){ return state==='playing'||state==='loading'; }
+  /* The recording after this one in the week's list, or null. */
+  function following(){ return queue&&queue.list[queue.at+1]||null; }
 
   function build(){
     if(ui) return;
@@ -200,7 +281,7 @@ function fdPlayerInstall(opts){
     var q=function(sel){ return mount.querySelector(sel); };
     ui={root:q('.fd-player'),audio:q('audio'),toggle:q('[data-player="toggle"]'),title:q('[data-player="page"]'),
       time:q('[data-player-time]'),note:q('[data-player-note]'),more:q('[data-player="more"]'),
-      seek:q('[data-player-seek]'),rate:q('[data-player="rate"]')};
+      seek:q('[data-player-seek]'),rate:q('[data-player="rate"]'),part:q('[data-player-part]'),next:q('[data-player="next"]')};
     ui.root.addEventListener('click',onClick);
     ui.seek.addEventListener('input',function(){ jump(+ui.seek.value); });
     var a=ui.audio;
@@ -209,7 +290,9 @@ function fdPlayerInstall(opts){
     a.addEventListener('playing',function(){ settle(); set('playing'); });
     a.addEventListener('waiting',function(){ if(!a.paused) set('loading'); });
     a.addEventListener('pause',function(){ if(a.ended||state==='error'||state==='idle') return; keep(position()); set('paused'); });
-    a.addEventListener('ended',function(){ keep(0); set('ended'); });
+    /* The next part starts here and now: a phone with its screen locked allows play() only while it
+       is still handling the end of the last one. */
+    a.addEventListener('ended',function(){ state='ended'; keep(0); if(!goOn()) paint(); });
     a.addEventListener('error',function(){ if(track&&a.getAttribute('src')) set('error'); });
     a.addEventListener('durationchange',paint);
     a.addEventListener('timeupdate',function(){
@@ -239,16 +322,19 @@ function fdPlayerInstall(opts){
 
   function paint(){
     if(!ui||!track) return;
-    var busy=state==='playing'||state==='loading';
     ui.root.setAttribute('data-state',state);
-    ui.toggle.innerHTML=fdPlayerIcon(busy?'pause':'play');
-    ui.toggle.setAttribute('aria-label',busy?'Pause':'Play');
+    ui.toggle.innerHTML=fdPlayerIcon(busy()?'pause':'play');
+    ui.toggle.setAttribute('aria-label',busy()?'Pause':'Play');
     ui.title.textContent=track.title;
     if(track.ref) ui.title.setAttribute('aria-label',track.title+', open the page');
     else ui.title.removeAttribute('aria-label');
     ui.title.disabled=!track.ref;
     ui.rate.textContent=fdPlayerRateLabel(saved.rate);
     ui.rate.setAttribute('aria-label','Speed '+fdPlayerRateLabel(saved.rate)+', change speed');
+    var after=following();
+    ui.next.hidden=!after;
+    if(after) ui.next.setAttribute('aria-label','Next: '+after.title);
+    ui.part.textContent=queue&&queue.list.length>1&&state!=='error'?'Part '+(queue.at+1)+' of '+queue.list.length:'';
     var note='';
     if(state==='loading') note='Loading';
     else if(state==='ended') note='Finished';
@@ -277,7 +363,7 @@ function fdPlayerInstall(opts){
     var ms=session();
     if(!ms||!holds) return;
     try{
-      ms.playbackState=state==='playing'||state==='loading'?'playing':'paused';
+      ms.playbackState=busy()?'playing':'paused';
       if(d&&ms.setPositionState) ms.setPositionState({duration:d,playbackRate:saved.rate,position:Math.min(t,d)});
     }catch(_){}
   }
@@ -347,35 +433,48 @@ function fdPlayerInstall(opts){
     paint();
   }
 
-  function start(next){
-    if(track&&track.src===next.src&&state!=='idle'){
-      if(state==='playing'||state==='loading') pause(); else play();
-      return;
-    }
+  function toggle(){ if(busy()) pause(); else play(); }
+
+  /* Load a recording and play it: on its own, or as one part of a week's list. */
+  function begin(next,list){
     build();
     if(track&&state!=='ended') keep(position());
     state='idle';
-    track=next; startAt=placeOf(next.src); savedAt=clock();
+    queue=list||null; track=next; startAt=placeOf(next.src); savedAt=clock();
     mount.hidden=false;
     ui.audio.setAttribute('src',next.src);
     play();
   }
+  function start(next){ if(track&&track.src===next.src&&state!=='idle') toggle(); else begin(next); }
+
+  /* On to the next part of the list, when there is one. */
+  function goOn(){
+    var next=following();
+    if(next) begin(next,{week:queue.week,list:queue.list,at:queue.at+1});
+    return !!next;
+  }
+
+  /* A week's button: play its list from where it stopped, or pause it. */
+  function startWeek(number){
+    if(track&&queue&&queue.week===number&&state!=='ended'){ toggle(); return; }
+    var list=weeks[number].list, at=fdPlayerListAt(saved,number,list), next={week:number,list:list,at:at};
+    /* That recording is already playing, from its own button: carry on, with the rest to follow. */
+    if(track&&track.src===list[at].src&&busy()){ queue=next; keep(position()); paint(); return; }
+    begin(list[at],next);
+  }
 
   function close(){
     if(!ui||!track) return;
-    var src=track.src, held=mount.contains(doc.activeElement);
+    var home=buttonFor(track.src)||doc.getElementById('content'), held=mount.contains(doc.activeElement);
     if(state!=='ended'&&state!=='error') keep(position());
     state='idle'; ui.audio.pause();
     ui.audio.removeAttribute('src'); ui.audio.load();
-    track=null; startAt=-1;
+    track=null; queue=null; startAt=-1;
     mount.hidden=true;
     releaseSystem();
     sync();
     /* A keyboard user who closed the bar goes back to the button that opened it, when it is here. */
-    if(held){
-      var home=buttonFor(src)||doc.getElementById('content');
-      if(home&&home.focus) home.focus({preventScroll:true});
-    }
+    if(held&&home&&home.focus) home.focus({preventScroll:true});
   }
 
   /* "Clear this device" (fd_wire.js): stop, and write nothing more. The page reloads next, and its
@@ -386,7 +485,8 @@ function fdPlayerInstall(opts){
     var button=event.target&&event.target.closest?event.target.closest('[data-player]'):null;
     if(!button||!track) return;
     var what=button.getAttribute('data-player');
-    if(what==='toggle'){ if(state==='playing'||state==='loading') pause(); else play(); }
+    if(what==='toggle') toggle();
+    else if(what==='next') goOn();
     else if(what==='back') jump(position()-FD_PLAYER_BACK);
     else if(what==='ahead') jump(position()+FD_PLAYER_AHEAD);
     else if(what==='close') close();
@@ -404,41 +504,78 @@ function fdPlayerInstall(opts){
     }
   }
 
-  /* The button for `src` on the page that is open now, or null. */
+  /* The button for `src` on the screen that is open now, or null: the week's own while the bar is
+     playing that week's list. */
   function buttonFor(src){
-    var found=null;
+    var found=queue?doc.querySelector('[data-player-week="'+queue.week+'"]'):null;
     each(doc.querySelectorAll('[data-player-src]'),function(b){ if(!found&&b.getAttribute('data-player-src')===src) found=b; });
     return found;
   }
-
   function reveal(button){
     for(var n=button.parentNode;n&&n!==doc;n=n.parentNode) if(n.tagName==='DETAILS') n.open=true;
     if(button.scrollIntoView) button.scrollIntoView({block:'center'});
     button.focus({preventScroll:true});
   }
 
-  /* The bar's title leads back to what is playing: to its button when that page is open, otherwise
-     to its page. A paper is one of many on its page, so its button is where that visit lands; a
+  /* The bar's title leads back to what is playing: to its button when its page is open, otherwise to
+     that page. A paper is one of many on its page, so its button is where that visit lands; a
      narration speaks for the whole page, which opens wherever the reader keeps its place. */
   function visit(){
-    var here=buttonFor(track.src);
-    if(here){ reveal(here); return; }
+    var button=buttonFor(track.src), open=typeof o.page==='function'?o.page():track.ref;
+    if(button&&(!track.ref||track.ref===open)){ reveal(button); return; }
     if(!track.ref||typeof o.open!=='function') return;
     wanted=track.narration?'':track.src;
     o.open(track.ref);
   }
 
-  /* Every Play button on the page says what pressing it will do now. */
+  /* What a week's button says now. */
+  function weekWords(number){
+    var week=weeks[number], on=!!(track&&queue&&queue.week===number&&state!=='ended');
+    var at=on?queue.at:fdPlayerListAt(saved,number,week.list), next=week.list[at];
+    var text=fdPlayerListText(on?state:'idle',next.title,at,
+      on?(state==='paused'?position():0):fdPlayerPlace(saved,next.src),week.idle);
+    return {text:text,label:text===week.idle?text:text+": This week's listening"};
+  }
+  function weekButton(number){
+    var words=weekWords(number);
+    return '<button type="button" class="fd-playbtn'+(words.text==='Pause'?' is-playing':'')+'" data-player-week="'+fdEsc(number)+
+      '" data-player-text="'+fdEsc(words.text)+'" aria-label="'+fdEsc(words.label)+'">'+fdPlayerButtonHtml(words.text)+'</button>';
+  }
+
+  /* A week's block, as text for a screen to draw, or '' for a week with nothing recorded. */
+  function weekHtml(number){
+    var key=String(number);
+    return Object.prototype.hasOwnProperty.call(weeks,key)?fdPlayerListHtml(weeks[key].list,weekButton(key)):'';
+  }
+
+  /* On the week's own page the block goes under the reading line it answers. */
+  function placeWeek(root,ref){
+    for(var number in weeks) if(ref&&weeks[number].page===ref){
+      var line=fdPlayerReadingLine(root);
+      if(line) line.insertAdjacentHTML('afterend',weekHtml(number));
+      return !!line;
+    }
+    return false;
+  }
+
+  /* Every Play button on the screen says what pressing it will do now. */
   function sync(){
+    function say(button,text,label){
+      if(button.getAttribute('data-player-text')===text) return;
+      button.setAttribute('data-player-text',text);
+      button.innerHTML=fdPlayerButtonHtml(text);
+      button.setAttribute('aria-label',label);
+      button.classList.toggle('is-playing',text==='Pause');
+    }
     each(doc.querySelectorAll('[data-player-src]'),function(b){
       var src=b.getAttribute('data-player-src'), mine=!!(track&&track.src===src), known=tracks[src];
       var text=fdPlayerButtonText(mine?state:'idle',mine?(state==='paused'?position():0):fdPlayerPlace(saved,src),
         b.getAttribute('data-player-idle'));
-      if(b.getAttribute('data-player-text')===text) return;
-      b.setAttribute('data-player-text',text);
-      b.innerHTML=fdPlayerButtonHtml(text);
-      b.setAttribute('aria-label',text+': '+(known?known.title:'recording'));
-      b.classList.toggle('is-playing',text==='Pause');
+      say(b,text,text+': '+(known?known.title:'recording'));
+    });
+    each(doc.querySelectorAll('[data-player-week]'),function(b){
+      var words=weekWords(b.getAttribute('data-player-week'));
+      say(b,words.text,words.label);
     });
   }
 
@@ -451,17 +588,19 @@ function fdPlayerInstall(opts){
     return button;
   }
 
-  /* Swap the native players under `root` for Play buttons. ctx: {ref, title, minutes} of the page
-     (minutes: how long its narration runs, when it has one). Returns how many it took over. */
+  /* Swap the native players under `root` for Play buttons, and on a week's own page add its list.
+     ctx: {ref, title, minutes} of the page (minutes: how long its narration runs, when it has one).
+     Returns how many buttons it made. */
   function enhance(root,ctx){
     var done=0, seek=wanted;
     wanted='';
     if(!root||!root.querySelectorAll) return done;
+    if(placeWeek(root,ctx&&ctx.ref)) done++;
     each(root.querySelectorAll('audio[controls][src]'),function(native){
       var next=fdPlayerTrack(native,ctx);
       if(!next||!native.parentNode) return;
       tracks[next.src]=next;
-      if(track&&track.src===next.src){ track.title=next.title; track.ref=next.ref; }
+      if(track&&track.src===next.src&&!queue){ track.title=next.title; track.ref=next.ref; }
       var button=makeButton(next,''), before=native.previousElementSibling;
       native.parentNode.replaceChild(button,native);
       /* On a phone every Play button starts its own line, whatever the length of the title before it. */
@@ -513,6 +652,11 @@ function fdPlayerInstall(opts){
     });
   }
 
+  /* A week's button is redrawn with the screen it stands on, so it is the page that listens for it. */
+  doc.addEventListener('click',function(event){
+    var button=event.target&&event.target.closest?event.target.closest('[data-player-week]'):null;
+    if(button) startWeek(button.getAttribute('data-player-week'));
+  });
   /* Media events do not bubble but they are captured: any other voice on the page wins, and a phone
      that restarts this one by itself while Safety is open is stopped again. */
   doc.addEventListener('play',function(event){
@@ -521,5 +665,5 @@ function fdPlayerInstall(opts){
   },true);
   if(win.addEventListener) win.addEventListener('pagehide',function(){ if(track&&state!=='ended'&&state!=='error') keep(position()); });
 
-  return {enhance:enhance,watch:watch,giveWay:giveWay,forget:forget};
+  return {enhance:enhance,weekHtml:weekHtml,watch:watch,giveWay:giveWay,forget:forget};
 }
