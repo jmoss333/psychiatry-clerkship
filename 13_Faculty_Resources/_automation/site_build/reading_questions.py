@@ -9,15 +9,18 @@ answer, closed until they tap it, so the page still reads straight through.
 
 WHAT IT NEVER DOES
 It writes no teaching text and grants no review. reading_questions.json holds placements only: a
-page, a question id and the heading it follows. The words come from the PUBLIC bank
+page, a question id and the section it follows. The words come from the PUBLIC bank
 (qbank_public.project_question_bank), so a question that is a draft, retired or staged for
 re-review drops off the page on the next build with no second copy to withdraw. The page's own
 Markdown is untouched, so neither the page's attestation nor the question's is reopened.
 
 WHAT FAILS THE BUILD
 A placement that names a question the bank does not have, a question that does not list the page
-among its `pages`, a type the reader cannot show, or a heading that is not on the built page
-exactly once. An un-attested question is not a failure: it is left out and named in the log.
+among its `pages`, a type the reader cannot show, or a section title that is not on the built
+page exactly once. A section title is a `##` heading, or, on the topic pages written without any,
+the bold label a paragraph opens with ("**Initial workup** — ..."): the same sections the reader
+shows under "On this page". An un-attested question is not a failure: it is left out and named in
+the log.
 
 WHAT IT WRITES
   OUT/reading_questions.json   {"schemaVersion": 1, "questions": {id: {...}}}, fetched on tap
@@ -30,6 +33,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import sys
@@ -47,6 +51,11 @@ NEEDLE = "var FD_READING_QUESTIONS=null;"
 TYPES = ("sba",)
 FIELDS = ("page", "question", "after")
 HEADING_RE = re.compile(r"^##[ \t]+(.+?)[ \t]*#*[ \t]*$", re.M)
+# A paragraph that opens with a bold label: fdGuideLeadLabel in frontdoor/fd_guide.js, which
+# decides what the reader treats as a section. tests/fd-reading-question.test.mjs holds the two
+# to the same answers.
+LEAD_RE = re.compile(r"\*\*([^*\n]+)\*\*(.*)", re.S)
+LEAD_MAX = 80
 
 
 def load_placements(path=PLACEMENTS) -> list:
@@ -81,14 +90,32 @@ def check_placements(placements: list, bank: dict) -> None:
         spots.add((page, after))
 
 
+def section_titles(text: str) -> list:
+    """The page's section titles in order: its ## headings or, when it has none, its bold leads."""
+    headings = HEADING_RE.findall(text)
+    if headings:
+        return headings
+    titles = []
+    for block in re.split(r"\n[ \t]*\n", text):
+        match = LEAD_RE.match(block.strip("\n"))
+        if not match:
+            continue
+        raw = " ".join(html.unescape(match.group(1)).split())
+        label, rest = raw.rstrip(" .:\u2013\u2014-"), match.group(2).strip()
+        if 2 <= len(label) <= LEAD_MAX and (
+                not rest or raw.endswith((".", ":")) or rest[0] in "\u2013\u2014:-"):
+            titles.append(label)
+    return titles
+
+
 def check_headings(placements: list, content_dir) -> None:
     for row in placements:
         path = Path(content_dir) / row["page"]
         if not path.is_file():
             raise ValueError("reading questions: %s is not a built page" % row["page"])
-        found = HEADING_RE.findall(path.read_text(encoding="utf-8")).count(row["after"])
+        found = section_titles(path.read_text(encoding="utf-8")).count(row["after"])
         if found != 1:
-            raise ValueError("reading questions: %s has the heading '%s' %d times, expected once"
+            raise ValueError("reading questions: %s has the section '%s' %d times, expected once"
                              % (row["page"], row["after"], found))
 
 

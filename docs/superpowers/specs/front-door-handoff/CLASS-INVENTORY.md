@@ -1562,12 +1562,13 @@ reaches it. It carries text only: no links, buttons or storage.
 ### Question inside a reading — "Check yourself" (2026-12-25)
 
 `fd_reading_question.js` puts one closed `<details class="fd-rq">` at the end of the section a
-faculty-attested question tests. `site_build/reading_questions.json` says which page and heading;
+faculty-attested question tests. `site_build/reading_questions.json` says which page and section
+(an `h2`, or the bold label a paragraph opens with on a page that has none, as in `fd_guide.js`);
 the words come from the released question bank and are fetched on the first open.
 
 | Class | Element | Notes |
 |---|---|---|
-| `.fd-rq` | `details` | Last thing in its section, before the next `h2`. Mounted before `makeCollapsible`, so it folds with the section. Not printed while closed. |
+| `.fd-rq` | `details` | Last thing in its section, before the next section title. Mounted before `makeCollapsible` and `fdGuideMount`, so it stays with the section. Not printed while closed. |
 | `.fd-rq__toggle` | `summary` | Holds `.fd-rq__kicker` ("Check yourself") and `.fd-rq__title`. 44px, shared focus ring, `+` / `–` drawn in CSS. |
 | `.fd-rq__body` | `div` | Empty until opened. `data-state` is `loading` then `ready`; it is removed when a load fails, so reopening tries again. |
 | `.fd-rq__stem`, `.fd-rq__wait` | `p` | The question, or the loading / could-not-load line. |
