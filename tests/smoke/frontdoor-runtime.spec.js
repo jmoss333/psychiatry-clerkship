@@ -2204,14 +2204,11 @@ test('slow search hydration preserves capture focus while revealing same-session
 });
 
 test('same-route data hydration preserves focused header and Today controls', async ({ page }) => {
-  let releaseIndex, releaseMeta;
+  let releaseIndex;
   let indexWasRequested = false, metaWasRequested = false;
   const indexRelease = new Promise((resolve) => { releaseIndex = resolve; });
-  const metaRelease = new Promise((resolve) => { releaseMeta = resolve; });
-  await page.route('**/topic_meta.json', async (route) => {
-    metaWasRequested = true;
-    await metaRelease;
-    await route.continue();
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname.endsWith('/topic_meta.json')) metaWasRequested = true;
   });
   await page.route('**/search-index.json', async (route) => {
     indexWasRequested = true;
@@ -2230,7 +2227,8 @@ test('same-route data hydration preserves focused header and Today controls', as
   await page.goto('/');
   await expect(page.locator('.fd-today')).toBeVisible();
   await expect.poll(() => indexWasRequested).toBe(true);
-  await expect.poll(() => metaWasRequested).toBe(true);
+  // The metadata is inlined and in place at the first render, so there is nothing to hydrate.
+  expect(await page.evaluate(() => Object.keys(window.TOPIC_META || {}).length)).toBeGreaterThan(0);
   expect(await page.evaluate(() => (
     document.activeElement !== document.querySelector('#content')
       && !document.querySelector('#content').matches(':focus-visible')
@@ -2255,15 +2253,8 @@ test('same-route data hydration preserves focused header and Today controls', as
 
   const capture = page.locator('.fd-capture__new[data-capture-open]');
   await capture.focus();
-  const metaResponse = page.waitForResponse(response => (
-    new URL(response.url()).pathname.endsWith('/topic_meta.json') && response.ok()
-  ));
-  releaseMeta();
-  await metaResponse;
-  await expect.poll(() => page.evaluate(() => Boolean(
-    window.TOPIC_META && Object.keys(window.TOPIC_META).length,
-  ))).toBe(true);
   await expect(page.locator('.fd-capture__new[data-capture-open]')).toBeFocused();
+  expect(metaWasRequested, 'the shell downloads topic metadata once, inlined').toBe(false);
 });
 
 test('Back from an interrupted resource load still focuses the restored route', async ({ page }) => {
