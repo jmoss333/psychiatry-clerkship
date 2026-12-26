@@ -70,7 +70,6 @@
       "blurb": "A diagnosis names the problem; a formulation explains why this person, why now.",
       "items": [
         { "role": "read",     "kind": "page",     "ref": "case_formulation.md" },
-        { "role": "listen",   "kind": "audio_oe", "ref": "24" },
         { "role": "practice", "kind": "tool",     "ref": "shelf-mode.html" }
       ]
     },
