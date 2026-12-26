@@ -1331,6 +1331,8 @@ test('a changed endpoint or cleared setup cannot reuse the supervisor voice code
   await field.fill(PILOT_CODE);
   await save.click();
   await expect(page.getByText(/Dana’s supervised spoken pilot is unlocked/)).toBeVisible();
+  await expect(page.getByLabel('Endpoint URL')).toBeHidden();
+  await page.getByText('Connection details (for faculty)').click();
   await page.getByLabel('Endpoint URL').fill('https://another-site.example/api/sp');
   await expect(field).toHaveValue('');
   await save.click();

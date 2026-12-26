@@ -208,7 +208,7 @@ else:
     _abort_missing([_oedir+"/MANIFEST.csv"])
 # Recordings marked "served": false in media_manifest.json come back out, player and file.
 from media_guard import strip_held_audio
-strip_held_audio(OUT, LIB+"/media_manifest.json")
+_held_audio=strip_held_audio(OUT, LIB+"/media_manifest.json")
 # NOTE: reviewed.json (the raw internal review ledger) is deliberately NOT copied
 # here. Surface governance (risk-aware-publishing-warnings) publishes only the
 # sanitized projection — governance.json, built further down from this same
@@ -995,7 +995,9 @@ print("polish pass: banners stripped, contrast darkened, <main>+favicon on tools
 
 # ---------- MEDIA GUARD: drop <video> embeds whose asset was never exported ----------
 # Keeps per-week / per-tool embeds from shipping as broken players when only the reels exist.
-from media_guard import strip_missing_media
+# A landmark recording held back above leaves a line of text where its player was.
+from media_guard import note_held_audio, strip_missing_media
+note_held_audio(OUT, _held_audio)
 strip_missing_media(OUT)
 
 common.build_search_index(nav, OUT, label="ms3",
