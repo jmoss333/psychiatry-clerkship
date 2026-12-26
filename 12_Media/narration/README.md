@@ -1,7 +1,9 @@
 # Narration: listen versions of library pages
 
 Audio versions of library pages that trainees can play on the go, in Joshua Moss, MD's
-professional voice clone. **Dec 2026: scripts for the Essentials reading pages, pending clinical review.**
+professional voice clone. **Dec 2026: 31 scripts. 24 are voiced and turned on; four are voiced
+and off until edits to their pages land (`ddx`, `exp_consult`, `t_personality`, `cl_reference`);
+three pilot scripts are not voiced yet.**
 
 ## What lives here
 
@@ -53,3 +55,7 @@ objects in the `clerkship-listen` bucket, and the manifest row's `audio` block r
 edited script gets a new file name and an old file is never overwritten. `audio.sha256` and
 `audio.bytes` are the file's own. The site build shows a player on a page only when its row's
 `audio.status` is `shipped`; `generated` means the file exists and nothing shows to learners.
+
+A file is compared with its script by speech recognition before its row ships: every section, with
+a second listen at each spot that differs. That catches a missing sentence or a wrong number. It
+cannot judge pronunciation, so the row's queue entry also says what the owner listened to.

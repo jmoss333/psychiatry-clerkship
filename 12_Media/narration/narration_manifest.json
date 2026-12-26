@@ -72,7 +72,7 @@
       "spokenChars": 5522,
       "estMinutes": 5.5,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/case_formulation/case_formulation--ee155c5.mp3",
         "blob7": "ee155c5",
         "scriptCommit": "d56acdc",
@@ -177,7 +177,7 @@
       "spokenChars": 5517,
       "estMinutes": 5.5,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/catatonia/catatonia--0015ffc.mp3",
         "blob7": "0015ffc",
         "scriptCommit": "d56acdc",
@@ -290,7 +290,7 @@
       "spokenChars": 5213,
       "estMinutes": 5.2,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/pg_formulation/pg_formulation--5af17e0.mp3",
         "blob7": "5af17e0",
         "scriptCommit": "d56acdc",
@@ -411,7 +411,7 @@
       "spokenChars": 4824,
       "estMinutes": 4.8,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/pg_suicide/pg_suicide--868a0db.mp3",
         "blob7": "868a0db",
         "scriptCommit": "d56acdc",
@@ -523,7 +523,7 @@
       "spokenChars": 6131,
       "estMinutes": 6.1,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/shelf/shelf--2f2e677.mp3",
         "blob7": "2f2e677",
         "scriptCommit": "d56acdc",
@@ -636,7 +636,7 @@
       "spokenChars": 5920,
       "estMinutes": 5.9,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/violence/violence--9321c58.mp3",
         "blob7": "9321c58",
         "scriptCommit": "d56acdc",
@@ -741,7 +741,7 @@
       "spokenChars": 7429,
       "estMinutes": 7.4,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/suicide/suicide--611a462.mp3",
         "blob7": "611a462",
         "scriptCommit": "d56acdc",
@@ -862,7 +862,7 @@
       "spokenChars": 9820,
       "estMinutes": 9.8,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/t_mood/t_mood--232d808.mp3",
         "blob7": "232d808",
         "scriptCommit": "d56acdc",
@@ -975,7 +975,7 @@
       "spokenChars": 10941,
       "estMinutes": 10.9,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/t_psychosis/t_psychosis--253ddc4.mp3",
         "blob7": "253ddc4",
         "scriptCommit": "d56acdc",
@@ -1097,7 +1097,7 @@
       "spokenChars": 10720,
       "estMinutes": 10.7,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/t_sud/t_sud--5005e6d.mp3",
         "blob7": "5005e6d",
         "scriptCommit": "d56acdc",
@@ -1219,7 +1219,7 @@
       "spokenChars": 9944,
       "estMinutes": 9.9,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/agitation/agitation--a0b45f9.mp3",
         "blob7": "a0b45f9",
         "scriptCommit": "d56acdc",
@@ -1325,7 +1325,7 @@
       "spokenChars": 8537,
       "estMinutes": 8.5,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/toxidromes/toxidromes--42ae49a.mp3",
         "blob7": "42ae49a",
         "scriptCommit": "d56acdc",
@@ -1642,7 +1642,7 @@
       "spokenChars": 11684,
       "estMinutes": 11.7,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/t_anxiety/t_anxiety--eb63306.mp3",
         "blob7": "eb63306",
         "scriptCommit": "d56acdc",
@@ -1764,7 +1764,7 @@
       "spokenChars": 8460,
       "estMinutes": 8.5,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/med_monitoring/med_monitoring--23953a2.mp3",
         "blob7": "23953a2",
         "scriptCommit": "d56acdc",
@@ -1870,7 +1870,7 @@
       "spokenChars": 8568,
       "estMinutes": 8.6,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/brief_psychotherapy/brief_psychotherapy--1bffde6.mp3",
         "blob7": "1bffde6",
         "scriptCommit": "d56acdc",
@@ -1976,7 +1976,7 @@
       "spokenChars": 8265,
       "estMinutes": 8.3,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/collateral_workflow/collateral_workflow--93a8f98.mp3",
         "blob7": "93a8f98",
         "scriptCommit": "d56acdc",
@@ -2081,7 +2081,7 @@
       "spokenChars": 8705,
       "estMinutes": 8.7,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/exp_family/exp_family--59b98d2.mp3",
         "blob7": "59b98d2",
         "scriptCommit": "d56acdc",
@@ -2291,7 +2291,7 @@
       "spokenChars": 2379,
       "estMinutes": 2.4,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/rotation/rotation--866be33.mp3",
         "blob7": "866be33",
         "scriptCommit": "d56acdc",
@@ -2363,7 +2363,7 @@
       "spokenChars": 6755,
       "estMinutes": 6.8,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/supervision_teaching/supervision_teaching--7bbc880.mp3",
         "blob7": "7bbc880",
         "scriptCommit": "d56acdc",
@@ -2483,7 +2483,7 @@
       "spokenChars": 11473,
       "estMinutes": 11.5,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/systems_medlegal/systems_medlegal--9189ea2.mp3",
         "blob7": "9189ea2",
         "scriptCommit": "d56acdc",
@@ -2596,7 +2596,7 @@
       "spokenChars": 9894,
       "estMinutes": 9.9,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/adv_psychopharm/adv_psychopharm--841c94f.mp3",
         "blob7": "841c94f",
         "scriptCommit": "d56acdc",
@@ -2718,7 +2718,7 @@
       "spokenChars": 6094,
       "estMinutes": 6.1,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/doc_oral/doc_oral--98e1d4c.mp3",
         "blob7": "98e1d4c",
         "scriptCommit": "d56acdc",
@@ -2831,7 +2831,7 @@
       "spokenChars": 7809,
       "estMinutes": 7.8,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/pg_interview/pg_interview--1250dd2.mp3",
         "blob7": "1250dd2",
         "scriptCommit": "d56acdc",
@@ -3075,7 +3075,7 @@
       "spokenChars": 21998,
       "estMinutes": 22.0,
       "audio": {
-        "status": "generated",
+        "status": "shipped",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/psychopharm_primer/psychopharm_primer--8c55d80.mp3",
         "blob7": "8c55d80",
         "scriptCommit": "d56acdc",
