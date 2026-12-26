@@ -38,7 +38,7 @@ Vital signs: T 37.0 °C, HR 88, BP 118/74, RR 14, SpO₂ 99% on room air. Mucous
 
 **Q5. What is the lorazepam challenge, and what does a positive result mean?**
 
-*Teaching point:* A test dose of **lorazepam** (commonly 1–2 mg IV, IM, or PO), with re-examination over the following minutes to a few hours. Marked improvement — the patient begins speaking or moving — both **supports the diagnosis** and **predicts treatment response**. Benzodiazepines (lorazepam is the agent of choice) and/or **electroconvulsive therapy (ECT)** are first-line treatment for catatonia regardless of the underlying cause [1,2]. A negative challenge does not exclude catatonia.
+*Teaching point:* A test dose of **lorazepam** (commonly 1–2 mg IV, IM, or PO), with re-examination about 5 minutes after an IV dose, 15 minutes after IM, or 30 minutes after PO. Marked improvement — the patient begins speaking or moving — both **supports the diagnosis** and **predicts treatment response**. Benzodiazepines (lorazepam is the agent of choice) and/or **electroconvulsive therapy (ECT)** are first-line treatment for catatonia regardless of the underlying cause [1,2]. A negative challenge does not exclude catatonia.
 
 **Q6. The patient improves partially after lorazepam. Outline ongoing management and the complications you must prevent.**
 
