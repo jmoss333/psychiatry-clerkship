@@ -34,7 +34,7 @@
 - ≥18 + conduct disorder before 15 → **antisocial PD**.
 
 ## Substance / Withdrawal
-- Confusion + ophthalmoplegia + ataxia in alcohol use → **Wernicke** → **thiamine before or with glucose** (never delay dextrose for true hypoglycemia). *(→ SUD)*
+- Confusion + ophthalmoplegia + ataxia in alcohol use → **Wernicke** → **prompt thiamine**. If glucose is urgently needed, give it immediately; either order or together is fine. Exams often still key thiamine first. *(→ SUD)*
 - Alcohol withdrawal peak 48–96 h, autonomic instability + confusion → **delirium tremens** → benzodiazepines — scheduled/front-loaded, titrated to light sedation (CIWA symptom-triggered dosing is for withdrawal *without* delirium). *(→ Withdrawal card)*
 - Opioid withdrawal → track with **COWS**; start buprenorphine once objective withdrawal is present — roughly COWS ≥ 8–12 depending on the guideline (ASAM's 2023 fentanyl guidance: ≥ 8 with at least one objective sign); low-dose/high-dose initiation are alternatives. *(→ SUD)*
 - AUD maintenance → **naltrexone or acamprosate** first-line; disulfiram adherence-dependent.
