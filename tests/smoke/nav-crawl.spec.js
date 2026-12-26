@@ -103,7 +103,8 @@ test('nav items: exact inventory + HTTP 200 + non-empty content', async ({ reque
   // +1 both on 2026-12-25: restraint_case.md.
   // +1 both on 2026-12-25: deescalation-rehearsal.html.
   // +1 MS3 only on 2026-11-19: ms3_book_catalog.md (MS3-only OUR Place catalog).
-  expect(items).toHaveLength((isResidentProject(testInfo.project.name) ? 112 : 104) + COTW_WEEKS);
+  // +1 both on 2026-11-26: t_gad.md (Understand the Problem).
+  expect(items).toHaveLength((isResidentProject(testInfo.project.name) ? 113 : 105) + COTW_WEEKS);
   expect(items.filter(item => item.f === 'rotation-curator.html').map(({
     t, f, k, hidden,
   }) => ({ t, f, k, hidden }))).toEqual([{
@@ -171,8 +172,8 @@ test('Front Door Library exactly matches the projected placed refs', async ({ pa
   const rendered = await page.locator('.fd-collink[data-fd-open]').evaluateAll(controls => (
     controls.map(control => control.getAttribute('data-fd-open')).sort()
   ));
-  // The shared Full Library count includes Three Chairs, Safety Events, Restraint and Seclusion, and De-escalation Rehearsal.
-  const expectedCount = isResidentProject(testInfo.project.name) ? 100 : 96;  // ms3 +1: ms3_book_catalog.md (2026-11-19)
+  // The shared Full Library count includes Three Chairs, Safety Events, Restraint and Seclusion, De-escalation Rehearsal, and Anxiety in Clinic.
+  const expectedCount = isResidentProject(testInfo.project.name) ? 101 : 97;  // ms3 +1: ms3_book_catalog.md (2026-11-19)
 
   expect(new Set(expected).size).toBe(expectedCount);
   expect(new Set(rendered).size).toBe(expectedCount);
