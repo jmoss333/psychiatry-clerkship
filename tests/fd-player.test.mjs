@@ -1,0 +1,171 @@
+// The listening bar (fd_player.js): its pure half, its source rules and how the shell mounts it.
+// What needs a real browser -- playing on across pages, resuming, one voice at a time, Safety, a
+// failed load -- is tests/smoke/listen-player.spec.js.
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import test from 'node:test';
+
+const BUILD = '../13_Faculty_Resources/_automation/site_build';
+const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+const src = read(`${BUILD}/frontdoor/fd_player.js`);
+const shell = read(`${BUILD}/spa_index.html`);
+const css = read(`${BUILD}/frontdoor/frontdoor.css`);
+
+// eslint-disable-next-line no-new-func
+const F = new Function(`
+  ${read(`${BUILD}/frontdoor/fd_data.js`)}
+  ${read(`${BUILD}/frontdoor/fd_icons.js`)}
+  ${src}
+  return { FD_PLAYER_KEY, FD_PLAYER_MAX, FD_PLAYER_RATES, fdPlayerClock, fdPlayerSpoken, fdPlayerSeconds,
+    fdPlayerNextRate, fdPlayerParse, fdPlayerKeep, fdPlayerPlace, fdPlayerTrack, fdPlayerButtonText,
+    fdPlayerButtonHtml, fdPlayerMarkup, fdPlayerStore, fdPlayerInstall };
+`)();
+
+// A native player the way the markdown leaves it: an <audio> beside the words that name it.
+function native(srcAttr, { label = '', strong = '', around = '', narration = false } = {}) {
+  const attrs = { src: srcAttr, 'aria-label': label || null };
+  return {
+    getAttribute: (name) => (attrs[name] === undefined ? null : attrs[name]),
+    classList: { contains: (name) => narration && name === 'fd-listen__audio' },
+    parentNode: { textContent: around, querySelector: () => (strong ? { textContent: strong } : null) },
+  };
+}
+
+test('times read as a clock and, for a screen reader, as words', () => {
+  assert.deepEqual([0, 5, 65, 599.9, 3725].map(F.fdPlayerClock), ['0:00', '0:05', '1:05', '9:59', '1:02:05']);
+  assert.deepEqual([0, 1, 60, 61, 122, 3600].map(F.fdPlayerSpoken),
+    ['0 seconds', '1 second', '1 minute', '1 minute 1 second', '2 minutes 2 seconds', '1 hour']);
+  for (const bad of [NaN, Infinity, -4, '12', null, undefined]) assert.equal(F.fdPlayerClock(bad), '0:00', String(bad));
+});
+
+test('a length written beside a recording is read, and a time of day or a ratio is not', () => {
+  assert.equal(F.fdPlayerSeconds('Listen (1:57) — Side effects'), 117);
+  assert.equal(F.fdPlayerSeconds('Geddes 2010 - BALANCE · 1:36'), 96);
+  for (const none of ['', null, 'no time here', 'at 10:15:30', '1:5']) assert.equal(F.fdPlayerSeconds(none), 0, String(none));
+});
+
+test('speed starts at normal and goes round one ring', () => {
+  assert.equal(F.fdPlayerParse(null).rate, 1);
+  const seen = [1];
+  for (let i = 0; i < F.FD_PLAYER_RATES.length; i += 1) seen.push(F.fdPlayerNextRate(seen[seen.length - 1]));
+  assert.deepEqual(seen, [1, 1.25, 1.5, 0.85, 1]);
+  assert.equal(F.fdPlayerNextRate(3), 1, 'a speed no longer offered starts again at normal');
+});
+
+test('a damaged saved record is dropped row by row, never thrown on', () => {
+  const empty = { rate: 1, places: {} };
+  for (const raw of [null, '', '{', '[]', '7', '"x"', '{"rate":9,"places":[]}']) assert.deepEqual(F.fdPlayerParse(raw), empty, String(raw));
+  assert.deepEqual(F.fdPlayerParse('{"rate":1.5,"places":{"a":{"t":30,"at":2},"b":{"t":-1},"c":null,"d":{"t":"9"},"e":{"t":12}}}'),
+    { rate: 1.5, places: { a: { t: 30, at: 2 }, e: { t: 12, at: 0 } } });
+});
+
+test('a place is kept only in the middle of a recording, and resumes a moment earlier', () => {
+  const start = { rate: 1.25, places: { other: { t: 40, at: 1 } } };
+  const kept = F.fdPlayerKeep(start, 'a', 95.7, 300, 50);
+  assert.deepEqual(kept, { rate: 1.25, places: { other: { t: 40, at: 1 }, a: { t: 95, at: 50 } } });
+  assert.deepEqual(start.places, { other: { t: 40, at: 1 } }, 'the record passed in is not changed');
+  assert.equal(F.fdPlayerPlace(kept, 'a'), 92);
+  assert.equal(F.fdPlayerPlace(kept, 'never played'), 0);
+  assert.equal(F.fdPlayerPlace(kept, 'toString'), 0);
+  assert.deepEqual(Object.keys(F.fdPlayerKeep(kept, 'a', 4, 300, 60).places), ['other'], 'barely started');
+  assert.deepEqual(Object.keys(F.fdPlayerKeep(kept, 'a', 296, 300, 60).places), ['other'], 'practically finished');
+  assert.deepEqual(Object.keys(F.fdPlayerKeep(kept, 'a', 296, 0, 60).places), ['other', 'a'], 'length not known yet');
+});
+
+test('past the cap, the places untouched longest go first', () => {
+  let saved = { rate: 1, places: {} };
+  for (let i = 0; i < F.FD_PLAYER_MAX + 5; i += 1) saved = F.fdPlayerKeep(saved, `r${i}`, 60, 300, i);
+  const keys = Object.keys(saved.places);
+  assert.equal(keys.length, F.FD_PLAYER_MAX);
+  assert.equal(keys.includes('r4'), false);
+  assert.equal(keys.includes('r5'), true);
+});
+
+test('it takes over the library\'s own recordings and leaves the voices inside cases alone', () => {
+  const page = { ref: 'landmark_trials.md', title: 'Landmark Trials' };
+  const paper = F.fdPlayerTrack(native('audio/22_LM_Geddes_2010_BALANCE.m4a',
+    { strong: ' Geddes 2010 -\n BALANCE ', around: 'Geddes 2010 - BALANCE · 1:36 Paper (DOI)' }), page);
+  assert.deepEqual(paper, { src: 'audio/22_LM_Geddes_2010_BALANCE.m4a', title: 'Geddes 2010 - BALANCE',
+    ref: 'landmark_trials.md', page: 'Landmark Trials', narration: false, by: 'AI-voiced paper summary', length: 96 });
+  const brief = F.fdPlayerTrack(native('audio_oe/OE-28_The_CATIE_Trial.m4a',
+    { label: 'Landmark brief: The CATIE Trial', strong: 'Listen (1:57)', around: 'Listen (1:57) — Side effects' }), { ref: 'week2.md', title: 'Week 2' });
+  assert.equal(brief.title, 'The CATIE Trial');
+  assert.equal(brief.length, 117);
+  const url = 'https://pub-example.r2.dev/listen/v1/suicide/suicide--abc1234.mp3';
+  const reading = F.fdPlayerTrack(native(url, { narration: true, strong: 'The written page', around: 'Listen 2:00' }), { ref: 'suicide.md', title: 'Suicide Risk' });
+  assert.deepEqual(reading, { src: url, title: 'Suicide Risk', ref: 'suicide.md', page: '', narration: true, by: 'AI narration', length: 0 },
+    'a narration is named after its page, and its length is not guessed from the words around it');
+  for (const other of ['audio/ren-before-rounds/REN-01.mp3', 'audio/grief-consult/GC-01.mp3', 'audio/19_XX_Other.m4a',
+    'https://example.com/audio/22_LM_Geddes.m4a', '../audio/22_LM_Geddes.m4a', '']) {
+    assert.equal(F.fdPlayerTrack(native(other), page), null, other);
+  }
+  assert.equal(F.fdPlayerTrack(null, page), null);
+});
+
+test('every overview on the landmark page, and every brief, is one it takes over', () => {
+  const page = read('../07_Evidence_and_Reading/Landmark_Trials/landmark_trials_page.md');
+  const overviews = [...page.matchAll(/<audio\b[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1]);
+  const briefs = readdirSync(new URL('../12_Media/audio_oe/', import.meta.url))
+    .filter((name) => name.endsWith('.m4a')).map((name) => `audio_oe/${name}`);
+  assert.ok(overviews.length > 0 && briefs.length > 0, 'the recordings were found');
+  for (const one of [...overviews, ...briefs]) assert.ok(F.fdPlayerTrack(native(one, { strong: 'x' }), {}), one);
+});
+
+test('a button says what pressing it will do now', () => {
+  assert.equal(F.fdPlayerButtonText('idle', 0, null), 'Play');
+  assert.equal(F.fdPlayerButtonText('idle', 95, null), 'Resume at 1:35');
+  assert.equal(F.fdPlayerButtonText('idle', 0, 'Listen · 8 min'), 'Listen · 8 min');
+  assert.equal(F.fdPlayerButtonText('paused', 95, 'Listen · 8 min'), 'Resume · 1:35');
+  assert.equal(F.fdPlayerButtonText('playing', 95, 'Listen · 8 min'), 'Pause');
+  assert.equal(F.fdPlayerButtonText('loading', 0, null), 'Pause');
+  assert.match(F.fdPlayerButtonHtml('Pause'), /#ic-pause"/);
+  assert.match(F.fdPlayerButtonHtml('Resume at 1:35'), /#ic-play"[\s\S]*<span>Resume at 1:35<\/span>/);
+});
+
+test('the bar: every control is a named button, and nothing loads or plays by itself', () => {
+  const html = F.fdPlayerMarkup();
+  const buttons = html.match(/<button\b[^>]*>/g);
+  assert.deepEqual(buttons.map((b) => /data-player="(\w+)"/.exec(b)[1]), ['toggle', 'page', 'more', 'back', 'ahead', 'rate', 'close']);
+  for (const b of buttons) assert.match(b, /type="button"/);
+  for (const what of ['toggle', 'more', 'back', 'ahead', 'close']) {
+    assert.match(buttons.find((b) => b.includes(`data-player="${what}"`)), /aria-label="[^"]+"/, `${what} is an icon or a sign: it needs words`);
+  }
+  assert.match(html, /<audio class="fd-player__audio" preload="none"><\/audio>/);
+  assert.doesNotMatch(html, /autoplay|\son\w+=/i);
+  assert.match(html, /aria-controls="fdPlayerPanel"[\s\S]*id="fdPlayerPanel"/);
+  assert.match(html, /role="status"/);
+});
+
+test('with nowhere to mount, or storage blocked, it steps aside', () => {
+  assert.equal(F.fdPlayerInstall({}), null);
+  assert.equal(F.fdPlayerInstall({ document: {}, mount: null }), null);
+  assert.equal(F.fdPlayerStore({ get localStorage() { throw new Error('blocked'); } }), null);
+  assert.equal(F.fdPlayerStore(null), null);
+});
+
+test('one key on the device, nothing sent, nothing counted, and the same words on both sites', () => {
+  const code = src.replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.equal(F.FD_PLAYER_KEY, 'cw_listen_v1');
+  assert.deepEqual([...code.matchAll(/'((?:cw|rp)_[a-z0-9_]+)'/g)].map((m) => m[1]), ['cw_listen_v1']);
+  assert.doesNotMatch(code, /fetch\(|XMLHttpRequest|sendBeacon|cwAnalytics|sessionStorage|document\.cookie/);
+  assert.doesNotMatch(code, /=>|`|\b(?:let|const|class)\s/, 'the shell is ES5');
+  assert.doesNotMatch(src, /MS3|clerkship|student|shelf|resident|UNE|MMC|Sanford/i, 'shared front-door code stays audience-neutral');
+});
+
+test('the shell mounts it beside the page, not in it, and never in the faculty preview', () => {
+  const content = shell.indexOf('<main id="content"'), mount = shell.indexOf('<div id="fdPlayerMount" hidden></div>');
+  assert.ok(content > -1 && mount > shell.indexOf('</main>', content), 'a page change replaces #content and must not reach the bar');
+  assert.match(shell, /var fdPlayer=null;\s*if\(!facultyPreviewRequest\)try\{\s*fdPlayer=fdPlayerInstall\(/);
+  assert.match(shell, /if\(ref==='sp-interview\.html'\)fdPlayer\.pause\(\);/);
+  const enhance = shell.indexOf('fdPlayer.enhance('), fold = shell.indexOf('makeCollapsible(body); enhanceTables(body);', enhance);
+  assert.ok(enhance > -1 && fold > enhance, 'the players are swapped before the sections fold');
+});
+
+test('clearing the device drops the listening places before the wipe', () => {
+  assert.match(read(`${BUILD}/frontdoor/fd_wire.js`), /if\(o\.forgetListening\)o\.forgetListening\(\);\s*fdClearDeviceData\(localStorage\);/);
+  assert.match(shell, /forgetListening:function\(\)\{if\(fdPlayer\)fdPlayer\.forget\(\);\}/);
+});
+
+test('printing a page prints no player', () => {
+  assert.match(css, /@media print\{#fdPlayerMount,\.fd-playbtn\{display:none !important\}\}/);
+});

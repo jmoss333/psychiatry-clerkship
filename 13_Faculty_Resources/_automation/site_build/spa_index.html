@@ -675,6 +675,7 @@
   <main id="content" class="fd-main" tabindex="-1"><div class="skel" role="status" aria-label="Loading"><div class="bar title"></div><div class="bar"></div><div class="bar short"></div><div class="bar"></div></div></main>
   <footer id="fdUsageMount" class="fd-usage-foot"></footer>
   <div id="governanceMount"></div>
+  <div id="fdPlayerMount" hidden></div>
   <div id="fdOverlayMount"></div>
   <template id="fdCrisisTemplate"><!-- crisis-block-html --></template>
   <div id="fdNudgeMount"></div>
@@ -722,7 +723,7 @@
      resident build swaps in its own value. A draft map inlines {pages:{}}, so nothing renders. */
   var FD_MEDIA=null;
   /* The Reader's "Listen" player (narration_index.py over 12_Media/narration/narration_manifest.json),
-     READ-ONLY: {voice, pages:{ref:{src, minutes, reviewedAt}}}. Same verified-needle injection as
+     READ-ONLY: {voice, pages:{ref:{src, minutes, reviewedAt, edited?}}}. Same verified-needle injection as
      FD_MEDIA; the resident build inherits it through the MS3 copy. Only Clinical-Review-approved
      narrations whose page is still attested at the hash they were written from are listed, so a
      draft or stale narration renders nothing. */
@@ -3158,6 +3159,7 @@
   /*__FD_CARE__*/
 
   /*__FD_READER__*/
+  /*__FD_PLAYER__*/
   /*__FD_OSCE_STATION__*/
   /* The faculty preview's "Beyond this page" (fdFacultyPreviewMedia, first script): the same
      renderer and the same inlined index the learner Reader uses, read at call time. */
@@ -3845,7 +3847,7 @@
      live regions, #fdOverlayMount and #fdNudgeMount are never inerted. fdSyncSafetyPause runs
      FIRST in fdRender and fdRenderTransient so the release lands before a resource mounts: an
      inert #content silently refuses the pending-high notice its focus. */
-  var FD_SAFETY_INERT_IDS=['fdChromeMount','fdCaptureMount','fdDockMount','content','governanceMount','fdUsageMount'];
+  var FD_SAFETY_INERT_IDS=['fdChromeMount','fdCaptureMount','fdDockMount','content','governanceMount','fdUsageMount','fdPlayerMount'];
   var fdSafetyPaused=false;
   function fdPauseMedia(doc){
     var media=(doc&&doc.querySelectorAll)?doc.querySelectorAll('audio,video'):[];
@@ -4375,6 +4377,11 @@
         var body=contentEl&&contentEl.querySelector('.fd-article__body');
         var toolFrame=contentEl&&contentEl.querySelector('.toolframe');
         if(toolFrame&&!facultyPreviewRequest&&typeof fdSizeToolFrame==='function')fdSizeToolFrame(toolFrame);
+        if(toolFrame&&fdPlayer){
+          fdPlayer.watch(toolFrame);
+          /* The Interview Room listens and speaks: a recording left running would answer the patient. */
+          if(ref==='sp-interview.html')fdPlayer.pause();
+        }
         if(toolFrame&&!facultyPreviewRequest&&ref==='one-patient-six-weeks.html')fdCaseRestoreScroll(!!options.fromHistory);
         if(body){
           var stationPanel=body.querySelector('[data-osce-station]');
@@ -4394,6 +4401,10 @@
           fdMountRefEvidence(body);
           fdMountReadingQuestions(body,(FD_READING_QUESTIONS||{})[ref],{save:facultyPreviewRequest?null:fdReadingQuestionSave});
           if(!facultyPreviewRequest&&item.kind==='read'){ var _seenProg=progLoad(); fdMountPageChanged(body,ref,renderedMarkdown,!!(_seenProg[ref]&&_seenProg[ref].done)); }
+          if(fdPlayer){
+            var spoken=((FD_NARRATION&&FD_NARRATION.pages)||{})[ref];
+            fdPlayer.enhance(contentEl.querySelector('.fd-reader'),{ref:ref,title:item.title,minutes:spoken&&spoken.minutes});
+          }
           makeCollapsible(body); enhanceTables(body);
           if(item.kind==='read'&&!body.querySelector('.pgfb')){
             var fb=document.createElement('div'); fb.className='pgfb';
@@ -4500,6 +4511,14 @@
       reviewNavigation:search!==undefined&&ref==='review.html'&&explicit.has('lane')
     });
   }
+
+  /* The listening bar (fd_player.js). The faculty preview keeps the plain players: what faculty
+     sign there is the page, not this chrome. A failure here leaves the plain players too. */
+  var fdPlayer=null;
+  if(!facultyPreviewRequest)try{
+    fdPlayer=fdPlayerInstall({document:document,window:window,mount:document.getElementById('fdPlayerMount'),
+      open:function(ref){fdOpenRef(ref,'');}});
+  }catch(ignorePlayer){fdPlayer=null;}
 
   function fdCaptureAction(el){
     if(facultyPreviewRequest){showFacultyPreviewLockNotice();return;}
@@ -4989,6 +5008,7 @@
       openResource:fdOpenResourceLive,openProgress:fdOpenProgress,
       readingPlaceSession:function(){return fdReadingPlaceSession;},
       disposeReadingPlace:fdDisposeReadingPlace,
+      forgetListening:function(){if(fdPlayer)fdPlayer.forget();},
       externalModalOpen:function(){return !!capSheet;},
       loadBlock:blockLoad,
       offlineStatus:function(){return fdOfflineVisitStatus;},

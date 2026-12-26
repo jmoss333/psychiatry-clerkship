@@ -2082,6 +2082,7 @@ function fdWire(root, initialState, opts){
          page agree with the store. It follows the render deliberately: whether the browser
          honours it or not, nothing is left on screen claiming data that is gone. */
       if(o.disposeReadingPlace)o.disposeReadingPlace();
+      if(o.forgetListening)o.forgetListening();
       fdClearDeviceData(localStorage);
       if(win&&win.location&&win.location.reload) win.location.reload();
     } else if(effect.type==='set-exam-date'){
