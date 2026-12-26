@@ -408,8 +408,17 @@ def expected_tool_count(root: Path, site: str) -> int:
         or chairs[0].get("source") != "08_Cases_and_Simulation/three-chairs.html"
     ):
         raise GovernanceError("shipped_pages.json: invalid Three Chairs registration")
+    rehearsals = [page for page in pages if page.get("slug") == "deescalation-rehearsal.html"]
+    if len(rehearsals) > 1:
+        raise GovernanceError("shipped_pages.json: duplicate De-escalation Rehearsal")
+    if rehearsals and (
+        rehearsals[0].get("kind") != "tool"
+        or rehearsals[0].get("sites") != ["ms3", "res"]
+        or rehearsals[0].get("source") != "08_Cases_and_Simulation/deescalation-rehearsal.html"
+    ):
+        raise GovernanceError("shipped_pages.json: invalid De-escalation Rehearsal registration")
     return (EXPECTED_TOOL_COUNTS[site] + int(site == "ms3" and bool(additions))
-            + int(bool(labs)) + int(bool(maps)) + int(bool(chairs)))
+            + int(bool(labs)) + int(bool(maps)) + int(bool(chairs)) + int(bool(rehearsals)))
 
 
 def validate_expected_tool_count(site: str, item_count: int, *, root: Path = ROOT) -> None:

@@ -971,7 +971,7 @@ class TestSharedSnippets(unittest.TestCase):
     # ---- icon sprite (icon_sprite.py, C1) -------------------------------------------------
     _INDEX_OK = (
         '<a class="skip-link">s</a><script>cw_theme</script>'
-        '<style>[data-theme="dark"]{}</style><link rel="icon">'
+        '<link rel="stylesheet" href="/clinical-warm.css"><link rel="icon">'
     )
 
     def _sprite_site(self, index_html, tool_extra=""):
@@ -981,7 +981,7 @@ class TestSharedSnippets(unittest.TestCase):
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(index_html)
         open(os.path.join(d, "tools", "t.html"), "w", encoding="utf-8").write(
             '<a class="skip-link">s</a><div id="root"></div><script>cw_theme</script>'
-            '<style>[data-theme="dark"]{}</style><link rel="icon"><!--ifn--><!--hub-->' + tool_extra)
+            '<link rel="stylesheet" href="/clinical-warm.css"><link rel="icon"><!--ifn--><!--hub-->' + tool_extra)
         return d
 
     def _messages(self, d):
@@ -990,6 +990,16 @@ class TestSharedSnippets(unittest.TestCase):
     def test_index_with_one_sprite_passes(self):
         d = self._sprite_site(self._INDEX_OK + '<svg id="fd-icon-sprite"></svg>')
         self.assertEqual(common.page_contract_failures(d), [])
+
+    def test_a_dark_block_of_its_own_does_not_excuse_a_missing_stylesheet(self):
+        # Every page links the shared stylesheet since 2026-12-25 (the Clear look). A tool that
+        # ships its own dark palette used to be exempt, which is how eight of them kept the old look.
+        d = self._sprite_site(self._INDEX_OK + '<svg id="fd-icon-sprite"></svg>')
+        p = os.path.join(d, "tools", "t.html")
+        page = open(p, encoding="utf-8").read().replace(
+            '<link rel="stylesheet" href="/clinical-warm.css">', '<style>[data-theme="dark"]{}</style>')
+        open(p, "w", encoding="utf-8").write(page)
+        self.assertEqual(self._messages(d), ["shared design tokens (clinical-warm.css link)"])
 
     def test_index_without_sprite_fails(self):
         d = self._sprite_site(self._INDEX_OK)
