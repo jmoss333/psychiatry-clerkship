@@ -72,7 +72,7 @@
       "spokenChars": 5522,
       "estMinutes": 5.5,
       "audio": {
-        "status": "shipped",
+        "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/case_formulation/case_formulation--ee155c5.mp3",
         "blob7": "ee155c5",
         "scriptCommit": "d56acdc",
@@ -177,7 +177,7 @@
       "spokenChars": 5517,
       "estMinutes": 5.5,
       "audio": {
-        "status": "shipped",
+        "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/catatonia/catatonia--0015ffc.mp3",
         "blob7": "0015ffc",
         "scriptCommit": "d56acdc",
@@ -1097,7 +1097,7 @@
       "spokenChars": 10720,
       "estMinutes": 10.7,
       "audio": {
-        "status": "shipped",
+        "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/t_sud/t_sud--5005e6d.mp3",
         "blob7": "5005e6d",
         "scriptCommit": "d56acdc",
@@ -1325,7 +1325,7 @@
       "spokenChars": 8537,
       "estMinutes": 8.5,
       "audio": {
-        "status": "shipped",
+        "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/toxidromes/toxidromes--42ae49a.mp3",
         "blob7": "42ae49a",
         "scriptCommit": "d56acdc",
@@ -1642,7 +1642,7 @@
       "spokenChars": 11684,
       "estMinutes": 11.7,
       "audio": {
-        "status": "shipped",
+        "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/t_anxiety/t_anxiety--eb63306.mp3",
         "blob7": "eb63306",
         "scriptCommit": "d56acdc",
@@ -1764,7 +1764,7 @@
       "spokenChars": 8460,
       "estMinutes": 8.5,
       "audio": {
-        "status": "shipped",
+        "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/med_monitoring/med_monitoring--23953a2.mp3",
         "blob7": "23953a2",
         "scriptCommit": "d56acdc",
@@ -3075,7 +3075,7 @@
       "spokenChars": 21998,
       "estMinutes": 22.0,
       "audio": {
-        "status": "shipped",
+        "status": "generated",
         "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/psychopharm_primer/psychopharm_primer--8c55d80.mp3",
         "blob7": "8c55d80",
         "scriptCommit": "d56acdc",
