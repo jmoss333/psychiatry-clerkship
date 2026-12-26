@@ -1072,6 +1072,18 @@
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
     },
     {
+      "file": "audio/21_LM_22_Bateman_1999_MBT_2_02.m4a",
+      "kind": "paper-overview-audio",
+      "sourceDoc": "07_Evidence_and_Reading/Landmark_Trials/landmark_trials_page.md",
+      "onDisk": true,
+      "assetShipped": false,
+      "served": false,
+      "heldBack": "2026-12-26, until it is corrected: it says \"hospital admissions plummeted\" from 8.5 days to 1.5, and self-harm fell by \"a massive 50%\" against 15% for the control group.",
+      "captions": false,
+      "textAlt": null,
+      "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
+    },
+    {
       "file": "audio/25_LM_25_Norcross_2011_Alliance_1_44.m4a",
       "kind": "paper-overview-audio",
       "sourceDoc": "07_Evidence_and_Reading/Landmark_Trials/landmark_trials_page.md",
