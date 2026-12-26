@@ -12,8 +12,11 @@
 # Audio gets the same test but is never stripped: a page that plays a recording the site does not
 # have stops the build. Taking out only the player would leave its title with nothing to press.
 # The landmark reading is the one exception, for recordings held back on purpose: its entries name
-# their papers, so note_held_audio() puts a line of text where the player was.
+# their papers, so note_held_audio() puts a line of text where the player was, or
+# play_voiced_papers() the recording that takes its place.
 import json, os, re
+
+from narration_index import AUDIO_ORIGIN
 
 # Media referenced by a <video>/<source> src; poster/img are intentionally out of scope
 # (a missing poster still plays; a missing video is the broken-player case we strip).
@@ -28,7 +31,11 @@ _AUDIO = re.compile(r'<audio\b[^>]*>.*?</audio>', re.S | re.I)
 # Where a built site keeps its paper recordings: the quiz and weekly-page set, then the landmark set.
 _OE_AUDIO = 'audio_oe/'
 _LANDMARK_AUDIO = 'audio/'
+LANDMARK_PAGE = 'landmark_trials.md'
 HELD_NOTE = '<br>_This recording is off while it is corrected._<br>'
+# A landmark entry's player with the line above it: "**Title**  ·  _1:48_", then the player.
+_LANDMARK_ENTRY = r'_\d{1,2}:[0-5]\d_\n<audio\b[^>]*\bsrc="%s"[^>]*></audio>'
+VOICED_ENTRY = "_%d:%02d_<br>_AI narration in Dr. Moss's voice_\n<audio controls preload=\"none\" src=\"%s\"></audio>"
 
 
 def _resolve(out_dir, built_file, src):
@@ -39,7 +46,8 @@ def _resolve(out_dir, built_file, src):
 
 
 def _block_is_broken(out_dir, built_file, block, ext=_VIDEO_EXT):
-    srcs = [s for s in _SRC.findall(block) if ext.search(s)]
+    # Narrations live on the audio host and are never files of the build (narration_index.py).
+    srcs = [s for s in _SRC.findall(block) if ext.search(s) and not s.startswith(AUDIO_ORIGIN + '/')]
     if not srcs:
         return False  # no media source of this kind in this block — leave it alone
     # broken only if EVERY source is missing (one surviving <source> is a valid fallback)
@@ -148,6 +156,41 @@ def strip_held_audio(out_dir, media_manifest_path, verbose=True):
         print('paper recordings: held back %d%s'
               % (len(held), ': ' + ', '.join(held) if held else ''))
     return held
+
+
+def play_voiced_papers(out_dir, papers, held, verbose=True):
+    """Give the built landmark reading the recordings in Dr. Moss's voice that take an older one's place.
+
+    `papers` is narration_index.papers(); `held` is what strip_held_audio() returned. Runs before
+    note_held_audio(), which would otherwise say that the recording is off. Only the length and the
+    player change, so the entry keeps its title and its link to the paper, and the page's source
+    and its sign-off are untouched.
+
+    Stops the build when the older recording is still served, because one paper would then have two,
+    and when the reading has no such player to replace. Returns how many players were replaced.
+    """
+    voiced = [(name, row) for name, row in papers.items() if row['replaces']]
+    page = os.path.join(out_dir, 'content', LANDMARK_PAGE)
+    if voiced:
+        with open(page, encoding='utf-8') as fh:
+            text = fh.read()
+        for name, row in voiced:
+            old = row['replaces']
+            if old not in held:
+                raise SystemExit('%s now plays in Dr. Moss\'s voice, so media_manifest.json must hold '
+                                 'back the recording it replaces: "served": false for %s%s'
+                                 % (name, _LANDMARK_AUDIO, old))
+            entry = VOICED_ENTRY % (row['secs'] // 60, row['secs'] % 60, row['src'])
+            text, found = re.subn(_LANDMARK_ENTRY % re.escape(_LANDMARK_AUDIO + old), lambda _m: entry, text)
+            if found != 1:
+                raise SystemExit('%s: expected one player for %s%s on %s, found %d'
+                                 % (name, _LANDMARK_AUDIO, old, LANDMARK_PAGE, found))
+        with open(page, 'w', encoding='utf-8') as fh:
+            fh.write(text)
+
+    if verbose:
+        print("paper recordings: %d on the landmark reading in Dr. Moss's voice" % len(voiced))
+    return len(voiced)
 
 
 def note_held_audio(out_dir, held, verbose=True):

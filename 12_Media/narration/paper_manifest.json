@@ -1,0 +1,61 @@
+{
+ "_note": "One row per recording of a paper that a week page names, in the narration voice (README.md, \"Recordings of papers\"). name: the paper as that page's \"Suggested reading\" line writes it. key: its script is papers/<key>.listen.md. replaces: the recording whose place it takes on the Listen & Test page, a file in 07_Evidence_and_Reading/Landmark_Trials/audio, or null. audio.status climbs the ladder in narration_manifest.json; a site plays a row only when it is shipped.",
+ "papers": [
+  {
+   "name": "Appelbaum & Grisso 1988",
+   "key": "appelbaum_1988",
+   "replaces": "27_LM_27_Appelbaum_1988_Capacity_1_49.m4a",
+   "audio": {
+    "status": "pending-review"
+   }
+  },
+  {
+   "name": "Bush 1996",
+   "key": "bush_1996",
+   "replaces": "28_LM_28_Bush_Francis_1996_Catatonia_1_35.m4a",
+   "audio": {
+    "status": "pending-review"
+   }
+  },
+  {
+   "name": "Wampold 1997",
+   "key": "wampold_1997",
+   "replaces": null,
+   "audio": {
+    "status": "pending-review"
+   }
+  },
+  {
+   "name": "Linehan 1991",
+   "key": "linehan_1991",
+   "replaces": "24_LM_21_Linehan_1991_DBT_1_54.m4a",
+   "audio": {
+    "status": "pending-review"
+   }
+  },
+  {
+   "name": "Pharoah 2010",
+   "key": "pharoah_2010",
+   "replaces": "20_LM_20_Pharoah_2010_Cochrane_Family_1_35.m4a",
+   "audio": {
+    "status": "pending-review"
+   }
+  },
+  {
+   "name": "Felitti 1998",
+   "key": "felitti_1998",
+   "replaces": "41_LM_44_Felitti_1998_ACE_Study_1_52.m4a",
+   "audio": {
+    "status": "pending-review"
+   }
+  },
+  {
+   "name": "Deegan 1996",
+   "key": "deegan_1996",
+   "replaces": null,
+   "audio": {
+    "status": "pending-review"
+   }
+  }
+ ]
+}

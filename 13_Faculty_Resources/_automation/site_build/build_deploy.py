@@ -1007,8 +1007,10 @@ print("polish pass: banners stripped, contrast darkened, <main>+favicon on tools
 
 # ---------- MEDIA GUARD: drop <video> embeds whose asset was never exported ----------
 # Keeps per-week / per-tool embeds from shipping as broken players when only the reels exist.
-# A landmark recording held back above leaves a line of text where its player was.
-from media_guard import note_held_audio, strip_missing_media
+# A landmark recording held back above gives way to the paper's recording in Dr. Moss's voice, when
+# it has one, and otherwise to a line of text where its player was.
+from media_guard import note_held_audio, play_voiced_papers, strip_missing_media
+play_voiced_papers(OUT, _narration_index.papers(LIB), _held_audio)
 note_held_audio(OUT, _held_audio)
 strip_missing_media(OUT)
 

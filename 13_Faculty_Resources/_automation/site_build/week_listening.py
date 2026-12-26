@@ -10,8 +10,9 @@ order: the week's papers, then one or two readings.
 WHAT DECIDES THE LIST
 Nothing here is a new curricular choice.
   - Which papers, and in what order: the "Suggested reading" line of the week's own page. A paper
-    is playable when week_listening.json gives its recording. The resident path's weeks have no
-    page, so they name no papers.
+    is playable when week_listening.json gives its recording, or when it has a shipped one in
+    12_Media/narration/paper_manifest.json. The resident path's weeks have no page, so they name no
+    papers.
   - Which reading: the one the week page's pairing says to listen to (pairings.json), when that is
     a reading and not a paper's brief; then, unless it is the same one, the first on that week of
     the site's own path (curriculum.json). Only one whose narration is live on this site and as new
@@ -25,8 +26,9 @@ on the next build and are named in the log.
 
 WHAT FAILS THE BUILD
 A week's page without exactly one "Suggested reading" line; a listed paper that no such line names,
-that has no file in this repo or whose length is unknown. Each would otherwise lose a recording
-with nothing red anywhere (docs/SILENT_SHRINK_CHECKLIST.md).
+that has no file in this repo or whose length is unknown; a paper with two recordings. Each would
+otherwise lose a recording, or play the wrong one, with nothing red anywhere
+(docs/SILENT_SHRINK_CHECKLIST.md).
 
 WHAT IT WRITES
   index.html   var FD_WEEK_LISTENING={week: {"page"?, "items": [paper or reading, ...]}}
@@ -61,7 +63,8 @@ SOURCES = {
     "audio_oe": "12_Media/audio_oe",
     "audio": "07_Evidence_and_Reading/Landmark_Trials/audio",
 }
-# FD_PLAYER_PAPER_RE in frontdoor/fd_player.js: the recordings the listening bar may take over.
+# The recordings in this repo that the listening bar may take over (FD_PLAYER_PAPER_RE in
+# frontdoor/fd_player.js, which also takes a paper's narration on the audio host).
 PAPER_RE = re.compile(r"^(?:audio/\d+_LM_[^/?#]+|audio_oe/OE-\d+_[^/?#]+)\.m4a$")
 # A landmark recording's length is the end of its file name: ..._1_38.m4a is 1:38.
 NAMED_LENGTH_RE = re.compile(r"_(\d{1,2})_([0-5]\d)\.m4a$")
@@ -114,6 +117,21 @@ def seconds(lib, papers: dict) -> dict:
             raise ValueError("week listening: how long is %s?" % src)
         lengths[src] = int(found.group(1)) * 60 + int(found.group(2))
     return lengths
+
+
+def recordings(lib) -> tuple[dict, dict, frozenset]:
+    """(papers, lengths, hosted): each listed paper's recording, how long it runs, and which of them
+    are narrations on the audio host, so are not files of the build."""
+    papers = load_papers()
+    lengths = seconds(lib, papers)
+    voiced = narration_index.papers(str(lib))
+    twice = [name for name in voiced if name in papers]
+    if twice:
+        raise ValueError("week listening: %s now has a narration, so take its older recording out of %s"
+                         % (", ".join(twice), REGISTRY.name))
+    papers.update((name, voice["src"]) for name, voice in voiced.items())
+    lengths.update((voice["src"], voice["secs"]) for voice in voiced.values())
+    return papers, lengths, frozenset(voice["src"] for voice in voiced.values())
 
 
 def reading_line(text: str, page: str) -> str:
@@ -174,18 +192,18 @@ def derive(papers: dict, lengths: dict, weeks: list, lines: dict, shipped, voice
 
 def build(lib, out, site: str) -> tuple[dict, list]:
     """The lists for one built site, and what they had to leave out."""
-    papers, weeks = load_papers(), load_weeks(lib, site)
+    (papers, lengths, hosted), weeks = recordings(lib), load_weeks(lib, site)
     content = Path(out) / "content"
     lines = {page: reading_line((content / page).read_text(encoding="utf-8"), page) for _n, page, _refs in weeks if page}
     voices = {ref: voice for ref, voice in narrations(lib, site).items() if (content / ref).is_file()}
-    return derive(papers, seconds(lib, papers), weeks, lines, lambda src: (Path(out) / src).is_file(), voices,
+    return derive(papers, lengths, weeks, lines, lambda src: src in hosted or (Path(out) / src).is_file(), voices,
                   load_asked(lib, site, weeks))
 
 
 def build_or_abort(lib, out, site: str) -> tuple[dict, list]:
     try:
         return build(lib, out, site)
-    except (OSError, ValueError) as error:
+    except (narration_index.NarrationError, OSError, ValueError) as error:
         print("BUILD ABORTED — %s" % error)
         raise SystemExit(1)
 
@@ -195,11 +213,11 @@ def main(argv=None) -> int:
     parser.add_argument("--check", action="store_true", required=True)
     parser.parse_args(argv)
     try:
-        papers, weeks = load_papers(), load_weeks(LIB, "ms3")
+        (papers, lengths, _hosted), weeks = recordings(LIB), load_weeks(LIB, "ms3")
         sources = {page["slug"]: page["source"] for page in shipped_pages.load_shipped_pages(str(LIB))["pages"]}
         lines = {page: reading_line((LIB / sources[page]).read_text(encoding="utf-8"), page) for _n, page, _refs in weeks}
-        index, _left_out = derive(papers, seconds(LIB, papers), weeks, lines, lambda _src: True, {}, {})
-    except (shipped_pages.ShippedPagesError, OSError, ValueError) as error:
+        index, _left_out = derive(papers, lengths, weeks, lines, lambda _src: True, {}, {})
+    except (shipped_pages.ShippedPagesError, narration_index.NarrationError, OSError, ValueError) as error:
         print("week-listening:", error, file=sys.stderr)
         return 1
     print("week-listening: %d papers on %d week pages" % (len(papers), len(index)))

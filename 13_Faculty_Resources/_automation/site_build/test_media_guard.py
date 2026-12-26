@@ -204,6 +204,61 @@ def test_note_never_replaces_a_weekly_page_player():
         shutil.rmtree(out, ignore_errors=True)
 
 
+def _reading_with_one_landmark(out, served):
+    """A built landmark reading with one older recording, and the paper's narration that replaces it."""
+    listing = _built_site(out, [{"file": "audio/09_LM_old.m4a", "served": served}], [])
+    entry = ('# Landmarks\n\n**Paper 1998**  \u00b7  _1:48_\n%s\n'
+             '<a href="https://doi.org/10.1/paper" target="_blank" rel="noopener">Paper (DOI)</a>\n')
+    page = os.path.join(out, "content", media_guard.LANDMARK_PAGE)
+    _w(page, entry % '<audio controls preload="none" src="audio/09_LM_old.m4a"></audio>')
+    src = media_guard.AUDIO_ORIGIN + "/listen/v1/papers/paper_1998--0a1b2c3.mp3"
+    papers = {"Paper 1998": {"src": src, "secs": 92, "replaces": "09_LM_old.m4a"},
+              "Elsewhere 1999": {"src": src, "secs": 60, "replaces": None}}
+    return page, papers, media_guard.strip_held_audio(out, listing, verbose=False)
+
+
+def test_paper_recorded_again_plays_where_its_held_recording_was():
+    out = tempfile.mkdtemp(prefix="mediaguard_test_")
+    try:
+        page, papers, held = _reading_with_one_landmark(out, served=False)
+        assert media_guard.play_voiced_papers(out, papers, held, verbose=False) == 1
+        assert media_guard.note_held_audio(out, held, verbose=False) == 0, \
+            "a paper that has been recorded again must not also say that its recording is off"
+        with open(page, encoding="utf-8") as fh:
+            assert fh.read() == (
+                "# Landmarks\n\n**Paper 1998**  \u00b7  _1:32_<br>_AI narration in Dr. Moss's voice_\n"
+                '<audio controls preload="none" src="%s"></audio>\n'
+                '<a href="https://doi.org/10.1/paper" target="_blank" rel="noopener">Paper (DOI)</a>\n'
+                % papers["Paper 1998"]["src"]), "only the length and the player may change"
+        assert _stops(lambda: strip_missing_media(out, verbose=False)) is None, \
+            "a narration is on the audio host, so the build must not look for its file"
+    finally:
+        shutil.rmtree(out, ignore_errors=True)
+
+
+def test_paper_recorded_again_stops_the_build_when_it_has_no_place():
+    # Two recordings of one paper, or a new one that never appears, would both pass in silence.
+    out = tempfile.mkdtemp(prefix="mediaguard_test_")
+    try:
+        page, papers, held = _reading_with_one_landmark(out, served=True)
+        message = _stops(lambda: media_guard.play_voiced_papers(out, papers, held, verbose=False))
+        assert message and "Paper 1998" in message and '"served": false for audio/09_LM_old.m4a' in message, \
+            "the older recording must be held back first, got %r" % (message,)
+        _w(page, "# Landmarks\n\nNothing plays here.\n")
+        message = _stops(lambda: media_guard.play_voiced_papers(out, papers, ["09_LM_old.m4a"], verbose=False))
+        assert message and "expected one player for audio/09_LM_old.m4a" in message, "got %r" % (message,)
+    finally:
+        shutil.rmtree(out, ignore_errors=True)
+
+
+def test_site_build_puts_the_new_recording_in_before_noting_the_held_one():
+    here = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(here, "build_deploy.py"), encoding="utf-8") as fh:
+        build = fh.read()
+    assert ("play_voiced_papers(OUT, _narration_index.papers(LIB), _held_audio)\n"
+            "note_held_audio(OUT, _held_audio)\nstrip_missing_media(OUT)\n") in build
+
+
 def test_site_build_applies_the_hold_between_linking_and_fingerprinting():
     # Too early and the player is added back afterwards; too late and the quiz file changes
     # after its cache key was taken.
