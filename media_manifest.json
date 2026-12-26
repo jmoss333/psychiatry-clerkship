@@ -1,5 +1,5 @@
 {
-  "_note": "Media accessibility manifest (WP-13): text-alternative / caption status per media asset. Generated 2026-07-16, corrected after build verification showed the OE paper-overview audio (review.html) is live for 50/79 quiz decks. \"onDisk\" means matching source bytes exist in the working tree; \"assetShipped\" means the file is copied into a generated learner site; \"served\" means a built learner page references it. A retired provenance asset may therefore be onDisk true while assetShipped and served are false. Served media still requires a text alternative or captions/transcript as recorded per entry. Landmark recordings (file \"audio/...\") are listed only while one is held back: the page then shows a note in place of the player and keeps the rest of the entry.",
+  "_note": "Media accessibility manifest (WP-13): text-alternative / caption status per media asset. Generated 2026-07-16, corrected after build verification showed the OE paper-overview audio (review.html) is live for 50/79 quiz decks. \"onDisk\" means matching source bytes exist in the working tree; \"assetShipped\" means the file is copied into a generated learner site; \"served\" means a built learner page references it. A retired provenance asset may therefore be onDisk true while assetShipped and served are false. Served media still requires a text alternative or captions/transcript as recorded per entry. Landmark recordings (file \"audio/...\") are listed only while one is held back: the page then shows a note in place of the player and keeps the rest of the entry. \"heldBack\" then gives what the recording says that its paper does not; check that against the paper before restoring it. Pull request #1481 sets both side by side.",
   "audio": [
     {
       "file": "07_Evidence_and_Reading/Landmark_Library/_source/listening-guide-briefs.html#01-CATIE-Lieberman-2005.m4a",
@@ -910,7 +910,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it says remission was \"literally identical\", 24% in both groups at 12 weeks. The paper reports durable recovery in 23.5% with an added antidepressant and 27.3% with placebo, over up to 26 weeks.",
+      "heldBack": "2026-12-26, until it is corrected: it says remission was \"literally identical\", 24% in both groups at 12 weeks.",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -922,7 +922,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it names sertraline among the three most effective antidepressants and gives dropout rates of 16% and 10%. The paper does not list sertraline among the more effective drugs head to head, and has no such rates.",
+      "heldBack": "2026-12-26, until it is corrected: it names sertraline among the three most effective antidepressants, and gives dropout rates of 16% for paroxetine and 10% for sertraline.",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -934,7 +934,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it says valproate carries a 51% higher hazard of relapse and that lithium does not need a partner. The paper's hazard ratio for lithium against valproate is 0.71, about 41% higher for valproate, and it could \"neither reliably confirm nor refute\" a benefit from the combination over lithium alone.",
+      "heldBack": "2026-12-26, until it is corrected: it says valproate carries \"a massive 51% higher hazard of relapse\", and that lithium \"doesn't even need a tag team partner\".",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -946,7 +946,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it says clozapine beats risperidone by an effect size of about 0.6, puts haloperidol at the bottom and quotes 5 to 10 kilos of weight gain in 12 weeks. In the paper the gap is 0.32 (0.88 and 0.56), haloperidol is seventh of 15, and weight gain is given only as standardized differences.",
+      "heldBack": "2026-12-26, until it is corrected: it says clozapine beats risperidone \"by an effect size of about 0.6\", puts haloperidol \"way down at the bottom\", and quotes 5 to 10 kilos of weight gain in 12 weeks.",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -958,7 +958,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it says the effect on suicide is not from treating the mood disorder, warns about observational studies and quotes a bare 80 to 90% reduction. The paper pooled only randomized trials, says lithium may work \"by reducing relapse of mood disorder\", and gives a wide interval (odds ratio 0.13, 0.03 to 0.66).",
+      "heldBack": "2026-12-26, until it is corrected: it quotes a bare \"80-90% reduction in suicides\", answers \"Actually, no\" when it asks whether treating the depression explains it, and says critics blame observational studies.",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -970,7 +970,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it reports 123 patients, 12 months and relapse of 37% with continuation ECT against 60% with medication. The paper reports 201 patients, 6 months, 37.1% against 31.6%, and no significant difference.",
+      "heldBack": "2026-12-26, until it is corrected: it reports 123 patients, 12 months, and relapse of 37% with continuation ECT against \"a staggering 60%\" with medication.",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -982,7 +982,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it describes a review of 79 withdrawal trials in which 50% had symptoms. The Moncrieff 2022 paper in Landmark_Library/_source/50-Paper-Briefs.md is the serotonin umbrella review of 17 studies.",
+      "heldBack": "2026-12-26, until it is corrected: it describes 79 withdrawal trials in which 50% of patients had symptoms. The Moncrieff 2022 paper in 07_Evidence_and_Reading/Landmark_Library/_source/50-Paper-Briefs.md is a different one.",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -994,7 +994,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it says twice that the trial had 82 patients and calls the effect as potent as clozapine. The paper randomized 24 families. The relapse rates it gives, 50% and 9%, are right.",
+      "heldBack": "2026-12-26, until it is corrected: it says twice that the trial had 82 patients, and calls the effect \"literally as potent as\" clozapine.",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -1006,7 +1006,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it describes three groups with relapse of 17% for individual family therapy, 21% for multifamily groups and 41% for medication alone. The paper had two groups, and multifamily groups did better: 16% against 27% at two years.",
+      "heldBack": "2026-12-26, until it is corrected: it describes three groups, with relapse of 17% for individual family therapy, 21% for multifamily groups and \"a massive 41%\" for medication alone.",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -1018,7 +1018,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it says family-focused therapy doubled the median time to relapse, from 10 to over 20 months. The paper reports means of 53.2 and 73.5 weeks. The relapse rates it gives, 35% and 54%, are right.",
+      "heldBack": "2026-12-26, until it is corrected: it says family-focused therapy \"literally doubled the median time to relapse\", from 10 months to over 20.",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -1030,7 +1030,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it describes 60 patients in three groups, with combined treatment best at 77%. The paper randomized 77 people to antidepressants or couple therapy, and reports no combined group.",
+      "heldBack": "2026-12-26, until it is corrected: it describes 60 patients in three groups, with combined treatment best at \"a massive 77% improvement rate\".",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -1042,7 +1042,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it calls this overview a meta-analysis of 163 studies and asks why family therapy is not used first in place of antipsychotics or mood stabilizers. The 163 trials belong to a meta-analysis by Shadish (1993).",
+      "heldBack": "2026-12-26, until it is corrected: it calls this overview a meta-analysis of 163 studies, and asks why family therapy is not the first line in place of antipsychotics or mood stabilizers.",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -1054,7 +1054,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it describes 61 mostly white, middle-class families followed for 12 weeks. The paper enrolled 66 adolescents, 70% of them African American, and followed them for 24 weeks.",
+      "heldBack": "2026-12-26, until it is corrected: it describes \"61 mostly white, middle-class families tracked for just 12 weeks\".",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -1066,7 +1066,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it gives a 26% relative reduction in relapse. The review reports a relative risk of 0.55, a 45% reduction. The number needed to treat, 7, is right.",
+      "heldBack": "2026-12-26, until it is corrected: it gives a 26% relative reduction in relapse.",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -1078,7 +1078,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it credits this paper with an analysis of over 200 studies and says the work proves that the relationship causes the healing. The paper introduces a special issue. The analysis of about 200 reports is by Horvath (2011), and it reports an association.",
+      "heldBack": "2026-12-26, until it is corrected: it credits this paper with an analysis of over 200 studies, and says the work \"proves the relationship actually causes the healing\".",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -1090,7 +1090,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it quotes a lorazepam dose and says 70 to 80% respond within 5 to 15 minutes. This paper tests the rating scale. Its companion paper reports that 76% responded over a lorazepam trial of up to 5 days.",
+      "heldBack": "2026-12-26, until it is corrected: it quotes a lorazepam dose, and says 70 to 80% of patients respond within 5 to 15 minutes.",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -1102,7 +1102,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it gives a 10 to 20% dropout rate. In the paper 34.2% left prolonged exposure alone and 40.5% left exposure with cognitive restructuring.",
+      "heldBack": "2026-12-26, until it is corrected: it gives a 10 to 20% dropout rate, and says severe dissociation must be stabilized before exposure.",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -1114,7 +1114,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it says restricting means cuts suicides by 25 to 50% for under $1,000 per life saved, and gives a number needed to treat of 200 to 500 for antidepressants. The review has neither figure, reports 1.5 to 9.5% for firearm laws, and found no detectable benefit of antidepressants on suicide in trials.",
+      "heldBack": "2026-12-26, until it is corrected: it says restricting means cuts suicides by 25 to 50% for under $1,000 per life saved, and gives a number needed to treat of 200 to 500 for antidepressants.",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -1126,7 +1126,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it says the relapse rate is 15 to 20%. The paper says recurrences are quite rare, about 6%. The remission rate it gives, 74%, is right.",
+      "heldBack": "2026-12-26, until it is corrected: it says \"The relapse rate is still 15 to 20%\".",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -1138,7 +1138,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it says randomized trials show a 60% reduction in suicide attempts. This paper describes the method and reports no trial. The 2018 study by the same group was a cohort comparison with 45% fewer suicidal behaviors.",
+      "heldBack": "2026-12-26, until it is corrected: it says randomized trials show \"a massive 60% reduction in subsequent suicide attempts\".",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -1150,7 +1150,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it says over 17,000 people were surveyed and about 26% had at least one adverse experience. The paper reports 9,508 responders, more than half of them with at least one.",
+      "heldBack": "2026-12-26, until it is corrected: it says over 17,000 people were surveyed, and that about 26% had at least one adverse experience.",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -1162,7 +1162,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it says the program cost about 30% less per patient, and leaves out that many gains were lost when it stopped. The companion cost paper found that the program cost more and that its benefits were larger still.",
+      "heldBack": "2026-12-26, until it is corrected: it says the program ends up \"about 30% cheaper per patient over time\", and does not say what happened when the program stopped.",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -1174,7 +1174,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it tells learners that severe untreated depression carries a suicide risk of about 5% a year. That figure is not in the paper's abstract, and a follow-up of depressed adolescents (Weissman 1999) found 7.7% over 10 to 15 years.",
+      "heldBack": "2026-12-26, until it is corrected: it tells learners that severe untreated depression carries a suicide risk of \"about 5% yearly\".",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -1186,7 +1186,7 @@
       "onDisk": true,
       "assetShipped": false,
       "served": false,
-      "heldBack": "2026-12-26, until it is corrected: it gives depression rates of 17% and 5.7% after major stress, a threefold difference. The paper reports 33% and 17% among people with four or more stressful events.",
+      "heldBack": "2026-12-26, until it is corrected: it gives depression rates of 17% and 5.7% after major stress, \"a three-fold higher depression rate\".",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
