@@ -3,7 +3,7 @@
   "generated_from": {
     "cotw_registry.json": "bc21ebc647ae54bd23229b90c45237a6bf79f33c40a9460664e9b90d4f2cb3cf",
     "site_extras.py": "a92f85fbf791696fdba16f394b6c92a3b434f44025a2938eb375e15d1611d75f",
-    "site_manifest.json": "24eaee884a39c1f09025e614bc1634da5db9093af577f89316fd3f131f84cc21"
+    "site_manifest.json": "9be06ee9285a53b36851a0beb419a99e7aed11c8e35a5a390f9ca153720fd174"
   },
   "pages": [
     {
@@ -1545,6 +1545,17 @@
       "slug": "t_eating.md",
       "source": "03_Core_Topics/Eating_Disorders/eating_disorders_inpatient_teaching.md",
       "title": "Eating Disorders"
+    },
+    {
+      "kind": "page",
+      "producer": "site_manifest",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "slug": "t_gad.md",
+      "source": "03_Core_Topics/Anxiety/generalized_anxiety_clinic_teaching.md",
+      "title": "Anxiety in Clinic: GAD & Phobias"
     },
     {
       "kind": "page",

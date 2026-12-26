@@ -591,6 +591,16 @@
     "contentHash": "467ec3dedf69bacf3686495e5ce749f39495dba2",
     "clinicalHash": "c38e7779449b01c3906c91da25f510d02700d074"
   },
+  "t_gad.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New clinic anxiety page (GAD, social anxiety, specific phobia, agoraphobia) added 2026-11-26 for the curriculum gap map's top gap; awaiting faculty attestation.",
+    "at": "2026-11-26",
+    "by": "Pending faculty review"
+  },
   "t_sud.md": {
     "status": "reviewed",
     "risk": {
