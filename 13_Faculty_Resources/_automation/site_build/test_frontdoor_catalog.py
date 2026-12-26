@@ -688,10 +688,11 @@ class FrontdoorCatalogTest(unittest.TestCase):
         # Safety Events adds one more to each full Library and none to Essentials.
         # Restraint and Seclusion adds one more to each full Library and none to Essentials.
         # De-escalation Rehearsal adds one more to each full Library and none to Essentials.
+        # The Family Turn Map adds one more to each full Library and none to Essentials.
         # Anxiety in Clinic (t_gad.md, 2026-11-26) adds one more to each and none to Essentials.
         shared_refs = [ref for column in curriculum["libraryColumns"] for ref in column["refs"]]
         for site, payload, library_count, count in (
-            ("ms3", ms3, 97, 31), ("resident", resident, 101, 35),  # ms3 +1: ms3_book_catalog.md (MS3-only OUR Place catalog, 2026-11-19)
+            ("ms3", ms3, 98, 31), ("resident", resident, 102, 35),  # ms3 +1: ms3_book_catalog.md (MS3-only OUR Place catalog, 2026-11-19)
         ):
             selection = payload["curriculum"]["essentials"]
             essential_refs = [ref for section in selection for ref in section["refs"]]
@@ -704,6 +705,7 @@ class FrontdoorCatalogTest(unittest.TestCase):
             self.assertEqual(len(library_refs), library_count, site)
             self.assertCountEqual(library_refs, expected_refs, site)
             self.assertEqual(library_refs.count("family-listening-lab.html"), 1, site)
+            self.assertEqual(library_refs.count("family-turn-map.html"), 1, site)
             self.assertEqual(library_refs.count("three-chairs.html"), 1, site)
             placed_refs = set(library_refs)
             self.assertEqual(selection, curriculum["essentials"][site])
