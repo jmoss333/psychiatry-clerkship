@@ -579,8 +579,10 @@ function fdReader(index, state, bodyHtml){
   for(w=0;w<weekItems.length;w++){ if(weekItems[w].ref===item.ref){ weekPos=w+1; break; } }
 
   /* ONE status line (one-thread redesign, Phase 3): "Reading · 5 min · Week 2 · 2 of 5 ·
-     ✓ faculty-attested · Reviewed by … · date". Every string is the one the reader already
-     showed; only the arrangement changed. Each "·" only separates two present parts, so a read
+     Reviewed by … · date". Every string is the one the reader already showed; only the
+     arrangement changed. Review status is stated once (2026-12-25): the governance notice names
+     the reviewer and date, or says what is pending, so the shorter "✓ faculty-attested" pill
+     stands in only for a render that has no notice yet. Each "·" only separates two present parts, so a read
      with no topic_meta.read entry never strands a dot. */
   var split=isTool?{notice:'', receipt:false, body:bodyHtml}:fdReaderSplitNotice(bodyHtml);
   var dot='<span class="fd-article__dot">·</span>';
@@ -588,7 +590,7 @@ function fdReader(index, state, bodyHtml){
     (metaText?dot:'')+'<span class="fd-article__meta">'+fdEsc(metaText)+'</span>';
   if(inWeek) head+=dot+'<span class="fd-article__pos">Week '+fdEsc(readerWeek)+' · '+
     weekPos+' of '+weekItems.length+'</span>';
-  if(item.attested) head+='<span class="fd-attested">✓ faculty-attested</span>';
+  if(item.attested&&!split.notice) head+='<span class="fd-attested">✓ faculty-attested</span>';
   if(split.receipt) head+=split.notice;
   head+='</div>';
 

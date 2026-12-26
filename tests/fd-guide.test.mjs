@@ -130,3 +130,18 @@ test('reading names keep the longest literal formulation and original spelling',
     assert.deepEqual(match(agents, text), [], text);
   }
 });
+
+// Reading first (2026-12-25). Before the teaching, a narrow guide shows one row: "On this page" and
+// the practice shortcut. Anything added to the margin joins the opened disclosure or fails here.
+test('the narrow guide keeps the finder and Print inside the opened disclosure', () => {
+  const css = readFileSync(new URL('../13_Faculty_Resources/_automation/site_build/frontdoor/frontdoor.css',
+    import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const rule = '.fd-reader--guide .fd-guide-contents:not([open])~:is(.fd-guide-find,.fd-guide-print){display:none}';
+  assert.equal(css.split(rule).length - 1, 1, 'one rule closes them');
+  const media = css.lastIndexOf('@media', css.indexOf(rule));
+  assert.match(css.slice(media, media + 40), /^@media \(max-width:999px\)\{/, 'the desktop margin keeps both in view');
+  assert.match(guide, /button\('Print guide','fd-guide-print /);
+  const added = [...guide.matchAll(/margin\.(?:appendChild|insertBefore)\((\w+)/g)].map((m) => m[1]);
+  assert.deepEqual([...new Set(added)].sort(), ['contents', 'form', 'print', 'results', 'shortcut'],
+    'a new margin control must decide where it sits on a phone');
+});

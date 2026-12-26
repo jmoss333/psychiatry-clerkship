@@ -52,6 +52,7 @@ const SURFACES = [
   { label: 'case page (cases.md)', path: '/?page=cases.md', ready: '.fd-reader .fd-article__body' },
   { label: 'question bank', path: '/tools/question-bank-practice.html', ready: 'body' },
   { label: 'family meeting simulator', path: '/tools/family-meeting-sim.html', ready: 'body' },
+  { label: 'De-escalation Rehearsal', path: '/tools/deescalation-rehearsal.html', ready: 'body' },
   { label: 'Interview Room', path: '/tools/sp-interview.html', ready: 'body' },
 ];
 

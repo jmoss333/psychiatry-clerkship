@@ -42,7 +42,7 @@ unchanged in the 2027–28 edition apart from the subject of 8.7.
 | 6.1 | Program and Learning Objectives | `clerkship_objectives.md`: one list, known to everyone who teaches or assesses, cited by every card | Students see the objectives through the midpoint form now, and on topic pages once WP-13 lands |
 | 6.2 | Required Clinical Experiences | `required_encounters.md`: patient types and conditions, settings, and proposed minimum responsibility | Responsibility levels and settings await Josh's confirmation |
 | 8.6 | Monitoring of Completion of Required Clinical Experiences | The list the school's system tracks; students report progress at the midpoint | The monitoring system is the school's, not the library's |
-| 8.7 | Comparability of Education/Assessment | A simulated alternative for every required encounter; the same cards at every site | Three alternatives are still planned (capacity and de-escalation simulations, WP-11; child cases, WP-9) |
+| 8.7 | Comparability of Education/Assessment | A simulated alternative for every required encounter; the same cards at every site | Two alternatives are still planned (capacity simulation, WP-11; child cases, WP-9); the De-escalation Rehearsal is drafted and pending review |
 | 9.4 | Assessment System | Direct observation of core clinical skills: DO-1 to DO-4 and the Sim-to-Ward card | The school's assessment system decides how the cards are weighted |
 | 9.5 | Narrative Assessment | A narrative box on every DO card and in the midpoint form | Faculty write the final narrative in the school's system |
 | 9.7 | Formative Assessment and Feedback | `mid_clerkship_feedback.md` at the end of Week 3 | The form is formative; it records no grade |

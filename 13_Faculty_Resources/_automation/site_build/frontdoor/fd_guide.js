@@ -175,12 +175,18 @@ function fdGuideMount(body,options){
   form.appendChild(label);form.appendChild(input);form.appendChild(submit);margin.appendChild(form);
   var status=el('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
   var results=el('div','fd-guide-results');results.hidden=true;results.appendChild(status);margin.appendChild(results);
-  var print=button('Print guide','fd-btn fd-btn--ghost');print.addEventListener('click',function(){win.print();});margin.appendChild(print);
-  var practice=reader.querySelector('.fd-trynow[data-fd-open]');
+  var print=button('Print guide','fd-guide-print fd-btn fd-btn--ghost');print.addEventListener('click',function(){win.print();});margin.appendChild(print);
+  var practice=reader.querySelector('.fd-trynow[data-fd-open]'), shortcut=null;
   if(practice){
-    var shortcut=button('Practice: '+((practice.querySelector('.fd-trynow__title')||practice).textContent.trim().replace(/^Open tool · /,'')),'fd-guide-practice fd-btn fd-btn--ghost');
+    shortcut=button('Practice: '+((practice.querySelector('.fd-trynow__title')||practice).textContent.trim().replace(/^Open tool · /,'')),'fd-guide-practice fd-btn fd-btn--ghost');
     shortcut.setAttribute('data-fd-open',practice.getAttribute('data-fd-open'));
     margin.insertBefore(shortcut,contents);
+  }
+  /* Desktop's sticky column leads with the practice shortcut. Below it, "On this page" leads a
+     two-button row, so opening it widens the control in place instead of moving it. The node moves
+     with the breakpoint because CSS here never reverses keyboard order. */
+  function placeShortcut(){
+    if(shortcut)margin.insertBefore(shortcut,wide?contents:contents.nextSibling);
   }
   var columns=reader.querySelector('.fd-reader__cols');
   var guideHeader=el('header','fd-guide-header');
@@ -359,7 +365,7 @@ function fdGuideMount(body,options){
   function onScroll(){if(!frame)frame=win.requestAnimationFrame(function(){frame=0;updateCurrent();});}
   function onResize(){
     var nextWide=desktop();
-    if(nextWide!==wide){wide=nextWide;contents.open=wide;}
+    if(nextWide!==wide){wide=nextWide;contents.open=wide;placeShortcut();}
     updateCurrent();
   }
   function beforePrint(){
@@ -379,6 +385,8 @@ function fdGuideMount(body,options){
   win.addEventListener('beforeprint',beforePrint);win.addEventListener('afterprint',afterPrint);
   /* Index only stable resource controls, after table generation. No durable learner state. */
   invokers=[].slice.call(reader.querySelectorAll('a[href],[data-fd-open],[data-tool],[data-f]'));
+  /* After the index, whose order must not depend on the width the learner left or returned at. */
+  placeShortcut();
   function capturePractice(event){
     var control=event.target.closest&&event.target.closest('a[href],[data-fd-open],[data-tool],[data-f]');
     if(!control||!reader.contains(control)||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;

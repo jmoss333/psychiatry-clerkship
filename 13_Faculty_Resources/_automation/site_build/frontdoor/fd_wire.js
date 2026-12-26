@@ -808,7 +808,8 @@ function fdDispatch(attrs, context, state){
     var libraryTask=a['data-fd-library-task'];
     if(s.screen!=='app'||s.tab!=='library'||s.openId||s.sheet||s.searchOpen||
        !fdValidLibraryTask(libraryTask)) return {patch:{},route:null,effect:null};
-    return {patch:{libraryTask:libraryTask},route:null,effect:null};
+    /* A pressed task chip releases on a second tap. The phone row has no separate "All" chip. */
+    return {patch:{libraryTask:libraryTask===s.libraryTask?'all':libraryTask},route:null,effect:null};
   }
   if(fdOwn(a,'data-fd-tool-pin')||fdOwn(a,'data-fd-tool-pins-clear')||
      fdOwn(a,'data-fd-reading-place-remove')||fdOwn(a,'data-fd-reading-places-clear')||fdOwn(a,'data-fd-continuity-show')){
@@ -2695,9 +2696,9 @@ function fdWire(root, initialState, opts){
   function focusHandler(event){
     if(destroyed||!startupCommitted||previewActive()) return;
     var target=event&&event.target;
-    var control=target&&target.closest?target.closest('.fd-kit__tool-tabs [data-fd-kit-tool],.fd-kit__index-track [data-fd-kit-section],.fd-quicktools--pills [data-fd-open]'):null;
+    var control=target&&target.closest?target.closest('.fd-kit__tool-tabs [data-fd-kit-tool],.fd-library__filters [data-fd-kit-section],.fd-library__filters [data-fd-library-task],.fd-quicktools--pills [data-fd-open]'):null;
     if(!control) return;
-    var strip=control.closest('.fd-kit__tool-tabs,.fd-kit__index-track,.fd-quicktools--pills');
+    var strip=control.closest('.fd-kit__tool-tabs,.fd-library__filters,.fd-quicktools--pills');
     if(!strip||!strip.getBoundingClientRect||!control.getBoundingClientRect) return;
     var frame=strip.getBoundingClientRect(), box=control.getBoundingClientRect();
     var style=win&&win.getComputedStyle?win.getComputedStyle(strip):null;
