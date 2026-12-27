@@ -18,9 +18,9 @@ const ICONS_JSON = path.join(SB, 'vendor/lucide-static-1.54.0.icons.json');
 const vendor = JSON.parse(readFileSync(ICONS_JSON, 'utf8'));
 
 // Re-pin only after re-running vendor/lucide_subset.py (docstring) and reviewing the JSON diff.
-const ICONS_JSON_SHA256 = '6243cc123b500c276e449462c92881ec796cc02bf9f8a893d230060db0d26967';
+const ICONS_JSON_SHA256 = '9e1e5be4aa7d789d4f2225033e0e94e6fa32ce5b5d752e72329afc648b80ea11';
 // Re-pin when the JSON or icon_sprite.py's markup changes: `python3 icon_sprite.py --sha256`.
-const SPRITE_SHA256 = 'df77230a0bd448bfece9a5834255300c9accdb735d533ad36beb0f55f13a8539';
+const SPRITE_SHA256 = 'd6a4dc4bb9b9f1bcf750ba591ea9a1c099c48cf6896c59260ce8ee915701788a';
 
 function render() {
   const r = spawnSync('python3', [SCRIPT], { encoding: 'utf8' });

@@ -453,10 +453,13 @@ function fdReaderMedia(media, ref, quiet){
    of this page in Dr. Moss's cloned voice, for trainees on the move. The entry exists only when
    the Clinical Review Queue approved the script and the page is still attested at the hash the
    script was written from, so this renderer has no review logic of its own: no entry, no player.
+   `edited` comes from the build too (narration_index.py edited_since): the page has changed since
+   it was signed, so its recording is the older of the two, and the box says so.
    The label says plainly that the voice is AI-generated (the recording also says so first), and
    that the written page is the reference -- the audio is a listen version, not a substitute.
    preload="none": nothing downloads until the learner presses play, so the reader costs a
-   phone on mobile data nothing. Nothing is stored or counted. */
+   phone on mobile data nothing. fd_player.js then swaps this plain player for a Play button that
+   drives the listening bar; where that cannot run, the plain player is what stays. */
 function fdReaderListen(narration, ref){
   var pages=narration&&narration.pages;
   var entry=pages&&Object.prototype.hasOwnProperty.call(pages, ref)?pages[ref]:null;
@@ -469,7 +472,9 @@ function fdReaderListen(narration, ref){
       '<span class="fd-listen__meta">'+fdEsc(meta)+'</span></p>'+
     '<audio class="fd-listen__audio" controls preload="none" src="'+fdEsc(entry.src)+'">'+
       '<a href="'+fdEsc(entry.src)+'">Download the narration</a></audio>'+
-    '<p class="fd-listen__note">A shorter listen version of this page. The written page is the reference.</p>'+
+    '<p class="fd-listen__note">A shorter listen version of this page. '+(entry.edited===true
+      ?'<strong>The page has been edited since this was recorded, so go by the page.</strong>'
+      :'The written page is the reference.')+'</p>'+
   '</section>';
 }
 function fdReaderIsSafetyPage(idx, ref){

@@ -1116,6 +1116,7 @@ SNIPPET_MARKERS = {
     "/*__FD_CARE_SEARCH__*/": "frontdoor/fd_care_search.js",
     "/*__FD_CARE__*/": "frontdoor/fd_care.js",
     "/*__FD_READER__*/": "frontdoor/fd_reader.js",
+    "/*__FD_PLAYER__*/": "frontdoor/fd_player.js",
     "/*__FD_OSCE_STATION__*/": "frontdoor/fd_osce_station.js",
     "/*__FD_MORGAN_EXPOSURE__*/": "frontdoor/fd_morgan_exposure.js",
     "/*__FD_FEVER_EXAMS__*/": "frontdoor/fd_fever_exams.js",

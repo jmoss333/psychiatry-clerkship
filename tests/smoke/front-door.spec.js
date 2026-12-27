@@ -2586,7 +2586,7 @@ const SAFETY_NEEDLE = [
   'var FD_CANONICAL_INDEX=fdBuildIndex(FD_CURRICULUM,FD_TOPIC_META,FD_TOOL_REGISTRY,FD_SITE_MANIFEST);',
   '  var FD_INDEX=FD_CANONICAL_INDEX;',
 ].join('\n');
-const SAFETY_MOUNTS = ['fdChromeMount', 'fdCaptureMount', 'fdDockMount', 'content', 'governanceMount'];
+const SAFETY_MOUNTS = ['fdChromeMount', 'fdCaptureMount', 'fdDockMount', 'content', 'governanceMount', 'fdPlayerMount'];
 const TREE_REFS = ['pg_suicide.md', 'agitation.md', 'delirium.md'];
 
 async function serveSafetyTrees(page, { attested = true, draft = false } = {}) {

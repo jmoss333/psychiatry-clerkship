@@ -854,7 +854,8 @@ _narration_needle="var FD_NARRATION=null;"
 if _spa_t.count(_narration_needle)!=1:
     print("BUILD ABORTED — FD_NARRATION needle missing or duplicated in spa_index.html")
     raise SystemExit(1)
-_spa_t=_spa_t.replace(_narration_needle,"var FD_NARRATION=%s;"%frontdoor_catalog._inline_json(_narration_index.inline(_narration)))
+_spa_t=_spa_t.replace(_narration_needle,"var FD_NARRATION=%s;"%frontdoor_catalog._inline_json(
+    _narration_index.inline(_narration,edited=_narration_index.edited_since(LIB))))
 # The newest Case of the Week for Today's "new this week" row (fd_today.js fdNewCase), from the
 # same archive data that renders the index (cotw_archive_block.newest). Inlined like FD_MEDIA so
 # the row exists at first render; the resident build swaps in its own edition by matching this
