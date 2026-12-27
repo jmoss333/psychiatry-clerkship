@@ -229,6 +229,16 @@ with open(os.path.join(OUT,"evidence_registry.json"),"w",encoding="utf-8") as _f
 # only -- never the library's claimText (see evidence_excerpts.py). The resident build copies it.
 import evidence_excerpts as _evidence_excerpts
 _evidence_excerpts.write(OUT, Path(LIB)/"evidence_annotations.json")
+
+# How We Know's figures are the ledger's, on every build (how_we_know_counts.py): faculty sign the
+# page's words, and its counts keep up without them.
+import how_we_know_counts as _hwk_counts
+_hwk=Path(OUT)/"tools"/"how-we-know.html"
+try:
+    _hwk.write_text(_hwk_counts.fill(_hwk.read_text(encoding="utf-8"),
+        json.loads((Path(LIB)/"evidence_annotations.json").read_text(encoding="utf-8"))),encoding="utf-8")
+except _hwk_counts.CountsError as error:
+    raise SystemExit("ERROR: %s"%error)
 for _jn, _fallback in [
     ("tool_registry.json", '{"tools":[]}'),
     ("communication_cases.json", '{"cases":[]}'),
