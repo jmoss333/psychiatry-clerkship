@@ -11,6 +11,8 @@
 #
 # Audio gets the same test but is never stripped: a page that plays a recording the site does not
 # have stops the build. Taking out only the player would leave its title with nothing to press.
+# The landmark reading is the one exception, for recordings held back on purpose: its entries name
+# their papers, so note_held_audio() puts a line of text where the player was.
 import json, os, re
 
 # Media referenced by a <video>/<source> src; poster/img are intentionally out of scope
@@ -22,6 +24,11 @@ _VIDEO = re.compile(r'<video\b[^>]*>.*?</video>', re.S | re.I)
 _VIDEO_SELFCLOSE = re.compile(r'<video\b[^>]*/>', re.I)
 _AUDIO_EXT = re.compile(r'\.(m4a|mp3|wav)$', re.I)
 _AUDIO = re.compile(r'<audio\b[^>]*>.*?</audio>', re.S | re.I)
+
+# Where a built site keeps its paper recordings: the quiz and weekly-page set, then the landmark set.
+_OE_AUDIO = 'audio_oe/'
+_LANDMARK_AUDIO = 'audio/'
+HELD_NOTE = '<br>_This recording is off while it is corrected._<br>'
 
 
 def _resolve(out_dir, built_file, src):
@@ -104,11 +111,13 @@ def strip_held_audio(out_dir, media_manifest_path, verbose=True):
     setting the flag back to true puts the recording back on the next build.
 
     Stops the build when a hold could not take effect: a flag that is not true or false, or a
-    held file the build does not contain (it was probably renamed). strip_missing_media() stops it
-    later if a page still plays a held recording. Returns the held file names.
+    held file the build does not contain (it was probably renamed). Pages are copied later:
+    note_held_audio() covers the landmark reading, and strip_missing_media() stops the build if
+    any other page still plays a held recording. Returns the held file names.
     """
     with open(media_manifest_path, encoding='utf-8') as fh:
-        records = [r for r in json.load(fh)['audio'] if r['file'].startswith('audio_oe/')]
+        records = [r for r in json.load(fh)['audio']
+                   if r['file'].startswith((_OE_AUDIO, _LANDMARK_AUDIO))]
 
     held = []
     for record in records:
@@ -136,6 +145,42 @@ def strip_held_audio(out_dir, media_manifest_path, verbose=True):
             json.dump(quizzes, fh)
 
     if verbose:
-        print('OE audio: held back %d recording(s)%s'
+        print('paper recordings: held back %d%s'
               % (len(held), ': ' + ', '.join(held) if held else ''))
     return held
+
+
+def note_held_audio(out_dir, held, verbose=True):
+    """Put a line of text where the built landmark reading would play a held-back recording.
+
+    `held` is what strip_held_audio() returned. Only landmark players become text, because each
+    entry still has its title and paper to read. A weekly page's Listen line has nothing else in it,
+    so a held recording there still stops the build in strip_missing_media(). Returns how many
+    players were replaced.
+    """
+    noted = 0
+
+    def _note(match):
+        nonlocal noted
+        srcs = _SRC.findall(match.group(0))
+        if not srcs or not all(s.startswith(_LANDMARK_AUDIO) and os.path.basename(s) in held
+                               for s in srcs):
+            return match.group(0)
+        noted += 1
+        return HELD_NOTE
+
+    content = os.path.join(out_dir, 'content')
+    for name in sorted(os.listdir(content)):
+        if not name.endswith('.md'):
+            continue
+        path = os.path.join(content, name)
+        with open(path, encoding='utf-8') as fh:
+            before = fh.read()
+        after = _AUDIO.sub(_note, before)
+        if after != before:
+            with open(path, 'w', encoding='utf-8') as fh:
+                fh.write(after)
+
+    if verbose:
+        print('paper recordings: %d player(s) on the landmark reading replaced by a note' % noted)
+    return noted

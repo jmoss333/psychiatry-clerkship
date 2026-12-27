@@ -465,152 +465,6 @@
       ]
     },
     {
-      "drug": "olanzapine",
-      "generic": "olanzapine",
-      "group": "antipsychotic",
-      "id": "RX#olanzapine#boxed",
-      "kind": "default",
-      "prompt": "What does the boxed warning cover?",
-      "reveal": [
-        {
-          "label": "Boxed warning",
-          "from": "boxedWarning.summary",
-          "lines": [
-            "Increased mortality in elderly patients with dementia-related psychosis; olanzapine is not approved for that use. The long-acting injection (Zyprexa Relprevv) also carries a boxed warning for post-injection delirium/sedation syndrome: every injection requires observation by a healthcare professional for at least 3 hours in a certified healthcare setting, and the product is available only through a REMS program. When combined with fluoxetine, the Symbyax boxed warning also applies, including suicidal thoughts and behaviors."
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "olanzapine",
-      "generic": "olanzapine",
-      "group": "antipsychotic",
-      "id": "RX#olanzapine#baseline",
-      "kind": "default",
-      "prompt": "Name the baseline workup before the first dose.",
-      "reveal": [
-        {
-          "label": "Baseline",
-          "from": "monitoring.baseline",
-          "lines": [
-            "Weight/BMI and waist",
-            "Fasting glucose or A1c",
-            "Lipids",
-            "Blood pressure"
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "olanzapine",
-      "generic": "olanzapine",
-      "group": "antipsychotic",
-      "id": "RX#olanzapine#ongoing",
-      "kind": "default",
-      "prompt": "What gets monitored once it is running?",
-      "reveal": [
-        {
-          "label": "Ongoing monitoring",
-          "from": "monitoring.ongoing",
-          "lines": [
-            "Glucose/lipids at ~12 weeks then annually",
-            "Weight each visit",
-            "AIMS for tardive dyskinesia"
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "olanzapine",
-      "generic": "olanzapine",
-      "group": "antipsychotic",
-      "id": "RX#olanzapine#danger",
-      "kind": "default",
-      "prompt": "Name the dangerous adverse effects, and how you would recognize each.",
-      "reveal": [
-        {
-          "label": "Dangerous adverse effects",
-          "from": "adverseEffects.dangerous",
-          "lines": [
-            "Metabolic syndrome / new diabetes — Weight gain, rising glucose and lipids on the monitoring schedule. — Treat monitoring as part of the prescription; flag abnormal results on rounds.",
-            "Neuroleptic malignant syndrome — Lead-pipe rigidity, hyperthermia, and elevated CK in someone on a dopamine blocker. — Tell the senior now.",
-            "Excess sedation with parenteral benzodiazepines — Oversedation or cardiorespiratory depression when IM olanzapine is combined with a parenteral benzodiazepine. — Check the MAR for recent benzodiazepines before an IM dose."
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "olanzapine",
-      "generic": "olanzapine",
-      "group": "antipsychotic",
-      "id": "RX#olanzapine#traps",
-      "kind": "default",
-      "prompt": "Name the interaction traps.",
-      "reveal": [
-        {
-          "label": "Interaction traps",
-          "from": "interactions.keyTraps",
-          "lines": [
-            "Smoking status changes levels (CYP1A2)",
-            "Parenteral benzodiazepines with IM olanzapine"
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "olanzapine",
-      "generic": "olanzapine",
-      "group": "antipsychotic",
-      "id": "RX#olanzapine#ask0",
-      "kind": "ask",
-      "prompt": "What metabolic labs are due, and when?",
-      "reveal": [
-        {
-          "label": "Ongoing monitoring",
-          "from": "monitoring.ongoing",
-          "lines": [
-            "Glucose/lipids at ~12 weeks then annually",
-            "Weight each visit",
-            "AIMS for tardive dyskinesia"
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "olanzapine",
-      "generic": "olanzapine",
-      "group": "antipsychotic",
-      "id": "RX#olanzapine#ask1",
-      "kind": "ask",
-      "prompt": "Why olanzapine rather than a weight-neutral agent for this patient?",
-      "reveal": [
-        {
-          "label": "Pearl",
-          "from": "pearls.t1[0]",
-          "lines": [
-            "Choose antipsychotics by side-effect profile, not recency — olanzapine sits at the heavy end for weight and glucose."
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "olanzapine",
-      "generic": "olanzapine",
-      "group": "antipsychotic",
-      "id": "RX#olanzapine#ask2",
-      "kind": "ask",
-      "prompt": "Has this patient had a benzodiazepine in the last hour?",
-      "reveal": [
-        {
-          "label": "Dangerous adverse effects",
-          "from": "adverseEffects.dangerous[2]",
-          "lines": [
-            "Excess sedation with parenteral benzodiazepines — Oversedation or cardiorespiratory depression when IM olanzapine is combined with a parenteral benzodiazepine. — Check the MAR for recent benzodiazepines before an IM dose."
-          ]
-        }
-      ]
-    },
-    {
       "drug": "sertraline",
       "generic": "sertraline",
       "group": "antidepressant",
@@ -900,6 +754,10 @@
     },
     {
       "drug": "nortriptyline",
+      "reason": "J fields not reviewed (or changed since)"
+    },
+    {
+      "drug": "olanzapine",
       "reason": "J fields not reviewed (or changed since)"
     },
     {
