@@ -3360,7 +3360,8 @@
           "usedBy": [
             "CONCEPT#t_psychosis-pearl3:1@2",
             "AR-24#5",
-            "psychopharm_primer.md"
+            "psychopharm_primer.md",
+            "t_psychosis.md"
           ]
         },
         {
@@ -3385,7 +3386,8 @@
           ],
           "direction": "descriptive",
           "usedBy": [
-            "AR-24"
+            "AR-24",
+            "t_psychosis.md"
           ]
         }
       ]
