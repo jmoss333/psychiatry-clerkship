@@ -11,7 +11,7 @@
 
 ## Spoken script
 
-This is an AI narration in Dr. Moss's voice, from words he approved on [date].
+This is an AI narration in Dr. Moss's voice, from words he approved on December twenty-seventh, twenty twenty-six.
 
 The paper is Recovery as a Journey of the Heart, from nineteen ninety-six. It has no data in it. It's a talk by Patricia Deegan, a psychologist who was diagnosed with schizophrenia as a teenager.
 

@@ -11,7 +11,7 @@
 
 ## Spoken script
 
-This is an AI narration in Dr. Moss's voice, from words he approved on [date].
+This is an AI narration in Dr. Moss's voice, from words he approved on December twenty-seventh, twenty twenty-six.
 
 A note before we start. This paper is about childhood abuse, and it mentions suicide attempts. Skip it if today isn't the day.
 

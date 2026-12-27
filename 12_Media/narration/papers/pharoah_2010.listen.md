@@ -11,7 +11,7 @@
 
 ## Spoken script
 
-This is an AI narration in Dr. Moss's voice, from words he approved on [date].
+This is an AI narration in Dr. Moss's voice, from words he approved on December twenty-seventh, twenty twenty-six.
 
 The paper is Pharoah and colleagues on family programs, a Cochrane review from twenty ten. It pulled together fifty-three randomized trials in schizophrenia. Each program ran more than five sessions, and the comparison was standard care.
 

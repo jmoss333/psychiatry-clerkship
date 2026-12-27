@@ -11,7 +11,7 @@
 
 ## Spoken script
 
-This is an AI narration in Dr. Moss's voice, from words he approved on [date].
+This is an AI narration in Dr. Moss's voice, from words he approved on December twenty-seventh, twenty twenty-six.
 
 The paper is Appelbaum and Grisso on capacity, from the New England Journal of Medicine in nineteen eighty-eight. It's four pages long, and we still use its framework.
 

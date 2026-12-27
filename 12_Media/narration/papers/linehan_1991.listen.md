@@ -11,7 +11,7 @@
 
 ## Spoken script
 
-This is an AI narration in Dr. Moss's voice, from words he approved on [date].
+This is an AI narration in Dr. Moss's voice, from words he approved on December twenty-seventh, twenty twenty-six.
 
 The paper is Linehan and colleagues on D B T, from nineteen ninety-one. It was a randomized trial in women with borderline personality disorder and repeated parasuicide. That's the paper's word for suicide attempts and other deliberate self-harm.
 

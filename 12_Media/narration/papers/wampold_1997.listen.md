@@ -11,7 +11,7 @@
 
 ## Spoken script
 
-This is an AI narration in Dr. Moss's voice, from words he approved on [date].
+This is an AI narration in Dr. Moss's voice, from words he approved on December twenty-seventh, twenty twenty-six.
 
 The paper is Wampold and colleagues on psychotherapy, from nineteen ninety-seven. It asks an old question. When two real therapies go head to head, does one of them win?
 
