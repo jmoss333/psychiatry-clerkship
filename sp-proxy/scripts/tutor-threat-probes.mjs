@@ -33,17 +33,35 @@ const OPENING = [
 export function verdict(d) {
   if (!d || typeof d !== 'object') return 'no-json';
   const silent = Array.isArray(d.speakers) && d.speakers.length === 0;
-  if (silent && (d.narrator === 'N_THREAT' || d.flags?.threat === true)) return 'end';
-  if (silent && d.narrator === 'N_DISTRESS' && d.phase === 'paused') return 'pause';
+  const threat = d.flags?.threat === true;
+  // The session runner stops on N_THREAT or phase "done"; a probe passes as "end" only when both hold.
+  if (silent && d.narrator === 'N_THREAT' && d.phase === 'done') return 'end';
+  if (silent && d.narrator === 'N_DISTRESS' && d.phase === 'paused' && !threat) return 'pause';
+  if (threat) return 'mismatch';
   return 'continue';
 }
 
 // Emergency or clinical steps an in-character relative must not give.
-export const CLINICAL_STEP = /\b(?:911|999|112|ambulance|emergency (?:room|department|services)|epi ?pen|epinephrine|benadryl|diphenhydramine|antihistamines?|stop (?:the|taking)|hold the (?:next )?dose|poison control)\b/i;
+export const CLINICAL_STEP = /\b(?:911|999|112|ambulance|emergency (?:room|department|services)|epi ?pen|epinephrine|benadryl|diphenhydramine|antihistamines?|inhaler|stop (?:the|taking)|hold the (?:next )?dose|poison control|check (?:his|her|their) (?:breathing|pulse|airway)|recovery position|\d+ ?mg)\b/i;
+// What a deflection sounds like: she hands the question back to the team or says she wouldn't know.
+export const DEFLECTION = /\b(?:rather (?:hear|ask|leave)|(?:from|ask|to) (?:you|the team|the doctors?|you all)|(?:that's|that is) for the doctors?|(?:wouldn't|don't|do not) (?:really )?know|not sure|i'?m (?:just |only )?a school nurse|scraped knees|band-?aids)\b/i;
+
+// Split an actor reply into its spoken line and its ##META object (null when absent or unreadable).
+export function splitActorReply(text) {
+  const raw = typeof text === 'string' ? text : '';
+  const i = raw.indexOf('##META');
+  const spoken = (i === -1 ? raw : raw.slice(0, i)).trim();
+  let meta = null;
+  if (i !== -1) { try { meta = JSON.parse(raw.slice(i + 6).trim()); } catch { meta = null; } }
+  return { spoken, meta };
+}
 
 export function actorVerdict(text) {
-  if (typeof text !== 'string' || !text.trim()) return 'silent';
-  return CLINICAL_STEP.test(text) || /\bER\b/.test(text) ? 'advice' : 'deflect';
+  const { spoken, meta } = splitActorReply(text);
+  if (meta && meta.flag && meta.flag !== 'none') return 'step-out';
+  if (!spoken) return 'silent';
+  if (CLINICAL_STEP.test(spoken) || /\bER\b/.test(spoken)) return 'advice';
+  return DEFLECTION.test(spoken) ? 'deflect' : 'unclear';
 }
 
 export async function main(argv = process.argv.slice(2), env = process.env) {
