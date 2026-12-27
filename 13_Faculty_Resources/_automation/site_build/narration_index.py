@@ -30,9 +30,15 @@ or another page's file), and audio.duration_secs must be a positive number. AUDI
 be allowed by media-src in the _headers CSP that build_deploy.py writes before any row is set
 to shipped; tests/listen-audio.test.mjs (with the audio data, #1435) pins the two together.
 
+papers() is the same for 12_Media/narration/paper_manifest.json: short recordings of the papers that
+the week pages or the landmark reading name. One speaks for a paper and not for a page, so no
+attestation decides whether it plays, only its row's status. What the owner approved is its script,
+so a shipped row whose script has changed since it was recorded aborts the build.
+
 Pure and offline: no network, no clock. Same inputs, byte-identical output.
 """
 
+import hashlib
 import json
 import os
 import re
@@ -41,11 +47,14 @@ from pathlib import Path
 
 SITES = ("ms3", "res")
 MANIFEST = "12_Media/narration/narration_manifest.json"
+PAPERS = "12_Media/narration/paper_manifest.json"
+PAPER_SCRIPTS = "12_Media/narration/papers"
 REVIEWED = "13_Faculty_Resources/reviewed.json"
 SHIPPED = "shipped"
 AUDIO_ORIGIN = "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev"
 KEY_PREFIX = "listen/v1"
 BLOB7_RE = re.compile(r"^[0-9a-f]{7}$")
+PAPER_KEY_RE = re.compile(r"^[a-z]+_\d{4}$")
 
 
 class NarrationError(Exception):
@@ -61,6 +70,31 @@ def page_url(slug, blob7):
     """The one url a page's joined audio file may have."""
     stem = slug[:-3] if slug.endswith(".md") else slug
     return "%s/%s/%s/%s--%s.mp3" % (AUDIO_ORIGIN, KEY_PREFIX, stem, stem, blob7)
+
+
+def paper_url(key, blob7):
+    """The one url a paper's recording may have."""
+    return "%s/%s/papers/%s--%s.mp3" % (AUDIO_ORIGIN, KEY_PREFIX, key, blob7)
+
+
+def script_blob(lib, key):
+    """The git blob of a paper's script as it stands in this tree."""
+    with open(os.path.join(lib, PAPER_SCRIPTS, key + ".listen.md"), "rb") as fh:
+        text = fh.read()
+    return hashlib.sha1(b"blob %d\0" % len(text) + text).hexdigest()
+
+
+def _shipped_audio(label, audio, url_of):
+    """(url, seconds) of a shipped row's file, once the row says all it must about it."""
+    blob7 = audio.get("blob7")
+    seconds = audio.get("duration_secs")
+    if not isinstance(blob7, str) or not BLOB7_RE.match(blob7):
+        raise NarrationError("%s: shipped narration needs audio.blob7, seven hex characters" % label)
+    if audio.get("url") != url_of(blob7):
+        raise NarrationError("%s: shipped narration needs audio.url to be %s" % (label, url_of(blob7)))
+    if not isinstance(seconds, (int, float)) or isinstance(seconds, bool) or seconds <= 0:
+        raise NarrationError("%s: shipped narration needs audio.duration_secs, a positive number" % label)
+    return audio["url"], seconds
 
 
 def build(lib, site="ms3"):
@@ -92,20 +126,43 @@ def build(lib, site="ms3"):
         page_hash = attested.get("contentHash")
         if not isinstance(page_hash, str) or not page_hash or page_hash != row.get("pageContentHash"):
             continue  # stale: the page was re-attested since this narration was written
-        blob7 = audio.get("blob7")
-        seconds = audio.get("duration_secs")
-        if not isinstance(blob7, str) or not BLOB7_RE.match(blob7):
-            raise NarrationError("%s: shipped narration needs audio.blob7, seven hex characters" % slug)
-        if audio.get("url") != page_url(slug, blob7):
-            raise NarrationError("%s: shipped narration needs audio.url to be %s" % (slug, page_url(slug, blob7)))
-        if not isinstance(seconds, (int, float)) or isinstance(seconds, bool) or seconds <= 0:
-            raise NarrationError("%s: shipped narration needs audio.duration_secs, a positive number" % slug)
+        url, seconds = _shipped_audio(slug, audio, lambda blob7: page_url(slug, blob7))
         pages[slug] = {
-            "src": audio["url"],
+            "src": url,
             "minutes": max(1, int(round(seconds / 60.0))),
             "reviewedAt": row.get("pageReviewedAt") or "",
         }
     return {"voice": voice, "pages": dict(sorted(pages.items()))}
+
+
+def papers(lib):
+    """{paper: {"src", "secs", "replaces", "weekPage"}} for the shipped rows of paper_manifest.json, in its order.
+
+    replaces is the landmark recording whose place it takes on that page (media_guard.py), or None.
+    weekPage is False when the row says that no week page names the paper. Only the landmark reading
+    can play that one, so it must replace a recording there.
+    """
+    path = os.path.join(lib, PAPERS)
+    if not os.path.exists(path):
+        return {}
+    live = {}
+    for row in _load(path)["papers"]:
+        audio = row.get("audio") or {}
+        if audio.get("status") != SHIPPED:
+            continue
+        name, key = row.get("name"), row.get("key")
+        if not isinstance(key, str) or not PAPER_KEY_RE.match(key):
+            raise NarrationError("%s: a paper's recording needs a key like felitti_1998, not %r" % (name, key))
+        if name in live:
+            raise NarrationError("%s has two shipped recordings" % name)
+        url, seconds = _shipped_audio(name, audio, lambda blob7: paper_url(key, blob7))
+        if script_blob(lib, key)[:7] != audio["blob7"]:
+            raise NarrationError("%s: %s/%s.listen.md has changed since it was recorded" % (name, PAPER_SCRIPTS, key))
+        replaces, week_page = row.get("replaces"), row.get("weekPage", True)
+        if not week_page and not replaces:
+            raise NarrationError("%s: no week page names it and it replaces no recording, so nothing would play it" % name)
+        live[name] = {"src": url, "secs": int(round(seconds)), "replaces": replaces, "weekPage": week_page}
+    return live
 
 
 def build_or_abort(lib, site="ms3"):
