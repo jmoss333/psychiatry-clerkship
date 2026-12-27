@@ -66,7 +66,7 @@ test('the page ranks no group, and promises only what the ledger holds', () => {
   assert.doesNotMatch(page, /each clinical claim|every clinical claim/i);
 });
 
-test('the page learners get marks its figures, so the build keeps them current, and repeats neither', () => {
+test('the page learners get marks its figures for the build, and repeats neither false sentence', () => {
   const [shown] = filled([readFileSync(join(ROOT, '07_Evidence_and_Reading/How_We_Know/how-we-know.html'), 'utf8')]);
   assert.match(shown, new RegExp(`data-ledger="claims">${claims.length}<`));
   assert.doesNotMatch(shown, /largest group|how small the|each clinical claim|every clinical claim/i);
