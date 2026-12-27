@@ -16,7 +16,8 @@ const ledger = JSON.parse(readFileSync(LEDGER, 'utf8'));
 const claims = ledger.annotations.flatMap((source) => source.claims ?? []);
 const directions = ['mixed', 'positive', 'descriptive', 'negative'];
 const of = (direction) => claims.filter((claim) => claim.direction === direction).length;
-const text = (html) => html.replace(/<(style|script)[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+/* What a reader sees on the page: the words between the tags of <main>. */
+const text = (html) => [...html.slice(html.lastIndexOf('<main'), html.lastIndexOf('</main>')).matchAll(/>([^<]+)/g)].map((match) => match[1]).join('').replace(/\s+/g, ' ');
 
 /* The learner edition, as the generator writes it from today's ledger. */
 const page = (() => {
