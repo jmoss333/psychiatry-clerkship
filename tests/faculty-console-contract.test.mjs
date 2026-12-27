@@ -1561,6 +1561,44 @@ test('preview Ready preserves its browsing context and later status or navigatio
   assert.equal(document.getElementById('attest-current-item').disabled, true);
 });
 
+// The learner page reports a failed fetch as soon as it happens, which can be before the frame's
+// own load event (the last stylesheet or font). That first load used to be read as a reload: Error
+// became "Network or embedded-preview failure" and whatever the reviewer had ticked was cleared.
+test('an Error or Not found reported before the first load stands, and a later load still revokes', async () => {
+  const { controller, document, window } = await startHarness({
+    tokenFactory: () => 'c'.repeat(32),
+    fetchImpl: async () => jsonResponse(serverState({
+      items: [
+        { slug: 't_mood.md', title: 'Mood disorders', kind: 'page', status: 'unreviewed' },
+        { slug: 'mse.html', title: 'Mental Status Exam', kind: 'tool', status: 'unreviewed' },
+      ],
+      questions: [],
+    })),
+  });
+
+  for (const [key, status, label] of [
+    ['page:t_mood.md', 'error', /Error/],
+    ['tool:mse.html', 'not_found', /Not found/],
+  ]) {
+    await setValue(document, 'review-item-selector', key, 'change');
+    const preview = controller.state.preview;
+    const frame = document.getElementById('learner-preview-frame');
+    await reportPreviewStatus(window, controller, status);
+    assert.equal(preview.loadCount, 0);
+    await document.getElementById('open-full-page').dispatch('click');
+    await setChecked(document, 'review-separate-tab');
+
+    await frame.dispatch('load');
+    assert.equal(preview.status, status, `The page's own first load must not replace ${status}.`);
+    assert.match(document.getElementById('preview-status').textContent, label);
+    assert.equal(controller.state.reviewChecks.separateTabReviewed, true);
+
+    await frame.dispatch('load');
+    assert.equal(preview.status, 'frame_failure', 'A second load is a change, whatever was reported.');
+    assert.equal(controller.state.reviewChecks.separateTabReviewed, false);
+  }
+});
+
 // Final-review fix wave (2026-08-12), Fix 2 (the ledgered OPEN QUESTION, ruled
 // fix-in-PR): a reviewer who receipts a draft, auto-advances, then navigates BACK to
 // the receipted item must not lose that receipt (and thereby its batch enrollment)

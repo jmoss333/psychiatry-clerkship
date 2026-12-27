@@ -1982,7 +1982,12 @@ export function startFacultyConsole({
     const active = ['loading', 'ready'].includes(preview.status);
     if (!active && !PREVIEW_FAILURES.has(preview.status)) return;
     preview.loadCount += 1;
-    if (active && preview.loadCount === 1) {
+    /* The learner page can report Error or Not found before its own first load event: the report
+       follows a failed fetch, the event waits for the last file on the page. That load belongs to
+       the page that reported, so the report stands. After a timeout nothing was reported, and a
+       late first load still revokes whatever was checked. */
+    const reported = preview.status === 'error' || preview.status === 'not_found';
+    if ((active || reported) && preview.loadCount === 1) {
       preview.frameLoaded = true;
       return;
     }
