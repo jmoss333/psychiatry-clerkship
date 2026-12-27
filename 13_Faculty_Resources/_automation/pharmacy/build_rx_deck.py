@@ -20,7 +20,8 @@ Asks with no mapping are listed in `unmapped` — content gaps for faculty, not 
 Card ids are RX#<drug>#<prompt>; the prompt id is stable forever once shipped, because a
 learner's schedule is keyed on it (see site_build/srs_store.js).
 
-Exit (--check): 0 committed deck is current, 1 stale, 2 could not check.
+Exit (--check): 0 committed deck is current, or lacks only the cards of drugs signed since it
+was written; 1 stale; 2 could not check.
 """
 
 import argparse
@@ -136,6 +137,21 @@ def build(pharmacy):
     }
 
 
+def signed_since(committed, built):
+    """The drugs signed after `committed` was written, or [] if anything else differs too.
+
+    The faculty console signs a card by writing pharmacy.json alone, so a signature must not
+    turn the sign-off PR red. Learners do not wait for the file either: build_pharmacy_public.py
+    builds its own deck from the registry at deploy time.
+    """
+    signed = [row for row in committed.get("withheld", []) if row not in built["withheld"]]
+    drugs = {row["drug"] for row in signed}
+    unsigned_again = dict(
+        built, cards=[card for card in built["cards"] if card["drug"] not in drugs],
+        withheld=sorted(built["withheld"] + signed, key=lambda row: row["drug"]))
+    return sorted(drugs) if unsigned_again == committed else []
+
+
 def render(deck):
     return json.dumps(deck, indent=2, ensure_ascii=False) + "\n"
 
@@ -156,12 +172,17 @@ def main(argv=None):
         len(deck["cards"]), sum(c["kind"] == "default" for c in deck["cards"]),
         sum(c["kind"] == "ask" for c in deck["cards"]), len(deck["withheld"]), len(deck["unmapped"]))
     if args.check:
-        current = args.deck.read_text(encoding="utf-8") if args.deck.exists() else None
-        if current != text:
-            print("rx deck STALE — run build_rx_deck.py (%s)" % summary)
-            return 1
-        print("rx deck current — %s" % summary)
-        return 0
+        current = args.deck.read_text(encoding="utf-8") if args.deck.exists() else "{}"
+        if current == text:
+            print("rx deck current — %s" % summary)
+            return 0
+        signed = signed_since(json.loads(current), deck)
+        if signed:
+            print("rx deck current, but for cards signed since it was written: %s — rebuild it "
+                  "with the next pharmacy change (%s)" % (", ".join(signed), summary))
+            return 0
+        print("rx deck STALE — run build_rx_deck.py (%s)" % summary)
+        return 1
     args.deck.write_text(text, encoding="utf-8")
     print("wrote %s — %s" % (args.deck.name, summary))
     return 0
