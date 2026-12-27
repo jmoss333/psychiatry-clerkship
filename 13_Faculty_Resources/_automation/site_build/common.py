@@ -844,14 +844,72 @@ HUB_LINK = (
 )
 
 
+# What a page says about its own review never ships. The site's notice above every page and tool
+# gives the live answer, read from the sign-off ledger on each build. Words in the page are fixed, so
+# they go wrong the day it is signed or changed: on 2026-12-27 six signed pages still called
+# themselves pending. Only the built copy changes, so no signature on a source is touched.
+_REVIEW_STAMP = r"eviewed and attested by [^()\n]{3,60}?(?: \(\d{4}-\d\d-\d\d\)| — \d{4}-\d\d-\d\d)"
+_PAGE_REVIEW_WORDS = re.compile(
+    r"^> \*\*Review status:\*\*.*\n?"
+    r"|^> \*\*R" + _REVIEW_STAMP + r"\.\*\*[ \t]*\n?"
+    r"|(?:^| · )\*\*Pending re-attestation:\*\*.*"
+    r"|(?: —|;| and) r" + _REVIEW_STAMP +
+    r"| R" + _REVIEW_STAMP + r"\."
+    r"| and carry faculty signature as of \d{4}-\d\d-\d\d"
+    r"| Pending faculty attestation\.",
+    re.MULTILINE,
+)
+# A tool's label sits inside its code, so it is matched word for word. When one of these tools is next
+# edited for another reason, take the label out of its source and delete its row here.
+_TOOL_REVIEW_WORDS = {
+    "family-meeting-sim.html": (
+        ('<span class="pill draft">Draft · faculty review pending</span>', ""),
+        ('<span class="pill draft">Draft</span>', ""),
+    ),
+    "interaction-cards.html": ((", faculty-attested 2026-08-23.", "."),),
+    "rp-post-event-huddle.html": (
+        (" Event 1 attested 2026-09-04; Event 2 pending faculty attestation.", ""),
+    ),
+}
+
+
 def strip_review_banners(out_dir):
-    """Remove learner-facing '> **Review status:**' blockquotes from built markdown."""
+    """Take what each built page and tool says about its own review out of it."""
+    n = 0
+    tools = [os.path.join(out_dir, "tools", name) for name in sorted(_TOOL_REVIEW_WORDS)]
+    for f in glob.glob(os.path.join(out_dir, "content", "*.md")) + [f for f in tools if os.path.exists(f)]:
+        with open(f, encoding="utf-8") as fh:
+            t = fh.read()
+        t2 = _PAGE_REVIEW_WORDS.sub("", t) if f.endswith(".md") else t
+        for words, instead in _TOOL_REVIEW_WORDS.get(os.path.basename(f), ()):
+            t2 = t2.replace(words, instead)
+        if t2 != t:
+            with open(f, "w", encoding="utf-8") as fh:
+                fh.write(t2)
+            n += 1
+    return n
+
+
+# DECISION: facilitator-material-relabel-only (decisions.json, 2026-09-24). The notes for whoever
+# leads a Case of the Week stay on the learner page, but their headings said "not for learner
+# distribution" to the learner reading them. The built page gets one label that is true there.
+_FACILITATOR_HEADING = re.compile(
+    r"^(#{1,6} (?:Part 2 — )?Facilitator (?:notes|guide)).*"
+    r"(?:\n+\*\(Keep separate from the learner handout\.\)\*)?",
+    re.IGNORECASE | re.MULTILINE,
+)
+
+
+def label_facilitator_notes(out_dir):
+    """Head the notes for whoever leads a case with words that are true on a learner page."""
     n = 0
     for f in glob.glob(os.path.join(out_dir, "content", "*.md")):
-        t = open(f, encoding="utf-8").read()
-        t2 = re.sub(r"(?m)^> \*\*Review status:\*\*.*\n?", "", t)
+        with open(f, encoding="utf-8") as fh:
+            t = fh.read()
+        t2 = _FACILITATOR_HEADING.sub(r"\1 (try the questions first)", t, count=1)
         if t2 != t:
-            open(f, "w", encoding="utf-8").write(t2)
+            with open(f, "w", encoding="utf-8") as fh:
+                fh.write(t2)
             n += 1
     return n
 

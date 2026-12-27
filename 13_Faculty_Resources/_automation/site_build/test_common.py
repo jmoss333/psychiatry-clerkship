@@ -458,11 +458,178 @@ class TestContentPasses(_SiteFixture):
         self.assertNotIn("Review status", t)
         self.assertIn("Body text", t)
 
+    def test_a_page_never_ships_a_sentence_about_its_own_review(self):
+        """The site's notice above a page says whether it is reviewed. The page must not say it too."""
+        cases = [
+            # Whole lines go.
+            ("> **Reviewed and attested by Ann Faculty, MD (2026-07-09).**", ""),
+            ("**Pending re-attestation:** relapse figures changed 2026-11-22 (Rodolico 2022)", ""),
+            # Inside a line, only the words about the review go.
+            ('*Use them to explain the "why."* · **Pending re-attestation:** figures changed 2026-11-22',
+             '*Use them to explain the "why."*'),
+            ("*A summary. Reviewed and attested by Ann Faculty, MD (2026-07-09). Ann Faculty, MD | Psychiatrist*",
+             "*A summary. Ann Faculty, MD | Psychiatrist*"),
+            ("*Educational; no PHI. Reviewed and attested by Ann Faculty, MD — 2026-07-01.*",
+             "*Educational; no PHI.*"),
+            ("*Audio overviews; reviewed and attested by Ann Faculty, MD (2026-07-09); no PHI.*",
+             "*Audio overviews; no PHI.*"),
+            ("*Numbers are evidence-anchored and reviewed and attested by Ann Faculty, MD (2026-07-09); use them.*",
+             "*Numbers are evidence-anchored; use them.*"),
+            ("*Added 2026-07-04 — reviewed and attested by Ann Faculty, MD (2026-07-09). Scored out of 10.",
+             "*Added 2026-07-04. Scored out of 10."),
+            ("*Drafted from abstracts with AI assistance and carry faculty signature as of 2026-08-23.*",
+             "*Drafted from abstracts with AI assistance.*"),
+            ("*Fictional composite; no protected health information. Pending faculty attestation.*",
+             "*Fictional composite; no protected health information.*"),
+            # Teaching text that only sounds like it stays.
+            ("Pending endorsement, a person may be held for 24 hours.",
+             "Pending endorsement, a person may be held for 24 hours."),
+            ("The note was reviewed and attested by the attending the same day.",
+             "The note was reviewed and attested by the attending the same day."),
+            ("Construct orientation. Full text pending faculty review.",
+             "Construct orientation. Full text pending faculty review."),
+        ]
+        p = os.path.join(self.dir, "content", "a.md")
+        for line, kept in cases:
+            with self.subTest(line=line):
+                open(p, "w", encoding="utf-8").write("# Title\n\nBefore.\n\n%s\n\nAfter.\n" % line)
+                common.strip_review_banners(self.dir)
+                paragraphs = [x for x in open(p, encoding="utf-8").read().split("\n") if x]
+                self.assertEqual(paragraphs, [x for x in ("# Title", "Before.", kept, "After.") if x])
+
+    def test_a_tool_never_ships_a_label_about_its_own_review(self):
+        tool = os.path.join(self.dir, "tools", "family-meeting-sim.html")
+        os.makedirs(os.path.dirname(tool), exist_ok=True)
+        open(tool, "w", encoding="utf-8").write(
+            "'<strong>' + title + '</strong><span class=\"pill draft\">Draft</span><span>' + setting +"
+            "'<span class=\"pill draft\">Draft · faculty review pending</span>' + rest"
+        )
+        common.strip_review_banners(self.dir)
+        self.assertEqual(open(tool, encoding="utf-8").read(),
+                         "'<strong>' + title + '</strong><span>' + setting +'' + rest")
+
+    def test_facilitator_notes_carry_a_label_that_is_true_on_a_learner_page(self):
+        """Faculty decision facilitator-material-relabel-only: the notes stay, the label is revised."""
+        cases = [
+            ("## Facilitator Notes (Not for Learner Distribution)",
+             "## Facilitator Notes (try the questions first)"),
+            ("### Facilitator Notes *(not for distribution to learners before the session)*",
+             "### Facilitator Notes (try the questions first)"),
+            ("## Facilitator notes — keep separate; not for learner distribution",
+             "## Facilitator notes (try the questions first)"),
+            ("## Facilitator notes", "## Facilitator notes (try the questions first)"),
+            ("## PART 2 — FACILITATOR GUIDE\n*(Keep separate from the learner handout.)*",
+             "## PART 2 — FACILITATOR GUIDE (try the questions first)"),
+            # Only the first such heading opens the notes; the ones inside them stay.
+            ("# PART 2 — FACILITATOR GUIDE (not for learner distribution)\n## Facilitator Notes",
+             "# PART 2 — FACILITATOR GUIDE (try the questions first)\n## Facilitator Notes"),
+            # A sentence that mentions the notes is not their heading.
+            ("Teaching points are in the Facilitator Guide (Part 2).",
+             "Teaching points are in the Facilitator Guide (Part 2)."),
+        ]
+        p = os.path.join(self.dir, "content", "a.md")
+        for before, after in cases:
+            with self.subTest(before=before):
+                with open(p, "w", encoding="utf-8") as fh:
+                    fh.write("# Case\n\n%s\n\nText.\n" % before)
+                for _ in range(2):   # the resident build starts from the finished student build
+                    common.label_facilitator_notes(self.dir)
+                with open(p, encoding="utf-8") as fh:
+                    self.assertEqual(fh.read(), "# Case\n\n%s\n\nText.\n" % after)
+
     def test_contrast_fix(self):
         p = os.path.join(self.dir, "content", "a.md")
         open(p, "w", encoding="utf-8").write("color:#87786a")
         common.apply_contrast_fix([p])
         self.assertIn("#665a4f", open(p, encoding="utf-8").read())
+
+
+class TestOneReviewStatement(_SiteFixture):
+    """Whether a page is reviewed is said once, by the site's own notice above it.
+
+    That notice is read from the sign-off ledger on every build. A sentence in the page, a label in a
+    tool or a line in a description is fixed text, so it goes wrong the day the page is signed or
+    changed. On 2026-12-27 six signed pages still called themselves pending, and three pages waiting
+    for a new signature still said they had been reviewed in July.
+    """
+
+    FIXED_WORDS = re.compile(
+        r"review status:"
+        r"|(?:reviewed|attested|signed(?: off)?) by (?:Dr\. |Joshua )?Moss"
+        r"|(?<!full text )pending (?:re-?attestation|faculty (?:review|attestation))"
+        r"|faculty review pending|faculty-attested \d{4}|attested \d{4}-\d\d-\d\d"
+        r"|faculty signature as of",
+        re.IGNORECASE,
+    )
+    # Labels each practice case from that case's own review record, so its words are never fixed.
+    LABELS_FROM_DATA = {"communication-practice.html"}
+
+    def _shipped(self):
+        listing = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shipped_pages.json")
+        with open(listing, encoding="utf-8") as fh:
+            pages = json.load(fh)["pages"]
+        self.assertGreater(len(pages), 150, "the listing of shipped pages shrank")
+        return pages
+
+    def _as_built(self, page):
+        folder = "tools" if page["slug"].endswith(".html") else "content"
+        path = os.path.join(self.dir, folder, page["slug"])
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        shutil.copyfile(os.path.join(REPO_ROOT, page["source"]), path)
+        common.strip_review_banners(self.dir)
+        common.label_facilitator_notes(self.dir)
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        os.remove(path)
+        return text
+
+    def test_no_shipped_page_or_tool_states_its_own_review(self):
+        found = []
+        for page in self._shipped():
+            if page["slug"] in self.LABELS_FROM_DATA:
+                continue
+            text = self._as_built(page)
+            found += ["%s: …%s…" % (page["slug"], text[max(0, m.start() - 40):m.end() + 40].replace("\n", " "))
+                      for m in self.FIXED_WORDS.finditer(text)]
+        self.assertEqual(found, [], "these pages state their own review in fixed words. Take the words out: "
+                                    "the notice above every page already says it, and stays right.")
+
+    def test_no_shipped_page_says_it_is_not_for_its_reader(self):
+        """Every shipped page is open to every learner on its site, so none may claim otherwise."""
+        closed = re.compile(r"not for (?:the )?(?:learner|distribution)|do not distribute|keep separate from"
+                            r"|^#+ .*faculty review", re.IGNORECASE | re.MULTILINE)
+        found = [(page["slug"], m.group(0)) for page in self._shipped() if page["slug"].endswith(".md")
+                 for m in closed.finditer(self._as_built(page))]
+        self.assertEqual(found, [])
+
+    def test_every_listed_tool_label_is_still_in_its_tool(self):
+        sources = {p["slug"]: p["source"] for p in self._shipped()}
+        for slug, rows in common._TOOL_REVIEW_WORDS.items():
+            with open(os.path.join(REPO_ROOT, sources[slug]), encoding="utf-8") as fh:
+                text = fh.read()
+            for words, _ in rows:
+                self.assertIn(words, text, "%s no longer says this: delete its row" % slug)
+
+    def test_the_resident_build_also_cleans_the_tools_it_adds_itself(self):
+        build = os.path.join(os.path.dirname(os.path.abspath(__file__)), "resident_section.py")
+        with open(build, encoding="utf-8") as fh:
+            text = fh.read()
+        self.assertGreater(text.rindex("common.strip_review_banners(OUT)"),
+                           text.index("for src,dst,_title in PROTO_TOOLS:"))
+
+    def test_both_builds_label_the_facilitator_notes(self):
+        for name in ("build_deploy.py", "resident_section.py"):
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), name), encoding="utf-8") as fh:
+                self.assertTrue("common.label_facilitator_notes(OUT)" in fh.read(), name + " never labels them")
+
+    def test_no_short_description_states_a_review(self):
+        with open(os.path.join(REPO_ROOT, "curriculum.json"), encoding="utf-8") as fh:
+            hints = json.load(fh)["libraryHints"]
+        with open(os.path.join(REPO_ROOT, "pairings.json"), encoding="utf-8") as fh:
+            blurbs = {p["id"]: p.get("blurb", "") for p in json.load(fh)["pairings"]}
+        self.assertTrue(hints and blurbs)
+        found = {k: v for k, v in list(hints.items()) + list(blurbs.items()) if self.FIXED_WORDS.search(v)}
+        self.assertEqual(found, {})
 
 
 class TestPageContract(_SiteFixture):

@@ -358,6 +358,25 @@ test('the required shell pass renders canonical contacts into both built indices
   }
 });
 
+// More than forty pages, tools and safety protocols carry the block. Until 2026-12-27 it told every
+// learner which file the contacts live in, and not to edit them.
+test('the rendered contacts speak to their reader, not to whoever maintains them', () => {
+  const program = [
+    'import json, sys',
+    'sys.path.insert(0, sys.argv[1])',
+    'import crisis_block',
+    'data = crisis_block.load(sys.argv[2])',
+    'print(json.dumps([crisis_block.render_markdown(data), crisis_block.render_html(data)]))',
+  ].join('\n');
+  const result = spawnSync('python3', ['-c', program,
+    path.join(repo, '13_Faculty_Resources/_automation/site_build'), repo], { cwd: repo, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  for (const block of JSON.parse(result.stdout)) {
+    assert.match(block, /Contacts verified \d{4}-\d\d-\d\d against official sources\./);
+    assert.doesNotMatch(block, /crisis_resources\.json|do not edit/i);
+  }
+});
+
 test('the required shell pass hard-fails a missing or duplicate marker', (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'shell-crisis-count-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
