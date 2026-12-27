@@ -377,6 +377,29 @@ test('a recording that does not load says so, and Play tries again', async ({ pa
   await expect(note).toHaveText('');
 });
 
+test('the bar says the voice is an AI voice, whole or not at all', async ({ page }, testInfo) => {
+  await open(page, testInfo, '/', { narrated: ['t_mood.md'], listening: LISTENING, size: PHONE });
+  const voice = page.locator('[data-player-voice]');
+  const onItsLine = () => voice.evaluate((el) => {
+    const line = el.parentElement.getBoundingClientRect(), own = el.getBoundingClientRect();
+    return own.top >= line.bottom ? 'left out' : own.right <= line.right ? 'whole' : 'cut';
+  });
+  await weekButton(page).click();
+  await inState(page, 'playing');
+  await expect(voice).toHaveText('AI voice');
+  await expect(part(page)).toBeInViewport({ ratio: 1 });
+  expect(await onItsLine(), 'beside the time and the part').toBe('whole');
+  await page.setViewportSize({ width: 320, height: 568 });
+  expect(await onItsLine(), 'the time and the part come first').toBe('left out');
+  await expect(part(page)).toBeInViewport({ ratio: 1 });
+
+  await page.goto('/?page=t_mood.md');
+  await page.locator('.fd-playbtn--head').click();
+  await inState(page, 'playing');
+  await expect(voice, 'a reading in the faculty voice says so too').toHaveText('AI voice');
+  expect(await onItsLine(), 'there is room when nothing else follows the time').toBe('whole');
+});
+
 test('a keyboard reaches every control in order, and closing hands focus back', async ({ page }, testInfo) => {
   await open(page, testInfo, '/?page=t_mood.md', { narrated: ['t_mood.md'] });
   await page.locator('.fd-playbtn--head').press('Enter');

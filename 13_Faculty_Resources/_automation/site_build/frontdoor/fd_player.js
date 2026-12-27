@@ -295,7 +295,8 @@ function fdPlayerMarkup(){
       '<button type="button" class="fd-player__title" data-player="page"></button>'+
       '<span class="fd-player__meta"><span class="fd-player__time" data-player-time></span>'+
         '<span class="fd-player__part" data-player-part></span>'+
-        '<span class="fd-player__note" data-player-note role="status"></span></span>'+
+        '<span class="fd-player__note" data-player-note role="status"></span>'+
+        '<span class="fd-player__voice" data-player-voice></span></span>'+
     '</div>'+
     '<button type="button" class="fd-player__btn fd-player__more" data-player="more" aria-expanded="false" aria-controls="fdPlayerPanel" aria-label="Player controls">'+fdPlayerIcon('chevron-down')+'</button>'+
     '<div class="fd-player__panel" id="fdPlayerPanel">'+
@@ -372,7 +373,7 @@ function fdPlayerInstall(opts){
     ui={root:q('.fd-player'),audio:q('audio'),toggle:q('[data-player="toggle"]'),title:q('[data-player="page"]'),
       time:q('[data-player-time]'),note:q('[data-player-note]'),more:q('[data-player="more"]'),
       seek:q('[data-player-seek]'),rate:q('[data-player="rate"]'),part:q('[data-player-part]'),next:q('[data-player="next"]'),
-      ask:q('[data-player="ask"]')};
+      ask:q('[data-player="ask"]'),voice:q('[data-player-voice]')};
     ui.root.addEventListener('click',onClick);
     ui.seek.addEventListener('input',function(){ jump(+ui.seek.value); });
     var a=ui.audio;
@@ -435,6 +436,7 @@ function fdPlayerInstall(opts){
     else if(state==='error') note=win.navigator&&win.navigator.onLine===false
       ?'No connection. Press Play to try again.':'Did not load. Press Play to try again.';
     if(ui.note.textContent!==note) ui.note.textContent=note;
+    ui.voice.textContent=state!=='error'&&/^AI\b/.test(track.by)?'AI voice':'';
     paintTime();
     sync();
   }

@@ -148,7 +148,8 @@ test('the bar: every control is a named button, and nothing loads or plays by it
   assert.match(html, /<audio class="fd-player__audio" preload="none"><\/audio>/);
   assert.doesNotMatch(html, /autoplay|\son\w+=/i);
   assert.match(html, /aria-controls="fdPlayerPanel"[\s\S]*id="fdPlayerPanel"/);
-  assert.match(html, /role="status"/);
+  assert.match(html, /<span class="fd-player__note" data-player-note role="status"><\/span><span class="fd-player__voice" data-player-voice><\/span>/,
+    'whose voice it is stands outside the status, so a screen reader does not speak it over the recording');
   assert.match(buttons.find((b) => b.includes('data-player="next"')), / hidden>$/, 'a recording on its own has no next part');
   assert.deepEqual(html.match(/<a\b[^>]*>/g), ['<a class="fd-player__ask" data-player="ask" hidden>'], 'nothing is offered before a recording has finished');
 });

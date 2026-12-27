@@ -4999,12 +4999,14 @@ html:has(.fd-circuit__timer){scroll-padding-bottom:8rem}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;
 }
 .fd-player__title:disabled{cursor:default}
+/* One line of it: what does not fit on a narrow phone wraps out of sight whole instead of being cut. */
 .fd-player__meta{
-  position:absolute;left:0;right:0;bottom:3px;display:flex;gap:var(--fd-space-4);overflow:hidden;white-space:nowrap;pointer-events:none;
+  position:absolute;left:0;right:0;bottom:3px;display:flex;flex-wrap:wrap;gap:var(--fd-space-4);height:17px;overflow:hidden;white-space:nowrap;pointer-events:none;
   font-size:var(--fd-font-xs);line-height:17px;color:var(--fd-text-mid);font-variant-numeric:tabular-nums;
 }
-.fd-player__time:empty,.fd-player__part:empty{display:none}
+.fd-player__time:empty,.fd-player__part:empty,.fd-player__voice:empty{display:none}
 .fd-player__note{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.fd-player__note:empty{margin-left:calc(var(--fd-space-4) * -1)} /* stays for a screen reader, takes no gap */
 .fd-player[data-state="error"] .fd-player__meta{color:var(--fd-text)}
 .fd-player__more .fd-icon{transform:rotate(180deg)}
 .fd-player.is-open .fd-player__more .fd-icon{transform:none}
