@@ -189,7 +189,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Answer:** Baseline and ongoing monitoring of weight/BMI (monthly for 3 months, then quarterly), fasting glucose and lipids (baseline, 12 weeks, then annually), and blood pressure.
 
-- **Evidence:** Olanzapine and clozapine carry the highest metabolic risk; ziprasidone and lurasidone the lowest. Despite guidelines, baseline glucose testing occurs in only ~44% of patients.
+- **Evidence:** Olanzapine and clozapine carry the highest metabolic risk; ziprasidone and lurasidone the lowest. Despite an FDA warning and guidelines, testing was infrequent: of Medicaid patients starting a second-generation antipsychotic in three states, 27% had baseline glucose testing and 10% had lipid testing.
 
 - **Key paper:** Morrato et al., Arch Gen Psychiatry 2010.
 
@@ -227,15 +227,15 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Pearl:** Always ask about **anhedonia** — patients may deny "feeling depressed" but endorse loss of interest/pleasure, which is equally sufficient for diagnosis.
 
-**17. What did the STARD trial teach us about depression treatment?**
+**17. What did the STAR\*D trial teach us about depression treatment?**
 
 - **Answer:** No antidepressant was clearly superior to another at any step. Remission rates declined with each successive step (~37% step 1, declining to ~13% by steps 3–4). A 2023 reanalysis found cumulative remission was ~35%, roughly half the originally reported 67%.
 
 - **Evidence:** Relapse rates were higher for patients requiring more steps and for those who responded but did not remit.
 
-- **Key paper:** Rush et al., Am J Psychiatry 2006 (STARD).
+- **Key paper:** Rush et al., Am J Psychiatry 2006 (STAR\*D).
 
-- **Pearl:** STARD's most actionable lesson: **aim for remission, not just response** — patients who only respond (vs. remit) have nearly double the relapse rate.
+- **Pearl:** STAR\*D's most actionable lesson: **aim for remission, not just response** — patients who only respond (vs. remit) have nearly double the relapse rate.
 
 **18. What is the mechanism of SSRIs?**
 
@@ -289,13 +289,13 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 **23. What is the first-line maintenance treatment for bipolar disorder?**
 
-- **Answer:** Lithium remains first-line in most guidelines; quetiapine has near-equal efficacy. Lamotrigine is effective for preventing depressive episodes but not mania. Valproate is effective but inferior to lithium monotherapy.
+- **Answer:** Lithium remains first-line in most guidelines; quetiapine has near-equal efficacy. Lamotrigine mainly prevents depressive episodes and protects less against mania than lithium does. Valproate is effective but inferior to lithium monotherapy.
 
 - **Evidence:** The BALANCE trial showed lithium monotherapy and lithium + valproate were both superior to valproate monotherapy for relapse prevention.
 
 - **Key paper:** BALANCE investigators, Lancet 2010.
 
-- **Pearl:** Match the mood stabilizer to the **polarity** — lithium and quetiapine prevent both poles; lamotrigine prevents depression; valproate and carbamazepine are better for mania.
+- **Pearl:** Match the mood stabilizer to the **polarity** — lithium and quetiapine prevent both poles; lamotrigine mainly prevents depression; valproate and carbamazepine are better for mania.
 
 **24. What are the therapeutic levels and key toxicities of lithium?**
 
@@ -349,7 +349,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 **29. Does lithium reduce suicide risk?**
 
-- **Answer:** Meta-analyses suggest lithium reduces suicides (OR 0.13–0.26 vs. placebo) and all-cause mortality, but the largest dedicated RCT (Katz et al., 2022) was stopped for futility — possibly due to subtherapeutic levels.
+- **Answer:** Meta-analyses suggest lithium reduces suicides (OR 0.13 vs. placebo) and all-cause mortality, but the largest dedicated RCT (Katz et al., 2022) was stopped for futility — possibly due to subtherapeutic levels.
 
 - **Evidence:** Observational data consistently support an anti-suicide effect; RCT data are mixed.
 
@@ -399,11 +399,11 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 **34. What is the role of lamotrigine in bipolar disorder?**
 
-- **Answer:** Effective for preventing depressive episodes but NOT mania. Requires slow titration (starting 25 mg/day, increasing every 2 weeks; halve the schedule — 25 mg every other day — in patients taking valproate) to minimize risk of Stevens-Johnson syndrome (SJS).
+- **Answer:** Mainly prevents depressive episodes. It protects less against mania than lithium does, and it does not treat acute mania. Requires slow titration (starting 25 mg/day, increasing every 2 weeks; halve the schedule — 25 mg every other day — in patients taking valproate) to minimize risk of Stevens-Johnson syndrome (SJS).
 
-- **Evidence:** NNT = 8 vs. placebo for preventing depressive episodes at 1 year.
+- **Evidence:** In the 2021 Cochrane review, mania came back less often than on placebo at 1 year (RR 0.67; 3 trials, low certainty) but more often than on lithium (RR 2.13; 3 trials, moderate certainty). In two pooled 18-month trials, lamotrigine worked better against depression than against mania (Goodwin et al., J Clin Psychiatry 2004).
 
-- **Key paper:** Salisbury-Afshar, Am Fam Physician 2022.
+- **Key paper:** Hashimoto et al., Cochrane Database Syst Rev 2021 (summary: Salisbury-Afshar, Am Fam Physician 2022).
 
 - **Pearl:** If a patient develops **any rash** during lamotrigine titration, stop the drug immediately and evaluate for SJS — do not rechallenge without dermatology consultation.
 
@@ -423,7 +423,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Answer:** SSRIs or SNRIs are first-line. Benzodiazepines provide rapid relief but carry dependence risk and should not be used as monotherapy.
 
-- **Evidence:** A network meta-analysis found duloxetine, pregabalin, venlafaxine, and escitalopram most efficacious with best acceptability.
+- **Evidence:** A network meta-analysis found duloxetine, pregabalin, venlafaxine, and escitalopram more efficacious than placebo with relatively good acceptability; quetiapine had the largest effect but was poorly tolerated.
 
 - **Key paper:** Slee et al., Lancet 2019.
 
@@ -433,7 +433,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Answer:** Benzodiazepines have faster onset (within 1 week) and slightly larger acute effect sizes, but by week 8, response rates are equivalent. SSRIs are preferred due to no dependence risk.
 
-- **Evidence:** Benzodiazepines reduce panic attacks with NNT = 4, but carry risks of dependence, withdrawal, and fatal interactions with alcohol/opioids.
+- **Evidence:** In short-term panic disorder trials, benzodiazepines beat placebo for response with NNT = 4 (low-quality evidence), but they carry risks of dependence, withdrawal, and fatal interactions with alcohol/opioids.
 
 - **Key paper:** Szuhany & Simon, JAMA 2022.
 
@@ -821,7 +821,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Answer:** CBT focuses on identifying and modifying dysfunctional thoughts and behaviors (present-focused, structured, time-limited). Psychodynamic therapy explores unconscious conflicts, past experiences, and the therapeutic relationship (insight-oriented, less structured).
 
-- **Evidence:** Meta-analysis of 23 RCTs demonstrated equivalence of psychodynamic therapy to CBT for target symptoms.
+- **Evidence:** A meta-analysis of 23 RCTs found psychodynamic therapy equivalent, for target symptoms, to treatments with established efficacy.
 
 - **Key paper:** Steinert et al., Am J Psychiatry 2017.
 
@@ -831,7 +831,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Answer:** A structured psychotherapy that identifies and modifies dysfunctional cognitions and behaviors. Effective across mental disorders with effect sizes 0.3–1.3, strongest for PTSD, anxiety disorders, OCD, bulimia, and depression.
 
-- **Evidence:** A 2025 unified meta-analysis of 375 RCTs confirmed efficacy across all major psychiatric conditions.
+- **Evidence:** A 2025 unified series of meta-analyses (375 trials) found CBT probably effective for depression, anxiety disorders, PTSD, OCD, and eating disorders, and possibly effective for psychotic and bipolar disorders; effect sizes depended on the control condition.
 
 - **Key paper:** Cuijpers et al., JAMA Psychiatry 2025.
 
@@ -1029,9 +1029,9 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Answer:** Smoking induces CYP1A2, which metabolizes clozapine and olanzapine. Smoking cessation can cause a rapid rise in drug levels (up to 50–70% increase), potentially causing toxicity.
 
-- **Evidence:** Dose adjustments are needed when patients start or stop smoking — this is a common inpatient scenario.
+- **Evidence:** In a 2014 meta-analysis, smokers had lower olanzapine and clozapine concentrations for the same dose than non-smokers. Dose adjustments are needed when patients start or stop smoking — this is a common inpatient scenario.
 
-- **Key paper:** Nemeroff et al., Am J Psychiatry 1996.
+- **Key paper:** Tsuda et al., BMJ Open 2014.
 
 - **Pearl:** It's the **polycyclic aromatic hydrocarbons** in smoke (not nicotine) that induce CYP1A2 — nicotine patches do not affect drug levels.
 
