@@ -59,6 +59,10 @@ test('Netlify 14.5.4 manifest schedules the private canary and the realtime reap
   assert.deepEqual(realtime?.routes ?? [], []);
   assert.equal(voice?.schedule, undefined);
   assert.deepEqual(voice?.routes ?? [], []);
+  // The tutor is reached through the TOML rewrite, like the faculty view, and is not scheduled.
+  const tutor = byName('practice-tutor');
+  assert.equal(tutor?.schedule, undefined);
+  assert.deepEqual(tutor?.routes ?? [], []);
   assert.deepEqual(
     manifest.functions.filter((entry) => entry.schedule !== undefined).map((entry) => entry.name).sort(),
     ['practice-transcript-purge', 'sp-health-canary', 'sp-realtime-reaper'],
