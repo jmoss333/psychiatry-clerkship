@@ -928,7 +928,7 @@
     },
     {
       "id": "qb_per_002",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "personality",
       "competency": [
@@ -950,7 +950,7 @@
           "t": "Prescribe lorazepam PRN — addressing the anxiety will help her engage with skills",
           "trap": {
             "name": "The reflexive benzodiazepine",
-            "note": "Benzodiazepines in BPD are associated with the highest risk of suicide attempt or suicide death of any psychotropic class studied and worsen disinhibition — they are contraindicated in this context."
+            "note": "Benzodiazepine treatment was associated with the highest risk of suicide attempt or suicide death of any psychotropic class studied in BPD, and it can worsen disinhibition. The page says not to start one for BPD crisis or distress."
           }
         },
         {
@@ -958,7 +958,7 @@
           "t": "Add a nightly benzodiazepine for sleep — insomnia is fueling the crisis cycle",
           "trap": {
             "name": "The reflexive benzodiazepine",
-            "note": "Scheduled benzodiazepines compound the dependence and suicide risk seen with this class in BPD — sleep disturbance in crisis is treated with the crisis, not with hypnotics."
+            "note": "A nightly benzodiazepine is still a benzodiazepine started for BPD distress, with the same suicide-risk association — sleep disturbance in crisis is treated with the crisis, not with hypnotics."
           }
         },
         {
@@ -966,7 +966,7 @@
           "t": "Add an SSRI — anxiety in a BPD patient with good DBT engagement suggests an undertreated mood component requiring pharmacological augmentation.",
           "trap": {
             "name": "Polypharmacy first",
-            "note": "Adding a second antidepressant without evidence of benefit in BPD, when DBT skill use is documented, substitutes medication for the more effective behavioral approach."
+            "note": "Adding an antidepressant without evidence of benefit in BPD, when DBT skill use is documented, substitutes medication for the more effective behavioral approach."
           }
         },
         {
@@ -975,9 +975,9 @@
           "c": true
         }
       ],
-      "why": "The reflexive benzodiazepine in two forms (PRN and scheduled) and Polypharmacy first are the traps. No medication treats BPD itself; the evidence base supports skills over pills, and benzodiazepines in BPD are associated with the highest risk of suicide attempt or suicide death of any psychotropic class studied (HR 1.61, Lieslehto 2023, registry data). The NICE-aligned approach is a single, low-risk agent at the minimum dose for ≤1 week — NICE names a sedative antihistamine (low side-effect burden, low misuse potential, relatively safe in overdose) rather than a benzodiazepine.",
+      "why": "The reflexive benzodiazepine in two forms (PRN and scheduled) and Polypharmacy first are the traps. No medication treats BPD itself; the evidence base supports skills over pills, and benzodiazepines in BPD are associated with the highest risk of suicide attempt or suicide death of any psychotropic class studied (HR 1.61, Lieslehto 2023, registry data). The NICE-aligned approach is a single, low-risk agent at the minimum dose for ≤1 week — NICE names a sedative antihistamine (low side-effect burden, low misuse potential, relatively safe in overdose) rather than a benzodiazepine. The rule covers BPD crisis or distress. It does not apply to catatonia or to protocolized alcohol/sedative withdrawal, and established benzodiazepines are tapered, not stopped abruptly.",
       "pearl": "Benzodiazepines in BPD are associated with the highest risk of suicide attempt or suicide death of any class studied (registry data) — reach for skills, not pills.",
-      "evidence": "t_personality.md — do not start or escalate benzodiazepines — they carry the highest risk of attempted or completed suicide of any psychotropic class studied in BPD (HR 1.61, Lieslehto 2023) and worsen disinhibition. If a crisis genuinely needs pharmacology, follow the NICE rule: a single agent at the minimum effective dose for ≤1 week (NICE names a sedative antihistamine — low side-effect burden, low misuse potential, relatively safe in overdose — rather than a benzodiazepine)."
+      "evidence": "t_personality.md 'Acute inpatient management' — do not start or escalate benzodiazepines for BPD crisis or distress; this does not apply to catatonia or to protocolized alcohol/sedative withdrawal management, and established benzodiazepines should be tapered, not stopped abruptly. If a crisis genuinely needs pharmacology, follow the NICE rule: a single agent at the minimum effective dose for ≤1 week (NICE names a sedative antihistamine — low side-effect burden, low misuse potential, relatively safe in overdose — rather than a benzodiazepine), then stop."
     },
     {
       "id": "qb_chd_001",
@@ -3418,7 +3418,7 @@
     },
     {
       "id": "qb_pha_003",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "pharm",
       "competency": [
@@ -3440,12 +3440,12 @@
           "t": "The student is correct — second-generation antipsychotics have uniformly superior efficacy to first-generation agents in head-to-head trials.",
           "trap": {
             "name": "Newer = better",
-            "note": "CATIE found no consistent efficacy advantage for second-generation over first-generation agents — the differences between antipsychotics are primarily in side-effect profile."
+            "note": "CATIE does not show this. Its main result was how many patients stopped their assigned drug, for several reasons combined, and that cannot rank second-generation drugs as more effective."
           }
         },
         {
           "key": "B",
-          "t": "CATIE showed that antipsychotics differ primarily in side-effect profile — metabolic effects, EPS, QTc, and prolactin — not in raw efficacy; agents should be chosen based on the patient's specific risk profile.",
+          "t": "CATIE does not support 'newer is better' — weigh prior response and side-effect risks, such as metabolic, movement, prolactin, and QT effects.",
           "c": true
         },
         {
@@ -3453,7 +3453,7 @@
           "t": "CATIE found that olanzapine is the most effective antipsychotic overall and should be the default first choice.",
           "trap": {
             "name": "Selective citation",
-            "note": "CATIE found olanzapine had better discontinuation rates in some analyses, but it was also the most metabolically harmful; the lesson is to choose by the full side-effect profile, not to default to olanzapine."
+            "note": "Olanzapine had longer treatment persistence than some comparators but greater metabolic burden. Staying on a drug longer is not proof of greater efficacy, so it is not a default first choice."
           }
         },
         {
@@ -3461,13 +3461,13 @@
           "t": "First-generation antipsychotics are preferred in first-episode psychosis because their longer evidence base makes them more predictable.",
           "trap": {
             "name": "Older = better",
-            "note": "The CATIE framing cuts both ways — neither generation is universally preferred; individual side-effect risk drives the choice."
+            "note": "The CATIE framing cuts both ways — neither generation is universally preferred; prior response and individual side-effect risk drive the choice."
           }
         }
       ],
-      "why": "Newer = better is the target trap. CATIE's fundamental lesson: the FGA/SGA distinction is not a reliable efficacy hierarchy. Choose by side-effect profile — the patient's metabolic risk, EPS vulnerability, QTc baseline, and prolactin sensitivity are the discriminating factors.",
-      "pearl": "CATIE: choose antipsychotics by side-effect profile, not generation — no consistent efficacy advantage for SGAs over FGAs.",
-      "evidence": "psychopharm_primer.md — The single most useful framing comes from CATIE: choose by side-effect profile, not by 'newer is better' — agents differ more in what they do to weight, glucose, lipids, prolactin, QTc, and movement than in raw efficacy."
+      "why": "Newer = better is the target trap. CATIE's main endpoint, stopping the assigned drug, combined lack of benefit, adverse effects, and other reasons. It gives no reason to prefer a drug because it is newer, and the page adds that it 'did not establish equal symptom efficacy' either. So choose for the patient: prior response, metabolic risk, vulnerability to movement effects, prolactin, and QT baseline.",
+      "pearl": "CATIE: newer does not mean more effective, and the trial did not prove equal efficacy either — weigh prior response and side-effect profile together.",
+      "evidence": "psychopharm_primer.md 'Antipsychotics: compare efficacy, adverse effects, and formulation' — Compare prior response, indication, metabolic and movement risks, prolactin, QT effects, sedation, and patient priorities. Olanzapine had longer treatment persistence than some comparators but greater metabolic burden."
     },
     {
       "id": "qb_pha_004",
@@ -3601,7 +3601,7 @@
     },
     {
       "id": "qb_pha_006",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "pharm",
       "competency": [
@@ -3645,13 +3645,13 @@
           "t": "Start valproate at a low dose and monitor for teratogenic risk — low doses are safe in pregnancy.",
           "trap": {
             "name": "Low dose equals safe",
-            "note": "Valproate teratogenicity is not dose-dependent in a way that makes low doses safe during early organogenesis — the page states it should not be started in people who may become pregnant."
+            "note": "Valproate teratogenicity is not dose-dependent in a way that makes low doses safe during early organogenesis — the page says not to start it in someone who could become pregnant unless other options have failed or are unacceptable."
           }
         }
       ],
-      "why": "Hepatotox before teratogenicity, Specialist equals prerequisite, and Low dose equals safe all miss or displace the must-act-first check (baseline LFTs and a CBC with platelets are also obtained before starting, but they do not replace the pregnancy gate). The page is explicit: valproate should not be started in people who may become pregnant given teratogenicity — this check must come before the first dose, not afterward. Valproate is a known teratogen (neural tube defects and other major malformations); per its boxed warning it should not be used in any person who could become pregnant unless other medications have failed or are unacceptable.",
+      "why": "Hepatotox before teratogenicity, Specialist equals prerequisite, and Low dose equals safe all miss or displace the must-act-first check (baseline LFTs and a CBC with platelets are also obtained before starting, but they do not replace the pregnancy gate). The page is explicit: 'Do not start valproate in someone who is pregnant or could become pregnant unless other options have failed or are unacceptable (boxed warning)' — this check must come before the first dose, not afterward. Valproate is a known teratogen (neural tube defects and other major malformations), and the label calls for effective contraception if it is used.",
       "pearl": "Before valproate in any person who could become pregnant: confirm not pregnant, discuss contraception, and first consider an alternative (per its boxed warning) — a pre-prescribing gate, not a post-hoc conversation.",
-      "evidence": "psychopharm_primer.md — Valproate is effective but should not be started in people who may become pregnant given teratogenicity; flag this before it's ordered."
+      "evidence": "psychopharm_primer.md 'Bipolar treatment: the phase comes first' — Do not start valproate in someone who is pregnant or could become pregnant unless other options have failed or are unacceptable (boxed warning); this requires specialist reproductive counseling, and the label calls for effective contraception if it is used."
     },
     {
       "id": "qb_pha_007",
@@ -3708,7 +3708,7 @@
     },
     {
       "id": "qb_pha_008",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "pharm",
       "competency": [
@@ -3746,7 +3746,7 @@
           "t": "Discontinue sertraline and pursue psychotherapy alone — the black box warning signals that SSRIs are more dangerous than beneficial.",
           "trap": {
             "name": "Black box = don't treat",
-            "note": "The black box warning is a monitoring mandate for patients through age 24, not a reason to withhold treatment — the NNT for response is near 10."
+            "note": "The black box warning is a monitoring mandate for patients through age 24, not a reason to withhold treatment — the page says it 'calls for follow-up, not blanket withholding.'"
           }
         },
         {
@@ -3755,9 +3755,9 @@
           "c": true
         }
       ],
-      "why": "Antidepressants require weeks before mood benefits emerge — early absence of response is not treatment failure. Impatient switching, Treat the number, and Black box = don't treat are three forms of the same error: responding to early non-response as if it were evidence of treatment failure. The page is clear: onset is delayed — symptom relief lags weeks behind the first dose. Managing expectations is a clinical skill.",
+      "why": "Antidepressants require weeks before mood benefits emerge — early absence of response is not treatment failure. Impatient switching, Treat the number, and Black box = don't treat are three forms of the same error: responding to early non-response as if it were evidence of treatment failure. The page says to 'expect delayed onset' and 'do not label a drug ineffective after a few inpatient days.' Managing expectations is a clinical skill.",
       "pearl": "SSRI onset is delayed — weeks, not days; early side effects can appear before mood benefit; it is too early to assess response at day 3.",
-      "evidence": "psychopharm_primer.md — Onset is delayed — symptom relief lags weeks behind the first dose, so manage expectations and keep watching."
+      "evidence": "psychopharm_primer.md 'Antidepressants: match the burden to the person' — Track early tolerability and safety while allowing an adequate supervised trial; do not label a drug ineffective after a few inpatient days. Don't start an SSRI without screening for bipolarity, and expect delayed onset."
     },
     {
       "id": "qb_pha_009",
@@ -3813,7 +3813,7 @@
     },
     {
       "id": "qb_pha_010",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "pharm",
       "competency": [
@@ -3822,7 +3822,8 @@
       ],
       "difficulty": 2,
       "pages": [
-        "psychopharm_primer.md"
+        "psychopharm_primer.md",
+        "t_anxiety.md"
       ],
       "link": {
         "label": "Open the Psychopharmacology Primer",
@@ -3848,7 +3849,7 @@
         },
         {
           "key": "C",
-          "t": "Long-term scheduled benzodiazepines in an older adult accumulate risk: physical dependence, falls, and delirium; the admission events (fall, confusion) are consistent with adverse effects; deprescribing should be planned with appropriate tapering.",
+          "t": "Long-term scheduled benzodiazepines raise her risk of dependence, falls, and delirium; the fall and confusion fit adverse effects, so plan a supervised taper, not an abrupt stop.",
           "c": true
         },
         {
@@ -3860,9 +3861,9 @@
           }
         }
       ],
-      "why": "Autopilot prescribing, Stability equals safety, and Wrong direction of aging effect all normalize long-term scheduled benzodiazepines. The fall and confusion on admission are not incidental — they are the expected adverse effects the page names: falls, dependence, and delirium especially in older adults. The answer: targeted, short-term use is the standard; this patient needs a supervised taper.",
-      "pearl": "Standing benzodiazepines in older adults: dependence, falls, and delirium are expected adverse effects — short-term targeted use is the standard; deprescribe with a supervised taper.",
-      "evidence": "psychopharm_primer.md — Benzodiazepines are genuinely useful for alcohol/sedative withdrawal, catatonia, and short-term agitation — but avoid standing scheduled use. Dependence, falls, and delirium (especially in older adults) are the price of leaving them on autopilot."
+      "why": "Autopilot prescribing, Stability equals safety, and Wrong direction of aging effect all normalize long-term scheduled benzodiazepines. The fall and confusion on admission fit the harms the anxiety page names: standing benzodiazepines 'drive dependence, falls, and delirium, and are especially hazardous with comorbid SUD or in older adults.' After 18 months she is likely to be physically dependent, so the primer calls for 'an individualized supervised taper,' not abrupt cessation. Scheduled benzodiazepines can still be appropriate for a specific indication, such as catatonia or withdrawal.",
+      "pearl": "Standing benzodiazepines in older adults drive dependence, falls, and delirium — use them only for a specific indication with reassessment, and deprescribe with a supervised taper.",
+      "evidence": "t_anxiety.md 'Acute inpatient management' — Avoid standing benzodiazepines on the unit — they drive dependence, falls, and delirium, and are especially hazardous with comorbid SUD or in older adults. psychopharm_primer.md — Do not abruptly stop treatment in someone likely to be physically dependent and at risk of withdrawal. Withdrawal can be severe; use an individualized supervised taper."
     },
     {
       "id": "qb_pha_011",
@@ -6191,7 +6192,7 @@
     },
     {
       "id": "qb_anx_012",
-      "status": "attested",
+      "status": "draft",
       "type": "two-tier",
       "category": "anxiety",
       "competency": [
@@ -6237,9 +6238,9 @@
           }
         }
       ],
-      "why": "PE = CPT and Behavioral vs cognitive = entirely separate flatten the distinction. The page names both PE and CPT as first-line behavioral treatments for PTSD. Knowing that PE works through fear extinction via exposure and CPT works through cognitive restructuring of stuck points is the key clinical distinction for recommending or describing the referral.",
-      "pearl": "PE = repeated exposure to trauma memory and avoided triggers; CPT = cognitive stuck points about safety/trust/esteem altered by trauma — both are first-line for PTSD, mechanisms differ.",
-      "evidence": "t_anxiety.md — Definitive treatment is behavioral — ERP for OCD, PE/CPT for PTSD, interoceptive exposure for panic.",
+      "why": "PE = CPT and Behavioral vs cognitive = entirely separate flatten the distinction. The page prioritizes individual trauma-focused psychotherapy for PTSD and names CPT, PE, and EMDR. Knowing that PE works through fear extinction via exposure and CPT works through cognitive restructuring of stuck points is the key clinical distinction for recommending or describing the referral.",
+      "pearl": "PE = repeated exposure to trauma memory and avoided triggers; CPT = cognitive stuck points about safety/trust/esteem altered by trauma — both are prioritized for PTSD, mechanisms differ.",
+      "evidence": "t_anxiety.md 'Acute inpatient management' — For PTSD, prioritize individual trauma-focused psychotherapy with cognitive processing therapy (CPT), prolonged exposure (PE), or eye movement desensitization and reprocessing (EMDR).",
       "tier2": {
         "q": "A patient with PTSD has significant disability from maladaptive beliefs — she believes she is permanently damaged, that the world is entirely unsafe, and that she was responsible for the assault. Which therapy would most directly target these specific cognitions?",
         "options": [
@@ -6582,7 +6583,7 @@
     },
     {
       "id": "qb_per_005",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "personality",
       "competency": [
@@ -6602,7 +6603,7 @@
       "options": [
         {
           "key": "A",
-          "t": "Benzodiazepines should not be started for BPD symptoms or crisis distress — of the classes studied, they had the highest suicide risk.",
+          "t": "Benzodiazepines should not be started for BPD crisis or distress — of the classes studied, they were associated with the highest suicide risk.",
           "c": true
         },
         {
@@ -6610,7 +6611,7 @@
           "t": "A short 5-day lorazepam course is safe — the risk only applies to chronic outpatient benzodiazepine use, not brief inpatient administration.",
           "trap": {
             "name": "Inpatient benzos safe short-term",
-            "note": "The evidence does not exempt brief inpatient use; the Lieslehto 2023 data on benzodiazepines in BPD does not restrict the signal to outpatient or chronic use."
+            "note": "The page makes no exception for a brief inpatient course. Even when a crisis needs medication for a week or less, NICE names a sedative antihistamine rather than a benzodiazepine."
           }
         },
         {
@@ -6618,7 +6619,7 @@
           "t": "Benzodiazepines are acceptable in BPD when prescribed at the lowest effective dose — the risk-benefit ratio favors treatment for acute distress.",
           "trap": {
             "name": "Low dose = safe",
-            "note": "The page gives no dose-based exception — the recommendation is to avoid starting or escalating benzodiazepines for BPD symptoms or crisis distress; the risk-benefit calculation in this population does not favor initiation."
+            "note": "The page gives no dose-based exception — the recommendation is to avoid starting or escalating benzodiazepines for BPD crisis or distress; the risk-benefit calculation in this population does not favor initiation."
           }
         },
         {
@@ -6626,13 +6627,13 @@
           "t": "Lorazepam is first-line for BPD crisis management — emotional lability is its primary pharmacological target.",
           "trap": {
             "name": "Benzo for BPD emotional dysregulation",
-            "note": "No medication treats BPD itself; benzodiazepines are specifically contraindicated in this context, and emotional dysregulation is targeted through skills and DBT-informed approaches, not standing benzodiazepines."
+            "note": "No medication treats BPD itself; the page says not to start benzodiazepines for BPD crisis or distress, and emotional dysregulation is targeted through skills and DBT-informed approaches, not standing benzodiazepines."
           }
         }
       ],
-      "why": "Inpatient benzos safe short-term, Low dose = safe, and Benzo for BPD emotional dysregulation all lead to starting a drug class to avoid for this indication. The rule, scoped as the key scopes it: never start or escalate benzodiazepines for BPD symptoms or crisis distress — highest risk of suicide attempt or suicide death of any class (Lieslehto 2023); reach for skills, not pills. Withdrawal and catatonia remain benzodiazepine indications. In that Swedish registry cohort benzodiazepine use was associated with suicide attempt or death at HR 1.61 (95% CI 1.45–1.78), the highest of the classes studied — an association, not proof of cause — and benzodiazepines also worsen disinhibition.",
-      "pearl": "Never start or escalate benzodiazepines for BPD symptoms or crisis distress — they are associated with the highest suicide risk of any psychotropic class studied in this population; use skills, not pills.",
-      "evidence": "t_personality.md — Minimize polypharmacy; no medication treats BPD itself, and accumulating agents adds risk without benefit. In particular, do not start or escalate benzodiazepines — they carry the highest risk of attempted or completed suicide of any psychotropic class studied in BPD (HR 1.61, 95% CI 1.45–1.78; Lieslehto 2023) and worsen disinhibition."
+      "why": "Inpatient benzos safe short-term, Low dose = safe, and Benzo for BPD emotional dysregulation all lead to starting a drug class to avoid for this indication. The page's rule: 'do not start or escalate benzodiazepines for BPD crisis or distress.' It does not apply to catatonia or to protocolized alcohol/sedative withdrawal, and established benzodiazepines should be tapered, not stopped abruptly. In a Swedish registry study, benzodiazepine treatment was associated with suicide attempt or suicide death at HR 1.61 (95% CI 1.45–1.78; Lieslehto 2023), the highest of any class studied — an association, not proof of cause — and benzodiazepines can worsen disinhibition. Reach for skills, not pills.",
+      "pearl": "Do not start or escalate benzodiazepines for BPD crisis or distress — they were associated with the highest suicide risk of any psychotropic class studied in this population; use skills, not pills.",
+      "evidence": "t_personality.md 'Acute inpatient management' — do not start or escalate benzodiazepines for BPD crisis or distress; this does not apply to catatonia or to protocolized alcohol/sedative withdrawal management, and established benzodiazepines should be tapered, not stopped abruptly. In a Swedish registry study, benzodiazepine treatment was associated with the highest risk of attempted or completed suicide of any psychotropic class studied in BPD (HR 1.61, 95% CI 1.45–1.78; Lieslehto 2023), and benzodiazepines can worsen disinhibition."
     },
     {
       "id": "qb_per_006",
