@@ -6663,16 +6663,16 @@
         },
         {
           "key": "B",
-          "t": "Bring the divergent staff perceptions to the next team meeting; establish a unified care plan with consistent limits, shared documentation, and identical responses from all staff.",
-          "c": true
-        },
-        {
-          "key": "C",
           "t": "Rotate staff assignments so different nurses interact with the patient each shift, preventing any single staff member from becoming the 'good' or 'bad' object.",
           "trap": {
             "name": "Rotation reduces splitting",
             "note": "Staff rotation removes the consistency that is the antidote to splitting — the evidence-based approach is a unified team response with consistent limits; rotation prevents the team from communicating a coherent message."
           }
+        },
+        {
+          "key": "C",
+          "t": "Bring the divergent staff perceptions to the next team meeting; establish a unified care plan with consistent limits, shared documentation, and identical responses from all staff.",
+          "c": true
         },
         {
           "key": "D",
