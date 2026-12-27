@@ -27,12 +27,15 @@ _VIDEO = re.compile(r'<video\b[^>]*>.*?</video>', re.S | re.I)
 _VIDEO_SELFCLOSE = re.compile(r'<video\b[^>]*/>', re.I)
 _AUDIO_EXT = re.compile(r'\.(m4a|mp3|wav)$', re.I)
 _AUDIO = re.compile(r'<audio\b[^>]*>.*?</audio>', re.S | re.I)
+_LENGTH_AND_AUDIO = re.compile(r'(?:_\d{1,2}:[0-5]\d_\n)?' + _AUDIO.pattern, re.S | re.I)
 
 # Where a built site keeps its paper recordings: the quiz and weekly-page set, then the landmark set.
 _OE_AUDIO = 'audio_oe/'
 _LANDMARK_AUDIO = 'audio/'
 LANDMARK_PAGE = 'landmark_trials.md'
-HELD_NOTE = '<br>_This recording is off while it is corrected._<br>'
+# Stands where a held entry had its length and its player: "**Title**  ·  _1:48_", then the player.
+HELD_NOTE = '_recording\u00a0off_<br>'
+PLAYING_NOW = '**%d of these %d papers have a recording you can play now.** The rest are off while they are corrected.'
 # A landmark entry's player with the line above it: "**Title**  ·  _1:48_", then the player.
 _LANDMARK_ENTRY = r'_\d{1,2}:[0-5]\d_\n<audio\b[^>]*\bsrc="%s"[^>]*></audio>'
 VOICED_ENTRY = "_%d:%02d_<br>_AI narration in Dr. Moss's voice_\n<audio controls preload=\"none\" src=\"%s\"></audio>"
@@ -198,7 +201,8 @@ def note_held_audio(out_dir, held, verbose=True):
 
     `held` is what strip_held_audio() returned. Only landmark players become text, because each
     entry still has its title and paper to read. A weekly page's Listen line has nothing else in it,
-    so a held recording there still stops the build in strip_missing_media(). Returns how many
+    so a held recording there still stops the build in strip_missing_media(). While any landmark
+    recording is off, the reading also says how many play, above its first theme. Returns how many
     players were replaced.
     """
     noted = 0
@@ -219,7 +223,12 @@ def note_held_audio(out_dir, held, verbose=True):
         path = os.path.join(content, name)
         with open(path, encoding='utf-8') as fh:
             before = fh.read()
-        after = _AUDIO.sub(_note, before)
+        off_before = noted
+        after = _LENGTH_AND_AUDIO.sub(_note, before)
+        if name == LANDMARK_PAGE and noted > off_before:
+            playing = len(_AUDIO.findall(after))
+            count = PLAYING_NOW % (playing, playing + noted - off_before)
+            after = re.sub(r'^## ', lambda _m: count + '\n\n## ', after, count=1, flags=re.M)
         if after != before:
             with open(path, 'w', encoding='utf-8') as fh:
                 fh.write(after)

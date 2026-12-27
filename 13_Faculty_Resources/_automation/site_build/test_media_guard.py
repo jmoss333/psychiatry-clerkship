@@ -179,11 +179,40 @@ def test_held_landmark_recording_leaves_a_note_beside_its_paper():
             "a recording with no hold must stay"
         with open(page, encoding="utf-8") as fh:
             assert fh.read() == ("# Landmarks\n\n"
-                                 + entry % ("Held 2006", media_guard.HELD_NOTE, "held") + kept), \
-                "only the held player may change, and its title and paper link must stay"
+                                 + (entry % ("Held 2006", "", "held")).replace(
+                                     "_1:48_\n", media_guard.HELD_NOTE) + kept), \
+                "the held entry gives up its player and its length, and keeps its title and paper link"
         assert noted == 1, "must count the players it replaced, got %r" % (noted,)
         assert _stops(lambda: strip_missing_media(out, verbose=False)) is None, \
             "a reading whose held players are all text must build"
+    finally:
+        shutil.rmtree(out, ignore_errors=True)
+
+
+def test_landmark_reading_says_how_many_recordings_play():
+    # Known miss: half of the entries said that their recording was off, under an opening line that
+    # still promised fifty of them.
+    out = tempfile.mkdtemp(prefix="mediaguard_test_")
+    try:
+        records = [{"file": "audio/%02d_LM.m4a" % n, "served": n > 1} for n in (1, 2, 3)]
+        listing = _built_site(out, records, [])
+        page = os.path.join(out, "content", "landmark_trials.md")
+        opening = "# Landmarks\n\n> Three papers as audio overviews.\n\n"
+        entries = "".join('## Theme %d\n**Paper %d**  \u00b7  _1:48_\n'
+                          '<audio controls preload="none" src="audio/%02d_LM.m4a"></audio>\n\n' % (n, n, n)
+                          for n in (1, 2, 3))
+        _w(page, opening + entries)
+        held = media_guard.strip_held_audio(out, listing, verbose=False)
+        media_guard.note_held_audio(out, held, verbose=False)
+        with open(page, encoding="utf-8") as fh:
+            text = fh.read()
+        assert text.startswith(opening + media_guard.PLAYING_NOW % (2, 3) + "\n\n## Theme 1\n"), \
+            "the count belongs between the opening and the first theme, got %r" % (text[:220],)
+
+        _w(page, opening + entries)
+        media_guard.note_held_audio(out, [], verbose=False)
+        with open(page, encoding="utf-8") as fh:
+            assert fh.read() == opening + entries, "with nothing held back the page needs no count"
     finally:
         shutil.rmtree(out, ignore_errors=True)
 
