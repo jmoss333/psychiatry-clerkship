@@ -1,6 +1,6 @@
 # Safety Events: What to Report and How
 
-> **Review status:** Pending faculty review. Drafted with AI assistance on 2026-12-25. Educational; fictional composites only, no PHI.
+> Drafted with AI assistance on 2026-12-25. Educational; fictional composites only, no PHI.
 > Learner level: **MS3 core**, with one labeled **Resident extension** (shown on both sites).
 
 *Evening medication round. You are standing beside the nurse when a patient looks into the cup and says, "That isn't my pill." The nurse stops, checks, and finds the cup was poured for the patient in the next room. Nobody swallowed anything. The nurse sighs: "Good catch. Okay, on we go."*

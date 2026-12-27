@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
-import {execFileSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 const require = createRequire(import.meta.url);
 const api = require('../08_Cases_and_Simulation/case-journeys/case-journeys.js');
 const read = path => JSON.parse(fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
@@ -25,10 +27,12 @@ test('all 24 chapters preserve the reviewed learner text and every model example
       const reviewed = read('docs/case-journeys/reviewed-snapshot/' + names[index-1] + '.json');
       const pharmacy = read('pharmacy.json');
       const attested = new Set(pharmacy.records.filter(r => (r.facultyReview || {}).status === 'reviewed').map(r => r.id));
+      const linked = new Set(data.weeks.flatMap(w => w.links).map(l => l.anchor).filter(Boolean));
+      for (const card of linked) assert.ok(attested.has(card), `${data.id}: links the unsigned ${card} card`);
       assert.deepEqual(
         data.weeks.map(({residentExtension, commonMisstep, sourceIds, practiceTasks, ...learner}) => learner),
         reviewed.weeks.map(({facultyNotes, ...learner}) => ({...learner,
-          links: learner.links.filter(l => !l.anchor || attested.has(l.anchor))})));
+          links: learner.links.filter(l => !l.anchor || linked.has(l.anchor))})));
       for (const [i, chapter] of data.weeks.entries()) {
         const notes = reviewed.weeks[i].facultyNotes;
         assert.equal(chapter.residentExtension, notes.advancedPrompt, chapter.id);
@@ -267,6 +271,29 @@ test('AC0: shipped learner files are exactly the projection of the reviewed snap
   assert.match(out, /projection check: OK/);
 });
 
+test('AC0b: signing a drug card a case links to leaves the learner files current; withdrawing it does not', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'case-journeys-'));
+  const registry = status => {
+    const file = path.join(dir, status + '.json');
+    fs.writeFileSync(file, JSON.stringify({records:[{id:'risperidone', facultyReview:{status}}]}));
+    return file;
+  };
+  const run = (mode, status) => spawnSync('python3',
+    ['13_Faculty_Resources/_automation/case_journeys/project_case_journeys.py', mode, '--pharmacy', registry(status), '--out', dir],
+    {cwd:new URL('../',import.meta.url), encoding:'utf8'});
+  assert.equal(run('--write', 'pending').status, 0);
+  const signed = run('--check', 'reviewed');
+  assert.equal(signed.status, 0, signed.stdout);
+  assert.match(signed.stdout, /eli-psychosis\.json: signed since it was written: risperidone/);
+  const eli = path.join(dir, 'eli-psychosis.json');
+  const written = fs.readFileSync(eli, 'utf8');
+  fs.writeFileSync(eli, written.replace('"title": "', '"title": "Edited '));
+  assert.equal(run('--check', 'reviewed').status, 1, 'an edit beside the signature is still reported');
+  assert.equal(run('--write', 'reviewed').status, 0);
+  assert.equal(run('--check', 'pending').status, 1);
+  fs.rmSync(dir, {recursive:true});
+});
+
 test('AC1: every chapter cites at least one source and every id resolves to the shipped source list', () => {
   const known = new Set(sourceMap.sources.map(s => s.id));
   for (const data of journeys) {
@@ -330,8 +357,8 @@ test('AC6c: Eli names risperidone without a dose and links its drug card from th
     const approved = snapshot.weeks.find(w => w.id === id).links.find(l => l.anchor === 'risperidone');
     assert.ok(approved && approved.kind === 'tool' && approved.target === 'pharmacy.html', id + ': approved snapshot link');
     const shipped = chapter(id).links.find(l => l.anchor === 'risperidone');
-    assert.equal(Boolean(shipped), attested, id + ': the drug-card link ships iff the risperidone card is attested (re-run project_case_journeys.py --write after attesting)');
-    assert.equal(/pharmacy\.html#risperidone/.test(api.chapterMarkup(eli, chapter(id))), attested, id);
+    assert.ok(!shipped || attested, id + ': the drug-card link may ship only while the risperidone card is attested');
+    assert.equal(/pharmacy\.html#risperidone/.test(api.chapterMarkup(eli, chapter(id))), Boolean(shipped), id);
   }
 });
 
