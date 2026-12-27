@@ -950,6 +950,8 @@ test('ordinary Front Door navigation clears a transient review lane without losi
   const back = F.fdDispatch({ 'data-fd-back': '' }, { search: laneSearch }, roleContext);
   assert.equal(new URLSearchParams(back.route).has('lane'), false);
   assert.equal(new URLSearchParams(back.route).has('focus'), false);
+  const papers = F.fdDispatch({ 'data-fd-back': '' }, { search: '?tool=review.html&lane=landmark&deck=AR-24,AR-06' }, roleContext);
+  assert.equal(new URLSearchParams(papers.route).has('deck'), false, 'a paper\'s questions are asked once, not on the next visit');
 
   const explicit = F.fdDispatch({ 'data-fd-open': 'review.html' },
     { search: '?tool=review.html&block=1&limit=3&lane=all', blockNavigation: true }, roleContext);
@@ -969,6 +971,11 @@ test('explicit Review links carry lane and companion focus into the routed tool'
   const ordinary = F.fdDispatch({ 'data-fd-open': 'review.html' },
     { search: '?tool=review.html&lane=landmark&focus=AR-24%235' }, roleContext);
   assert.equal(ordinary.route, '?tool=review.html');
+  const paper = (search, reviewNavigation) => new URLSearchParams(F.fdDispatch({ 'data-fd-open': 'review.html' },
+    { search, reviewNavigation }, roleContext).route).get('deck');
+  assert.equal(paper('?tool=review.html&lane=landmark&deck=AR-24,AR-06', true), 'AR-24,AR-06', 'the questions on the papers just heard');
+  assert.equal(paper('?tool=review.html&lane=landmark&deck=AR-24,AR-06', false), null);
+  assert.equal(paper('?tool=review.html&lane=clerkship&deck=AR-24', true), null, 'papers have questions in the landmark lane only');
 });
 
 test('an unrelated reader and a sheet toggle do not enter the saved block', () => {

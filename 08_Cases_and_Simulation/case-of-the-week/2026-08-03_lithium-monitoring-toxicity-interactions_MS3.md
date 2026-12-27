@@ -100,7 +100,7 @@ Distinguish from **lithium nephropathy** — the slower, separate problem of pro
 1. **Hold the lithium.** Obvious, frequently forgotten in the handoff.
 2. **Stop the contributing drugs** — hydrochlorothiazide and lisinopril come off now. Add "no NSAIDs" to the chart.
 3. **Volume resuscitate with isotonic saline.** Restoring intravascular volume restores renal perfusion, restores GFR, and is the intervention that actually lowers the level. Correct her potassium.
-4. **Serial lithium levels every 2–4 hours**, plus serial creatinine and electrolytes. One level is a snapshot; you need the trajectory.
+4. **Serial lithium levels every 2–4 hours until the level is clearly falling**, then less often with poison center advice [14]. Add serial creatinine and electrolytes. One level is a snapshot; you need the trajectory.
 5. **Serial neurologic exams** — the exam, not the number, drives escalation.
 6. **Telemetry**; check the ECG for conduction changes.
 7. **Call nephrology and toxicology (or your poison center) early**, before you think you need them.
@@ -161,7 +161,7 @@ And on the clinician side: **whoever adds the thiazide should check a lithium le
 **Immediate:**
 1. **Hold lithium**; stop hydrochlorothiazide and lisinopril; flag NSAIDs as contraindicated.
 2. **Isotonic saline resuscitation**; correct potassium; correct sodium at a safe rate.
-3. **Serial lithium levels q2–4h**; serial creatinine, electrolytes, calcium.
+3. **Serial lithium levels q2–4h** until clearly falling, then less often with poison center advice [14]; serial creatinine, electrolytes, calcium.
 4. **Serial neurologic exams**; telemetry; ECG.
 5. **Early nephrology and toxicology/poison center consultation** [6,7].
 6. **No activated charcoal** — it does not bind lithium [5].
@@ -217,6 +217,7 @@ And on the clinician side: **whoever adds the thiazide should check a lithium le
 11. Nederlof M, Egberts TCG, van Londen L, et al. Compliance with the guidelines for laboratory monitoring of patients treated with lithium: a retrospective follow-up study among ambulatory patients in the Netherlands. *Bipolar Disord.* 2019. [DOI](https://doi.org/10.1111/bdi.12730) (PMID 30472760)
 12. Patorno E, Huybrechts KF, Bateman BT, et al. Lithium use in pregnancy and the risk of cardiac malformations. *N Engl J Med.* 2017. [DOI](https://doi.org/10.1056/NEJMoa1612222) (PMID 28591541)
 13. Nolen WA, Licht RW, Young AH, et al. What is the optimal serum level for lithium in the maintenance treatment of bipolar disorder? A systematic review and recommendations from the ISBD/IGSLI Task Force on treatment with lithium. *Bipolar Disord.* 2019. [DOI](https://doi.org/10.1111/bdi.12805) (PMID 31112628)
+14. Haussmann R, Bauer M, von Bonin S, et al. Treatment of lithium intoxication: facing the need for evidence. *Int J Bipolar Disord.* 2015. [DOI](https://doi.org/10.1186/s40345-015-0040-2) (PMID 26493348)
 
 *Citations retrieved from PubMed. This teaching case uses a synthetic, de-identified scenario for educational purposes only. Monitoring intervals and target ranges vary between guidelines; follow your institution's protocol.*
 

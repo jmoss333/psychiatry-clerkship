@@ -320,7 +320,8 @@ _crisis_data=_crisis.load(LIB)
 # pairings.json, never to this script. Same marker-consumption contract as the crisis
 # block, so resident_section.py's second pass is a no-op on pages injected here.
 import pairings_block as _pairings
-_pair_data=_pairings.resolve(_pairings.load(LIB), LIB)
+import week_listening as _week_listening
+_pair_data=_pairings.resolve(_pairings.load(LIB), LIB, _week_listening.narrations(LIB,"ms3"))
 
 # ---- TOPIC HUB BLOCK ---------------------------------------------------------------
 # "Everything on this topic": one collapsed block per hub page naming every other surface
@@ -464,7 +465,7 @@ if _pair_gap:
     print("BUILD ABORTED — pairing block missing from week page(s):")
     for _g in _pair_gap: print("   -",_g,"(expected the pairing-block marker in its source)")
     raise SystemExit(1)
-print("pairing block injected:",len(_pair_md_done),"week page(s)")
+print("pairing block injected:",len(_pair_md_done),"week page(s)"+("; left out, no live narration: "+", ".join(_pair_data["left_out"]) if _pair_data["left_out"] else ""))
 
 # Same hard-fail shape again: every hub the registry names for this site must have received
 # its block. A hub page dropped from the manifest, or a rename, would otherwise ship a topic
@@ -890,6 +891,27 @@ except ValueError as _rq_err:
     raise SystemExit(1)
 _spa_t=_spa_t.replace(_reading_questions.NEEDLE,"var FD_READING_QUESTIONS=%s;"%frontdoor_catalog._inline_json(_rq_index))
 print("reading questions: %d page(s)%s"%(len(_rq_index),"; withheld until attested: "+", ".join(_rq_withheld) if _rq_withheld else ""))
+# "This week's listening" (week_listening.py, fd_player.js): the papers a week's page names, then one
+# or two readings, as one list. Read against the BUILT site, after held recordings came out of it,
+# so the list can never name one that is not here. The resident build swaps in its own by matching
+# this exact value.
+if _spa_t.count(_week_listening.NEEDLE)!=1:
+    print("BUILD ABORTED — FD_WEEK_LISTENING needle missing or duplicated in spa_index.html")
+    raise SystemExit(1)
+_wl_index,_wl_left=_week_listening.build_or_abort(LIB,OUT,"ms3")
+_spa_t=_spa_t.replace(_week_listening.NEEDLE,"var FD_WEEK_LISTENING=%s;"%frontdoor_catalog._inline_json(_wl_index))
+print("week listening (ms3): %d week(s)%s"%(len(_wl_index),"; left out, not on this site: "+", ".join(_wl_left) if _wl_left else ""))
+# A paper's own questions, beside its recording (paper_questions.py, fd_player.js). Read against the
+# BUILT site too. Both sites have the same recordings and quizzes, so the resident build keeps this
+# value from the index.html it copies.
+import paper_questions as _paper_questions
+if _spa_t.count(_paper_questions.NEEDLE)!=1:
+    print("BUILD ABORTED — FD_PAPER_QUESTIONS needle missing or duplicated in spa_index.html")
+    raise SystemExit(1)
+_pq_index,_pq_off,_pq_unlisted=_paper_questions.build_or_abort(OUT)
+_spa_t=_spa_t.replace(_paper_questions.NEEDLE,"var FD_PAPER_QUESTIONS=%s;"%frontdoor_catalog._inline_json(_pq_index))
+print("paper questions: %d recording(s)%s%s"%(len(_pq_index),"; recording is off: "+", ".join(_pq_off) if _pq_off else "",
+    "; no quiz listed for: "+", ".join(_pq_unlisted) if _pq_unlisted else ""))
 # "Presenting tomorrow" (F4, 2026-10-18): which fields and links each hospital phase shows, and
 # the syndromes that qualify on this site (presenting_tomorrow.py over topic_hubs.json, topic_meta
 # and the case registries). Validated here -- a syndrome x phase cell that would render fewer than

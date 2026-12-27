@@ -380,10 +380,11 @@ function fdSearchOutsideBlock(search,nextRef){
   var params=new URLSearchParams(String(search||'').replace(/^\?/,''));
   /* The communication case belongs to its own tool, including on a shared deep link. */
   if(params.get('tool')==='communication-practice.html'&&nextRef!=='communication-practice.html')params.delete('case');
-  /* Review lane and one-card focus are route-local. Ordinary Back/tab/resource
-     navigation must not carry either into a later direct Review visit. */
+  /* Review lane, one-card focus and one paper's questions are route-local. Ordinary Back/tab/resource
+     navigation must not carry any of them into a later direct Review visit. */
   params.delete('lane');
   params.delete('focus');
+  params.delete('deck');
   if(params.has('block')){
     params.delete('block'); params.delete('n'); params.delete('limit'); params.delete('cat'); params.delete('resume');
   }
@@ -426,12 +427,13 @@ function fdRouteForRef(ref, search, blockNavigation, origin, reviewNavigation){
     var preparation=new URLSearchParams(fdPrepareFrameParams(search));
     preparation.forEach(function(value,key){params.set(key,value);});
   }
-  /* A deliberate Review deep link carries its lane and companion focus. Other Front Door
-     navigation clears them, so a later ordinary visit starts in the default Review lane. */
+  /* A deliberate Review deep link carries its lane, companion focus and paper questions. Other Front
+     Door navigation clears them, so a later ordinary visit starts in the default Review lane. */
   if(ref==='review.html'&&reviewNavigation===true){
     var lane=previous.get('lane');
     if(lane) params.set('lane',lane);
     if(lane&&lane!=='all'&&previous.has('focus')) params.set('focus',previous.get('focus'));
+    if(lane==='landmark'&&previous.has('deck')) params.set('deck',previous.get('deck'));
   }
   var tab=origin&&fdValidTab(origin.tab)?origin.tab:previous.get('tab');
   var view=origin?origin.libraryView:previous.get('library');
