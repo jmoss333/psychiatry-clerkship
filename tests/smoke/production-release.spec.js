@@ -63,6 +63,14 @@ async function expectReleaseRevision(page) {
   expect([...new Set(manifest.items.map(item => item.source.revision))]).toEqual([RELEASE_SHA]);
 }
 
+/** The drug cards this release ships, id to name. A card is in the feed only while its faculty review
+    is valid (build_pharmacy_public.py), so an edited one is missing until it is signed again. */
+async function shippedCards(page) {
+  const response = await page.request.get('/pharmacy_public.json', { headers: { 'Cache-Control': 'no-cache' } });
+  expect(response.status()).toBe(200);
+  return new Map((await response.json()).agents.map(agent => [agent.id, agent.generic]));
+}
+
 // The same 126 cases that were checked manually after #1045: expectations are
 // curated destinations, not values calculated by the production search engine.
 const medicationAudit = JSON.parse(readFileSync(new URL('../fixtures/medication-search-audit.json', import.meta.url), 'utf8'));
@@ -125,6 +133,14 @@ for (const query of ['unknown_reading.md', 'unknown-tool.html']) {
   medicationCases.push({ category: 'unknown filename', query, empty: true });
 }
 
+/** The cases as this release should answer them: the name of a card it withholds must reach its
+    reading in the top three, like the name of any drug without a card. */
+const casesFor = cards => medicationCases.map(item => {
+  if (item.first?.kind !== 'pharmacy' || cards.has(item.first.ref)) return item;
+  const { first, topThreeReadings, ...rest } = item;
+  return { ...rest, topThree: topThreeReadings };
+});
+
 for (const [device, viewport] of [
   ['desktop', { width: 1280, height: 900 }], ['phone', { width: 320, height: 844 }],
 ]) {
@@ -140,6 +156,7 @@ for (const [device, viewport] of [
     await page.addInitScript(role => {
       localStorage.setItem('cw_frontdoor_v1', JSON.stringify({ role, tab: 'library', week: 2, viewWeek: 2 }));
     }, isResidentProject(testInfo.project.name) ? 'pgy1' : 'student');
+    let cards = new Map();
     const dialog = page.getByRole('dialog', { name: 'Search', exact: true });
     const input = dialog.getByRole('textbox', { name: 'Search resources', exact: true });
     async function openSearch() {
@@ -172,7 +189,7 @@ for (const [device, viewport] of [
         const matches = (actual, wanted) => !wanted || (actual?.ref === wanted.ref && actual?.kind === wanted.kind);
         const passed = rows.length <= 8 && new Set(keys).size === rows.length
           && rows.every(row => Boolean(row.ref?.trim())
-            && (row.kind !== 'pharmacy' || /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.ref)))
+            && (row.kind !== 'pharmacy' || cards.has(row.ref)))
           && (expected.empty ? rows.length === 0 : rows.length > 0)
           && (!expected.topThree || (rank >= 0 && rank < 3))
           && (!expected.topThreeReadings || (readingRank >= 0 && readingRank < 3))
@@ -188,16 +205,22 @@ for (const [device, viewport] of [
       await page.goto('/?tab=library', { waitUntil: 'domcontentloaded' });
       await expect(page.locator('.fd-fallback[role="alert"]')).toHaveCount(0);
       await expectReleaseRevision(page);
+      cards = await shippedCards(page);
+      const cases = casesFor(cards);
+      const named = [...pharmacyDestinations].filter(([, id]) => cards.has(id));
+      expect(named, 'at least one of the cards named above is shipped').not.toEqual([]);
+      // By its brand name where it has one, the harder match.
+      const [cardName, cardId] = named.find(([name, id]) => name !== id) || named[0];
       await openSearch();
       // Reviewed card data is fetched asynchronously; wait for the real UI, not a timeout.
-      await input.fill('Zyprexa');
-      await expect(dialog.locator('.fd-result').first()).toHaveAttribute('data-fd-pharmacy-card', 'olanzapine');
-      for (const query of medicationCases) await checkQuery(query);
+      await input.fill(cardName);
+      await expect(dialog.locator('.fd-result').first()).toHaveAttribute('data-fd-pharmacy-card', cardId);
+      for (const query of cases) await checkQuery(query);
 
       await test.step('reviewed Pharmacy card opens and returns to the same search', async () => {
-        await input.fill('Zyprexa');
+        await input.fill(cardName);
         const row = dialog.locator('.fd-result').first();
-        await expect(row).toHaveAttribute('data-fd-pharmacy-card', 'olanzapine');
+        await expect(row).toHaveAttribute('data-fd-pharmacy-card', cardId);
         if (device === 'phone') {
           await input.press('Enter');
           await expect(row).toBeFocused();
@@ -205,12 +228,12 @@ for (const [device, viewport] of [
         } else {
           await row.click();
         }
-        const lookup = page.getByRole('dialog', { name: 'olanzapine · Pharmacy card', exact: true });
+        const lookup = page.getByRole('dialog', { name: `${cards.get(cardId)} · Pharmacy card`, exact: true });
         const frame = lookup.frameLocator('iframe');
-        await expect(frame.getByRole('heading', { name: 'olanzapine', exact: true })).toBeVisible();
+        await expect(frame.getByRole('heading', { name: cards.get(cardId), exact: true })).toBeVisible();
         await expect(frame.locator('.stamp')).toContainText('Faculty-reviewed');
         await lookup.getByRole('button', { name: 'Back to search results', exact: true }).click();
-        await expect(input).toHaveValue('Zyprexa');
+        await expect(input).toHaveValue(cardName);
         await expect(row).toBeFocused();
       });
 
@@ -239,7 +262,7 @@ for (const [device, viewport] of [
       await expectReleaseRevision(page);
       await openSearch();
       for (const query of ['lithium/monitoring', 'Ativan alcohol-withdrawal']) {
-        await checkQuery(medicationCases.find(item => item.query === query), 'after reload');
+        await checkQuery(cases.find(item => item.query === query), 'after reload');
       }
       expect(observations.filter(row => row.phase === 'matrix')).toHaveLength(126);
       expect(observations.filter(row => row.phase === 'after reload')).toHaveLength(2);
