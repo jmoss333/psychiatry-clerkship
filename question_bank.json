@@ -875,7 +875,7 @@
     },
     {
       "id": "qb_per_001",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "personality",
       "competency": [
@@ -890,7 +890,7 @@
         "label": "Open the Personality Disorders page",
         "href": "?page=t_personality.md"
       },
-      "stem": "A 26-year-old woman with borderline personality disorder tells her student doctor that she trusts only her and that the other staff 'just don't care.' Night nurses describe her as cooperative and warm; day nurses report she screams at them. How is this pattern best understood?",
+      "stem": "A 26-year-old man with years of intense, stormy relationships and sudden mood shifts tells his student doctor that he trusts only her and that the other staff 'just don't care.' Night nurses describe him as cooperative and warm; day nurses report he screams at them. How is this pattern best understood?",
       "options": [
         {
           "key": "A",
@@ -902,7 +902,7 @@
         },
         {
           "key": "B",
-          "t": "Splitting — a feature of BPD in which people are experienced as entirely good or bad, requiring team consistency as the antidote",
+          "t": "Splitting — people are experienced as entirely good or bad, requiring team consistency as the antidote",
           "c": true
         },
         {
@@ -1192,7 +1192,7 @@
     },
     {
       "id": "qb_eth_001",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "ethics",
       "competency": [
@@ -1207,11 +1207,11 @@
         "label": "Open the Ethics & Law page",
         "href": "?page=ethics_legal.md"
       },
-      "stem": "A 45-year-old man with schizophrenia is voluntarily admitted and refuses his prescribed antipsychotic. When asked, he explains what the medication is for, articulates specific concerns about its side effects, understands the risks of not taking it, and asks whether alternatives exist. Best next step?",
+      "stem": "A 45-year-old woman with schizophrenia is voluntarily admitted and refuses her prescribed antipsychotic. When asked, she explains what the medication is for, articulates specific concerns about its side effects, understands the risks of not taking it, and asks whether alternatives exist. Best next step?",
       "options": [
         {
           "key": "A",
-          "t": "Conduct a formal capacity assessment; if he has capacity, his refusal must be respected, documented, and an alternative offered",
+          "t": "Conduct a formal capacity assessment; if she has capacity, her refusal must be respected, documented, and an alternative offered",
           "c": true
         },
         {
@@ -1227,19 +1227,19 @@
           "t": "Seek an emergency court order — a schizophrenia diagnosis with medication refusal requires judicial review",
           "trap": {
             "name": "Refusal = no capacity",
-            "note": "A psychiatric diagnosis does not equal incapacity — capacity is four specific, assessable abilities; if he has them, a court order for medication requires a non-emergency legal process, not reflexive judicial referral."
+            "note": "A psychiatric diagnosis does not equal incapacity — capacity is four specific, assessable abilities; if she has them, a court order for medication requires a non-emergency legal process, not reflexive judicial referral."
           }
         },
         {
           "key": "D",
-          "t": "Discharge him against medical advice — he is voluntary and refusing treatment",
+          "t": "Discharge her against medical advice — she is voluntary and refusing treatment",
           "trap": {
             "name": "Discharge for refusal",
             "note": "Discharging a patient for refusing a medication without first assessing capacity bypasses the clinical and ethical obligation — the appropriate response is assessment, not expulsion."
           }
         }
       ],
-      "why": "Refusal = no capacity in two forms — assumed from admission type and assumed from diagnosis — is the central error. Capacity is decision-specific and clinical: the four abilities are assessed, not inferred from the admission voluntary/involuntary status or from a psychiatric diagnosis. Discharge for refusal conflates refusal with grounds for discharge. This patient's demonstrated abilities (communicating, understanding, appreciating, reasoning) point toward capacity — in which case his refusal must be honored.",
+      "why": "Refusal = no capacity in two forms — assumed from admission type and assumed from diagnosis — is the central error. Capacity is decision-specific and clinical: the four abilities are assessed, not inferred from the admission voluntary/involuntary status or from a psychiatric diagnosis. Discharge for refusal conflates refusal with grounds for discharge. This patient's demonstrated abilities (communicating, understanding, appreciating, reasoning) point toward capacity — in which case her refusal must be honored.",
       "pearl": "Capacity is decision-specific and clinical — a psychiatric diagnosis and even a refusal do not equal incapacity; assess the four abilities.",
       "evidence": "ethics_legal.md — Capacity is decision-specific and clinical (a physician assesses it). The four abilities: communicate a choice, understand, appreciate, and reason. Competent patients (including many involuntarily hospitalized ones) generally retain the right to refuse medication. Overriding that refusal requires either a true emergency or a separate legal/adjudicated process."
     },
@@ -2235,7 +2235,7 @@
     },
     {
       "id": "qb_saf_004",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "safety",
       "competency": [
@@ -2251,11 +2251,11 @@
         "label": "Open the Suicide Risk pocket card",
         "href": "?page=pg_suicide.md"
       },
-      "stem": "A 45-year-old man with schizophrenia and two prior suicide attempts is admitted for worsening command hallucinations telling him to jump. He is calm on exam; he reports the voices are 'quieter today' and denies current intent. Which statement best reflects how to frame his suicide risk?",
+      "stem": "A 45-year-old woman with schizophrenia and two prior suicide attempts is admitted for worsening command hallucinations telling her to jump. She is calm on exam; she reports the voices are 'quieter today' and denies current intent. Which statement best reflects how to frame her suicide risk?",
       "options": [
         {
           "key": "A",
-          "t": "His current denial of suicidal intent indicates low acute risk — patient self-report is the most reliable indicator of imminent safety.",
+          "t": "Her current denial of suicidal intent indicates low acute risk — patient self-report is the most reliable indicator of imminent safety.",
           "trap": {
             "name": "Denies SI = low risk",
             "note": "Denial of intent in the context of active command hallucinations and prior attempts is not sufficient to conclude low acute risk — command hallucinations are an explicit acute risk factor."
@@ -2263,7 +2263,7 @@
         },
         {
           "key": "B",
-          "t": "His prior attempts are the most important factor and define his overall risk level — chronic factors drive the primary assessment.",
+          "t": "Her prior attempts are the most important factor and define her overall risk level — chronic factors drive the primary assessment.",
           "trap": {
             "name": "Denies SI = low risk",
             "note": "Chronic factors establish the floor but acute factors — active command hallucinations — are the focus for this admission; relying on chronic factors alone misses the immediate targets."
@@ -2271,7 +2271,7 @@
         },
         {
           "key": "C",
-          "t": "His schizophrenia diagnosis independently elevates his risk to high — a psychiatric diagnosis drives the risk classification.",
+          "t": "Her schizophrenia diagnosis independently elevates her risk to high — a psychiatric diagnosis drives the risk classification.",
           "trap": {
             "name": "Diagnosis = high risk",
             "note": "A psychiatric diagnosis is a chronic risk factor, not a standalone determination of the acute risk level — the formulation must address both tiers separately."
@@ -3866,7 +3866,7 @@
     },
     {
       "id": "qb_pha_011",
-      "status": "attested",
+      "status": "draft",
       "type": "two-tier",
       "category": "pharm",
       "competency": [
@@ -3881,7 +3881,7 @@
         "label": "Open the Psychopharmacology Primer",
         "href": "?page=psychopharm_primer.md"
       },
-      "stem": "A 39-year-old man with schizophrenia has failed two adequate antipsychotic trials (olanzapine, then risperidone) at adequate doses and durations. The team discusses clozapine. What is the non-negotiable safety requirement before clozapine can be initiated?",
+      "stem": "A 39-year-old woman with schizophrenia has failed two adequate antipsychotic trials (olanzapine, then risperidone) at adequate doses and durations. The team discusses clozapine. What is the non-negotiable safety requirement before clozapine can be initiated?",
       "options": [
         {
           "key": "A",
@@ -5070,7 +5070,7 @@
     },
     {
       "id": "qb_psy_004",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "psychosis",
       "competency": [
@@ -5084,7 +5084,7 @@
         "label": "Open the Psychotic Disorders page",
         "href": "?page=t_psychosis.md"
       },
-      "stem": "A 19-year-old man presents with his first psychotic episode — 4 weeks of auditory hallucinations, paranoid delusions, and social withdrawal with no prior psychiatric history. Laboratory workup is sent. The team is discussing imaging. When is neuroimaging warranted in first-episode psychosis?",
+      "stem": "A 19-year-old woman presents with her first psychotic episode — 4 weeks of auditory hallucinations, paranoid delusions, and social withdrawal with no prior psychiatric history. Laboratory workup is sent. The team is discussing imaging. When is neuroimaging warranted in first-episode psychosis?",
       "options": [
         {
           "key": "A",
@@ -5175,7 +5175,7 @@
     },
     {
       "id": "qb_psy_006",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "psychosis",
       "competency": [
@@ -5189,11 +5189,11 @@
         "label": "Open the Psychotic Disorders page",
         "href": "?page=t_psychosis.md"
       },
-      "stem": "A 24-year-old man with schizophrenia is brought to the inpatient unit by his parents. He insists there is nothing wrong with him and refuses to engage with the treatment plan. His parents ask: 'Why won't he just accept that he's sick?' Which response best reflects the clinical approach?",
+      "stem": "A 24-year-old woman with schizophrenia is brought to the inpatient unit by her parents. She insists there is nothing wrong with her and refuses to engage with the treatment plan. Her parents ask: 'Why won't she just accept that she's sick?' Which response best reflects the clinical approach?",
       "options": [
         {
           "key": "A",
-          "t": "Confronting the patient with the evidence that he is ill — the psychoeducation-first approach — produces the fastest improvement in insight.",
+          "t": "Confronting the patient with the evidence that she is ill — the psychoeducation-first approach — produces the fastest improvement in insight.",
           "trap": {
             "name": "The righting reflex",
             "note": "Arguing about whether someone is ill damages the alliance and does not produce insight in anosognosia — it produces defensiveness and treatment refusal."
@@ -5409,7 +5409,7 @@
     },
     {
       "id": "qb_psy_010",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "psychosis",
       "competency": [
@@ -5424,7 +5424,7 @@
         "label": "Open the Psychotic Disorders page",
         "href": "?page=t_psychosis.md"
       },
-      "stem": "A 20-year-old man is diagnosed with first-episode schizophrenia. His family asks, 'What kind of treatment should we expect — just medication?' Which response best reflects the evidence-based approach for first-episode psychosis?",
+      "stem": "A 20-year-old woman is diagnosed with first-episode schizophrenia. Her family asks, 'What kind of treatment should we expect — just medication?' Which response best reflects the evidence-based approach for first-episode psychosis?",
       "options": [
         {
           "key": "A",
@@ -5641,7 +5641,7 @@
     },
     {
       "id": "qb_psy_014",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "psychosis",
       "competency": [
@@ -5655,7 +5655,7 @@
         "label": "Open the Psychotic Disorders page",
         "href": "?page=t_psychosis.md"
       },
-      "stem": "A 33-year-old man with schizophrenia has had a modest response to risperidone 4 mg/day for 6 weeks. His attending considers this a non-response and wants to proceed to clozapine. The student questions whether the treatment resistance threshold has been met. What must be true before clozapine is indicated for treatment-resistant schizophrenia?",
+      "stem": "A 33-year-old woman with schizophrenia has had a modest response to risperidone 4 mg/day for 6 weeks. Her attending considers this a non-response and wants to proceed to clozapine. The student questions whether the treatment resistance threshold has been met. What must be true before clozapine is indicated for treatment-resistant schizophrenia?",
       "options": [
         {
           "key": "A",
@@ -6636,7 +6636,7 @@
     },
     {
       "id": "qb_per_006",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "personality",
       "competency": [
@@ -6651,11 +6651,11 @@
         "label": "Open the Personality Disorders page",
         "href": "?page=t_personality.md"
       },
-      "stem": "A patient with borderline personality disorder has been admitted for one week. Day-shift nurses describe her as 'demanding and exhausting,' while night-shift nurses call her 'our most engaged patient.' The team recognizes this as splitting. Which response most directly addresses the splitting dynamic?",
+      "stem": "A man with borderline personality disorder has been admitted for one week. Day-shift nurses describe him as 'demanding and exhausting,' while night-shift nurses call him 'our most engaged patient.' The team recognizes this as splitting. Which response most directly addresses the splitting dynamic?",
       "options": [
         {
           "key": "A",
-          "t": "Have the primary clinician confront the patient with both accounts of her behavior — addressing the pattern directly will reduce the manipulative splitting.",
+          "t": "Have the primary clinician confront the patient with both accounts of his behavior — addressing the pattern directly will reduce the manipulative splitting.",
           "trap": {
             "name": "Confront the patient",
             "note": "Confronting the patient about splitting as a conscious behavior misframes it as deliberate manipulation; splitting is a feature of the illness, not a character flaw, and confrontation damages the therapeutic alliance."
@@ -6689,7 +6689,7 @@
     },
     {
       "id": "qb_per_003",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "personality",
       "competency": [
@@ -6703,11 +6703,11 @@
         "label": "Open the Personality Disorders page",
         "href": "?page=t_personality.md"
       },
-      "stem": "A 24-year-old woman with borderline personality disorder has had 6 psychiatric admissions in the past 2 years, each following an episode of suicidal ideation and non-suicidal self-injury after an interpersonal rupture. She describes ongoing passive suicidal ideation at baseline. Tonight she is calm, the relationship dispute that triggered this admission has somewhat resolved, and her self-harm behaviors have decreased. How should the team conceptualize the discharge planning?",
+      "stem": "A 24-year-old man with borderline personality disorder has had 6 psychiatric admissions in the past 2 years, each following an episode of suicidal ideation and non-suicidal self-injury after an interpersonal rupture. He describes ongoing passive suicidal ideation at baseline. Tonight he is calm, the relationship dispute that triggered this admission has somewhat resolved, and his self-harm behaviors have decreased. How should the team conceptualize the discharge planning?",
       "options": [
         {
           "key": "A",
-          "t": "She should be admitted as long as suicidal ideation is present — admission ends only when suicidal ideation resolves completely.",
+          "t": "He should be admitted as long as suicidal ideation is present — admission ends only when suicidal ideation resolves completely.",
           "trap": {
             "name": "Admission until SI resolves",
             "note": "Chronic baseline suicidality in BPD does not resolve between episodes — waiting for complete resolution would mean indefinite hospitalization; the clinical task is to distinguish the acute crisis from the chronic baseline."
@@ -6715,7 +6715,7 @@
         },
         {
           "key": "B",
-          "t": "Discharge should be planned now that the acute crisis has resolved — her chronic suicidality is managed primarily through collaborative safety planning and outpatient therapy, not serial acute admissions.",
+          "t": "Discharge should be planned now that the acute crisis has resolved — his chronic suicidality is managed primarily through collaborative safety planning and outpatient therapy, not serial acute admissions.",
           "c": true
         },
         {
@@ -9512,7 +9512,7 @@
     },
     {
       "id": "qb_rel_014",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "relational",
       "competency": [
@@ -9527,7 +9527,7 @@
         "label": "Open the Family Therapy Modalities page",
         "href": "?page=family_modalities.md"
       },
-      "stem": "A young man with schizophrenia is being discharged to his parents. Which family intervention has the best evidence for reducing his relapse risk?",
+      "stem": "A young woman with schizophrenia is being discharged to her parents. Which family intervention has the best evidence for reducing her relapse risk?",
       "options": [
         {
           "key": "A",

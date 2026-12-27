@@ -19,7 +19,7 @@
    yet still draws at the token size. No stylesheet rule ships in C1; W1 adds them.
 
    Names: the Lucide upstream name ('book-open') or a C0 registry name ('reading'; LUCIDE-PIN.md).
-   Anything else returns '' -- a typo must not render a broken <use>. Nothing calls this in C1. */
+   Anything else returns '' -- a typo must not render a broken <use>. First caller: fd_player.js. */
 var FD_ICON_SOURCE='lucide-static@1.54.0';
 
 /* Sprite ids, one per vendored glyph. Pinned equal to the JSON keys by tests/fd-icons.test.mjs. */
@@ -28,7 +28,7 @@ var FD_ICON_NAMES={
   'chevron-left':1,'chevron-right':1,'circle-alert':1,'clipboard-check':1,'clock':1,
   'external-link':1,'file-text':1,'flag':1,'footprints':1,'graduation-cap':1,'hand-heart':1,
   'headphones':1,'layers':1,'library':1,'library-big':1,'life-buoy':1,'list-filter':1,
-  'message-circle-question':1,'messages-square':1,'network':1,'pen-line':1,'pill':1,'plus':1,
+  'message-circle-question':1,'messages-square':1,'network':1,'pause':1,'pen-line':1,'pill':1,'play':1,'plus':1,
   'route':1,'settings-2':1,'sun':1,'user-round':1,'users':1,'wallet-cards':1,'wrench':1,'x':1
 };
 
