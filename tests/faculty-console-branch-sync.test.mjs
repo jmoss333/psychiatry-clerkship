@@ -687,6 +687,8 @@ test('the base-lag alarm links the rolling pull request, https only', () => {
   const notice = branchSyncNotice(alarmed);
   assert.equal(notice.tone, 'alert');
   assert.match(notice.message, /1 unmerged attestation /);
+  assert.match(notice.message, /brings the pull request up to date and merges it by itself/);
+  assert.doesNotMatch(notice.message, /not squash/, 'main refuses a hand merge of a branch that is behind');
   assert.equal(notice.href, 'https://github.example/pull/9');
   const insecure = branchSyncNotice({ ...alarmed, rollingPr: 'http://github.example/pull/9' });
   assert.equal(insecure.href, null, 'a non-https PR URL must not become a link');

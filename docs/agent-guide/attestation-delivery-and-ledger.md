@@ -6,15 +6,18 @@ Every rule below is tagged with what enforces it: `[gate: …]` names the check 
 
 ### Signatures deliver themselves — [report: bin/check_attestation_delivery.py; faculty-console/rolling-pr-sweep.mjs]
 - `faculty-console/rolling-pr-sweep.mjs` + `bin/check_attestation_delivery.py` — **signatures
-  deliver themselves**. The sweep (a Netlify scheduled function on the console site, every 15 min)
+  deliver themselves**. The sweep (a Netlify scheduled function on the console site, every hour)
   opens or reopens the rolling `attest/pending` PR when that branch is ahead of `main` and arms
-  auto-merge with a **merge commit** (L4 reads the console identity per commit; never squash). The
-  daily check (step 2 of `maintenance-release-watch.yml`) compares, page by page, what is signed
-  against what each learner site serves and names where anything is stuck — stranded (no PR, red
-  after 30 min), in the PR (6 h), merged but unpublished (24 h), published but not shown (at once);
-  a page whose text changed after signing is re-attestation work, not a delivery gap. Neither
-  creates a signature; they only move ones the owner made. Born of 2026-09-28, when the Interview
-  Room re-attestation sat on `attest/pending` with no PR on a rotation's first morning.
+  auto-merge with a **merge commit** (L4 reads the console identity per commit; never squash).
+  When `main` has moved on in the meantime it also merges `main` into the branch, because strict
+  mode refuses a branch that is behind; its log line says `branch: updating`, or `failed:github_422`
+  for a conflict a person must resolve. The daily check (step 2 of `maintenance-release-watch.yml`)
+  compares, page by page, what is signed against what each learner site serves and names where
+  anything is stuck — stranded (no PR, red after 30 min), in the PR (6 h), merged but unpublished
+  (24 h), published but not shown (at once); a page whose text changed after signing is
+  re-attestation work, not a delivery gap. Neither creates a signature; they only move ones the
+  owner made. Born of 2026-09-28, when the Interview Room re-attestation sat on `attest/pending`
+  with no PR on a rotation's first morning.
 
 ### The attestation ledger (ADR-003) — removed 2026-10-18 — [judgment]
 - **The attestation ledger (ADR-003) was built dark and has been removed** (decision
