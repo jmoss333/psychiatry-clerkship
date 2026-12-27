@@ -62,9 +62,10 @@ shows the "awaiting faculty review" notice.
 2. Review each page's text as served, then **Attest**. A re-attestation rebinds the signature
    to the current text; a page whose only change was citations says *CITATIONS CHANGED* so you
    can read just that.
-3. Expected: your signature is committed to the branch `attest/pending`; within 15 minutes the
-   rolling PR opens or reopens and auto-merges; the next train publishes it. The daily delivery
-   check (`bin/check_attestation_delivery.py`) names anything stuck.
+3. Expected: your signature is committed to the branch `attest/pending`; within the hour the
+   rolling PR is open, up to date with `main` and set to merge itself once its checks pass; the
+   next train publishes it. The daily delivery check (`bin/check_attestation_delivery.py`) names
+   anything stuck.
 
 Only faculty may attest. An agent, a coordinator or a bot must never sign (the 2026-09-14
 incident is why: `docs/agent-guide/governance-separation.md`). Reference:

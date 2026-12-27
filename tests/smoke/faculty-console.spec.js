@@ -3824,7 +3824,7 @@ test.describe('individual medication review', () => {
   });
   test('stale branch prevents approval and saved strings render as text, not markup', async ({ page }) => {
     const fixture = await medicationFixture(page, { needsSync: true, hostile: true }); await confirmMedication(page);
-    await expect(page.getByRole('alert')).toContainText('behind main');
+    await expect(page.getByRole('alert')).toContainText('catches up by itself at the top of the hour');
     await expect(page.locator('#medication-heading')).toHaveText('<img src=x onerror=alert(1)>');
     await expect(page.locator('img')).toHaveCount(0); await expect(page.getByRole('button', { name: 'Approve this medication' })).toBeDisabled(); expect(fixture.posts).toHaveLength(0);
   });

@@ -106,7 +106,7 @@ function render() {
   if (state.busy && !state.snapshot) { root.append(el('p', 'Loading saved medications…', { role: 'status' })); return; }
   if (!state.snapshot) return;
   root.append(el('p', `Reviewer: ${state.snapshot.attester}`, { class: 'muted' }));
-  if (state.snapshot.needsSync) root.append(el('p', 'The review branch is behind main. Sync it normally before approving; no review has been recorded here.', { class: 'notice', role: 'alert' }));
+  if (state.snapshot.needsSync) root.append(el('p', 'The library changed while your last signatures were on their way, so no card can be approved for the moment. This page catches up by itself at the top of the hour; reload it a few minutes after that. Everything you signed is kept.', { class: 'notice', role: 'alert' }));
   const pickerLabel = el('label', 'Medication', { for: 'medication-picker' }), picker = el('select', null, { id: 'medication-picker' });
   picker.disabled = state.busy;
   for (const item of state.snapshot.items) picker.append(el('option', `${item.record.generic} — ${item.reviewCurrent ? 'card reviewed' : 'needs review'}`, { value: item.id }));
