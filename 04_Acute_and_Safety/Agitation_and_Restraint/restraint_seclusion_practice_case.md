@@ -1,6 +1,6 @@
 # Restraint and Seclusion: A Practice Case
 
-> **Review status:** Pending faculty review. Drafted with AI assistance on 2026-12-25. Educational; fictional composites only, no PHI.
+> Drafted with AI assistance on 2026-12-25. Educational; fictional composites only, no PHI.
 > Learner level: **MS3 core**, with one labeled **Resident extension** (shown on both sites). About 12 minutes.
 
 Restraint and seclusion are emergency safety measures, not treatment. This case walks one episode from the first warning sign to the debrief. At each step, say your answer aloud before you open the reveal. The teaching page behind it is [Agitation & Restraint](?page=agitation.md).
