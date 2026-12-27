@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- [CLERKSHIP-META v1] tool="How We Know" version="1.0" built="2026-10-31" category="evidence" audience="trainee" settings="self-study" time="10min" summary="How this library ties each clinical claim to the source's own words, the rules it holds itself to, and one appraisal exercise. Educational; no PHI." -->
+<!-- [CLERKSHIP-META v1] tool="How We Know" version="1.0" built="2026-12-27" category="evidence" audience="trainee" settings="self-study" time="10min" summary="How this library ties what it says studies found to the source's own words, the rules it holds itself to, and one appraisal exercise. Educational; no PHI." -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How We Know — Evidence Provenance</title>
@@ -48,7 +48,7 @@ p{margin:0 0 14px;color:var(--fd-text-mid)}
 .bar{display:flex;height:12px;border-radius:7px;overflow:hidden;border:1px solid var(--fd-line);margin:6px 0 10px}
 .bar i{display:block}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--fd-text-mid);margin-bottom:8px}
-.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend>span{display:inline-flex;align-items:center;gap:6px}
 .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
 .card{background:var(--fd-surface);border:1px solid var(--fd-line);border-radius:13px;
   padding:22px 22px 18px;margin:16px 0;box-shadow:var(--fd-shadow-card)}
@@ -100,8 +100,8 @@ code{background:var(--fd-chip);padding:1px 6px;border-radius:5px;font-size:13px}
 <header class="hero">
   <p class="kicker">Evidence &amp; Reading · Critical Appraisal</p>
   <h1>How We Know</h1>
-  <p class="lede">Every clinical claim in this library is stored next to the source's own words.
-  This page opens that ledger.</p>
+  <p class="lede">This library keeps a ledger of what it says studies found. Each claim in it is stored
+  next to the source's own words. This page opens that ledger.</p>
   <p style="margin-bottom:0">If you only take one thing from this page: <strong>a citation is not
   evidence.</strong> A paper can be real, peer-reviewed, correctly formatted and still not contain
   the number someone attributed to it.</p>
@@ -113,21 +113,24 @@ paper itself wrote — and the claim our teaching pages make from it. A validato
 a claim has no span, or if a positively-worded claim is licensed by a null or negative one.</p>
 
 <div class="stats">
-  <div class="stat"><b>120</b><span>sources with a stored verbatim span</span></div>
-  <div class="stat"><b>147</b><span>claims licensed by those spans</span></div>
-  <div class="stat"><b>730</b><span>days before a span must be re-verified</span></div>
-  <div class="stat"><b>13</b><span>legacy sources still awaiting verification</span></div>
+  <div class="stat"><b data-ledger="sources">213</b><span>sources with a stored verbatim span</span></div>
+  <div class="stat"><b data-ledger="claims">277</b><span>claims licensed by those spans</span></div>
+  <div class="stat"><b data-ledger="maxAgeDays">730</b><span>days before a span must be re-verified</span></div>
+  <div class="stat"><b data-ledger="backlog">12</b><span>legacy sources still awaiting verification</span></div>
 </div>
 
 <h3 style="margin-top:26px">What the evidence actually looks like</h3>
-<p>Each claim is tagged by the <em>direction</em> of what the paper found. Notice how small the
-cleanly positive slice is — this is the honest shape of a clinical literature, and it is the single
+<p>Each claim is tagged by the <em>direction</em> of what the paper found. Notice how much of the bar
+is not cleanly positive — this is the honest shape of a clinical literature, and it is the single
 best argument against reading only abstracts and conclusions.</p>
-<div class="bar" role="img" aria-label="Distribution of claim directions"><i style="width:27.89%;background:var(--fd-olive)"></i><i style="width:38.78%;background:var(--fd-teal)"></i><i style="width:25.17%;background:var(--fd-line-hover)"></i><i style="width:8.16%;background:var(--fd-danger)"></i></div>
-<div class="legend"><span><i class="dot" style="background:var(--fd-olive)"></i> Mixed — 41</span><span><i class="dot" style="background:var(--fd-teal)"></i> Positive — 57</span><span><i class="dot" style="background:var(--fd-line-hover)"></i> Descriptive — 37</span><span><i class="dot" style="background:var(--fd-danger)"></i> Negative — 12</span></div>
-<p style="font-size:14px">Only <strong>57 of 147</strong> claims report a clean
-positive finding. The largest group is <strong>mixed</strong> — the paper found something, and also
-found a reason to doubt it. Copy that drops the second half is where most citation errors are born.</p>
+<div class="bar" role="img" aria-label="Distribution of claim directions"><i data-ledger-share="mixed" style="width:21.66%;background:var(--fd-olive)"></i><i data-ledger-share="positive" style="width:32.13%;background:var(--fd-teal)"></i><i data-ledger-share="descriptive" style="width:39.71%;background:var(--fd-line-hover)"></i><i data-ledger-share="negative" style="width:6.50%;background:var(--fd-danger)"></i></div>
+<div class="legend"><span><i class="dot" style="background:var(--fd-olive)"></i> Mixed — <span data-ledger="mixed">60</span></span><span><i class="dot" style="background:var(--fd-teal)"></i> Positive — <span data-ledger="positive">89</span></span><span><i class="dot" style="background:var(--fd-line-hover)"></i> Descriptive — <span data-ledger="descriptive">110</span></span><span><i class="dot" style="background:var(--fd-danger)"></i> Negative — <span data-ledger="negative">18</span></span></div>
+<p style="font-size:14px">Only <strong><span data-ledger="positive">89</span> of
+<span data-ledger="claims">277</span></strong> claims report a clean positive finding. Another
+<strong><span data-ledger="mixed">60</span> are mixed</strong> — the paper found something, and also found
+a reason to doubt it. Copy that drops the second half is where most citation errors are born.
+The <span data-ledger="descriptive">110</span> descriptive ones report things like a rate or a
+recommendation, not whether something worked.</p>
 
 
 <h2>The rules this library holds itself to</h2>
@@ -156,7 +159,7 @@ found a reason to doubt it. Copy that drops the second half is where most citati
 <footer>
   <p style="margin-bottom:6px"><strong>Provenance.</strong> Figures and spans
   on this page are generated from <code>evidence_annotations.json</code> (faculty owner:
-  Joshua Moss, MD; ledger last updated 2026-10-31) by <code>bin/build_how_we_know.py</code>.
+  Joshua Moss, MD; ledger last updated <span data-ledger="updated">2026-12-27</span>) by <code>bin/build_how_we_know.py</code>.
 </p>
   <p style="margin-bottom:0">Educational metadata only; faculty review remains required for clinical
   recommendations. All clinical content in this library is synthetic or de-identified.</p>
