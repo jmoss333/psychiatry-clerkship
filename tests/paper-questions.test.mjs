@@ -51,6 +51,18 @@ test('a landmark recording goes with the quiz its paper is listed under, and a b
   assert.deepEqual(unlisted, ['Unlisted 1970'], 'and so is one that is on with no quiz listed');
 });
 
+test('a paper now narrated goes with its quiz by the key in the narration\'s address, though its older recording is off', () => {
+  const rows = {
+    'Held 1960': { src: 'https://host.example/listen/v1/papers/held_1960--0a1b2c3.mp3', secs: 90, replaces: '01_LM_08_Some_Name_1_52.m4a' },
+    'Elsewhere 1996': { src: 'https://host.example/listen/v1/papers/elsewhere_1996--0a1b2c3.mp3', secs: 90, replaces: null },
+  };
+  const voices = python('pq.voiced(data)', rows);
+  assert.deepEqual(voices, { 'audio/01_LM_08_Some_Name_1_52.m4a': 'held_1960' });
+  const [index, off] = python('pq.derive(data["papers"],data["page"],data["decks"],lambda src: src in data["on"],data["voices"])', { ...FACTS, voices });
+  assert.deepEqual(index, { LM_07: ['SP-01', 5], held_1960: ['SP-02', 1], 'OE-05': ['AR-05', 6] });
+  assert.deepEqual(off, []);
+});
+
 test('a paper the page does not name, or a quiz that does not exist, stops the build', () => {
   assert.equal(derive({ papers: { 'Early 1950': 'SP-01' } }), "paper questions: the Listen & Test page has no paper called 'Early 1950'");
   assert.equal(derive({ papers: { 'Held 1960': 'SP-99' } }), "paper questions: Held 1960 has no quiz 'SP-99'", 'even while its recording is off');
@@ -102,5 +114,5 @@ test('the build writes the pairs into the shell, once, and the shell hands them 
   assert.equal(shell.split('var FD_PAPER_QUESTIONS=null;').length, 2, 'the needle the build replaces');
   assert.match(shell, /fdPlayerInstall\(\{[^}]*quizzes:FD_PAPER_QUESTIONS,/);
   assert.match(build, /_spa_t\.count\(_paper_questions\.NEEDLE\)!=1:[\s\S]{0,120}raise SystemExit\(1\)/);
-  assert.match(build, /_paper_questions\.build_or_abort\(OUT\)/);
+  assert.match(build, /_paper_questions\.build_or_abort\(LIB,OUT\)/);
 });

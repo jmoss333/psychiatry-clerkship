@@ -66,6 +66,9 @@ names a recording there to replace. No page's text changes, so no signature reop
 4. **Review before audio, and a yes before it ships,** as in rule 6 above.
 5. **One recording per paper.** The build stops if a shipped script has changed since it was recorded,
    or if the recording it replaces is still `"served": true` in `media_manifest.json`.
+6. **Its questions agree with it.** Where the Listen & Test page names the paper and the library has a
+   quiz on it, read the two together, then add the pair to `site_build/paper_questions.json`: a learner
+   can answer those questions straight after listening.
 
 ## Audio files
 

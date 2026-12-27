@@ -211,6 +211,8 @@ test('a paper\'s questions: found by the number in its file name, asked for by q
     href: '?tool=review.html&lane=landmark&deck=AR-06', text: '6 questions', label: '6 questions on Rush 2006 - STAR*D' });
   assert.equal(F.fdPlayerAsk([paper('audio_oe/OE-28_The_CATIE_Trial.m4a', 'CATIE')], quizzes).label, '5 questions on CATIE');
   assert.equal(F.fdPlayerAsk([paper('audio_oe/OE-2_The_Other.m4a', 'x')], quizzes).text, '5 questions');
+  const narrated = paper('https://pub-example.r2.dev/listen/v1/papers/linehan_1991--0a1b2c3.mp3', 'Linehan 1991');
+  assert.equal(F.fdPlayerAsk([narrated], { linehan_1991: ['AR-42', 6] }).label, '6 questions on Linehan 1991', 'a narration, by its key');
   for (const none of ['audio/08_LM_09_Other_1_00.m4a', 'audio_oe/OE-3_Other.m4a', LIST[2].src, 'audio/a_constructor_b.m4a']) {
     assert.equal(F.fdPlayerAsk([paper(none, 'x')], quizzes), null, none);
   }

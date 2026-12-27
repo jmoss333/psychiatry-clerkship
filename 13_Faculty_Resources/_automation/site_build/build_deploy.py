@@ -908,7 +908,7 @@ import paper_questions as _paper_questions
 if _spa_t.count(_paper_questions.NEEDLE)!=1:
     print("BUILD ABORTED — FD_PAPER_QUESTIONS needle missing or duplicated in spa_index.html")
     raise SystemExit(1)
-_pq_index,_pq_off,_pq_unlisted=_paper_questions.build_or_abort(OUT)
+_pq_index,_pq_off,_pq_unlisted=_paper_questions.build_or_abort(LIB,OUT)
 _spa_t=_spa_t.replace(_paper_questions.NEEDLE,"var FD_PAPER_QUESTIONS=%s;"%frontdoor_catalog._inline_json(_pq_index))
 print("paper questions: %d recording(s)%s%s"%(len(_pq_index),"; recording is off: "+", ".join(_pq_off) if _pq_off else "",
     "; no quiz listed for: "+", ".join(_pq_unlisted) if _pq_unlisted else ""))
