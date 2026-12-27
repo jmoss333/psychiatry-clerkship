@@ -3776,7 +3776,8 @@ test.describe('individual medication review', () => {
       if (process.env.MEDICATION_QA_DIR) await page.screenshot({ path: `${process.env.MEDICATION_QA_DIR}/${width}-${theme}-before.png`, fullPage: true });
       await approve.focus(); await page.keyboard.press('Enter');
       await expect(page.getByRole('link', { name: 'Open commit receipt for Synthetic medication two' })).toBeVisible();
-      await expect(page.getByRole('status')).toContainText('Saved status reloaded');
+      // While the page reloads, "Loading saved medications…" is a second status for a moment.
+      await expect(page.getByRole('status').filter({ hasText: 'Saved status reloaded' })).toBeVisible();
       await expect(approve).toBeDisabled();
       expect(fixture.posts).toHaveLength(1); expect(fixture.posts[0].id).toBe('synthetic-two');
       expect(fixture.snapshot().registry.json.records[0].facultyReview.status).toBe('pending');
