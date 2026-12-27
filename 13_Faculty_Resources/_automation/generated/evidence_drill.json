@@ -738,18 +738,18 @@
      "key": "A"
     },
     {
-     "t": "Gurrera et al. · 2011 · J Clin Psychiatry",
-     "sourceId": "gurrera-2011-nms-criteria",
+     "t": "Stanley et al. · 2012 · Cognitive and Behavioral Practice",
+     "sourceId": "stanley-brown-2012-safety-planning",
      "key": "B"
-    },
-    {
-     "t": "Huggett et al. · 2022 · Clin Psychol Psychother",
-     "sourceId": "huggett-2022",
-     "key": "C"
     },
     {
      "t": "Välimäki et al. · 2025 · Cochrane Database Syst Rev",
      "sourceId": "valimaki-2025-post-incident-debriefing-cochrane",
+     "key": "C"
+    },
+    {
+     "t": "Volkow et al. · 2016 · New England Journal of Medicine",
+     "sourceId": "volkow-2016-addiction-brain-disease",
      "key": "D"
     }
    ],
@@ -777,13 +777,13 @@
      "key": "A"
     },
     {
-     "t": "Haselden et al. · 2019 · Psychiatr Serv",
-     "sourceId": "haselden-2019-family-involvement-followup",
+     "t": "Moncrieff · 2003 · Br J Psychiatry",
+     "sourceId": "moncrieff-2003-clozapine-reexamination",
      "key": "B"
     },
     {
-     "t": "Modini et al. · 2026 · Australas Psychiatry",
-     "sourceId": "modini-large-2026",
+     "t": "Taipale et al. · 2020 · World Psychiatry",
+     "sourceId": "taipale-2020-fin20",
      "key": "C"
     },
     {
@@ -812,24 +812,24 @@
    "stem": "This claim on safety_events.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Chawla et al. · 2022 · BMJ",
-     "sourceId": "chawla-2022-panic-disorder-nma",
+     "t": "U.S. Food and Drug Administration · 2026",
+     "sourceId": "fda-prozac-label-maoi-switching",
      "key": "A"
+    },
+    {
+     "t": "Henken et al. · 2007 · Cochrane Database Syst Rev",
+     "sourceId": "henken-2007-family-therapy-depression-cochrane",
+     "key": "B"
     },
     {
      "t": "Marcus et al. · 2018 · Psychiatr Serv",
      "c": true,
      "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
-     "key": "B"
-    },
-    {
-     "t": "Välimäki et al. · 2025 · Cochrane Database Syst Rev",
-     "sourceId": "valimaki-2025-post-incident-debriefing-cochrane",
      "key": "C"
     },
     {
-     "t": "Volkow et al. · 2016 · New England Journal of Medicine",
-     "sourceId": "volkow-2016-addiction-brain-disease",
+     "t": "McKnight et al. · 2019 · Cochrane Database Syst Rev",
+     "sourceId": "mcknight-2019-lithium-acute-mania-cochrane",
      "key": "D"
     }
    ],
@@ -1692,13 +1692,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Franklin et al. · 2017 · Psychological Bulletin",
-     "sourceId": "franklin-2017-suicide-risk-meta-analysis",
+     "t": "Shaffer et al. · 2015 · Psychiatr Serv",
+     "sourceId": "shaffer-2015-brief-cti",
      "key": "A"
     },
     {
-     "t": "Nuij et al. · 2021 · The British journal of psychiatry : the journal of mental science",
-     "sourceId": "nuij-2021-safety-planning-meta-analysis",
+     "t": "Soler et al. · 2022 · Acta Psychiatr Scand",
+     "sourceId": "soler-2022",
      "key": "B"
     },
     {
@@ -1732,24 +1732,24 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Hasoglu et al. · 2022 · J Acad Consult Liaison Psychiatry",
-     "sourceId": "hasoglu-2022-ect-resistant-catatonia",
+     "t": "Alon et al. · 2024 · Psychiatry Res",
+     "sourceId": "alon-2024-sdoh-mdd-umbrella",
      "key": "A"
+    },
+    {
+     "t": "National Institute for Health and Care Excellence · 2023",
+     "sourceId": "nice-delirium-cg103",
+     "key": "B"
     },
     {
      "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
      "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
-     "key": "B"
+     "key": "C"
     },
     {
      "t": "Wesseloo et al. · 2016 · The American Journal of Psychiatry",
      "c": true,
      "sourceId": "wesseloo-2016-postpartum-relapse",
-     "key": "C"
-    },
-    {
-     "t": "Winkelman et al. · 2025 · J Clin Sleep Med",
-     "sourceId": "winkelman-2025-aasm-rls",
      "key": "D"
     }
    ],

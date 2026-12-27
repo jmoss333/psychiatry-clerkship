@@ -1,0 +1,30 @@
+{
+  "_note": "The quiz that goes with each landmark recording. Key: the paper's name as the Listen & Test page writes it. Value: the id of its quiz in 07_Evidence_and_Reading/Landmark_Trials/quizzes.json. paper_questions.py does the rest. Add a paper only after comparing its recording with those questions: a learner answers them straight after listening, so the two must not disagree. The 25 recordings that were on that page on 2026-12-26 were all compared. One is left out: Gutheil-Gabbard 1993, because its recording introduces a different work (\"Gabbard's 1995 work\") from the paper its quiz (SP-40) is about. The weekly briefs (12_Media/audio_oe) are not listed here, because build_deploy.py already joins each one to its quiz by title.",
+  "version": 1,
+  "papers": {
+    "Engel 1977 - Biopsychosocial": "AR-17",
+    "Insel 2010 - RDoC": "SP-50",
+    "Robins-Guze 1970 - Diagnostic Validity": "SP-42",
+    "Rosenhan 1973 - Pseudopatients": "AR-07",
+    "Rush 2006 - STAR*D": "AR-06",
+    "Kane 1988 - Clozapine": "AR-13",
+    "Lieberman 2005 - CATIE Trial": "AR-24",
+    "Appelbaum 1988 - Capacity": "SP-27",
+    "Franklin 2017 - Risk Factors": "SP-35",
+    "Gunderson 2018 - BPD Review": "SP-32",
+    "Kernberg 1984 - Personality Org": "SP-39",
+    "Linehan 1991 - DBT": "AR-42",
+    "Brown 1962 - Expressed Emotion": "SP-11",
+    "Falloon 1982 - Family Management": "SP-13",
+    "Minuchin 1978 - Psychosomatic Families": "SP-18",
+    "Project MATCH 1997": "AR-32",
+    "Volkow 2016 - Addiction": "SP-46",
+    "MTA 1999 - ADHD": "SP-47",
+    "TADS 2004 - Adolescent Depression": "AR-28",
+    "Border 2019 - Non-Replication": "SP-37",
+    "Sekar 2016 - C4 Schizophrenia": "SP-38",
+    "Shedler 2010 - Psychodynamic": "SP-24",
+    "Wampold 2001 - Common Factors": "SP-23",
+    "Inouye 1999 - Delirium": "AR-14"
+  }
+}
