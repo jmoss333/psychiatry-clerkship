@@ -1,6 +1,6 @@
 {
   "_note": "Resolved citation metadata, written by bin/refresh_citation_attribution_cache.py and read by bin/check_citation_attribution.py, which never touches the network. Keyed by lowercased DOI and by PMID. status 'not-found' is a verdict (the service answered and there is no such paper) and FAILS the gate; an identifier absent from this file also fails, because a gate that skips what it cannot resolve rebuilds the hole PR #672 walked through. Refresh is a deliberate human act, never a CI step.",
-  "refreshedAt": "2026-12-26",
+  "refreshedAt": "2026-12-27",
   "dois": {
     "10.1001/archinte.166.10.1092": {
       "title": "A Brief Measure for Assessing Generalized Anxiety Disorder",
@@ -383,6 +383,156 @@
       "resolvedAt": "2026-09-27",
       "pmid": "41671014"
     },
+    "10.1001/jamainternmed.2016.7491": {
+      "title": "Efficacy of Oral Risperidone, Haloperidol, or Placebo for Symptoms of Delirium Among Patients in Palliative Care",
+      "container": "JAMA Intern Med",
+      "containerAlt": [
+        "JAMA Intern Med",
+        "JAMA Internal Medicine",
+        "JAMA internal medicine"
+      ],
+      "year": 2017,
+      "authors": [
+        "Agar",
+        "Lawlor",
+        "Quinn",
+        "Draper",
+        "Caplan",
+        "Rowett",
+        "Sanderson",
+        "Hardy",
+        "Le",
+        "Eckermann",
+        "McCaffrey",
+        "Devilee",
+        "Fazekas",
+        "Hill",
+        "Currow"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-27",
+      "pmid": "27918778"
+    },
+    "10.1001/jamainternmed.2023.5961": {
+      "title": "Overnight Stay in the Emergency Department and Mortality in Older Patients",
+      "container": "JAMA Intern Med",
+      "containerAlt": [
+        "JAMA Intern Med",
+        "JAMA Internal Medicine",
+        "JAMA internal medicine"
+      ],
+      "year": 2023,
+      "authors": [
+        "Roussel",
+        "Teissandier",
+        "Yordanov",
+        "Balen",
+        "Noizet",
+        "Tazarourte",
+        "Bloom",
+        "Catoire",
+        "Berard",
+        "Cachanado",
+        "Simon",
+        "Laribi",
+        "Freund",
+        "Abou-Badra",
+        "Addou",
+        "Allione",
+        "Bard",
+        "Beaune",
+        "Bernas",
+        "Blondet",
+        "Bouchara",
+        "Boulanger",
+        "Bourg",
+        "Broche",
+        "Cesar",
+        "Chauvin",
+        "Chauvineau",
+        "Chocron",
+        "Chouihed",
+        "Claessens",
+        "Claret",
+        "Contenti",
+        "Cornaglia",
+        "Debierre",
+        "Douplat",
+        "Duchenne",
+        "Dumont",
+        "Durif",
+        "Fabre",
+        "Feral",
+        "Foubert",
+        "Friedel",
+        "Gangneron",
+        "Gautier",
+        "Gelin",
+        "Gerlier",
+        "Gil jardine",
+        "Girard",
+        "Gosselin",
+        "Grgek",
+        "Guerin",
+        "Guina",
+        "Halaoui",
+        "Imsaad",
+        "Jainsky",
+        "Jammes",
+        "Khellaf",
+        "Kilic",
+        "Kleiner",
+        "Lazar",
+        "Le Borgne",
+        "Le Brozec",
+        "Le Coat",
+        "Le Gall",
+        "Lefebvre",
+        "Levy",
+        "Limoges",
+        "Lormier",
+        "Macrez",
+        "Mahier",
+        "Malossane",
+        "Marjanovic",
+        "Massacrier",
+        "Montassier",
+        "Morel",
+        "Moretto",
+        "Nabli",
+        "Nenert",
+        "Occelli",
+        "Ortega",
+        "Pereira",
+        "Persico",
+        "Pizzut-Mardegan",
+        "Porte",
+        "Quay",
+        "Rafidiniaina",
+        "Ricard-Hibon",
+        "Rosenblatt",
+        "Savary",
+        "Schmidt",
+        "Sorin",
+        "Susong",
+        "Termoz Masson",
+        "Thibaud",
+        "Touihar",
+        "Truchot",
+        "Vaittinada Ayar",
+        "Vennetier",
+        "Verbois",
+        "Viard",
+        "Wargon",
+        "Youssef",
+        "Zamour"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-27",
+      "pmid": "37930696"
+    },
     "10.1001/jamainternmed.2023.7282": {
       "title": "Caring for Hospitalized Adults With Opioid Use Disorder in the Era of Fentanyl",
       "container": "JAMA Intern Med",
@@ -449,6 +599,29 @@
       "status": "resolved",
       "resolvedAt": "2026-12-26",
       "pmid": "37285156"
+    },
+    "10.1001/jamanetworkopen.2024.16343": {
+      "title": "Boarding Duration in the Emergency Department and Inpatient Delirium and Severe Agitation",
+      "container": "JAMA Netw Open",
+      "containerAlt": [
+        "JAMA Netw Open",
+        "JAMA Network Open",
+        "JAMA network open"
+      ],
+      "year": 2024,
+      "authors": [
+        "Joseph",
+        "Elhadad",
+        "Mattison",
+        "Nentwich",
+        "Levine",
+        "Marcantonio",
+        "Kennedy"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-27",
+      "pmid": "38861262"
     },
     "10.1001/jamanetworkopen.2024.35895": {
       "title": "Buprenorphine-Precipitated Withdrawal Among Hospitalized Patients Using Fentanyl",
@@ -2449,6 +2622,75 @@
       "resolvedAt": "2026-09-27",
       "pmid": "36822706"
     },
+    "10.1016/j.parkreldis.2016.11.004": {
+      "title": "Delayed administration of dopaminergic drugs is not associated with prolonged length of stay of hospitalized patients with Parkinson's disease",
+      "container": "Parkinsonism & Related Disorders",
+      "containerAlt": [
+        "Parkinsonism & Related Disorders",
+        "Parkinsonism & related disorders",
+        "Parkinsonism Relat Disord"
+      ],
+      "year": 2017,
+      "authors": [
+        "Skelly",
+        "Brown",
+        "Fogarty"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-27",
+      "pmid": "27889470"
+    },
+    "10.1016/j.parkreldis.2016.12.028": {
+      "title": "Medication errors in Parkinson's disease inpatients in the Basque Country",
+      "container": "Parkinsonism & Related Disorders",
+      "containerAlt": [
+        "Parkinsonism & Related Disorders",
+        "Parkinsonism & related disorders",
+        "Parkinsonism Relat Disord"
+      ],
+      "year": 2017,
+      "authors": [
+        "Lertxundi",
+        "Isla",
+        "Solinís",
+        "Echaburu",
+        "Hernandez",
+        "Peral-Aguirregoitia",
+        "Medrano",
+        "García-Moncó"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-27",
+      "pmid": "28065403"
+    },
+    "10.1016/j.parkreldis.2023.105491": {
+      "title": "Establishing a framework for quality of inpatient care for Parkinson's disease: A study on inpatient medication administration",
+      "container": "Parkinsonism & Related Disorders",
+      "containerAlt": [
+        "Parkinsonism & Related Disorders",
+        "Parkinsonism & related disorders",
+        "Parkinsonism Relat Disord"
+      ],
+      "year": 2023,
+      "authors": [
+        "Yu",
+        "Sonneborn",
+        "Hogue",
+        "Ghosh",
+        "Brooks",
+        "Liao",
+        "Fernandez",
+        "Shaffer",
+        "Sperling",
+        "Walter"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-27",
+      "pmid": "37495500"
+    },
     "10.1016/j.psc.2024.04.012": {
       "title": "Pharmacotherapy for Anxiety Disorders",
       "container": "Psychiatric Clinics of North America",
@@ -2538,6 +2780,25 @@
       "status": "resolved",
       "resolvedAt": "2026-09-28",
       "pmid": "21851976"
+    },
+    "10.1016/s0140-6736(13)60688-1": {
+      "title": "Delirium in elderly people",
+      "container": "The Lancet",
+      "containerAlt": [
+        "Lancet",
+        "Lancet (London, England)",
+        "The Lancet"
+      ],
+      "year": 2014,
+      "authors": [
+        "Inouye",
+        "Westendorp",
+        "Saczynski"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-27",
+      "pmid": "23992774"
     },
     "10.1016/s0140-6736(17)32802-7": {
       "title": "Comparative efficacy and acceptability of 21 antidepressant drugs for the acute treatment of adults with major depressive disorder: a systematic review and network meta-analysis",
@@ -3898,6 +4159,63 @@
       "resolvedAt": "2026-12-25",
       "pmid": "25999438"
     },
+    "10.1093/cid/ciy1121": {
+      "title": "Clinical Practice Guideline for the Management of Asymptomatic Bacteriuria: 2019 Update by the Infectious Diseases Society of America",
+      "container": "Clinical Infectious Diseases",
+      "containerAlt": [
+        "Clin Infect Dis",
+        "Clinical Infectious Diseases",
+        "Clinical infectious diseases : an official publication of the Infectious Diseases Society of America"
+      ],
+      "year": 2019,
+      "authors": [
+        "Nicolle",
+        "Gupta",
+        "Bradley",
+        "Colgan",
+        "DeMuri",
+        "Drekonja",
+        "Eckert",
+        "Geerlings",
+        "Köves",
+        "Hooton",
+        "Juthani-Mehta",
+        "Knight",
+        "Saint",
+        "Schaeffer",
+        "Trautner",
+        "Wullt",
+        "Siemieniuk"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-27",
+      "pmid": "30895288"
+    },
+    "10.1093/gerona/58.1.m76": {
+      "title": "Relationship Between Pain and Opioid Analgesics on the Development of Delirium Following Hip Fracture",
+      "container": "The Journals of Gerontology Series A: Biological Sciences and Medical Sciences",
+      "containerAlt": [
+        "J Gerontol A Biol Sci Med Sci",
+        "The Journals of Gerontology Series A: Biological Sciences and Medical Sciences",
+        "The journals of gerontology. Series A, Biological sciences and medical sciences"
+      ],
+      "year": 2003,
+      "authors": [
+        "Morrison",
+        "Magaziner",
+        "Gilbert",
+        "Koval",
+        "McLaughlin",
+        "Orosz",
+        "Strauss",
+        "Siu"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-27",
+      "pmid": "12560416"
+    },
     "10.1093/ijnp/pyaa068": {
       "title": "Esketamine Nasal Spray for Rapid Reduction of Depressive Symptoms in Patients With Major Depressive Disorder Who Have Active Suicide Ideation With Intent: Results of a Phase 3, Double-Blind, Randomized Study (ASPIRE II)",
       "container": "International Journal of Neuropsychopharmacology",
@@ -4198,6 +4516,36 @@
       "status": "resolved",
       "resolvedAt": "2026-10-26",
       "pmid": "37923363"
+    },
+    "10.1111/acem.70167": {
+      "title": "GRADE‐Based Clinical Practice Guidelines for Emergency Department Delirium Risk Stratification, Screening, and Brain Imaging in Older Patients With Suspected Delirium",
+      "container": "Academic Emergency Medicine",
+      "containerAlt": [
+        "Acad Emerg Med",
+        "Academic Emergency Medicine",
+        "Academic emergency medicine : official journal of the Society for Academic Emergency Medicine"
+      ],
+      "year": 2025,
+      "authors": [
+        "Lee",
+        "Khoujah",
+        "Eagles",
+        "Kennedy",
+        "Lo",
+        "Nickel",
+        "Arendts",
+        "Ragsdale",
+        "Seidenfeld",
+        "de Wit",
+        "Luciani-Mcgillivray",
+        "Carpenter",
+        "Liu",
+        "Geriatric Emergency Department Delirium Guidelines 2.0 Writing"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-27",
+      "pmid": "41146403"
     },
     "10.1111/acer.14843": {
       "title": "What is the optimum thiamine dose to treat or prevent Wernicke's encephalopathy or Wernicke–Korsakoff syndrome? Results of a randomized controlled trial",
@@ -4823,6 +5171,28 @@
       "status": "resolved",
       "resolvedAt": "2026-09-27",
       "pmid": "40185617"
+    },
+    "10.1148/radiol.2020192167": {
+      "title": "Use of Advanced Imaging for Radiographically Occult Hip Fracture in Elderly Patients: A Systematic Review and Meta-Analysis",
+      "container": "Radiology",
+      "containerAlt": [
+        "Radiology"
+      ],
+      "year": 2020,
+      "authors": [
+        "Haj-Mirzaian",
+        "Eng",
+        "Khorasani",
+        "Raja",
+        "Levin",
+        "Smith",
+        "Johnson",
+        "Demehri"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-27",
+      "pmid": "32633673"
     },
     "10.1155/jnme/7143046": {
       "title": "Thiamine Use in Hospitalized Patients: A Clinical Review",
@@ -5766,6 +6136,104 @@
       "resolvedAt": "2026-10-05",
       "pmid": "42298878"
     },
+    "10.1212/cpj.0000000000000709": {
+      "title": "Interventions to minimize complications in hospitalized patients with Parkinson disease",
+      "container": "Neur Clin Pract",
+      "containerAlt": [
+        "Neur Clin Pract",
+        "Neurol Clin Pract",
+        "Neurology Clinical Practice",
+        "Neurology. Clinical practice"
+      ],
+      "year": 2020,
+      "authors": [
+        "Aslam",
+        "Simpson",
+        "Baugh",
+        "Shill"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-27",
+      "pmid": "32190417"
+    },
+    "10.1212/wnl.0000000000004058": {
+      "title": "Diagnosis and management of dementia with Lewy bodies",
+      "container": "Neurology",
+      "containerAlt": [
+        "Neurology"
+      ],
+      "year": 2017,
+      "authors": [
+        "McKeith",
+        "Boeve",
+        "Dickson",
+        "Halliday",
+        "Taylor",
+        "Weintraub",
+        "Aarsland",
+        "Galvin",
+        "Attems",
+        "Ballard",
+        "Bayston",
+        "Beach",
+        "Blanc",
+        "Bohnen",
+        "Bonanni",
+        "Bras",
+        "Brundin",
+        "Burn",
+        "Chen-Plotkin",
+        "Duda",
+        "El-Agnaf",
+        "Feldman",
+        "Ferman",
+        "ffytche",
+        "Fujishiro",
+        "Galasko",
+        "Goldman",
+        "Gomperts",
+        "Graff-Radford",
+        "Honig",
+        "Iranzo",
+        "Kantarci",
+        "Kaufer",
+        "Kukull",
+        "Lee",
+        "Leverenz",
+        "Lewis",
+        "Lippa",
+        "Lunde",
+        "Masellis",
+        "Masliah",
+        "McLean",
+        "Mollenhauer",
+        "Montine",
+        "Moreno",
+        "Mori",
+        "Murray",
+        "O'Brien",
+        "Orimo",
+        "Postuma",
+        "Ramaswamy",
+        "Ross",
+        "Salmon",
+        "Singleton",
+        "Taylor",
+        "Thomas",
+        "Tiraboschi",
+        "Toledo",
+        "Trojanowski",
+        "Tsuang",
+        "Walker",
+        "Yamada",
+        "Kosaka"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-27",
+      "pmid": "28592453"
+    },
     "10.12788/jhm.3729": {
       "title": "Clinical guideline highlights for the hospitalist: 2020 American Society of Addiction Medicine clinical practice guideline on alcohol withdrawal management",
       "container": "JHM",
@@ -6228,6 +6696,29 @@
       "resolvedAt": "2026-09-27",
       "pmid": "31450237"
     },
+    "10.7326/m19-1860": {
+      "title": "Antipsychotics for Treating Delirium in Hospitalized Adults",
+      "container": "Ann Intern Med",
+      "containerAlt": [
+        "Ann Intern Med",
+        "Annals of Internal Medicine",
+        "Annals of internal medicine"
+      ],
+      "year": 2019,
+      "authors": [
+        "Nikooie",
+        "Neufeld",
+        "Oh",
+        "Wilson",
+        "Zhang",
+        "Robinson",
+        "Needham"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-27",
+      "pmid": "31476770"
+    },
     "10.7759/cureus.27278": {
       "title": "Drug-Induced Hyperthermia Review",
       "container": "Cureus",
@@ -6302,6 +6793,28 @@
     }
   },
   "pmids": {
+    "15889951": {
+      "title": "Neuroleptic sensitivity in Parkinson's disease and parkinsonian dementias",
+      "container": "J Clin Psychiatry",
+      "containerAlt": [
+        "J Clin Psychiatry",
+        "The Journal of clinical psychiatry"
+      ],
+      "year": 2005,
+      "authors": [
+        "Aarsland",
+        "Perry",
+        "Larsen",
+        "McKeith",
+        "O'Brien",
+        "Perry",
+        "Burn",
+        "Ballard"
+      ],
+      "source": "pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-27"
+    },
     "22563571": {
       "title": "Serotonin syndrome vs neuroleptic malignant syndrome: a contrast of causes, diagnoses, and management",
       "container": "Ann Clin Psychiatry",
@@ -6317,6 +6830,23 @@
       "source": "pubmed",
       "status": "resolved",
       "resolvedAt": "2026-09-27"
+    },
+    "32667160": {
+      "title": "Asymptomatic Bacteriuria",
+      "container": "Am Fam Physician",
+      "containerAlt": [
+        "Am Fam Physician",
+        "American family physician"
+      ],
+      "year": 2020,
+      "authors": [
+        "Colgan",
+        "Jaffe",
+        "Nicolle"
+      ],
+      "source": "pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-27"
     },
     "33587568": {
       "title": "Bipolar Disorders: Evaluation and Treatment",
