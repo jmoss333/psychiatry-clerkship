@@ -1,6 +1,6 @@
 # Anxiety in Clinic: GAD, Social Anxiety and Phobias
 
-> **Review status:** Pending faculty review. Drafted with AI assistance on 2026-11-26; every citation was checked against its PubMed record that day. Educational; fictional composites only, no PHI.
+> Drafted with AI assistance on 2026-11-26; every citation was checked against its PubMed record that day. Educational; fictional composites only, no PHI.
 > Learner level: **MS3 core**, with labeled **Resident extension** blocks (shown on both sites).
 
 ---

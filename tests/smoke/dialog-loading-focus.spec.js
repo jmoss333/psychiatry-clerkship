@@ -80,9 +80,13 @@ async function openDialog(page, scenario) {
     // search result to cover the renderer without claiming a production entry point.
     await page.locator('.fd-searchbtn:visible').click();
     await page.getByRole('textbox', { name: 'Search resources', exact: true }).fill('med_monitoring.md');
-    const preview = page.locator('.fd-search [data-fd-open="med_monitoring.md"]');
-    await preview.evaluate(button => button.setAttribute('data-fd-sheet', ''));
-    await preview.click();
+    // The list is redrawn when its search text arrives, which would drop a modifier added
+    // before the click, so add it to the row that receives the click.
+    const row = '.fd-search [data-fd-open="med_monitoring.md"]';
+    await page.evaluate(selector => window.addEventListener('click', event => {
+      event.target.closest(selector).setAttribute('data-fd-sheet', '');
+    }, { capture: true, once: true }), row);
+    await page.locator(row).click();
   } else {
     await page.locator('.fd-dock [data-capture-open]:visible, .fd-askbtn:visible').click();
     if (scenario.id === 'email review') {
