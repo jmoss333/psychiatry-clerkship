@@ -738,18 +738,18 @@
      "key": "A"
     },
     {
-     "t": "Stanley et al. · 2012 · Cognitive and Behavioral Practice",
-     "sourceId": "stanley-brown-2012-safety-planning",
+     "t": "Substance Abuse and Mental Health Services Administration · 2021 · Treatment Improvement Protocol (TIP) Series 63",
+     "sourceId": "samhsa-tip63-2021",
      "key": "B"
+    },
+    {
+     "t": "Slee et al. · 2019 · Lancet",
+     "sourceId": "slee-2019-gad-pharmacotherapy-nma",
+     "key": "C"
     },
     {
      "t": "Välimäki et al. · 2025 · Cochrane Database Syst Rev",
      "sourceId": "valimaki-2025-post-incident-debriefing-cochrane",
-     "key": "C"
-    },
-    {
-     "t": "Volkow et al. · 2016 · New England Journal of Medicine",
-     "sourceId": "volkow-2016-addiction-brain-disease",
      "key": "D"
     }
    ],
@@ -777,19 +777,19 @@
      "key": "A"
     },
     {
-     "t": "Moncrieff · 2003 · Br J Psychiatry",
-     "sourceId": "moncrieff-2003-clozapine-reexamination",
+     "t": "Del Re et al. · 2012 · Clin Psychol Rev",
+     "sourceId": "del-re-2012-therapist-effects-alliance",
      "key": "B"
-    },
-    {
-     "t": "Taipale et al. · 2020 · World Psychiatry",
-     "sourceId": "taipale-2020-fin20",
-     "key": "C"
     },
     {
      "t": "Välimäki et al. · 2025 · Cochrane Database Syst Rev",
      "c": true,
      "sourceId": "valimaki-2025-post-incident-debriefing-cochrane",
+     "key": "C"
+    },
+    {
+     "t": "Xia et al. · 2011 · Cochrane Database Syst Rev",
+     "sourceId": "xia-2011",
      "key": "D"
     }
    ],
@@ -812,24 +812,24 @@
    "stem": "This claim on safety_events.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "U.S. Food and Drug Administration · 2026",
-     "sourceId": "fda-prozac-label-maoi-switching",
+     "t": "Hasoglu et al. · 2022 · J Acad Consult Liaison Psychiatry",
+     "sourceId": "hasoglu-2022-ect-resistant-catatonia",
      "key": "A"
-    },
-    {
-     "t": "Henken et al. · 2007 · Cochrane Database Syst Rev",
-     "sourceId": "henken-2007-family-therapy-depression-cochrane",
-     "key": "B"
     },
     {
      "t": "Marcus et al. · 2018 · Psychiatr Serv",
      "c": true,
      "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
+     "key": "B"
+    },
+    {
+     "t": "Schünemann et al. · 2025 · Clin Psychol Eur",
+     "sourceId": "schunemann-2025",
      "key": "C"
     },
     {
-     "t": "McKnight et al. · 2019 · Cochrane Database Syst Rev",
-     "sourceId": "mcknight-2019-lithium-acute-mania-cochrane",
+     "t": "Volkow et al. · 2016 · New England Journal of Medicine",
+     "sourceId": "volkow-2016-addiction-brain-disease",
      "key": "D"
     }
    ],
@@ -1692,19 +1692,19 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Shaffer et al. · 2015 · Psychiatr Serv",
-     "sourceId": "shaffer-2015-brief-cti",
+     "t": "Tsuda et al. · 2014 · BMJ Open",
+     "sourceId": "tsuda-2014-smoking-olanzapine-clozapine",
      "key": "A"
-    },
-    {
-     "t": "Soler et al. · 2022 · Acta Psychiatr Scand",
-     "sourceId": "soler-2022",
-     "key": "B"
     },
     {
      "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
      "c": true,
      "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
+     "key": "B"
+    },
+    {
+     "t": "Varese et al. · 2025 · Health Technol Assess",
+     "sourceId": "varese-2025",
      "key": "C"
     },
     {
@@ -1732,13 +1732,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Alon et al. · 2024 · Psychiatry Res",
-     "sourceId": "alon-2024-sdoh-mdd-umbrella",
+     "t": "Lima et al. · 2004 · Cochrane Database of Systematic Reviews",
+     "sourceId": "lima-2004-betablockers-akathisia",
      "key": "A"
     },
     {
-     "t": "National Institute for Health and Care Excellence · 2023",
-     "sourceId": "nice-delirium-cg103",
+     "t": "Schonnop et al. · 2022 · CJEM",
+     "sourceId": "schonnop-2022-missed-delirium-ed",
      "key": "B"
     },
     {

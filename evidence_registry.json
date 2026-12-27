@@ -17906,6 +17906,2620 @@
           }
         ]
       }
+    },
+    {
+      "id": "howes-2009-dopamine-version-iii",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "The dopamine hypothesis of schizophrenia: version III--the final common pathway",
+        "authors": [
+          {
+            "family": "Howes",
+            "given": "OD"
+          },
+          {
+            "family": "Kapur",
+            "given": "S"
+          }
+        ],
+        "organization": "",
+        "year": 2009,
+        "journal": "Schizophr Bull",
+        "volume": "35",
+        "pages": "549-562",
+        "doi": "10.1093/schbul/sbp006",
+        "pmid": "19325164",
+        "url": "https://doi.org/10.1093/schbul/sbp006"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 19325164 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Selective review of the literature since version II of the dopamine hypothesis. It supports note 12 on The Psychiatry Canon, which had said the authors synthesized more than 6,700 articles: that is the number published since version II, of which they reviewed a selection. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "authoritative review / reference",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "psychosis",
+          "schizophrenia"
+        ],
+        "clerkshipRelevance": "Version III of the dopamine hypothesis: a selective review that links risk factors to presynaptic striatal dopamine, and psychosis to aberrant salience.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Selective review of the literature since version II of the dopamine hypothesis. It supports note 12 on The Psychiatry Canon, which had said the authors synthesized more than 6,700 articles: that is the number published since version II, of which they reviewed a selection. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "geddes-2003-antidepressant-relapse-prevention",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Relapse prevention with antidepressant drug treatment in depressive disorders: a systematic review",
+        "authors": [
+          {
+            "family": "Geddes",
+            "given": "JR"
+          },
+          {
+            "family": "Carney",
+            "given": "SM"
+          },
+          {
+            "family": "Davies",
+            "given": "C"
+          },
+          {
+            "family": "Furukawa",
+            "given": "TA"
+          },
+          {
+            "family": "Kupfer",
+            "given": "DJ"
+          },
+          {
+            "family": "Frank",
+            "given": "E"
+          },
+          {
+            "family": "Goodwin",
+            "given": "GM"
+          }
+        ],
+        "organization": "",
+        "year": 2003,
+        "journal": "Lancet",
+        "volume": "361",
+        "pages": "653-661",
+        "doi": "10.1016/S0140-6736(03)12599-8",
+        "pmid": "12606176",
+        "url": "https://doi.org/10.1016/S0140-6736(03)12599-8"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 12606176 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Meta-analysis of 31 randomised trials of continuing against stopping antidepressants after an acute response. It supports note 38 on The Psychiatry Canon. The 70% is a cut in the odds of relapse, not in the relapse rate; most trials lasted 12 months. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "depression",
+          "antidepressants",
+          "relapse-prevention"
+        ],
+        "clerkshipRelevance": "Continuing an antidepressant after response cuts the odds of relapse by 70%: 18% relapsed on active treatment and 41% on placebo.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Meta-analysis of 31 randomised trials of continuing against stopping antidepressants after an acute response. It supports note 38 on The Psychiatry Canon. The 70% is a cut in the odds of relapse, not in the relapse rate; most trials lasted 12 months. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gibbons-2012-fluoxetine-venlafaxine",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Benefits from antidepressants: synthesis of 6-week patient-level outcomes from double-blind placebo-controlled randomized trials of fluoxetine and venlafaxine",
+        "authors": [
+          {
+            "family": "Gibbons",
+            "given": "RD"
+          },
+          {
+            "family": "Hur",
+            "given": "K"
+          },
+          {
+            "family": "Brown",
+            "given": "CH"
+          },
+          {
+            "family": "Davis",
+            "given": "JM"
+          },
+          {
+            "family": "Mann",
+            "given": "JJ"
+          }
+        ],
+        "organization": "",
+        "year": 2012,
+        "journal": "Arch Gen Psychiatry",
+        "volume": "69",
+        "pages": "572-579",
+        "doi": "10.1001/archgenpsychiatry.2011.2044",
+        "pmid": "22393205",
+        "url": "https://doi.org/10.1001/archgenpsychiatry.2011.2044"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 22393205 and Crossref record for the DOI: title, first author, year and volume match, and Crossref gives no page; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Reanalysis of patient-level data from sponsor-conducted trials of fluoxetine and venlafaxine over the first 6 weeks. It supports note 42 on The Psychiatry Canon, which had given one figure (27.7%) and a drop in suicidal ideation that the abstract does not report. Venlafaxine was tested in adults only. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "individual patient data meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "depression",
+          "antidepressants"
+        ],
+        "clerkshipRelevance": "Patient-level reanalysis: fluoxetine and venlafaxine beat placebo in youths, adults and older adults, least in older adults, whatever the baseline severity.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Reanalysis of patient-level data from sponsor-conducted trials of fluoxetine and venlafaxine over the first 6 weeks. It supports note 42 on The Psychiatry Canon, which had given one figure (27.7%) and a drop in suicidal ideation that the abstract does not report. Venlafaxine was tested in adults only. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tiihonen-2017-antipsychotics-swedish-cohort",
+      "type": "primary-study",
+      "citation": {
+        "title": "Real-World Effectiveness of Antipsychotic Treatments in a Nationwide Cohort of 29 823 Patients With Schizophrenia",
+        "authors": [
+          {
+            "family": "Tiihonen",
+            "given": "J"
+          },
+          {
+            "family": "Mittendorfer-Rutz",
+            "given": "E"
+          },
+          {
+            "family": "Majak",
+            "given": "M"
+          },
+          {
+            "family": "Mehtälä",
+            "given": "J"
+          },
+          {
+            "family": "Hoti",
+            "given": "F"
+          },
+          {
+            "family": "Jedenius",
+            "given": "E"
+          },
+          {
+            "family": "Enkusson",
+            "given": "D"
+          },
+          {
+            "family": "Leval",
+            "given": "A"
+          },
+          {
+            "family": "Sermon",
+            "given": "J"
+          },
+          {
+            "family": "Tanskanen",
+            "given": "A"
+          },
+          {
+            "family": "Taipale",
+            "given": "H"
+          }
+        ],
+        "organization": "",
+        "year": 2017,
+        "journal": "JAMA Psychiatry",
+        "volume": "74",
+        "pages": "686-693",
+        "doi": "10.1001/jamapsychiatry.2017.1322",
+        "pmid": "28593216",
+        "url": "https://doi.org/10.1001/jamapsychiatry.2017.1322"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 28593216 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Swedish nationwide cohort of 29 823 patients with schizophrenia, each compared with themselves. It supports note 50 on The Psychiatry Canon, which had called clozapine the lowest for rehospitalization; once-monthly paliperidone had the lowest estimate. Observational. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "nationwide cohort study (within-individual analysis)",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "schizophrenia",
+          "antipsychotics",
+          "relapse-prevention",
+          "clozapine"
+        ],
+        "clerkshipRelevance": "In a Swedish national cohort, rehospitalization was 20% to 30% less likely on long-acting injectables than on the same drugs by mouth.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Swedish nationwide cohort of 29 823 patients with schizophrenia, each compared with themselves. It supports note 50 on The Psychiatry Canon, which had called clozapine the lowest for rehospitalization; once-monthly paliperidone had the lowest estimate. Observational. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lahteenvuo-2018-bipolar-rehospitalization",
+      "type": "primary-study",
+      "citation": {
+        "title": "Real-world Effectiveness of Pharmacologic Treatments for the Prevention of Rehospitalization in a Finnish Nationwide Cohort of Patients With Bipolar Disorder",
+        "authors": [
+          {
+            "family": "Lähteenvuo",
+            "given": "M"
+          },
+          {
+            "family": "Tanskanen",
+            "given": "A"
+          },
+          {
+            "family": "Taipale",
+            "given": "H"
+          },
+          {
+            "family": "Hoti",
+            "given": "F"
+          },
+          {
+            "family": "Vattulainen",
+            "given": "P"
+          },
+          {
+            "family": "Vieta",
+            "given": "E"
+          },
+          {
+            "family": "Tiihonen",
+            "given": "J"
+          }
+        ],
+        "organization": "",
+        "year": 2018,
+        "journal": "JAMA Psychiatry",
+        "volume": "75",
+        "pages": "347-355",
+        "doi": "10.1001/jamapsychiatry.2017.4711",
+        "pmid": "29490359",
+        "url": "https://doi.org/10.1001/jamapsychiatry.2017.4711"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 29490359 and Crossref record for the DOI: title, first author, year, volume and first page match; a published correction exists (see the note); no retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Finnish nationwide cohort of 18 018 patients hospitalized for bipolar disorder, each compared with themselves. It supports note 70 on The Psychiatry Canon, which had said lithium carried the lowest risk among oral agents. Observational. A published correction (JAMA Psychiatry 2022;79(5):516, PMID 35262621) is titled \"Errors in Figures 1 and 2\"; its text was not retrieved. The sentence used here is the abstract's conclusion. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "nationwide cohort study (within-individual analysis)",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "corrected",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bipolar",
+          "lithium",
+          "relapse-prevention"
+        ],
+        "clerkshipRelevance": "In a Finnish national cohort, lithium was the most effective mood stabilizer, and long-acting injections the most effective antipsychotics, for preventing hospitalization.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Finnish nationwide cohort of 18 018 patients hospitalized for bipolar disorder, each compared with themselves. It supports note 70 on The Psychiatry Canon, which had said lithium carried the lowest risk among oral agents. Observational. A published correction (JAMA Psychiatry 2022;79(5):516, PMID 35262621) is titled \"Errors in Figures 1 and 2\"; its text was not retrieved. The sentence used here is the abstract's conclusion. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "huhn-2014-pharmacotherapy-psychotherapy",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Efficacy of pharmacotherapy and psychotherapy for adult psychiatric disorders: a systematic overview of meta-analyses",
+        "authors": [
+          {
+            "family": "Huhn",
+            "given": "M"
+          },
+          {
+            "family": "Tardy",
+            "given": "M"
+          },
+          {
+            "family": "Spineli",
+            "given": "LM"
+          },
+          {
+            "family": "Kissling",
+            "given": "W"
+          },
+          {
+            "family": "Förstl",
+            "given": "H"
+          },
+          {
+            "family": "Pitschel-Walz",
+            "given": "G"
+          },
+          {
+            "family": "Leucht",
+            "given": "C"
+          },
+          {
+            "family": "Samara",
+            "given": "M"
+          },
+          {
+            "family": "Dold",
+            "given": "M"
+          },
+          {
+            "family": "Davis",
+            "given": "JM"
+          },
+          {
+            "family": "Leucht",
+            "given": "S"
+          }
+        ],
+        "organization": "",
+        "year": 2014,
+        "journal": "JAMA Psychiatry",
+        "volume": "71",
+        "pages": "706-715",
+        "doi": "10.1001/jamapsychiatry.2014.112",
+        "pmid": "24789675",
+        "url": "https://doi.org/10.1001/jamapsychiatry.2014.112"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 24789675 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Overview of 61 meta-analyses on 21 psychiatric disorders. It supports note 94 on The Psychiatry Canon, which had given only the comparison against placebo. The authors call indirect comparisons of medication and psychotherapy problematic because the trials' methods differ. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "umbrella review of meta-analyses",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "psychotherapy",
+          "pharmacotherapy",
+          "evidence-limits"
+        ],
+        "clerkshipRelevance": "Across psychiatric disorders treatments have medium average effects; direct comparisons of medication and psychotherapy show no consistent difference.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Overview of 61 meta-analyses on 21 psychiatric disorders. It supports note 94 on The Psychiatry Canon, which had given only the comparison against placebo. The authors call indirect comparisons of medication and psychotherapy problematic because the trials' methods differ. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "harrer-2025-psychotherapy-12-problems",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Effectiveness of psychotherapy: Synthesis of a \"meta-analytic research domain\" across world regions and 12 mental health problems",
+        "authors": [
+          {
+            "family": "Harrer",
+            "given": "M"
+          },
+          {
+            "family": "Miguel",
+            "given": "C"
+          },
+          {
+            "family": "van Ballegooijen",
+            "given": "W"
+          },
+          {
+            "family": "et al.",
+            "given": ""
+          }
+        ],
+        "organization": "",
+        "year": 2025,
+        "journal": "Psychol Bull",
+        "volume": "151",
+        "pages": "600-667",
+        "doi": "10.1037/bul0000465",
+        "pmid": "40489181",
+        "url": "https://doi.org/10.1037/bul0000465"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 40489181 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Meta-analysis of 1,029 studies with 85,952 patients across 12 mental health problems (the Metapsy databases). It supports note 95 on The Psychiatry Canon, which had said the effects were large across all 12. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "psychotherapy"
+        ],
+        "clerkshipRelevance": "Psychotherapy's average effect differs by problem: large for depression, anxiety, OCD and PTSD; small to moderate for psychosis, suicidal ideation, BPD and prolonged grief.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Meta-analysis of 1,029 studies with 85,952 patients across 12 mental health problems (the Metapsy databases). It supports note 95 on The Psychiatry Canon, which had said the effects were large across all 12. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "walkup-2008-cams",
+      "type": "primary-study",
+      "citation": {
+        "title": "Cognitive behavioral therapy, sertraline, or a combination in childhood anxiety",
+        "authors": [
+          {
+            "family": "Walkup",
+            "given": "JT"
+          },
+          {
+            "family": "Albano",
+            "given": "AM"
+          },
+          {
+            "family": "Piacentini",
+            "given": "J"
+          },
+          {
+            "family": "et al.",
+            "given": ""
+          }
+        ],
+        "organization": "",
+        "year": 2008,
+        "journal": "N Engl J Med",
+        "volume": "359",
+        "pages": "2753-2766",
+        "doi": "10.1056/NEJMoa0804633",
+        "pmid": "18974308",
+        "url": "https://doi.org/10.1056/NEJMoa0804633"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 18974308 and Crossref record for the DOI: title, first author, year, volume and first page match; a published correction exists (see the note); no retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Multicenter randomized trial in children and adolescents with separation anxiety, generalized anxiety or social phobia. It supports note 102 on The Psychiatry Canon, whose remission range (46–68%) is not in the abstract. PubMed lists a published erratum (N Engl J Med 2013;368(5):490) that has no PubMed record of its own; its text was not retrieved, and the figures used here are the ones the PubMed abstract carries. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "multicenter randomized clinical trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "corrected",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "anxiety",
+          "psychotherapy",
+          "pharmacotherapy"
+        ],
+        "clerkshipRelevance": "CAMS: in childhood anxiety, combining CBT and sertraline beat either treatment alone.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Multicenter randomized trial in children and adolescents with separation anxiety, generalized anxiety or social phobia. It supports note 102 on The Psychiatry Canon, whose remission range (46–68%) is not in the abstract. PubMed lists a published erratum (N Engl J Med 2013;368(5):490) that has no PubMed record of its own; its text was not retrieved, and the figures used here are the ones the PubMed abstract carries. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "comtois-2019-caring-texts-military",
+      "type": "primary-study",
+      "citation": {
+        "title": "Effect of Augmenting Standard Care for Military Personnel With Brief Caring Text Messages for Suicide Prevention: A Randomized Clinical Trial",
+        "authors": [
+          {
+            "family": "Comtois",
+            "given": "KA"
+          },
+          {
+            "family": "Kerbrat",
+            "given": "AH"
+          },
+          {
+            "family": "DeCou",
+            "given": "CR"
+          },
+          {
+            "family": "Atkins",
+            "given": "DC"
+          },
+          {
+            "family": "Majeres",
+            "given": "JJ"
+          },
+          {
+            "family": "Baker",
+            "given": "JC"
+          },
+          {
+            "family": "Ries",
+            "given": "RK"
+          }
+        ],
+        "organization": "",
+        "year": 2019,
+        "journal": "JAMA Psychiatry",
+        "volume": "76",
+        "pages": "474-483",
+        "doi": "10.1001/jamapsychiatry.2018.4530",
+        "pmid": "30758491",
+        "url": "https://doi.org/10.1001/jamapsychiatry.2018.4530"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 30758491 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Randomized trial of brief caring text messages added to standard care for soldiers and Marines at risk of suicide. It supports note 140 on The Psychiatry Canon, which had reported the fall in attempts without saying that both primary outcomes were nonsignificant. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "multicenter randomized clinical trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "suicide",
+          "follow-up"
+        ],
+        "clerkshipRelevance": "Caring text messages in the military: the primary outcomes did not differ; fewer people attempted suicide, a secondary outcome.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Randomized trial of brief caring text messages added to standard care for soldiers and Marines at risk of suicide. It supports note 140 on The Psychiatry Canon, which had reported the fall in attempts without saying that both primary outcomes were nonsignificant. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "danielsdottir-2024-aces-twins",
+      "type": "primary-study",
+      "citation": {
+        "title": "Adverse Childhood Experiences and Adult Mental Health Outcomes",
+        "authors": [
+          {
+            "family": "Daníelsdóttir",
+            "given": "HB"
+          },
+          {
+            "family": "Aspelund",
+            "given": "T"
+          },
+          {
+            "family": "Shen",
+            "given": "Q"
+          },
+          {
+            "family": "et al.",
+            "given": ""
+          }
+        ],
+        "organization": "",
+        "year": 2024,
+        "journal": "JAMA Psychiatry",
+        "volume": "81",
+        "pages": "586-594",
+        "doi": "10.1001/jamapsychiatry.2024.0039",
+        "pmid": "38446452",
+        "url": "https://doi.org/10.1001/jamapsychiatry.2024.0039"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 38446452 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Swedish cohort of 25 252 adult twins comparing twin pairs who differed in childhood adversity. It supports note 160 on The Psychiatry Canon, which had said that familial confounding weakens most of the associations, with sexual abuse the exception, and had not said that the associations remain. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "twin cohort study (discordant twin pairs)",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "trauma"
+        ],
+        "clerkshipRelevance": "In twins, the link between childhood adversity and adult psychiatric disorder weakens but remains after accounting for shared genes and environment.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Swedish cohort of 25 252 adult twins comparing twin pairs who differed in childhood adversity. It supports note 160 on The Psychiatry Canon, which had said that familial confounding weakens most of the associations, with sexual abuse the exception, and had not said that the associations remain. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "semkovska-2010-ect-cognition",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Objective cognitive performance associated with electroconvulsive therapy for depression: a systematic review and meta-analysis",
+        "authors": [
+          {
+            "family": "Semkovska",
+            "given": "M"
+          },
+          {
+            "family": "McLoughlin",
+            "given": "DM"
+          }
+        ],
+        "organization": "",
+        "year": 2010,
+        "journal": "Biol Psychiatry",
+        "volume": "68",
+        "pages": "568-577",
+        "doi": "10.1016/j.biopsych.2010.06.009",
+        "pmid": "20673880",
+        "url": "https://doi.org/10.1016/j.biopsych.2010.06.009"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 20673880 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Meta-analysis of 84 studies that tested cognition before and after ECT with standardized tests. It supports note 165 on The Psychiatry Canon. The authors found no standardized tests of retrograde amnesia, so the result does not cover loss of past memories. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "ect",
+          "cognition"
+        ],
+        "clerkshipRelevance": "Cognitive effects of ECT on standardized tests are mainly limited to the first 3 days; standardized tests of retrograde amnesia were not found.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Meta-analysis of 84 studies that tested cognition before and after ECT with standardized tests. It supports note 165 on The Psychiatry Canon. The authors found no standardized tests of retrograde amnesia, so the result does not cover loss of past memories. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "goodwin-2022-psilocybin-trd",
+      "type": "primary-study",
+      "citation": {
+        "title": "Single-Dose Psilocybin for a Treatment-Resistant Episode of Major Depression",
+        "authors": [
+          {
+            "family": "Goodwin",
+            "given": "GM"
+          },
+          {
+            "family": "Aaronson",
+            "given": "ST"
+          },
+          {
+            "family": "Alvarez",
+            "given": "O"
+          },
+          {
+            "family": "et al.",
+            "given": ""
+          }
+        ],
+        "organization": "",
+        "year": 2022,
+        "journal": "N Engl J Med",
+        "volume": "387",
+        "pages": "1637-1648",
+        "doi": "10.1056/NEJMoa2206443",
+        "pmid": "36322843",
+        "url": "https://doi.org/10.1056/NEJMoa2206443"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 36322843 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Phase 2 double-blind trial of a single dose of psilocybin with psychological support, funded by its maker. It supports note 174 on The Psychiatry Canon, whose remission rates (29% vs 7%) are not in the abstract. Sustained response at 12 weeks did not generally support the primary result. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial (phase 2)",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "depression"
+        ],
+        "clerkshipRelevance": "Phase 2 trial in treatment-resistant depression: a single 25 mg dose of psilocybin lowered depression scores more than 1 mg at 3 weeks, with adverse effects.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Phase 2 double-blind trial of a single dose of psilocybin with psychological support, funded by its maker. It supports note 174 on The Psychiatry Canon, whose remission rates (29% vs 7%) are not in the abstract. Sustained response at 12 weeks did not generally support the primary result. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "trivedi-2021-adapt-2",
+      "type": "primary-study",
+      "citation": {
+        "title": "Bupropion and Naltrexone in Methamphetamine Use Disorder",
+        "authors": [
+          {
+            "family": "Trivedi",
+            "given": "MH"
+          },
+          {
+            "family": "Walker",
+            "given": "R"
+          },
+          {
+            "family": "Ling",
+            "given": "W"
+          },
+          {
+            "family": "et al.",
+            "given": ""
+          }
+        ],
+        "organization": "",
+        "year": 2021,
+        "journal": "N Engl J Med",
+        "volume": "384",
+        "pages": "140-153",
+        "doi": "10.1056/NEJMoa2020214",
+        "pmid": "33497547",
+        "url": "https://doi.org/10.1056/NEJMoa2020214"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 33497547 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Multisite double-blind trial in adults with moderate or severe methamphetamine use disorder. It supports note 180 on The Psychiatry Canon, which had called it the first positive drug trial, a statement the abstract does not make. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial (two-stage, sequential parallel comparison)",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "stimulant use disorder",
+          "pharmacotherapy"
+        ],
+        "clerkshipRelevance": "ADAPT-2: extended-release naltrexone plus bupropion beat placebo in methamphetamine use disorder, with a low response rate (13.6% vs 2.5%).",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Multisite double-blind trial in adults with moderate or severe methamphetamine use disorder. It supports note 180 on The Psychiatry Canon, which had called it the first positive drug trial, a statement the abstract does not make. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "degenhardt-2023-buprenorphine-methadone",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Buprenorphine versus methadone for the treatment of opioid dependence: a systematic review and meta-analysis of randomised and observational studies",
+        "authors": [
+          {
+            "family": "Degenhardt",
+            "given": "L"
+          },
+          {
+            "family": "Clark",
+            "given": "B"
+          },
+          {
+            "family": "Macpherson",
+            "given": "G"
+          },
+          {
+            "family": "Leppan",
+            "given": "O"
+          },
+          {
+            "family": "Nielsen",
+            "given": "S"
+          },
+          {
+            "family": "Zahra",
+            "given": "E"
+          },
+          {
+            "family": "Larance",
+            "given": "B"
+          },
+          {
+            "family": "Kimber",
+            "given": "J"
+          },
+          {
+            "family": "Martino-Burke",
+            "given": "D"
+          },
+          {
+            "family": "Hickman",
+            "given": "M"
+          },
+          {
+            "family": "Farrell",
+            "given": "M"
+          }
+        ],
+        "organization": "",
+        "year": 2023,
+        "journal": "Lancet Psychiatry",
+        "volume": "10",
+        "pages": "386-402",
+        "doi": "10.1016/S2215-0366(23)00095-0",
+        "pmid": "37167985",
+        "url": "https://doi.org/10.1016/S2215-0366(23)00095-0"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 37167985 and Crossref record for the DOI: title, first author, year, volume and first page match; a published correction exists (see the note); no retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Meta-analysis of randomized and observational studies comparing buprenorphine with methadone for opioid dependence. It supports note 185 on The Psychiatry Canon, which had said that buprenorphine was safer. A published correction (Lancet Psychiatry 2024;11(4):e8, PMID 38368898, DOI 10.1016/S2215-0366(24)00004-X) has no PubMed abstract; its text was not retrieved, so its content has NOT been read. The sentences used here are the ones the PubMed abstract of the article carries. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "corrected",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "opioid use disorder",
+          "buprenorphine"
+        ],
+        "clerkshipRelevance": "Methadone keeps people in treatment better than sublingual buprenorphine; on other outcomes the two differ little, on small numbers of studies.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Meta-analysis of randomized and observational studies comparing buprenorphine with methadone for opioid dependence. It supports note 185 on The Psychiatry Canon, which had said that buprenorphine was safer. A published correction (Lancet Psychiatry 2024;11(4):e8, PMID 38368898, DOI 10.1016/S2215-0366(24)00004-X) has no PubMed abstract; its text was not retrieved, so its content has NOT been read. The sentences used here are the ones the PubMed abstract of the article carries. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ogonah-2023-forensic-violence-risk-tools",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Violence risk assessment instruments in forensic psychiatric populations: a systematic review and meta-analysis",
+        "authors": [
+          {
+            "family": "Ogonah",
+            "given": "MGT"
+          },
+          {
+            "family": "Seyedsalehi",
+            "given": "A"
+          },
+          {
+            "family": "Whiting",
+            "given": "D"
+          },
+          {
+            "family": "Fazel",
+            "given": "S"
+          }
+        ],
+        "organization": "",
+        "year": 2023,
+        "journal": "Lancet Psychiatry",
+        "volume": "10",
+        "pages": "780-789",
+        "doi": "10.1016/S2215-0366(23)00256-0",
+        "pmid": "37739584",
+        "url": "https://doi.org/10.1016/S2215-0366(23)00256-0"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 37739584 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Meta-analysis of violence risk tools in people discharged from forensic hospitals. It supports the HCR-20 line on Evidence-Based Inpatient Psychiatry, which had given the figure to version 3; the pooled estimate is for version 2. The authors rate 49 of 50 studies at high risk of bias. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "violence",
+          "risk-assessment"
+        ],
+        "clerkshipRelevance": "In forensic populations violence risk tools predict reoffending moderately at best; the HCR-20 figure (AUC 0.69) is for version 2.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Meta-analysis of violence risk tools in people discharged from forensic hospitals. It supports the HCR-20 line on Evidence-Based Inpatient Psychiatry, which had given the figure to version 3; the pooled estimate is for version 2. The authors rate 49 of 50 studies at high risk of bias. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "atdjian-2024-cessation-seclusion-restraint",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "Toward the Cessation of Seclusion and Mechanical Restraint Use in Psychiatric Hospitals: A Call for Regulatory Action",
+        "authors": [
+          {
+            "family": "Atdjian",
+            "given": "S"
+          },
+          {
+            "family": "Huckshorn",
+            "given": "KA"
+          }
+        ],
+        "organization": "",
+        "year": 2024,
+        "journal": "Psychiatr Serv",
+        "volume": "75",
+        "pages": "64-71",
+        "doi": "10.1176/appi.ps.202100538",
+        "pmid": "37461820",
+        "url": "https://doi.org/10.1176/appi.ps.202100538"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 37461820 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Policy paper that describes two public hospital experiences with the six core strategies. It supports the Pennsylvania line on Evidence-Based Inpatient Psychiatry, which had said near-cessation. A description, not a controlled study. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "policy paper describing hospital experience (uncontrolled)",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "restraint",
+          "trauma-informed"
+        ],
+        "clerkshipRelevance": "Pennsylvania State hospitals report nearly 10 years without seclusion or mechanical restraint while adhering to the six core strategies.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Policy paper that describes two public hospital experiences with the six core strategies. It supports the Pennsylvania line on Evidence-Based Inpatient Psychiatry, which had said near-cessation. A description, not a controlled study. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lin-2023-delirium-tools-older-adults",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Delirium assessment tools among hospitalized older adults: A systematic review and metaanalysis of diagnostic accuracy",
+        "authors": [
+          {
+            "family": "Lin",
+            "given": "CJ"
+          },
+          {
+            "family": "Su",
+            "given": "IC"
+          },
+          {
+            "family": "Huang",
+            "given": "SW"
+          },
+          {
+            "family": "Chen",
+            "given": "PY"
+          },
+          {
+            "family": "Traynor",
+            "given": "V"
+          },
+          {
+            "family": "Chang",
+            "given": "HR"
+          },
+          {
+            "family": "Liu",
+            "given": "IH"
+          },
+          {
+            "family": "Lai",
+            "given": "YS"
+          },
+          {
+            "family": "Lee",
+            "given": "HC"
+          },
+          {
+            "family": "Rolls",
+            "given": "K"
+          },
+          {
+            "family": "Chiu",
+            "given": "HY"
+          }
+        ],
+        "organization": "",
+        "year": 2023,
+        "journal": "Ageing Res Rev",
+        "volume": "90",
+        "pages": "102025",
+        "doi": "10.1016/j.arr.2023.102025",
+        "pmid": "37527704",
+        "url": "https://doi.org/10.1016/j.arr.2023.102025"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 37527704 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Meta-analysis of 38 diagnostic studies in hospitalized older adults comparing the 4AT, the Nu-DESC and the CAM. It supports the CAM line on Evidence-Based Inpatient Psychiatry, which had left out the setting, the two other tools and the sensitivity. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis (diagnostic accuracy)",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "delirium",
+          "screening",
+          "geriatric"
+        ],
+        "clerkshipRelevance": "In hospitalized older adults the CAM is the most specific of three bedside delirium tools, with a sensitivity (0.80) like that of the others.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Meta-analysis of 38 diagnostic studies in hospitalized older adults comparing the 4AT, the Nu-DESC and the CAM. It supports the CAM line on Evidence-Based Inpatient Psychiatry, which had left out the setting, the two other tools and the sensitivity. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hshieh-2018-help-meta-analysis",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Hospital Elder Life Program: Systematic Review and Meta-analysis of Effectiveness",
+        "authors": [
+          {
+            "family": "Hshieh",
+            "given": "TT"
+          },
+          {
+            "family": "Yang",
+            "given": "T"
+          },
+          {
+            "family": "Gartaganis",
+            "given": "SL"
+          },
+          {
+            "family": "Yue",
+            "given": "J"
+          },
+          {
+            "family": "Inouye",
+            "given": "SK"
+          }
+        ],
+        "organization": "",
+        "year": 2018,
+        "journal": "Am J Geriatr Psychiatry",
+        "volume": "26",
+        "pages": "1015-1033",
+        "doi": "10.1016/j.jagp.2018.06.007",
+        "pmid": "30076080",
+        "url": "https://doi.org/10.1016/j.jagp.2018.06.007"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 30076080 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Meta-analysis of 14 studies of the Hospital Elder Life Program. It supports the prevention line and the table row on Evidence-Based Inpatient Psychiatry. The odds ratio of 0.47 means 53% lower odds, not 53% fewer cases. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "delirium",
+          "geriatric"
+        ],
+        "clerkshipRelevance": "The Hospital Elder Life Program roughly halves the odds of delirium in hospitalized older adults.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Meta-analysis of 14 studies of the Hospital Elder Life Program. It supports the prevention line and the table row on Evidence-Based Inpatient Psychiatry. The odds ratio of 0.47 means 53% lower odds, not 53% fewer cases. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lewis-2022-dexmedetomidine-ventilated-adults",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Dexmedetomidine vs other sedatives in critically ill mechanically ventilated adults: a systematic review and meta-analysis of randomized trials",
+        "authors": [
+          {
+            "family": "Lewis",
+            "given": "K"
+          },
+          {
+            "family": "Alshamsi",
+            "given": "F"
+          },
+          {
+            "family": "Carayannopoulos",
+            "given": "KL"
+          },
+          {
+            "family": "et al.",
+            "given": ""
+          }
+        ],
+        "organization": "",
+        "year": 2022,
+        "journal": "Intensive Care Med",
+        "volume": "48",
+        "pages": "811-840",
+        "doi": "10.1007/s00134-022-06712-2",
+        "pmid": "35648198",
+        "url": "https://doi.org/10.1007/s00134-022-06712-2"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 35648198 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Meta-analysis of 77 randomized trials in mechanically ventilated adults in intensive care. It supports the dexmedetomidine line on Evidence-Based Inpatient Psychiatry, which had not said that the patients were ventilated. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "delirium",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "In mechanically ventilated adults, dexmedetomidine lowers the risk of delirium compared with other sedatives and raises that of bradycardia and hypotension.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Meta-analysis of 77 randomized trials in mechanically ventilated adults in intensive care. It supports the dexmedetomidine line on Evidence-Based Inpatient Psychiatry, which had not said that the patients were ventilated. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "alvarez-marrodan-2014-maccat-t-spanish",
+      "type": "primary-study",
+      "citation": {
+        "title": "Spanish validation of the MacArthur Competence Assessment Tool for Treatment interview to assess patients competence to consent treatment",
+        "authors": [
+          {
+            "family": "Alvarez Marrodán",
+            "given": "I"
+          },
+          {
+            "family": "Baón Pérez",
+            "given": "B"
+          },
+          {
+            "family": "Navío Acosta",
+            "given": "M"
+          },
+          {
+            "family": "López-Antón",
+            "given": "R"
+          },
+          {
+            "family": "Lobo Escolar",
+            "given": "E"
+          },
+          {
+            "family": "Ventura Faci",
+            "given": "T"
+          }
+        ],
+        "organization": "",
+        "year": 2014,
+        "journal": "Med Clin (Barc)",
+        "volume": "143",
+        "pages": "201-204",
+        "doi": "10.1016/j.medcli.2013.07.029",
+        "pmid": "24216012",
+        "url": "https://doi.org/10.1016/j.medcli.2013.07.029"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 24216012 and Crossref record for the DOI: first author, year, volume and first page match, and Crossref carries the article's Spanish title; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Validation of the Spanish version of the MacCAT-T in 160 people. It supports the reliability figure on Evidence-Based Inpatient Psychiatry, whose lower limit had been 0.92. The range is across the instrument's four areas in this one study. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "instrument validation study",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "capacity"
+        ],
+        "clerkshipRelevance": "In the Spanish validation of the MacCAT-T, raters agreed closely in all four areas of capacity (ICC 0.91 to 0.98).",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Validation of the Spanish version of the MacCAT-T in 160 people. It supports the reliability figure on Evidence-Based Inpatient Psychiatry, whose lower limit had been 0.92. The range is across the instrument's four areas in this one study. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sheridan-rains-2019-involuntary-hospitalisation",
+      "type": "primary-study",
+      "citation": {
+        "title": "Variations in patterns of involuntary hospitalisation and in legal frameworks: an international comparative study",
+        "authors": [
+          {
+            "family": "Sheridan Rains",
+            "given": "L"
+          },
+          {
+            "family": "Zenina",
+            "given": "T"
+          },
+          {
+            "family": "Dias",
+            "given": "MC"
+          },
+          {
+            "family": "Jones",
+            "given": "R"
+          },
+          {
+            "family": "Jeffreys",
+            "given": "S"
+          },
+          {
+            "family": "Branthonne-Foster",
+            "given": "S"
+          },
+          {
+            "family": "Lloyd-Evans",
+            "given": "B"
+          },
+          {
+            "family": "Johnson",
+            "given": "S"
+          }
+        ],
+        "organization": "",
+        "year": 2019,
+        "journal": "Lancet Psychiatry",
+        "volume": "6",
+        "pages": "403-417",
+        "doi": "10.1016/S2215-0366(19)30090-2",
+        "pmid": "30954479",
+        "url": "https://doi.org/10.1016/S2215-0366(19)30090-2"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 30954479 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Comparison of 22 countries in Europe, Australia and New Zealand. It supports the involuntary-hospitalization line on Evidence-Based Inpatient Psychiatry, which had said that legislative, cultural and systemic factors drive the differences. Country-level data; the authors call the associations weak. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "international comparative study (ecological)",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "practice-inpatient",
+          "legal"
+        ],
+        "clerkshipRelevance": "Rates of involuntary hospitalisation differ up to about 20-fold between countries, and the differences are mostly unexplained: no relationship with the legal framework.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Comparison of 22 countries in Europe, Australia and New Zealand. It supports the involuntary-hospitalization line on Evidence-Based Inpatient Psychiatry, which had said that legislative, cultural and systemic factors drive the differences. Country-level data; the authors call the associations weak. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-jong-2016-compulsory-admissions",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Interventions to Reduce Compulsory Psychiatric Admissions: A Systematic Review and Meta-analysis",
+        "authors": [
+          {
+            "family": "de Jong",
+            "given": "MH"
+          },
+          {
+            "family": "Kamperman",
+            "given": "AM"
+          },
+          {
+            "family": "Oorschot",
+            "given": "M"
+          },
+          {
+            "family": "Priebe",
+            "given": "S"
+          },
+          {
+            "family": "Bramer",
+            "given": "W"
+          },
+          {
+            "family": "van de Sande",
+            "given": "R"
+          },
+          {
+            "family": "Van Gool",
+            "given": "AR"
+          },
+          {
+            "family": "Mulder",
+            "given": "CL"
+          }
+        ],
+        "organization": "",
+        "year": 2016,
+        "journal": "JAMA Psychiatry",
+        "volume": "73",
+        "pages": "657-664",
+        "doi": "10.1001/jamapsychiatry.2016.0501",
+        "pmid": "27249180",
+        "url": "https://doi.org/10.1001/jamapsychiatry.2016.0501"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 27249180 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Meta-analysis of 13 randomized trials of outpatient interventions meant to reduce compulsory admissions. It supports the advance-statement line on Evidence-Based Inpatient Psychiatry, whose figure from this paper was named but not on the page. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "practice-inpatient",
+          "shared-decision-making"
+        ],
+        "clerkshipRelevance": "Advance statements reduce compulsory admissions (RR 0.77); community treatment orders do not show a reduction.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Meta-analysis of 13 randomized trials of outpatient interventions meant to reduce compulsory admissions. It supports the advance-statement line on Evidence-Based Inpatient Psychiatry, whose figure from this paper was named but not on the page. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "morrato-2010-metabolic-testing",
+      "type": "primary-study",
+      "citation": {
+        "title": "Metabolic testing rates in 3 state Medicaid programs after FDA warnings and ADA/APA recommendations for second-generation antipsychotic drugs",
+        "authors": [
+          {
+            "family": "Morrato",
+            "given": "EH"
+          },
+          {
+            "family": "Druss",
+            "given": "B"
+          },
+          {
+            "family": "Hartung",
+            "given": "DM"
+          },
+          {
+            "family": "Valuck",
+            "given": "RJ"
+          },
+          {
+            "family": "Allen",
+            "given": "R"
+          },
+          {
+            "family": "Campagna",
+            "given": "E"
+          },
+          {
+            "family": "Newcomer",
+            "given": "JW"
+          }
+        ],
+        "organization": "",
+        "year": 2010,
+        "journal": "Arch Gen Psychiatry",
+        "volume": "67",
+        "pages": "17-24",
+        "doi": "10.1001/archgenpsychiatry.2009.179",
+        "pmid": "20048219",
+        "url": "https://doi.org/10.1001/archgenpsychiatry.2009.179"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 20048219 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Laboratory claims of 109 451 Medicaid patients who started a second-generation antipsychotic between 2002 and 2005. It supports the metabolic monitoring question on the rounds page, which had given about 44%, a figure this paper does not report. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "interrupted time-series analysis (Medicaid claims)",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "antipsychotics",
+          "screening"
+        ],
+        "clerkshipRelevance": "Metabolic testing before a second-generation antipsychotic was infrequent and hardly changed after the FDA's warning and the monitoring recommendations.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Laboratory claims of 109 451 Medicaid patients who started a second-generation antipsychotic between 2002 and 2005. It supports the metabolic monitoring question on the rounds page, which had given about 44%, a figure this paper does not report. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hashimoto-2021-lamotrigine-maintenance-cochrane",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Lamotrigine in the maintenance treatment of bipolar disorder",
+        "authors": [
+          {
+            "family": "Hashimoto",
+            "given": "Y"
+          },
+          {
+            "family": "Kotake",
+            "given": "K"
+          },
+          {
+            "family": "Watanabe",
+            "given": "N"
+          },
+          {
+            "family": "Fujiwara",
+            "given": "T"
+          },
+          {
+            "family": "Sakamoto",
+            "given": "S"
+          }
+        ],
+        "organization": "",
+        "year": 2021,
+        "journal": "Cochrane Database Syst Rev",
+        "volume": "9",
+        "pages": "CD013575",
+        "doi": "10.1002/14651858.CD013575.pub2",
+        "pmid": "34523118",
+        "url": "https://doi.org/10.1002/14651858.CD013575.pub2"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 34523118 and Crossref record for the DOI: title, first author and year match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Cochrane review of 11 randomized trials of lamotrigine for maintenance in bipolar disorder. It supports the two lamotrigine questions on the rounds page, which had said that lamotrigine does not prevent mania and had given a number needed to treat for depressive episodes. The placebo result is low certainty. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "Cochrane systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bipolar",
+          "relapse-prevention"
+        ],
+        "clerkshipRelevance": "In maintenance treatment, mania comes back less often on lamotrigine than on placebo, but about twice as often as on lithium.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Cochrane review of 11 randomized trials of lamotrigine for maintenance in bipolar disorder. It supports the two lamotrigine questions on the rounds page, which had said that lamotrigine does not prevent mania and had given a number needed to treat for depressive episodes. The placebo result is low certainty. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "goodwin-2004-lamotrigine-lithium-pooled",
+      "type": "primary-study",
+      "citation": {
+        "title": "A pooled analysis of 2 placebo-controlled 18-month trials of lamotrigine and lithium maintenance in bipolar I disorder",
+        "authors": [
+          {
+            "family": "Goodwin",
+            "given": "GM"
+          },
+          {
+            "family": "Bowden",
+            "given": "CL"
+          },
+          {
+            "family": "Calabrese",
+            "given": "JR"
+          },
+          {
+            "family": "Grunze",
+            "given": "H"
+          },
+          {
+            "family": "Kasper",
+            "given": "S"
+          },
+          {
+            "family": "White",
+            "given": "R"
+          },
+          {
+            "family": "Greene",
+            "given": "P"
+          },
+          {
+            "family": "Leadbetter",
+            "given": "R"
+          }
+        ],
+        "organization": "",
+        "year": 2004,
+        "journal": "J Clin Psychiatry",
+        "volume": "65",
+        "pages": "432-441",
+        "doi": "10.4088/jcp.v65n0321",
+        "pmid": "15096085",
+        "url": "https://doi.org/10.4088/jcp.v65n0321"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 15096085 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Pooled analysis of two placebo-controlled 18-month maintenance trials in bipolar I disorder. It supports the lamotrigine question on the rounds page. In analyses adjusted for index mood, only lithium beat placebo against mania. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "pooled analysis of two randomized controlled trials",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bipolar",
+          "lithium",
+          "relapse-prevention"
+        ],
+        "clerkshipRelevance": "Lamotrigine delays both poles of bipolar I disorder, depression more robustly than mania.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Pooled analysis of two placebo-controlled 18-month maintenance trials in bipolar I disorder. It supports the lamotrigine question on the rounds page. In analyses adjusted for index mood, only lithium beat placebo against mania. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "steinert-2017-psychodynamic-equivalence",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Psychodynamic Therapy: As Efficacious as Other Empirically Supported Treatments? A Meta-Analysis Testing Equivalence of Outcomes",
+        "authors": [
+          {
+            "family": "Steinert",
+            "given": "C"
+          },
+          {
+            "family": "Munder",
+            "given": "T"
+          },
+          {
+            "family": "Rabung",
+            "given": "S"
+          },
+          {
+            "family": "Hoyer",
+            "given": "J"
+          },
+          {
+            "family": "Leichsenring",
+            "given": "F"
+          }
+        ],
+        "organization": "",
+        "year": 2017,
+        "journal": "Am J Psychiatry",
+        "volume": "174",
+        "pages": "943-953",
+        "doi": "10.1176/appi.ajp.2017.17010057",
+        "pmid": "28541091",
+        "url": "https://doi.org/10.1176/appi.ajp.2017.17010057"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 28541091 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Formal equivalence test across 23 randomized trials. It supports the psychodynamic therapy question on the rounds page, which had said the comparison was with CBT; the comparators were treatments with established efficacy. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "psychotherapy",
+          "psychodynamic-mbt"
+        ],
+        "clerkshipRelevance": "Psychodynamic therapy was equivalent to treatments with established efficacy for target symptoms, in a formal equivalence test.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Formal equivalence test across 23 randomized trials. It supports the psychodynamic therapy question on the rounds page, which had said the comparison was with CBT; the comparators were treatments with established efficacy. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cuijpers-2025-cbt-unified-meta-analyses",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Cognitive Behavior Therapy for Mental Disorders in Adults: A Unified Series of Meta-Analyses",
+        "authors": [
+          {
+            "family": "Cuijpers",
+            "given": "P"
+          },
+          {
+            "family": "Harrer",
+            "given": "M"
+          },
+          {
+            "family": "Miguel",
+            "given": "C"
+          },
+          {
+            "family": "et al.",
+            "given": ""
+          }
+        ],
+        "organization": "",
+        "year": 2025,
+        "journal": "JAMA Psychiatry",
+        "volume": "82",
+        "pages": "563-571",
+        "doi": "10.1001/jamapsychiatry.2025.0482",
+        "pmid": "40238104",
+        "url": "https://doi.org/10.1001/jamapsychiatry.2025.0482"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 40238104 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Unified series of meta-analyses of 375 trials of CBT against inactive controls. It supports the CBT question on the rounds page, which had said the review confirmed efficacy across all major psychiatric conditions. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "cbt",
+          "psychotherapy"
+        ],
+        "clerkshipRelevance": "CBT is probably effective for depression, anxiety disorders, PTSD, OCD and eating disorders, and possibly for psychotic and bipolar disorders; the control condition matters.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Unified series of meta-analyses of 375 trials of CBT against inactive controls. It supports the CBT question on the rounds page, which had said the review confirmed efficacy across all major psychiatric conditions. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "breilmann-2019-benzodiazepines-panic-cochrane",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Benzodiazepines versus placebo for panic disorder in adults",
+        "authors": [
+          {
+            "family": "Breilmann",
+            "given": "J"
+          },
+          {
+            "family": "Girlanda",
+            "given": "F"
+          },
+          {
+            "family": "Guaiana",
+            "given": "G"
+          },
+          {
+            "family": "Barbui",
+            "given": "C"
+          },
+          {
+            "family": "Cipriani",
+            "given": "A"
+          },
+          {
+            "family": "Castellazzi",
+            "given": "M"
+          },
+          {
+            "family": "Bighelli",
+            "given": "I"
+          },
+          {
+            "family": "Davies",
+            "given": "SJ"
+          },
+          {
+            "family": "Furukawa",
+            "given": "TA"
+          },
+          {
+            "family": "Koesters",
+            "given": "M"
+          }
+        ],
+        "organization": "",
+        "year": 2019,
+        "journal": "Cochrane Database Syst Rev",
+        "volume": "3",
+        "pages": "CD010677",
+        "doi": "10.1002/14651858.CD010677.pub2",
+        "pmid": "30921478",
+        "url": "https://doi.org/10.1002/14651858.CD010677.pub2"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 30921478 and Crossref record for the DOI: title, first author and year match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Cochrane review of 24 placebo-controlled trials in panic disorder. It supports the benzodiazepine question on the rounds page, which had given the number needed to treat without saying that the trials were short and the evidence low quality. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "Cochrane systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "panic-disorder",
+          "anxiety",
+          "benzodiazepines"
+        ],
+        "clerkshipRelevance": "Short-term trials favour benzodiazepines over placebo in panic disorder (NNT 4), on low-quality evidence that says nothing about long-term use.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Cochrane review of 24 placebo-controlled trials in panic disorder. It supports the benzodiazepine question on the rounds page, which had given the number needed to treat without saying that the trials were short and the evidence low quality. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tsuda-2014-smoking-olanzapine-clozapine",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Meta-analysis: the effects of smoking on the disposition of two commonly used antipsychotic agents, olanzapine and clozapine",
+        "authors": [
+          {
+            "family": "Tsuda",
+            "given": "Y"
+          },
+          {
+            "family": "Saruwatari",
+            "given": "J"
+          },
+          {
+            "family": "Yasui-Furukori",
+            "given": "N"
+          }
+        ],
+        "organization": "",
+        "year": 2014,
+        "journal": "BMJ Open",
+        "volume": "4",
+        "pages": "e004216",
+        "doi": "10.1136/bmjopen-2013-004216",
+        "pmid": "24595134",
+        "url": "https://doi.org/10.1136/bmjopen-2013-004216"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 24595134 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Meta-analysis of seven olanzapine and four clozapine studies of concentration for dose in smokers and non-smokers. It supports the smoking question on the rounds page, whose key paper had been Nemeroff 1996, which is about newer antidepressants. The studies are associations; the page states no dose from this paper. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "meta-analysis of association studies",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "antipsychotics",
+          "clozapine",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "For the same dose, smokers have lower olanzapine and clozapine concentrations than non-smokers.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Meta-analysis of seven olanzapine and four clozapine studies of concentration for dose in smokers and non-smokers. It supports the smoking question on the rounds page, whose key paper had been Nemeroff 1996, which is about newer antidepressants. The studies are associations; the page states no dose from this paper. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cristea-2017-bpd-psychotherapies",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Efficacy of Psychotherapies for Borderline Personality Disorder: A Systematic Review and Meta-analysis",
+        "authors": [
+          {
+            "family": "Cristea",
+            "given": "IA"
+          },
+          {
+            "family": "Gentili",
+            "given": "C"
+          },
+          {
+            "family": "Cotet",
+            "given": "CD"
+          },
+          {
+            "family": "Palomba",
+            "given": "D"
+          },
+          {
+            "family": "Barbui",
+            "given": "C"
+          },
+          {
+            "family": "Cuijpers",
+            "given": "P"
+          }
+        ],
+        "organization": "",
+        "year": 2017,
+        "journal": "JAMA Psychiatry",
+        "volume": "74",
+        "pages": "319-328",
+        "doi": "10.1001/jamapsychiatry.2016.4287",
+        "pmid": "28249086",
+        "url": "https://doi.org/10.1001/jamapsychiatry.2016.4287"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 28249086 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Meta-analysis of 33 randomized trials. It supports a teaching point in the August 27 resident case, which had called the effects durable at follow-up; the authors call them particularly unstable at follow-up. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bpd-dbt-gpm",
+          "psychotherapy"
+        ],
+        "clerkshipRelevance": "Psychotherapies for borderline personality disorder beat controls, but the effects are small, inflated by bias and unstable at follow-up.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Meta-analysis of 33 randomized trials. It supports a teaching point in the August 27 resident case, which had called the effects durable at follow-up; the authors call them particularly unstable at follow-up. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lenze-2023-optimum",
+      "type": "primary-study",
+      "citation": {
+        "title": "Antidepressant Augmentation versus Switch in Treatment-Resistant Geriatric Depression",
+        "authors": [
+          {
+            "family": "Lenze",
+            "given": "EJ"
+          },
+          {
+            "family": "Mulsant",
+            "given": "BH"
+          },
+          {
+            "family": "Roose",
+            "given": "SP"
+          },
+          {
+            "family": "et al.",
+            "given": ""
+          }
+        ],
+        "organization": "",
+        "year": 2023,
+        "journal": "N Engl J Med",
+        "volume": "388",
+        "pages": "1067-1079",
+        "doi": "10.1056/NEJMoa2204462",
+        "pmid": "36867173",
+        "url": "https://doi.org/10.1056/NEJMoa2204462"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 36867173 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Two-step open-label trial in adults 60 or older with treatment-resistant depression. It supports a teaching point in the October 5 resident case, which had said augmentation outperformed switching for remission too; the authors call that difference numerical. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial (open label)",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "depression",
+          "antidepressants",
+          "geriatric"
+        ],
+        "clerkshipRelevance": "OPTIMUM: in older adults with treatment-resistant depression, adding aripiprazole improved well-being more than switching to bupropion; more remission, but only numerically.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Two-step open-label trial in adults 60 or older with treatment-resistant depression. It supports a teaching point in the October 5 resident case, which had said augmentation outperformed switching for remission too; the authors call that difference numerical. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cipriani-2011-acute-mania-nma",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Comparative efficacy and acceptability of antimanic drugs in acute mania: a multiple-treatments meta-analysis",
+        "authors": [
+          {
+            "family": "Cipriani",
+            "given": "A"
+          },
+          {
+            "family": "Barbui",
+            "given": "C"
+          },
+          {
+            "family": "Salanti",
+            "given": "G"
+          },
+          {
+            "family": "Rendell",
+            "given": "J"
+          },
+          {
+            "family": "Brown",
+            "given": "R"
+          },
+          {
+            "family": "Stockton",
+            "given": "S"
+          },
+          {
+            "family": "Purgato",
+            "given": "M"
+          },
+          {
+            "family": "Spineli",
+            "given": "LM"
+          },
+          {
+            "family": "Goodwin",
+            "given": "GM"
+          },
+          {
+            "family": "Geddes",
+            "given": "JR"
+          }
+        ],
+        "organization": "",
+        "year": 2011,
+        "journal": "Lancet",
+        "volume": "378",
+        "pages": "1306-1315",
+        "doi": "10.1016/S0140-6736(11)60873-8",
+        "pmid": "21851976",
+        "url": "https://doi.org/10.1016/S0140-6736(11)60873-8"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 21851976 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Multiple-treatments meta-analysis of 68 randomised trials in acute mania, with outcomes at 3 weeks. It supports two lines in the September 28 resident case, which had said antipsychotics act faster (the paper compares efficacy, not speed), and the rounds page's line that lamotrigine does not treat acute mania. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / network meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bipolar",
+          "mania",
+          "antipsychotics"
+        ],
+        "clerkshipRelevance": "In acute mania antipsychotics beat mood stabilisers overall; lamotrigine, gabapentin and topiramate did not beat placebo.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Multiple-treatments meta-analysis of 68 randomised trials in acute mania, with outcomes at 3 weeks. It supports two lines in the September 28 resident case, which had said antipsychotics act faster (the paper compares efficacy, not speed), and the rounds page's line that lamotrigine does not treat acute mania. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "yildiz-2023-bipolar-depression-nma",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Comparative efficacy and tolerability of pharmacological interventions for acute bipolar depression in adults: a systematic review and network meta-analysis",
+        "authors": [
+          {
+            "family": "Yildiz",
+            "given": "A"
+          },
+          {
+            "family": "Siafis",
+            "given": "S"
+          },
+          {
+            "family": "Mavridis",
+            "given": "D"
+          },
+          {
+            "family": "Vieta",
+            "given": "E"
+          },
+          {
+            "family": "Leucht",
+            "given": "S"
+          }
+        ],
+        "organization": "",
+        "year": 2023,
+        "journal": "Lancet Psychiatry",
+        "volume": "10",
+        "pages": "693-705",
+        "doi": "10.1016/S2215-0366(23)00199-2",
+        "pmid": "37595997",
+        "url": "https://doi.org/10.1016/S2215-0366(23)00199-2"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 37595997 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Network meta-analysis of 101 randomised trials in acute bipolar depression. It supports note 73 on The Psychiatry Canon, which had named four drugs and said that lithium was not effective; the abstract names seven and does not mention lithium. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / network meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bipolar",
+          "depression",
+          "antipsychotics"
+        ],
+        "clerkshipRelevance": "Acute bipolar depression: seven options beat placebo with moderate confidence, from olanzapine-fluoxetine (largest effect) to lamotrigine (smallest).",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Network meta-analysis of 101 randomised trials in acute bipolar depression. It supports note 73 on The Psychiatry Canon, which had named four drugs and said that lithium was not effective; the abstract names seven and does not mention lithium. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mccauley-2018-dbt-adolescents",
+      "type": "primary-study",
+      "citation": {
+        "title": "Efficacy of Dialectical Behavior Therapy for Adolescents at High Risk for Suicide: A Randomized Clinical Trial",
+        "authors": [
+          {
+            "family": "McCauley",
+            "given": "E"
+          },
+          {
+            "family": "Berk",
+            "given": "MS"
+          },
+          {
+            "family": "Asarnow",
+            "given": "JR"
+          },
+          {
+            "family": "Adrian",
+            "given": "M"
+          },
+          {
+            "family": "Cohen",
+            "given": "J"
+          },
+          {
+            "family": "Korslund",
+            "given": "K"
+          },
+          {
+            "family": "Avina",
+            "given": "C"
+          },
+          {
+            "family": "Hughes",
+            "given": "J"
+          },
+          {
+            "family": "Harned",
+            "given": "M"
+          },
+          {
+            "family": "Gallop",
+            "given": "R"
+          },
+          {
+            "family": "Linehan",
+            "given": "MM"
+          }
+        ],
+        "organization": "",
+        "year": 2018,
+        "journal": "JAMA Psychiatry",
+        "volume": "75",
+        "pages": "777-785",
+        "doi": "10.1001/jamapsychiatry.2018.1109",
+        "pmid": "29926087",
+        "url": "https://doi.org/10.1001/jamapsychiatry.2018.1109"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 29926087 and Crossref record for the DOI: title, first author, year, volume and first page match; a published correction exists (see the note); no retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Randomized trial of DBT against individual and group supportive therapy in 173 adolescents at high risk of suicide. It supports note 91 on The Psychiatry Canon, which had left out that the difference was no longer significant from 6 to 12 months. A published correction (JAMA Psychiatry 2018;75(8):867, PMID 30073312) is titled \"Changes to Conflict of Interest Disclosures\"; it does not concern the results. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "multicenter randomized clinical trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "corrected",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "suicide",
+          "self-harm",
+          "psychotherapy",
+          "adolescents"
+        ],
+        "clerkshipRelevance": "DBT in adolescents at high risk of suicide: better than supportive therapy after 6 months of treatment; no significant difference from 6 to 12 months.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Randomized trial of DBT against individual and group supportive therapy in 173 adolescents at high risk of suicide. It supports note 91 on The Psychiatry Canon, which had left out that the difference was no longer significant from 6 to 12 months. A published correction (JAMA Psychiatry 2018;75(8):867, PMID 30073312) is titled \"Changes to Conflict of Interest Disclosures\"; it does not concern the results. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stetler-2011-depression-hpa",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Depression and hypothalamic-pituitary-adrenal activation: a quantitative summary of four decades of research",
+        "authors": [
+          {
+            "family": "Stetler",
+            "given": "C"
+          },
+          {
+            "family": "Miller",
+            "given": "GE"
+          }
+        ],
+        "organization": "",
+        "year": 2011,
+        "journal": "Psychosom Med",
+        "volume": "73",
+        "pages": "114-126",
+        "doi": "10.1097/PSY.0b013e31820ad12b",
+        "pmid": "21257974",
+        "url": "https://doi.org/10.1097/PSY.0b013e31820ad12b"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 21257974 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Meta-analysis of 361 studies of the HPA axis in depression. It supports note 149 on The Psychiatry Canon, which had left out that the effect was almost halved in studies that met minimal methodological standards. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "depression",
+          "neurobiology"
+        ],
+        "clerkshipRelevance": "Cortisol runs higher in depression (d 0.60), by about half as much in the better studies (d 0.33); the link is strongest in older inpatients with melancholic or psychotic features.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Meta-analysis of 361 studies of the HPA axis in depression. It supports note 149 on The Psychiatry Canon, which had left out that the effect was almost halved in studies that met minimal methodological standards. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mcknight-2012-lithium-toxicity",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Lithium toxicity profile: a systematic review and meta-analysis",
+        "authors": [
+          {
+            "family": "McKnight",
+            "given": "RF"
+          },
+          {
+            "family": "Adida",
+            "given": "M"
+          },
+          {
+            "family": "Budge",
+            "given": "K"
+          },
+          {
+            "family": "Stockton",
+            "given": "S"
+          },
+          {
+            "family": "Goodwin",
+            "given": "GM"
+          },
+          {
+            "family": "Geddes",
+            "given": "JR"
+          }
+        ],
+        "organization": "",
+        "year": 2012,
+        "journal": "Lancet",
+        "volume": "379",
+        "pages": "721-728",
+        "doi": "10.1016/S0140-6736(11)61516-X",
+        "pmid": "22265699",
+        "url": "https://doi.org/10.1016/S0140-6736(11)61516-X"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 22265699 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Meta-analysis of 385 studies of lithium's adverse effects. It supports rounds question 24, which had credited this odds ratio to a 2023 review and had added a prevalence (about 14%) that neither abstract gives for lithium. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bipolar",
+          "lithium",
+          "monitoring"
+        ],
+        "clerkshipRelevance": "Lithium's harms, pooled: clinical hypothyroidism was more common than on placebo (OR 5.78); parathyroid hormone and calcium rose.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Meta-analysis of 385 studies of lithium's adverse effects. It supports rounds question 24, which had credited this odds ratio to a 2023 review and had added a prevalence (about 14%) that neither abstract gives for lithium. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fayyad-2017-adult-adhd-world-mental-health",
+      "type": "primary-study",
+      "citation": {
+        "title": "The descriptive epidemiology of DSM-IV Adult ADHD in the World Health Organization World Mental Health Surveys",
+        "authors": [
+          {
+            "family": "Fayyad",
+            "given": "J"
+          },
+          {
+            "family": "Sampson",
+            "given": "NA"
+          },
+          {
+            "family": "Hwang",
+            "given": "I"
+          },
+          {
+            "family": "et al.",
+            "given": ""
+          }
+        ],
+        "organization": "",
+        "year": 2017,
+        "journal": "Atten Defic Hyperact Disord",
+        "volume": "9",
+        "pages": "47-65",
+        "doi": "10.1007/s12402-016-0208-3",
+        "pmid": "27866355",
+        "url": "https://doi.org/10.1007/s12402-016-0208-3"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 27866355 and Crossref record for the DOI: title, volume and pages match; Crossref names the survey collaborators first and gives the online year, 2016; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Pooled report of 20 national or regional surveys (26,744 respondents) in the WHO World Mental Health Surveys. It supports rounds question 84, which had said that up to 70% of childhood cases persist, a figure the paper it named does not give. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "cross-national population surveys",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "adhd",
+          "epidemiology"
+        ],
+        "clerkshipRelevance": "Adult ADHD across 20 World Mental Health Surveys: 2.8% on average; 57% of childhood cases still had it as adults.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Pooled report of 20 national or regional surveys (26,744 respondents) in the WHO World Mental Health Surveys. It supports rounds question 84, which had said that up to 70% of childhood cases persist, a figure the paper it named does not give. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "olagunju-2024-adult-adhd-review",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "Attention-Deficit/Hyperactivity Disorder in Adults",
+        "authors": [
+          {
+            "family": "Olagunju",
+            "given": "AE"
+          },
+          {
+            "family": "Ghoddusi",
+            "given": "F"
+          }
+        ],
+        "organization": "",
+        "year": 2024,
+        "journal": "Am Fam Physician",
+        "volume": "110",
+        "pages": "157-166",
+        "doi": "",
+        "pmid": "39172673",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39172673/"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 39172673: title, first author, year, volume and pages. The journal gives this article no DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-27",
+        "note": "Review for family physicians of ADHD in adults. It is the key paper of rounds question 84, whose prevalence figure (2.5–2.8%) had come from elsewhere and did not match it. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "Narrative clinical review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "adhd",
+          "diagnosis"
+        ],
+        "clerkshipRelevance": "Family medicine review of adult ADHD: history, symptom scales and collateral information; it puts prevalence at 14.6% of U.S. adults.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Review for family physicians of ADHD in adults. It is the key paper of rounds question 84, whose prevalence figure (2.5–2.8%) had come from elsewhere and did not match it. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
     }
   ]
 }
