@@ -19,7 +19,8 @@ const F = new Function(`
   return { FD_PLAYER_KEY, FD_PLAYER_MAX, FD_PLAYER_RATES, fdPlayerClock, fdPlayerSpoken, fdPlayerSeconds,
     fdPlayerNextRate, fdPlayerParse, fdPlayerKeep, fdPlayerPlace, fdPlayerTrack, fdPlayerButtonText,
     fdPlayerButtonHtml, fdPlayerMarkup, fdPlayerStore, fdPlayerInstall, fdPlayerList, fdPlayerListAt,
-    fdPlayerListText, fdPlayerListIdle, fdPlayerListHtml, fdPlayerReadingLine, fdPlayerReading, fdPlayerAsk };
+    fdPlayerListText, fdPlayerListIdle, fdPlayerListHtml, fdPlayerReadingLine, fdPlayerReading, fdPlayerAsk,
+    fdPlayerMissed, fdPlayerMissedIdle, fdPlayerMissedNote };
 `)();
 
 // A native player the way the markdown leaves it: an <audio> beside the words that name it.
@@ -224,6 +225,34 @@ test('a week\'s questions are on all its papers, ten at most, and a reading adds
     href: '?tool=review.html&lane=landmark&deck=AR-24,AR-06', text: '10 questions', label: '10 questions on these papers' });
   assert.equal(F.fdPlayerAsk(week, { LM_08: ['AR-06', 6] }).label, '6 questions on STAR*D', 'one paper with a quiz is named');
   assert.equal(F.fdPlayerAsk(week.slice(2), { LM_08: ['AR-06', 6] }), null, 'a week of readings');
+});
+
+test('what a practice session missed: each page with a narration here, once, in the receipt\'s order', () => {
+  const voices = { 'mood.md': { src: 'https://pub-example.r2.dev/m.mp3', minutes: 7 }, 'risk.md': { src: 'https://pub-example.r2.dev/r.mp3', minutes: 9 } };
+  const missed = (refs) => F.fdPlayerMissed(refs, (ref) => ({ 'mood.md': 'Mood', 'risk.md': 'Risk <1>' })[ref], (ref) => voices[ref]);
+  const list = missed(['risk.md', 'unspoken.md', 'mood.md', '', 'risk.md', 'constructor']);
+  assert.deepEqual(list.map((r) => [r.title, r.ref, r.narration, r.by, r.length]), [
+    ['Risk <1>', 'risk.md', true, 'AI narration', 0],
+    ['Mood', 'mood.md', true, 'AI narration', 0],
+  ], 'whole minutes are never passed on as the exact length');
+  assert.equal(F.fdPlayerMissedIdle(list), 'Hear 2 of these pages · 16 min');
+  assert.equal(F.fdPlayerMissedNote(list), 'Risk <1>, then Mood. An AI voice; the written version is the reference.');
+  assert.equal(F.fdPlayerMissedIdle(list.slice(1)), 'Hear Mood · 7 min', 'one page goes by its name');
+  assert.equal(F.fdPlayerMissedNote(list.slice(1)), 'An AI voice; the written version is the reference.');
+  assert.deepEqual(missed(['unspoken.md']), [], 'nothing to hear, nothing offered');
+});
+
+test('the receipt still has the three things the listening row is hung on', () => {
+  // The bar reads the receipt from outside (offerMissed), so a renamed class there would only make
+  // the row disappear. The rows and the pages they name are the shared snippet's own words.
+  const receipt = new Function(`${read(`${BUILD}/session_receipt.js`)}\nreturn cwReceipt;`)();
+  const { html } = receipt({ headline: 'x', reread: [{ title: 'q', ref: 'mood.md', refTitle: 'Mood' }] });
+  assert.match(html, /^<section class="cw-receipt"/);
+  assert.match(html, /<div class="cw-receipt__item">.*<a class="cw-receipt__link"[^>]* data-cw-receipt-ref="mood\.md"/);
+  for (const name of ['.cw-receipt', '.cw-receipt__item', '[data-cw-receipt-ref]']) assert.ok(src.includes(name), name);
+  for (const name of ['cw-receipt__tag', 'cw-receipt__btn', 'cw-receipt__note']) {
+    assert.ok(src.includes(name) && html.concat(read(`${BUILD}/session_receipt.js`)).includes(`.${name}{`), name);
+  }
 });
 
 test('on a week\'s own page the block has one place: under the reading line', () => {

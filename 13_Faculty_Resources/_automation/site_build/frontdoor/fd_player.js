@@ -36,6 +36,12 @@
    where it takes the place of the controls on a phone. A week's list offers the questions on all its
    papers. The link opens Spaced Review on just those, so an answer joins the learner's own schedule.
 
+   WHAT A PRACTICE SESSION MISSED: Practice Questions, Daily Review and the exam-style sets end on one
+   receipt (session_receipt.js), whose "Worth a second look" rows name the pages to read again. When
+   some of those pages have a narration here, one more row offers them as a list to hear, in the order
+   of the receipt. The bar adds that row to the tool's page while it is open; the tool itself knows
+   nothing of it, and opened on its own it shows none.
+
    Speed starts at normal and changes only when the learner changes it: in the one trial the library
    leans on, 1.5x cost recall on one of two quizzes (doi 10.5811/westjem.2017.10.36027).
 
@@ -180,6 +186,12 @@ function fdPlayerAsk(list, quizzes){
     label:text+' on '+(ids.length>1?'these papers':title)};
 }
 
+/* What a list plays, in words: "Mood, Psychosis, then Suicide Risk". */
+function fdPlayerThen(names){
+  var last=names[names.length-1];
+  return names.length===1?last:names.slice(0,-1).join(', ')+', then '+last;
+}
+
 /* "This week's listening" as a block: its button, and a line that names what it plays, in order, and
    the questions to try afterwards (ask, from fdPlayerAsk, when its papers have any). */
 function fdPlayerListHtml(list, button, ask){
@@ -188,10 +200,37 @@ function fdPlayerListHtml(list, button, ask){
     var name=fdEsc(list[i].title);
     names.push(list[i].narration?'<a href="?page='+encodeURIComponent(list[i].ref)+'">'+name+'</a>':name);
   }
-  var order=one?names[0]:'In order: '+names.slice(0,-1).join(', ')+', then '+names[names.length-1];
+  var order=(one?'':'In order: ')+fdPlayerThen(names);
   return '<section class="fd-weekly" aria-label="This week\'s listening">'+button+
     '<p class="fd-weekly__note">'+order+'. '+
     (ask?'Afterwards: <a href="'+fdEsc(ask.href)+'">'+fdEsc(ask.label)+'</a>. ':'')+(one?'An AI voice; the written version is':'AI voices; the written versions are')+' the reference.</p></section>';
+}
+
+/* The pages a practice session sent the learner back to that have a narration here, once each, in the
+   receipt's own order: recordings the bar can play. refs: the pages its rows name. voiceOf(ref) gives
+   {src, minutes}. Whole minutes are all the site knows before a file has answered, so they stay out
+   of `length`, which the bar would show as the exact time. */
+function fdPlayerMissed(refs, nameOf, voiceOf){
+  var out=[], seen={};
+  for(var i=0;i<refs.length;i++){
+    var ref=refs[i], voice=ref&&voiceOf(ref);
+    if(!voice||!voice.src||seen[voice.src]) continue;
+    seen[voice.src]=true;
+    out.push({src:voice.src, title:nameOf(ref), ref:ref, page:'Worth a second look', narration:true,
+      by:'AI narration', length:0, minutes:Math.max(1,fdPlayerNum(voice.minutes))});
+  }
+  return out;
+}
+/* The words on its button, and under it: which pages, in what order. */
+function fdPlayerMissedIdle(list){
+  var total=0;
+  for(var i=0;i<list.length;i++) total+=list[i].minutes;
+  return 'Hear '+(list.length===1?list[0].title:list.length+' of these pages')+' · '+total+' min';
+}
+function fdPlayerMissedNote(list){
+  var names=[];
+  for(var i=0;i<list.length;i++) names.push(list[i].title);
+  return (names.length===1?'':fdPlayerThen(names)+'. ')+'An AI voice; the written version is the reference.';
 }
 
 /* The "Suggested reading" line of a week's own page, which the block answers, or null. */
@@ -288,12 +327,14 @@ function fdPlayerInstall(opts){
   var store=o.store===undefined?fdPlayerStore(win):o.store;
   var clock=typeof o.now==='function'?o.now:function(){ return Date.now(); };
   var saved=fdPlayerParse(readStore()), track=null, state='idle', ui=null, startAt=-1, savedAt=0, tracks={}, wanted='', holds=null, heard=0, loose=[];
-  /* weeks: each week's list, {page, list, idle, ask}, by its number. queue: the one the bar is
-     playing, {week, list, at}, or null for a recording on its own. */
-  var weeks={}, queue=null, n, rows;
+  /* weeks: each week's list, {name, page, list, idle, ask}, by its number, and beside them what a
+     practice session missed, by its recordings. queue: the one the bar is playing, {week, list, at},
+     or null for a recording on its own. missed: the button for that last kind on the tool that is
+     open, {key, button}, or null. */
+  var weeks={}, queue=null, missed=null, n, rows;
   for(n in o.weeks||{}) if(Object.prototype.hasOwnProperty.call(o.weeks,n)){
     rows=fdPlayerList(o.weeks[n],o.nameOf);
-    weeks[n]={page:o.weeks[n].page||'',list:rows,idle:fdPlayerListIdle(rows),ask:fdPlayerAsk(rows,o.quizzes)};
+    weeks[n]={name:"This week's listening",page:o.weeks[n].page||'',list:rows,idle:fdPlayerListIdle(rows),ask:fdPlayerAsk(rows,o.quizzes)};
   }
 
   function readStore(){ try{ return store?store.getItem(FD_PLAYER_KEY):null; }catch(_){ return null; } }
@@ -303,7 +344,8 @@ function fdPlayerInstall(opts){
     if(!track) return;
     var disk=fdPlayerParse(readStore());
     saved=fdPlayerKeep({rate:saved.rate,places:disk.places,lists:disk.lists},track.src,t,length(),clock());
-    if(queue){
+    /* Only a week comes back with the same list: what a session missed is not looked for again. */
+    if(queue&&!weeks[queue.week].once){
       if(state==='ended'&&!following()) delete saved.lists[queue.week]; else saved.lists[queue.week]=track.src;
     }
     savedAt=clock();
@@ -591,7 +633,7 @@ function fdPlayerInstall(opts){
     var at=on?queue.at:fdPlayerListAt(saved,number,week.list), next=week.list[at];
     var text=fdPlayerListText(on?state:'idle',next.title,at,
       on?(state==='paused'?position():0):fdPlayerPlace(saved,next.src),week.idle);
-    return {text:text,label:text===week.idle?text:text+": This week's listening"};
+    return {text:text,label:text===week.idle?text:text+': '+week.name};
   }
   function weekButton(number){
     var words=weekWords(number);
@@ -617,10 +659,10 @@ function fdPlayerInstall(opts){
 
   /* Every Play button on the screen says what pressing it will do now. */
   function sync(){
-    function say(button,text,label){
+    function say(button,text,label,html){
       if(button.getAttribute('data-player-text')===text) return;
       button.setAttribute('data-player-text',text);
-      button.innerHTML=fdPlayerButtonHtml(text);
+      button.innerHTML=html||fdPlayerButtonHtml(text);
       button.setAttribute('aria-label',label);
       button.classList.toggle('is-playing',text==='Pause');
     }
@@ -634,6 +676,8 @@ function fdPlayerInstall(opts){
       var words=weekWords(b.getAttribute('data-player-week'));
       say(b,words.text,words.label);
     });
+    /* Words alone in a tool's page: the shell's icons are drawn from a sheet it does not have. */
+    if(missed){ var now=weekWords(missed.key); say(missed.button,now.text,now.label,fdEsc(now.text)); }
   }
 
   function makeButton(next, idle){
@@ -697,6 +741,27 @@ function fdPlayerInstall(opts){
     return done;
   }
 
+  /* The last row of a receipt's "Worth a second look": the pages above it that can be heard. It wears
+     the receipt's own classes, so it looks like the rows it stands under in either theme. */
+  function offerMissed(tool){
+    var receipt=tool.querySelector('.cw-receipt'), rows=receipt?receipt.querySelectorAll('.cw-receipt__item'):[], refs=[];
+    if(!rows.length||receipt.querySelector('[data-player-missed]')) return;
+    each(receipt.querySelectorAll('.cw-receipt__item [data-cw-receipt-ref]'),function(a){ refs.push(a.getAttribute('data-cw-receipt-ref')); });
+    var list=fdPlayerMissed(refs,o.nameOf,o.voiceOf), key=[], row=tool.createElement('div'), last=rows[rows.length-1];
+    if(!list.length) return;
+    each(list,function(next){ key.push(next.src); });
+    key=key.join(' ');
+    weeks[key]={name:'Worth a second look',page:'',list:list,idle:fdPlayerMissedIdle(list),ask:null,once:true};
+    row.className='cw-receipt__item';
+    row.innerHTML='<span class="cw-receipt__tag">Listen</span><span style="flex:1;min-width:0">'+
+      '<button type="button" class="cw-receipt__btn" data-player-missed></button>'+
+      '<span class="cw-receipt__note">'+fdEsc(fdPlayerMissedNote(list))+'</span></span>';
+    last.parentNode.insertBefore(row,last.nextSibling);
+    missed={key:key,button:row.querySelector('button')};
+    missed.button.addEventListener('click',function(){ playWeek(key); });
+    sync();
+  }
+
   /* A tool with its own sound: starting it stops the bar, like any other voice on the page.
      A tool can also play a sound it never puts on its page, as Canon Quiz does with
      new Audio(file).play(). The document hears nothing from that one and no selector finds it, so
@@ -707,7 +772,13 @@ function fdPlayerInstall(opts){
   function watch(frame){
     if(!frame||!frame.addEventListener) return;
     frame.addEventListener('load',function(){
-      loose=[];
+      loose=[]; missed=null;
+      try{
+        /* A tool draws its receipt when a session ends, and a new one after the next session. */
+        var page=frame.contentDocument;
+        new win.MutationObserver(function(){ offerMissed(page); }).observe(page.body,{childList:true,subtree:true});
+        offerMissed(page);
+      }catch(_){}
       try{
         frame.contentDocument.addEventListener('play',giveWay,true);
         var tool=frame.contentWindow, media=tool.HTMLMediaElement.prototype, real=media.play;

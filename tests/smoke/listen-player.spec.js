@@ -555,6 +555,67 @@ for (const [label, size] of [['phone', PHONE], ['320px', { width: 320, height: 5
   });
 }
 
+/** A practice session of four misses, saved at its last question: opening it goes straight to the
+    receipt. Its questions are a fixture, so no test depends on what the bank holds today. */
+const MISSED = ['pg_suicide.md', 't_neurodev.md', 't_mood.md', 'pg_suicide.md'];
+async function finishSession(page, testInfo, pages, options = {}) {
+  await page.route('**/question_bank.json', (route) => route.fulfill({ json: { version: 1, items: pages.map((ref, i) => ({
+    id: `qb_fixture_${i}`, status: 'attested', type: 'single', category: 'mood', difficulty: 1, pages: [ref],
+    stem: `Fixture question ${i + 1}`, options: [{ key: 'A', t: 'Right', c: true }, { key: 'B', t: 'Wrong' }],
+    why: 'Because.', pearl: 'A fixture pearl.', evidence: 'A fixture.' })) } }));
+  await page.addInitScript((count) => {
+    const ids = Array.from({ length: count }, (_, i) => `qb_fixture_${i}`);
+    localStorage.setItem('cw_sess_v1', JSON.stringify({ v: 1, sessions: { qbank: { at: Date.now(), expiresAt: Date.now() + 864e5,
+      queueIds: ids, idx: count, responses: ids.map((id) => ({ id, correct: false, confidence: 'certain' })) } } }));
+  }, pages.length);
+  await open(page, testInfo, '/?tool=question-bank-practice.html&resume=1', options);
+  const tool = page.frameLocator('iframe.toolframe');
+  await expect(tool.locator('.cw-receipt__item').first()).toBeVisible();
+  return tool;
+}
+
+test('a practice session\'s receipt offers the pages it missed, and plays them one after the other', async ({ page }, testInfo) => {
+  const tool = await finishSession(page, testInfo, MISSED, { narrated: ['t_mood.md', 'pg_suicide.md'], size: PHONE });
+  const rows = tool.locator('.cw-receipt__item'), hear = tool.locator('[data-player-missed]');
+  await expect(rows).toHaveCount(MISSED.length + 1);
+  await expect(hear, 'each page once, and only those with a recording').toHaveText('Hear 2 of these pages · 4 min');
+  const note = await rows.last().locator('.cw-receipt__note').textContent();
+  const [, first, second] = /^(.+), then (.+)\. An AI voice; the written version is the reference\.$/.exec(note);
+
+  await hear.click();
+  await inState(page, 'playing');
+  await expect(hear).toHaveText('Pause');
+  await expect(control(page, 'page')).toHaveText(first);
+  await expect(part(page)).toHaveText('Part 1 of 2');
+  await nearTheEnd(page);
+  await expect(part(page), 'the end of one page starts the next').toHaveText('Part 2 of 2');
+  await inState(page, 'playing');
+  await hear.click();
+  await inState(page, 'paused');
+  await expect(hear).toHaveText(new RegExp(`^Resume ${second}`));
+  await expect(hear).toHaveAccessibleName(/: Worth a second look$/);
+  await hear.click();
+  await inState(page, 'playing');
+
+  // The learner leaves the tool: the sound goes with them, and the bar leads to the page it reads.
+  await page.locator('.fd-dock__item[data-fd-tab="library"]').click();
+  await expect(page.locator('.fd-library')).toBeVisible();
+  await inState(page, 'playing');
+  await control(page, 'page').click();
+  await expect(page.locator('.fd-article')).toHaveAttribute('data-ref', 't_mood.md');
+  await expect(page.locator('.fd-article__h1')).toHaveText(second);
+  await expect(page.locator('.fd-playbtn--head'), 'the reading\'s own button knows it is playing').toHaveText('Pause');
+  expect((await saved(page)).lists, 'only a week is looked for again').toEqual({});
+});
+
+test('a receipt whose pages have no recording offers none, nor does the tool opened by itself', async ({ page }, testInfo) => {
+  const tool = await finishSession(page, testInfo, ['t_neurodev.md'], { narrated: ['t_mood.md'] });
+  await expect(tool.locator('.cw-receipt__item')).toHaveCount(1);
+  await page.goto('/tools/question-bank-practice.html?resume=1');
+  await expect(page.locator('.cw-receipt__item')).toHaveCount(1);
+  await expect(page.locator('[data-player-missed]')).toHaveCount(0);
+});
+
 test('the faculty preview keeps the plain players', async ({ page }, testInfo) => {
   await open(page, testInfo, `/?page=landmark_trials.md&reviewKey=page:landmark_trials.md&reviewToken=${'a1'.repeat(16)}`);
   await expect(page.locator('#content audio[controls]').first()).toBeAttached();
