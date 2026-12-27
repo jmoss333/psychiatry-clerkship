@@ -732,19 +732,19 @@
    "stem": "This claim on restraint_case.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Chieze et al. · 2019 · Front Psychiatry",
-     "c": true,
-     "sourceId": "chieze-2019-seclusion-restraint-effects",
+     "t": "Areán et al. · 2005 · Med Care",
+     "sourceId": "arean-2005-impact-minority-patients",
      "key": "A"
     },
     {
-     "t": "Ma et al. · 2021 · Psychol Med",
-     "sourceId": "ma-2021",
+     "t": "Chieze et al. · 2019 · Front Psychiatry",
+     "c": true,
+     "sourceId": "chieze-2019-seclusion-restraint-effects",
      "key": "B"
     },
     {
-     "t": "Miklowitz et al. · 2007 · Arch Gen Psychiatry",
-     "sourceId": "miklowitz-2007-stepbd-psychotherapy",
+     "t": "Fountoulakis et al. · 2025 · Am J Psychiatry",
+     "sourceId": "fountoulakis-2025-esketamine",
      "key": "C"
     },
     {
@@ -777,13 +777,13 @@
      "key": "A"
     },
     {
-     "t": "McPheeters et al. · 2023 · JAMA",
-     "sourceId": "mcpheeters-2023-aud",
+     "t": "Pitschel-Walz et al. · 2006 · J Clin Psychiatry",
+     "sourceId": "pitschel-walz-2006-munich-pip",
      "key": "B"
     },
     {
-     "t": "Norheim et al. · 2025 · BMC Psychiatry",
-     "sourceId": "norheim-2025-ifip-cluster-rct",
+     "t": "Stone et al. · 2009 · BMJ",
+     "sourceId": "stone-2009-antidepressant-suicidality-age",
      "key": "C"
     },
     {
@@ -812,24 +812,24 @@
    "stem": "This claim on safety_events.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Diefenbach et al. · 2024 · JAMA Psychiatry",
-     "sourceId": "diefenbach-2024-primary",
+     "t": "Crone et al. · 2023 · The American Journal of Psychiatry",
+     "sourceId": "apa-eating-disorders-2023",
      "key": "A"
+    },
+    {
+     "t": "Cuijpers et al. · 2026 · Clin Psychol Rev",
+     "sourceId": "cuijpers-2026",
+     "key": "B"
     },
     {
      "t": "Marcus et al. · 2018 · Psychiatr Serv",
      "c": true,
      "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
-     "key": "B"
-    },
-    {
-     "t": "Nolen et al. · 2019 · Bipolar Disord",
-     "sourceId": "nolen-2019-lithium-levels",
      "key": "C"
     },
     {
-     "t": "Steeg et al. · 2025 · BMJ Ment Health",
-     "sourceId": "steeg-2025",
+     "t": "Vigen et al. · 2011 · Am J Psychiatry",
+     "sourceId": "vigen-2011-catie-ad-cognition",
      "key": "D"
     }
    ],
@@ -1692,24 +1692,24 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Chung et al. · 2019 · BMJ Open",
-     "sourceId": "chung-2019-first-week-month",
+     "t": "Baldessarini et al. · 1996 · J Clin Psychiatry",
+     "sourceId": "baldessarini-1996-lithium-discontinuation",
      "key": "A"
+    },
+    {
+     "t": "Eubanks et al. · 2018 · Psychotherapy (Chic)",
+     "sourceId": "eubanks-2018-rupture-repair",
+     "key": "B"
     },
     {
      "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
      "c": true,
      "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
-     "key": "B"
+     "key": "C"
     },
     {
      "t": "Wesseloo et al. · 2016 · The American Journal of Psychiatry",
      "sourceId": "wesseloo-2016-postpartum-relapse",
-     "key": "C"
-    },
-    {
-     "t": "White et al. · 1991 · Br J Psychiatry",
-     "sourceId": "white-1991-catatonia-preceding-nms",
      "key": "D"
     }
    ],
@@ -1732,13 +1732,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Diefenbach et al. · 2025 · Gen Hosp Psychiatry",
-     "sourceId": "diefenbach-2025",
+     "t": "Fountoulakis et al. · 2025 · Am J Psychiatry",
+     "sourceId": "fountoulakis-2025-esketamine",
      "key": "A"
     },
     {
-     "t": "Links et al. · 2025 · Am J Psychother",
-     "sourceId": "links-ross-2025",
+     "t": "Posner et al. · 2011 · The American journal of psychiatry",
+     "sourceId": "posner-2011-cssrs",
      "key": "B"
     },
     {
