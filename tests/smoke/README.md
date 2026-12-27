@@ -132,7 +132,10 @@ safety-protocol priority, the capacity-tool exception, and literal/unknown filen
 Every positive name-audit query requires its expected reading in the top three;
 an unrelated nonempty result list fails. When an exact-match Pharmacy card is expected,
 the card must be the first visible result and the reading must rank in the top three
-ordinary readings. Context and safety checks still use the raw visible order.
+ordinary readings. A card is expected only while the release ships it (`pharmacy_public.json`,
+so only while its faculty review is valid): the name of a withheld card must reach its reading
+in the top three, and no result may be a card the release does not ship.
+Context and safety checks still use the raw visible order.
 They open the monitoring reading and the withdrawal protocol, then repeat a contextual
 query and a safety query after reload. Across both sites this is 504 matrix checks plus
 8 reload checks. Deliberate misspellings remain expected misses; fuzzy drug-name correction
