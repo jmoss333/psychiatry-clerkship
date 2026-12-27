@@ -5,7 +5,8 @@ professional voice clone. **Dec 2026: 31 scripts. 17 are voiced and turned on. E
 and off: seven because their pages changed after they were signed (`case_formulation`, `catatonia`,
 `med_monitoring`, `psychopharm_primer`, `t_anxiety`, `t_sud`, `toxidromes`), and four until edits
 to their pages land (`ddx`, `exp_consult`, `t_personality`, `cl_reference`). Three pilot scripts
-are not voiced yet.** Seven more scripts, in `papers/`, are for papers and are not voiced yet either.
+are not voiced yet.** Seven more scripts, in `papers/`, are for papers. All seven are voiced and
+turned on.
 
 ## What lives here
 

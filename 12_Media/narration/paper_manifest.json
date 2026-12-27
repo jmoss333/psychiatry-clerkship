@@ -6,7 +6,13 @@
    "key": "appelbaum_1988",
    "replaces": "27_LM_27_Appelbaum_1988_Capacity_1_49.m4a",
    "audio": {
-    "status": "pending-review"
+    "status": "shipped",
+    "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/papers/appelbaum_1988--dac5fbf.mp3",
+    "blob7": "dac5fbf",
+    "scriptCommit": "4a00a65",
+    "duration_secs": 82.21,
+    "bytes": 986846,
+    "sha256": "58676a8fe6d5396695adebccf7f6c76abb52a598f3403da7f026ef2fee6b6a48"
    }
   },
   {
@@ -14,7 +20,13 @@
    "key": "bush_1996",
    "replaces": "28_LM_28_Bush_Francis_1996_Catatonia_1_35.m4a",
    "audio": {
-    "status": "pending-review"
+    "status": "shipped",
+    "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/papers/bush_1996--f963933.mp3",
+    "blob7": "f963933",
+    "scriptCommit": "4a00a65",
+    "duration_secs": 83.96,
+    "bytes": 1007849,
+    "sha256": "1bb4b70ea87835e606c5a4381279f556c5d5c51b111bacc354c0f9dd892a5ba6"
    }
   },
   {
@@ -22,7 +34,13 @@
    "key": "wampold_1997",
    "replaces": null,
    "audio": {
-    "status": "pending-review"
+    "status": "shipped",
+    "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/papers/wampold_1997--d5ea389.mp3",
+    "blob7": "d5ea389",
+    "scriptCommit": "4a00a65",
+    "duration_secs": 88.27,
+    "bytes": 1059571,
+    "sha256": "cbbc37a3133a53a926d0ab70dc87d631902cc0462d7cd6fff97f7e543305e5b6"
    }
   },
   {
@@ -30,7 +48,13 @@
    "key": "linehan_1991",
    "replaces": "24_LM_21_Linehan_1991_DBT_1_54.m4a",
    "audio": {
-    "status": "pending-review"
+    "status": "shipped",
+    "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/papers/linehan_1991--8f264b4.mp3",
+    "blob7": "8f264b4",
+    "scriptCommit": "4a00a65",
+    "duration_secs": 83.72,
+    "bytes": 1005027,
+    "sha256": "cfd439d257aa371870e09a4430c87e6d424d7043b86dd8e8b1e8368599377ef2"
    }
   },
   {
@@ -38,7 +62,13 @@
    "key": "pharoah_2010",
    "replaces": "20_LM_20_Pharoah_2010_Cochrane_Family_1_35.m4a",
    "audio": {
-    "status": "pending-review"
+    "status": "shipped",
+    "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/papers/pharoah_2010--c320d8f.mp3",
+    "blob7": "c320d8f",
+    "scriptCommit": "4a00a65",
+    "duration_secs": 77.48,
+    "bytes": 930108,
+    "sha256": "2aae4c4b7aacd389ee95ca8be27f28152776d3f8d787d16bfafdd3295c5b4f70"
    }
   },
   {
@@ -46,7 +76,13 @@
    "key": "felitti_1998",
    "replaces": "41_LM_44_Felitti_1998_ACE_Study_1_52.m4a",
    "audio": {
-    "status": "pending-review"
+    "status": "shipped",
+    "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/papers/felitti_1998--7171fd2.mp3",
+    "blob7": "7171fd2",
+    "scriptCommit": "4a00a65",
+    "duration_secs": 99.81,
+    "bytes": 1198125,
+    "sha256": "c8832ba00197b478092595e4e5606302a7141788d2e0853a7871c6cc50ced9c9"
    }
   },
   {
@@ -54,7 +90,13 @@
    "key": "deegan_1996",
    "replaces": null,
    "audio": {
-    "status": "pending-review"
+    "status": "shipped",
+    "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/papers/deegan_1996--43be37c.mp3",
+    "blob7": "43be37c",
+    "scriptCommit": "4a00a65",
+    "duration_secs": 89.63,
+    "bytes": 1075871,
+    "sha256": "dedca71234fe2448c306408821dd54deebb631b6691ae3b16f94740ab16e1cf5"
    }
   }
  ]
