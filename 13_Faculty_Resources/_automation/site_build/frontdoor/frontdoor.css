@@ -5012,7 +5012,7 @@ html:has(.fd-circuit__timer){scroll-padding-bottom:8rem}
 .fd-player.is-open .fd-player__panel{display:flex}
 .fd-player__seek{flex:1 1 auto;min-width:0;height:var(--fd-target-touch);margin:0 var(--fd-space-3);accent-color:var(--fd-teal);cursor:pointer}
 .fd-player__close{grid-column:4;grid-row:1}
-/* A finished recording's questions. Where the controls are folded away (below 760px) they stand in
+/* A finished recording's questions. Where the controls are folded away (on a phone) they stand in
    for them: Play starts it again, and the controls come back. */
 .fd-player__ask{
   display:inline-flex;align-items:center;min-height:var(--fd-target-touch);padding:0 var(--fd-space-6);

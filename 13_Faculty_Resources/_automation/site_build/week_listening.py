@@ -15,8 +15,8 @@ Nothing here is a new curricular choice.
     papers.
   - Which reading: the one the week page's pairing says to listen to (pairings.json), when that is
     a reading and not a paper's brief; then, unless it is the same one, the first on that week of
-    the site's own path (curriculum.json). Only one whose narration is live on this site and as new
-    as its page counts.
+    the site's own path (curriculum.json), the welcome page aside. Only one whose narration is live
+    on this site and as new as its page counts.
 
 WHAT IT NEVER DOES
 It does not touch a page's Markdown, so no attestation is reopened and search is unchanged. It
@@ -69,6 +69,9 @@ PAPER_RE = re.compile(r"^(?:audio/\d+_LM_[^/?#]+|audio_oe/OE-\d+_[^/?#]+)\.m4a$"
 # A landmark recording's length is the end of its file name: ..._1_38.m4a is 1:38.
 NAMED_LENGTH_RE = re.compile(r"_(\d{1,2})_([0-5]\d)\.m4a$")
 CLOCK_RE = re.compile(r"^(\d{1,3}):([0-5]\d)$")
+# The page that greets a learner opens the first week's path. It is narrated too, but it is an
+# introduction, not the week's reading.
+INTRODUCTIONS = {"welcome.md"}
 
 
 def _load(path):
@@ -88,7 +91,8 @@ def load_papers(path=REGISTRY) -> dict:
 
 def load_weeks(lib, site: str) -> list:
     """[(number, its page or None, its readings in path order)] for this site's own path."""
-    return [(str(week["n"]), week.get("landingRef"), [item["ref"] for item in week["items"] if item["kind"] == "read"])
+    return [(str(week["n"]), week.get("landingRef"),
+             [item["ref"] for item in week["items"] if item["kind"] == "read" and item["ref"] not in INTRODUCTIONS])
             for week in _load(Path(lib) / "curriculum.json")["learningPaths"][PATHS[site]]["weeks"]]
 
 

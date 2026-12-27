@@ -63,6 +63,14 @@ test('a reading whose narration is not live gives way to the next one', () => {
   assert.equal(index['1'].items.at(-1).ref, 'second.md');
 });
 
+test('the page that welcomes a learner is not the first week\'s reading, though it has a narration', () => {
+  const run = python('wl.load_weeks(wl.LIB, "ms3")', {});
+  assert.equal(run.status, 0, run.stderr);
+  const [number, page, readings] = JSON.parse(run.stdout)[0];
+  assert.equal(number, '1');
+  assert.ok(readings.length > 0 && !readings.includes('welcome.md'), `${page} plays ${readings[0]}`);
+});
+
 test('the reading a week\'s pairing says to listen to comes before the path\'s own, and never twice', () => {
   const readings = (asked, over) => {
     const [index, leftOut] = derive({ asked: { 1: asked }, ...over });

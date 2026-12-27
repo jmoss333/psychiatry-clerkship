@@ -1,12 +1,13 @@
 # Narration: listen versions of library pages
 
 Audio versions of library pages that trainees can play on the go, in Joshua Moss, MD's
-professional voice clone. **Dec 2026: 31 scripts. 17 are voiced and turned on. Eleven are voiced
+professional voice clone. **Dec 2026: 31 scripts. 19 are voiced and turned on. Eleven are voiced
 and off: seven because their pages changed after they were signed (`case_formulation`, `catatonia`,
 `med_monitoring`, `psychopharm_primer`, `t_anxiety`, `t_sud`, `toxidromes`), and four until edits
-to their pages land (`ddx`, `exp_consult`, `t_personality`, `cl_reference`). Three pilot scripts
-are not voiced yet.** Seven more scripts, in `papers/`, are for papers. All seven are voiced and
-turned on.
+to their pages land (`ddx`, `exp_consult`, `t_personality`, `cl_reference`). `rapid_review` was
+recorded on December 14, but its page's thiamine line changed on December 26, so it needs a new
+script and recording of that part before it can go up.** Seven more scripts, in `papers/`, are for
+papers. All seven are voiced and turned on.
 
 ## What lives here
 
