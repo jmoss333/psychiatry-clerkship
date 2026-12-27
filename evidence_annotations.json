@@ -3351,10 +3351,10 @@
       "verifiedAgainst": {
         "spanType": "guideline-statement",
         "sourceEndpoint": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11351064/",
-        "retrievedAt": "2026-10-11",
+        "retrievedAt": "2026-12-27",
         "pmid": "38711351",
         "doi": "10.1177/07067437241245384",
-        "sourceSpan": "In some clinical situations, noninvasive neuromodulation treatments can be considered as first-choice treatments for MDD. For example, ECT can be used as first-line treatment in severe illness (e.g., MDE with psychotic or catatonic features, severe suicidal ideation, and deteriorating physical condition) or for patients who had a prior good response to ECT. Similarly, rTMS can be recommended as a first-choice treatment if there are tolerability concerns with medication options or if it was effective in a previous episode. Finally, except in emergent situations as mentioned above, rTMS should generally be considered before ECT, given its less invasive nature and that individuals may continue to work or attend school while undergoing rTMS. Although some studies show that prior poor response to ECT is associated with poor response to rTMS, other studies do not."
+        "sourceSpan": "For instance, lack of early improvement (i.e., less than 20% reduction in symptom scores at 2 to 4 weeks) after initiating an antidepressant is strongly associated with nonresponse and nonremission at later time points. Hence, a lack of early improvement by 4 weeks would trigger consideration of increasing the dose or switching the medication. The first steps in the assessment of poor response involve re-evaluating the diagnosis (e.g., a missed diagnosis of bipolar disorder), comorbidities, and adherence to treatment. In some clinical situations, noninvasive neuromodulation treatments can be considered as first-choice treatments for MDD. For example, ECT can be used as first-line treatment in severe illness (e.g., MDE with psychotic or catatonic features, severe suicidal ideation, and deteriorating physical condition) or for patients who had a prior good response to ECT. Similarly, rTMS can be recommended as a first-choice treatment if there are tolerability concerns with medication options or if it was effective in a previous episode. Finally, except in emergent situations as mentioned above, rTMS should generally be considered before ECT, given its less invasive nature and that individuals may continue to work or attend school while undergoing rTMS. Although some studies show that prior poor response to ECT is associated with poor response to rTMS, other studies do not."
       },
       "claims": [
         {
@@ -3368,6 +3368,32 @@
           "direction": "descriptive",
           "usedBy": [
             "psychopharm_primer.md"
+          ]
+        },
+        {
+          "claimId": "antidepressant-early-improvement-check",
+          "claimText": "A fall of less than 20% in the symptom score at 2 to 4 weeks after starting an antidepressant is strongly associated with later nonresponse, and a lack of early improvement by 4 weeks would trigger considering a higher dose or a switch.",
+          "claimTerms": [
+            "less than 20% reduction in symptom scores at 2 to 4 weeks",
+            "lack of early improvement by 4 weeks",
+            "increasing the dose or switching the medication"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "cotw_20261005_mddaug_ms3.md"
+          ]
+        },
+        {
+          "claimId": "poor-response-first-steps",
+          "claimText": "The first steps when the response to treatment is poor are to re-evaluate the diagnosis, including a missed bipolar disorder, comorbidities, and adherence.",
+          "claimTerms": [
+            "first steps in the assessment of poor response",
+            "missed diagnosis of bipolar disorder",
+            "adherence to treatment"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "cotw_20261005_mddaug_ms3.md"
           ]
         }
       ]
