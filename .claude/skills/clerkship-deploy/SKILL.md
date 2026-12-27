@@ -51,8 +51,10 @@ Build command and publish dir live **per-site in the Netlify UI**, not in
    are free, so it charged ~$110/month for byte-identical republishes. Since 2026-09-10 the
    four satellite tomls — `sp-proxy/`, `faculty-console/`, `metrics/`,
    `13_Faculty_Resources/Outreach/alex-tour/` — run
-   `site_build/netlify_ignore_scoped.sh <their dir>` and skip a *production* build whose
-   diff misses their directory. The ROOT `netlify.toml` still sets `ignore = "/bin/false"`
+   `site_build/netlify_ignore_scoped.sh --published-baseline <their dir>` and skip a
+   *production* build whose diff from the PUBLISHED commit misses their directory. (Until
+   2026-12-27 three of them compared with Netlify's cached commit, which on a build without a
+   cache is the commit being built: a merged change was then never published.) The ROOT `netlify.toml` still sets `ignore = "/bin/false"`
    on purpose: it governs the two learner sites, which are built from the whole repo.
    **`sp-preview/netlify.toml` sets no `ignore` key and does not need one** — corrected
    2026-09-10. An earlier version of this line said it "takes Netlify's default
