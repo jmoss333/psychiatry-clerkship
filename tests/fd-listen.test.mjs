@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test, { after } from 'node:test';
 
@@ -49,6 +49,12 @@ test('the player says it is an AI narration, loads nothing until played, and nam
   assert.ok(html.includes(`<audio class="fd-listen__audio" controls preload="none" src="${url('delirium')}">`));
   assert.doesNotMatch(html, /autoplay/i);
   assert.match(html, /The written page is the reference/);
+});
+
+test('a page edited since its recording says so in the box, and says which one to go by', () => {
+  const edited = { ...NARR, pages: { 'delirium.md': { ...NARR.pages['delirium.md'], edited: true } } };
+  assert.match(F.fdReaderListen(edited, 'delirium.md'), /The page has been edited since this was recorded, so go by the page\./);
+  assert.doesNotMatch(F.fdReaderListen(NARR, 'delirium.md'), /edited since/);
 });
 
 test('the Reader puts the player under the lead on an ordinary page', () => {
@@ -167,6 +173,43 @@ test('index: a shipped row without sites aborts the build', () => {
   const r = run(root);
   assert.equal(r.ok, false);
   assert.match(r.out, /delirium\.md: shipped narration needs sites/);
+});
+
+// What the two builds inline: `edited` marks a page whose text has changed since it was signed.
+const python = (code, root = '') => JSON.parse(execFileSync('python3', ['-c',
+  `import json, sys; sys.path[:0] = [sys.argv[1], sys.argv[1] + "/.."]; import attestation_hash as h, narration_index as n; root = sys.argv[2]; print(json.dumps(${code}))`,
+  dirname(INDEX_PY), root], { encoding: 'utf8' }));
+
+test('inline: only a page edited since it was signed is marked, and only then', () => {
+  const page = '{"src": "s", "minutes": 6, "reviewedAt": "2026-12-11", "extra": 1}';
+  const index = `{"voice": "Josh Pro", "pages": {"a.md": ${page}, "b.md": ${page}}}`;
+  const plain = { src: 's', minutes: 6, reviewedAt: '2026-12-11' };
+  assert.deepEqual(python(`n.inline(${index})`).pages, { 'a.md': plain, 'b.md': plain });
+  assert.deepEqual(python(`n.inline(${index}, edited={"b.md", "not-narrated.md"})`).pages, { 'a.md': plain, 'b.md': { ...plain, edited: true } });
+});
+
+test('edited_since names exactly the pages changed after they were signed, and both builds pass it on', () => {
+  const page = (slug) => ({ slug, kind: 'page', sites: ['ms3', 'res'], title: slug, source: `src/${slug}`, producer: 'site_manifest' });
+  const shipped = { version: 1, pages: [page('same.md'), page('edited.md'), page('unsigned.md')] };
+  const signed = (slug) => ({ status: 'reviewed', risk: { kind: 'clinical', level: 'moderate' }, at: '2026-12-11', by: 'Fixture reviewer',
+    contentHash: python(`h.digest_from_tree(root, json.loads(${JSON.stringify(JSON.stringify(shipped))}), {}, "${slug}")`, root) });
+  const root = fixture([], {});
+  const put = (path, value) => {
+    mkdirSync(dirname(join(root, path)), { recursive: true });
+    writeFileSync(join(root, path), typeof value === 'string' ? value : JSON.stringify(value));
+  };
+  put('topic_meta.json', {});
+  put('13_Faculty_Resources/_automation/site_build/shipped_pages.json', shipped);
+  put('13_Faculty_Resources/reviewed.schema.json', readFileSync(new URL('../13_Faculty_Resources/reviewed.schema.json', import.meta.url), 'utf8'));
+  for (const { source } of shipped.pages) put(source, '# As signed\n');
+  put('13_Faculty_Resources/reviewed.json', { 'same.md': signed('same.md'), 'edited.md': signed('edited.md'),
+    'unsigned.md': { status: 'pending', risk: { kind: 'clinical', level: 'moderate' }, reason: 'New page.', at: '2026-12-11', by: 'Pending faculty review' } });
+  assert.deepEqual(python('sorted(n.edited_since(root))', root), []);
+  for (const slug of ['edited.md', 'unsigned.md']) put(`src/${slug}`, '# Changed later\n');
+  assert.deepEqual(python('sorted(n.edited_since(root))', root), ['edited.md']);
+
+  assert.match(read('build_deploy.py'), /_narration_index\.inline\(_narration,edited=_narration_index\.edited_since\(LIB\)\)/);
+  assert.equal(read('resident_section.py').match(/edited=_narr_edited\)/g).length, 2, 'the copied value is matched and replaced with the same marks');
 });
 
 test('the builds copy no narration audio: the index has no copy step and neither build calls one', () => {

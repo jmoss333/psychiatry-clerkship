@@ -346,7 +346,7 @@ Alcohol withdrawal red flags:
 - Autonomic instability.
 - Confusion or hallucinosis.
 - Severe tremor or agitation.
-- Wernicke risk: malnutrition, confusion, ataxia, ophthalmoplegia, or heavy alcohol use. Verify thiamine is given before or with glucose/carbohydrate when possible; do not delay emergency glucose for true hypoglycemia.
+- Wernicke risk: malnutrition, confusion, ataxia, ophthalmoplegia, or heavy alcohol use. Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together.
 
 Opioid withdrawal is usually not life-threatening by itself but is very
 distressing and changes risk, engagement, and discharge planning.
@@ -364,7 +364,7 @@ Student role:
 - Identify risk and escalate.
 - Do not invent a withdrawal protocol.
 - Know whether your unit uses CIWA-Ar, COWS, or other local tools.
-- Name thiamine-before/with-glucose as a red-flag safety check, because carbohydrate loading can worsen thiamine depletion and precipitate Wernicke encephalopathy.
+- Name prompt thiamine as a red-flag safety check, because prolonged glucose without thiamine may raise the risk of Wernicke encephalopathy. Never delay urgently needed glucose.
 
 Guideline anchor: ASAM alcohol withdrawal management guideline and pocket guide.
 

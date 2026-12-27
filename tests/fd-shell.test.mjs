@@ -268,6 +268,13 @@ test('role and week choices are addressable by the delegated click handler', () 
   assert.match(weeks, /data-fd-week="0"/, 'the browse option must be addressable too');
 });
 
+test('the role step offers a visitor a way in that is not a role choice', () => {
+  const html = F.fdSetupRole([{ id: 'ms3', name: 'Student', desc: 'd', hint: 'h' }]);
+  const visit = html.slice(html.indexOf('fd-setup__visit'));
+  assert.match(visit, /href="\/\?tool=how-we-know\.html"/);
+  assert.doesNotMatch(visit, /data-fd-role/, 'visiting must not set a role');
+});
+
 test('missing projected path data shows the standard accessible fallback instead of an empty setup grid', () => {
   const html = F.fdSetupWeek({ path: { id: '', weekCount: 0 }, weeks: [] }, 'Student');
   assert.match(html, /class="fd-fallback"[^>]*data-fd-fallback="setup"[^>]*role="alert"/);

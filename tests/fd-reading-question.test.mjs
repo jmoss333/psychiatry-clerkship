@@ -132,7 +132,7 @@ test('a placement the bank does not support stops the build', () => {
   }
 });
 
-test('the heading must be on the built page exactly once, as a ## heading', () => {
+test('the section must be on the built page exactly once', () => {
   const dir = mkdtempSync(join(tmpdir(), 'reading-question-'));
   try {
     mkdirSync(join(dir, 'content'));
@@ -146,6 +146,35 @@ test('the heading must be on the built page exactly once, as a ## heading', () =
     const missing = python('rq.check_headings(data["rows"], data["dir"])', { rows: [row({ page: 'gone.md' })], dir: join(dir, 'content') });
     assert.match(missing.stdout, /not a built page/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('on a page with no ## heading, a bold label that opens a paragraph is the section, as in the reader', () => {
+  const guide = readFileSync(new URL('frontdoor/fd_guide.js', SITE), 'utf8');
+  // eslint-disable-next-line no-new-func
+  const leadLabel = new Function(`${guide}\nreturn fdGuideLeadLabel;`)();
+  // A <p> as the reader renders it: a <strong> label, then the rest of the paragraph as text.
+  const reader = (label, rest) => leadLabel({ tagName: 'P', firstChild: {
+    nodeType: 1, tagName: 'STRONG', textContent: label,
+    nextSibling: rest ? { textContent: rest, nextSibling: null } : null,
+  } });
+  const cases = [
+    ['Initial workup', ' — Focused and pragmatic.', 'Initial workup'],
+    ['Differential & can\'t-miss mimics', ' – Start here.', 'Differential & can\'t-miss mimics'],
+    ['Management.', ' Treat the cause.', 'Management'],
+    ['Pearls:', ' Three of them.', 'Pearls'],
+    ['What the student does', '', 'What the student does'],
+    ['Never', ' leave a patient alone.', ''],
+    ['A', ' — too short to name a section.', ''],
+    ['x'.repeat(81), ' — too long to name one.', ''],
+  ];
+  for (const [label, rest, expected] of cases) {
+    assert.equal(reader(label, rest), expected, `reader: ${label}`);
+    const text = `# T\n\nOpening.\n\n**${label}**${rest}\n\nMore, with **bold** — inside.\n`;
+    const run = python('print(json.dumps(rq.section_titles(data["text"])))', { text });
+    assert.deepEqual(JSON.parse(run.stdout), expected ? [expected] : [], `build: ${label}`);
+  }
+  const mixed = python('print(json.dumps(rq.section_titles(data["text"])))', { text: '## Real\n\n**Not a section here** — text.\n' });
+  assert.deepEqual(JSON.parse(mixed.stdout), ['Real'], 'a page with headings goes by its headings alone');
 });
 
 test('a question outside the released bank is left off the page and reported, with no text shipped', () => {
