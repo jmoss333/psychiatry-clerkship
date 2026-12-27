@@ -20,7 +20,55 @@
       "spokenChars": 1863,
       "estMinutes": 1.9,
       "audio": {
-        "status": "pending-review"
+        "status": "shipped",
+        "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/welcome/welcome--ea3fd58.mp3",
+        "blob7": "ea3fd58",
+        "scriptCommit": "0ce5a63",
+        "duration_secs": 110.92,
+        "bytes": 1331349,
+        "sha256": "c3607714f17cfd37d12cf28eebffa7aa0899a3e4293b71e5fd353c7883dd52fe",
+        "sections": [
+          {
+            "section": 1,
+            "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/welcome/sections/01--ea3fd58.mp3",
+            "start_secs": 0.0,
+            "duration_secs": 8.36,
+            "bytes": 100668,
+            "sha256": "e6bd41b1ef6a213e022c8d20ba05bb327913ff0b485902587b428c9ca63d5619"
+          },
+          {
+            "section": 2,
+            "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/welcome/sections/02--ea3fd58.mp3",
+            "start_secs": 8.58,
+            "duration_secs": 49.24,
+            "bytes": 591248,
+            "sha256": "b88497c2fd84668b95bd003c4d073e3038921f7af49369715fcaacbbe60ebb2d"
+          },
+          {
+            "section": 3,
+            "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/welcome/sections/03--ea3fd58.mp3",
+            "start_secs": 58.05,
+            "duration_secs": 27.25,
+            "bytes": 327307,
+            "sha256": "ab18b19c27eaf4d74c3aad26f95e765839f99eb1e0e67f95dcf9be0cfe5797a3"
+          },
+          {
+            "section": 4,
+            "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/welcome/sections/04--ea3fd58.mp3",
+            "start_secs": 85.52,
+            "duration_secs": 13.61,
+            "bytes": 163676,
+            "sha256": "c88f58b10debd1c438435e864026d0671999fc58b4dee556b676c48596e69c19"
+          },
+          {
+            "section": 5,
+            "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/welcome/sections/05--ea3fd58.mp3",
+            "start_secs": 99.37,
+            "duration_secs": 11.55,
+            "bytes": 138911,
+            "sha256": "09e2fdd9ef3bfe6ca18fa2e0f5b59892e595ed3a2107ea6f694507d0ac98480b"
+          }
+        ]
       }
     },
     {
@@ -37,7 +85,95 @@
       "spokenChars": 6232,
       "estMinutes": 6.2,
       "audio": {
-        "status": "pending-review"
+        "status": "shipped",
+        "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/delirium/delirium--239a15e.mp3",
+        "blob7": "239a15e",
+        "scriptCommit": "0ce5a63",
+        "duration_secs": 384.16,
+        "bytes": 4610239,
+        "sha256": "234a8ddd6a1dc20267201f9b6b6740762c22b9a2872653fb2bf371d048462949",
+        "sections": [
+          {
+            "section": 1,
+            "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/delirium/sections/01--239a15e.mp3",
+            "start_secs": 0.0,
+            "duration_secs": 8.28,
+            "bytes": 99728,
+            "sha256": "118845919b4ec3639f71c0ffc35f8fba364079428023b3142e1f67bbd137b30e"
+          },
+          {
+            "section": 2,
+            "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/delirium/sections/02--239a15e.mp3",
+            "start_secs": 8.78,
+            "duration_secs": 9.09,
+            "bytes": 109445,
+            "sha256": "2d9fc1087a3560cee3475bb58811b81858b030b949d5178f16089647f8eb7c89"
+          },
+          {
+            "section": 3,
+            "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/delirium/sections/03--239a15e.mp3",
+            "start_secs": 17.82,
+            "duration_secs": 58.98,
+            "bytes": 708172,
+            "sha256": "a34ac25fa8bbcc2205e465720c3aca7b6d081e78225be59cc76ea15f6bd96c86"
+          },
+          {
+            "section": 4,
+            "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/delirium/sections/04--239a15e.mp3",
+            "start_secs": 76.77,
+            "duration_secs": 107.6,
+            "bytes": 1291538,
+            "sha256": "99015212350314f248e7009b92d2752712670720e71cf28223cd9029ccf7f158"
+          },
+          {
+            "section": 5,
+            "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/delirium/sections/05--239a15e.mp3",
+            "start_secs": 184.73,
+            "duration_secs": 35.97,
+            "bytes": 432005,
+            "sha256": "e02ba8b90a03b546dc7d3e6991f0f4b832571b26f88e181946e30b96411b7e50"
+          },
+          {
+            "section": 6,
+            "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/delirium/sections/06--239a15e.mp3",
+            "start_secs": 220.81,
+            "duration_secs": 35.53,
+            "bytes": 426676,
+            "sha256": "554f01ecca7a54289649e2e693312c80b00fe4e0267a8b9257eb8868677d4ab2"
+          },
+          {
+            "section": 7,
+            "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/delirium/sections/07--239a15e.mp3",
+            "start_secs": 256.49,
+            "duration_secs": 53.11,
+            "bytes": 637641,
+            "sha256": "636174c8c58c97820580feaa5a562856b613cf4240835040bc5f5b8444801811"
+          },
+          {
+            "section": 8,
+            "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/delirium/sections/08--239a15e.mp3",
+            "start_secs": 309.74,
+            "duration_secs": 29.44,
+            "bytes": 353638,
+            "sha256": "9ebaccbd545927f9de8a200156219e3166e40c3224b4c6877e6282dbdd93c98f"
+          },
+          {
+            "section": 9,
+            "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/delirium/sections/09--239a15e.mp3",
+            "start_secs": 339.26,
+            "duration_secs": 21.47,
+            "bytes": 258030,
+            "sha256": "ad9f2056c3286026bc56b58b0f4f324c79b12f50c7bbc1b35d04ed451280f327"
+          },
+          {
+            "section": 10,
+            "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/delirium/sections/10--239a15e.mp3",
+            "start_secs": 360.74,
+            "duration_secs": 23.43,
+            "bytes": 281540,
+            "sha256": "0d768ea29a4e2d52e39c420443b0bade2e193db1b4e601d9b77c2a2a2f4d1d7a"
+          }
+        ]
       },
       "audioParts": 2
     },
@@ -3216,5 +3352,5 @@
       "audioParts": 3
     }
   ],
-  "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each. audio.url and audio.sections[].url are public objects in the clerkship-listen bucket, keyed listen/v1/<page>/<page>--<blob7>.mp3 and listen/v1/<page>/sections/NN--<blob7>.mp3. blob7 is the first seven characters of the script's git blob at audio.scriptCommit, so an edited script gets a new file name. The site build renders a player only for a row whose audio.status is shipped."
+  "_audioNote": "The voicing tool takes at most 5,000 characters per generation, so delirium and rapid_review are voiced in two parts each. The section files of delirium and welcome are cut from the finished recording at the pauses between sections, because those two were not voiced section by section. audio.url and audio.sections[].url are public objects in the clerkship-listen bucket, keyed listen/v1/<page>/<page>--<blob7>.mp3 and listen/v1/<page>/sections/NN--<blob7>.mp3. blob7 is the first seven characters of the script's git blob at audio.scriptCommit, so an edited script gets a new file name. The site build renders a player only for a row whose audio.status is shipped."
 }
