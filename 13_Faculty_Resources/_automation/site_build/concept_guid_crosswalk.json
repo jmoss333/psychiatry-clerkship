@@ -1294,12 +1294,12 @@
       "oldOrdinal": 0,
       "editorialId": "t_personality-pearl5:1",
       "noteId": "t_personality-pearl5",
-      "identityAction": "preserve-guid",
-      "reason": "Same tested target and normalized source excerpt",
+      "identityAction": "new-note-required",
+      "reason": "Changed source wording; FACULTY REVIEW REQUIRED",
       "oldFront": "Never start or escalate […] in BPD — highest risk of attempted or completed suicide of any class (Lieslehto 2023); reach for skills, not pills.",
       "oldBack": "Never start or escalate benzodiazepines in BPD — highest risk of attempted or completed suicide of any class (Lieslehto 2023); reach for skills, not pills.",
-      "newFront": "Never start or escalate […] in BPD — highest risk of attempted or completed suicide of any class (Lieslehto 2023); reach for skills, not pills.",
-      "newBack": "Never start or escalate benzodiazepines in BPD — highest risk of attempted or completed suicide of any class (Lieslehto 2023); reach for skills, not pills."
+      "newFront": "Do not […] for BPD crisis or distress; this does not apply to catatonia or to protocolized alcohol/sedative withdrawal management, and established benzodiazepines should be tapered, not stopped abruptly. Benzodiazepine treatment was associated with the highest risk of attempted or completed suicide of any class studied (Lieslehto 2023); reach for skills, not pills.",
+      "newBack": "Do not start or escalate benzodiazepines for BPD crisis or distress; this does not apply to catatonia or to protocolized alcohol/sedative withdrawal management, and established benzodiazepines should be tapered, not stopped abruptly. Benzodiazepine treatment was associated with the highest risk of attempted or completed suicide of any class studied (Lieslehto 2023); reach for skills, not pills."
     },
     {
       "oldGuid": "L~`W2V!+Q>",
