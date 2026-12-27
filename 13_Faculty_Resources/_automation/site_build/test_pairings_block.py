@@ -105,6 +105,36 @@ class PairingBlockTests(unittest.TestCase):
                     path = LIB / pairings_block.AUDIO_DIR / item["_filename"]
                     self.assertTrue(path.exists(), "missing audio file: %s" % path)
 
+    # ---- a reading to listen to ------------------------------------------------------
+
+    def _listen_to_a_reading(self, voices):
+        """A pairing whose listen item is one of the library's own readings, and its block.
+
+        The narrations are given here: which ones are live today is governance state.
+        """
+        items = [
+            {"role": "listen", "kind": "page", "ref": "delirium.md"},
+            {"role": "practice", "kind": "tool", "ref": "capacity.html"},
+        ]
+        pairing = {"id": "pair_test", "topic": "A topic", "weeks": [1], "audiences": ["ms3"], "items": items}
+        data = pairings_block.resolve({"pairings": [pairing]}, LIB, voices)
+        return data, pairings_block.render_markdown(data["pairings"][0], "collapsible")
+
+    def test_a_reading_with_a_live_narration_says_its_length_and_links_to_the_reading(self):
+        data, html = self._listen_to_a_reading({"delirium.md": {"src": "https://x.example/d.mp3", "secs": 365}})
+        self.assertIn('<li><strong>Listen (6:05)</strong> — <a href="?page=delirium.md" data-narration>', html)
+        self.assertIn('</a> <span class="pairing-src">— AI narration</span></li>', html)
+        self.assertNotIn("<audio", html, "media_guard.py aborts the build on a sound file it does not ship")
+        self.assertNotIn(".mp3", html, "which file it is belongs to the site's list of narrations")
+        self.assertEqual(data["left_out"], [])
+
+    def test_a_reading_with_no_live_narration_has_no_line_and_is_named(self):
+        for voices in (None, {}, {"another.md": {"src": "https://x.example/a.mp3", "secs": 60}}):
+            data, html = self._listen_to_a_reading(voices)
+            self.assertNotIn("Listen", html)
+            self.assertIn("<strong>Practice</strong>", html)
+            self.assertEqual(data["left_out"], ["delirium.md (pair_test)"])
+
     # ---- rendered shape --------------------------------------------------------------
 
     def test_collapsible_mode_emits_details_collapsed_by_default(self):

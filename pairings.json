@@ -1,5 +1,5 @@
 {
-  "_note": "Topic-keyed pairings joining assets this library already ships — a topic page, a deployed audio_oe brief, and a practice tool — injected into the six week pages at build time. P1 is INTERNAL-ONLY: no external links, therefore no verification debt. Item kinds page/tool/audio_oe are all validated against site_manifest.json and 12_Media/audio_oe/MANIFEST.csv by validate_registry_schemas.py, so a renamed page or renumbered brief fails the build rather than the learner. Which pairing represents a week is a CURRICULAR judgement and belongs to Dr. Moss; it is recorded here so it is editable rather than implicit. See docs/superpowers/plans/2026-09-03-pairings-registry-implementation-plan.md.",
+  "_note": "Topic-keyed pairings joining assets this library already ships — a topic page, a deployed audio_oe brief, and a practice tool — injected into the six week pages at build time. P1 is INTERNAL-ONLY: no external links, therefore no verification debt. Item kinds page/tool/audio_oe are all validated against site_manifest.json and 12_Media/audio_oe/MANIFEST.csv by validate_registry_schemas.py, so a renamed page or renumbered brief fails the build rather than the learner. A listen item may name a page instead of a brief: it plays that page's AI narration, and the line is left out while that narration is not live (pairings_block.py). Which pairing represents a week is a CURRICULAR judgement and belongs to Dr. Moss; it is recorded here so it is editable rather than implicit. See docs/superpowers/plans/2026-09-03-pairings-registry-implementation-plan.md.",
   "renderMode": "collapsible",
   "pairings": [
     {
@@ -70,6 +70,7 @@
       "blurb": "A diagnosis names the problem; a formulation explains why this person, why now.",
       "items": [
         { "role": "read",     "kind": "page",     "ref": "case_formulation.md" },
+        { "role": "listen",   "kind": "page",     "ref": "pg_formulation.md" },
         { "role": "practice", "kind": "tool",     "ref": "shelf-mode.html" }
       ]
     },
