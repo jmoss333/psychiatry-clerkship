@@ -347,7 +347,7 @@ If the console uses a different origin, update the learner site's exact `frame-a
 | `GITHUB_REPO` | `jmoss333/psychiatry-clerkship` *(optional; this is the default)* |
 | `GIT_BRANCH` | `attest/pending` *(optional; default)* — the branch attestations commit to |
 | `GIT_BASE_BRANCH` | `main` *(optional; default)* — where the rolling pull request lands |
-| `ATTEST_ROLLING_PR_AUTOMERGE` | *(optional)* `off` stops the 15-minute sweep arming auto-merge; it still opens the PR |
+| `ATTEST_ROLLING_PR_AUTOMERGE` | *(optional)* `off` stops the hourly sweep arming auto-merge and bringing the branch up to date; it still opens the PR |
 | `STUDENT_SITE_URL` | MS3 learner site to embed *(optional; defaults to `https://une-ms3-psychiatry.netlify.app`)* |
 | `RESIDENT_SITE_URL` | resident learner site, used to preview the resident half of a Case-of-the-Week pair *(optional; defaults to `https://mmc-psychiatry-residents-sanford.netlify.app`)* |
 | `ALLOWED_ORIGIN` | the exact faculty site origin, e.g. `https://clerkship-faculty-attest.netlify.app` *(optional; tightens API CORS)* |
@@ -372,9 +372,9 @@ three `GITHUB_APP_*` variables change is the *credential* behind them: a GitHub 
 this repository alone, whose private key exists only in this site's environment
 (`faculty-console/github-app-auth.mjs`). Once the owner adds the `attest/pending` ruleset that
 lists the App as its only bypass actor, nobody else — not the owner, not a session — can push
-that branch, and GitHub's **Update branch** button on the rolling PR is refused for people; it
-is not needed, because `main` does not require branches to be up to date. A rolling PR with a
-`reviewed.json` conflict is resolved by the owner adding themselves to the bypass list for the
+that branch, and GitHub's **Update branch** button on the rolling PR is refused for people. The
+hourly sweep does that job, with the App's token (see "The rolling PR no longer depends…"
+below). A rolling PR with a `reviewed.json` conflict is resolved by the owner adding themselves to the bypass list for the
 duration (`docs/OPERATIONS.md` §6). `docs/adr/ADR-004-console-identity-github-app.md` has the
 activation steps and the proof.
 
@@ -401,13 +401,16 @@ untouched.
 post-write attempt above is silent by design, and on 2026-09-28 it left the owner's 08:06 ET
 Interview Room re-attestation on `attest/pending` with no PR: both learner sites showed the room as
 *pending faculty review* on the first day of a rotation until someone noticed. A scheduled function,
-`netlify/functions/rolling-pr-sweep.mjs` (every 15 minutes; logic in `rolling-pr-sweep.mjs`), now
+`netlify/functions/rolling-pr-sweep.mjs` (every hour; logic in `rolling-pr-sweep.mjs`), now
 asks one question — does `GIT_BRANCH` carry commits `GIT_BASE_BRANCH` does not? — and if so opens the
 rolling PR (reopening it under the same title if it was closed) and arms GitHub **auto-merge with a
 merge commit**. A PR whose checks already passed cannot take auto-merge, so it is merged directly; a
-PR whose checks are failing is left for a person. It never writes a file or a signature, and it does
-nothing in ledger mode. Set `ATTEST_ROLLING_PR_AUTOMERGE=off` to keep the PR open for a person to
-merge. Its function log carries one content-free JSON line per tick. The daily check that this works
+PR whose checks are failing is left for a person. Since 2026-12-17 `main` merges only a branch that
+contains its newest commit, so when anything else has merged in the meantime the sweep also asks
+GitHub to merge `main` into the rolling branch, from the exact head it looked at, and the checks run
+again. A conflict is refused, logged as `failed:github_422`, and is for a person. It never writes a
+file or a signature. Set `ATTEST_ROLLING_PR_AUTOMERGE=off` to keep the PR open for a person to merge.
+Its function log carries one content-free JSON line per tick. The daily check that this works
 is `bin/check_attestation_delivery.py`, step 2 of `maintenance-release-watch.yml`: page by page, what
 is signed against what each learner site shows, naming where anything undelivered is stuck.
 
@@ -415,7 +418,8 @@ Before each write the console **fast-forwards the attestation branch from the ba
 when the branch carries nothing of its own** (`compare(base...branch).ahead_by === 0`). This is the
 step with a data-loss failure mode: a branch that has fallen behind holds a stale `reviewed.json`,
 and merging it would revert whatever landed on the base since. A branch that is *ahead* holds
-unmerged attestations and is left alone — merging the rolling PR is what reconciles the two.
+unmerged attestations and is left alone here — the sweep's merge of the base into it is what
+reconciles the two, and the rolling PR then merges.
 
 Setting `GIT_BRANCH` equal to `GIT_BASE_BRANCH` restores direct writes and skips both the sync and
 the pull request. That only works if the target branch is unprotected.
