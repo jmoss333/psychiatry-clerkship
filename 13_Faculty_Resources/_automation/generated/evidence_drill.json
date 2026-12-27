@@ -732,19 +732,19 @@
    "stem": "This claim on restraint_case.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Camacho-Gomez et al. · 2020 · Schizophr Bull",
-     "sourceId": "camacho-gomez-2020",
-     "key": "A"
-    },
-    {
      "t": "Chieze et al. · 2019 · Front Psychiatry",
      "c": true,
      "sourceId": "chieze-2019-seclusion-restraint-effects",
+     "key": "A"
+    },
+    {
+     "t": "Substance Abuse and Mental Health Services Administration · 2021 · Treatment Improvement Protocol (TIP) Series 63",
+     "sourceId": "samhsa-tip63-2021",
      "key": "B"
     },
     {
-     "t": "Ellison et al. · 2018 · Psychiatr Clin North Am",
-     "sourceId": "ellison-2018-bpd-epidemiology",
+     "t": "Slee et al. · 2019 · Lancet",
+     "sourceId": "slee-2019-gad-pharmacotherapy-nma",
      "key": "C"
     },
     {
@@ -777,19 +777,19 @@
      "key": "A"
     },
     {
-     "t": "Eassom et al. · 2014 · BMJ Open",
-     "sourceId": "eassom-2014-family-involvement-implementation",
+     "t": "Del Re et al. · 2012 · Clin Psychol Rev",
+     "sourceId": "del-re-2012-therapist-effects-alliance",
      "key": "B"
-    },
-    {
-     "t": "Simmonds-Buckley et al. · 2019 · Behav Ther",
-     "sourceId": "simmonds-buckley-2019",
-     "key": "C"
     },
     {
      "t": "Välimäki et al. · 2025 · Cochrane Database Syst Rev",
      "c": true,
      "sourceId": "valimaki-2025-post-incident-debriefing-cochrane",
+     "key": "C"
+    },
+    {
+     "t": "Xia et al. · 2011 · Cochrane Database Syst Rev",
+     "sourceId": "xia-2011",
      "key": "D"
     }
    ],
@@ -812,8 +812,8 @@
    "stem": "This claim on safety_events.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Del Re et al. · 2012 · Clin Psychol Rev",
-     "sourceId": "del-re-2012-therapist-effects-alliance",
+     "t": "Hasoglu et al. · 2022 · J Acad Consult Liaison Psychiatry",
+     "sourceId": "hasoglu-2022-ect-resistant-catatonia",
      "key": "A"
     },
     {
@@ -823,13 +823,13 @@
      "key": "B"
     },
     {
-     "t": "Norheim et al. · 2025 · BMC Psychiatry",
-     "sourceId": "norheim-2025-ifip-cluster-rct",
+     "t": "Schünemann et al. · 2025 · Clin Psychol Eur",
+     "sourceId": "schunemann-2025",
      "key": "C"
     },
     {
-     "t": "Schneider et al. · 2006 · N Engl J Med",
-     "sourceId": "schneider-2006-catie-ad",
+     "t": "Volkow et al. · 2016 · New England Journal of Medicine",
+     "sourceId": "volkow-2016-addiction-brain-disease",
      "key": "D"
     }
    ],
@@ -1692,19 +1692,19 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "U.S. Food and Drug Administration · 2026",
-     "sourceId": "fda-prozac-label-maoi-switching",
+     "t": "Tsuda et al. · 2014 · BMJ Open",
+     "sourceId": "tsuda-2014-smoking-olanzapine-clozapine",
      "key": "A"
-    },
-    {
-     "t": "Powsner et al. · 2023 · Focus (American Psychiatric Publishing)",
-     "sourceId": "powsner-2023-emergency-suicide-assessment",
-     "key": "B"
     },
     {
      "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
      "c": true,
      "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
+     "key": "B"
+    },
+    {
+     "t": "Varese et al. · 2025 · Health Technol Assess",
+     "sourceId": "varese-2025",
      "key": "C"
     },
     {
@@ -1732,13 +1732,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Bighelli et al. · 2021 · Lancet Psychiatry",
-     "sourceId": "bighelli-2021-psychosocial-relapse-nma",
+     "t": "Lima et al. · 2004 · Cochrane Database of Systematic Reviews",
+     "sourceId": "lima-2004-betablockers-akathisia",
      "key": "A"
     },
     {
-     "t": "Inouye et al. · 2001 · Arch Intern Med",
-     "sourceId": "inouye-2001-nurse-recognition-delirium",
+     "t": "Schonnop et al. · 2022 · CJEM",
+     "sourceId": "schonnop-2022-missed-delirium-ed",
      "key": "B"
     },
     {

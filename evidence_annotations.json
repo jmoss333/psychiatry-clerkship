@@ -4415,6 +4415,21 @@
             "cotw_20261116_panic_ms3",
             "cotw_20261116_panic_res"
           ]
+        },
+        {
+          "claimId": "ssri-snri-effect-size-by-anxiety-disorder",
+          "claimText": "SSRIs and SNRIs remain first-line medication for anxiety disorders, with small to medium effect sizes compared with placebo: SMD -0.55 in generalized anxiety disorder, -0.67 in social anxiety disorder and -0.30 in panic disorder.",
+          "claimTerms": [
+            "remain first-line pharmacotherapy",
+            "small to medium effect sizes compared with placebo",
+            "[SMD], -0.55",
+            "social anxiety disorder: SMD, -0.67",
+            "panic disorder: SMD, -0.30"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "canon_200"
+          ]
         }
       ]
     },
@@ -5793,7 +5808,7 @@
         "retrievedAt": "2026-12-27",
         "pmid": "31922669",
         "doi": "10.1002/wps.20699",
-        "sourceSpan": "The adjusted hazard ratios (aHRs) for any somatic hospitalization and cardiovascular hospitalization were 1.00 (95% CI: 0.98-1.03) and 1.00 (95% CI: 0.92-1.07) during use of any antipsychotic compared to non-exposure periods within the same individual. The aHRs were 0.48 (95% CI: 0.46-0.51) for all-cause mortality, 0.62 (95% CI: 0.57-0.67) for cardiovascular mortality, and 0.52 (95% CI: 0.43-0.62) for suicide mortality during use vs. non-use of any antipsychotic."
+        "sourceSpan": "The adjusted hazard ratios (aHRs) for any somatic hospitalization and cardiovascular hospitalization were 1.00 (95% CI: 0.98-1.03) and 1.00 (95% CI: 0.92-1.07) during use of any antipsychotic compared to non-exposure periods within the same individual. The aHRs were 0.48 (95% CI: 0.46-0.51) for all-cause mortality, 0.62 (95% CI: 0.57-0.67) for cardiovascular mortality, and 0.52 (95% CI: 0.43-0.62) for suicide mortality during use vs. non-use of any antipsychotic. The most beneficial mortality outcome was associated with use of clozapine in terms of all-cause (aHR=0.39, 95% CI: 0.36-0.43), cardiovascular (aHR=0.55, 95% CI: 0.47-0.64) and suicide mortality (aHR=0.21, 95% CI: 0.15-0.29)."
       },
       "claims": [
         {
@@ -5806,6 +5821,19 @@
           "direction": "positive",
           "usedBy": [
             "AR-12"
+          ]
+        },
+        {
+          "claimId": "antipsychotic-use-all-cause-mortality",
+          "claimText": "In a Finnish national cohort, antipsychotic use was associated with about half the all-cause mortality of non-use (aHR 0.48), and mortality was lowest with clozapine (aHR 0.39).",
+          "claimTerms": [
+            "0.48 (95% CI: 0.46-0.51) for all-cause mortality",
+            "during use vs. non-use of any antipsychotic",
+            "associated with use of clozapine in terms of all-cause (aHR=0.39"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "canon_200"
           ]
         }
       ]
@@ -7197,6 +7225,161 @@
           "direction": "descriptive",
           "usedBy": [
             "evidence_inpatient"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "yildiz-2023-bipolar-depression-nma",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=37595997&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "37595997",
+        "doi": "10.1016/S2215-0366(23)00199-2",
+        "sourceSpan": "We analysed data from 101 randomised controlled trials covering 20 081 participants, 8063 men (41·7%) and 11 263 women (58·3%; sex not available in four studies), mean age 41·0 years (range of means 28·7-53·6 years), and 68 medications and placebo. With moderate confidence in the evidence, olanzapine plus fluoxetine, quetiapine, olanzapine, lurasidone, lumateperone, cariprazine, and lamotrigine were more efficacious than placebo in reducing depressive symptoms, with SMDs ranging from 0·41 (95% CI 0·19-0·64) for olanzapine plus fluoxetine to 0·16 (0·03-0·29) for lamotrigine. Several other drugs might also be efficacious, but the confidence in the evidence was very low to low."
+      },
+      "claims": [
+        {
+          "claimId": "bipolar-depression-seven-options-moderate-confidence",
+          "claimText": "In acute bipolar depression, with moderate confidence in the evidence, olanzapine plus fluoxetine, quetiapine, olanzapine, lurasidone, lumateperone, cariprazine and lamotrigine were more efficacious than placebo; lamotrigine had the smallest effect (SMD 0·16).",
+          "claimTerms": [
+            "With moderate confidence in the evidence",
+            "quetiapine, olanzapine, lurasidone, lumateperone, cariprazine, and lamotrigine were more efficacious than placebo",
+            "0·16 (0·03-0·29) for lamotrigine"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "mccauley-2018-dbt-adolescents",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=29926087&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "29926087",
+        "doi": "10.1001/jamapsychiatry.2018.1109",
+        "sourceSpan": "Treatment duration was 6 months. Significant advantages were found for DBT on all primary outcomes after treatment: suicide attempts (65 [90.3%] of 72 receiving DBT vs 51 [78.9%] of 65 receiving IGST with no suicide attempts; odds ratio [OR], 0.30; 95% CI, 0.10-0.91), nonsuicidal self-injury (41 [56.9%] of 72 receiving DBT vs 26 [40.0%] of 65 receiving IGST with no self-injury; OR, 0.32; 95% CI, 0.13-0.70), and self-harm (39 [54.2%] of 72 receiving DBT vs 24 [36.9%] of 65 receiving IGST with no self-harm; OR, 0.33; 95% CI, 0.14-0.78). The advantage of DBT decreased, with no statistically significant between-group differences from 6 to 12 months (OR, 0.65; 95% CI, 0.12-3.36; P = .61)."
+      },
+      "claims": [
+        {
+          "claimId": "dbt-adolescents-after-treatment-and-follow-up",
+          "claimText": "In adolescents at high risk of suicide, 6 months of DBT did better than supportive therapy on suicide attempts and nonsuicidal self-injury after treatment, with no statistically significant differences between groups from 6 to 12 months.",
+          "claimTerms": [
+            "Treatment duration was 6 months",
+            "Significant advantages were found for DBT on all primary outcomes after treatment",
+            "no statistically significant between-group differences from 6 to 12 months"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "stetler-2011-depression-hpa",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=21257974&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "21257974",
+        "doi": "10.1097/PSY.0b013e31820ad12b",
+        "sourceSpan": "Although depressed individuals tended to display increased cortisol (d = 0.60; 95% confidence interval [CI], 0.54-0.66) and adrenocorticotropic hormone levels (d = 0.28; 95% CI, 0.16-0.41), they did not display elevations in corticotropin-releasing hormone (d = 0.02; 95% CI, -0.47-0.51). The magnitude of the cortisol effect was reduced by almost half (d = 0.33; 95% CI, 0.21-0.45) when analyses were limited to studies that met minimal methodological standards. Such a link is strongest among older inpatients who display melancholic or psychotic features of depression."
+      },
+      "claims": [
+        {
+          "claimId": "cortisol-in-depression-by-study-quality",
+          "claimText": "Depressed people tended to have higher cortisol than people without depression (d = 0.60), but the effect fell to 0.33 in studies that met minimal methodological standards; the link with HPA hyperactivity was strongest among older inpatients with melancholic or psychotic features.",
+          "claimTerms": [
+            "increased cortisol (d = 0.60",
+            "d = 0.33",
+            "minimal methodological standards",
+            "strongest among older inpatients who display melancholic or psychotic features of depression"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "mcknight-2012-lithium-toxicity",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=22265699&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "22265699",
+        "doi": "10.1016/S0140-6736(11)61516-X",
+        "sourceSpan": "The prevalence of clinical hypothyroidism was increased in patients taking lithium compared with those given placebo (odds ratio [OR] 5·78, 95% CI 2·00-16·67; p=0·001), and thyroid stimulating hormone was increased on average by 4·00 iU/mL (95% CI 3·90-4·10, p<0·0001)."
+      },
+      "claims": [
+        {
+          "claimId": "lithium-clinical-hypothyroidism-vs-placebo",
+          "claimText": "Clinical hypothyroidism was more common in patients taking lithium than in those given placebo (OR 5·78, 95% CI 2·00–16·67).",
+          "claimTerms": [
+            "The prevalence of clinical hypothyroidism was increased in patients taking lithium compared with those given placebo",
+            "5·78"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "fayyad-2017-adult-adhd-world-mental-health",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=27866355&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "27866355",
+        "doi": "10.1007/s12402-016-0208-3",
+        "sourceSpan": "The current report expands those previous findings to the 20 nationally or regionally representative WMH surveys that have now collected data on adult ADHD. Current DSM-IV/CIDI adult ADHD prevalence averaged 2.8% across surveys and was higher in high (3.6%)- and upper-middle (3.0%)- than low-/lower-middle (1.4%)-income countries. Conditional prevalence of current ADHD averaged 57.0% among childhood cases and 41.1% among childhood subthreshold cases."
+      },
+      "claims": [
+        {
+          "claimId": "adult-adhd-prevalence-and-persistence-wmh",
+          "claimText": "Across 20 World Mental Health Surveys, current adult ADHD averaged 2.8%, and 57.0% of childhood cases still had ADHD as adults.",
+          "claimTerms": [
+            "20 nationally or regionally representative WMH surveys",
+            "averaged 2.8% across surveys",
+            "averaged 57.0% among childhood cases"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "olagunju-2024-adult-adhd-review",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=39172673&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "39172673",
+        "doi": "",
+        "sourceSpan": "ADHD diagnosed in childhood often persists into adulthood, with 14.6% of U.S. adults meeting the Diagnostic and Statistical Manual of Mental Disorders, 5th ed., criteria for ADHD."
+      },
+      "claims": [
+        {
+          "claimId": "adult-adhd-us-prevalence-afp-review",
+          "claimText": "The review states that 14.6% of U.S. adults meet DSM-5 criteria for ADHD, and that ADHD diagnosed in childhood often persists into adulthood.",
+          "claimTerms": [
+            "often persists into adulthood",
+            "14.6% of U.S. adults"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
           ]
         }
       ]

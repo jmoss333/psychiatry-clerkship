@@ -178,7 +178,7 @@ In a cohort comparison at nine VA emergency departments, the Safety Planning Int
 
 **50.** Tiihonen et al., "Real-World Effectiveness of Antipsychotic Treatments (Swedish Cohort)," JAMA Psychiatry 2017 — Rehospitalization risk 20–30% lower on LAIs than on the same drugs by mouth; clozapine and LAIs prevented relapse best
 
-**51.** Taipale et al., "20-Year Follow-Up of Physical Morbidity and Mortality (FIN20)," World Psychiatry 2020 — Antipsychotic use halves mortality; clozapine most protective (aHR 0.39)
+**51.** Taipale et al., "20-Year Follow-Up of Physical Morbidity and Mortality (FIN20)," World Psychiatry 2020 — Antipsychotic use was associated with about half the all-cause mortality of non-use (aHR 0.48); lowest with clozapine (aHR 0.39)
 
 **52.** Tiihonen et al., "11-Year Follow-Up of Mortality in Schizophrenia (FIN11)," Lancet 2009 — Long-term antipsychotic use associated with lower mortality than non-use
 
@@ -226,7 +226,7 @@ In a cohort comparison at nine VA emergency departments, the Safety Planning Int
 
 **72.** Tohen et al., "OFC for Bipolar I Depression," Arch Gen Psychiatry 2003 — OFC superior to olanzapine and placebo
 
-**73.** Yildiz et al., "Pharmacological Interventions for Acute Bipolar Depression (NMA)," Lancet Psychiatry 2023 — OFC, quetiapine, lurasidone, cariprazine effective; lithium not
+**73.** Yildiz et al., "Pharmacological Interventions for Acute Bipolar Depression (NMA)," Lancet Psychiatry 2023 — With moderate confidence, seven options beat placebo: OFC, quetiapine, olanzapine, lurasidone, lumateperone, cariprazine and lamotrigine (smallest effect, SMD 0.16)
 
 **74.** Miklowitz et al., "Psychosocial Treatments for Bipolar Depression (STEP-BD)," Arch Gen Psychiatry 2007 — Intensive psychotherapy (CBT/IPSRT/FFT) superior to brief treatment
 
@@ -266,7 +266,7 @@ In a cohort comparison at nine VA emergency departments, the Safety Planning Int
 
 **90.** Cristea et al., "Efficacy of Psychotherapies for BPD," JAMA Psychiatry 2017 — Moderate effects (g=0.32); DBT and psychodynamic approaches effective
 
-**91.** McCauley et al., "DBT for Adolescents at High Risk for Suicide," JAMA Psychiatry 2018 — DBT superior for reducing suicide attempts and NSSI in adolescents
+**91.** McCauley et al., "DBT for Adolescents at High Risk for Suicide," JAMA Psychiatry 2018 — DBT beat supportive therapy for suicide attempts and NSSI after 6 months of treatment; the difference was no longer significant from 6 to 12 months
 
 **92.** Wampold, "How Important Are the Common Factors in Psychotherapy?" World Psychiatry 2015 — Meta-analytic evidence for alliance, empathy, expectations as key mechanisms
 
@@ -298,7 +298,7 @@ In a cohort comparison at nine VA emergency departments, the Safety Planning Int
 
 **104.** Mayo-Wilson et al., "Psychological and Pharmacological Interventions for Social Anxiety Disorder (NMA)," Lancet Psychiatry 2014 — Individual CBT and SSRIs/venlafaxine effective
 
-**105.** Szuhany & Simon, "Anxiety Disorders: A Review," JAMA 2022 — Comprehensive review: benzodiazepines g=0.50, SSRIs g=0.33
+**105.** Szuhany & Simon, "Anxiety Disorders: A Review," JAMA 2022 — Comprehensive review: SSRIs and SNRIs remain first-line, with small to medium effects vs. placebo (SMD 0.55 in GAD, 0.67 in social anxiety disorder, 0.30 in panic disorder)
 
 **106.** Denys et al., "DBS of vALIC for Refractory OCD," AJP 2020 — 52% responders, 40% Y-BOCS reduction (N=70)
 
@@ -398,7 +398,7 @@ In a cohort comparison at nine VA emergency departments, the Safety Planning Int
 
 **148.** Sullivan et al., "Schizophrenia as a Complex Trait: Meta-analysis of Twin Studies," Arch Gen Psychiatry 2003 — Heritability 81%
 
-**149.** Stetler & Miller, "Depression and HPA Activation: A Quantitative Summary," Psychosom Med 2011 — Cortisol d=0.60 in depression; strongest in melancholic/psychotic
+**149.** Stetler & Miller, "Depression and HPA Activation: A Quantitative Summary," Psychosom Med 2011 — Cortisol d=0.60 in depression, but 0.33 in studies that met minimal methodological standards; HPA link strongest in older inpatients with melancholic or psychotic features
 
 **150.** Belmaker & Agam, "Major Depressive Disorder," NEJM 2008 — Comprehensive neurobiology review
 

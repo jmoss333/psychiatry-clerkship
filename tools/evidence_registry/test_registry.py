@@ -532,6 +532,12 @@ STUDY_FINDINGS_2026_12_IDS = {
     "cristea-2017-bpd-psychotherapies",
     "lenze-2023-optimum",
     "cipriani-2011-acute-mania-nma",
+    "yildiz-2023-bipolar-depression-nma",
+    "mccauley-2018-dbt-adolescents",
+    "stetler-2011-depression-hpa",
+    "mcknight-2012-lithium-toxicity",
+    "fayyad-2017-adult-adhd-world-mental-health",
+    "olagunju-2024-adult-adhd-review",
 }
 ALL_SOURCE_IDS |= STUDY_FINDINGS_2026_12_IDS
 # Published corrections are described in each identity note; these sources remain
@@ -547,6 +553,7 @@ QUIZ_CREDITS_2026_12_CORRECTED_IDS = {
 # Same rule for the study-finding check: a published correction exists for each, described in its identity note.
 STUDY_FINDINGS_2026_12_CORRECTED_IDS = {
     "lahteenvuo-2018-bipolar-rehospitalization", "walkup-2008-cams", "degenhardt-2023-buprenorphine-methadone",
+    "mccauley-2018-dbt-adolescents",
 }
 
 

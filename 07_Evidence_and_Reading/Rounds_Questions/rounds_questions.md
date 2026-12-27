@@ -301,9 +301,9 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Answer:** Acute mania: 0.8–1.2 mEq/L; maintenance: 0.6–0.8 mEq/L (older adults usually 0.4–0.6). Toxicity generally ≥1.5 mEq/L, but in chronic toxicity (especially older adults) a patient can be seriously toxic at a level that looks only mildly raised: treat the patient, not the number. Key toxicities: fine tremor, polyuria/polydipsia (nephrogenic DI), hypothyroidism, hyperparathyroidism, renal impairment.
 
-- **Evidence:** Hypothyroidism occurs in ~14% of lithium-treated patients (OR 5.78 vs. placebo).
+- **Evidence:** Clinical hypothyroidism was more common on lithium than on placebo (OR 5.78, 95% CI 2.00–16.67).
 
-- **Key paper:** Nierenberg et al., JAMA 2023.
+- **Key paper:** McKnight et al., Lancet 2012.
 
 - **Pearl:** The three organs to monitor on lithium: **thyroid** (TSH), **kidneys** (creatinine), and **parathyroid** (calcium). Levels are drawn 12 hours post-dose.
 
@@ -913,7 +913,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Answer:** Same DSM-5-TR criteria but with ≥5 symptoms (vs. 6 for children), symptoms present before age 12, and adult-specific examples (difficulty returning calls, paying bills, keeping appointments). Informant reports are more reliable than self-report.
 
-- **Evidence:** Adult ADHD prevalence ~2.5–2.8%; symptoms persist into adulthood in up to 70% of childhood cases.
+- **Evidence:** Estimates vary widely: 2.8% of adults on average across 20 World Mental Health Surveys, in which 57% of childhood cases still had ADHD as adults (Fayyad 2017), against the 14.6% of U.S. adults given in the review below.
 
 - **Key paper:** Olagunju & Ghoddusi, Am Fam Physician 2024.
 

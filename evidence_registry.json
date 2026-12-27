@@ -20126,6 +20126,400 @@
           }
         ]
       }
+    },
+    {
+      "id": "yildiz-2023-bipolar-depression-nma",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Comparative efficacy and tolerability of pharmacological interventions for acute bipolar depression in adults: a systematic review and network meta-analysis",
+        "authors": [
+          {
+            "family": "Yildiz",
+            "given": "A"
+          },
+          {
+            "family": "Siafis",
+            "given": "S"
+          },
+          {
+            "family": "Mavridis",
+            "given": "D"
+          },
+          {
+            "family": "Vieta",
+            "given": "E"
+          },
+          {
+            "family": "Leucht",
+            "given": "S"
+          }
+        ],
+        "organization": "",
+        "year": 2023,
+        "journal": "Lancet Psychiatry",
+        "volume": "10",
+        "pages": "693-705",
+        "doi": "10.1016/S2215-0366(23)00199-2",
+        "pmid": "37595997",
+        "url": "https://doi.org/10.1016/S2215-0366(23)00199-2"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 37595997 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Network meta-analysis of 101 randomised trials in acute bipolar depression. It supports note 73 on The Psychiatry Canon, which had named four drugs and said that lithium was not effective; the abstract names seven and does not mention lithium. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / network meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bipolar",
+          "depression",
+          "antipsychotics"
+        ],
+        "clerkshipRelevance": "Acute bipolar depression: seven options beat placebo with moderate confidence, from olanzapine-fluoxetine (largest effect) to lamotrigine (smallest).",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Network meta-analysis of 101 randomised trials in acute bipolar depression. It supports note 73 on The Psychiatry Canon, which had named four drugs and said that lithium was not effective; the abstract names seven and does not mention lithium. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mccauley-2018-dbt-adolescents",
+      "type": "primary-study",
+      "citation": {
+        "title": "Efficacy of Dialectical Behavior Therapy for Adolescents at High Risk for Suicide: A Randomized Clinical Trial",
+        "authors": [
+          {
+            "family": "McCauley",
+            "given": "E"
+          },
+          {
+            "family": "Berk",
+            "given": "MS"
+          },
+          {
+            "family": "Asarnow",
+            "given": "JR"
+          },
+          {
+            "family": "Adrian",
+            "given": "M"
+          },
+          {
+            "family": "Cohen",
+            "given": "J"
+          },
+          {
+            "family": "Korslund",
+            "given": "K"
+          },
+          {
+            "family": "Avina",
+            "given": "C"
+          },
+          {
+            "family": "Hughes",
+            "given": "J"
+          },
+          {
+            "family": "Harned",
+            "given": "M"
+          },
+          {
+            "family": "Gallop",
+            "given": "R"
+          },
+          {
+            "family": "Linehan",
+            "given": "MM"
+          }
+        ],
+        "organization": "",
+        "year": 2018,
+        "journal": "JAMA Psychiatry",
+        "volume": "75",
+        "pages": "777-785",
+        "doi": "10.1001/jamapsychiatry.2018.1109",
+        "pmid": "29926087",
+        "url": "https://doi.org/10.1001/jamapsychiatry.2018.1109"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 29926087 and Crossref record for the DOI: title, first author, year, volume and first page match; a published correction exists (see the note); no retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Randomized trial of DBT against individual and group supportive therapy in 173 adolescents at high risk of suicide. It supports note 91 on The Psychiatry Canon, which had left out that the difference was no longer significant from 6 to 12 months. A published correction (JAMA Psychiatry 2018;75(8):867, PMID 30073312) is titled \"Changes to Conflict of Interest Disclosures\"; it does not concern the results. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "multicenter randomized clinical trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "corrected",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "suicide",
+          "self-harm",
+          "psychotherapy",
+          "adolescents"
+        ],
+        "clerkshipRelevance": "DBT in adolescents at high risk of suicide: better than supportive therapy after 6 months of treatment; no significant difference from 6 to 12 months.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Randomized trial of DBT against individual and group supportive therapy in 173 adolescents at high risk of suicide. It supports note 91 on The Psychiatry Canon, which had left out that the difference was no longer significant from 6 to 12 months. A published correction (JAMA Psychiatry 2018;75(8):867, PMID 30073312) is titled \"Changes to Conflict of Interest Disclosures\"; it does not concern the results. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stetler-2011-depression-hpa",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Depression and hypothalamic-pituitary-adrenal activation: a quantitative summary of four decades of research",
+        "authors": [
+          {
+            "family": "Stetler",
+            "given": "C"
+          },
+          {
+            "family": "Miller",
+            "given": "GE"
+          }
+        ],
+        "organization": "",
+        "year": 2011,
+        "journal": "Psychosom Med",
+        "volume": "73",
+        "pages": "114-126",
+        "doi": "10.1097/PSY.0b013e31820ad12b",
+        "pmid": "21257974",
+        "url": "https://doi.org/10.1097/PSY.0b013e31820ad12b"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 21257974 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Meta-analysis of 361 studies of the HPA axis in depression. It supports note 149 on The Psychiatry Canon, which had left out that the effect was almost halved in studies that met minimal methodological standards. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "depression",
+          "neurobiology"
+        ],
+        "clerkshipRelevance": "Cortisol runs higher in depression (d 0.60), by about half as much in the better studies (d 0.33); the link is strongest in older inpatients with melancholic or psychotic features.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Meta-analysis of 361 studies of the HPA axis in depression. It supports note 149 on The Psychiatry Canon, which had left out that the effect was almost halved in studies that met minimal methodological standards. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mcknight-2012-lithium-toxicity",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Lithium toxicity profile: a systematic review and meta-analysis",
+        "authors": [
+          {
+            "family": "McKnight",
+            "given": "RF"
+          },
+          {
+            "family": "Adida",
+            "given": "M"
+          },
+          {
+            "family": "Budge",
+            "given": "K"
+          },
+          {
+            "family": "Stockton",
+            "given": "S"
+          },
+          {
+            "family": "Goodwin",
+            "given": "GM"
+          },
+          {
+            "family": "Geddes",
+            "given": "JR"
+          }
+        ],
+        "organization": "",
+        "year": 2012,
+        "journal": "Lancet",
+        "volume": "379",
+        "pages": "721-728",
+        "doi": "10.1016/S0140-6736(11)61516-X",
+        "pmid": "22265699",
+        "url": "https://doi.org/10.1016/S0140-6736(11)61516-X"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 22265699 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Meta-analysis of 385 studies of lithium's adverse effects. It supports rounds question 24, which had credited this odds ratio to a 2023 review and had added a prevalence (about 14%) that neither abstract gives for lithium. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bipolar",
+          "lithium",
+          "monitoring"
+        ],
+        "clerkshipRelevance": "Lithium's harms, pooled: clinical hypothyroidism was more common than on placebo (OR 5.78); parathyroid hormone and calcium rose.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Meta-analysis of 385 studies of lithium's adverse effects. It supports rounds question 24, which had credited this odds ratio to a 2023 review and had added a prevalence (about 14%) that neither abstract gives for lithium. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fayyad-2017-adult-adhd-world-mental-health",
+      "type": "primary-study",
+      "citation": {
+        "title": "The descriptive epidemiology of DSM-IV Adult ADHD in the World Health Organization World Mental Health Surveys",
+        "authors": [
+          {
+            "family": "Fayyad",
+            "given": "J"
+          },
+          {
+            "family": "Sampson",
+            "given": "NA"
+          },
+          {
+            "family": "Hwang",
+            "given": "I"
+          },
+          {
+            "family": "et al.",
+            "given": ""
+          }
+        ],
+        "organization": "",
+        "year": 2017,
+        "journal": "Atten Defic Hyperact Disord",
+        "volume": "9",
+        "pages": "47-65",
+        "doi": "10.1007/s12402-016-0208-3",
+        "pmid": "27866355",
+        "url": "https://doi.org/10.1007/s12402-016-0208-3"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 27866355 and Crossref record for the DOI: title, volume and pages match; Crossref names the survey collaborators first and gives the online year, 2016; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Pooled report of 20 national or regional surveys (26,744 respondents) in the WHO World Mental Health Surveys. It supports rounds question 84, which had said that up to 70% of childhood cases persist, a figure the paper it named does not give. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "cross-national population surveys",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "adhd",
+          "epidemiology"
+        ],
+        "clerkshipRelevance": "Adult ADHD across 20 World Mental Health Surveys: 2.8% on average; 57% of childhood cases still had it as adults.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Pooled report of 20 national or regional surveys (26,744 respondents) in the WHO World Mental Health Surveys. It supports rounds question 84, which had said that up to 70% of childhood cases persist, a figure the paper it named does not give. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "olagunju-2024-adult-adhd-review",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "Attention-Deficit/Hyperactivity Disorder in Adults",
+        "authors": [
+          {
+            "family": "Olagunju",
+            "given": "AE"
+          },
+          {
+            "family": "Ghoddusi",
+            "given": "F"
+          }
+        ],
+        "organization": "",
+        "year": 2024,
+        "journal": "Am Fam Physician",
+        "volume": "110",
+        "pages": "157-166",
+        "doi": "",
+        "pmid": "39172673",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39172673/"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 39172673: title, first author, year, volume and pages. The journal gives this article no DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-27",
+        "note": "Review for family physicians of ADHD in adults. It is the key paper of rounds question 84, whose prevalence figure (2.5–2.8%) had come from elsewhere and did not match it. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "Narrative clinical review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "adhd",
+          "diagnosis"
+        ],
+        "clerkshipRelevance": "Family medicine review of adult ADHD: history, symptom scales and collateral information; it puts prevalence at 14.6% of U.S. adults.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Review for family physicians of ADHD in adults. It is the key paper of rounds question 84, whose prevalence figure (2.5–2.8%) had come from elsewhere and did not match it. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
     }
   ]
 }
