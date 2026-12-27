@@ -6429,6 +6429,52 @@
       "status": "resolved",
       "resolvedAt": "2026-09-27",
       "pmid": "37236789"
+    },
+    "10.1001/jamanetworkopen.2023.17130": {
+      "title": "Comparative Effectiveness of Pharmacotherapies for the Risk of Attempted or Completed Suicide Among Persons With Borderline Personality Disorder",
+      "container": "JAMA Netw Open",
+      "containerAlt": [
+        "JAMA Netw Open",
+        "JAMA Network Open",
+        "JAMA network open"
+      ],
+      "year": 2023,
+      "authors": [
+        "Lieslehto",
+        "Tiihonen",
+        "Lähteenvuo",
+        "Mittendorfer-Rutz",
+        "Tanskanen",
+        "Taipale"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-26",
+      "pmid": "37285156"
+    },
+    "10.1038/s41598-024-61795-9": {
+      "title": "Comparison of 8-vs-12 weeks, adapted dialectical behavioral therapy (DBT) for borderline personality disorder in routine psychiatric inpatient treatment—A naturalistic study",
+      "container": "Sci Rep",
+      "containerAlt": [
+        "Sci Rep",
+        "Scientific Reports",
+        "Scientific reports"
+      ],
+      "year": 2024,
+      "authors": [
+        "Kujovic",
+        "Benz",
+        "Riesbeck",
+        "Mollamehmetoglu",
+        "Becker-Sadzio",
+        "Margittai",
+        "Bahr",
+        "Meisenzahl"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-26",
+      "pmid": "38760498"
     }
   },
   "pmids": {
