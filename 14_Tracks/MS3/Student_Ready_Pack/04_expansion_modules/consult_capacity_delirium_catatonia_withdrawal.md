@@ -398,13 +398,6 @@ Use this structure:
 | Refusal of care | capacity, fear/mistrust, psychosis, delirium, values, communication failure |
 | Hallucinations | delirium, substance, psychosis, mood disorder, trauma, sensory impairment |
 
-## Faculty Review Checklist
-
-- Confirm local legal language for capacity and involuntary care.
-- Confirm local withdrawal protocols.
-- Confirm local delirium and catatonia workflows.
-- Add hospital-specific paging/escalation instructions.
-
 Plain-English note: this module teaches students what to notice, how to ask the
 right question, and when to escalate. It deliberately avoids pretending students
 should independently manage high-risk consults.
