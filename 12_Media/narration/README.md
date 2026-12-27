@@ -6,8 +6,8 @@ and off: seven because their pages changed after they were signed (`case_formula
 `med_monitoring`, `psychopharm_primer`, `t_anxiety`, `t_sud`, `toxidromes`), and four until edits
 to their pages land (`ddx`, `exp_consult`, `t_personality`, `cl_reference`). `rapid_review` was
 recorded on December 14, but its page's thiamine line changed on December 26, so it needs a new
-script and recording of that part before it can go up.** Seven more scripts, in `papers/`, are for
-papers. All seven are voiced and turned on.
+script and recording of that part before it can go up.** Eight more scripts, in `papers/`, are for
+papers. Seven are voiced and turned on. The eighth, for the boundaries paper, waits for its recording.
 
 ## What lives here
 
@@ -15,7 +15,7 @@ papers. All seven are voiced and turned on.
 |---|---|
 | `<slug>.listen.md` | The listen-version script for one shipped page: the words that will be spoken, split into sections. Not a learner page and not wired into the site build (the `.listen.md` name keeps it outside the orphaned-source convention). |
 | `narration_manifest.json` | One row per script: the page it voices, the page's `contentHash` from `13_Faculty_Resources/reviewed.json` at the time the script was written, the voice, and the audio status. |
-| `papers/<key>.listen.md` | The script for a short recording of one paper that a week page names. See "Recordings of papers". |
+| `papers/<key>.listen.md` | The script for a short recording of one paper. See "Recordings of papers". |
 | `paper_manifest.json` | One row per paper script: the paper, the older recording it takes the place of, and the audio status. |
 | `pronunciations.json` | Terms the voice must say the same way every time (drug names, acronyms). Loaded into an ElevenLabs pronunciation dictionary before any audio is generated. |
 
@@ -53,7 +53,9 @@ joined into one file per page, so a later edit to one section re-voices only tha
 
 A paper script speaks for a paper that a week page names, not for a page. Once its row ships, "This
 week's listening" plays it, and so does the Listen & Test page (`landmark_trials.md`) where the row
-names a recording there to replace. No page's text changes, so no signature reopens.
+names a recording there to replace. No page's text changes, so no signature reopens. A paper that no
+week page names can have one too: its row says `"weekPage": false` and must name the recording it
+replaces, because only the Listen & Test page plays it.
 
 1. **Only what the paper says, or what the library already says.** Every statement about the study
    traces to the paper's own words, quoted in the script's "Where it comes from" list. Anything about

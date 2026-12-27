@@ -1,5 +1,5 @@
 {
- "_note": "One row per recording of a paper that a week page names, in the narration voice (README.md, \"Recordings of papers\"). name: the paper as that page's \"Suggested reading\" line writes it. key: its script is papers/<key>.listen.md. replaces: the recording whose place it takes on the Listen & Test page, a file in 07_Evidence_and_Reading/Landmark_Trials/audio, or null. audio.status climbs the ladder in narration_manifest.json; a site plays a row only when it is shipped.",
+ "_note": "One row per recording of a paper in the narration voice (README.md, \"Recordings of papers\"). name: the paper as the week page's \"Suggested reading\" line writes it. weekPage: false when no week page names the paper, so only the Listen & Test page plays it. key: its script is papers/<key>.listen.md. replaces: the recording whose place it takes on the Listen & Test page, a file in 07_Evidence_and_Reading/Landmark_Trials/audio, or null. audio.status climbs the ladder in narration_manifest.json; a site plays a row only when it is shipped.",
  "papers": [
   {
    "name": "Appelbaum & Grisso 1988",
@@ -97,6 +97,15 @@
     "duration_secs": 89.63,
     "bytes": 1075871,
     "sha256": "dedca71234fe2448c306408821dd54deebb631b6691ae3b16f94740ab16e1cf5"
+   }
+  },
+  {
+   "name": "Gutheil & Gabbard 1993",
+   "key": "gutheil_1993",
+   "weekPage": false,
+   "replaces": "38_LM_40_Gabbard_1995_Boundaries_1_46.m4a",
+   "audio": {
+    "status": "approved-script"
    }
   }
  ]
