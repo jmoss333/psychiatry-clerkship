@@ -277,6 +277,19 @@
       ]
     },
     {
+      "file": "family-turn-map.html",
+      "title": "Family Turn Map: Give Maya Her Turn Back",
+      "sourcePath": "08_Cases_and_Simulation/family-turn-map.html",
+      "category": "family-systems",
+      "riskLevel": "moderate",
+      "disclaimerType": "fictional-simulation-supervision",
+      "storageKeys": [],
+      "evidenceIds": [],
+      "relatedPages": [
+        "family-listening-lab.html"
+      ]
+    },
+    {
       "file": "three-chairs.html",
       "title": "Three Chairs",
       "sourcePath": "08_Cases_and_Simulation/three-chairs.html",
