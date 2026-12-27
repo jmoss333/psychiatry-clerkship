@@ -275,6 +275,13 @@ test('the role step offers a visitor a way in that is not a role choice', () => 
   assert.doesNotMatch(visit, /data-fd-role/, 'visiting must not set a role');
 });
 
+test('the first screen says that AI tools help draft the library, and where to see what is reviewed', () => {
+  const html = F.fdSetupRole([{ id: 'ms3', name: 'Student', desc: 'd', hint: 'h' }]);
+  const visit = html.slice(html.indexOf('fd-setup__visit'));
+  const words = [...visit.matchAll(/>([^<]+)/g)].map((m) => m[1]).join(' ');
+  assert.match(words, /AI tools help draft it, and every page shows whether Joshua Moss, MD, has reviewed it\./);
+});
+
 test('missing projected path data shows the standard accessible fallback instead of an empty setup grid', () => {
   const html = F.fdSetupWeek({ path: { id: '', weekCount: 0 }, weeks: [] }, 'Student');
   assert.match(html, /class="fd-fallback"[^>]*data-fd-fallback="setup"[^>]*role="alert"/);
