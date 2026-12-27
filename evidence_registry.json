@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "owner": "Joshua Moss, MD",
   "usageNotice": "Educational metadata only; faculty review remains required for clinical recommendations.",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "surveillance": {
     "version": 1,
     "updated": "2026-07-08",
@@ -1617,7 +1617,7 @@
         "status": "verified",
         "source": "PubMed E-utilities efetch record (PMID, DOI, journal, volume, pages) read 2026-11-22; abstract read in full; full text read 2026-11-22.",
         "verifiedAt": "2026-11-22",
-        "note": "Network meta-analysis, 90 RCTs, 10 340 participants, 11 family-intervention models. Full text read 2026-11-22: the 37% (treatment as usual) and 10% (family psychoeducation alone) 12-month relapse figures are event rates the authors calculated by applying the odds ratio to a 37% usual-care relapse risk (appendix p 8), not rates observed in a trial arm; no included study was at low risk of bias (49 moderate, 33 high). Family Therapy Modalities carries them labelled as a model estimate (Batch 2, J9). The family-psychoeducation trials delivered a median of 12 sessions. Studies in which all patients were acutely ill were excluded."
+        "note": "Network meta-analysis, 90 RCTs, 10 340 participants, 11 family-intervention models. Full text read 2026-11-22: the 37% (treatment as usual) and 10% (family psychoeducation alone) 12-month relapse figures are event rates the authors calculated by applying the odds ratio to a 37% usual-care relapse risk (appendix p 8), not rates observed in a trial arm; no included study was at low risk of bias (49 moderate, 33 high). Family Therapy Modalities carries them labelled as a model estimate (Batch 2, J9). The family-psychoeducation trials delivered a median of 12 sessions. Studies in which all patients were acutely ill were excluded. A correction notice exists (PMID 35218693, DOI 10.1016/S2215-0366(22)00064-5); it has no PubMed abstract and its text could not be read on 2026-12-27, so what it corrects has NOT been checked. The PubMed abstract, read again on 2026-12-27, still carries the 12-month relapse finding the pages use."
       },
       "requiredAccess": "fulltext",
       "governance": {
@@ -1626,7 +1626,7 @@
         "lastReviewed": "2026-11-22",
         "reviewCadence": "annual",
         "supersededBy": [],
-        "correctionStatus": "none-known",
+        "correctionStatus": "corrected",
         "localPolicyDependent": false,
         "relatedTopicTags": [
           "schizophrenia",
@@ -1649,6 +1649,11 @@
             "date": "2026-11-22",
             "note": "Network meta-analysis, 90 RCTs, 10 340 participants, 11 family-intervention models. Full text read 2026-11-22: the 37% (treatment as usual) and 10% (family psychoeducation alone) 12-month relapse figures are event rates the authors calculated by applying the odds ratio to a 37% usual-care relapse risk (appendix p 8), not rates observed in a trial arm; no included study was at low risk of bias (49 moderate, 33 high). Family Therapy Modalities carries them labelled as a model estimate (Batch 2, J9). The family-psychoeducation trials delivered a median of 12 sessions. Studies in which all patients were acutely ill were excluded.",
             "reason": "Faculty decision D-2026-11-22-01 (Batch 2 J9, J10, J8.3): the labelled event-rate estimate, the ranking among family models and the median session count now ship, each with a full-text span. Not faculty review."
+          },
+          {
+            "date": "2026-12-27",
+            "note": "Network meta-analysis, 90 RCTs, 10 340 participants, 11 family-intervention models. Full text read 2026-11-22: the 37% (treatment as usual) and 10% (family psychoeducation alone) 12-month relapse figures are event rates the authors calculated by applying the odds ratio to a 37% usual-care relapse risk (appendix p 8), not rates observed in a trial arm; no included study was at low risk of bias (49 moderate, 33 high). Family Therapy Modalities carries them labelled as a model estimate (Batch 2, J9). The family-psychoeducation trials delivered a median of 12 sessions. Studies in which all patients were acutely ill were excluded. A correction notice exists (PMID 35218693, DOI 10.1016/S2215-0366(22)00064-5); it has no PubMed abstract and its text could not be read on 2026-12-27, so what it corrects has NOT been checked. The PubMed abstract, read again on 2026-12-27, still carries the 12-month relapse finding the pages use.",
+            "reason": "PubMed links a correction to this paper. Records it here because Therapy on the Unit now cites the paper as reference 39. Not faculty review."
           }
         ]
       }
@@ -14619,6 +14624,219 @@
             "date": "2026-12-25",
             "note": "One included study (109 participants) in people with psychotic disorders; certainty of evidence very low. Identity checked against the PubMed record. Annotation is AI-drafted from the abstract and awaits faculty signature.",
             "reason": "New restraint and seclusion practice case (restraint_case.md, 2026-12-25)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "haussmann-2015-lithium-intoxication",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "Treatment of lithium intoxication: facing the need for evidence",
+        "authors": [
+          {
+            "family": "Haussmann",
+            "given": "R"
+          },
+          {
+            "family": "Bauer",
+            "given": "M"
+          },
+          {
+            "family": "von Bonin",
+            "given": "S"
+          },
+          {
+            "family": "Grof",
+            "given": "P"
+          },
+          {
+            "family": "Lewitzka",
+            "given": "U"
+          }
+        ],
+        "organization": "",
+        "year": 2015,
+        "journal": "Int J Bipolar Disord",
+        "volume": "3",
+        "pages": "23",
+        "doi": "10.1186/s40345-015-0040-2",
+        "pmid": "26493348",
+        "url": "https://doi.org/10.1186/s40345-015-0040-2"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 26493348: title, authors, journal, year, volume, article number and DOI match. Full text read in PubMed Central (PMC4615994).",
+        "verifiedAt": "2026-12-27",
+        "note": "Narrative literature review of how lithium intoxication is treated. It supports the lithium cases' schedule: levels every 2 to 4 hours at first, less often once they fall steadily. The review credits that schedule to a 2015 clinical reference chapter (Perrone) and says treatment has not been adequately studied or standardized, so this is expert practice, not trial evidence. Annotation is AI-drafted from the open-access full text and awaits faculty signature."
+      },
+      "requiredAccess": "fulltext",
+      "governance": {
+        "evidenceLevel": "Narrative literature review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bipolar",
+          "lithium",
+          "toxicology",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "How often to repeat the lithium level in suspected toxicity, and when to space the levels out.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Narrative literature review of how lithium intoxication is treated. It supports the lithium cases' schedule: levels every 2 to 4 hours at first, less often once they fall steadily. The review credits that schedule to a 2015 clinical reference chapter (Perrone) and says treatment has not been adequately studied or standardized, so this is expert practice, not trial evidence. Annotation is AI-drafted from the open-access full text and awaits faculty signature.",
+            "reason": "The library check of 2026-12-17 found the lithium cases disagreeing on how often to repeat the level (every 4 to 6 hours against every 2 to 4). Registered so the corrected line carries its source's own words."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ellison-2018-bpd-epidemiology",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "Community and Clinical Epidemiology of Borderline Personality Disorder",
+        "authors": [
+          {
+            "family": "Ellison",
+            "given": "WD"
+          },
+          {
+            "family": "Rosenstein",
+            "given": "LK"
+          },
+          {
+            "family": "Morgan",
+            "given": "TA"
+          },
+          {
+            "family": "Zimmerman",
+            "given": "M"
+          }
+        ],
+        "organization": "",
+        "year": 2018,
+        "journal": "Psychiatr Clin North Am",
+        "volume": "41",
+        "pages": "561-573",
+        "doi": "10.1016/j.psc.2018.07.008",
+        "pmid": "30447724",
+        "url": "https://doi.org/10.1016/j.psc.2018.07.008"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 30447724 and Crossref record for the DOI: title, authors, journal, year, volume, issue and pages match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Review of prevalence studies in community and clinical settings. It supports Therapy on the Unit's line that about one in five psychiatric inpatients has borderline personality disorder. Results vary with sampling and assessment method. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "authoritative review / reference",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bpd-dbt-gpm",
+          "practice-inpatient"
+        ],
+        "clerkshipRelevance": "About one in five psychiatric inpatients has borderline personality disorder (20% to 22%), roughly double the outpatient figure (10% to 12%).",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Review of prevalence studies in community and clinical settings. It supports Therapy on the Unit's line that about one in five psychiatric inpatients has borderline personality disorder. Results vary with sampling and assessment method. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The library check of 2026-12-17 found this sentence on Therapy on the Unit without a source that says it. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "staniszewska-2019-inpatient-experience",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Experiences of in-patient mental health services: systematic review",
+        "authors": [
+          {
+            "family": "Staniszewska",
+            "given": "S"
+          },
+          {
+            "family": "Mockford",
+            "given": "C"
+          },
+          {
+            "family": "Chadburn",
+            "given": "G"
+          },
+          {
+            "family": "Fenton",
+            "given": "SJ"
+          },
+          {
+            "family": "Bhui",
+            "given": "K"
+          },
+          {
+            "family": "Larkin",
+            "given": "M"
+          },
+          {
+            "family": "Newton",
+            "given": "E"
+          },
+          {
+            "family": "Crepaz-Keay",
+            "given": "D"
+          },
+          {
+            "family": "Griffiths",
+            "given": "F"
+          },
+          {
+            "family": "Weich",
+            "given": "S"
+          }
+        ],
+        "organization": "",
+        "year": 2019,
+        "journal": "Br J Psychiatry",
+        "volume": "214",
+        "pages": "329-338",
+        "doi": "10.1192/bjp.2019.22",
+        "pmid": "30894243",
+        "url": "https://doi.org/10.1192/bjp.2019.22"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 30894243 and Crossref record for the DOI: title, authors, journal, year, volume, issue and pages match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Systematic review of 72 studies from 16 countries, 2000 to 2016, on patients' experience of inpatient mental health care. It supports Therapy on the Unit's line on relationships and coercion. It describes experience, not symptom outcomes. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review (qualitative synthesis of studies of any design)",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "alliance",
+          "practice-inpatient"
+        ],
+        "clerkshipRelevance": "What shapes a patient's experience of an inpatient stay: high-quality relationships, averting coercion, a safe environment, and patient-centred care.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Systematic review of 72 studies from 16 countries, 2000 to 2016, on patients' experience of inpatient mental health care. It supports Therapy on the Unit's line on relationships and coercion. It describes experience, not symptom outcomes. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The library check of 2026-12-17 found this sentence on Therapy on the Unit without a source that says it. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
           }
         ]
       }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "owner": "Joshua Moss, MD",
   "usageNotice": "Educational metadata only; faculty review remains required for clinical recommendations.",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "policy": {
     "rule": "Every claim the library makes about a source must be licensed by a stored verbatim span from that source.",
     "maxAgeDays": 730,
@@ -32,7 +32,7 @@
         "sourceEndpoint": "europepmc:rest:search?resultType=core",
         "retrievedAt": "2026-09-03",
         "pmid": "29792475",
-        "doi": "",
+        "doi": "10.1037/pst0000172",
         "sourceSpan": "We define and illustrate the alliance (also conceptualized as therapeutic alliance, helping alliance, or working alliance) and then present a meta-analysis of 295 independent studies that covered more than 30,000 patients (published between 1978 and 2017) for face-to-face and Internet-based psychotherapy. The overall alliance-outcome association for face-to-face psychotherapy was r = .278 (95% confidence intervals [.256, .299], p < .0001; equivalent of d = .579). The correlation for Internet-based psychotherapy was approximately the same (viz., r = .275, k = 23). This relation remains consistent across assessor perspectives, alliance and outcome measures, treatment approaches, patient characteristics, and countries."
       },
       "claims": [
@@ -45,7 +45,8 @@
           ],
           "direction": "positive",
           "usedBy": [
-            "T1"
+            "T1",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -85,7 +86,7 @@
         "sourceEndpoint": "europepmc:rest:search?resultType=core",
         "retrievedAt": "2026-08-21",
         "pmid": "41217072",
-        "doi": "",
+        "doi": "10.3310/NCFR5074",
         "sourceSpan": "There was no reliable evidence indicating that any of the covariates considered in this evidence synthesis significantly impacted the efficacy of cognitive-behavioural therapy in this client group. Cognitive-behavioural therapy should continue to be offered equally to service users irrespective of their demographic or clinical characteristics."
       },
       "claims": [
@@ -182,7 +183,8 @@
             "T3",
             "safety-planning-practice-tool",
             "08_Cases_and_Simulation/case-of-the-week/2026-10-12_suicide-risk-assessment-safety-planning_MS3.md",
-            "08_Cases_and_Simulation/case-of-the-week/2026-10-12_suicide-risk-assessment-safety-planning_Resident.md"
+            "08_Cases_and_Simulation/case-of-the-week/2026-10-12_suicide-risk-assessment-safety-planning_Resident.md",
+            "therapy_on_the_unit"
           ],
           "retractedClaim": "v1 said 'the strongest causal lever in suicide prevention' - retracted 2026-08-21."
         }
@@ -407,7 +409,8 @@
             "family_playbook",
             "qb_rel_004",
             "qb_rel_014",
-            "AR-35#6"
+            "AR-35#6",
+            "therapy_on_the_unit"
           ]
         },
         {
@@ -703,7 +706,8 @@
           ],
           "direction": "descriptive",
           "usedBy": [
-            "RR"
+            "RR",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -779,7 +783,8 @@
           ],
           "direction": "positive",
           "usedBy": [
-            "RR"
+            "RR",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -804,7 +809,8 @@
           ],
           "direction": "mixed",
           "usedBy": [
-            "RR"
+            "RR",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -1157,7 +1163,8 @@
           ],
           "direction": "mixed",
           "usedBy": [
-            "RR"
+            "RR",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -1182,7 +1189,8 @@
           ],
           "direction": "mixed",
           "usedBy": [
-            "RR"
+            "RR",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -1561,7 +1569,8 @@
           ],
           "direction": "mixed",
           "usedBy": [
-            "RR"
+            "RR",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -1764,7 +1773,8 @@
           "direction": "mixed",
           "usedBy": [
             "T4",
-            "rp-brief-psych"
+            "rp-brief-psych",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -3351,10 +3361,10 @@
       "verifiedAgainst": {
         "spanType": "guideline-statement",
         "sourceEndpoint": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11351064/",
-        "retrievedAt": "2026-10-11",
+        "retrievedAt": "2026-12-27",
         "pmid": "38711351",
         "doi": "10.1177/07067437241245384",
-        "sourceSpan": "In some clinical situations, noninvasive neuromodulation treatments can be considered as first-choice treatments for MDD. For example, ECT can be used as first-line treatment in severe illness (e.g., MDE with psychotic or catatonic features, severe suicidal ideation, and deteriorating physical condition) or for patients who had a prior good response to ECT. Similarly, rTMS can be recommended as a first-choice treatment if there are tolerability concerns with medication options or if it was effective in a previous episode. Finally, except in emergent situations as mentioned above, rTMS should generally be considered before ECT, given its less invasive nature and that individuals may continue to work or attend school while undergoing rTMS. Although some studies show that prior poor response to ECT is associated with poor response to rTMS, other studies do not."
+        "sourceSpan": "For instance, lack of early improvement (i.e., less than 20% reduction in symptom scores at 2 to 4 weeks) after initiating an antidepressant is strongly associated with nonresponse and nonremission at later time points. Hence, a lack of early improvement by 4 weeks would trigger consideration of increasing the dose or switching the medication. The first steps in the assessment of poor response involve re-evaluating the diagnosis (e.g., a missed diagnosis of bipolar disorder), comorbidities, and adherence to treatment. In some clinical situations, noninvasive neuromodulation treatments can be considered as first-choice treatments for MDD. For example, ECT can be used as first-line treatment in severe illness (e.g., MDE with psychotic or catatonic features, severe suicidal ideation, and deteriorating physical condition) or for patients who had a prior good response to ECT. Similarly, rTMS can be recommended as a first-choice treatment if there are tolerability concerns with medication options or if it was effective in a previous episode. Finally, except in emergent situations as mentioned above, rTMS should generally be considered before ECT, given its less invasive nature and that individuals may continue to work or attend school while undergoing rTMS. Although some studies show that prior poor response to ECT is associated with poor response to rTMS, other studies do not."
       },
       "claims": [
         {
@@ -3368,6 +3378,32 @@
           "direction": "descriptive",
           "usedBy": [
             "psychopharm_primer.md"
+          ]
+        },
+        {
+          "claimId": "antidepressant-early-improvement-check",
+          "claimText": "A fall of less than 20% in the symptom score at 2 to 4 weeks after starting an antidepressant is strongly associated with later nonresponse, and a lack of early improvement by 4 weeks would trigger considering a higher dose or a switch.",
+          "claimTerms": [
+            "less than 20% reduction in symptom scores at 2 to 4 weeks",
+            "lack of early improvement by 4 weeks",
+            "increasing the dose or switching the medication"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "cotw_20261005_mddaug_ms3.md"
+          ]
+        },
+        {
+          "claimId": "poor-response-first-steps",
+          "claimText": "The first steps when the response to treatment is poor are to re-evaluate the diagnosis, including a missed bipolar disorder, comorbidities, and adherence.",
+          "claimTerms": [
+            "first steps in the assessment of poor response",
+            "missed diagnosis of bipolar disorder",
+            "adherence to treatment"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "cotw_20261005_mddaug_ms3.md"
           ]
         }
       ]
@@ -4764,6 +4800,111 @@
           "direction": "mixed",
           "usedBy": [
             "restraint_case.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "haussmann-2015-lithium-intoxication",
+      "verifiedAgainst": {
+        "spanType": "fulltext",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pmc&id=PMC4615994 (Haussmann R et al., Int J Bipolar Disord 2015;3:23; the cache holds the abstract and the whole paragraph this span opens)",
+        "retrievedAt": "2026-12-27",
+        "pmid": "26493348",
+        "doi": "10.1186/s40345-015-0040-2",
+        "sourceSpan": "Lithium concentrations should be measured every 2–4 h initially to evaluate treatment efficacy until concentrations approach therapeutic levels (Perrone 2015). If this is the case or if lithium serum levels constantly trend downward, patient lithium concentrations can be measured less frequently (i.e., every 6–12) until symptoms of intoxication resolve (Perrone 2015)."
+      },
+      "claims": [
+        {
+          "claimId": "lithium-toxicity-serial-level-interval",
+          "claimText": "In lithium intoxication, lithium concentrations should be measured every 2–4 h initially; once levels constantly trend downward they can be measured less frequently until symptoms of intoxication resolve.",
+          "claimTerms": [
+            "measured every 2–4 h initially",
+            "constantly trend downward",
+            "measured less frequently"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "cotw_20260803_lithium_ms3",
+            "cotw_20261109_lithium_ms3",
+            "cotw_20261109_lithium_res"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "cipriani-2013-lithium-suicide",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=23814104&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "23814104",
+        "doi": "10.1136/bmj.f3646",
+        "sourceSpan": "48 randomised controlled trials (6674 participants, 15 comparisons) were included. Lithium was more effective than placebo in reducing the number of suicides (odds ratio 0.13, 95% confidence interval 0.03 to 0.66) and deaths from any cause (0.38, 0.15 to 0.95). No clear benefits were observed for lithium compared with placebo in preventing deliberate self harm (0.60, 0.27 to 1.32)."
+      },
+      "claims": [
+        {
+          "claimId": "lithium-fewer-suicides-than-placebo",
+          "claimText": "In a meta-analysis of randomised trials in mood disorders, lithium was more effective than placebo in reducing the number of suicides, with an odds ratio of 0.13 and a wide 95% confidence interval of 0.03 to 0.66.",
+          "claimTerms": [
+            "more effective than placebo in reducing the number of suicides",
+            "odds ratio 0.13, 95% confidence interval 0.03 to 0.66"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "psychopharm_primer.md",
+            "t_mood"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "ellison-2018-bpd-epidemiology",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=30447724&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "30447724",
+        "doi": "10.1016/j.psc.2018.07.008",
+        "sourceSpan": "Although results vary according to sampling method and assessment method, median point prevalence is roughly 1%, with higher or lower rates in certain community subpopulations. In clinical settings, the prevalence is around 10% to 12% in outpatient psychiatric clinics and 20% to 22% among inpatient clinics."
+      },
+      "claims": [
+        {
+          "claimId": "bpd-prevalence-inpatient",
+          "claimText": "In clinical settings, the prevalence of borderline personality disorder is around 20% to 22% among psychiatric inpatients, against around 10% to 12% in outpatient psychiatric clinics.",
+          "claimTerms": [
+            "20% to 22% among inpatient clinics",
+            "around 10% to 12% in outpatient psychiatric clinics"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "therapy_on_the_unit"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "staniszewska-2019-inpatient-experience",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=30894243&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "30894243",
+        "doi": "10.1192/bjp.2019.22",
+        "sourceSpan": "Studies (72) from 16 countries found four dimensions were consistently related to significantly influencing in-patients' experiences of crisis and recovery-focused care: the importance of high-quality relationships; averting negative experiences of coercion; a healthy, safe and enabling physical and social environment; and authentic experiences of patient-centred care."
+      },
+      "claims": [
+        {
+          "claimId": "inpatient-experience-relationships-coercion",
+          "claimText": "Across 72 studies from 16 countries, four dimensions were consistently related to in-patients' experiences of care; two of them were the importance of high-quality relationships and averting negative experiences of coercion.",
+          "claimTerms": [
+            "the importance of high-quality relationships",
+            "averting negative experiences of coercion",
+            "consistently related"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "therapy_on_the_unit"
           ]
         }
       ]
