@@ -1,5 +1,6 @@
-// Short recordings of the papers the week pages name, in the narration voice: the rules their
-// scripts keep (12_Media/narration/README.md, "Recordings of papers"), and what makes one play.
+// Short recordings of the papers that the week pages or the Listen & Test page name, in the narration
+// voice: the rules their scripts keep (12_Media/narration/README.md, "Recordings of papers"), and
+// what makes one play.
 // Which rows are shipped today is governance state, so playing one is tested on made-up rows. What
 // the Listen & Test page then shows is site_build/test_media_guard.py.
 import assert from 'node:assert/strict';
@@ -28,11 +29,12 @@ const between = (text, from, to) => text.split(`\n${from}\n`)[1].split(`\n${to}\
 const spoken = (row) => between(script(row), '## Spoken script', '## Where it comes from');
 const blob = (text) => createHash('sha1').update(`blob ${Buffer.byteLength(text)}\0${text}`).digest('hex');
 
-test('every row is one paper that a week page names, with its script beside it', () => {
+test('every row is one paper that a week page names, unless it says that none does, with its script beside it', () => {
   const lines = WEEKS.map((ref) => read(source(ref)).split('\n').find((line) => line.startsWith('**Suggested reading:**')));
   for (const row of ROWS) {
     assert.match(row.key, /^[a-z]+_\d{4}$/);
-    assert.equal(lines.filter((line) => line.includes(row.name)).length, 1, `${row.name} is on one week page`);
+    assert.ok([undefined, false].includes(row.weekPage), row.key);
+    assert.equal(lines.filter((line) => line.includes(row.name)).length, row.weekPage === false ? 0 : 1, `${row.name} on the week pages`);
     assert.ok(script(row).startsWith(`# Paper recording: ${row.name}, `), row.key);
   }
   assert.deepEqual(readdirSync(join(ROOT, SCRIPTS)).sort(), ROWS.map((row) => `${row.key}.listen.md`).sort());
@@ -115,7 +117,7 @@ const live = (...rows) => library(rows, 'narration_index.papers(lib)');
 
 test('only a shipped row is live, and the site gets its address, its length and what it replaces', () => {
   assert.deepEqual(live(made({ replaces: 'old.m4a' }), { ...made(), name: 'Draft 2001', audio: { status: 'pending-review' } }),
-    { 'Ours 1999': { src: made().audio.url, secs: 92, replaces: 'old.m4a' } });
+    { 'Ours 1999': { src: made().audio.url, secs: 92, replaces: 'old.m4a', weekPage: true } });
   assert.deepEqual(live(made({}, { status: 'listened' })), {}, 'one the owner has not said yes to');
 });
 
@@ -126,6 +128,7 @@ test('a shipped row that is wrong stops the build, by name', () => {
   assert.equal(live(made(), made()), 'Ours 1999 has two shipped recordings');
   const other = made({}, { blob7: '0a1b2c3', url: `${HOST}/listen/v1/papers/ours_1999--0a1b2c3.mp3` });
   assert.match(live(other), /^Ours 1999: 12_Media\/narration\/papers\/ours_1999\.listen\.md has changed since it was recorded$/);
+  assert.equal(live(made({ weekPage: false })), 'Ours 1999: no week page names it and it replaces no recording, so nothing would play it');
 });
 
 const weekly = (row) => library([row], '(setattr(wl, "narrations", lambda *_: {}), wl.build(lib, lib + "/out", "ms3"))[1]');
@@ -134,6 +137,14 @@ test('a week plays a paper\'s narration where its page names the paper, though n
   const { name } = ROWS[0], [index] = weekly(made({ name }));
   assert.deepEqual(Object.values(index).map((week) => week.items), [[{ name, src: made().audio.url, secs: 92 }]]);
   assert.equal(weekly(made()), "week listening: no week page's reading line names Ours 1999");
+});
+
+test('a paper whose row says no week page names it plays on the Listen & Test page only', () => {
+  const apart = { weekPage: false, replaces: 'old.m4a' };
+  assert.equal(live(made(apart))['Ours 1999'].weekPage, false);
+  assert.deepEqual(weekly(made(apart))[0], {}, 'it is on no week\'s list, and the build does not ask for one');
+  const { name } = ROWS.find((row) => row.weekPage !== false);
+  assert.match(weekly(made({ ...apart, name })), new RegExp(`^week listening: [a-z0-9_]+\\.md names ${name.replace(/[^\w ]/g, '\\$&')}, so take "weekPage": false out of its row in ${MANIFEST}$`));
 });
 
 test('a paper never has two recordings in the weekly list', () => {

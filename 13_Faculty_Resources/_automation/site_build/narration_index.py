@@ -30,10 +30,10 @@ or another page's file), and audio.duration_secs must be a positive number. AUDI
 be allowed by media-src in the _headers CSP that build_deploy.py writes before any row is set
 to shipped; tests/listen-audio.test.mjs (with the audio data, #1435) pins the two together.
 
-papers() is the same for 12_Media/narration/paper_manifest.json: short recordings of the papers the
-week pages name. One speaks for a paper and not for a page, so no attestation decides whether it
-plays, only its row's status. What the owner approved is its script, so a shipped row whose script
-has changed since it was recorded aborts the build.
+papers() is the same for 12_Media/narration/paper_manifest.json: short recordings of the papers that
+the week pages or the landmark reading name. One speaks for a paper and not for a page, so no
+attestation decides whether it plays, only its row's status. What the owner approved is its script,
+so a shipped row whose script has changed since it was recorded aborts the build.
 
 Pure and offline: no network, no clock. Same inputs, byte-identical output.
 """
@@ -136,9 +136,11 @@ def build(lib, site="ms3"):
 
 
 def papers(lib):
-    """{paper: {"src", "secs", "replaces"}} for the shipped rows of paper_manifest.json, in its order.
+    """{paper: {"src", "secs", "replaces", "weekPage"}} for the shipped rows of paper_manifest.json, in its order.
 
     replaces is the landmark recording whose place it takes on that page (media_guard.py), or None.
+    weekPage is False when the row says that no week page names the paper. Only the landmark reading
+    can play that one, so it must replace a recording there.
     """
     path = os.path.join(lib, PAPERS)
     if not os.path.exists(path):
@@ -156,7 +158,10 @@ def papers(lib):
         url, seconds = _shipped_audio(name, audio, lambda blob7: paper_url(key, blob7))
         if script_blob(lib, key)[:7] != audio["blob7"]:
             raise NarrationError("%s: %s/%s.listen.md has changed since it was recorded" % (name, PAPER_SCRIPTS, key))
-        live[name] = {"src": url, "secs": int(round(seconds)), "replaces": row.get("replaces")}
+        replaces, week_page = row.get("replaces"), row.get("weekPage", True)
+        if not week_page and not replaces:
+            raise NarrationError("%s: no week page names it and it replaces no recording, so nothing would play it" % name)
+        live[name] = {"src": url, "secs": int(round(seconds)), "replaces": replaces, "weekPage": week_page}
     return live
 
 
