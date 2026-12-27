@@ -3881,7 +3881,7 @@
       "pearls": {
         "t1": [
           "Confusion on valproate: send an ammonia, even if the LFTs are normal.",
-          "Match the mood stabilizer to the polarity \u2014 lithium and quetiapine prevent both poles; lamotrigine prevents depression; valproate and carbamazepine are better for mania."
+          "Match the mood stabilizer to the polarity \u2014 lithium and quetiapine prevent both poles; lamotrigine mainly prevents depression; valproate and carbamazepine are better for mania."
         ],
         "t2": [
           "The BALANCE trial showed lithium monotherapy and lithium + valproate were both superior to valproate monotherapy for relapse prevention."
@@ -3985,7 +3985,7 @@
             },
             {
               "page": "07_Evidence_and_Reading/Rounds_Questions/rounds_questions.md",
-              "quote": "- **Pearl:** Match the mood stabilizer to the **polarity** \u2014 lithium and quetiapine prevent both poles; lamotrigine prevents depression; valproate and carbamazepine are better for mania."
+              "quote": "- **Pearl:** Match the mood stabilizer to the **polarity** \u2014 lithium and quetiapine prevent both poles; lamotrigine mainly prevents depression; valproate and carbamazepine are better for mania."
             },
             {
               "page": "07_Evidence_and_Reading/Rounds_Questions/rounds_questions.md",
@@ -4252,7 +4252,7 @@
           "inpatientUses": [
             {
               "page": "07_Evidence_and_Reading/Rounds_Questions/rounds_questions.md",
-              "quote": "- **Pearl:** Match the mood stabilizer to the **polarity** \u2014 lithium and quetiapine prevent both poles; lamotrigine prevents depression; valproate and carbamazepine are better for mania."
+              "quote": "- **Pearl:** Match the mood stabilizer to the **polarity** \u2014 lithium and quetiapine prevent both poles; lamotrigine mainly prevents depression; valproate and carbamazepine are better for mania."
             }
           ],
           "monitoring": [
@@ -4452,7 +4452,7 @@
           "Lamotrigine's benefit lives on the depressive pole and is bought with a slow titration; rushing it buys rash."
         ],
         "t2": [
-          "Lamotrigine is effective for preventing depressive episodes but not mania."
+          "Lamotrigine mainly prevents depressive episodes and protects less against mania than lithium does."
         ]
       },
       "attendingAsks": [
@@ -4572,7 +4572,7 @@
             },
             {
               "page": "07_Evidence_and_Reading/Rounds_Questions/rounds_questions.md",
-              "quote": "Lamotrigine is effective for preventing depressive episodes but not mania."
+              "quote": "Lamotrigine mainly prevents depressive episodes and protects less against mania than lithium does."
             }
           ],
           "familyExplainer.text": [

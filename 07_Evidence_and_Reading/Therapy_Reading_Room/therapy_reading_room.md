@@ -28,7 +28,7 @@
 - **Inpatient psychotherapy for major depression: meta-analysis** — Schefft et al., *Acta Psychiatr Scand* 2019. PMID 30520019 · Library
   Pooled benefit over control is small and durable — g = 0.24, NNT 7.4, holding at 12 months (g = 0.21) — and comparisons against waitlist or non-standardized control tended to run larger than against structured routine care. The authors' own phrase: "a small but sustained effect." Carry the number, not the slogan.
 - **Psychotherapy in the inpatient setting: moderators** — Cohen-Chazani et al., *Psychiatry* 2022. PMID 35442174 · Library
-  Across 37 samples (4,443 inpatients), psychotherapy's specific contribution was d = 0.43 (CI 0.06–0.81); therapy orientation had no significant effect, and diagnosis moderated outcome. A real effect — not a brand effect.
+  Of 37 samples (4,443 inpatients), the 15 with a control group put psychotherapy's specific contribution at d = 0.43 (CI 0.06–0.81); therapy orientation had no significant effect, and diagnosis moderated outcome. A real effect — not a brand effect.
 
 *Worth saying out loud: this literature is thin — that's a finding, not an omission. What a real ward team can deliver is an under-studied question.*
 
@@ -142,5 +142,3 @@
 ---
 
 *What this page deliberately does not do: host PDFs, reproduce abstracts, or substitute for supervision. Every paper here was verified for identity and retraction status before listing; link types are checked so the open ones really open. Annotations are drafted from the papers' abstracts with AI assistance and carry faculty signature as of 2026-08-23.*
-
-**Pending re-attestation:** 2024 Cochrane update added beside the 2010 family-intervention review 2026-11-22 (Chien 2024)
