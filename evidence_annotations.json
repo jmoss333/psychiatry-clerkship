@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "owner": "Joshua Moss, MD",
   "usageNotice": "Educational metadata only; faculty review remains required for clinical recommendations.",
-  "updated": "2026-12-02",
+  "updated": "2026-12-27",
   "policy": {
     "rule": "Every claim the library makes about a source must be licensed by a stored verbatim span from that source.",
     "maxAgeDays": 730,
@@ -4764,6 +4764,60 @@
           "direction": "mixed",
           "usedBy": [
             "restraint_case.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "haussmann-2015-lithium-intoxication",
+      "verifiedAgainst": {
+        "spanType": "fulltext",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pmc&id=PMC4615994 (Haussmann R et al., Int J Bipolar Disord 2015;3:23; the cache holds the abstract and the whole paragraph this span opens)",
+        "retrievedAt": "2026-12-27",
+        "pmid": "26493348",
+        "doi": "10.1186/s40345-015-0040-2",
+        "sourceSpan": "Lithium concentrations should be measured every 2–4 h initially to evaluate treatment efficacy until concentrations approach therapeutic levels (Perrone 2015). If this is the case or if lithium serum levels constantly trend downward, patient lithium concentrations can be measured less frequently (i.e., every 6–12) until symptoms of intoxication resolve (Perrone 2015)."
+      },
+      "claims": [
+        {
+          "claimId": "lithium-toxicity-serial-level-interval",
+          "claimText": "In lithium intoxication, lithium concentrations should be measured every 2–4 h initially; once levels constantly trend downward they can be measured less frequently until symptoms of intoxication resolve.",
+          "claimTerms": [
+            "measured every 2–4 h initially",
+            "constantly trend downward",
+            "measured less frequently"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "cotw_20260803_lithium_ms3",
+            "cotw_20261109_lithium_ms3",
+            "cotw_20261109_lithium_res"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "cipriani-2013-lithium-suicide",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=23814104&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "23814104",
+        "doi": "10.1136/bmj.f3646",
+        "sourceSpan": "48 randomised controlled trials (6674 participants, 15 comparisons) were included. Lithium was more effective than placebo in reducing the number of suicides (odds ratio 0.13, 95% confidence interval 0.03 to 0.66) and deaths from any cause (0.38, 0.15 to 0.95). No clear benefits were observed for lithium compared with placebo in preventing deliberate self harm (0.60, 0.27 to 1.32)."
+      },
+      "claims": [
+        {
+          "claimId": "lithium-fewer-suicides-than-placebo",
+          "claimText": "In a meta-analysis of randomised trials in mood disorders, lithium was more effective than placebo in reducing the number of suicides, with an odds ratio of 0.13 and a wide 95% confidence interval of 0.03 to 0.66.",
+          "claimTerms": [
+            "more effective than placebo in reducing the number of suicides",
+            "odds ratio 0.13, 95% confidence interval 0.03 to 0.66"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "psychopharm_primer.md",
+            "t_mood"
           ]
         }
       ]

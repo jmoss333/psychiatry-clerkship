@@ -993,7 +993,7 @@
       },
       "pearls": {
         "t1": [
-          "Choose antipsychotics by side-effect profile, not recency \u2014 olanzapine sits at the heavy end for weight and glucose.",
+          "Weigh prior response and side-effect profile together \u2014 olanzapine sits at the heavy end for weight and glucose.",
           "Baseline and ongoing metabolic monitoring is part of prescribing an antipsychotic, not optional."
         ],
         "t2": [
@@ -1084,7 +1084,7 @@
           "pearls": [
             {
               "page": "05_Psychopharmacology/Student_Primer_Top10/psychopharmacology_primer_inpatient.md",
-              "quote": "Choose antipsychotics by side-effect profile (CATIE), not by recency \u2014 74% stopped their drug within 18 months"
+              "quote": "74% discontinued their assigned drug before 18 months, for inefficacy, intolerability or other reasons \u2014 so weigh prior response and side-effect profile together"
             },
             {
               "page": "05_Psychopharmacology/Monitoring_and_Labs/medication_monitoring_inpatient_teaching.md",

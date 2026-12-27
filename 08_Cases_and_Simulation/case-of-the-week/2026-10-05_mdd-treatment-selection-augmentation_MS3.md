@@ -20,7 +20,7 @@ Eight weeks ago her PCP started sertraline 50 mg daily, increased to 100 mg dail
 ## Guided discussion
 
 **Q1. Before changing any medication, what diagnostic questions must be revisited in a patient whose depression "isn't responding"?**
-→ *Teaching point:* So-called non-response is often **pseudo-resistance**. Re-confirm the diagnosis (screen every "resistant" depression for **bipolar disorder** — an antidepressant alone can destabilize it), check **adherence** ("most days" matters), verify the **dose and duration were adequate** (≥4–6 weeks at a therapeutic dose), and rule out medical mimics (hypothyroidism, anemia, OSA) and ongoing substance use. Guidelines recommend this re-assessment as the first step whenever response is inadequate [1].
+→ *Teaching point:* So-called non-response is often **pseudo-resistance**. Re-confirm the diagnosis (screen every "resistant" depression for **bipolar disorder** — an antidepressant alone can destabilize it), check **adherence** ("most days" matters), verify the **dose and duration were adequate** (≥6–8 weeks at a therapeutic dose, with early improvement checked at 2–4 weeks), and rule out medical mimics (hypothyroidism, anemia, OSA) and ongoing substance use. Guidelines recommend this re-assessment as the first step whenever response is inadequate [1].
 
 **Q2. How should we measure whether a treatment is working?**
 → *Teaching point:* **Measurement-based care** — a validated scale (PHQ-9) at every visit, with defined targets. *Response* = ≥50% score reduction; *remission* = PHQ-9 <5 (the goal of treatment, because residual symptoms predict relapse). Her PHQ-9 going 21→18 after 6 weeks at 100 mg is **inadequate improvement**, not failure of "antidepressants" as a class [1].

@@ -466,6 +466,8 @@ GAD_CLINIC_PAGE_2026_11_IDS = {
     "mayo-wilson-2014-social-anxiety-nma", "wolitzky-taylor-2008-specific-phobia",
 }
 ALL_SOURCE_IDS |= GAD_CLINIC_PAGE_2026_11_IDS
+# Lithium-level schedule in the 2026-08-03 and 2026-11-09 lithium cases (library check, 2026-12-27).
+ALL_SOURCE_IDS |= {"haussmann-2015-lithium-intoxication"}
 # Published corrections are described in each identity note; these sources remain
 # pending faculty review. None changes the general claim used by the primer.
 PSYCHOPHARM_PRIMER_CORRECTED_IDS = {

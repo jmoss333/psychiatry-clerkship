@@ -40,7 +40,7 @@ Today she seems "off": she is nauseated, has vomited twice, is unsteady on her f
 
 **Q5. What are the first management steps in the ED?**
 
-→ *Teaching point:* (1) **Stop lithium** (and the NSAID). (2) **IV isotonic fluids** — restoring volume and sodium is the main "antidote," because it restores renal lithium clearance. (3) **Serial lithium levels** every 4–6 hours (levels can rise as the gut absorbs more or as fluids redistribute drug). (4) Check electrolytes, renal function, ECG. (5) Activated charcoal does **not** bind lithium [2].
+→ *Teaching point:* (1) **Stop lithium** (and the NSAID). (2) **IV isotonic fluids** — restoring volume and sodium is the main "antidote," because it restores renal lithium clearance. (3) **Serial lithium levels** every 2–4 hours until the level is clearly falling, then less often with poison center advice [6] (levels can rise as the gut absorbs more or as fluids redistribute drug). (4) Check electrolytes, renal function, ECG. (5) Activated charcoal does **not** bind lithium [2].
 
 **Q6. When is hemodialysis used?**
 
@@ -62,7 +62,7 @@ Today she seems "off": she is nauseated, has vomited twice, is unsteady on her f
 
 ## Workup & management
 
-- **Confirm:** serum lithium (repeat q4–6h), BMP, Cr/BUN, Ca, TSH, ECG, urinalysis; glucose and infection workup for the diarrheal illness.
+- **Confirm:** serum lithium (repeat q2–4h until clearly falling), BMP, Cr/BUN, Ca, TSH, ECG, urinalysis; glucose and infection workup for the diarrheal illness.
 - **Treat:** hold lithium and ibuprofen; isotonic IV fluids; correct electrolytes; telemetry if ECG changes or level high.
 - **Escalate:** nephrology consult for possible hemodialysis if severe neurotoxicity, very high or rising levels, or renal failure [2].
 - **Before discharge:** medication counseling — sick-day rules (hold lithium during vomiting/diarrhea/poor intake and call), avoid NSAIDs without checking, maintain steady salt and fluid intake; arrange outpatient level recheck and psychiatry follow-up.
@@ -83,3 +83,4 @@ Based on articles retrieved from PubMed.
 3. Prasad S, et al. Lithium: a review of its adverse effects, toxicity and discontinuation. *Dis Mon*. 2026. DOI: [10.1016/j.disamonth.2026.102064](https://doi.org/10.1016/j.disamonth.2026.102064). PMID: 41620355.
 4. Marzani G, et al. Bipolar Disorders: Evaluation and Treatment. *Am Fam Physician*. 2021. PMID: 33587568.
 5. Chan JKN, et al. Lithium for Bipolar Disorder and Risk of Thyroid Dysfunction and Chronic Kidney Disease. *JAMA Netw Open*. 2025. DOI: [10.1001/jamanetworkopen.2024.58608](https://doi.org/10.1001/jamanetworkopen.2024.58608). PMID: 39932712.
+6. Haussmann R, et al. Treatment of lithium intoxication: facing the need for evidence. *Int J Bipolar Disord*. 2015. DOI: [10.1186/s40345-015-0040-2](https://doi.org/10.1186/s40345-015-0040-2). PMID: 26493348.

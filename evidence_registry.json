@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "owner": "Joshua Moss, MD",
   "usageNotice": "Educational metadata only; faculty review remains required for clinical recommendations.",
-  "updated": "2026-12-02",
+  "updated": "2026-12-27",
   "surveillance": {
     "version": 1,
     "updated": "2026-07-08",
@@ -14619,6 +14619,73 @@
             "date": "2026-12-25",
             "note": "One included study (109 participants) in people with psychotic disorders; certainty of evidence very low. Identity checked against the PubMed record. Annotation is AI-drafted from the abstract and awaits faculty signature.",
             "reason": "New restraint and seclusion practice case (restraint_case.md, 2026-12-25)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "haussmann-2015-lithium-intoxication",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "Treatment of lithium intoxication: facing the need for evidence",
+        "authors": [
+          {
+            "family": "Haussmann",
+            "given": "R"
+          },
+          {
+            "family": "Bauer",
+            "given": "M"
+          },
+          {
+            "family": "von Bonin",
+            "given": "S"
+          },
+          {
+            "family": "Grof",
+            "given": "P"
+          },
+          {
+            "family": "Lewitzka",
+            "given": "U"
+          }
+        ],
+        "organization": "",
+        "year": 2015,
+        "journal": "Int J Bipolar Disord",
+        "volume": "3",
+        "pages": "23",
+        "doi": "10.1186/s40345-015-0040-2",
+        "pmid": "26493348",
+        "url": "https://doi.org/10.1186/s40345-015-0040-2"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 26493348: title, authors, journal, year, volume, article number and DOI match. Full text read in PubMed Central (PMC4615994).",
+        "verifiedAt": "2026-12-27",
+        "note": "Narrative literature review of how lithium intoxication is treated. It supports the lithium cases' schedule: levels every 2 to 4 hours at first, less often once they fall steadily. The review credits that schedule to a 2015 clinical reference chapter (Perrone) and says treatment has not been adequately studied or standardized, so this is expert practice, not trial evidence. Annotation is AI-drafted from the open-access full text and awaits faculty signature."
+      },
+      "requiredAccess": "fulltext",
+      "governance": {
+        "evidenceLevel": "Narrative literature review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bipolar",
+          "lithium",
+          "toxicology",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "How often to repeat the lithium level in suspected toxicity, and when to space the levels out.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Narrative literature review of how lithium intoxication is treated. It supports the lithium cases' schedule: levels every 2 to 4 hours at first, less often once they fall steadily. The review credits that schedule to a 2015 clinical reference chapter (Perrone) and says treatment has not been adequately studied or standardized, so this is expert practice, not trial evidence. Annotation is AI-drafted from the open-access full text and awaits faculty signature.",
+            "reason": "The library check of 2026-12-17 found the lithium cases disagreeing on how often to repeat the level (every 4 to 6 hours against every 2 to 4). Registered so the corrected line carries its source's own words."
           }
         ]
       }

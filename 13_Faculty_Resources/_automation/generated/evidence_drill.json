@@ -732,19 +732,19 @@
    "stem": "This claim on restraint_case.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Chieze et al. · 2019 · Front Psychiatry",
-     "c": true,
-     "sourceId": "chieze-2019-seclusion-restraint-effects",
+     "t": "American Society of Addiction Medicine · 2020",
+     "sourceId": "asam-alcohol-withdrawal-2020",
      "key": "A"
     },
     {
-     "t": "Ma et al. · 2021 · Psychol Med",
-     "sourceId": "ma-2021",
+     "t": "Chieze et al. · 2019 · Front Psychiatry",
+     "c": true,
+     "sourceId": "chieze-2019-seclusion-restraint-effects",
      "key": "B"
     },
     {
-     "t": "Miklowitz et al. · 2007 · Arch Gen Psychiatry",
-     "sourceId": "miklowitz-2007-stepbd-psychotherapy",
+     "t": "Okpokoro et al. · 2014 · Cochrane Database Syst Rev",
+     "sourceId": "okpokoro-2014-brief-family-cochrane",
      "key": "C"
     },
     {
@@ -777,13 +777,13 @@
      "key": "A"
     },
     {
-     "t": "McPheeters et al. · 2023 · JAMA",
-     "sourceId": "mcpheeters-2023-aud",
+     "t": "U.S. Food and Drug Administration · 2025",
+     "sourceId": "clozapine-rems",
      "key": "B"
     },
     {
-     "t": "Norheim et al. · 2025 · BMC Psychiatry",
-     "sourceId": "norheim-2025-ifip-cluster-rct",
+     "t": "Fontanella et al. · 2020 · JAMA Netw Open",
+     "sourceId": "fontanella-2020-youth-followup-suicide",
      "key": "C"
     },
     {
@@ -812,24 +812,24 @@
    "stem": "This claim on safety_events.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Diefenbach et al. · 2024 · JAMA Psychiatry",
-     "sourceId": "diefenbach-2024-primary",
+     "t": "Belkin et al. · 2021 · Psychiatr Serv",
+     "sourceId": "belkin-2021",
      "key": "A"
+    },
+    {
+     "t": "Hajek et al. · 2024 · Suicide Life Threat Behav",
+     "sourceId": "hajek-gross-2024",
+     "key": "B"
     },
     {
      "t": "Marcus et al. · 2018 · Psychiatr Serv",
      "c": true,
      "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
-     "key": "B"
-    },
-    {
-     "t": "Nolen et al. · 2019 · Bipolar Disord",
-     "sourceId": "nolen-2019-lithium-levels",
      "key": "C"
     },
     {
-     "t": "Steeg et al. · 2025 · BMJ Ment Health",
-     "sourceId": "steeg-2025",
+     "t": "Penzenik et al. · 2026 · J Rural Health",
+     "sourceId": "penzenik-2026",
      "key": "D"
     }
    ],
@@ -1692,24 +1692,24 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Chung et al. · 2019 · BMJ Open",
-     "sourceId": "chung-2019-first-week-month",
+     "t": "Diefenbach et al. · 2024 · JAMA Psychiatry",
+     "sourceId": "diefenbach-2024-primary",
      "key": "A"
+    },
+    {
+     "t": "Meyer · 2001 · J Clin Psychopharmacol",
+     "sourceId": "meyer-2001-clozapine-smoking-cessation",
+     "key": "B"
     },
     {
      "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
      "c": true,
      "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
-     "key": "B"
+     "key": "C"
     },
     {
      "t": "Wesseloo et al. · 2016 · The American Journal of Psychiatry",
      "sourceId": "wesseloo-2016-postpartum-relapse",
-     "key": "C"
-    },
-    {
-     "t": "White et al. · 1991 · Br J Psychiatry",
-     "sourceId": "white-1991-catatonia-preceding-nms",
      "key": "D"
     }
    ],
@@ -1732,18 +1732,18 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Diefenbach et al. · 2025 · Gen Hosp Psychiatry",
-     "sourceId": "diefenbach-2025",
+     "t": "Chung et al. · 2019 · BMJ Open",
+     "sourceId": "chung-2019-first-week-month",
      "key": "A"
-    },
-    {
-     "t": "Links et al. · 2025 · Am J Psychother",
-     "sourceId": "links-ross-2025",
-     "key": "B"
     },
     {
      "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
      "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
+     "key": "B"
+    },
+    {
+     "t": "Varese et al. · 2025 · Health Technol Assess",
+     "sourceId": "varese-2025",
      "key": "C"
     },
     {
