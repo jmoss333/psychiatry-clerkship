@@ -124,6 +124,23 @@ test('a paper overview plays on while the learner moves around, and the bar lead
   await inState(page, 'playing');
 });
 
+test('the bar\'s title opens the folded section that its button is in', async ({ page }, testInfo) => {
+  await open(page, testInfo, '/?page=landmark_trials.md', { size: PHONE });
+  const button = page.locator('.fd-article__body .sec-c .fd-playbtn').first();
+  await button.click();
+  await inState(page, 'playing');
+  await page.locator('.sec-all', { hasText: 'Collapse all' }).click();
+  await expect(button).toBeHidden();
+
+  await control(page, 'page').click();
+  await expect(button).toBeFocused();
+  await expect(button).toBeInViewport();
+  const section = page.locator('.sec-c').filter({ has: page.locator('.fd-playbtn.is-playing') });
+  await expect(section.locator('.sec-h button')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.sec-c.open')).toHaveCount(1);
+  await inState(page, 'playing');
+});
+
 test('one voice at a time, and the lock screen belongs to the one that is playing', async ({ page }, testInfo) => {
   await open(page, testInfo, '/?page=landmark_trials.md');
   await page.locator('.fd-article__body .fd-playbtn').first().click();
