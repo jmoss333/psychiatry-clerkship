@@ -105,7 +105,13 @@
    "weekPage": false,
    "replaces": "38_LM_40_Gabbard_1995_Boundaries_1_46.m4a",
    "audio": {
-    "status": "approved-script"
+    "status": "shipped",
+    "url": "https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev/listen/v1/papers/gutheil_1993--ebc7fa1.mp3",
+    "blob7": "ebc7fa1",
+    "scriptCommit": "b7ac8a2",
+    "duration_secs": 97.62,
+    "bytes": 1171793,
+    "sha256": "e9b7789e848a5056e7954bcc1cf044d4035ef938f137e3773e0d32d266fffa69"
    }
   }
  ]

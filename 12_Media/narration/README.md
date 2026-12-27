@@ -7,7 +7,7 @@ and off: seven because their pages changed after they were signed (`case_formula
 to their pages land (`ddx`, `exp_consult`, `t_personality`, `cl_reference`). `rapid_review` was
 recorded on December 14, but its page's thiamine line changed on December 26, so it needs a new
 script and recording of that part before it can go up.** Eight more scripts, in `papers/`, are for
-papers. Seven are voiced and turned on. The eighth, for the boundaries paper, waits for its recording.
+papers. All eight are voiced and turned on.
 
 ## What lives here
 
