@@ -459,6 +459,8 @@ ALL_SOURCE_IDS |= {"saini-2024-clozapine-catatonia", "hasoglu-2022-ect-resistant
 ALL_SOURCE_IDS |= {"marcus-2018-vha-psychiatric-inpatient-safety"}
 # Restraint and seclusion practice case (restraint_case.md, 2026-12-25).
 ALL_SOURCE_IDS |= {"chieze-2019-seclusion-restraint-effects", "valimaki-2025-post-incident-debriefing-cochrane"}
+# Personality page: benzodiazepine rule and DBT length (t_personality.md, 2026-12-26).
+ALL_SOURCE_IDS |= {"lieslehto-2023-bpd-pharmacotherapy-suicide", "kujovic-2024-inpatient-dbt-8-vs-12-weeks"}
 # Clinic anxiety page (t_gad.md, 2026-11-26): GAD, social anxiety and phobias.
 GAD_CLINIC_PAGE_2026_11_IDS = {
     "kessler-2005-ncsr-lifetime-prevalence", "uspstf-2023-anxiety-screening-adults",

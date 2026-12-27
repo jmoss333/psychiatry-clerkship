@@ -732,19 +732,19 @@
    "stem": "This claim on restraint_case.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Chieze et al. · 2019 · Front Psychiatry",
-     "c": true,
-     "sourceId": "chieze-2019-seclusion-restraint-effects",
+     "t": "Alon et al. · 2024 · Psychiatry Res",
+     "sourceId": "alon-2024-sdoh-mdd-umbrella",
      "key": "A"
     },
     {
-     "t": "U.S. Food and Drug Administration · 2026",
-     "sourceId": "fda-prozac-label-maoi-switching",
+     "t": "Chieze et al. · 2019 · Front Psychiatry",
+     "c": true,
+     "sourceId": "chieze-2019-seclusion-restraint-effects",
      "key": "B"
     },
     {
-     "t": "Spitzer et al. · 2006 · Arch Intern Med",
-     "sourceId": "spitzer-2006-gad7",
+     "t": "Haselden et al. · 2019 · Psychiatr Serv",
+     "sourceId": "haselden-2019-family-involvement-followup",
      "key": "C"
     },
     {
@@ -772,24 +772,24 @@
    "stem": "This claim on restraint_case.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Chieze et al. · 2019 · Front Psychiatry",
-     "sourceId": "chieze-2019-seclusion-restraint-effects",
+     "t": "Brodsky et al. · 2025 · Am J Psychiatry",
+     "sourceId": "brodsky-2025",
      "key": "A"
     },
     {
-     "t": "Nasreddine et al. · 2005 · Journal of the American Geriatrics Society",
-     "sourceId": "nasreddine-2005-moca",
+     "t": "Chieze et al. · 2019 · Front Psychiatry",
+     "sourceId": "chieze-2019-seclusion-restraint-effects",
      "key": "B"
-    },
-    {
-     "t": "Staniszewska et al. · 2019 · Br J Psychiatry",
-     "sourceId": "staniszewska-2019-inpatient-experience",
-     "key": "C"
     },
     {
      "t": "Välimäki et al. · 2025 · Cochrane Database Syst Rev",
      "c": true,
      "sourceId": "valimaki-2025-post-incident-debriefing-cochrane",
+     "key": "C"
+    },
+    {
+     "t": "Wang et al. · 2025 · J Affect Disord",
+     "sourceId": "wang-2025-lithium-suicidality",
      "key": "D"
     }
    ],
@@ -812,24 +812,24 @@
    "stem": "This claim on safety_events.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Hasoglu et al. · 2022 · J Acad Consult Liaison Psychiatry",
-     "sourceId": "hasoglu-2022-ect-resistant-catatonia",
+     "t": "Henken et al. · 2007 · Cochrane Database Syst Rev",
+     "sourceId": "henken-2007-family-therapy-depression-cochrane",
      "key": "A"
+    },
+    {
+     "t": "Ince et al. · 2016 · Psychol Psychother",
+     "sourceId": "ince-2016-implementation",
+     "key": "B"
+    },
+    {
+     "t": "Kessler et al. · 2005 · Arch Gen Psychiatry",
+     "sourceId": "kessler-2005-ncsr-lifetime-prevalence",
+     "key": "C"
     },
     {
      "t": "Marcus et al. · 2018 · Psychiatr Serv",
      "c": true,
      "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
-     "key": "B"
-    },
-    {
-     "t": "Schneider et al. · 2005 · JAMA",
-     "sourceId": "schneider-2005-antipsychotic-dementia-mortality",
-     "key": "C"
-    },
-    {
-     "t": "Winkelman et al. · 2025 · J Clin Sleep Med",
-     "sourceId": "winkelman-2025-aasm-rls",
      "key": "D"
     }
    ],
@@ -1692,13 +1692,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Chieze et al. · 2019 · Front Psychiatry",
-     "sourceId": "chieze-2019-seclusion-restraint-effects",
+     "t": "Chien et al. · 2024 · Cochrane Database Syst Rev",
+     "sourceId": "chien-2024-family-cochrane",
      "key": "A"
     },
     {
-     "t": "Uphoff et al. · 2020 · Cochrane Database Syst Rev",
-     "sourceId": "uphoff-2020-behavioural-activation",
+     "t": "American Psychiatric Association Publishing · 2022",
+     "sourceId": "dsm-5-tr",
      "key": "B"
     },
     {
@@ -1732,13 +1732,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Larochelle et al. · 2018 · Ann Intern Med",
-     "sourceId": "larochelle-2018-moud-mortality",
+     "t": "Kearns et al. · 2025 · Behav Ther",
+     "sourceId": "kearns-2025",
      "key": "A"
     },
     {
-     "t": "Löwe et al. · 2004 · Med Care",
-     "sourceId": "lowe-2004-phq9-monitoring",
+     "t": "Meyer · 2001 · J Clin Psychopharmacol",
+     "sourceId": "meyer-2001-clozapine-smoking-cessation",
      "key": "B"
     },
     {

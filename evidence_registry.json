@@ -14840,6 +14840,152 @@
           }
         ]
       }
+    },
+    {
+      "id": "lieslehto-2023-bpd-pharmacotherapy-suicide",
+      "type": "primary-study",
+      "citation": {
+        "title": "Comparative Effectiveness of Pharmacotherapies for the Risk of Attempted or Completed Suicide Among Persons With Borderline Personality Disorder",
+        "authors": [
+          {
+            "family": "Lieslehto",
+            "given": "J"
+          },
+          {
+            "family": "Tiihonen",
+            "given": "J"
+          },
+          {
+            "family": "Lähteenvuo",
+            "given": "M"
+          },
+          {
+            "family": "Mittendorfer-Rutz",
+            "given": "E"
+          },
+          {
+            "family": "Tanskanen",
+            "given": "A"
+          },
+          {
+            "family": "Taipale",
+            "given": "H"
+          }
+        ],
+        "organization": "",
+        "year": 2023,
+        "journal": "JAMA Netw Open",
+        "volume": "6",
+        "pages": "e2317130",
+        "doi": "10.1001/jamanetworkopen.2023.17130",
+        "pmid": "37285156",
+        "url": "https://doi.org/10.1001/jamanetworkopen.2023.17130"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 37285156: title, authors, journal, year and DOI match.",
+        "verifiedAt": "2026-12-26",
+        "note": "The abstract gives the benzodiazepine HR as 1.61 (95% CI 1.45-1.78); the full-text results section gives 1.62 (1.49-1.76). The page uses the abstract's figures. Annotation is AI-drafted and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "nationwide registry cohort, within-individual design",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-26",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bpd-dbt-gpm",
+          "benzodiazepines",
+          "suicide-risk"
+        ],
+        "clerkshipRelevance": "Why benzodiazepines are avoided for BPD crisis or distress: an association with attempted or completed suicide, not proof of cause.",
+        "noteHistory": [
+          {
+            "date": "2026-12-26",
+            "note": "The abstract gives the benzodiazepine HR as 1.61 (95% CI 1.45-1.78); the full-text results section gives 1.62 (1.49-1.76). The page uses the abstract's figures. Annotation is AI-drafted and awaits faculty signature.",
+            "reason": "Personality page benzodiazepine rule and DBT length claim (t_personality.md, 2026-12-26)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kujovic-2024-inpatient-dbt-8-vs-12-weeks",
+      "type": "primary-study",
+      "citation": {
+        "title": "Comparison of 8-vs-12 weeks, adapted dialectical behavioral therapy (DBT) for borderline personality disorder in routine psychiatric inpatient treatment-A naturalistic study",
+        "authors": [
+          {
+            "family": "Kujovic",
+            "given": "M"
+          },
+          {
+            "family": "Benz",
+            "given": "D"
+          },
+          {
+            "family": "Riesbeck",
+            "given": "M"
+          },
+          {
+            "family": "Mollamehmetoglu",
+            "given": "D"
+          },
+          {
+            "family": "Becker-Sadzio",
+            "given": "J"
+          },
+          {
+            "family": "Margittai",
+            "given": "Z"
+          },
+          {
+            "family": "Bahr",
+            "given": "C"
+          },
+          {
+            "family": "Meisenzahl",
+            "given": "E"
+          }
+        ],
+        "organization": "",
+        "year": 2024,
+        "journal": "Sci Rep",
+        "volume": "14",
+        "pages": "11264",
+        "doi": "10.1038/s41598-024-61795-9",
+        "pmid": "38760498",
+        "url": "https://doi.org/10.1038/s41598-024-61795-9"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 38760498: title, authors, journal, year and DOI match.",
+        "verifiedAt": "2026-12-26",
+        "note": "Full text read: 153 patients in the 8-week group and 22 in the 12-week group, who were selected for motivation. Annotation is AI-drafted and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "retrospective non-randomized comparison",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-26",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bpd-dbt-gpm"
+        ],
+        "clerkshipRelevance": "A small comparison of two inpatient DBT lengths; it does not test whether unstructured stays cause regression.",
+        "noteHistory": [
+          {
+            "date": "2026-12-26",
+            "note": "Full text read: 153 patients in the 8-week group and 22 in the 12-week group, who were selected for motivation. Annotation is AI-drafted and awaits faculty signature.",
+            "reason": "Personality page benzodiazepine rule and DBT length claim (t_personality.md, 2026-12-26)."
+          }
+        ]
+      }
     }
   ]
 }

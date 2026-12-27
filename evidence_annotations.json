@@ -4908,6 +4908,55 @@
           ]
         }
       ]
+    },
+    {
+      "sourceId": "lieslehto-2023-bpd-pharmacotherapy-suicide",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:pubmed:37285156",
+        "retrievedAt": "2026-12-26",
+        "pmid": "37285156",
+        "doi": "10.1001/jamanetworkopen.2023.17130",
+        "sourceSpan": "In this comparative effectiveness research study, nationwide Swedish register databases of inpatient care, specialized outpatient care, sickness absences, and disability pensions were used to identify patients aged 16 to 65 years with registered treatment contact due to BPD during 2006 to 2021. Of the investigated pharmacotherapies, treatment with benzodiazepines was associated with the highest risk of attempted or completed suicide (HR, 1.61; 95% CI, 1.45-1.78; FDR-corrected P < .001)."
+      },
+      "claims": [
+        {
+          "claimId": "benzodiazepines-highest-associated-risk-bpd",
+          "claimText": "In a Swedish registry study, benzodiazepine treatment was associated with the highest risk of attempted or completed suicide of the medication classes studied in BPD (HR 1.61, 95% CI 1.45-1.78).",
+          "claimTerms": [
+            "treatment with benzodiazepines was associated with the highest risk of attempted or completed suicide"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "t_personality.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "kujovic-2024-inpatient-dbt-8-vs-12-weeks",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:pubmed:38760498",
+        "retrievedAt": "2026-12-26",
+        "pmid": "38760498",
+        "doi": "10.1038/s41598-024-61795-9",
+        "sourceSpan": "This retrospective, naturalistic non-randomized study aimed to compare the efficacy of 8 week and 12 week DBT interventions with equivalent content, focusing on the change of BPD-specific symptomatology as the primary outcome and depressive symptoms as the secondary outcome. However, there were no differences in the change of BPD-specific symptoms or the severity of depressive symptoms between the 8 week and 12 week treatment duration groups."
+      },
+      "claims": [
+        {
+          "claimId": "inpatient-dbt-8-vs-12-weeks-no-difference",
+          "claimText": "In one non-randomized inpatient study, 8-week and 12-week DBT programs showed no significant difference in symptom gains.",
+          "claimTerms": [
+            "non-randomized study",
+            "no differences in the change of BPD-specific symptoms"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "t_personality.md"
+          ]
+        }
+      ]
     }
   ]
 }

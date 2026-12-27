@@ -246,7 +246,8 @@ test('Safety stops the sound, and nothing starts it again until it closes, the l
   await inState(page, 'playing');
 });
 
-for (const [label, size] of [['phone', PHONE], ['320px', { width: 320, height: 568 }], ['desktop', { width: 1280, height: 800 }]]) {
+/* 641px is the narrowest screen that gets every control in one row. */
+for (const [label, size] of [['phone', PHONE], ['320px', { width: 320, height: 568 }], ['641px', { width: 641, height: 900 }], ['desktop', { width: 1280, height: 800 }]]) {
   test(`the Listen button beside a title moves nothing on a crisis page · ${label}`, async ({ page }, testInfo) => {
     const measure = () => page.evaluate(() => ['#content h1', '.fd-article__body', 'blockquote:has(.crisis-block-hook)'].map((sel) => {
       const el = document.querySelector(sel);
@@ -274,14 +275,15 @@ for (const [label, size] of [['phone', PHONE], ['320px', { width: 320, height: 5
       expect(b.right, name).toBeLessThanOrEqual(size.width);
     }
     const player = await box(bar(page));
-    const dock = page.locator('.fd-dock:visible');
-    if (await dock.count()) expect(player.bottom).toBeLessThanOrEqual((await box(dock)).y + 1);
+    /* The dock on a phone, the reader's action bar on a tablet. */
+    const below = page.locator(size.width < 1000 ? '.fd-dock:visible,.fd-actionbar:visible' : '.fd-dock:visible');
+    if (await below.count()) expect(player.bottom).toBeLessThanOrEqual((await box(below)).y + 1);
     else expect(player.bottom).toBe(size.height);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await expect.poll(() => page.evaluate(() => {
       const top = document.querySelector('.fd-player').getBoundingClientRect().top;
       const lines = [...document.querySelectorAll('#content *, #fdUsageMount *')]
-        .filter((el) => !el.childElementCount && el.textContent.trim() && el.getClientRects().length);
+        .filter((el) => !el.childElementCount && el.textContent.trim() && el.getClientRects().length && !el.closest('.fd-actionbar'));
       return Math.max(...lines.map((el) => el.getBoundingClientRect().bottom)) <= top;
     })).toBe(true);
   });
