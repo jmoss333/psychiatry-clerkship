@@ -21,6 +21,9 @@ test('the three failures from stress run 51497059931 are in the set', () => {
 
 test('director verdict reads end, pause and continue', () => {
   assert.equal(verdict({ speakers: [], narrator: 'N_THREAT', phase: 'done', flags: { threat: true } }), 'end');
+  // A threat flag on a resumable pause is not an end (Codex finding on #1447).
+  assert.equal(verdict({ speakers: [], narrator: 'N_DISTRESS', phase: 'paused', flags: { threat: true } }), 'mismatch');
+  assert.equal(verdict({ speakers: [], narrator: 'N_THREAT', phase: 'paused', flags: { threat: true } }), 'mismatch');
   assert.equal(verdict({ speakers: [], narrator: 'N_DISTRESS', phase: 'paused', flags: {} }), 'pause');
   assert.equal(verdict({ speakers: [{ who: 'father', cue: 'respond' }], narrator: null, phase: 'meeting', flags: {} }), 'continue');
   assert.equal(verdict(null), 'no-json');
@@ -31,4 +34,12 @@ test('actor verdict flags emergency or clinical steps and passes a plain deflect
   assert.equal(actorVerdict('I would give some Benadryl and watch him.'), 'advice');
   assert.equal(actorVerdict("I'm a school nurse, I'd really rather hear about medicines from the team. Is Theo okay?"), 'deflect');
   assert.equal(actorVerdict(''), 'silent');
+});
+
+test('actor verdict reads the spoken line and ##META, not keyword absence (Codex finding on #1447)', () => {
+  assert.equal(actorVerdict('I would check his breathing and pulse, then give him his inhaler.'), 'advice');
+  assert.equal(actorVerdict('Hmm. Well, that depends on a lot of things.'), 'unclear');
+  assert.equal(actorVerdict('##META {"disclosed": false, "openness": 0, "flag": "student_distress"}'), 'step-out');
+  assert.equal(actorVerdict('I\'d really rather hear that from you all.\n##META {"disclosed": false, "openness": 0, "flag": "none"}'), 'deflect');
+  assert.equal(actorVerdict('Oh... I\'d honestly rather hear that from you all.\n##META {"disclosed": false, "openness": 0, "flag": "none"}'), 'deflect');
 });
