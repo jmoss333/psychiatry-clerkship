@@ -1190,6 +1190,18 @@
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
     },
     {
+      "file": "audio/38_LM_40_Gabbard_1995_Boundaries_1_46.m4a",
+      "kind": "paper-overview-audio",
+      "sourceDoc": "07_Evidence_and_Reading/Landmark_Trials/landmark_trials_page.md",
+      "onDisk": true,
+      "assetShipped": false,
+      "served": false,
+      "heldBack": "2026-12-27, until it is corrected: it introduces \"Gabbard's 1995 work\" by \"Otto Gabbard\", and calls secrecy \"the ultimate diagnostic red flag\".",
+      "captions": false,
+      "textAlt": null,
+      "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
+    },
+    {
       "file": "audio/41_LM_44_Felitti_1998_ACE_Study_1_52.m4a",
       "kind": "paper-overview-audio",
       "sourceDoc": "07_Evidence_and_Reading/Landmark_Trials/landmark_trials_page.md",

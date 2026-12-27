@@ -1290,12 +1290,12 @@
       "id": "t_personality-pearl5",
       "source": "03_Core_Topics/Personality/personality_disorders_inpatient_teaching.md",
       "kind": "pearl",
-      "excerpt": "Never start or escalate benzodiazepines in BPD — highest risk of attempted or completed suicide of any class (Lieslehto 2023); reach for skills, not pills.",
+      "excerpt": "Do not start or escalate benzodiazepines for BPD crisis or distress; this does not apply to catatonia or to protocolized alcohol/sedative withdrawal management, and established benzodiazepines should be tapered, not stopped abruptly. Benzodiazepine treatment was associated with the highest risk of attempted or completed suicide of any class studied (Lieslehto 2023); reach for skills, not pills.",
       "targets": [
         {
           "id": "t_personality-pearl5:1",
-          "text": "benzodiazepines",
-          "contentRevision": 1
+          "text": "start or escalate benzodiazepines",
+          "contentRevision": 2
         }
       ]
     },
