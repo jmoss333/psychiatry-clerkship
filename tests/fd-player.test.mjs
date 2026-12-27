@@ -20,7 +20,7 @@ const F = new Function(`
     fdPlayerNextRate, fdPlayerParse, fdPlayerKeep, fdPlayerPlace, fdPlayerTrack, fdPlayerButtonText,
     fdPlayerButtonHtml, fdPlayerMarkup, fdPlayerStore, fdPlayerInstall, fdPlayerList, fdPlayerListAt,
     fdPlayerListText, fdPlayerListIdle, fdPlayerListHtml, fdPlayerReadingLine, fdPlayerReading, fdPlayerAsk,
-    fdPlayerMissed, fdPlayerMissedIdle, fdPlayerMissedNote };
+    fdPlayerMissed, fdPlayerMissedIdle, fdPlayerMissedNote, fdPlayerWords };
 `)();
 
 // A native player the way the markdown leaves it: an <audio> beside the words that name it.
@@ -203,6 +203,24 @@ test('the week\'s block names what it plays, in order, and that the voices are A
   assert.match(F.fdPlayerListHtml(LIST.slice(2), ''), /">A Reading<\/a>\. An AI voice; the written version is the reference\./);
   assert.match(F.fdPlayerListHtml(LIST, '', { href: '?tool=x&deck=A', label: '5 questions on these papers' }),
     /A Reading<\/a>\. Afterwards: <a href="\?tool=x&amp;deck=A">5 questions on these papers<\/a>\. AI voices;/);
+});
+
+test('a narration\'s words: what it says, then the paper\'s own sentences, linked', () => {
+  const paper = (key, title) => ({ src: `https://audio.example/listen/v1/papers/${key}--8f264b4.mp3`, title });
+  const linehan = paper('linehan_1991', 'Linehan <1991>'), older = { src: 'audio/08_LM_08_Rush_2006_1_52.m4a', title: 'Rush 2006' };
+  const words = { linehan_1991: { said: ['It says "less" & <more>.', 'Two.'], from: [
+    [['The paper', 'https://doi.org/10.1/(a)b?c&d'], ': "quoted"'], ['Here too', ['t_mood.md'], ', and', ['gone.md'], '.'], ['Only there', ['gone.md']],
+  ] }, bush_1996: { said: ['Three.'], from: [['Four']] } };
+  const nameOf = (ref) => (ref === 't_mood.md' ? 'Mood & more' : ref);
+  const one = F.fdPlayerWords([linehan], words, nameOf);
+  assert.match(one, /^<details class="fd-words"><summary aria-label="Read the words: Linehan &lt;1991&gt;">Read the words<\/summary><div class="fd-words__body"><p>It says &quot;less&quot; &amp; &lt;more&gt;\.<\/p><p>Two\.<\/p>/);
+  assert.match(one, /<li><a href="https:\/\/doi\.org\/10\.1\/\(a\)b\?c&amp;d" target="_blank" rel="noopener">The paper<\/a>: &quot;quoted&quot;<\/li>/);
+  assert.match(one, /<li>Here too \(<a href="\?page=t_mood\.md">Mood &amp; more<\/a>\), and\.<\/li><\/ul><\/div><\/details>$/, 'a page this site lacks is left out, and so is a source that names no other');
+  const week = F.fdPlayerWords([older, linehan, paper('bush_1996', 'Bush 1996')], words, nameOf, true);
+  assert.match(week, /^<details class="fd-words"><summary>Read the words: Linehan &lt;1991&gt;, then Bush 1996<\/summary><div class="fd-words__body"><p><strong>Linehan &lt;1991&gt;<\/strong><\/p><p>It says/);
+  assert.match(week, /<\/ul><p><strong>Bush 1996<\/strong><\/p><p>Three\.<\/p>/);
+  assert.match(F.fdPlayerListHtml(LIST, '', null, week), /the reference\.<\/p><details class="fd-words">.*<\/details><\/section>$/);
+  for (const none of [F.fdPlayerWords([older], words, nameOf), F.fdPlayerWords([linehan], null, nameOf), F.fdPlayerWords([linehan], {}, nameOf)]) assert.equal(none, '');
 });
 
 test('a paper\'s questions: found by the number in its file name, asked for by quiz', () => {

@@ -912,6 +912,15 @@ _pq_index,_pq_off,_pq_unlisted=_paper_questions.build_or_abort(LIB,OUT)
 _spa_t=_spa_t.replace(_paper_questions.NEEDLE,"var FD_PAPER_QUESTIONS=%s;"%frontdoor_catalog._inline_json(_pq_index))
 print("paper questions: %d recording(s)%s%s"%(len(_pq_index),"; recording is off: "+", ".join(_pq_off) if _pq_off else "",
     "; no quiz listed for: "+", ".join(_pq_unlisted) if _pq_unlisted else ""))
+# What each paper's narration says, to read instead of hear (paper_words.py, fd_player.js). Both
+# sites play the same ones, so the resident build keeps this value too.
+import paper_words as _paper_words
+if _spa_t.count(_paper_words.NEEDLE)!=1:
+    print("BUILD ABORTED — FD_PAPER_WORDS needle missing or duplicated in spa_index.html")
+    raise SystemExit(1)
+_pw_index=_paper_words.build_or_abort(LIB)
+_spa_t=_spa_t.replace(_paper_words.NEEDLE,"var FD_PAPER_WORDS=%s;"%frontdoor_catalog._inline_json(_pw_index))
+print("paper words: %d narration(s)"%len(_pw_index))
 # "Presenting tomorrow" (F4, 2026-10-18): which fields and links each hospital phase shows, and
 # the syndromes that qualify on this site (presenting_tomorrow.py over topic_hubs.json, topic_meta
 # and the case registries). Validated here -- a syndrome x phase cell that would render fewer than

@@ -753,6 +753,10 @@
      FD_COTW_NEWEST; both sites share one value. The questions themselves stay in Spaced Review.
      Null or {} offers none. */
   var FD_PAPER_QUESTIONS=null;
+  /* What each paper's narration says, to read instead of hear (paper_words.py): {its key: {said,
+     from}}, READ-ONLY, for fd_player.js. Same verified-needle injection as FD_COTW_NEWEST; both
+     sites share one value. Null or {} offers none. */
+  var FD_PAPER_WORDS=null;
   /* "Presenting tomorrow" (presenting_tomorrow.py, F4): which attested fields and which links each
      hospital phase shows, and the syndromes that qualify on this site. Same verified-needle
      injection as FD_MEDIA; the resident build swaps in its own value. The clinical lines come from
@@ -4532,7 +4536,7 @@
      sign there is the page, not this chrome. A failure here leaves the plain players too. */
   var fdPlayer=null;
   if(!facultyPreviewRequest)try{
-    fdPlayer=fdPlayerInstall({document:document,window:window,mount:document.getElementById('fdPlayerMount'),weeks:FD_WEEK_LISTENING,quizzes:FD_PAPER_QUESTIONS,
+    fdPlayer=fdPlayerInstall({document:document,window:window,mount:document.getElementById('fdPlayerMount'),weeks:FD_WEEK_LISTENING,quizzes:FD_PAPER_QUESTIONS,words:FD_PAPER_WORDS,
       nameOf:function(ref){return ((FD_INDEX.byRef||{})[ref]||{}).title||ref;},voiceOf:fdVoiceOf,
       open:function(ref){fdOpenRef(ref,'');},page:function(){return fdController&&fdController.getState().openId||'';}});
   }catch(ignorePlayer){fdPlayer=null;}

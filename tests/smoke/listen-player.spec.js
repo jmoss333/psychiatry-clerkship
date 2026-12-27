@@ -17,6 +17,7 @@ const VOICES = 'https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev';
 const NARRATION_RE = /var FD_NARRATION=\{.*?\};/;
 const WEEKS_RE = /var FD_WEEK_LISTENING=\{.*?\};/;
 const QUESTIONS_RE = /var FD_PAPER_QUESTIONS=\{.*?\};/;
+const WORDS_RE = /var FD_PAPER_WORDS=\{.*?\};/;
 const narration = (ref) => `${VOICES}/listen/v1/${ref.replace('.md', '')}/${ref.replace('.md', '')}--abc1234.mp3`;
 
 /** Ninety seconds of silence (8 kHz, 8-bit, mono), so a jump has somewhere to go. */
@@ -48,13 +49,19 @@ const LISTENING = [
 ];
 /** The two papers' quizzes: real ones, because the link leads into the real tool. */
 const QUESTIONS = { LM_01: ['AR-24', 6], 'OE-02': ['AR-06', 6] };
+/** A paper's narration, and what it says (paper_words.py). */
+const SPOKEN = `${VOICES}/listen/v1/papers/three_1990--abc1234.mp3`;
+const WORDS = { three_1990: { said: ['This is an AI narration.', 'With a plan, fewer people came back.'], from: [
+  [['The paper', 'https://doi.org/10.1000/three'], ', the result: "fewer readmissions"'],
+  ['Already in the library: the same plan', ['t_mood.md']],
+] } };
 const everyWeek = (testInfo, items) => Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) =>
   [n, isResidentProject(testInfo.project.name) ? { items } : { page: `week${n}.md`, items }]));
 
 /** A returning learner on `path`, with narrations for exactly the pages in `narrated`. With a
     `listening` list they are in their first week, it is every week's list, and its papers have the
-    quizzes above; without one the papers keep the site's own. */
-async function open(page, testInfo, path, { narrated = [], listening = [], theme = 'light', size } = {}) {
+    quizzes above; without one the papers keep the site's own. So do their words, unless given. */
+async function open(page, testInfo, path, { narrated = [], listening = [], words, theme = 'light', size } = {}) {
   if (size) await page.setViewportSize(size);
   // What the lock screen and a headphone button would call: the handlers the bar gives the browser.
   await page.addInitScript(() => {
@@ -76,10 +83,12 @@ async function open(page, testInfo, path, { narrated = [], listening = [], theme
     expect(html.match(NARRATION_RE), 'the inlined narration index').not.toBeNull();
     expect(html.match(WEEKS_RE), 'the inlined weekly listening').not.toBeNull();
     expect(html.match(QUESTIONS_RE), 'the inlined paper questions').not.toBeNull();
+    expect(html.match(WORDS_RE), 'the inlined words of the papers\' narrations').not.toBeNull();
     await route.fulfill({ response, body: html
       .replace(NARRATION_RE, () => `var FD_NARRATION=${JSON.stringify({ voice: 'Fixture', pages })};`)
       .replace(WEEKS_RE, () => `var FD_WEEK_LISTENING=${JSON.stringify(listening.length ? everyWeek(testInfo, listening) : {})};`)
-      .replace(QUESTIONS_RE, (own) => (listening.length ? `var FD_PAPER_QUESTIONS=${JSON.stringify(QUESTIONS)};` : own)) });
+      .replace(QUESTIONS_RE, (own) => (listening.length ? `var FD_PAPER_QUESTIONS=${JSON.stringify(QUESTIONS)};` : own))
+      .replace(WORDS_RE, (own) => (words ? `var FD_PAPER_WORDS=${JSON.stringify(words)};` : own)) });
   });
   await page.route(/\/audio(_oe)?\/[^/?]+\.m4a/, serveSound);
   await page.route(`${VOICES}/**`, serveSound);
@@ -177,6 +186,60 @@ test('a paper\'s questions wait beside its Play button, and in the bar once its 
   await page.locator('.fd-dock__item[data-fd-tab="library"]').click();
   await expect(page.locator('.fd-library')).toBeVisible();
   expect(new URL(page.url()).searchParams.has('deck'), 'asked once, not on the next visit').toBe(false);
+});
+
+/** Two papers on a page both sites have, the way media_guard.py writes them; one has its words. */
+async function openPapers(page, testInfo, options) {
+  await page.route('**/content/t_psychosis.md', (route) => route.fulfill({ contentType: 'text/markdown', body: `# Papers
+
+## Plans
+
+**Paper Three 1990 - Plans**  ·  _1:00_<br>_AI narration in Dr. Moss's voice_
+<audio controls preload="none" src="${SPOKEN}"></audio>
+
+**Paper Four 1995 - Notes**  ·  _1:00_
+<audio controls preload="none" src="audio/04_LM_04_Four_1995_Notes_1_00.m4a"></audio>
+` }));
+  await open(page, testInfo, '/?page=t_psychosis.md', { words: WORDS, ...options });
+  const fold = page.locator('.fd-article__body .fd-words');
+  await expect(fold, 'only the paper whose words the site has').toHaveCount(1);
+  return { fold, summary: fold.locator('summary'), said: fold.getByText('With a plan, fewer people came back.') };
+}
+
+test('a paper\'s words wait, folded, under its Play button: to read along, and for "Find in this guide"', async ({ page }, testInfo) => {
+  const { fold, summary, said } = await openPapers(page, testInfo, { size: { width: 1280, height: 800 } });
+  await expect(page.locator('p:has(.fd-playbtn) + .fd-words')).toHaveCount(1);
+  await expect(fold.getByLabel('Read the words: Paper Three 1990 - Plans')).toHaveText('Read the words');
+  await expect(said).toBeHidden();
+  await fold.locator('xpath=preceding-sibling::p[1]').getByRole('button').click();
+  await inState(page, 'playing');
+  await summary.click();
+  await expect(said).toBeVisible();
+  await expect(fold.getByRole('link', { name: 'The paper' })).toHaveAttribute('href', 'https://doi.org/10.1000/three');
+  await inState(page, 'playing');
+  await summary.click();
+  await expect(said).toBeHidden();
+
+  await page.locator('#fd-guide-query').fill('fewer people');
+  await page.getByRole('button', { name: 'Find passages' }).click();
+  await expect(said).toBeFocused();
+  await expect(said).toBeInViewport();
+});
+
+test('a paper\'s words print only when they are open', async ({ page }, testInfo) => {
+  const { fold, summary, said } = await openPapers(page, testInfo, { size: { width: 1280, height: 800 } });
+  // Playwright's print media raises no print events, and the reader opens a guide's folds in them.
+  const say = (name) => page.evaluate((type) => { dispatchEvent(new Event(type)); }, name);
+  const print = async () => { await page.emulateMedia({ media: 'print' }); await say('beforeprint'); };
+  const done = async () => { await say('afterprint'); await page.emulateMedia({ media: 'screen' }); };
+  await print();
+  await expect(fold).toBeHidden();
+  await done();
+  await summary.click();
+  await print();
+  await expect(said).toBeVisible();
+  await done();
+  await expect(said).toBeVisible();
 });
 
 test('one voice at a time, and the lock screen belongs to the one that is playing', async ({ page }, testInfo) => {
@@ -496,6 +559,18 @@ test('after a reload the week goes on from the part it had reached', async ({ pa
   expect((await sound(page)).at).toBeGreaterThan(24);
 });
 
+test('the week\'s papers have their words under the line that names them, and a source leads to its page', async ({ page }, testInfo) => {
+  const spoken = { name: 'Paper Three 1990', src: SPOKEN, secs: 60 };
+  await open(page, testInfo, '/', { listening: [LISTENING[0], spoken, LISTENING[2]], words: WORDS, size: PHONE });
+  const fold = page.locator('.fd-weekly__note + .fd-words');
+  await expect(fold.locator('summary')).toHaveText('Read the words: Paper Three 1990');
+  await fold.locator('summary').click();
+  await expect(fold.getByText('With a plan, fewer people came back.')).toBeVisible();
+  const plan = fold.locator('a[href^="?page="]'), title = await plan.textContent();
+  await plan.click();
+  await expect(page.locator('.fd-article__h1')).toHaveText(title);
+});
+
 test('a week\'s own page has the same button under its reading line; the faculty preview shows the page alone', async ({ page }, testInfo) => {
   test.skip(isResidentProject(testInfo.project.name), 'the resident path has no page for each week');
   await open(page, testInfo, '/?page=week3.md', { listening: LISTENING, size: PHONE });
@@ -679,5 +754,19 @@ for (const theme of ['light', 'dark']) {
     await inState(page, 'ended');
     await expect(control(page, 'ask')).toBeVisible();
     await clean();
+  });
+}
+
+for (const theme of ['light', 'dark']) {
+  test(`axe — a paper's words, open on the narrowest phone · ${theme}: no violations`, async ({ page }, testInfo) => {
+    const { fold, summary, said } = await openPapers(page, testInfo, { theme, size: { width: 320, height: 568 } });
+    expect((await box(summary)).height).toBeGreaterThanOrEqual(44);
+    await summary.click();
+    await expect(said).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    await fold.scrollIntoViewIfNeeded();
+    const results = await new AxeBuilder({ page }).include('.fd-words').analyze();
+    expect(results.passes.length, 'axe examined the words').toBeGreaterThan(5);
+    expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
   });
 }
