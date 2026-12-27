@@ -565,8 +565,11 @@ function fdPlayerInstall(opts){
     each(doc.querySelectorAll('[data-player-src]'),function(b){ if(!found&&b.getAttribute('data-player-src')===src) found=b; });
     return found;
   }
+  /* A reading's folded section opens by its own toggle, which also keeps what the toggle says right. */
   function reveal(button){
     for(var n=button.parentNode;n&&n!==doc;n=n.parentNode) if(n.tagName==='DETAILS') n.open=true;
+    var folded=button.closest('.sec-c:not(.open)');
+    if(folded) folded.querySelector('.sec-h button').click();
     if(button.scrollIntoView) button.scrollIntoView({block:'center'});
     button.focus({preventScroll:true});
   }
