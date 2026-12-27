@@ -453,10 +453,13 @@ function fdReaderMedia(media, ref, quiet){
    of this page in Dr. Moss's cloned voice, for trainees on the move. The entry exists only when
    the Clinical Review Queue approved the script and the page is still attested at the hash the
    script was written from, so this renderer has no review logic of its own: no entry, no player.
+   `edited` comes from the build too (narration_index.py edited_since): the page has changed since
+   it was signed, so its recording is the older of the two, and the box says so.
    The label says plainly that the voice is AI-generated (the recording also says so first), and
    that the written page is the reference -- the audio is a listen version, not a substitute.
    preload="none": nothing downloads until the learner presses play, so the reader costs a
-   phone on mobile data nothing. Nothing is stored or counted. */
+   phone on mobile data nothing. fd_player.js then swaps this plain player for a Play button that
+   drives the listening bar; where that cannot run, the plain player is what stays. */
 function fdReaderListen(narration, ref){
   var pages=narration&&narration.pages;
   var entry=pages&&Object.prototype.hasOwnProperty.call(pages, ref)?pages[ref]:null;
@@ -469,7 +472,9 @@ function fdReaderListen(narration, ref){
       '<span class="fd-listen__meta">'+fdEsc(meta)+'</span></p>'+
     '<audio class="fd-listen__audio" controls preload="none" src="'+fdEsc(entry.src)+'">'+
       '<a href="'+fdEsc(entry.src)+'">Download the narration</a></audio>'+
-    '<p class="fd-listen__note">A shorter listen version of this page. The written page is the reference.</p>'+
+    '<p class="fd-listen__note">A shorter listen version of this page. '+(entry.edited===true
+      ?'<strong>The page has been edited since this was recorded, so go by the page.</strong>'
+      :'The written page is the reference.')+'</p>'+
   '</section>';
 }
 function fdReaderIsSafetyPage(idx, ref){
@@ -579,8 +584,10 @@ function fdReader(index, state, bodyHtml){
   for(w=0;w<weekItems.length;w++){ if(weekItems[w].ref===item.ref){ weekPos=w+1; break; } }
 
   /* ONE status line (one-thread redesign, Phase 3): "Reading · 5 min · Week 2 · 2 of 5 ·
-     ✓ faculty-attested · Reviewed by … · date". Every string is the one the reader already
-     showed; only the arrangement changed. Each "·" only separates two present parts, so a read
+     Reviewed by … · date". Every string is the one the reader already showed; only the
+     arrangement changed. Review status is stated once (2026-12-25): the governance notice names
+     the reviewer and date, or says what is pending, so the shorter "✓ faculty-attested" pill
+     stands in only for a render that has no notice yet. Each "·" only separates two present parts, so a read
      with no topic_meta.read entry never strands a dot. */
   var split=isTool?{notice:'', receipt:false, body:bodyHtml}:fdReaderSplitNotice(bodyHtml);
   var dot='<span class="fd-article__dot">·</span>';
@@ -588,7 +595,7 @@ function fdReader(index, state, bodyHtml){
     (metaText?dot:'')+'<span class="fd-article__meta">'+fdEsc(metaText)+'</span>';
   if(inWeek) head+=dot+'<span class="fd-article__pos">Week '+fdEsc(readerWeek)+' · '+
     weekPos+' of '+weekItems.length+'</span>';
-  if(item.attested) head+='<span class="fd-attested">✓ faculty-attested</span>';
+  if(item.attested&&!split.notice) head+='<span class="fd-attested">✓ faculty-attested</span>';
   if(split.receipt) head+=split.notice;
   head+='</div>';
 

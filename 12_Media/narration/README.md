@@ -1,7 +1,11 @@
 # Narration: listen versions of library pages
 
 Audio versions of library pages that trainees can play on the go, in Joshua Moss, MD's
-professional voice clone. **Dec 2026: scripts for the Essentials reading pages, pending clinical review.**
+professional voice clone. **Dec 2026: 31 scripts. 17 are voiced and turned on. Eleven are voiced
+and off: seven because their pages changed after they were signed (`case_formulation`, `catatonia`,
+`med_monitoring`, `psychopharm_primer`, `t_anxiety`, `t_sud`, `toxidromes`), and four until edits
+to their pages land (`ddx`, `exp_consult`, `t_personality`, `cl_reference`). Three pilot scripts
+are not voiced yet.**
 
 ## What lives here
 
@@ -40,3 +44,25 @@ professional voice clone. **Dec 2026: scripts for the Essentials reading pages, 
 
 Each `###` heading in the spoken script is one audio clip. Clips are voiced separately and
 joined into one file per page, so a later edit to one section re-voices only that clip.
+
+## Audio files
+
+Generated audio is not in this repo. Each page's joined file and its section clips are public
+objects in the `clerkship-listen` bucket, and the manifest row's `audio` block records where:
+
+- page file: `listen/v1/<page>/<page>--<blob7>.mp3`
+- section clip: `listen/v1/<page>/sections/NN--<blob7>.mp3`
+
+`blob7` is the first seven characters of the script's git blob at `audio.scriptCommit`, so an
+edited script gets a new file name and an old file is never overwritten. `audio.sha256` and
+`audio.bytes` are the file's own. The site build shows a player on a page only when its row's
+`audio.status` is `shipped`; `generated` means the file exists and nothing shows to learners.
+
+A file is compared with its script by speech recognition before its row ships: every section, with
+a second listen at each spot that differs. That catches a missing sentence or a wrong number. It
+cannot judge pronunciation, so the row's queue entry also says what the owner listened to.
+
+Before a row ships, run `python3 bin/check_attestation_hashes.py`. A page it calls STALE has
+changed since it was signed, so its recording speaks the older text. The build does not catch
+this, because it compares a recording with the signed hash and not with today's page. Keep that
+row at `generated` until the script is checked against the new page and the page is signed again.

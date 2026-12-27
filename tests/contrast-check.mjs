@@ -65,7 +65,7 @@ const TOKENS = {
   '--primary-dark': parseToken(rootBlock, 'primary-dark', null, 'spa_index.html'),
   '--text': parseToken(rootBlock, 'text', null, 'spa_index.html'),
   '--text-mid': parseToken(rootBlock, 'text-mid', null, 'spa_index.html'),
-  '--bg': parseToken(rootBlock, 'bg', '#f6f3ee', 'spa_index.html'),
+  '--bg': parseToken(rootBlock, 'bg', '#f4f8f7', 'spa_index.html'),
   '--surface': parseToken(rootBlock, 'surface', '#ffffff', 'spa_index.html'),
 };
 

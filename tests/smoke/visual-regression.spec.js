@@ -25,8 +25,8 @@
  *     chevrons, aria-expanded, and the Expand all / Collapse all toolbar. ZERO of
  *     those were baselined.
  *   - 23 carry a crisis block (the makeCollapsible bail-out path) — covered by t_mood.
- *   - 6 carry a build-injected <details> disclosure and an inline <audio>. ZERO
- *     were baselined.
+ *   - 6 carry a build-injected <details> disclosure and a recording: an inline <audio>
+ *     then, a Play button for the listening bar since #1480. ZERO were baselined.
  *
  * Since #809 (2026-09-25) t_mood is also the BOLD-LEAD FIELD GUIDE archetype: a page
  * with no H2 whose sections open with a bold label is promoted to guide sections at
@@ -141,7 +141,7 @@ const READER_ARCHETYPES = [
   {
     slug: 'disclosure',
     page: 'week5.md',
-    title: 'build-injected disclosure block + inline audio',
+    title: 'build-injected disclosure block + its recording',
     // The archetype PR #506 introduced and nothing covered. Week pages have zero h2s,
     // so makeCollapsible never touches them and the <details> is the only disclosure
     // on the page — which is exactly why a regression here would be invisible.
@@ -152,7 +152,10 @@ const READER_ARCHETYPES = [
       // line exists; open, it covers the rendered Read/Listen/Practice rows, which is
       // the part a build change could actually break.
       await block.evaluate((el) => { el.open = true; });
-      await expect(block.locator('audio')).toHaveCount(1);
+      // The block's one recording is played by the listening bar (fd_player.js), which swaps the
+      // native player for this button. A native player left behind means the bar did not run.
+      await expect(block.locator('button.fd-playbtn')).toHaveCount(1);
+      await expect(block.locator('audio')).toHaveCount(0);
       expect(await block.locator('a[href^="?page="]').count()).toBeGreaterThan(0);
     },
   },
@@ -214,7 +217,7 @@ for (const site of ['ms3', 'res']) {
           await expect(page.locator('.governance-badge, .fd-kit__pending')).toHaveCount(0);
           if (view !== 'today') await expect(
             view === 'full' ? page.locator('.fd-collink') : essentialsResources(page),
-          ).toHaveCount(view === 'full' ? (site === 'ms3' ? 92 : 97) : (site === 'ms3' ? 31 : 35)); // Three Chairs adds one Everything tile per edition.
+          ).toHaveCount(view === 'full' ? (site === 'ms3' ? 98 : 102) : (site === 'ms3' ? 31 : 35)); // Three Chairs, Safety Events, Restraint and Seclusion, De-escalation Rehearsal, Anxiety in Clinic, and the Family Turn Map each add one Everything tile per edition; MS3 full +1: ms3_book_catalog.md (2026-11-19).
           await expect(page).toHaveScreenshot(`essentials-${site}-${view}-${viewport.label}.png`);
         });
       }

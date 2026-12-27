@@ -1187,14 +1187,107 @@
       "lastReviewed": "2026-08-08"
     }
   },
+  "t_gad.md": {
+    "read": 5,
+    "tldr": "In adults, GAD involves at least 6 months of hard-to-control worry, at least 3 of 6 symptoms, and clinically significant distress or impairment. Discuss CBT and medication as initial options.",
+    "points": [
+      "Offer routine screening to adults ages 19–64 without a diagnosed mental health disorder or recognized anxiety symptoms, including during pregnancy and postpartum. Evidence is insufficient for routine screening at age 65 or older. Assess patients who present with symptoms.",
+      "A GAD-7 score of 10 or more can prompt or inform a diagnostic interview.",
+      "Ask what the fear is about: many things (GAD), recurrent unexpected attacks (panic), scrutiny (social anxiety), one object or situation (specific phobia), or two or more kinds of situations where escape or help may be difficult (agoraphobia).",
+      "For GAD, discuss continuing an effective medication for at least a year and review it regularly. If stopping, agree on an individualized taper and follow-up."
+    ],
+    "cant": "Don't start a standing benzodiazepine as first-line treatment for GAD: it works quickly but is poorly tolerated and dependence-forming.",
+    "ruleOut": [
+      "Hyperthyroidism",
+      "Cardiopulmonary causes (arrhythmia, PE)",
+      "Caffeine or stimulant use",
+      "Alcohol or sedative withdrawal",
+      "Akathisia",
+      "Major depression"
+    ],
+    "firstMove": "Assess distress and impairment, mood, and possible medical, substance, or medication causes. Discuss CBT and medication as initial options and choose a plan based on severity, preference, access and prior response.",
+    "quiz": {
+      "q": "A 34-year-old with confirmed GAD prefers to start medication. What is a usual first choice?",
+      "o": [
+        {
+          "t": "A scheduled benzodiazepine"
+        },
+        {
+          "t": "An SSRI",
+          "c": true
+        },
+        {
+          "t": "Low-dose quetiapine"
+        },
+        {
+          "t": "A PRN beta-blocker"
+        }
+      ],
+      "why": "An SSRI is a usual first choice when medication is preferred, with an SNRI as an alternative. Discuss CBT and medication as initial options. Beta-blockers are not first-line treatment for GAD."
+    },
+    "cta": {
+      "label": "Open the Screeners (PHQ-9 / GAD-7)",
+      "href": "?tool=screeners.html"
+    },
+    "workflowStages": [
+      "diagnosis",
+      "treatment",
+      "communication",
+      "exam"
+    ],
+    "workflowModes": [
+      "5min",
+      "shelf"
+    ],
+    "relatedTools": [
+      "screeners.html"
+    ],
+    "clinicalWorkflow": {
+      "ask": "Ask what the worry is about, how long it has lasted, whether it can be controlled, which of the six symptoms are present, and how it affects functioning.",
+      "safety": "Ask about depression, suicidal thoughts, alcohol, cannabis, sedatives and benzodiazepine use. Reassess activation, clinical worsening, and suicidal thoughts or behavior after starting an antidepressant and after dose changes, with closer monitoring for adults under 25.",
+      "say": "Many people with this much worry get real relief; we can start with therapy, a medicine, or both.",
+      "exam": "Adult GAD: at least 6 months, 3 of 6 symptoms, and clinically significant distress or impairment. Discuss CBT and medication as initial options. Social anxiety: individual CBT first. Specific phobia: exposure.",
+      "actions": [
+        {
+          "label": "Open screeners",
+          "href": "?tool=screeners.html"
+        }
+      ]
+    },
+    "shelfBlueprint": [
+      "anxiety"
+    ],
+    "epa": [
+      "EPA1",
+      "EPA2"
+    ],
+    "safetyLevel": "moderate",
+    "evidenceIds": [
+      "kessler-2005-ncsr-lifetime-prevalence",
+      "dsm-5-tr",
+      "uspstf-2023-anxiety-screening-adults",
+      "kroenke-2010-phq-gad-review",
+      "spitzer-2006-gad7",
+      "slee-2019-gad-pharmacotherapy-nma",
+      "carl-2020-gad-psychotherapy-medication",
+      "stone-2009-antidepressant-suicidality-age",
+      "brunner-2025-benzodiazepine-taper",
+      "batelaan-2017-antidepressant-discontinuation-anxiety",
+      "mayo-wilson-2014-social-anxiety-nma",
+      "wolitzky-taylor-2008-specific-phobia"
+    ],
+    "facultyReview": {
+      "status": "pending"
+    }
+  },
   "t_sud.md": {
     "read": 4,
     "hy": true,
-    "tldr": "Time the withdrawal syndrome and treat it proactively — alcohol withdrawal is benzodiazepines (CIWA-guided) plus thiamine before or with glucose.",
+    "tldr": "Time the withdrawal syndrome and treat it proactively — alcohol withdrawal is benzodiazepines (CIWA-guided) plus prompt thiamine.",
     "points": [
       "Use CIWA-Ar (alcohol) and COWS (opioid) to drive symptom-triggered dosing.",
       "Offer medication for addiction: buprenorphine/methadone for opioids; naltrexone/acamprosate for alcohol.",
-      "Give thiamine before or with glucose to prevent Wernicke encephalopathy — and never delay dextrose in documented hypoglycemia."
+      "Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together."
     ],
     "cant": "Delirium tremens (48–72h) is a medical emergency with real mortality — escalate early, don't wait.",
     "ruleOut": [
@@ -1221,7 +1314,7 @@
           "c": true
         }
       ],
-      "why": "Alcohol withdrawal is treated with symptom-triggered benzodiazepines plus thiamine, given before or with any glucose-containing fluids. Dextrose is not the priority here — nothing in the stem suggests hypoglycemia — and carbohydrate given to a thiamine-depleted patient without thiamine can precipitate Wernicke encephalopathy."
+      "why": "Alcohol withdrawal is treated with symptom-triggered benzodiazepines plus prompt thiamine. Dextrose is not the priority here because nothing in the stem suggests hypoglycemia. If glucose is urgently needed, give it immediately; thiamine and glucose may be given in either order or together."
     },
     "cta": [
       {
@@ -1266,7 +1359,7 @@
     ],
     "safetySteps": [
       "Alcohol: CIWA-Ar q1h while scores are at or above the treatment threshold, then q4h once below it, through the risk window; step down only after sustained low scores",
-      "Thiamine before or with glucose — never delay dextrose for hypoglycemia",
+      "Thiamine promptly if at risk for Wernicke encephalopathy; urgently needed glucose immediately, in either order or together",
       "CIWA ≥ 15 or seizure history → escalate protocol",
       "Opioid: COWS to time buprenorphine induction — typically COWS 8-12"
     ],
@@ -1292,7 +1385,7 @@
       "say": "Would it be okay if we talk about what the substance is doing for you and what it is costing you right now?",
       "collateral": "Clarify withdrawal timeline, overdose history, access to substances after discharge, family supports, and barriers to medication treatment.",
       "rounds": "Present withdrawal timing, CIWA/COWS trend, thiamine, medication-for-addiction options, and discharge linkage.",
-      "exam": "Alcohol withdrawal is benzodiazepines plus thiamine; opioid use disorder treatment includes buprenorphine or methadone.",
+      "exam": "Alcohol withdrawal is benzodiazepines plus thiamine; opioid use disorder treatment includes buprenorphine or methadone. Exams often still key thiamine before glucose; in practice, either order or together is fine.",
       "actions": [
         {
           "label": "Open withdrawal tool",
@@ -3634,7 +3727,7 @@
     "points": [
       "For new psychosis, delirium is the can't-miss before schizophrenia — confirm attention, get a tox screen and basic labs, and do not assume a primary psychotic disorder on first episode without a workup.",
       "In mania or severe agitation, akathisia — drug-induced restlessness from antipsychotics — is frequently missed because it looks like anxiety or behavioral escalation.",
-      "In withdrawal, give thiamine before or with glucose — a glucose load in a thiamine-deficient patient can precipitate Wernicke's encephalopathy — but never delay dextrose for documented hypoglycemia."
+      "Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together."
     ],
     "cant": "Anchoring on a psychiatric diagnosis before ruling out the medical mimics — especially delirium, intoxication/withdrawal, and thyroid or metabolic causes — is the most common reasoning error on the inpatient unit.",
     "quiz": {
@@ -4475,7 +4568,7 @@
     "read": 3,
     "tldr": "A teaching index of the unit's order sets — always pull exact medications, doses, and monitoring from the live EHR order set; this page tells you which protocol applies and why, not what to prescribe.",
     "points": [
-      "Withdrawal protocols use symptom-triggered scoring (CIWA-Ar for alcohol/benzo, COWS for opioids); give thiamine before or with glucose in any withdrawal or nutritional risk, never delaying dextrose for hypoglycemia.",
+      "Withdrawal protocols use symptom-triggered scoring (CIWA-Ar for alcohol/benzo, COWS for opioids); give thiamine promptly to patients at risk for Wernicke encephalopathy, in either order with glucose or together, and never delay urgently needed glucose.",
       "Clozapine initiation requires ANC monitoring per the prescribing-information schedule (REMS eliminated 2025) — know the workflow before the patient starts, not after the first dose.",
       "Delirium prevention bundles non-pharmacologic measures first; the restraint and agitation pathway is least-restrictive, time-limited, and always followed by a debrief."
     ],
@@ -6556,5 +6649,162 @@
       "capacity.html"
     ],
     "safetyLevel": "moderate"
+  },
+  "safety_events.md": {
+    "read": 5,
+    "tldr": "Make people safe, tell the nurse and your supervisor, and make sure a report goes in the same day. Near misses count: they show the weak spot before someone is hurt.",
+    "points": [
+      "Report near misses and unsafe conditions as well as events that caused harm.",
+      "The chart records this patient's care. The safety report asks how it could happen. Neither assigns blame.",
+      "In a debrief, give the facts, one system condition and one improvement."
+    ],
+    "cant": "Don't wait for rounds, don't decide alone that an event is too small to mention, and don't name a person as the cause.",
+    "quiz": {
+      "q": "A nurse hands a patient the wrong medication cup. He notices and takes nothing. What should the student do?",
+      "o": [
+        {
+          "t": "Let it go, because nobody was harmed"
+        },
+        {
+          "t": "Write in the chart that the nurse made an error"
+        },
+        {
+          "t": "Tell the supervisor and make sure a safety report goes in",
+          "c": true
+        },
+        {
+          "t": "Raise it at the end-of-rotation evaluation"
+        }
+      ],
+      "why": "This is a near miss: only chance prevented harm. Tell your supervisor now and make sure it is reported, using facts rather than blame."
+    },
+    "cta": {
+      "label": "Review Agitation & Restraint",
+      "href": "?page=agitation.md"
+    },
+    "workflowStages": [
+      "safety",
+      "communication",
+      "team"
+    ],
+    "workflowModes": [
+      "ward",
+      "safety",
+      "5min"
+    ],
+    "clinicalWorkflow": {
+      "ask": "Is everyone safe? What happened, when, and who has been told?",
+      "safety": "Call for help, stay with the patient if it is safe to, and leave the hands-on response to trained staff.",
+      "say": "I need to tell you about something that just happened. Has anyone started a report?",
+      "rounds": "State the facts, the patient's condition now, who was notified and what is being done.",
+      "exam": "A near miss is reported even when nobody was harmed, and the analysis looks at the system before the individual.",
+      "actions": [
+        {
+          "label": "Review Agitation & Restraint",
+          "href": "?page=agitation.md"
+        }
+      ]
+    },
+    "shelfBlueprint": [
+      "safety"
+    ],
+    "epa": [
+      "EPA9",
+      "EPA13"
+    ],
+    "safetyLevel": "moderate",
+    "evidenceIds": [
+      "marcus-2018-vha-psychiatric-inpatient-safety"
+    ],
+    "facultyReview": {
+      "status": "pending"
+    }
+  },
+  "restraint_case.md": {
+    "read": 12,
+    "tldr": "Restraint is an emergency safety measure for immediate danger, never a treatment or a punishment. New confusion plus agitation is a medical question first, and release comes at the earliest possible time.",
+    "points": [
+      "Restraint needs immediate physical danger and less restrictive steps that won't work.",
+      "For violent or self-destructive behavior, the patient is evaluated in person within 1 hour.",
+      "Release when the danger ends, whatever time is left on the order."
+    ],
+    "cant": "Don't write restraint as needed, don't wait out the order, and don't call confusion behavioral before the vital signs are back.",
+    "quiz": {
+      "q": "A man in restraints is calm, following requests and no longer trying to strike anyone. His order has three hours left. What should the team do?",
+      "o": [
+        {
+          "t": "Keep them on until the order expires"
+        },
+        {
+          "t": "Release him now, with a plan to keep him safe",
+          "c": true
+        },
+        {
+          "t": "Wait until he is asleep"
+        },
+        {
+          "t": "Ask him to apologize first"
+        }
+      ],
+      "why": "The federal rule says restraint ends at the earliest possible time, whatever time is left on the order. He is no longer an immediate danger."
+    },
+    "cta": {
+      "label": "Review Agitation & Restraint",
+      "href": "?page=agitation.md"
+    },
+    "workflowStages": [
+      "safety",
+      "communication",
+      "team"
+    ],
+    "workflowModes": [
+      "ward",
+      "safety"
+    ],
+    "clinicalWorkflow": {
+      "ask": "Is anyone in immediate danger, what has been tried, and could this be medical?",
+      "safety": "Call for trained staff, get vital signs, and stay out of the hands-on work.",
+      "say": "He was clear this morning and now he is confused. Could we get vital signs and see him together?",
+      "rounds": "State the behavior, what was tried, start and end times, the in-person evaluation and the plan.",
+      "exam": "New confusion with agitation is delirium until proven otherwise.",
+      "actions": [
+        {
+          "label": "Review Agitation & Restraint",
+          "href": "?page=agitation.md"
+        },
+        {
+          "label": "Review Delirium",
+          "href": "?page=delirium.md"
+        }
+      ]
+    },
+    "shelfBlueprint": [
+      "safety"
+    ],
+    "epa": [
+      "EPA10",
+      "EPA13"
+    ],
+    "safetyLevel": "moderate",
+    "evidenceIds": [
+      "chieze-2019-seclusion-restraint-effects",
+      "valimaki-2025-post-incident-debriefing-cochrane"
+    ],
+    "facultyReview": {
+      "status": "pending"
+    }
+  },
+  "ms3_book_catalog.md": {
+    "read": 5,
+    "tldr": "Browse 66 books in ten themes, including memoirs, practical guides, poetry and reflection. Availability is not confirmed.",
+    "points": [
+      "Optional reading selected with patient or family interests in mind.",
+      "Catalog inclusion does not confirm unit holdings, borrowing access or audiobook availability.",
+      "The original curated rotation picks remain available separately."
+    ],
+    "cta": {
+      "label": "Open curated rotation picks",
+      "href": "?page=book_library.md"
+    }
   }
 }
