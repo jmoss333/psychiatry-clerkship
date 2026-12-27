@@ -732,24 +732,24 @@
    "stem": "This claim on restraint_case.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Alon et al. · 2024 · Psychiatry Res",
-     "sourceId": "alon-2024-sdoh-mdd-umbrella",
-     "key": "A"
-    },
-    {
      "t": "Chieze et al. · 2019 · Front Psychiatry",
      "c": true,
      "sourceId": "chieze-2019-seclusion-restraint-effects",
-     "key": "B"
+     "key": "A"
     },
     {
-     "t": "Haselden et al. · 2019 · Psychiatr Serv",
-     "sourceId": "haselden-2019-family-involvement-followup",
-     "key": "C"
+     "t": "Stanley et al. · 2012 · Cognitive and Behavioral Practice",
+     "sourceId": "stanley-brown-2012-safety-planning",
+     "key": "B"
     },
     {
      "t": "Välimäki et al. · 2025 · Cochrane Database Syst Rev",
      "sourceId": "valimaki-2025-post-incident-debriefing-cochrane",
+     "key": "C"
+    },
+    {
+     "t": "Volkow et al. · 2016 · New England Journal of Medicine",
+     "sourceId": "volkow-2016-addiction-brain-disease",
      "key": "D"
     }
    ],
@@ -772,24 +772,24 @@
    "stem": "This claim on restraint_case.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Brodsky et al. · 2025 · Am J Psychiatry",
-     "sourceId": "brodsky-2025",
+     "t": "Chieze et al. · 2019 · Front Psychiatry",
+     "sourceId": "chieze-2019-seclusion-restraint-effects",
      "key": "A"
     },
     {
-     "t": "Chieze et al. · 2019 · Front Psychiatry",
-     "sourceId": "chieze-2019-seclusion-restraint-effects",
+     "t": "Moncrieff · 2003 · Br J Psychiatry",
+     "sourceId": "moncrieff-2003-clozapine-reexamination",
      "key": "B"
+    },
+    {
+     "t": "Taipale et al. · 2020 · World Psychiatry",
+     "sourceId": "taipale-2020-fin20",
+     "key": "C"
     },
     {
      "t": "Välimäki et al. · 2025 · Cochrane Database Syst Rev",
      "c": true,
      "sourceId": "valimaki-2025-post-incident-debriefing-cochrane",
-     "key": "C"
-    },
-    {
-     "t": "Wang et al. · 2025 · J Affect Disord",
-     "sourceId": "wang-2025-lithium-suicidality",
      "key": "D"
     }
    ],
@@ -812,24 +812,24 @@
    "stem": "This claim on safety_events.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Henken et al. · 2007 · Cochrane Database Syst Rev",
-     "sourceId": "henken-2007-family-therapy-depression-cochrane",
+     "t": "U.S. Food and Drug Administration · 2026",
+     "sourceId": "fda-prozac-label-maoi-switching",
      "key": "A"
     },
     {
-     "t": "Ince et al. · 2016 · Psychol Psychother",
-     "sourceId": "ince-2016-implementation",
+     "t": "Henken et al. · 2007 · Cochrane Database Syst Rev",
+     "sourceId": "henken-2007-family-therapy-depression-cochrane",
      "key": "B"
-    },
-    {
-     "t": "Kessler et al. · 2005 · Arch Gen Psychiatry",
-     "sourceId": "kessler-2005-ncsr-lifetime-prevalence",
-     "key": "C"
     },
     {
      "t": "Marcus et al. · 2018 · Psychiatr Serv",
      "c": true,
      "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
+     "key": "C"
+    },
+    {
+     "t": "McKnight et al. · 2019 · Cochrane Database Syst Rev",
+     "sourceId": "mcknight-2019-lithium-acute-mania-cochrane",
      "key": "D"
     }
    ],
@@ -1692,13 +1692,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Chien et al. · 2024 · Cochrane Database Syst Rev",
-     "sourceId": "chien-2024-family-cochrane",
+     "t": "Shaffer et al. · 2015 · Psychiatr Serv",
+     "sourceId": "shaffer-2015-brief-cti",
      "key": "A"
     },
     {
-     "t": "American Psychiatric Association Publishing · 2022",
-     "sourceId": "dsm-5-tr",
+     "t": "Soler et al. · 2022 · Acta Psychiatr Scand",
+     "sourceId": "soler-2022",
      "key": "B"
     },
     {
@@ -1732,13 +1732,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Kearns et al. · 2025 · Behav Ther",
-     "sourceId": "kearns-2025",
+     "t": "Alon et al. · 2024 · Psychiatry Res",
+     "sourceId": "alon-2024-sdoh-mdd-umbrella",
      "key": "A"
     },
     {
-     "t": "Meyer · 2001 · J Clin Psychopharmacol",
-     "sourceId": "meyer-2001-clozapine-smoking-cessation",
+     "t": "National Institute for Health and Care Excellence · 2023",
+     "sourceId": "nice-delirium-cg103",
      "key": "B"
     },
     {

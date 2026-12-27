@@ -14629,6 +14629,2921 @@
       }
     },
     {
+      "id": "barlow-2000-cbt-imipramine-panic",
+      "type": "primary-study",
+      "citation": {
+        "title": "Cognitive-behavioral therapy, imipramine, or their combination for panic disorder: A randomized controlled trial",
+        "authors": [
+          {
+            "family": "Barlow",
+            "given": "DH"
+          },
+          {
+            "family": "Gorman",
+            "given": "JM"
+          },
+          {
+            "family": "Shear",
+            "given": "MK"
+          },
+          {
+            "family": "Woods",
+            "given": "SW"
+          }
+        ],
+        "organization": "",
+        "year": 2000,
+        "journal": "JAMA",
+        "volume": "283",
+        "pages": "2529-2536",
+        "doi": "10.1001/jama.283.19.2529",
+        "pmid": "10815116",
+        "url": "https://doi.org/10.1001/jama.283.19.2529"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 10815116 and Crossref record for the DOI: title, first author, year, volume and first page match; PubMed links a published correction (see the note); no retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Randomized, placebo-controlled trial of CBT, imipramine and their combination for panic disorder. It supports the notes on quiz AR-49, questions 2 and 6. The acute differences between the combination and each single treatment were not significant, and the notes say so. PubMed links two published corrections (JAMA 2000;284(19):2450 and 2000;284(20):2597); their content was not retrieved, and the figures used here are the ones the PubMed abstract carries. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "corrected",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "panic-disorder",
+          "anxiety",
+          "psychotherapy",
+          "pharmacotherapy"
+        ],
+        "clerkshipRelevance": "Panic disorder: adding imipramine to CBT gave limited extra benefit acutely, and six months after treatment stopped the combination did not do better than CBT alone.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Randomized, placebo-controlled trial of CBT, imipramine and their combination for panic disorder. It supports the notes on quiz AR-49, questions 2 and 6. The acute differences between the combination and each single treatment were not significant, and the notes say so. PubMed links two published corrections (JAMA 2000;284(19):2450 and 2000;284(20):2597); their content was not retrieved, and the figures used here are the ones the PubMed abstract carries. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inouye-1990-confusion-assessment-method",
+      "type": "primary-study",
+      "citation": {
+        "title": "Clarifying confusion: the confusion assessment method. A new method for detection of delirium",
+        "authors": [
+          {
+            "family": "Inouye",
+            "given": "SK"
+          },
+          {
+            "family": "van Dyck",
+            "given": "CH"
+          },
+          {
+            "family": "Alessi",
+            "given": "CA"
+          },
+          {
+            "family": "Balkin",
+            "given": "S"
+          },
+          {
+            "family": "Siegal",
+            "given": "AP"
+          },
+          {
+            "family": "Horwitz",
+            "given": "RI"
+          }
+        ],
+        "organization": "",
+        "year": 1990,
+        "journal": "Ann Intern Med",
+        "volume": "113",
+        "pages": "941-948",
+        "doi": "10.7326/0003-4819-113-12-941",
+        "pmid": "2240918",
+        "url": "https://doi.org/10.7326/0003-4819-113-12-941"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 2240918 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Prospective validation of the Confusion Assessment Method against psychiatrists' diagnoses at two sites. It supports the notes on quiz AR-47, question 2, about who was studied. The sample was small, 56 patients. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "diagnostic validation study",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "delirium",
+          "screening"
+        ],
+        "clerkshipRelevance": "The original validation of the Confusion Assessment Method, in 56 older patients from general medicine wards and a geriatric assessment center.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Prospective validation of the Confusion Assessment Method against psychiatrists' diagnoses at two sites. It supports the notes on quiz AR-47, question 2, about who was studied. The sample was small, 56 patients. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inouye-2001-nurse-recognition-delirium",
+      "type": "primary-study",
+      "citation": {
+        "title": "Nurses' recognition of delirium and its symptoms: comparison of nurse and researcher ratings",
+        "authors": [
+          {
+            "family": "Inouye",
+            "given": "SK"
+          },
+          {
+            "family": "Foreman",
+            "given": "MD"
+          },
+          {
+            "family": "Mion",
+            "given": "LC"
+          },
+          {
+            "family": "Katz",
+            "given": "KH"
+          },
+          {
+            "family": "Cooney",
+            "given": "LM"
+          }
+        ],
+        "organization": "",
+        "year": 2001,
+        "journal": "Arch Intern Med",
+        "volume": "161",
+        "pages": "2467-2473",
+        "doi": "10.1001/archinte.161.20.2467",
+        "pmid": "11700159",
+        "url": "https://doi.org/10.1001/archinte.161.20.2467"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 11700159 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Prospective comparison of nurses' and researchers' delirium ratings in 797 hospitalized patients aged 70 and older. It supports the notes on quiz AR-47, questions 5 and 6. The reference standard was researcher ratings on the Confusion Assessment Method. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "prospective comparison of nurse and researcher ratings",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "delirium",
+          "recognition"
+        ],
+        "clerkshipRelevance": "Nurses identified delirium in 31% of the patients who had it by researcher ratings, and hypoactive delirium was the strongest risk factor for missing it.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Prospective comparison of nurses' and researchers' delirium ratings in 797 hospitalized patients aged 70 and older. It supports the notes on quiz AR-47, questions 5 and 6. The reference standard was researcher ratings on the Confusion Assessment Method. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "siddiqi-2006-delirium-occurrence",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Occurrence and outcome of delirium in medical in-patients: a systematic literature review",
+        "authors": [
+          {
+            "family": "Siddiqi",
+            "given": "N"
+          },
+          {
+            "family": "House",
+            "given": "AO"
+          },
+          {
+            "family": "Holmes",
+            "given": "JD"
+          }
+        ],
+        "organization": "",
+        "year": 2006,
+        "journal": "Age Ageing",
+        "volume": "35",
+        "pages": "350-364",
+        "doi": "10.1093/ageing/afl005",
+        "pmid": "16648149",
+        "url": "https://doi.org/10.1093/ageing/afl005"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 16648149 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Systematic review of how often delirium occurs in medical inpatients, and what follows, from 42 cohorts. It supports the note on quiz AR-47, question 5, that delirium is common at admission. The range across cohorts is wide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "delirium",
+          "geriatric"
+        ],
+        "clerkshipRelevance": "Delirium was present at admission in 10% to 31% of medical inpatients across cohorts.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Systematic review of how often delirium occurs in medical inpatients, and what follows, from 42 cohorts. It supports the note on quiz AR-47, question 5, that delirium is common at admission. The range across cohorts is wide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wei-2008-cam-review",
+      "type": "systematic-review",
+      "citation": {
+        "title": "The Confusion Assessment Method: a systematic review of current usage",
+        "authors": [
+          {
+            "family": "Wei",
+            "given": "LA"
+          },
+          {
+            "family": "Fearing",
+            "given": "MA"
+          },
+          {
+            "family": "Sternberg",
+            "given": "EJ"
+          },
+          {
+            "family": "Inouye",
+            "given": "SK"
+          }
+        ],
+        "organization": "",
+        "year": 2008,
+        "journal": "J Am Geriatr Soc",
+        "volume": "56",
+        "pages": "823-830",
+        "doi": "10.1111/j.1532-5415.2008.01674.x",
+        "pmid": "18384586",
+        "url": "https://doi.org/10.1111/j.1532-5415.2008.01674.x"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 18384586 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Systematic review of how the Confusion Assessment Method has been used, adapted and validated from 1991 to 2006. It supports the notes on quiz AR-47, questions 5 and 6, that reliable use takes training. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "delirium",
+          "screening"
+        ],
+        "clerkshipRelevance": "The Confusion Assessment Method works best when raters are trained and score it from formal cognitive testing.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Systematic review of how the Confusion Assessment Method has been used, adapted and validated from 1991 to 2006. It supports the notes on quiz AR-47, questions 5 and 6, that reliable use takes training. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sackeim-2001-post-ect-continuation",
+      "type": "primary-study",
+      "citation": {
+        "title": "Continuation pharmacotherapy in the prevention of relapse following electroconvulsive therapy: a randomized controlled trial",
+        "authors": [
+          {
+            "family": "Sackeim",
+            "given": "HA"
+          },
+          {
+            "family": "Haskett",
+            "given": "RF"
+          },
+          {
+            "family": "Mulsant",
+            "given": "BH"
+          },
+          {
+            "family": "Thase",
+            "given": "ME"
+          },
+          {
+            "family": "Mann",
+            "given": "JJ"
+          },
+          {
+            "family": "Pettinati",
+            "given": "HM"
+          },
+          {
+            "family": "Greenberg",
+            "given": "RM"
+          },
+          {
+            "family": "Crowe",
+            "given": "RR"
+          },
+          {
+            "family": "Cooper",
+            "given": "TB"
+          },
+          {
+            "family": "Prudic",
+            "given": "J"
+          }
+        ],
+        "organization": "",
+        "year": 2001,
+        "journal": "JAMA",
+        "volume": "285",
+        "pages": "1299-1307",
+        "doi": "10.1001/jama.285.10.1299",
+        "pmid": "11255384",
+        "url": "https://doi.org/10.1001/jama.285.10.1299"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 11255384 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Randomized, placebo-controlled trial of continuation drug treatment in 84 patients who had remitted with ECT. It supports the notes on quiz AR-46, questions 4 and 6, and quiz AR-33, question 4. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "ect",
+          "relapse-prevention",
+          "depression"
+        ],
+        "clerkshipRelevance": "Without continuation treatment, virtually all patients who remit with ECT relapse within 6 months. Nortriptyline plus lithium lowers that rate, and early relapse stays common.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Randomized, placebo-controlled trial of continuation drug treatment in 84 patients who had remitted with ECT. It supports the notes on quiz AR-46, questions 4 and 6, and quiz AR-33, question 4. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "leucht-2013-antipsychotics-nma",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Comparative efficacy and tolerability of 15 antipsychotic drugs in schizophrenia: a multiple-treatments meta-analysis",
+        "authors": [
+          {
+            "family": "Leucht",
+            "given": "S"
+          },
+          {
+            "family": "Cipriani",
+            "given": "A"
+          },
+          {
+            "family": "Spineli",
+            "given": "L"
+          },
+          {
+            "family": "Mavridis",
+            "given": "D"
+          },
+          {
+            "family": "Orey",
+            "given": "D"
+          }
+        ],
+        "organization": "",
+        "year": 2013,
+        "journal": "Lancet",
+        "volume": "382",
+        "pages": "951-962",
+        "doi": "10.1016/S0140-6736(13)60733-3",
+        "pmid": "23810019",
+        "url": "https://doi.org/10.1016/S0140-6736(13)60733-3"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 23810019 and Crossref record for the DOI: title, first author, year, volume and first page match; PubMed links a published correction (see the note); no retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Multiple-treatments meta-analysis of 15 antipsychotic drugs and placebo in the acute treatment of schizophrenia (212 trials). It supports the note on quiz AR-45, question 3. The 2019 update by the same group is huhn-2019-antipsychotics. PubMed links a published erratum (Lancet 2013;382:940, PMID 24034298); its content was not read, and the sentences used here are the ones the PubMed abstract carries. Author list truncated to the first five of 15. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / network meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "corrected",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "schizophrenia",
+          "antipsychotics"
+        ],
+        "clerkshipRelevance": "Antipsychotics differ more in side effects than in efficacy, and the findings challenge a simple split into first and second generation.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Multiple-treatments meta-analysis of 15 antipsychotic drugs and placebo in the acute treatment of schizophrenia (212 trials). It supports the note on quiz AR-45, question 3. The 2019 update by the same group is huhn-2019-antipsychotics. PubMed links a published erratum (Lancet 2013;382:940, PMID 24034298); its content was not read, and the sentences used here are the ones the PubMed abstract carries. Author list truncated to the first five of 15. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mcknight-2019-lithium-acute-mania-cochrane",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Lithium for acute mania",
+        "authors": [
+          {
+            "family": "McKnight",
+            "given": "RF"
+          },
+          {
+            "family": "de La Motte de Broöns de Vauvert",
+            "given": "SJGN"
+          },
+          {
+            "family": "Chesney",
+            "given": "E"
+          },
+          {
+            "family": "Amit",
+            "given": "BH"
+          },
+          {
+            "family": "Geddes",
+            "given": "J"
+          },
+          {
+            "family": "Cipriani",
+            "given": "A"
+          }
+        ],
+        "organization": "",
+        "year": 2019,
+        "journal": "Cochrane Database Syst Rev",
+        "volume": "6",
+        "pages": "CD004048",
+        "doi": "10.1002/14651858.CD004048.pub4",
+        "pmid": "31152444",
+        "url": "https://doi.org/10.1002/14651858.CD004048.pub4"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 31152444 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Cochrane review of 36 randomized trials of lithium for acute mania. It supports the note on quiz AR-44, question 6. The 1994 trial's own abstract counts only the patients who stopped for lack of efficacy; the review's risk-of-bias table counts everyone who stopped early. Annotation is AI-drafted from the PubMed abstract and one table of the review and awaits faculty signature."
+      },
+      "requiredAccess": "fulltext",
+      "governance": {
+        "evidenceLevel": "Cochrane systematic review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bipolar",
+          "mania",
+          "lithium",
+          "cochrane"
+        ],
+        "clerkshipRelevance": "Cochrane review of lithium for acute mania. Its table for the 1994 divalproex trial gives the share of patients who left each group early.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Cochrane review of 36 randomized trials of lithium for acute mania. It supports the note on quiz AR-44, question 6. The 1994 trial's own abstract counts only the patients who stopped for lack of efficacy; the review's risk-of-bias table counts everyone who stopped early. Annotation is AI-drafted from the PubMed abstract and one table of the review and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "swann-1997-depression-during-mania",
+      "type": "primary-study",
+      "citation": {
+        "title": "Depression during mania. Treatment response to lithium or divalproex",
+        "authors": [
+          {
+            "family": "Swann",
+            "given": "AC"
+          },
+          {
+            "family": "Bowden",
+            "given": "CL"
+          },
+          {
+            "family": "Morris",
+            "given": "D"
+          },
+          {
+            "family": "Calabrese",
+            "given": "JR"
+          },
+          {
+            "family": "Petty",
+            "given": "F"
+          },
+          {
+            "family": "Small",
+            "given": "J"
+          },
+          {
+            "family": "Dilsaver",
+            "given": "SC"
+          },
+          {
+            "family": "Davis",
+            "given": "JM"
+          }
+        ],
+        "organization": "",
+        "year": 1997,
+        "journal": "Arch Gen Psychiatry",
+        "volume": "54",
+        "pages": "37-42",
+        "doi": "10.1001/archpsyc.1997.01830130041008",
+        "pmid": "9006398",
+        "url": "https://doi.org/10.1001/archpsyc.1997.01830130041008"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 9006398 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Analysis of depressive symptoms and treatment response in 179 patients hospitalized for acute mania and randomized to divalproex, lithium or placebo. It supports the note on quiz AR-44, question 6. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "secondary analysis of a randomized trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bipolar",
+          "mania",
+          "lithium"
+        ],
+        "clerkshipRelevance": "In acute mania, depressive symptoms predicted a poor response to lithium and a better response to divalproex.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Analysis of depressive symptoms and treatment response in 179 patients hospitalized for acute mania and randomized to divalproex, lithium or placebo. It supports the note on quiz AR-44, question 6. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "guo-2015-measurement-based-care",
+      "type": "primary-study",
+      "citation": {
+        "title": "Measurement-Based Care Versus Standard Care for Major Depression: A Randomized Controlled Trial With Blind Raters",
+        "authors": [
+          {
+            "family": "Guo",
+            "given": "T"
+          },
+          {
+            "family": "Xiang",
+            "given": "YT"
+          },
+          {
+            "family": "Xiao",
+            "given": "L"
+          },
+          {
+            "family": "Hu",
+            "given": "CQ"
+          },
+          {
+            "family": "Chiu",
+            "given": "HF"
+          }
+        ],
+        "organization": "",
+        "year": 2015,
+        "journal": "Am J Psychiatry",
+        "volume": "172",
+        "pages": "1004-1013",
+        "doi": "10.1176/appi.ajp.2015.14050652",
+        "pmid": "26315978",
+        "url": "https://doi.org/10.1176/appi.ajp.2015.14050652"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 26315978 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Randomized trial with blind raters of measurement-based care against standard treatment in 120 outpatients with moderate to severe major depression, 24 weeks. It supports the notes on quiz AR-39, question 5. Drug treatment was restricted to two antidepressants in both groups. Author list truncated to the first five of 12. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "measurement-based-care",
+          "depression"
+        ],
+        "clerkshipRelevance": "Measurement-based care in depression brought more treatment adjustments and more remission than standard care (73.8% against 28.8%).",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Randomized trial with blind raters of measurement-based care against standard treatment in 120 outpatients with moderate to severe major depression, 24 weeks. It supports the notes on quiz AR-39, question 5. Drug treatment was restricted to two antidepressants in both groups. Author list truncated to the first five of 12. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dollar-2020-mbc-implementation",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "Steps for implementing measurement-based care: Implementation planning guide development and use in quality improvement",
+        "authors": [
+          {
+            "family": "Dollar",
+            "given": "KM"
+          },
+          {
+            "family": "Kirchner",
+            "given": "JE"
+          },
+          {
+            "family": "DePhilippis",
+            "given": "D"
+          },
+          {
+            "family": "Ritchie",
+            "given": "MJ"
+          },
+          {
+            "family": "McGee-Vincent",
+            "given": "P"
+          },
+          {
+            "family": "Burden",
+            "given": "JL"
+          },
+          {
+            "family": "Resnick",
+            "given": "SG"
+          }
+        ],
+        "organization": "",
+        "year": 2020,
+        "journal": "Psychol Serv",
+        "volume": "17",
+        "pages": "247-261",
+        "doi": "10.1037/ser0000368",
+        "pmid": "31318240",
+        "url": "https://doi.org/10.1037/ser0000368"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 31318240 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Report on a planning guide for measurement-based care in Veterans Health Administration mental health services. It supports the notes on quiz AR-39, questions 5 and 6, about the Joint Commission's requirement. It describes the requirement and does not test it. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "implementation report",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "measurement-based-care",
+          "implementation"
+        ],
+        "clerkshipRelevance": "Records that the Joint Commission revised its behavioral health care standards in January 2018 to require measurement-based care.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Report on a planning guide for measurement-based care in Veterans Health Administration mental health services. It supports the notes on quiz AR-39, questions 5 and 6, about the Joint Commission's requirement. It describes the requirement and does not test it. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mann-2005-suicide-prevention-strategies",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Suicide prevention strategies: a systematic review",
+        "authors": [
+          {
+            "family": "Mann",
+            "given": "JJ"
+          },
+          {
+            "family": "Apter",
+            "given": "A"
+          },
+          {
+            "family": "Bertolote",
+            "given": "J"
+          },
+          {
+            "family": "Beautrais",
+            "given": "A"
+          },
+          {
+            "family": "Currier",
+            "given": "D"
+          }
+        ],
+        "organization": "",
+        "year": 2005,
+        "journal": "JAMA",
+        "volume": "294",
+        "pages": "2064-2074",
+        "doi": "10.1001/jama.294.16.2064",
+        "pmid": "16249421",
+        "url": "https://doi.org/10.1001/jama.294.16.2064"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 16249421 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Systematic review of suicide prevention strategies, 1966 to June 2005, with the studies reviewed by experts from 15 countries. It supports the note on quiz AR-36, question 3, that safety planning is not among the interventions reviewed. It predates the 2018 study of the Safety Planning Intervention (stanley-brown-2018). Author list truncated to the first five of 23. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "suicide",
+          "lethal-means",
+          "safety-means"
+        ],
+        "clerkshipRelevance": "Physician education and restricting access to lethal means reduce suicide rates; other interventions needed more evidence in 2005.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Systematic review of suicide prevention strategies, 1966 to June 2005, with the studies reviewed by experts from 15 countries. It supports the note on quiz AR-36, question 3, that safety planning is not among the interventions reviewed. It predates the 2018 study of the Safety Planning Intervention (stanley-brown-2018). Author list truncated to the first five of 23. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "reinares-2008-caregiver-psychoeducation-bipolar",
+      "type": "primary-study",
+      "citation": {
+        "title": "Impact of caregiver group psychoeducation on the course and outcome of bipolar patients in remission: a randomized controlled trial",
+        "authors": [
+          {
+            "family": "Reinares",
+            "given": "M"
+          },
+          {
+            "family": "Colom",
+            "given": "F"
+          },
+          {
+            "family": "Sánchez-Moreno",
+            "given": "J"
+          },
+          {
+            "family": "Torrent",
+            "given": "C"
+          },
+          {
+            "family": "Martínez-Arán",
+            "given": "A"
+          },
+          {
+            "family": "Comes",
+            "given": "M"
+          },
+          {
+            "family": "Goikolea",
+            "given": "JM"
+          },
+          {
+            "family": "Benabarre",
+            "given": "A"
+          },
+          {
+            "family": "Salamero",
+            "given": "M"
+          },
+          {
+            "family": "Vieta",
+            "given": "E"
+          }
+        ],
+        "organization": "",
+        "year": 2008,
+        "journal": "Bipolar Disord",
+        "volume": "10",
+        "pages": "511-519",
+        "doi": "10.1111/j.1399-5618.2008.00588.x",
+        "pmid": "18452447",
+        "url": "https://doi.org/10.1111/j.1399-5618.2008.00588.x"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 18452447 and Crossref record for the DOI: title, first author, year, volume and first page match; PubMed links a published correction (see the note); no retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Randomized trial of group psychoeducation for the caregivers of 113 euthymic outpatients with bipolar disorder. It supports the note on quiz AR-35, question 6. The difference for depressive and mixed episodes was not significant. PubMed links a published erratum (Bipolar Disord 2008;10(5):657); its content was not retrieved, and the sentences used here are the ones the PubMed abstract carries. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "corrected",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "family",
+          "bipolar",
+          "psychoeducation",
+          "relapse-prevention"
+        ],
+        "clerkshipRelevance": "Group psychoeducation for caregivers alone reduced recurrences in bipolar disorder, mainly of mania and hypomania.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Randomized trial of group psychoeducation for the caregivers of 113 euthymic outpatients with bipolar disorder. It supports the note on quiz AR-35, question 6. The difference for depressive and mixed episodes was not significant. PubMed links a published erratum (Bipolar Disord 2008;10(5):657); its content was not retrieved, and the sentences used here are the ones the PubMed abstract carries. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "miklowitz-2003-family-focused-therapy",
+      "type": "primary-study",
+      "citation": {
+        "title": "A randomized study of family-focused psychoeducation and pharmacotherapy in the outpatient management of bipolar disorder",
+        "authors": [
+          {
+            "family": "Miklowitz",
+            "given": "DJ"
+          },
+          {
+            "family": "George",
+            "given": "EL"
+          },
+          {
+            "family": "Richards",
+            "given": "JA"
+          },
+          {
+            "family": "Simoneau",
+            "given": "TL"
+          },
+          {
+            "family": "Suddath",
+            "given": "RL"
+          }
+        ],
+        "organization": "",
+        "year": 2003,
+        "journal": "Arch Gen Psychiatry",
+        "volume": "60",
+        "pages": "904-912",
+        "doi": "10.1001/archpsyc.60.9.904",
+        "pmid": "12963672",
+        "url": "https://doi.org/10.1001/archpsyc.60.9.904"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 12963672 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Randomized trial of family-focused therapy against crisis management, both with medication, in 101 patients with bipolar disorder followed for 2 years. It supports the note on quiz AR-35, question 6. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "family",
+          "bipolar",
+          "psychoeducation",
+          "relapse-prevention"
+        ],
+        "clerkshipRelevance": "Family-focused therapy added to medication lowered relapse over two years in bipolar disorder (35% against 54%).",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Randomized trial of family-focused therapy against crisis management, both with medication, in 101 patients with bipolar disorder followed for 2 years. It supports the note on quiz AR-35, question 6. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "robinson-2015-first-episode-prescriptions",
+      "type": "primary-study",
+      "citation": {
+        "title": "Prescription practices in the treatment of first-episode schizophrenia spectrum disorders: data from the national RAISE-ETP study",
+        "authors": [
+          {
+            "family": "Robinson",
+            "given": "DG"
+          },
+          {
+            "family": "Schooler",
+            "given": "NR"
+          },
+          {
+            "family": "John",
+            "given": "M"
+          },
+          {
+            "family": "Correll",
+            "given": "CU"
+          },
+          {
+            "family": "Marcy",
+            "given": "P"
+          }
+        ],
+        "organization": "",
+        "year": 2015,
+        "journal": "Am J Psychiatry",
+        "volume": "172",
+        "pages": "237-248",
+        "doi": "10.1176/appi.ajp.2014.13101355",
+        "pmid": "25727536",
+        "url": "https://doi.org/10.1176/appi.ajp.2014.13101355"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 25727536 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Analysis of the prescriptions that 404 participants had when they entered RAISE-ETP, a multisite study of first-episode schizophrenia spectrum disorders. It supports the note on quiz AR-34, question 5. It describes prescribing and does not test the effect of changing it. Author list truncated to the first five of 17. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "cross-sectional analysis at entry to a cluster-randomized trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "psychosis",
+          "schizophrenia",
+          "antipsychotics"
+        ],
+        "clerkshipRelevance": "At entry to RAISE-ETP, about 4 in 10 patients with first-episode psychosis had prescriptions that might have been improved.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Analysis of the prescriptions that 404 participants had when they entered RAISE-ETP, a multisite study of first-episode schizophrenia spectrum disorders. It supports the note on quiz AR-34, question 5. It describes prescribing and does not test the effect of changing it. Author list truncated to the first five of 17. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "project-match-1998-three-year-outcomes",
+      "type": "primary-study",
+      "citation": {
+        "title": "Matching alcoholism treatments to client heterogeneity: Project MATCH three-year drinking outcomes",
+        "authors": [],
+        "organization": "Project MATCH Research Group",
+        "year": 1998,
+        "journal": "Alcohol Clin Exp Res",
+        "volume": "22",
+        "pages": "1300-1311",
+        "doi": "10.1111/j.1530-0277.1998.tb03912.x",
+        "pmid": "9756046",
+        "url": "https://doi.org/10.1111/j.1530-0277.1998.tb03912.x"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 9756046 (no authors listed) and Crossref record for the DOI (author: Project MATCH Research Group): title, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Three-year follow-up of the outpatient arm of Project MATCH, a randomized comparison of motivational enhancement, cognitive-behavioral and twelve-step facilitation therapy. It supports the notes on quiz AR-32, questions 5 and 6. Abstinence was measured over months 37 to 39. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial, three-year follow-up",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "alcohol-use-disorder",
+          "motivational-interviewing"
+        ],
+        "clerkshipRelevance": "Three years after treatment for alcohol use disorder, almost 30% of outpatients were totally abstinent, and the three treatments differed little.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Three-year follow-up of the outpatient arm of Project MATCH, a randomized comparison of motivational enhancement, cognitive-behavioral and twelve-step facilitation therapy. It supports the notes on quiz AR-32, questions 5 and 6. Abstinence was measured over months 37 to 39. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cisler-1998-project-match-costs",
+      "type": "primary-study",
+      "citation": {
+        "title": "Actual and estimated replication costs for alcohol treatment modalities: case study from Project MATCH",
+        "authors": [
+          {
+            "family": "Cisler",
+            "given": "R"
+          },
+          {
+            "family": "Holder",
+            "given": "HD"
+          },
+          {
+            "family": "Longabaugh",
+            "given": "R"
+          },
+          {
+            "family": "Stout",
+            "given": "RL"
+          },
+          {
+            "family": "Zweben",
+            "given": "A"
+          }
+        ],
+        "organization": "",
+        "year": 1998,
+        "journal": "J Stud Alcohol",
+        "volume": "59",
+        "pages": "503-512",
+        "doi": "10.15288/jsa.1998.59.503",
+        "pmid": "9718102",
+        "url": "https://doi.org/10.15288/jsa.1998.59.503"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 9718102 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Cost analysis of the three Project MATCH treatments at two of its locations. It supports the note on quiz AR-32, question 6, for the number of sessions in each treatment. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "cost analysis of a randomized trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "alcohol-use-disorder",
+          "motivational-interviewing"
+        ],
+        "clerkshipRelevance": "Gives the length of Project MATCH's three treatments: 12, 4 and 12 sessions over 12 weeks.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Cost analysis of the three Project MATCH treatments at two of its locations. It supports the note on quiz AR-32, question 6, for the number of sessions in each treatment. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "reisberg-2003-memantine",
+      "type": "primary-study",
+      "citation": {
+        "title": "Memantine in moderate-to-severe Alzheimer's disease",
+        "authors": [
+          {
+            "family": "Reisberg",
+            "given": "B"
+          },
+          {
+            "family": "Doody",
+            "given": "R"
+          },
+          {
+            "family": "Stöffler",
+            "given": "A"
+          },
+          {
+            "family": "Schmitt",
+            "given": "F"
+          },
+          {
+            "family": "Ferris",
+            "given": "S"
+          },
+          {
+            "family": "Möbius",
+            "given": "HJ"
+          }
+        ],
+        "organization": "",
+        "year": 2003,
+        "journal": "N Engl J Med",
+        "volume": "348",
+        "pages": "1333-1341",
+        "doi": "10.1056/NEJMoa013128",
+        "pmid": "12672860",
+        "url": "https://doi.org/10.1056/NEJMoa013128"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 12672860 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Randomized, placebo-controlled, 28-week trial of memantine in 252 patients with moderate-to-severe Alzheimer's disease. It supports the note on quiz AR-31, question 4, about how well memantine was tolerated. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "dementia"
+        ],
+        "clerkshipRelevance": "In moderate-to-severe Alzheimer's disease, memantine slowed decline and fewer patients stopped it early than stopped placebo.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Randomized, placebo-controlled, 28-week trial of memantine in 252 patients with moderate-to-severe Alzheimer's disease. It supports the note on quiz AR-31, question 4, about how well memantine was tolerated. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "geddes-2010-balance",
+      "type": "primary-study",
+      "citation": {
+        "title": "Lithium plus valproate combination therapy versus monotherapy for relapse prevention in bipolar I disorder (BALANCE): a randomised open-label trial",
+        "authors": [
+          {
+            "family": "Geddes",
+            "given": "JR"
+          },
+          {
+            "family": "Goodwin",
+            "given": "GM"
+          },
+          {
+            "family": "Rendell",
+            "given": "J"
+          },
+          {
+            "family": "Azorin",
+            "given": "JM"
+          },
+          {
+            "family": "Cipriani",
+            "given": "A"
+          },
+          {
+            "family": "Ostacher",
+            "given": "MJ"
+          },
+          {
+            "family": "Morriss",
+            "given": "R"
+          },
+          {
+            "family": "Alder",
+            "given": "N"
+          },
+          {
+            "family": "Juszczak",
+            "given": "E"
+          }
+        ],
+        "organization": "",
+        "year": 2010,
+        "journal": "Lancet",
+        "volume": "375",
+        "pages": "385-395",
+        "doi": "10.1016/S0140-6736(09)61828-6",
+        "pmid": "20092882",
+        "url": "https://doi.org/10.1016/S0140-6736(09)61828-6"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 20092882 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Randomized open-label trial of lithium plus valproate against each drug alone in 330 people with bipolar I disorder, followed for up to 24 months. It supports the note on quiz AR-27, question 3. The breakdown by type of relapse is a secondary outcome and comes from the authors' accepted manuscript. Annotation is AI-drafted from the PubMed abstract and the authors' accepted manuscript and awaits faculty signature."
+      },
+      "requiredAccess": "fulltext",
+      "governance": {
+        "evidenceLevel": "randomized open-label trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bipolar",
+          "lithium",
+          "relapse-prevention"
+        ],
+        "clerkshipRelevance": "BALANCE: lithium, alone or with valproate, prevents relapse in bipolar I disorder better than valproate alone, and lithium's advantage was clearest for depressive relapses.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Randomized open-label trial of lithium plus valproate against each drug alone in 330 people with bipolar I disorder, followed for up to 24 months. It supports the note on quiz AR-27, question 3. The breakdown by type of relapse is a secondary outcome and comes from the authors' accepted manuscript. Annotation is AI-drafted from the PubMed abstract and the authors' accepted manuscript and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sachs-2007-stepbd-antidepressant",
+      "type": "primary-study",
+      "citation": {
+        "title": "Effectiveness of adjunctive antidepressant treatment for bipolar depression",
+        "authors": [
+          {
+            "family": "Sachs",
+            "given": "GS"
+          },
+          {
+            "family": "Nierenberg",
+            "given": "AA"
+          },
+          {
+            "family": "Calabrese",
+            "given": "JR"
+          },
+          {
+            "family": "Marangell",
+            "given": "LB"
+          },
+          {
+            "family": "Wisniewski",
+            "given": "SR"
+          }
+        ],
+        "organization": "",
+        "year": 2007,
+        "journal": "N Engl J Med",
+        "volume": "356",
+        "pages": "1711-1722",
+        "doi": "10.1056/NEJMoa064135",
+        "pmid": "17392295",
+        "url": "https://doi.org/10.1056/NEJMoa064135"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 17392295 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Double-blind, placebo-controlled STEP-BD trial of an added antidepressant in 366 people with bipolar depression taking a mood stabilizer, up to 26 weeks. It supports the notes on quiz AR-26, questions 2 and 4. Author list truncated to the first five of 20. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bipolar",
+          "antidepressants",
+          "step-bd"
+        ],
+        "clerkshipRelevance": "In bipolar depression, adding an antidepressant to a mood stabilizer did no better than adding placebo, and did not raise the rate of switching.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Double-blind, placebo-controlled STEP-BD trial of an added antidepressant in 366 people with bipolar depression taking a mood stabilizer, up to 26 weeks. It supports the notes on quiz AR-26, questions 2 and 4. Author list truncated to the first five of 20. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "reus-2016-apa-dementia-guideline",
+      "type": "guideline",
+      "citation": {
+        "title": "The American Psychiatric Association Practice Guideline on the Use of Antipsychotics to Treat Agitation or Psychosis in Patients With Dementia",
+        "authors": [
+          {
+            "family": "Reus",
+            "given": "VI"
+          },
+          {
+            "family": "Fochtmann",
+            "given": "LJ"
+          },
+          {
+            "family": "Eyler",
+            "given": "AE"
+          },
+          {
+            "family": "Hilty",
+            "given": "DM"
+          },
+          {
+            "family": "Horvitz-Lennon",
+            "given": "M"
+          }
+        ],
+        "organization": "",
+        "year": 2016,
+        "journal": "Am J Psychiatry",
+        "volume": "173",
+        "pages": "543-546",
+        "doi": "10.1176/appi.ajp.2015.173501",
+        "pmid": "27133416",
+        "url": "https://doi.org/10.1176/appi.ajp.2015.173501"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 27133416 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "American Psychiatric Association guideline on antipsychotics for agitation or psychosis in patients with dementia. It supports the notes on quiz AR-23, questions 4 and 6. The journal article has no abstract, so the statement quoted is Statement 6 of the full guideline, rated 1C. Author list truncated to the first five of 13. Annotation is AI-drafted from Statement 6 of the full guideline and awaits faculty signature."
+      },
+      "requiredAccess": "fulltext",
+      "governance": {
+        "evidenceLevel": "clinical practice guideline",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "dementia",
+          "agitation",
+          "antipsychotics"
+        ],
+        "clerkshipRelevance": "APA guideline: review the response to nonpharmacological measures before nonemergency antipsychotic use for agitation or psychosis in dementia.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "American Psychiatric Association guideline on antipsychotics for agitation or psychosis in patients with dementia. It supports the notes on quiz AR-23, questions 4 and 6. The journal article has no abstract, so the statement quoted is Statement 6 of the full guideline, rated 1C. Author list truncated to the first five of 13. Annotation is AI-drafted from Statement 6 of the full guideline and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "schneider-2006-catie-ad",
+      "type": "primary-study",
+      "citation": {
+        "title": "Effectiveness of atypical antipsychotic drugs in patients with Alzheimer's disease",
+        "authors": [
+          {
+            "family": "Schneider",
+            "given": "LS"
+          },
+          {
+            "family": "Tariot",
+            "given": "PN"
+          },
+          {
+            "family": "Dagerman",
+            "given": "KS"
+          },
+          {
+            "family": "Davis",
+            "given": "SM"
+          },
+          {
+            "family": "Hsiao",
+            "given": "JK"
+          }
+        ],
+        "organization": "",
+        "year": 2006,
+        "journal": "N Engl J Med",
+        "volume": "355",
+        "pages": "1525-1538",
+        "doi": "10.1056/NEJMoa061240",
+        "pmid": "17035647",
+        "url": "https://doi.org/10.1056/NEJMoa061240"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 17035647 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "CATIE-AD: double-blind, placebo-controlled trial of olanzapine, quetiapine and risperidone in 421 outpatients with Alzheimer's disease, up to 36 weeks. It supports the notes on quiz AR-23, questions 4 and 6. Author list truncated to the first five of 13. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "dementia",
+          "catie-ad",
+          "antipsychotics"
+        ],
+        "clerkshipRelevance": "In Alzheimer's disease with psychosis, aggression or agitation, adverse effects offset the advantages of atypical antipsychotics.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "CATIE-AD: double-blind, placebo-controlled trial of olanzapine, quetiapine and risperidone in 421 outpatients with Alzheimer's disease, up to 36 weeks. It supports the notes on quiz AR-23, questions 4 and 6. Author list truncated to the first five of 13. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hamann-2005-shared-decisions-schizophrenia",
+      "type": "primary-study",
+      "citation": {
+        "title": "Do patients with schizophrenia wish to be involved in decisions about their medical treatment?",
+        "authors": [
+          {
+            "family": "Hamann",
+            "given": "J"
+          },
+          {
+            "family": "Cohen",
+            "given": "R"
+          },
+          {
+            "family": "Leucht",
+            "given": "S"
+          },
+          {
+            "family": "Busch",
+            "given": "R"
+          },
+          {
+            "family": "Kissling",
+            "given": "W"
+          }
+        ],
+        "organization": "",
+        "year": 2005,
+        "journal": "Am J Psychiatry",
+        "volume": "162",
+        "pages": "2382-2384",
+        "doi": "10.1176/appi.ajp.162.12.2382",
+        "pmid": "16330606",
+        "url": "https://doi.org/10.1176/appi.ajp.162.12.2382"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 16330606 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Survey of 122 inpatients with schizophrenia on how far they wished to take part in medical decisions. It supports the note on quiz AR-20, question 4. It measures preference, not the effect of sharing decisions. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "cross-sectional survey",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "shared-decision-making",
+          "schizophrenia"
+        ],
+        "clerkshipRelevance": "Inpatients with schizophrenia wanted to share in decisions slightly more than primary care patients did.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Survey of 122 inpatients with schizophrenia on how far they wished to take part in medical decisions. It supports the note on quiz AR-20, question 4. It measures preference, not the effect of sharing decisions. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "richards-2016-cobra",
+      "type": "primary-study",
+      "citation": {
+        "title": "Cost and Outcome of Behavioural Activation versus Cognitive Behavioural Therapy for Depression (COBRA): a randomised, controlled, non-inferiority trial",
+        "authors": [
+          {
+            "family": "Richards",
+            "given": "DA"
+          },
+          {
+            "family": "Ekers",
+            "given": "D"
+          },
+          {
+            "family": "McMillan",
+            "given": "D"
+          },
+          {
+            "family": "Taylor",
+            "given": "RS"
+          },
+          {
+            "family": "Byford",
+            "given": "S"
+          }
+        ],
+        "organization": "",
+        "year": 2016,
+        "journal": "Lancet",
+        "volume": "388",
+        "pages": "871-880",
+        "doi": "10.1016/S0140-6736(16)31140-0",
+        "pmid": "27461440",
+        "url": "https://doi.org/10.1016/S0140-6736(16)31140-0"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 27461440 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Randomized non-inferiority trial of behavioural activation against CBT in 440 adults with major depression. It supports the notes on quiz AR-18, questions 4 and 6. It took place in primary care and psychological therapy services in the United Kingdom. Author list truncated to the first five of 18. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized non-inferiority trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "behavioral-activation",
+          "depression",
+          "cbt"
+        ],
+        "clerkshipRelevance": "COBRA: behavioural activation from junior mental health workers was non-inferior to CBT from psychological therapists.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Randomized non-inferiority trial of behavioural activation against CBT in 440 adults with major depression. It supports the notes on quiz AR-18, questions 4 and 6. It took place in primary care and psychological therapy services in the United Kingdom. Author list truncated to the first five of 18. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lopez-munoz-2005-chlorpromazine-history",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "History of the discovery and clinical introduction of chlorpromazine",
+        "authors": [
+          {
+            "family": "López-Muñoz",
+            "given": "F"
+          },
+          {
+            "family": "Alamo",
+            "given": "C"
+          },
+          {
+            "family": "Cuenca",
+            "given": "E"
+          },
+          {
+            "family": "Shen",
+            "given": "WW"
+          },
+          {
+            "family": "Clervoy",
+            "given": "P"
+          },
+          {
+            "family": "Rubio",
+            "given": "G"
+          }
+        ],
+        "organization": "",
+        "year": 2005,
+        "journal": "Ann Clin Psychiatry",
+        "volume": "17",
+        "pages": "113-135",
+        "doi": "10.1080/10401230591002002",
+        "pmid": "16433053",
+        "url": "https://doi.org/10.1080/10401230591002002"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 16433053 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Historical review of the discovery and clinical introduction of chlorpromazine. It supports the note on quiz AR-16, question 6. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "historical review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "antipsychotics",
+          "schizophrenia"
+        ],
+        "clerkshipRelevance": "How chlorpromazine came from French antihistamine research, was tried in anesthesia, and reached psychiatry in 1952.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Historical review of the discovery and clinical introduction of chlorpromazine. It supports the note on quiz AR-16, question 6. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inouye-1999-multicomponent-delirium-prevention",
+      "type": "primary-study",
+      "citation": {
+        "title": "A multicomponent intervention to prevent delirium in hospitalized older patients",
+        "authors": [
+          {
+            "family": "Inouye",
+            "given": "SK"
+          },
+          {
+            "family": "Bogardus",
+            "given": "ST"
+          },
+          {
+            "family": "Charpentier",
+            "given": "PA"
+          },
+          {
+            "family": "Leo-Summers",
+            "given": "L"
+          },
+          {
+            "family": "Acampora",
+            "given": "D"
+          },
+          {
+            "family": "Holford",
+            "given": "TR"
+          },
+          {
+            "family": "Cooney",
+            "given": "LM"
+          }
+        ],
+        "organization": "",
+        "year": 1999,
+        "journal": "N Engl J Med",
+        "volume": "340",
+        "pages": "669-676",
+        "doi": "10.1056/NEJM199903043400901",
+        "pmid": "10053175",
+        "url": "https://doi.org/10.1056/NEJM199903043400901"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 10053175 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Controlled trial of a multicomponent strategy to prevent delirium in 852 hospitalized patients aged 70 and older, enrolled by prospective matching. It supports the note on quiz AR-14, question 1. Patients were matched, not randomized. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "controlled clinical trial (prospective matching, not randomized)",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "delirium",
+          "geriatric"
+        ],
+        "clerkshipRelevance": "Protocols for six risk factors lowered delirium in hospitalized older patients (9.9% against 15.0%) and lowered the use of sleep medications.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Controlled trial of a multicomponent strategy to prevent delirium in 852 hospitalized patients aged 70 and older, enrolled by prospective matching. It supports the note on quiz AR-14, question 1. Patients were matched, not randomized. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kane-1988-clozapine-treatment-resistant",
+      "type": "primary-study",
+      "citation": {
+        "title": "Clozapine for the treatment-resistant schizophrenic. A double-blind comparison with chlorpromazine",
+        "authors": [
+          {
+            "family": "Kane",
+            "given": "J"
+          },
+          {
+            "family": "Honigfeld",
+            "given": "G"
+          },
+          {
+            "family": "Singer",
+            "given": "J"
+          },
+          {
+            "family": "Meltzer",
+            "given": "H"
+          }
+        ],
+        "organization": "",
+        "year": 1988,
+        "journal": "Arch Gen Psychiatry",
+        "volume": "45",
+        "pages": "789-796",
+        "doi": "10.1001/archpsyc.1988.01800330013001",
+        "pmid": "3046553",
+        "url": "https://doi.org/10.1001/archpsyc.1988.01800330013001"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 3046553 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Double-blind trial of clozapine against chlorpromazine in 268 patients whose schizophrenia had not responded to at least three antipsychotics and a trial of haloperidol. It supports the reworded answer to quiz AR-13, question 5. The trial lasted six weeks. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "clozapine",
+          "schizophrenia"
+        ],
+        "clerkshipRelevance": "In treatment-resistant schizophrenia, 30% responded to clozapine and 4% to chlorpromazine over six weeks.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Double-blind trial of clozapine against chlorpromazine in 268 patients whose schizophrenia had not responded to at least three antipsychotics and a trial of haloperidol. It supports the reworded answer to quiz AR-13, question 5. The trial lasted six weeks. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "moncrieff-2003-clozapine-reexamination",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Clozapine v. conventional antipsychotic drugs for treatment-resistant schizophrenia: a re-examination",
+        "authors": [
+          {
+            "family": "Moncrieff",
+            "given": "J"
+          }
+        ],
+        "organization": "",
+        "year": 2003,
+        "journal": "Br J Psychiatry",
+        "volume": "183",
+        "pages": "161-166",
+        "doi": "10.1192/bjp.183.2.161",
+        "pmid": "12893670",
+        "url": "https://doi.org/10.1192/bjp.183.2.161"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 12893670 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Review and meta-regression of ten trials of clozapine against conventional antipsychotics in treatment-resistant schizophrenia. It supports the note on quiz AR-13, question 5, that later trials did not match the 1988 result. It is one reading of a contested question, and the same note keeps clozapine as the evidence-based choice for treatment-resistant illness. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "clozapine",
+          "schizophrenia",
+          "evidence-limits"
+        ],
+        "clerkshipRelevance": "A re-examination of ten trials: recent large studies did not find a substantial advantage for clozapine over conventional antipsychotics.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Review and meta-regression of ten trials of clozapine against conventional antipsychotics in treatment-resistant schizophrenia. It supports the note on quiz AR-13, question 5, that later trials did not match the 1988 result. It is one reading of a contested question, and the same note keeps clozapine as the evidence-based choice for treatment-resistant illness. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tiihonen-2009-fin11",
+      "type": "primary-study",
+      "citation": {
+        "title": "11-year follow-up of mortality in patients with schizophrenia: a population-based cohort study (FIN11 study)",
+        "authors": [
+          {
+            "family": "Tiihonen",
+            "given": "J"
+          },
+          {
+            "family": "Lönnqvist",
+            "given": "J"
+          },
+          {
+            "family": "Wahlbeck",
+            "given": "K"
+          },
+          {
+            "family": "Klaukka",
+            "given": "T"
+          },
+          {
+            "family": "Niskanen",
+            "given": "L"
+          },
+          {
+            "family": "Tanskanen",
+            "given": "A"
+          },
+          {
+            "family": "Haukka",
+            "given": "J"
+          }
+        ],
+        "organization": "",
+        "year": 2009,
+        "journal": "Lancet",
+        "volume": "374",
+        "pages": "620-627",
+        "doi": "10.1016/S0140-6736(09)60742-X",
+        "pmid": "19595447",
+        "url": "https://doi.org/10.1016/S0140-6736(09)60742-X"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 19595447 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Nationwide register study of 66 881 people with schizophrenia in Finland, 1996 to 2006. It supports the question and note on quiz AR-12, question 4. It is observational, so it shows an association and not a cause. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "population-based cohort study",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "schizophrenia",
+          "antipsychotics"
+        ],
+        "clerkshipRelevance": "FIN11: long-term antipsychotic treatment was associated with lower mortality than no antipsychotic use, and clozapine with the lowest risk.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Nationwide register study of 66 881 people with schizophrenia in Finland, 1996 to 2006. It supports the question and note on quiz AR-12, question 4. It is observational, so it shows an association and not a cause. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "taipale-2020-fin20",
+      "type": "primary-study",
+      "citation": {
+        "title": "20-year follow-up study of physical morbidity and mortality in relationship to antipsychotic treatment in a nationwide cohort of 62,250 patients with schizophrenia (FIN20)",
+        "authors": [
+          {
+            "family": "Taipale",
+            "given": "H"
+          },
+          {
+            "family": "Tanskanen",
+            "given": "A"
+          },
+          {
+            "family": "Mehtälä",
+            "given": "J"
+          },
+          {
+            "family": "Vattulainen",
+            "given": "P"
+          },
+          {
+            "family": "Correll",
+            "given": "CU"
+          },
+          {
+            "family": "Tiihonen",
+            "given": "J"
+          }
+        ],
+        "organization": "",
+        "year": 2020,
+        "journal": "World Psychiatry",
+        "volume": "19",
+        "pages": "61-68",
+        "doi": "10.1002/wps.20699",
+        "pmid": "31922669",
+        "url": "https://doi.org/10.1002/wps.20699"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 31922669 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Nationwide register study of 62,250 people with schizophrenia in Finland, followed for up to 20 years. It supports the note on quiz AR-12, question 4. It is observational, and it did not test why mortality was lower. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "nationwide register-based cohort study",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "schizophrenia",
+          "antipsychotics"
+        ],
+        "clerkshipRelevance": "FIN20: during antipsychotic use, cardiovascular mortality was lower than during non-use (adjusted hazard ratio 0.62).",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Nationwide register study of 62,250 people with schizophrenia in Finland, followed for up to 20 years. It supports the note on quiz AR-12, question 4. It is observational, and it did not test why mortality was lower. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kane-2020-prelapse",
+      "type": "primary-study",
+      "citation": {
+        "title": "Effect of Long-Acting Injectable Antipsychotics vs Usual Care on Time to First Hospitalization in Early-Phase Schizophrenia: A Randomized Clinical Trial",
+        "authors": [
+          {
+            "family": "Kane",
+            "given": "JM"
+          },
+          {
+            "family": "Schooler",
+            "given": "NR"
+          },
+          {
+            "family": "Marcy",
+            "given": "P"
+          },
+          {
+            "family": "Correll",
+            "given": "CU"
+          },
+          {
+            "family": "Achtyes",
+            "given": "ED"
+          },
+          {
+            "family": "Gibbons",
+            "given": "RD"
+          },
+          {
+            "family": "Robinson",
+            "given": "DG"
+          }
+        ],
+        "organization": "",
+        "year": 2020,
+        "journal": "JAMA Psychiatry",
+        "volume": "77",
+        "pages": "1217-1224",
+        "doi": "10.1001/jamapsychiatry.2020.2076",
+        "pmid": "32667636",
+        "url": "https://doi.org/10.1001/jamapsychiatry.2020.2076"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 32667636 and Crossref record for the DOI: title, first author, year, volume and first page match; PubMed links a published correction (see the note); no retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Cluster-randomized trial at 39 clinics of encouraging long-acting aripiprazole against treatment as usual in early-phase schizophrenia. It supports the note on quiz AR-11, question 4. A published correction (JAMA Psychiatry 2020;77(12):1310, PMID 32965478) changes only the share of men given in the abstract, which PubMed already shows corrected; it does not touch the figures used here. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "cluster-randomized trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "corrected",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "schizophrenia",
+          "relapse-prevention"
+        ],
+        "clerkshipRelevance": "PRELAPSE: encouraging a long-acting injectable in early-phase schizophrenia delayed the first hospitalization (hazard ratio 0.56).",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Cluster-randomized trial at 39 clinics of encouraging long-acting aripiprazole against treatment as usual in early-phase schizophrenia. It supports the note on quiz AR-11, question 4. A published correction (JAMA Psychiatry 2020;77(12):1310, PMID 32965478) changes only the share of men given in the abstract, which PubMed already shows corrected; it does not touch the figures used here. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "leucht-2012-antipsychotic-relapse-prevention",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Antipsychotic drugs versus placebo for relapse prevention in schizophrenia: a systematic review and meta-analysis",
+        "authors": [
+          {
+            "family": "Leucht",
+            "given": "S"
+          },
+          {
+            "family": "Tardy",
+            "given": "M"
+          },
+          {
+            "family": "Komossa",
+            "given": "K"
+          },
+          {
+            "family": "Heres",
+            "given": "S"
+          },
+          {
+            "family": "Kissling",
+            "given": "W"
+          },
+          {
+            "family": "Salanti",
+            "given": "G"
+          },
+          {
+            "family": "Davis",
+            "given": "JM"
+          }
+        ],
+        "organization": "",
+        "year": 2012,
+        "journal": "Lancet",
+        "volume": "379",
+        "pages": "2063-2071",
+        "doi": "10.1016/S0140-6736(12)60239-6",
+        "pmid": "22560607",
+        "url": "https://doi.org/10.1016/S0140-6736(12)60239-6"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 22560607 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Systematic review and meta-analysis of 65 trials (6493 patients) of antipsychotics against placebo for relapse prevention in schizophrenia. It supports the notes on quiz AR-11, question 5. The authors call the evidence on quality of life and aggression limited. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "schizophrenia",
+          "relapse-prevention",
+          "antipsychotics"
+        ],
+        "clerkshipRelevance": "Maintenance antipsychotics cut relapse at 1 year (27% against 64% on placebo), at the cost of weight gain, movement disorders and sedation.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Systematic review and meta-analysis of 65 trials (6493 patients) of antipsychotics against placebo for relapse prevention in schizophrenia. It supports the notes on quiz AR-11, question 5. The authors call the evidence on quality of life and aggression limited. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "carson-2018-moca-cutoff",
+      "type": "systematic-review",
+      "citation": {
+        "title": "A re-examination of Montreal Cognitive Assessment (MoCA) cutoff scores",
+        "authors": [
+          {
+            "family": "Carson",
+            "given": "N"
+          },
+          {
+            "family": "Leach",
+            "given": "L"
+          },
+          {
+            "family": "Murphy",
+            "given": "KJ"
+          }
+        ],
+        "organization": "",
+        "year": 2018,
+        "journal": "Int J Geriatr Psychiatry",
+        "volume": "33",
+        "pages": "379-388",
+        "doi": "10.1002/gps.4756",
+        "pmid": "28731508",
+        "url": "https://doi.org/10.1002/gps.4756"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 28731508 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Systematic review and meta-analysis of nine studies of Montreal Cognitive Assessment cutoff scores for mild cognitive impairment. It supports the note on quiz AR-10, question 6. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "cognition",
+          "screening",
+          "geriatric"
+        ],
+        "clerkshipRelevance": "A MoCA cutoff of 23 gives fewer false positives and better overall accuracy than the original 26.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Systematic review and meta-analysis of nine studies of Montreal Cognitive Assessment cutoff scores for mild cognitive impairment. It supports the note on quiz AR-10, question 6. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "elkin-1989-tdcrp",
+      "type": "primary-study",
+      "citation": {
+        "title": "National Institute of Mental Health Treatment of Depression Collaborative Research Program. General effectiveness of treatments",
+        "authors": [
+          {
+            "family": "Elkin",
+            "given": "I"
+          },
+          {
+            "family": "Shea",
+            "given": "MT"
+          },
+          {
+            "family": "Watkins",
+            "given": "JT"
+          },
+          {
+            "family": "Imber",
+            "given": "SD"
+          },
+          {
+            "family": "Sotsky",
+            "given": "SM"
+          },
+          {
+            "family": "Collins",
+            "given": "JF"
+          },
+          {
+            "family": "Glass",
+            "given": "DR"
+          },
+          {
+            "family": "Pilkonis",
+            "given": "PA"
+          },
+          {
+            "family": "Leber",
+            "given": "WR"
+          },
+          {
+            "family": "Docherty",
+            "given": "JP"
+          }
+        ],
+        "organization": "",
+        "year": 1989,
+        "journal": "Arch Gen Psychiatry",
+        "volume": "46",
+        "pages": "971-982",
+        "doi": "10.1001/archpsyc.1989.01810110013002",
+        "pmid": "2684085",
+        "url": "https://doi.org/10.1001/archpsyc.1989.01810110013002"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 2684085 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Randomized trial of interpersonal psychotherapy, cognitive behavior therapy, imipramine and placebo, the last two with clinical management, in 250 outpatients with major depression. It supports the notes on quiz AR-09, questions 2 and 4. The findings by severity come from secondary analyses. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "depression",
+          "psychotherapy"
+        ],
+        "clerkshipRelevance": "NIMH collaborative trial: treatments differed only in the more severely depressed patients, where imipramine had the strongest evidence.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Randomized trial of interpersonal psychotherapy, cognitive behavior therapy, imipramine and placebo, the last two with clinical management, in 250 outpatients with major depression. It supports the notes on quiz AR-09, questions 2 and 4. The findings by severity come from secondary analyses. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "unutzer-2002-impact",
+      "type": "primary-study",
+      "citation": {
+        "title": "Collaborative care management of late-life depression in the primary care setting: a randomized controlled trial",
+        "authors": [
+          {
+            "family": "Unützer",
+            "given": "J"
+          },
+          {
+            "family": "Katon",
+            "given": "W"
+          },
+          {
+            "family": "Callahan",
+            "given": "CM"
+          },
+          {
+            "family": "Williams",
+            "given": "JW"
+          },
+          {
+            "family": "Hunkeler",
+            "given": "E"
+          }
+        ],
+        "organization": "",
+        "year": 2002,
+        "journal": "JAMA",
+        "volume": "288",
+        "pages": "2836-2845",
+        "doi": "10.1001/jama.288.22.2836",
+        "pmid": "12472325",
+        "url": "https://doi.org/10.1001/jama.288.22.2836"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 12472325 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Randomized trial of collaborative care against usual care for late-life depression in 1801 primary care patients. It supports the notes on quiz AR-05, question 3. Author list truncated to the first five of 16. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "depression",
+          "geriatric"
+        ],
+        "clerkshipRelevance": "IMPACT: collaborative care more than doubled the share of older adults whose depressive symptoms halved by 12 months (45% against 19%).",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Randomized trial of collaborative care against usual care for late-life depression in 1801 primary care patients. It supports the notes on quiz AR-05, question 3. Author list truncated to the first five of 16. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hunkeler-2006-impact-long-term",
+      "type": "primary-study",
+      "citation": {
+        "title": "Long term outcomes from the IMPACT randomised trial for depressed elderly patients in primary care",
+        "authors": [
+          {
+            "family": "Hunkeler",
+            "given": "EM"
+          },
+          {
+            "family": "Katon",
+            "given": "W"
+          },
+          {
+            "family": "Tang",
+            "given": "L"
+          },
+          {
+            "family": "Williams",
+            "given": "JW"
+          },
+          {
+            "family": "Kroenke",
+            "given": "K"
+          }
+        ],
+        "organization": "",
+        "year": 2006,
+        "journal": "BMJ",
+        "volume": "332",
+        "pages": "259-263",
+        "doi": "10.1136/bmj.38683.710255.BE",
+        "pmid": "16428253",
+        "url": "https://doi.org/10.1136/bmj.38683.710255.BE"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 16428253 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Two-year follow-up of the IMPACT randomized trial of collaborative care for late-life depression. It supports the note on quiz AR-05, question 3. Author list truncated to the first five of 12. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial, long-term follow-up",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "depression",
+          "geriatric"
+        ],
+        "clerkshipRelevance": "The benefits of IMPACT collaborative care were still present at 18 and 24 months, a year after the program ended.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Two-year follow-up of the IMPACT randomized trial of collaborative care for late-life depression. It supports the note on quiz AR-05, question 3. Author list truncated to the first five of 12. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "arean-2005-impact-minority-patients",
+      "type": "primary-study",
+      "citation": {
+        "title": "Improving depression care for older, minority patients in primary care",
+        "authors": [
+          {
+            "family": "Areán",
+            "given": "PA"
+          },
+          {
+            "family": "Ayalon",
+            "given": "L"
+          },
+          {
+            "family": "Hunkeler",
+            "given": "E"
+          },
+          {
+            "family": "Lin",
+            "given": "EH"
+          },
+          {
+            "family": "Tang",
+            "given": "L"
+          },
+          {
+            "family": "Harpole",
+            "given": "L"
+          },
+          {
+            "family": "Hendrie",
+            "given": "H"
+          },
+          {
+            "family": "Williams",
+            "given": "JW"
+          },
+          {
+            "family": "Unützer",
+            "given": "J"
+          }
+        ],
+        "organization": "",
+        "year": 2005,
+        "journal": "Med Care",
+        "volume": "43",
+        "pages": "381-390",
+        "doi": "10.1097/01.mlr.0000156852.09920.b1",
+        "pmid": "15778641",
+        "url": "https://doi.org/10.1097/01.mlr.0000156852.09920.b1"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 15778641 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Analysis of the IMPACT randomized trial by ethnic group. It supports the note on quiz AR-05, question 3. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "secondary analysis of a randomized trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "depression",
+          "geriatric"
+        ],
+        "clerkshipRelevance": "Collaborative care for late-life depression worked as well in older Black and Latino patients as in white patients.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Analysis of the IMPACT randomized trial by ethnic group. It supports the note on quiz AR-05, question 3. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "del-re-2012-therapist-effects-alliance",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Therapist effects in the therapeutic alliance-outcome relationship: a restricted-maximum likelihood meta-analysis",
+        "authors": [
+          {
+            "family": "Del Re",
+            "given": "AC"
+          },
+          {
+            "family": "Flückiger",
+            "given": "C"
+          },
+          {
+            "family": "Horvath",
+            "given": "AO"
+          },
+          {
+            "family": "Symonds",
+            "given": "D"
+          },
+          {
+            "family": "Wampold",
+            "given": "BE"
+          }
+        ],
+        "organization": "",
+        "year": 2012,
+        "journal": "Clin Psychol Rev",
+        "volume": "32",
+        "pages": "642-649",
+        "doi": "10.1016/j.cpr.2012.07.002",
+        "pmid": "22922705",
+        "url": "https://doi.org/10.1016/j.cpr.2012.07.002"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 22922705 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Meta-analysis of whether therapists or patients account for the link between alliance and outcome. It supports the note on quiz AR-04, question 4. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "alliance",
+          "psychotherapy"
+        ],
+        "clerkshipRelevance": "Differences between therapists in the alliance appear to matter more for outcome than differences between patients.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Meta-analysis of whether therapists or patients account for the link between alliance and outcome. It supports the note on quiz AR-04, question 4. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "baldwin-2007-therapist-patient-alliance",
+      "type": "primary-study",
+      "citation": {
+        "title": "Untangling the alliance-outcome correlation: exploring the relative importance of therapist and patient variability in the alliance",
+        "authors": [
+          {
+            "family": "Baldwin",
+            "given": "SA"
+          },
+          {
+            "family": "Wampold",
+            "given": "BE"
+          },
+          {
+            "family": "Imel",
+            "given": "ZE"
+          }
+        ],
+        "organization": "",
+        "year": 2007,
+        "journal": "J Consult Clin Psychol",
+        "volume": "75",
+        "pages": "842-852",
+        "doi": "10.1037/0022-006X.75.6.842",
+        "pmid": "18085902",
+        "url": "https://doi.org/10.1037/0022-006X.75.6.842"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 18085902 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Multilevel analysis of 331 patients seen by 80 therapists, who rated both the alliance and the outcome themselves. It supports the note on quiz AR-04, question 4. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "multilevel analysis (observational)",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "alliance",
+          "psychotherapy"
+        ],
+        "clerkshipRelevance": "Therapists' differences in alliance predicted outcome; patients' differences did not.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Multilevel analysis of 331 patients seen by 80 therapists, who rated both the alliance and the outcome themselves. It supports the note on quiz AR-04, question 4. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wampold-2015-common-factors",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "How important are the common factors in psychotherapy? An update",
+        "authors": [
+          {
+            "family": "Wampold",
+            "given": "BE"
+          }
+        ],
+        "organization": "",
+        "year": 2015,
+        "journal": "World Psychiatry",
+        "volume": "14",
+        "pages": "270-277",
+        "doi": "10.1002/wps.20238",
+        "pmid": "26407772",
+        "url": "https://doi.org/10.1002/wps.20238"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 26407772 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Review of the evidence for common factors in psychotherapy, drawn mainly from meta-analyses. It supports the note on quiz AR-04, question 5. The author argues for common factors, and the link between alliance and outcome is a correlation. Annotation is AI-drafted from the full text on PubMed Central and awaits faculty signature."
+      },
+      "requiredAccess": "fulltext",
+      "governance": {
+        "evidenceLevel": "review of meta-analyses",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "alliance",
+          "psychotherapy"
+        ],
+        "clerkshipRelevance": "The alliance has a medium-sized link with outcome (d of 0.57), larger than the differences found between types of psychotherapy (about 0.20 at most).",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Review of the evidence for common factors in psychotherapy, drawn mainly from meta-analyses. It supports the note on quiz AR-04, question 5. The author argues for common factors, and the link between alliance and outcome is a correlation. Annotation is AI-drafted from the full text on PubMed Central and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "resick-2012-long-term-ptsd",
+      "type": "primary-study",
+      "citation": {
+        "title": "Long-term outcomes of cognitive-behavioral treatments for posttraumatic stress disorder among female rape survivors",
+        "authors": [
+          {
+            "family": "Resick",
+            "given": "PA"
+          },
+          {
+            "family": "Williams",
+            "given": "LF"
+          },
+          {
+            "family": "Suvak",
+            "given": "MK"
+          },
+          {
+            "family": "Monson",
+            "given": "CM"
+          },
+          {
+            "family": "Gradus",
+            "given": "JL"
+          }
+        ],
+        "organization": "",
+        "year": 2012,
+        "journal": "J Consult Clin Psychol",
+        "volume": "80",
+        "pages": "201-210",
+        "doi": "10.1037/a0026602",
+        "pmid": "22182261",
+        "url": "https://doi.org/10.1037/a0026602"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 22182261 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Follow-up 5 to 10 years after a randomized trial of cognitive processing therapy and prolonged exposure in 171 women who had survived rape. It supports the note on quiz AR-15, question 5. 126 of the original participants were reassessed. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial, long-term follow-up",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "ptsd",
+          "therapy"
+        ],
+        "clerkshipRelevance": "Five to ten years after CPT or prolonged exposure, about four in five women no longer met criteria for PTSD.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Follow-up 5 to 10 years after a randomized trial of cognitive processing therapy and prolonged exposure in 171 women who had survived rape. It supports the note on quiz AR-15, question 5. 126 of the original participants were reassessed. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "daray-2026-cssrs-meta-analysis",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Prediction of fatal and non-fatal suicide attempts by the Columbia Suicide Severity Rating Scale (C-SSRS): systematic review and meta-analysis",
+        "authors": [
+          {
+            "family": "Daray",
+            "given": "FM"
+          },
+          {
+            "family": "Grendas",
+            "given": "LN"
+          },
+          {
+            "family": "Neupane",
+            "given": "SP"
+          },
+          {
+            "family": "Chiapella",
+            "given": "LC"
+          },
+          {
+            "family": "Fisher",
+            "given": "PW"
+          },
+          {
+            "family": "Gould",
+            "given": "MS"
+          },
+          {
+            "family": "Posner",
+            "given": "K"
+          },
+          {
+            "family": "Galfalvy",
+            "given": "H"
+          },
+          {
+            "family": "Jaffe",
+            "given": "C"
+          },
+          {
+            "family": "Mann",
+            "given": "JJ"
+          }
+        ],
+        "organization": "",
+        "year": 2026,
+        "journal": "Br J Psychiatry",
+        "volume": "229",
+        "pages": "218-231",
+        "doi": "10.1192/bjp.2025.10316",
+        "pmid": "40936460",
+        "url": "https://doi.org/10.1192/bjp.2025.10316"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 40936460 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Systematic review and meta-analysis of the Columbia Suicide Severity Rating Scale as a predictor of suicide attempts, 27 studies. It supports the notes on quiz AR-21, question 5. It was published online in 2025, which is why the quiz calls it a 2025 meta-analysis; the journal issue is 2026. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review / meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "suicide",
+          "screening",
+          "risk-assessment"
+        ],
+        "clerkshipRelevance": "Suicidal behaviour recorded on the C-SSRS predicted later non-fatal suicide attempts (pooled odds ratio 3.14). Evidence on fatal attempts is thin.",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Systematic review and meta-analysis of the Columbia Suicide Severity Rating Scale as a predictor of suicide attempts, 27 studies. It supports the notes on quiz AR-21, question 5. It was published online in 2025, which is why the quiz calls it a 2025 meta-analysis; the journal issue is 2026. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "baldessarini-1996-lithium-discontinuation",
+      "type": "primary-study",
+      "citation": {
+        "title": "Effects of the rate of discontinuing lithium maintenance treatment in bipolar disorders",
+        "authors": [
+          {
+            "family": "Baldessarini",
+            "given": "RJ"
+          },
+          {
+            "family": "Tondo",
+            "given": "L"
+          },
+          {
+            "family": "Faedda",
+            "given": "GL"
+          },
+          {
+            "family": "Suppes",
+            "given": "TR"
+          },
+          {
+            "family": "Floris",
+            "given": "G"
+          },
+          {
+            "family": "Rudas",
+            "given": "N"
+          }
+        ],
+        "organization": "",
+        "year": 1996,
+        "journal": "J Clin Psychiatry",
+        "volume": "57",
+        "pages": "441-448",
+        "doi": "10.4088/jcp.v57n1001",
+        "pmid": "8909329",
+        "url": "https://doi.org/10.4088/jcp.v57n1001"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 8909329 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-27",
+        "note": "Pooled analysis of 161 patients with bipolar disorder who stopped lithium maintenance rapidly or gradually. It supports quiz AR-27, question 5. Patients were not randomized to the speed of discontinuation. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "pooled cohort analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-27",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bipolar",
+          "lithium",
+          "relapse-prevention"
+        ],
+        "clerkshipRelevance": "Stopping lithium gradually, over 15 to 30 days, delayed recurrence compared with stopping within 14 days (median 20.0 against 4.0 months).",
+        "noteHistory": [
+          {
+            "date": "2026-12-27",
+            "note": "Pooled analysis of 161 patients with bipolar disorder who stopped lithium maintenance rapidly or gradually. It supports quiz AR-27, question 5. Patients were not randomized to the speed of discontinuation. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The landmark quizzes' notes were corrected on 2026-12-27 to credit each finding to the paper that has it. Registered so that a corrected note carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
       "id": "haussmann-2015-lithium-intoxication",
       "type": "other-authoritative",
       "citation": {

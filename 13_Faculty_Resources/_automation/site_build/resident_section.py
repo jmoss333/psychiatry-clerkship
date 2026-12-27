@@ -124,7 +124,8 @@ _crisis_res_done=set()
 # strip/contrast passes so a resident-rendered block gets the same treatment its MS3
 # counterpart did.
 import pairings_block as _pairings
-_pair_res_data=_pairings.resolve(_pairings.load(LIB), LIB)
+import week_listening as _week_listening
+_pair_res_data=_pairings.resolve(_pairings.load(LIB), LIB, _week_listening.narrations(LIB,"res"))
 _pair_res_done=set()
 
 # ---- TOPIC HUB BLOCK on the resident side ------------------------------------------
@@ -345,6 +346,16 @@ try:
 except ValueError as _rq_err:
     print("BUILD ABORTED (res) —",_rq_err)
     raise SystemExit(1)
+# "This week's listening" (week_listening.py): the copied index.html carries the MS3 path's lists.
+# Swap in the ones for the resident path, derived from THIS tree, by matching that exact inlined
+# value.
+_wl_ms3_inline="var FD_WEEK_LISTENING=%s;"%frontdoor_catalog._inline_json(_week_listening.build_or_abort(LIB,MS3,"ms3")[0])
+_wl_index,_wl_left=_week_listening.build_or_abort(LIB,OUT,"res")
+if ix.count(_wl_ms3_inline)!=1:
+    print("BUILD ABORTED — the MS3 FD_WEEK_LISTENING value is missing or duplicated in the copied index.html")
+    raise SystemExit(1)
+ix=ix.replace(_wl_ms3_inline,"var FD_WEEK_LISTENING=%s;"%frontdoor_catalog._inline_json(_wl_index))
+print("week listening (res): %d week(s)%s"%(len(_wl_index),"; left out, not on this site: "+", ".join(_wl_left) if _wl_left else ""))
 # "Presenting tomorrow" (F4): the copied index.html carries the MS3 payload; swap in the resident
 # one by matching that exact inlined value, so a drifted needle aborts rather than offering MS3's
 # syndrome list (and its case titles) to residents.
