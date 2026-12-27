@@ -1,7 +1,15 @@
 {
-  "_note": "Where a faculty-attested question sits inside a reading. Placement only: the question's words live in question_bank.json, and one that is not attested there is left off the page. `after` is the exact text of the page's ## heading the question tests. See site_build/reading_questions.py.",
+  "_note": "Where a faculty-attested question sits inside a reading. Placement only: the question's words live in question_bank.json, and one that is not attested there is left off the page. `after` is the exact title of the section the question tests: a ## heading, or on a page without any, the bold label its paragraph opens with. See site_build/reading_questions.py.",
   "version": 1,
   "placements": [
-    { "page": "agitation.md", "question": "qb_saf_009", "after": "Restraint and seclusion" }
+    { "page": "agitation.md", "question": "qb_saf_009", "after": "Restraint and seclusion" },
+    { "page": "t_psychosis.md", "question": "qb_psy_011", "after": "Differential & can't-miss mimics" },
+    { "page": "t_psychosis.md", "question": "qb_psy_002", "after": "Neuroleptic malignant syndrome vs. serotonin syndrome" },
+    { "page": "t_sud.md", "question": "qb_sud_012", "after": "Differential & can't-miss mimics" },
+    { "page": "t_sud.md", "question": "qb_sud_013", "after": "Benzodiazepine choice in hepatic impairment" },
+    { "page": "t_mood.md", "question": "qb_mood_006", "after": "Differential & can't-miss mimics" },
+    { "page": "t_mood.md", "question": "qb_mood_015", "after": "Disposition & discharge essentials" },
+    { "page": "t_anxiety.md", "question": "qb_anx_001", "after": "Differential & can't-miss mimics" },
+    { "page": "t_anxiety.md", "question": "qb_anx_014", "after": "Exam treatment anchors" }
   ]
 }

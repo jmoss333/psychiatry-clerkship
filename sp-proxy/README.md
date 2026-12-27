@@ -346,6 +346,9 @@ source, screenshots, tickets, browser settings, test fixtures, logs, or the rele
 | `PRACTICE_TRANSCRIPTS_ENABLED` | Kill switch for the Practice faculty view; honoured only in production, `false` by default (decision `practice-transcripts-opt-in`) |
 | `PRACTICE_FACULTY_KEY` | Faculty-only credential (24+ characters) for `/api/practice/faculty` and `practice/faculty.html`; must differ from every learner and operations credential |
 | `PRACTICE_TRANSCRIPT_KEY` | 32 random bytes, base64; encrypts shared Practice transcripts at rest. Rotating it makes older shared transcripts unreadable, which is a deletion |
+| `PRACTICE_TUTOR_ENABLED` | Kill switch for the Socratic tutor at `/api/practice/tutor`; honoured only in production, `false` by default (decision `practice-tutor-attested-pages`) |
+| `PRACTICE_TUTOR_MODEL` | The tutor's pinned model id. No default: the route answers 503 until it is set (decision `practice-new-pins-only`) |
+| `PRACTICE_TUTOR_PRICE_IN`, `PRACTICE_TUTOR_PRICE_OUT` | That model's price in whole micro-dollars per million input and output tokens, so the per-trainee ledger counts real spend (caps A4, A5). The route answers 503 until both are set |
 
 ## Retention and deletion
 

@@ -14,7 +14,8 @@ when ALL of these hold, and is otherwise left out silently:
     nonempty contentHash EQUAL to the row's pageContentHash. A narration speaks for the page text it was written from; once the
     page is re-attested at a new hash the old audio is stale and drops off until it is redone.
     (A page whose text drifts without re-attestation keeps its hash here and shows the Reader's
-    own pending notice above the player, as every other surface does.)
+    own pending notice above the player, as every other surface does. edited_since() names those
+    pages, and the player then says the recording is older than the page.)
 
 Rows are scoped to a site by `sites` (["ms3"], ["res"] or both). The two learner sites share page
 names but not always page text -- the resident welcome.md is a different page from the MS3 one --
@@ -36,6 +37,7 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 
 SITES = ("ms3", "res")
 MANIFEST = "12_Media/narration/narration_manifest.json"
@@ -114,13 +116,26 @@ def build_or_abort(lib, site="ms3"):
         raise SystemExit(1)
 
 
-def inline(index, shipped_refs=None):
-    """The value inlined into the page: src/minutes/reviewedAt per ref, scoped to shipped refs."""
+def edited_since(lib):
+    """Refs whose text has changed since it was attested, and so since its narration was written."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    from surface_governance import load_effective_ledger
+
+    return frozenset(load_effective_ledger(Path(lib))[1]["stale"])
+
+
+def inline(index, shipped_refs=None, edited=()):
+    """The value inlined into the page: src/minutes/reviewedAt per ref, scoped to shipped refs.
+
+    A ref in `edited` (edited_since) also carries edited:true, and the player says so.
+    """
     pages = {}
     for ref, entry in (index.get("pages") or {}).items():
         if shipped_refs is not None and ref not in shipped_refs:
             continue
         pages[ref] = {"src": entry["src"], "minutes": entry["minutes"], "reviewedAt": entry["reviewedAt"]}
+        if ref in edited:
+            pages[ref]["edited"] = True
     return {"voice": index.get("voice") or "", "pages": pages}
 
 

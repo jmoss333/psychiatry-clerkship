@@ -108,7 +108,7 @@ test('a mounted tool keeps its primary in the page -- never the dock -- and comp
     ${read('frontdoor/fd_reader.js')}
     ${wire}
     var FD_INDEX={byRef:{'tool.html':{ref:'tool.html',kind:'tool',title:'Practice tool',points:[]}},weeks:[]};
-    var facultyPreviewRequest=null, fdController=null, fdGuideBookmark=null, currentItem=null;
+    var facultyPreviewRequest=null, fdController=null, fdGuideBookmark=null, fdPlayer=null, currentItem=null;
     var localStorage={setItem:function(){}}, location={search:'?tool=tool.html&resume=1'};
     var facultyPreviewMatchesItem=null, showFacultyPreviewLockNotice=null, postFacultyPreviewStatus=null;
     function fdDisposeGuide(){} function fdDisposeReadingPlace(){} function fdLiveState(state){return state;}

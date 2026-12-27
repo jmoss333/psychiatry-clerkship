@@ -139,19 +139,33 @@ function fdReadingQuestionOpen(host, load, save){
   });
 }
 
-/* Runs on the rendered page before makeCollapsible, while every heading is still a direct child
-   of the body: the disclosure goes just before the next h2, so it folds away with its section.
-   A heading that is not there leaves the page alone. */
+/* fdGuideLeadLabel (fd_guide.js). That module lives inside the Front Door script's closure, which
+   this one cannot see, so spa_index.html hands the function across once it is injected. */
+var fdReadingQuestionLead=null;
+
+/* The section title an element opens, or ''. On a page written without h2s the bold label that
+   starts a paragraph is the title, by the reading guide's own rule, so a question ends the same
+   section "On this page" lists. */
+function fdReadingQuestionSection(node, byLead){
+  if(byLead) return fdReadingQuestionLead?fdReadingQuestionLead(node):'';
+  return node.tagName==='H2'?node.textContent.trim():'';
+}
+
+/* Runs on the rendered page before makeCollapsible and the reading guide, while every section
+   title is still a direct child of the body: the disclosure goes just before the next title, so
+   it stays with its section. A title that is not there leaves the page alone. */
 function fdMountReadingQuestions(body, placements, options){
-  var opts=options||{}, mounted=0;
+  var opts=options||{}, mounted=0, kids, k, byLead=true;
   if(!body||!placements||!placements.length||body.querySelector('.fd-rq')) return 0;
+  kids=body.children;
+  for(k=0;k<kids.length;k++) if(kids[k].tagName==='H2') byLead=false;
   for(var p=0;p<placements.length;p++){
-    var node=null, kids=body.children, k;
+    var node=null;
     for(k=0;k<kids.length;k++){
-      if(kids[k].tagName==='H2'&&kids[k].textContent.trim()===placements[p].after){ node=kids[k]; break; }
+      if(fdReadingQuestionSection(kids[k],byLead)===placements[p].after){ node=kids[k]; break; }
     }
     if(!node) continue;
-    while(node.nextElementSibling&&node.nextElementSibling.tagName!=='H2') node=node.nextElementSibling;
+    while(node.nextElementSibling&&!fdReadingQuestionSection(node.nextElementSibling,byLead)) node=node.nextElementSibling;
     node.insertAdjacentHTML('afterend', fdReadingQuestionHostHtml(placements[p].id));
     (function(host){
       host.addEventListener('toggle',function(){

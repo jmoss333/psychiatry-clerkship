@@ -902,7 +902,7 @@
       ],
       "boxedWarning": {
         "present": true,
-        "summary": "Increased mortality in elderly patients with dementia-related psychosis; the long-acting injection adds post-injection delirium/sedation syndrome."
+        "summary": "Increased mortality in elderly patients with dementia-related psychosis; olanzapine is not approved for that use. The long-acting injection (Zyprexa Relprevv) also carries a boxed warning for post-injection delirium/sedation syndrome: every injection requires observation by a healthcare professional for at least 3 hours in a certified healthcare setting, and the product is available only through a REMS program. When combined with fluoxetine, the Symbyax boxed warning also applies, including suicidal thoughts and behaviors."
       },
       "inpatientUses": [
         {
@@ -921,7 +921,7 @@
         }
       ],
       "dosing": {
-        "titration": "Tablet, orally disintegrating, and short-acting IM forms; a monthly LAI requires post-injection observation. Confirm dose and route with pharmacy.",
+        "titration": "Tablet, orally disintegrating, and short-acting IM forms; the LAI (Zyprexa Relprevv) is given every 2 weeks or every 4 weeks and requires post-injection observation. Confirm dose and route with pharmacy.",
         "forms": [
           "PO",
           "ODT",
@@ -1021,11 +1021,7 @@
       ],
       "safetyLevel": "high",
       "facultyReview": {
-        "status": "reviewed",
-        "reviewer": "Joshua Moss, MD",
-        "lastReviewed": "2026-09-29",
-        "reviewedFieldsHash": "0f92354539aeef447360808f50e16cf062b77ad5921cbf3c7057f8d7e550abfd",
-        "retrievalHash": "de789a72b6fbe7f9b1db10675bc905fc065d762626a43cbccfdee808f2c8356b"
+        "status": "pending"
       },
       "provenance": {
         "fieldClasses": {
@@ -8410,13 +8406,14 @@
       },
       "fdaIndications": [
         "Anxiety disorders",
+        "Short-term treatment of anxiety symptoms",
         "Acute alcohol withdrawal",
         "Adjunct for skeletal muscle spasm",
-        "Adjunct in convulsive disorders"
+        "Adjunct in seizure disorders (not recommended as maintenance monotherapy)"
       ],
       "boxedWarning": {
         "present": true,
-        "summary": "Concomitant opioids can cause profound sedation, respiratory depression, coma, and death; abuse, misuse, and addiction; dependence and withdrawal reactions."
+        "summary": "Use with opioids can cause profound sedation, respiratory depression, coma, and death. Abuse, misuse, and addiction can lead to overdose or death. Continued use can cause physical dependence, and stopping abruptly or reducing the dose too fast can cause life-threatening withdrawal; use a gradual taper."
       },
       "inpatientUses": [
         {
@@ -8443,22 +8440,26 @@
         "ekgRequired": "No"
       },
       "pk": {
-        "halfLifeHours": "100",
+        "halfLifeHours": "up to 48 (active metabolite up to 100)",
         "timeToEffect": "15-45 minutes"
       },
       "monitoring": {
         "baseline": [
           "LFTs",
-          "Respiratory status"
+          "Respiratory status",
+          "Assess depression, suicide risk and glaucoma history"
         ],
         "ongoing": [
           "Sedation",
-          "Withdrawal scores"
+          "Withdrawal scores",
+          "New or worsening depression or suicidality"
         ]
       },
       "adverseEffects": {
         "common": [
           "Sedation",
+          "Fatigue",
+          "Muscle weakness",
           "Ataxia",
           "Confusion",
           "Memory Impairment"
@@ -8473,6 +8474,11 @@
             "name": "Withdrawal seizures after abrupt stop",
             "recognize": "Alcohol and benzodiazepine withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal \u2014 match your urgency accordingly.",
             "firstMove": "Taper; never stop abruptly after regular use."
+          },
+          {
+            "name": "Paradoxical reaction",
+            "recognize": "Agitation, aggression, anger, hallucinations, anxiety or nightmares; more likely in children and older adults.",
+            "firstMove": "Tell the team; the label says to discontinue gradually."
           }
         ]
       },
@@ -8485,11 +8491,12 @@
         },
         "keyTraps": [
           "Opioids, alcohol, and other sedatives",
-          "In hepatic impairment, reach for a LOT drug (Lorazepam, Oxazepam, Temazepam) \u2014 glucuronidation is preserved in cirrhosis; the oxidative CYP450 pathway (chlordiazepoxide, diazepam) is not."
+          "In hepatic impairment, reach for a LOT drug (Lorazepam, Oxazepam, Temazepam) \u2014 glucuronidation is preserved in cirrhosis; the oxidative CYP450 pathway (chlordiazepoxide, diazepam) is not.",
+          "Contraindicated in acute narrow-angle glaucoma; in open-angle glaucoma, use only with appropriate glaucoma therapy."
         ]
       },
       "populations": {
-        "hepatic": "Oxidative CYP metabolism with long-lived metabolites that accumulate in cirrhosis \u2014 prefer a LOT drug."
+        "hepatic": "Reduce the dose in mild or moderate hepatic impairment; the label does not recommend it in severe hepatic impairment. Oxidative CYP metabolism with long-lived metabolites that accumulate in cirrhosis \u2014 prefer a LOT drug."
       },
       "pearls": {
         "t1": [
@@ -8505,7 +8512,7 @@
         "What is lethal about withdrawal?"
       ],
       "familyExplainer": {
-        "text": "Diazepam treats alcohol withdrawal and anxiety. It lasts a long time in the body. It causes sleepiness and is dangerous with alcohol or opioid pain pills.",
+        "text": "Diazepam treats alcohol withdrawal and anxiety. It lasts a long time in the body. It causes sleepiness and is dangerous with alcohol or opioid pain pills. Do not stop it all at once after daily use.",
         "handoutRef": "FH-MED05"
       },
       "evidenceIds": [
@@ -8630,17 +8637,24 @@
           ]
         },
         "authoredFields": [
+          "adverseEffects.common[1]",
+          "adverseEffects.common[2]",
           "adverseEffects.dangerous[0].firstMove",
           "adverseEffects.dangerous[0].recognize",
           "adverseEffects.dangerous[1].firstMove",
+          "adverseEffects.dangerous[2].firstMove",
+          "adverseEffects.dangerous[2].name",
+          "adverseEffects.dangerous[2].recognize",
           "attendingAsks",
           "dosing.forms",
           "dosing.titration",
           "familyExplainer.text",
           "interactions.cyp",
           "interactions.keyTraps[0]",
+          "interactions.keyTraps[2]",
           "mechanism.t1",
-          "monitoring"
+          "monitoring",
+          "populations.hepatic"
         ],
         "upstreamDiscrepancies": [
           {
@@ -8648,6 +8662,18 @@
             "upstreamValue": "Benzodiazepine",
             "usedValue": "benzodiazepine (long-acting)",
             "basis": "Card uses a more specific class term \u2014 reviewer to confirm."
+          },
+          {
+            "field": "half_life_hours",
+            "upstreamValue": "100",
+            "usedValue": "up to 48 (active metabolite up to 100)",
+            "basis": "Valium label (2026-12-15) 12.3: diazepam up to 48 hours; N-desmethyldiazepam up to 100 hours \u2014 reviewer to confirm."
+          },
+          {
+            "field": "common_side_effects",
+            "upstreamValue": "Sedation; Ataxia; Confusion; Memory Impairment",
+            "usedValue": "Sedation; Fatigue; Muscle weakness; Ataxia; Confusion; Memory Impairment",
+            "basis": "Valium label (2026-12-15) 6: most common are drowsiness, fatigue, muscle weakness and ataxia \u2014 reviewer to confirm."
           }
         ]
       },

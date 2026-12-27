@@ -39,8 +39,9 @@ const C0_REGISTRY = {
   reference: 'file-text',
 };
 // Planned for C2/C3 by the C1 brief, beyond the C0 table: the calm-notice / crisis / time glyphs
-// ReConnect already ships (circle-alert, life-buoy) plus clock.
-const C1_EXTRA = ['life-buoy', 'circle-alert', 'clock'];
+// ReConnect already ships (circle-alert, life-buoy) plus clock. play and pause: the listening bar
+// (fd_player.js, 2026-12-26).
+const C1_EXTRA = ['life-buoy', 'circle-alert', 'clock', 'play', 'pause'];
 
 // ---- provenance --------------------------------------------------------------------------
 
@@ -222,13 +223,22 @@ test('fd_icons.js is ES5, touches no DOM / storage / clock / network, and carrie
     'shared front-door code stays audience-neutral');
 });
 
-test('nothing in the front door calls fdIcon yet (C1 changes no visible UI)', async () => {
+// C1 pinned "nothing calls it". The listening bar (2026-12-26) is the first caller; every other
+// surface still waits for its own icon phase (W1-W3).
+test('only the listening bar calls fdIcon so far, and only for glyphs that exist', async () => {
   const { readdirSync } = await import('node:fs');
   const dir = new URL(`${BUILD}/frontdoor/`, import.meta.url);
+  const callers = [];
   for (const file of readdirSync(dir)) {
     if (!file.endsWith('.js') || file === 'fd_icons.js') continue;
-    assert.doesNotMatch(readFileSync(new URL(file, dir), 'utf8'), /\bfdIcon\(/, file);
+    if (/\bfdIcon\(/.test(readFileSync(new URL(file, dir), 'utf8'))) callers.push(file);
   }
+  assert.deepEqual(callers, ['fd_player.js']);
+  const player = readFileSync(new URL('fd_player.js', dir), 'utf8');
+  const used = new Set([...player.matchAll(/fdPlayerIcon\(([^)]*)\)/g)]
+    .flatMap((m) => [...m[1].matchAll(/'([a-z-]+)'/g)].map((n) => n[1])).filter((n) => n !== 'Pause'));
+  assert.deepEqual([...used].sort(), ['chevron-down', 'pause', 'play', 'x']);
+  for (const name of used) assert.notEqual(F.fdIcon(name), '', name);
   const shell = readFileSync(new URL(`${BUILD}/spa_index.html`, import.meta.url), 'utf8');
   assert.doesNotMatch(shell, /\bfdIcon\(|#ic-/, 'the shell must not adopt an icon in C1');
 });
