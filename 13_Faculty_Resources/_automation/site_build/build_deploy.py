@@ -901,6 +901,17 @@ if _spa_t.count(_week_listening.NEEDLE)!=1:
 _wl_index,_wl_left=_week_listening.build_or_abort(LIB,OUT,"ms3")
 _spa_t=_spa_t.replace(_week_listening.NEEDLE,"var FD_WEEK_LISTENING=%s;"%frontdoor_catalog._inline_json(_wl_index))
 print("week listening (ms3): %d week(s)%s"%(len(_wl_index),"; left out, not on this site: "+", ".join(_wl_left) if _wl_left else ""))
+# A paper's own questions, beside its recording (paper_questions.py, fd_player.js). Read against the
+# BUILT site too. Both sites have the same recordings and quizzes, so the resident build keeps this
+# value from the index.html it copies.
+import paper_questions as _paper_questions
+if _spa_t.count(_paper_questions.NEEDLE)!=1:
+    print("BUILD ABORTED — FD_PAPER_QUESTIONS needle missing or duplicated in spa_index.html")
+    raise SystemExit(1)
+_pq_index,_pq_off,_pq_unlisted=_paper_questions.build_or_abort(OUT)
+_spa_t=_spa_t.replace(_paper_questions.NEEDLE,"var FD_PAPER_QUESTIONS=%s;"%frontdoor_catalog._inline_json(_pq_index))
+print("paper questions: %d recording(s)%s%s"%(len(_pq_index),"; recording is off: "+", ".join(_pq_off) if _pq_off else "",
+    "; no quiz listed for: "+", ".join(_pq_unlisted) if _pq_unlisted else ""))
 # "Presenting tomorrow" (F4, 2026-10-18): which fields and links each hospital phase shows, and
 # the syndromes that qualify on this site (presenting_tomorrow.py over topic_hubs.json, topic_meta
 # and the case registries). Validated here -- a syndrome x phase cell that would render fewer than

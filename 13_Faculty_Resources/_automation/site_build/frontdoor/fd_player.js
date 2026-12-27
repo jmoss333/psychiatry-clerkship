@@ -31,6 +31,11 @@
    own page where there is one. The bar plays the list in order, says which part it is on and offers
    Next; the button picks up at the part the learner had reached.
 
+   A PAPER'S QUESTIONS: most papers here have a short quiz (paper_questions.py says which). "5
+   questions" stands beside the paper's Play button, and in the bar once its recording has finished,
+   where it takes the place of the controls on a phone. A week's list offers the questions on all its
+   papers. The link opens Spaced Review on just those, so an answer joins the learner's own schedule.
+
    Speed starts at normal and changes only when the learner changes it: in the one trial the library
    leans on, 1.5x cost recall on one of two quizzes (doi 10.5811/westjem.2017.10.36027).
 
@@ -47,6 +52,10 @@ var FD_PLAYER_RATES=[1,1.25,1.5,0.85];
 var FD_PLAYER_EDGE=10;
 var FD_PLAYER_ACTIONS=['play','pause','stop','seekbackward','seekforward','seekto'];
 var FD_PLAYER_PAPER_RE=/^(?:audio\/\d+_LM_[^\/?#]+|audio_oe\/OE-\d+_[^\/?#]+)\.m4a$/;
+/* The number a paper's recording carries in its file name, which its quiz is listed under. */
+var FD_PLAYER_NUMBER_RE=/^audio(?:\/\d+_(LM_\d+)|_oe\/(OE-\d+))_/;
+/* Spaced Review asks at most this many at a time (REVIEW_PAPER_CARDS in review.html). */
+var FD_PLAYER_ASK_MAX=10;
 
 function fdPlayerNum(value){ return typeof value==='number'&&isFinite(value)&&value>=0?value:0; }
 
@@ -156,8 +165,24 @@ function fdPlayerListIdle(list){
   return "This week's listening · "+Math.max(1,Math.round(total/60))+' min';
 }
 
-/* "This week's listening" as a block: its button, and a line that names what it plays, in order. */
-function fdPlayerListHtml(list, button){
+/* The questions on these recordings' papers, as a link into Spaced Review, or null when none of them
+   has a quiz. quizzes: {recording number: [quiz id, how many questions]} (paper_questions.py). */
+function fdPlayerAsk(list, quizzes){
+  var ids=[], total=0, title='';
+  for(var i=0;i<list.length;i++){
+    var m=FD_PLAYER_NUMBER_RE.exec(list[i].src), number=m?m[1]||m[2]:'';
+    if(!number||!quizzes||!Object.prototype.hasOwnProperty.call(quizzes,number)) continue;
+    ids.push(quizzes[number][0]); total+=quizzes[number][1]; title=list[i].title;
+  }
+  if(!ids.length) return null;
+  var text=Math.min(total,FD_PLAYER_ASK_MAX)+' questions';
+  return {href:'?tool=review.html&lane=landmark&deck='+ids.join(','), text:text,
+    label:text+' on '+(ids.length>1?'these papers':title)};
+}
+
+/* "This week's listening" as a block: its button, and a line that names what it plays, in order, and
+   the questions to try afterwards (ask, from fdPlayerAsk, when its papers have any). */
+function fdPlayerListHtml(list, button, ask){
   var names=[], one=list.length===1;
   for(var i=0;i<list.length;i++){
     var name=fdEsc(list[i].title);
@@ -165,7 +190,8 @@ function fdPlayerListHtml(list, button){
   }
   var order=one?names[0]:'In order: '+names.slice(0,-1).join(', ')+', then '+names[names.length-1];
   return '<section class="fd-weekly" aria-label="This week\'s listening">'+button+
-    '<p class="fd-weekly__note">'+order+'. '+(one?'An AI voice; the written version is':'AI voices; the written versions are')+' the reference.</p></section>';
+    '<p class="fd-weekly__note">'+order+'. '+
+    (ask?'Afterwards: <a href="'+fdEsc(ask.href)+'">'+fdEsc(ask.label)+'</a>. ':'')+(one?'An AI voice; the written version is':'AI voices; the written versions are')+' the reference.</p></section>';
 }
 
 /* The "Suggested reading" line of a week's own page, which the block answers, or null. */
@@ -240,6 +266,7 @@ function fdPlayerMarkup(){
       '<button type="button" class="fd-player__btn" data-player="rate"></button>'+
       '<button type="button" class="fd-player__btn" data-player="next" hidden>Next</button>'+
     '</div>'+
+    '<a class="fd-player__ask" data-player="ask" hidden></a>'+
     '<button type="button" class="fd-player__btn fd-player__close" data-player="close" aria-label="Close the player">'+fdPlayerIcon('x')+'</button>'+
   '</section>';
 }
@@ -250,8 +277,9 @@ function fdPlayerStore(win){
 }
 
 /* The DOM half. opts: {document, window, mount, open(ref), nameOf(ref), voiceOf(ref), page?(), weeks?,
-   store?, now?()}: page() is the page that is open, weeks the lists by week number, nameOf(ref) a
-   page's name, voiceOf(ref) its narration {src}, when it has one.
+   quizzes?, store?, now?()}: page() is the page that is open, weeks the lists by week number, quizzes
+   the papers' questions (fdPlayerAsk), nameOf(ref) a page's name, voiceOf(ref) its narration {src},
+   when it has one.
    Returns {enhance(root,ctx), weekHtml(number), playWeek(number), watch(frame), giveWay(),
    forget()}, or null with nothing to mount on. */
 function fdPlayerInstall(opts){
@@ -260,12 +288,12 @@ function fdPlayerInstall(opts){
   var store=o.store===undefined?fdPlayerStore(win):o.store;
   var clock=typeof o.now==='function'?o.now:function(){ return Date.now(); };
   var saved=fdPlayerParse(readStore()), track=null, state='idle', ui=null, startAt=-1, savedAt=0, tracks={}, wanted='', holds=null, heard=0, loose=[];
-  /* weeks: each week's list, {page, list, idle}, by its number. queue: the one the bar is playing,
-     {week, list, at}, or null for a recording on its own. */
+  /* weeks: each week's list, {page, list, idle, ask}, by its number. queue: the one the bar is
+     playing, {week, list, at}, or null for a recording on its own. */
   var weeks={}, queue=null, n, rows;
   for(n in o.weeks||{}) if(Object.prototype.hasOwnProperty.call(o.weeks,n)){
     rows=fdPlayerList(o.weeks[n],o.nameOf);
-    weeks[n]={page:o.weeks[n].page||'',list:rows,idle:fdPlayerListIdle(rows)};
+    weeks[n]={page:o.weeks[n].page||'',list:rows,idle:fdPlayerListIdle(rows),ask:fdPlayerAsk(rows,o.quizzes)};
   }
 
   function readStore(){ try{ return store?store.getItem(FD_PLAYER_KEY):null; }catch(_){ return null; } }
@@ -289,6 +317,11 @@ function fdPlayerInstall(opts){
   function busy(){ return state==='playing'||state==='loading'; }
   /* The recording after this one in the week's list, or null. */
   function following(){ return queue&&queue.list[queue.at+1]||null; }
+  /* The questions to offer now: on what has just finished, when nothing follows it. */
+  function toAsk(){
+    if(state!=='ended'||following()) return null;
+    return queue?weeks[queue.week].ask:fdPlayerAsk([track],o.quizzes);
+  }
 
   function build(){
     if(ui) return;
@@ -296,7 +329,8 @@ function fdPlayerInstall(opts){
     var q=function(sel){ return mount.querySelector(sel); };
     ui={root:q('.fd-player'),audio:q('audio'),toggle:q('[data-player="toggle"]'),title:q('[data-player="page"]'),
       time:q('[data-player-time]'),note:q('[data-player-note]'),more:q('[data-player="more"]'),
-      seek:q('[data-player-seek]'),rate:q('[data-player="rate"]'),part:q('[data-player-part]'),next:q('[data-player="next"]')};
+      seek:q('[data-player-seek]'),rate:q('[data-player="rate"]'),part:q('[data-player-part]'),next:q('[data-player="next"]'),
+      ask:q('[data-player="ask"]')};
     ui.root.addEventListener('click',onClick);
     ui.seek.addEventListener('input',function(){ jump(+ui.seek.value); });
     var a=ui.audio;
@@ -349,7 +383,10 @@ function fdPlayerInstall(opts){
     var after=following();
     ui.next.hidden=!after;
     if(after) ui.next.setAttribute('aria-label','Next: '+after.title);
-    ui.part.textContent=queue&&queue.list.length>1&&state!=='error'?'Part '+(queue.at+1)+' of '+queue.list.length:'';
+    var ask=toAsk();
+    ui.ask.hidden=!ask;
+    if(ask){ ui.ask.href=ask.href; ui.ask.textContent=ask.text; ui.ask.setAttribute('aria-label',ask.label); }
+    ui.part.textContent=queue&&queue.list.length>1&&state!=='error'&&!ask?'Part '+(queue.at+1)+' of '+queue.list.length:'';
     var note='';
     if(state==='loading') note='Loading';
     else if(state==='ended') note='Finished';
@@ -505,7 +542,8 @@ function fdPlayerInstall(opts){
     else if(what==='next') goOn();
     else if(what==='back') jump(position()-FD_PLAYER_BACK);
     else if(what==='ahead') jump(position()+FD_PLAYER_AHEAD);
-    else if(what==='close') close();
+    /* A finished recording has nothing left to control. The link itself is fdAuxClick's to open. */
+    else if(what==='close'||what==='ask') close();
     else if(what==='page') visit();
     else if(what==='more'){
       var open=!ui.root.classList.contains('is-open');
@@ -561,7 +599,7 @@ function fdPlayerInstall(opts){
   /* A week's block, as text for a screen to draw, or '' for a week with nothing recorded. */
   function weekHtml(number){
     var key=String(number);
-    return Object.prototype.hasOwnProperty.call(weeks,key)?fdPlayerListHtml(weeks[key].list,weekButton(key)):'';
+    return Object.prototype.hasOwnProperty.call(weeks,key)?fdPlayerListHtml(weeks[key].list,weekButton(key),weeks[key].ask):'';
   }
 
   /* On the week's own page the block goes under the reading line it answers. */
@@ -603,6 +641,13 @@ function fdPlayerInstall(opts){
     button.addEventListener('click',function(){ start(next); });
     return button;
   }
+  /* The link beside a paper's Play button. */
+  function makeAsk(ask){
+    var link=doc.createElement('a');
+    link.className='fd-playask'; link.href=ask.href; link.textContent=ask.text;
+    link.setAttribute('aria-label',ask.label);
+    return link;
+  }
 
   /* Swap the native players under `root` for Play buttons, put one beside each link marked
      data-narration, and on a week's own page add its list.
@@ -626,6 +671,8 @@ function fdPlayerInstall(opts){
         br.className='fd-playbtn__br';
         button.parentNode.insertBefore(br,button);
       }
+      var ask=next.narration?null:fdPlayerAsk([next],o.quizzes);
+      if(ask) button.parentNode.insertBefore(makeAsk(ask),button.nextSibling);
       if(next.narration){
         var line=root.querySelector('.fd-article__head'), min=fdPlayerNum(ctx&&ctx.minutes);
         if(line) line.appendChild(makeButton(next,'Listen'+(min?' · '+min+' min':'')));

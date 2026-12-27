@@ -19,7 +19,7 @@ const F = new Function(`
   return { FD_PLAYER_KEY, FD_PLAYER_MAX, FD_PLAYER_RATES, fdPlayerClock, fdPlayerSpoken, fdPlayerSeconds,
     fdPlayerNextRate, fdPlayerParse, fdPlayerKeep, fdPlayerPlace, fdPlayerTrack, fdPlayerButtonText,
     fdPlayerButtonHtml, fdPlayerMarkup, fdPlayerStore, fdPlayerInstall, fdPlayerList, fdPlayerListAt,
-    fdPlayerListText, fdPlayerListIdle, fdPlayerListHtml, fdPlayerReadingLine, fdPlayerReading };
+    fdPlayerListText, fdPlayerListIdle, fdPlayerListHtml, fdPlayerReadingLine, fdPlayerReading, fdPlayerAsk };
 `)();
 
 // A native player the way the markdown leaves it: an <audio> beside the words that name it.
@@ -149,6 +149,7 @@ test('the bar: every control is a named button, and nothing loads or plays by it
   assert.match(html, /aria-controls="fdPlayerPanel"[\s\S]*id="fdPlayerPanel"/);
   assert.match(html, /role="status"/);
   assert.match(buttons.find((b) => b.includes('data-player="next"')), / hidden>$/, 'a recording on its own has no next part');
+  assert.deepEqual(html.match(/<a\b[^>]*>/g), ['<a class="fd-player__ask" data-player="ask" hidden>'], 'nothing is offered before a recording has finished');
 });
 
 // ---------- "This week's listening" ----------
@@ -194,6 +195,35 @@ test('the week\'s block names what it plays, in order, and that the voices are A
   assert.match(html, /^<section class="fd-weekly" aria-label="This week's listening"><button><\/button><p /);
   assert.match(html, /In order: Paper &lt;1&gt;, Paper 2, then <a href="\?page=a_reading\.md">A Reading<\/a>\. AI voices; the written versions are the reference\./);
   assert.match(F.fdPlayerListHtml(LIST.slice(2), ''), /">A Reading<\/a>\. An AI voice; the written version is the reference\./);
+  assert.match(F.fdPlayerListHtml(LIST, '', { href: '?tool=x&deck=A', label: '5 questions on these papers' }),
+    /A Reading<\/a>\. Afterwards: <a href="\?tool=x&amp;deck=A">5 questions on these papers<\/a>\. AI voices;/);
+});
+
+test('a paper\'s questions: found by the number in its file name, asked for by quiz', () => {
+  const quizzes = { LM_08: ['AR-06', 6], 'OE-2': ['AR-24', 5], 'OE-28': ['AR-24', 5] };
+  const paper = (src, title) => ({ src, title });
+  const landmark = paper('audio/08_LM_08_Rush_2006_1_52.m4a', 'Rush 2006 - STAR*D');
+  assert.deepEqual(F.fdPlayerAsk([landmark], quizzes), {
+    href: '?tool=review.html&lane=landmark&deck=AR-06', text: '6 questions', label: '6 questions on Rush 2006 - STAR*D' });
+  assert.equal(F.fdPlayerAsk([paper('audio_oe/OE-28_The_CATIE_Trial.m4a', 'CATIE')], quizzes).label, '5 questions on CATIE');
+  assert.equal(F.fdPlayerAsk([paper('audio_oe/OE-2_The_Other.m4a', 'x')], quizzes).text, '5 questions');
+  for (const none of ['audio/08_LM_09_Other_1_00.m4a', 'audio_oe/OE-3_Other.m4a', LIST[2].src, 'audio/a_constructor_b.m4a']) {
+    assert.equal(F.fdPlayerAsk([paper(none, 'x')], quizzes), null, none);
+  }
+  for (const absent of [null, undefined, {}]) assert.equal(F.fdPlayerAsk([landmark], absent), null, 'a site that lists no quizzes');
+  assert.equal(F.fdPlayerAsk([], quizzes), null);
+});
+
+test('a week\'s questions are on all its papers, ten at most, and a reading adds none', () => {
+  const week = F.fdPlayerList({ items: [
+    { name: 'CATIE', src: 'audio_oe/OE-28_The_CATIE_Trial.m4a', secs: 9 },
+    { name: 'STAR*D', src: 'audio/08_LM_08_Rush_2006_1_52.m4a', secs: 9 },
+    { ref: 'a_reading.md', src: 'https://pub-example.r2.dev/a.mp3', secs: 9 },
+  ] }, () => 'A Reading');
+  assert.deepEqual(F.fdPlayerAsk(week, { LM_08: ['AR-06', 6], 'OE-28': ['AR-24', 5] }), {
+    href: '?tool=review.html&lane=landmark&deck=AR-24,AR-06', text: '10 questions', label: '10 questions on these papers' });
+  assert.equal(F.fdPlayerAsk(week, { LM_08: ['AR-06', 6] }).label, '6 questions on STAR*D', 'one paper with a quiz is named');
+  assert.equal(F.fdPlayerAsk(week.slice(2), { LM_08: ['AR-06', 6] }), null, 'a week of readings');
 });
 
 test('on a week\'s own page the block has one place: under the reading line', () => {
@@ -233,5 +263,5 @@ test('clearing the device drops the listening places before the wipe', () => {
 });
 
 test('printing a page prints no player', () => {
-  assert.match(css, /@media print\{#fdPlayerMount,\.fd-playbtn,\.fd-weekly\{display:none !important\}\}/);
+  assert.match(css, /@media print\{#fdPlayerMount,\.fd-playbtn,\.fd-playask,\.fd-weekly\{display:none !important\}\}/);
 });

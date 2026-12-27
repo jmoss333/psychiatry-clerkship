@@ -748,6 +748,11 @@
      verified-needle injection as FD_COTW_NEWEST; the resident build swaps in its own, because the
      two sites have different paths. Null or {} renders nothing. */
   var FD_WEEK_LISTENING=null;
+  /* Which quiz goes with which paper recording (paper_questions.py): {recording number: [quiz id,
+     how many questions]}, READ-ONLY, for fd_player.js. Same verified-needle injection as
+     FD_COTW_NEWEST; both sites share one value. The questions themselves stay in Spaced Review.
+     Null or {} offers none. */
+  var FD_PAPER_QUESTIONS=null;
   /* "Presenting tomorrow" (presenting_tomorrow.py, F4): which attested fields and which links each
      hospital phase shows, and the syndromes that qualify on this site. Same verified-needle
      injection as FD_MEDIA; the resident build swaps in its own value. The clinical lines come from
@@ -4527,7 +4532,7 @@
      sign there is the page, not this chrome. A failure here leaves the plain players too. */
   var fdPlayer=null;
   if(!facultyPreviewRequest)try{
-    fdPlayer=fdPlayerInstall({document:document,window:window,mount:document.getElementById('fdPlayerMount'),weeks:FD_WEEK_LISTENING,
+    fdPlayer=fdPlayerInstall({document:document,window:window,mount:document.getElementById('fdPlayerMount'),weeks:FD_WEEK_LISTENING,quizzes:FD_PAPER_QUESTIONS,
       nameOf:function(ref){return ((FD_INDEX.byRef||{})[ref]||{}).title||ref;},voiceOf:fdVoiceOf,
       open:function(ref){fdOpenRef(ref,'');},page:function(){return fdController&&fdController.getState().openId||'';}});
   }catch(ignorePlayer){fdPlayer=null;}
