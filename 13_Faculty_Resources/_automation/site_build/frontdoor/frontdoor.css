@@ -4969,11 +4969,11 @@ html:has(.fd-circuit__timer){scroll-padding-bottom:8rem}
 .fd-weekly .fd-playbtn{padding-block:var(--fd-space-3);line-height:1.35;text-align:left}
 .fd-weekly__note{margin:var(--fd-space-3) 0 0;font-size:var(--fd-font-sm);line-height:1.5;color:var(--fd-text-mid)}
 .fd-weekly__note a{text-decoration:underline}
-@media (min-width:641px){.fd-playbtn__br{display:none}}
+@media not all and (max-width:640px){.fd-playbtn__br{display:none}}
 /* Beside a title, where it must not push the page down (a crisis block may be the next thing on it):
    the 44px target overhangs the status line, and on a phone, where that line is full, the button
    shares the back link's row. */
-.fd-playbtn--head,.fd-playbtn--head.is-playing{margin:-12px 0;padding:0 var(--fd-space-4);border-color:transparent;background:transparent;font-size:var(--fd-font-sm)}
+.fd-playbtn--head,.fd-playbtn--head.is-playing{margin:calc(var(--fd-space-6) * -1) 0;padding:0 var(--fd-space-4);border-color:transparent;background:transparent;font-size:var(--fd-font-sm)}
 .fd-player{
   --fd-player-at:0%; /* how far through, set by fd_player.js on the element */
   position:fixed;left:0;right:0;bottom:0;z-index:58;
@@ -4994,7 +4994,7 @@ html:has(.fd-circuit__timer){scroll-padding-bottom:8rem}
 /* Title above, time below, and the whole block is the title's target: the time is painted over the
    button's lower half. */
 .fd-player__title{
-  display:block;width:100%;height:var(--fd-target-touch);padding:3px 0 20px;border:0;background:none;color:var(--fd-text);
+  display:block;width:100%;height:var(--fd-target-touch);padding:3px 0 var(--fd-space-8);border:0;background:none;color:var(--fd-text);
   font:inherit;font-size:var(--fd-font-md);font-weight:600;line-height:21px;text-align:left;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;
 }
@@ -5012,7 +5012,7 @@ html:has(.fd-circuit__timer){scroll-padding-bottom:8rem}
 .fd-player.is-open .fd-player__panel{display:flex}
 .fd-player__seek{flex:1 1 auto;min-width:0;height:var(--fd-target-touch);margin:0 var(--fd-space-3);accent-color:var(--fd-teal);cursor:pointer}
 .fd-player__close{grid-column:4;grid-row:1}
-/* A finished recording's questions. Where the controls are folded away (below 760px) they stand in
+/* A finished recording's questions. Where the controls are folded away (on a phone) they stand in
    for them: Play starts it again, and the controls come back. */
 .fd-player__ask{
   display:inline-flex;align-items:center;min-height:var(--fd-target-touch);padding:0 var(--fd-space-6);
@@ -5037,7 +5037,7 @@ body:has(#fdPlayerMount:not([hidden])) .sw-toast{bottom:120px}
   .fd-player__title:hover{color:var(--fd-teal-deep)}
 }
 @media (max-width:999px){
-  .fd-shell:has(.fd-actionbar) .fd-player{bottom:calc(65px + env(safe-area-inset-bottom));padding-bottom:var(--fd-space-3)}
+  .fd-shell:has(.fd-actionbar) .fd-player{bottom:calc(68px + env(safe-area-inset-bottom));padding-bottom:var(--fd-space-3)}
 }
 @media (max-width:640px){
   .fd-reader:has(.fd-playbtn--head){position:relative}
@@ -5049,11 +5049,13 @@ body:has(#fdPlayerMount:not([hidden])) .sw-toast{bottom:120px}
   html:has(#fdPlayerMount:not([hidden])){scroll-padding-bottom:calc(190px + env(safe-area-inset-bottom))}
 }
 /* With nothing loaded there is nothing to control, and the message needs the room. */
-@media (max-width:759px){
+@media (max-width:640px){
   .fd-player[data-state="error"] .fd-player__more,.fd-player[data-state="error"] .fd-player__panel{display:none}
   .fd-player:has(.fd-player__ask:not([hidden])) .fd-player__more,.fd-player:has(.fd-player__ask:not([hidden])) .fd-player__panel{display:none}
 }
-@media (min-width:760px){
+/* Wider than a phone there is room for everything in one row. ("not all and" keeps to the 640px step:
+   a min-width of 641px would be a breakpoint of its own, which bin/check_design_drift.py refuses.) */
+@media not all and (max-width:640px){
   .fd-player{
     grid-template-columns:auto minmax(0,1fr) minmax(0,1.2fr) auto;column-gap:var(--fd-space-6);
     padding-left:max(var(--fd-space-8),calc((100% - 1200px) / 2 + var(--fd-space-12)));
