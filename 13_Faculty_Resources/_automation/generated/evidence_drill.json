@@ -732,19 +732,19 @@
    "stem": "This claim on restraint_case.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "American Society of Addiction Medicine · 2020",
-     "sourceId": "asam-alcohol-withdrawal-2020",
-     "key": "A"
-    },
-    {
      "t": "Chieze et al. · 2019 · Front Psychiatry",
      "c": true,
      "sourceId": "chieze-2019-seclusion-restraint-effects",
+     "key": "A"
+    },
+    {
+     "t": "U.S. Food and Drug Administration · 2026",
+     "sourceId": "fda-prozac-label-maoi-switching",
      "key": "B"
     },
     {
-     "t": "Okpokoro et al. · 2014 · Cochrane Database Syst Rev",
-     "sourceId": "okpokoro-2014-brief-family-cochrane",
+     "t": "Spitzer et al. · 2006 · Arch Intern Med",
+     "sourceId": "spitzer-2006-gad7",
      "key": "C"
     },
     {
@@ -777,13 +777,13 @@
      "key": "A"
     },
     {
-     "t": "U.S. Food and Drug Administration · 2025",
-     "sourceId": "clozapine-rems",
+     "t": "Nasreddine et al. · 2005 · Journal of the American Geriatrics Society",
+     "sourceId": "nasreddine-2005-moca",
      "key": "B"
     },
     {
-     "t": "Fontanella et al. · 2020 · JAMA Netw Open",
-     "sourceId": "fontanella-2020-youth-followup-suicide",
+     "t": "Staniszewska et al. · 2019 · Br J Psychiatry",
+     "sourceId": "staniszewska-2019-inpatient-experience",
      "key": "C"
     },
     {
@@ -812,24 +812,24 @@
    "stem": "This claim on safety_events.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Belkin et al. · 2021 · Psychiatr Serv",
-     "sourceId": "belkin-2021",
+     "t": "Hasoglu et al. · 2022 · J Acad Consult Liaison Psychiatry",
+     "sourceId": "hasoglu-2022-ect-resistant-catatonia",
      "key": "A"
-    },
-    {
-     "t": "Hajek et al. · 2024 · Suicide Life Threat Behav",
-     "sourceId": "hajek-gross-2024",
-     "key": "B"
     },
     {
      "t": "Marcus et al. · 2018 · Psychiatr Serv",
      "c": true,
      "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
+     "key": "B"
+    },
+    {
+     "t": "Schneider et al. · 2005 · JAMA",
+     "sourceId": "schneider-2005-antipsychotic-dementia-mortality",
      "key": "C"
     },
     {
-     "t": "Penzenik et al. · 2026 · J Rural Health",
-     "sourceId": "penzenik-2026",
+     "t": "Winkelman et al. · 2025 · J Clin Sleep Med",
+     "sourceId": "winkelman-2025-aasm-rls",
      "key": "D"
     }
    ],
@@ -1692,13 +1692,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Diefenbach et al. · 2024 · JAMA Psychiatry",
-     "sourceId": "diefenbach-2024-primary",
+     "t": "Chieze et al. · 2019 · Front Psychiatry",
+     "sourceId": "chieze-2019-seclusion-restraint-effects",
      "key": "A"
     },
     {
-     "t": "Meyer · 2001 · J Clin Psychopharmacol",
-     "sourceId": "meyer-2001-clozapine-smoking-cessation",
+     "t": "Uphoff et al. · 2020 · Cochrane Database Syst Rev",
+     "sourceId": "uphoff-2020-behavioural-activation",
      "key": "B"
     },
     {
@@ -1732,18 +1732,18 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Chung et al. · 2019 · BMJ Open",
-     "sourceId": "chung-2019-first-week-month",
+     "t": "Larochelle et al. · 2018 · Ann Intern Med",
+     "sourceId": "larochelle-2018-moud-mortality",
      "key": "A"
+    },
+    {
+     "t": "Löwe et al. · 2004 · Med Care",
+     "sourceId": "lowe-2004-phq9-monitoring",
+     "key": "B"
     },
     {
      "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
      "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
-     "key": "B"
-    },
-    {
-     "t": "Varese et al. · 2025 · Health Technol Assess",
-     "sourceId": "varese-2025",
      "key": "C"
     },
     {

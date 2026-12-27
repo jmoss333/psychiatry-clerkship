@@ -358,7 +358,9 @@ FAMILY_EVIDENCE_2026_11_BATCH2_IDS = {
 ALL_SOURCE_IDS = ALL_SOURCE_IDS | FAMILY_EVIDENCE_2026_11_BATCH2_IDS
 # ODDESSI carries a published correction (PMID 42721996); its text could not be retrieved on
 # 2026-11-22, which the identity note records. correctionStatus "corrected", pending faculty review.
-FAMILY_EVIDENCE_2026_11_CORRECTED_IDS = {"pilling-2026-oddessi"}
+# The Rodolico network meta-analysis carries one too (PMID 35218693), found 2026-12-27 when Therapy
+# on the Unit began to cite the paper; its text could not be read either, and the note says so.
+FAMILY_EVIDENCE_2026_11_CORRECTED_IDS = {"pilling-2026-oddessi", "rodolico-2022-family-nma"}
 VALIDATE = Path(__file__).with_name("validate.py")
 REGISTRY_CLI = Path(__file__).with_name("registry.py")
 ZOTERO_CONFIG_PATH = Path(__file__).with_name("zotero_config.json")
@@ -468,6 +470,9 @@ GAD_CLINIC_PAGE_2026_11_IDS = {
 ALL_SOURCE_IDS |= GAD_CLINIC_PAGE_2026_11_IDS
 # Lithium-level schedule in the 2026-08-03 and 2026-11-09 lithium cases (library check, 2026-12-27).
 ALL_SOURCE_IDS |= {"haussmann-2015-lithium-intoxication"}
+# Two sources for Therapy on the Unit: inpatient prevalence of borderline personality disorder, and
+# what shapes patients' experience of an inpatient stay (library check, 2026-12-27).
+ALL_SOURCE_IDS |= {"ellison-2018-bpd-epidemiology", "staniszewska-2019-inpatient-experience"}
 # Published corrections are described in each identity note; these sources remain
 # pending faculty review. None changes the general claim used by the primer.
 PSYCHOPHARM_PRIMER_CORRECTED_IDS = {

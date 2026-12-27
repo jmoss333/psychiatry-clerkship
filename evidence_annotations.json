@@ -32,7 +32,7 @@
         "sourceEndpoint": "europepmc:rest:search?resultType=core",
         "retrievedAt": "2026-09-03",
         "pmid": "29792475",
-        "doi": "",
+        "doi": "10.1037/pst0000172",
         "sourceSpan": "We define and illustrate the alliance (also conceptualized as therapeutic alliance, helping alliance, or working alliance) and then present a meta-analysis of 295 independent studies that covered more than 30,000 patients (published between 1978 and 2017) for face-to-face and Internet-based psychotherapy. The overall alliance-outcome association for face-to-face psychotherapy was r = .278 (95% confidence intervals [.256, .299], p < .0001; equivalent of d = .579). The correlation for Internet-based psychotherapy was approximately the same (viz., r = .275, k = 23). This relation remains consistent across assessor perspectives, alliance and outcome measures, treatment approaches, patient characteristics, and countries."
       },
       "claims": [
@@ -45,7 +45,8 @@
           ],
           "direction": "positive",
           "usedBy": [
-            "T1"
+            "T1",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -85,7 +86,7 @@
         "sourceEndpoint": "europepmc:rest:search?resultType=core",
         "retrievedAt": "2026-08-21",
         "pmid": "41217072",
-        "doi": "",
+        "doi": "10.3310/NCFR5074",
         "sourceSpan": "There was no reliable evidence indicating that any of the covariates considered in this evidence synthesis significantly impacted the efficacy of cognitive-behavioural therapy in this client group. Cognitive-behavioural therapy should continue to be offered equally to service users irrespective of their demographic or clinical characteristics."
       },
       "claims": [
@@ -182,7 +183,8 @@
             "T3",
             "safety-planning-practice-tool",
             "08_Cases_and_Simulation/case-of-the-week/2026-10-12_suicide-risk-assessment-safety-planning_MS3.md",
-            "08_Cases_and_Simulation/case-of-the-week/2026-10-12_suicide-risk-assessment-safety-planning_Resident.md"
+            "08_Cases_and_Simulation/case-of-the-week/2026-10-12_suicide-risk-assessment-safety-planning_Resident.md",
+            "therapy_on_the_unit"
           ],
           "retractedClaim": "v1 said 'the strongest causal lever in suicide prevention' - retracted 2026-08-21."
         }
@@ -407,7 +409,8 @@
             "family_playbook",
             "qb_rel_004",
             "qb_rel_014",
-            "AR-35#6"
+            "AR-35#6",
+            "therapy_on_the_unit"
           ]
         },
         {
@@ -703,7 +706,8 @@
           ],
           "direction": "descriptive",
           "usedBy": [
-            "RR"
+            "RR",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -779,7 +783,8 @@
           ],
           "direction": "positive",
           "usedBy": [
-            "RR"
+            "RR",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -804,7 +809,8 @@
           ],
           "direction": "mixed",
           "usedBy": [
-            "RR"
+            "RR",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -1157,7 +1163,8 @@
           ],
           "direction": "mixed",
           "usedBy": [
-            "RR"
+            "RR",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -1182,7 +1189,8 @@
           ],
           "direction": "mixed",
           "usedBy": [
-            "RR"
+            "RR",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -1561,7 +1569,8 @@
           ],
           "direction": "mixed",
           "usedBy": [
-            "RR"
+            "RR",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -1764,7 +1773,8 @@
           "direction": "mixed",
           "usedBy": [
             "T4",
-            "rp-brief-psych"
+            "rp-brief-psych",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -4844,6 +4854,57 @@
           "usedBy": [
             "psychopharm_primer.md",
             "t_mood"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "ellison-2018-bpd-epidemiology",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=30447724&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "30447724",
+        "doi": "10.1016/j.psc.2018.07.008",
+        "sourceSpan": "Although results vary according to sampling method and assessment method, median point prevalence is roughly 1%, with higher or lower rates in certain community subpopulations. In clinical settings, the prevalence is around 10% to 12% in outpatient psychiatric clinics and 20% to 22% among inpatient clinics."
+      },
+      "claims": [
+        {
+          "claimId": "bpd-prevalence-inpatient",
+          "claimText": "In clinical settings, the prevalence of borderline personality disorder is around 20% to 22% among psychiatric inpatients, against around 10% to 12% in outpatient psychiatric clinics.",
+          "claimTerms": [
+            "20% to 22% among inpatient clinics",
+            "around 10% to 12% in outpatient psychiatric clinics"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "therapy_on_the_unit"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "staniszewska-2019-inpatient-experience",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=30894243&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "30894243",
+        "doi": "10.1192/bjp.2019.22",
+        "sourceSpan": "Studies (72) from 16 countries found four dimensions were consistently related to significantly influencing in-patients' experiences of crisis and recovery-focused care: the importance of high-quality relationships; averting negative experiences of coercion; a healthy, safe and enabling physical and social environment; and authentic experiences of patient-centred care."
+      },
+      "claims": [
+        {
+          "claimId": "inpatient-experience-relationships-coercion",
+          "claimText": "Across 72 studies from 16 countries, four dimensions were consistently related to in-patients' experiences of care; two of them were the importance of high-quality relationships and averting negative experiences of coercion.",
+          "claimTerms": [
+            "the importance of high-quality relationships",
+            "averting negative experiences of coercion",
+            "consistently related"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "therapy_on_the_unit"
           ]
         }
       ]
