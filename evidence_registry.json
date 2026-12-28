@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "owner": "Joshua Moss, MD",
   "usageNotice": "Educational metadata only; faculty review remains required for clinical recommendations.",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "surveillance": {
     "version": 1,
     "updated": "2026-07-08",
@@ -20517,6 +20517,71 @@
             "date": "2026-12-27",
             "note": "Review for family physicians of ADHD in adults. It is the key paper of rounds question 84, whose prevalence figure (2.5–2.8%) had come from elsewhere and did not match it. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
             "reason": "The study-finding check of 2026-12-27 compared sentences on learner pages with their papers' abstracts and found this one wrong, or broader than its source. Registered so the corrected sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "papageorgiou-2002-advance-directives",
+      "type": "primary-study",
+      "citation": {
+        "title": "Advance directives for patients compulsorily admitted to hospital with serious mental illness. Randomised controlled trial",
+        "authors": [
+          {
+            "family": "Papageorgiou",
+            "given": "A"
+          },
+          {
+            "family": "King",
+            "given": "M"
+          },
+          {
+            "family": "Janmohamed",
+            "given": "A"
+          },
+          {
+            "family": "Davidson",
+            "given": "O"
+          },
+          {
+            "family": "Dawson",
+            "given": "J"
+          }
+        ],
+        "organization": "",
+        "year": 2002,
+        "journal": "The British Journal of Psychiatry",
+        "volume": "181",
+        "pages": "513-519",
+        "doi": "10.1192/bjp.181.6.513",
+        "pmid": "12456522",
+        "url": "https://doi.org/10.1192/bjp.181.6.513"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 12456522 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-28",
+        "note": "Randomized trial in two psychiatric services in inner London. It supports one line in each version of the January 4, 2027 de-escalation case: an advance directive completed around discharge from compulsory inpatient care made no difference to compulsory readmission within a year. Only the abstract was read. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-28",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "practice-inpatient",
+          "shared-decision-making"
+        ],
+        "clerkshipRelevance": "An advance directive completed around discharge from compulsory care did not lower compulsory readmission.",
+        "noteHistory": [
+          {
+            "date": "2026-12-28",
+            "note": "Randomized trial in two psychiatric services in inner London. It supports one line in each version of the January 4, 2027 de-escalation case: an advance directive completed around discharge from compulsory inpatient care made no difference to compulsory readmission within a year. Only the abstract was read. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The evidence audit of the January 4 case (2026-12-28) found that neither version mentioned the nearest inpatient trial, which found no benefit. Registered so the added sentence carries its source's own words. Registration, not faculty review."
           }
         ]
       }

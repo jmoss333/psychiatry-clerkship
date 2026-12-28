@@ -540,6 +540,8 @@ STUDY_FINDINGS_2026_12_IDS = {
     "olagunju-2024-adult-adhd-review",
 }
 ALL_SOURCE_IDS |= STUDY_FINDINGS_2026_12_IDS
+# The inpatient advance-directive trial added to the January 4, 2027 de-escalation case (evidence audit, 2026-12-28).
+ALL_SOURCE_IDS |= {"papageorgiou-2002-advance-directives"}
 # Published corrections are described in each identity note; these sources remain
 # pending faculty review. None changes the general claim used by the primer.
 PSYCHOPHARM_PRIMER_CORRECTED_IDS = {

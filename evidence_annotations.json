@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "owner": "Joshua Moss, MD",
   "usageNotice": "Educational metadata only; faculty review remains required for clinical recommendations.",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "policy": {
     "rule": "Every claim the library makes about a source must be licensed by a stored verbatim span from that source.",
     "maxAgeDays": 730,
@@ -7208,11 +7208,11 @@
       "sourceId": "project-beta-deescalation-2012",
       "verifiedAgainst": {
         "spanType": "fulltext",
-        "sourceEndpoint": "ncbi:eutils:efetch?db=pmc&id=PMC3298202 (Richmond JS et al., West J Emerg Med 2012;13(1):17-25; section 'Guideline: Staff Must Be Adequately Trained', one whole sentence); the cache holds that sentence after the PubMed abstract under the PMID",
-        "retrievedAt": "2026-12-27",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pmc&id=PMC3298202 (Richmond JS et al., West J Emerg Med 2012;13(1):17-25; section 'Guideline: Staff Must Be Adequately Trained', three whole sentences from two passages); the cache holds those sentences after the PubMed abstract under the PMID",
+        "retrievedAt": "2026-12-28",
         "pmid": "22461917",
         "doi": "10.5811/westjem.2011.9.6864",
-        "sourceSpan": "However, it is the consensus of Project BETA De-escalation Workgroup members that verbal de-escalation frequently can be successful in less than 5 minutes."
+        "sourceSpan": "This training is analogous to advanced cardiovascular life support training, ie, knowledge about skills can be taught in a classroom or can be learned from a book, but skills come only with practice. De-escalation skills can be learned by role playing and can be practiced in day-by-day encounters with nonagitated patients who are considered to be difficult in the sense of not conforming to what the clinician expects. However, it is the consensus of Project BETA De-escalation Workgroup members that verbal de-escalation frequently can be successful in less than 5 minutes."
       },
       "claims": [
         {
@@ -7225,6 +7225,18 @@
           "direction": "descriptive",
           "usedBy": [
             "evidence_inpatient"
+          ]
+        },
+        {
+          "claimId": "beta-deescalation-skills-come-with-practice",
+          "claimText": "De-escalation skills come only with practice and can be learned by role playing.",
+          "claimTerms": [
+            "skills come only with practice",
+            "can be learned by role playing"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "cotw_20270104_deescalation_ms3.md"
           ]
         }
       ]
@@ -7380,6 +7392,58 @@
           "direction": "descriptive",
           "usedBy": [
             "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "canmat-isbd-bipolar-2018",
+      "verifiedAgainst": {
+        "spanType": "guideline-statement",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pmc&id=PMC5947163 (section on inadequate response in acute mania, one whole sentence); the cache holds it after the PubMed abstract under the PMID",
+        "retrievedAt": "2026-12-28",
+        "pmid": "29536616",
+        "doi": "10.1111/bdi.12609",
+        "sourceSpan": "An exception is that, despite level 1 evidence for monotherapy with paliperidone and ziprasidone, we do not recommend combination therapy with these agents due to lack of evidence for additional efficacy (see “No specific recommendation/agents that require further study” below)."
+      },
+      "claims": [
+        {
+          "claimId": "acute-mania-paliperidone-not-in-combination",
+          "claimText": "For acute mania, the guideline does not recommend combination therapy with paliperidone, for lack of evidence of additional efficacy.",
+          "claimTerms": [
+            "we do not recommend combination therapy with these agents",
+            "lack of evidence for additional efficacy"
+          ],
+          "direction": "negative",
+          "usedBy": [
+            "cotw_20270104_deescalation_res.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "papageorgiou-2002-advance-directives",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=12456522&retmode=xml",
+        "retrievedAt": "2026-12-28",
+        "pmid": "12456522",
+        "doi": "10.1192/bjp.181.6.513",
+        "sourceSpan": "In a randomised controlled trial in two psychiatric services in inner London, 156 in-patients about to be discharged from compulsory treatment under the Mental Health Act were recruited. The trial compared usual psychiatric care with usual care plus the completion of an advance directive. The primary outcome was the rate of compulsory readmission. Fifteen patients (19%) in the intervention group and 16 (21%) in the control group were readmitted compulsorily within 1 year of discharge. There was no difference in the numbers of compulsory readmissions, numbers of patients readmitted voluntarily, days spent in hospital or satisfaction with psychiatric services. Users' advance instruction directives had little observable impact on the outcome of care at 12 months."
+      },
+      "claims": [
+        {
+          "claimId": "inpatient-advance-directive-no-readmission-difference",
+          "claimText": "In a randomized trial of 156 inpatients about to be discharged from compulsory treatment, there was no difference in compulsory readmission within 1 year: 19% with an advance directive and 21% with usual care.",
+          "claimTerms": [
+            "156 in-patients about to be discharged from compulsory treatment",
+            "There was no difference in the numbers of compulsory readmissions",
+            "little observable impact"
+          ],
+          "direction": "negative",
+          "usedBy": [
+            "cotw_20270104_deescalation_ms3.md",
+            "cotw_20270104_deescalation_res.md"
           ]
         }
       ]
