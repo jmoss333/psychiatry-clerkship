@@ -608,7 +608,11 @@ def main(argv=None):
 
     if args.check:
         current = args.out.read_text(encoding="utf-8") if args.out.exists() else ""
-        if how_we_know_counts.fill(current, doc) != page:
+        # `built` is the ledger's date when the page was written, and nobody reads it: a newer
+        # ledger alone must not ask for a new page, because a new page needs a new signature.
+        current, wanted = (re.sub(r'(?<= built=")[^"]*', "", text, count=1)
+                           for text in (how_we_know_counts.fill(current, doc), page))
+        if current != wanted:
             print(f"how-we-know is out of date: {_shown(args.out)}", file=sys.stderr)
             print("regenerate with: python3 bin/build_how_we_know.py"
                   + (" --without-corrections" if public else ""), file=sys.stderr)

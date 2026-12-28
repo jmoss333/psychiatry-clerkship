@@ -97,8 +97,12 @@ test('it takes over the library\'s own recordings and leaves the voices inside c
   const reading = F.fdPlayerTrack(native(url, { narration: true, strong: 'The written page', around: 'Listen 2:00' }), { ref: 'suicide.md', title: 'Suicide Risk' });
   assert.deepEqual(reading, { src: url, title: 'Suicide Risk', ref: 'suicide.md', page: '', narration: true, by: 'AI narration', length: 0 },
     'a narration is named after its page, and its length is not guessed from the words around it');
+  const again = 'https://pub-example.r2.dev/listen/v1/papers/felitti_1998--abc1234.mp3';
+  assert.deepEqual(F.fdPlayerTrack(native(again, { strong: 'Felitti 1998 - ACE Study', around: "Felitti 1998 - ACE Study · 1:44AI narration in Dr. Moss's voice" }), page),
+    { src: again, title: 'Felitti 1998 - ACE Study', ref: 'landmark_trials.md', page: 'Landmark Trials', narration: false,
+      by: 'AI-voiced paper summary', length: 104 }, 'a paper recorded again is still a paper on that page');
   for (const other of ['audio/ren-before-rounds/REN-01.mp3', 'audio/grief-consult/GC-01.mp3', 'audio/19_XX_Other.m4a',
-    'https://example.com/audio/22_LM_Geddes.m4a', '../audio/22_LM_Geddes.m4a', '']) {
+    'https://example.com/audio/22_LM_Geddes.m4a', '../audio/22_LM_Geddes.m4a', url, `${again}?x`, '']) {
     assert.equal(F.fdPlayerTrack(native(other), page), null, other);
   }
   assert.equal(F.fdPlayerTrack(null, page), null);
@@ -209,6 +213,8 @@ test('a paper\'s questions: found by the number in its file name, asked for by q
     href: '?tool=review.html&lane=landmark&deck=AR-06', text: '6 questions', label: '6 questions on Rush 2006 - STAR*D' });
   assert.equal(F.fdPlayerAsk([paper('audio_oe/OE-28_The_CATIE_Trial.m4a', 'CATIE')], quizzes).label, '5 questions on CATIE');
   assert.equal(F.fdPlayerAsk([paper('audio_oe/OE-2_The_Other.m4a', 'x')], quizzes).text, '5 questions');
+  const narrated = paper('https://pub-example.r2.dev/listen/v1/papers/linehan_1991--0a1b2c3.mp3', 'Linehan 1991');
+  assert.equal(F.fdPlayerAsk([narrated], { linehan_1991: ['AR-42', 6] }).label, '6 questions on Linehan 1991', 'a narration, by its key');
   for (const none of ['audio/08_LM_09_Other_1_00.m4a', 'audio_oe/OE-3_Other.m4a', LIST[2].src, 'audio/a_constructor_b.m4a']) {
     assert.equal(F.fdPlayerAsk([paper(none, 'x')], quizzes), null, none);
   }

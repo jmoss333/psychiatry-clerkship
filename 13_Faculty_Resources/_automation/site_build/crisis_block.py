@@ -80,8 +80,7 @@ def render_markdown(data):
         out.append("> " + _line(resource))
     out.append(">")
     out.append(
-        "> *Contacts verified %s against official sources. Maintained in "
-        "`crisis_resources.json`; do not edit these numbers inline.*" % verified_on(data)
+        "> *Contacts verified %s against official sources.*" % verified_on(data)
     )
     return "\n".join(out)
 
@@ -135,9 +134,7 @@ def render_html(data):
             "\n".join(items),
             "  </ul>",
             '  <p style="margin:.75rem 0 0;font-size:.85em;opacity:.8;">'
-            "Contacts verified %s against official sources. Maintained in "
-            "<code>crisis_resources.json</code>; do not edit these numbers inline.</p>"
-            % verified_on(data),
+            "Contacts verified %s against official sources.</p>" % verified_on(data),
             "</section>",
         ]
     )

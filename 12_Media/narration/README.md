@@ -6,7 +6,8 @@ and off: seven because their pages changed after they were signed (`case_formula
 `med_monitoring`, `psychopharm_primer`, `t_anxiety`, `t_sud`, `toxidromes`), and four until edits
 to their pages land (`ddx`, `exp_consult`, `t_personality`, `cl_reference`). `rapid_review` was
 recorded on December 14, but its page's thiamine line changed on December 26, so it needs a new
-script and recording of that part before it can go up.**
+script and recording of that part before it can go up.** Eight more scripts, in `papers/`, are for
+papers. All eight are voiced and turned on.
 
 ## What lives here
 
@@ -14,6 +15,8 @@ script and recording of that part before it can go up.**
 |---|---|
 | `<slug>.listen.md` | The listen-version script for one shipped page: the words that will be spoken, split into sections. Not a learner page and not wired into the site build (the `.listen.md` name keeps it outside the orphaned-source convention). |
 | `narration_manifest.json` | One row per script: the page it voices, the page's `contentHash` from `13_Faculty_Resources/reviewed.json` at the time the script was written, the voice, and the audio status. |
+| `papers/<key>.listen.md` | The script for a short recording of one paper. See "Recordings of papers". |
+| `paper_manifest.json` | One row per paper script: the paper, the older recording it takes the place of, and the audio status. |
 | `pronunciations.json` | Terms the voice must say the same way every time (drug names, acronyms). Loaded into an ElevenLabs pronunciation dictionary before any audio is generated. |
 
 ## Rules for a listen version
@@ -46,6 +49,30 @@ script and recording of that part before it can go up.**
 Each `###` heading in the spoken script is one audio clip. Clips are voiced separately and
 joined into one file per page, so a later edit to one section re-voices only that clip.
 
+## Recordings of papers
+
+A paper script speaks for a paper that a week page names, not for a page. Once its row ships, "This
+week's listening" plays it, and so does the Listen & Test page (`landmark_trials.md`) where the row
+names a recording there to replace. No page's text changes, so no signature reopens. A paper that no
+week page names can have one too: its row says `"weekPage": false` and must name the recording it
+replaces, because only the Listen & Test page plays it.
+
+1. **Only what the paper says, or what the library already says.** Every statement about the study
+   traces to the paper's own words, quoted in the script's "Where it comes from" list. Anything about
+   practice traces to a library page or quiz named there. Write from the paper itself, not from
+   `Landmark_Library/_source/50-Paper-Briefs.md`, which has some figures wrong.
+2. **Opening disclosure, always.** "This is an AI narration in Dr. Moss's voice, from words he
+   approved on <date>." The date replaces `[date]` when he approves the words, before anything is
+   recorded.
+3. **About 90 seconds, in one clip.** Numbers are written as words. No dose, no crisis number, and no
+   week number, because the two sites number their weeks differently.
+4. **Review before audio, and a yes before it ships,** as in rule 6 above.
+5. **One recording per paper.** The build stops if a shipped script has changed since it was recorded,
+   or if the recording it replaces is still `"served": true` in `media_manifest.json`.
+6. **Its questions agree with it.** Where the Listen & Test page names the paper and the library has a
+   quiz on it, read the two together, then add the pair to `site_build/paper_questions.json`: a learner
+   can answer those questions straight after listening.
+
 ## Audio files
 
 Generated audio is not in this repo. Each page's joined file and its section clips are public
@@ -53,6 +80,7 @@ objects in the `clerkship-listen` bucket, and the manifest row's `audio` block r
 
 - page file: `listen/v1/<page>/<page>--<blob7>.mp3`
 - section clip: `listen/v1/<page>/sections/NN--<blob7>.mp3`
+- paper: `listen/v1/papers/<key>--<blob7>.mp3`
 
 `blob7` is the first seven characters of the script's git blob at `audio.scriptCommit`, so an
 edited script gets a new file name and an old file is never overwritten. `audio.sha256` and

@@ -12,6 +12,8 @@ recording.
 WHERE THE PAIRS COME FROM
   - The landmark recordings (audio/NN_LM_...): paper_questions.json, by the name the Listen & Test
     page gives the paper. A person adds a row after comparing the recording with the questions.
+    Where a narration has taken an older recording's place (12_Media/narration/paper_manifest.json),
+    the row is the narration's, so compare that one.
   - The weekly briefs (audio_oe/OE-...): build_deploy.py has already joined these to their quizzes
     by title and written the result into the built tools/quizzes.json.
 Both are read from the BUILT site, after the files of held recordings came out of it, so nothing here
@@ -24,9 +26,10 @@ lose a link, or point to nothing, with no red anywhere (docs/SILENT_SHRINK_CHECK
 
 WHAT IT WRITES
   index.html   var FD_PAPER_QUESTIONS={"LM_27":["SP-27",5], "OE-34":["AR-17",6], ...}
-               the recording's number, as its file name carries it, to its quiz's id and size. Both
-               sites have the same recordings and quizzes, so they share one value. No question
-               text is written: Spaced Review reads its own.
+               the recording's number, as its file name carries it (for a narration its key, such as
+               "linehan_1991"), to its quiz's id and size. Both sites have the same recordings and
+               quizzes, so they share one value. No question text is written: Spaced Review reads
+               its own.
 
 Usage:
   python3 paper_questions.py --check     # validate the list against its sources (no build)
@@ -39,6 +42,8 @@ import re
 import sys
 from pathlib import Path
 
+import narration_index
+
 HERE = Path(__file__).resolve().parent
 LIB = HERE.parents[2]
 REGISTRY = HERE / "paper_questions.json"
@@ -46,6 +51,8 @@ SOURCE = LIB / "07_Evidence_and_Reading" / "Landmark_Trials"
 NEEDLE = "var FD_PAPER_QUESTIONS=null;"
 # One paper on the Listen & Test page: its name and, on the next line, its recording.
 ENTRY_RE = re.compile(r'^\*\*(?P<name>.+)\*\*\s+·[^\n]*\n<audio [^>]*src="(?P<src>audio/\d+_(?P<number>LM_\d+)_[^"]*)"', re.M)
+# A paper's narration, by the address narration_index.paper_url() gives it.
+VOICE_RE = re.compile(r"/papers/(?P<key>[a-z]+_\d{4})--[0-9a-f]{7}\.mp3$")
 
 
 def load_papers(path=REGISTRY) -> dict:
@@ -58,12 +65,20 @@ def load_papers(path=REGISTRY) -> dict:
     return papers
 
 
-def derive(papers: dict, page: str, decks: list, is_on) -> tuple[dict, list, list]:
+def voiced(rows: dict) -> dict:
+    """{an older recording, as the page plays it: the key of the narration in its place}, from
+    narration_index.papers()."""
+    return {"audio/" + row["replaces"]: VOICE_RE.search(row["src"])["key"] for row in rows.values() if row["replaces"]}
+
+
+def derive(papers: dict, page: str, decks: list, is_on, voices=None) -> tuple[dict, list, list]:
     """(index, off, unlisted) from the listed pairs, the page's text and the quizzes: the pairs, the
     listed papers whose recording is off, and the landmark recordings that are on and in no row.
-    is_on(src) says whether the site has a recording's file. Pure."""
+    is_on(src) says whether the site has a recording's file; voices is voiced(), for the ones a
+    narration has replaced: the page still names the older file while the build reads it here. Pure."""
     sizes = {deck["id"]: len(deck["questions"]) for deck in decks}
-    numbers = {entry["name"]: entry["number"] if is_on(entry["src"]) else "" for entry in ENTRY_RE.finditer(page)}
+    numbers = {entry["name"]: (voices or {}).get(entry["src"]) or (entry["number"] if is_on(entry["src"]) else "")
+               for entry in ENTRY_RE.finditer(page)}
     index, off = {}, []
     for name, quiz in papers.items():
         if name not in numbers:
@@ -80,13 +95,14 @@ def derive(papers: dict, page: str, decks: list, is_on) -> tuple[dict, list, lis
     return index, off, [name for name, number in numbers.items() if number and name not in papers]
 
 
-def build_or_abort(out) -> tuple[dict, list, list]:
+def build_or_abort(lib, out) -> tuple[dict, list, list]:
     """derive() for a built site."""
     try:
         page = (Path(out) / "content" / "landmark_trials.md").read_text(encoding="utf-8")
         quizzes = json.loads((Path(out) / "tools" / "quizzes.json").read_text(encoding="utf-8"))
-        return derive(load_papers(), page, quizzes["decks"], lambda src: (Path(out) / src).is_file())
-    except (OSError, ValueError) as error:
+        return derive(load_papers(), page, quizzes["decks"], lambda src: (Path(out) / src).is_file(),
+                      voiced(narration_index.papers(str(lib))))
+    except (narration_index.NarrationError, OSError, ValueError) as error:
         print("BUILD ABORTED — %s" % error)
         raise SystemExit(1)
 
