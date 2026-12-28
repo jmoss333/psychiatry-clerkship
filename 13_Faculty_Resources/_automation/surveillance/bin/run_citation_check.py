@@ -431,7 +431,7 @@ def scan_curriculum_citations(root):
             except Exception:
                 continue
             for m in DOI_RE.finditer(text):
-                doi = m.group(0).rstrip(".,);]")
+                doi = m.group(0).rstrip(".,:);]")
                 if doi.lower().endswith("/full"):
                     doi = doi[:-5]
                 yield "doi", doi, "https://doi.org/" + doi, rel

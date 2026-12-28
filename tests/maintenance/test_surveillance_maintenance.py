@@ -1395,6 +1395,18 @@ class SurveillanceMaintenanceTests(unittest.TestCase):
                 self.assertNotIn("git push", commands)
 
 
+class CitationScanTests(unittest.TestCase):
+    def test_a_colon_after_a_bracketed_doi_is_not_part_of_the_doi(self):
+        # "(doi:10.1002/14651858.CD000088.pub3):" filed #1511 and #1512 against live papers.
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / "12_Media" / "narration" / "x.listen.md"
+            page.parent.mkdir(parents=True)
+            page.write_text("Pharoah (doi:10.1002/14651858.CD000088.pub3): said", encoding="utf-8")
+            found = [ident for _k, ident, _u, _p in
+                     run_citation_check.scan_curriculum_citations(tmp)]
+        self.assertEqual(found, ["10.1002/14651858.CD000088.pub3"])
+
+
 class SuppressionSemanticsTests(unittest.TestCase):
     """A closed issue is a FIXED condition, not a permanently silenced one.
 
