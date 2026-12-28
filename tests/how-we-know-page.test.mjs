@@ -63,6 +63,8 @@ test('the numbers, the legend, the bar and the sentence under it all come from t
 
 test('the page ranks no group, and promises only what the ledger holds', () => {
   assert.doesNotMatch(text(page), /largest group|how small the/i);
+  /* Some descriptive claims are response rates and effect sizes. */
+  assert.doesNotMatch(text(page), /whether something worked/i);
   assert.doesNotMatch(page, /each clinical claim|every clinical claim/i);
 });
 

@@ -440,8 +440,8 @@ best argument against reading only abstracts and conclusions.</p>
 <span data-ledger="claims"></span></strong> claims report a clean positive finding. Another
 <strong><span data-ledger="mixed"></span> are mixed</strong> — the paper found something, and also found
 a reason to doubt it. Copy that drops the second half is where most citation errors are born.
-The <span data-ledger="descriptive"></span> descriptive ones report things like a rate or a
-recommendation, not whether something worked.</p>
+The <span data-ledger="descriptive"></span> descriptive ones report things like a rate, a recommendation
+or a comparison.</p>
 {{CORRECTIONS}}
 {{LEDGER}}
 <h2>The rules this library holds itself to</h2>
