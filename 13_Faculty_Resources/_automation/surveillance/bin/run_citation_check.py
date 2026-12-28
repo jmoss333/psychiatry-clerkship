@@ -11,6 +11,8 @@ this job verifies two things lychee does NOT cover:
      it here (and flip `verified`).
   2. **DOIs and PMIDs** cited in curriculum text — resolved against doi.org and
      NCBI eutils. A citation that no longer resolves is a retraction/typo signal.
+     When doi.org or NCBI cannot be reached at all, an exact OpenAlex match counts
+     instead (see openalex_match); a "not found" from either is never overruled.
   3. **Source integrity** (2026-09-19, WS-7): `bin/check_source_integrity.py` asks PubMed
      and Crossref whether each registry source still STANDS — retraction, erratum,
      expression of concern, newer version — and only what the registry does not already
@@ -30,7 +32,7 @@ Usage:
   python3 run_citation_check.py --out findings.json --skip-integrity # no PubMed/Crossref
   python3 run_citation_check.py --self-test                          # no network, logic check
 """
-import os, re, sys, json, time, argparse, urllib.request, urllib.error
+import os, re, sys, json, time, argparse, urllib.request, urllib.error, urllib.parse
 import lib_surveillance as L
 
 UA = "curriculum-surveillance-citation-check/1.0 (+education; contact faculty)"
@@ -154,6 +156,32 @@ def classify_doi(doi, retries=2):
     if kind == "transient":
         return True, None, detail, None, "rate-limited (not flagged)"
     return False, "broken-link", None, None, "doi.org unreachable after retries: %s" % detail
+
+
+def _undetermined(code):
+    """Did the primary route fail to answer, rather than answer "no such identifier"?"""
+    return code is None or code in (401, 403) or code >= 500
+
+
+def openalex_match(kind, ident):
+    """Return OpenAlex's record for this DOI/PMID, or None if there is no exact match.
+
+    A fallback for when doi.org or NCBI cannot be reached, so an outage or a blocked host
+    does not file a broken-citation issue against every page. Exact means the record carries
+    this identifier as its own; OpenAlex merges versions, and a sibling is not the paper
+    cited. Every failure is None: no answer never counts as a match.
+    """
+    url = ("https://api.openalex.org/works/%s:%s?select=id,doi,ids,is_retracted"
+           % (kind, urllib.parse.quote(ident)))
+    try:
+        req = urllib.request.Request(url, method="GET")
+        req.add_header("User-Agent", UA)
+        with urllib.request.urlopen(req, timeout=TIMEOUT_S) as r:
+            work = json.loads(r.read())
+    except (OSError, ValueError):
+        return None
+    own = work.get("doi") if kind == "doi" else (work.get("ids") or {}).get("pmid")
+    return work if (own or "").lower().endswith("/" + ident.lower()) else None
 
 
 def _finding(source_id, source_name, url, change_type, code, redirect_to, affects, action):
@@ -431,7 +459,7 @@ def scan_curriculum_citations(root):
             except Exception:
                 continue
             for m in DOI_RE.finditer(text):
-                doi = m.group(0).rstrip(".,);]")
+                doi = m.group(0).rstrip(".,:);]")
                 if doi.lower().endswith("/full"):
                     doi = doi[:-5]
                 yield "doi", doi, "https://doi.org/" + doi, rel
@@ -457,9 +485,17 @@ def check_citations(root, checked=None):
         ok, ct, code, redir, detail = (classify_doi(ident) if kind == "doi"
                                        else classify(check_url))
         time.sleep(THROTTLE_S)
+        sid = "%s:%s" % (kind, ident)
+        if not ok and _undetermined(code):
+            work = openalex_match(kind, ident)
+            if work and work.get("is_retracted"):
+                ct, detail = "retracted", detail + "; OpenAlex marks this work retracted"
+            elif work:
+                print("citation-check: %s accepted on an exact OpenAlex match %s (%s)"
+                      % (sid, work.get("id"), detail))
+                continue
         if ok:
             continue
-        sid = "%s:%s" % (kind, ident)
         action = ("Cited %s `%s` no longer resolves (%s). Verify the reference is "
                   "correct / not retracted; fix the citation on the page(s) and re-attest."
                   % (kind.upper(), ident, detail))
