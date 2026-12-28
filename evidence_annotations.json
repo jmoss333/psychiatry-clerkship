@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "owner": "Joshua Moss, MD",
   "usageNotice": "Educational metadata only; faculty review remains required for clinical recommendations.",
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "policy": {
     "rule": "Every claim the library makes about a source must be licensed by a stored verbatim span from that source.",
     "maxAgeDays": 730,
@@ -11,7 +11,6 @@
       "appelbaum-grisso-1988-capacity",
       "border-2019-candidate-gene",
       "brown-1972-expressed-emotion",
-      "bush-1996-catatonia-rating-scale",
       "caspi-2003-5htt-stress",
       "engel-1977-biopsychosocial-model",
       "felitti-1998-ace",
@@ -32,7 +31,7 @@
         "sourceEndpoint": "europepmc:rest:search?resultType=core",
         "retrievedAt": "2026-09-03",
         "pmid": "29792475",
-        "doi": "",
+        "doi": "10.1037/pst0000172",
         "sourceSpan": "We define and illustrate the alliance (also conceptualized as therapeutic alliance, helping alliance, or working alliance) and then present a meta-analysis of 295 independent studies that covered more than 30,000 patients (published between 1978 and 2017) for face-to-face and Internet-based psychotherapy. The overall alliance-outcome association for face-to-face psychotherapy was r = .278 (95% confidence intervals [.256, .299], p < .0001; equivalent of d = .579). The correlation for Internet-based psychotherapy was approximately the same (viz., r = .275, k = 23). This relation remains consistent across assessor perspectives, alliance and outcome measures, treatment approaches, patient characteristics, and countries."
       },
       "claims": [
@@ -45,7 +44,9 @@
           ],
           "direction": "positive",
           "usedBy": [
-            "T1"
+            "T1",
+            "AR-04",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -85,7 +86,7 @@
         "sourceEndpoint": "europepmc:rest:search?resultType=core",
         "retrievedAt": "2026-08-21",
         "pmid": "41217072",
-        "doi": "",
+        "doi": "10.3310/NCFR5074",
         "sourceSpan": "There was no reliable evidence indicating that any of the covariates considered in this evidence synthesis significantly impacted the efficacy of cognitive-behavioural therapy in this client group. Cognitive-behavioural therapy should continue to be offered equally to service users irrespective of their demographic or clinical characteristics."
       },
       "claims": [
@@ -182,7 +183,8 @@
             "T3",
             "safety-planning-practice-tool",
             "08_Cases_and_Simulation/case-of-the-week/2026-10-12_suicide-risk-assessment-safety-planning_MS3.md",
-            "08_Cases_and_Simulation/case-of-the-week/2026-10-12_suicide-risk-assessment-safety-planning_Resident.md"
+            "08_Cases_and_Simulation/case-of-the-week/2026-10-12_suicide-risk-assessment-safety-planning_Resident.md",
+            "therapy_on_the_unit"
           ],
           "retractedClaim": "v1 said 'the strongest causal lever in suicide prevention' - retracted 2026-08-21."
         }
@@ -246,12 +248,12 @@
     {
       "sourceId": "stanley-brown-2018",
       "verifiedAgainst": {
-        "spanType": "abstract",
-        "sourceEndpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29998307%20AND%20SRC:MED&resultType=core&format=json",
-        "retrievedAt": "2026-10-12",
+        "spanType": "fulltext",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=29998307&retmode=xml (abstract sentences) + https://pmc.ncbi.nlm.nih.gov/articles/PMC6142908/ (introduction, two consecutive sentences about the authors' earlier work; reference numbers removed); the cache holds those two after the PubMed abstract under the PMID",
+        "retrievedAt": "2026-12-27",
         "pmid": "29998307",
         "doi": "10.1001/jamapsychiatry.2018.1776",
-        "sourceSpan": "Cohort comparison design with 6-month follow-up at 9 EDs (5 intervention sites and 4 control sites) in Veterans Health Administration hospital EDs. The intervention combines SPI and telephone follow-up. Of the 1640 total patients, 1186 were in the intervention group and 454 were in the comparison group. Patients in the SPI+ condition were less likely to engage in suicidal behavior (n = 36 of 1186; 3.03%) than those receiving usual care (n = 24 of 454; 5.29%) during the 6-month follow-up period. The SPI+ was associated with 45% fewer suicidal behaviors, approximately halving the odds of suicidal behavior over 6 months (odds ratio, 0.56; 95% CI, 0.33-0.95, P = .03). Intervention patients had more than double the odds of attending at least 1 outpatient mental health visit (odds ratio, 2.06; 95% CI, 1.57-2.71; P < .001). Patients were eligible for the study if they were 18 years or older, had an ED visit for a suicide-related concern, had inpatient hospitalization not clinically indicated, and were able to read English."
+        "sourceSpan": "Cohort comparison design with 6-month follow-up at 9 EDs (5 intervention sites and 4 control sites) in Veterans Health Administration hospital EDs. The intervention combines SPI and telephone follow-up. Of the 1640 total patients, 1186 were in the intervention group and 454 were in the comparison group. Patients in the SPI+ condition were less likely to engage in suicidal behavior (n = 36 of 1186; 3.03%) than those receiving usual care (n = 24 of 454; 5.29%) during the 6-month follow-up period. The SPI+ was associated with 45% fewer suicidal behaviors, approximately halving the odds of suicidal behavior over 6 months (odds ratio, 0.56; 95% CI, 0.33-0.95, P = .03). Intervention patients had more than double the odds of attending at least 1 outpatient mental health visit (odds ratio, 2.06; 95% CI, 1.57-2.71; P < .001). Patients were eligible for the study if they were 18 years or older, had an ED visit for a suicide-related concern, had inpatient hospitalization not clinically indicated, and were able to read English. In a pilot study of repeated ED patients, SPI+ was associated with improved treatment attendance at 3-month follow-up compared with a prior ED visit for suicidal behavior. We also found that, among suicidal patients provided with a safety plan, nearly two-thirds reported using the plan to mitigate risk."
       },
       "claims": [
         {
@@ -278,7 +280,8 @@
           ],
           "direction": "positive",
           "usedBy": [
-            "AR-36"
+            "AR-36",
+            "canon_200"
           ]
         },
         {
@@ -294,6 +297,17 @@
           "usedBy": [
             "08_Cases_and_Simulation/case-of-the-week/2026-10-12_suicide-risk-assessment-safety-planning_MS3.md",
             "08_Cases_and_Simulation/case-of-the-week/2026-10-12_suicide-risk-assessment-safety-planning_Resident.md"
+          ]
+        },
+        {
+          "claimId": "ar-01-q6-plan-use",
+          "claimText": "In earlier work by the same authors, as this paper reports it, nearly two-thirds of suicidal patients provided with a safety plan reported using it to mitigate risk.",
+          "claimTerms": [
+            "among suicidal patients provided with a safety plan, nearly two-thirds reported using the plan to mitigate risk"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-01"
           ]
         }
       ]
@@ -407,7 +421,8 @@
             "family_playbook",
             "qb_rel_004",
             "qb_rel_014",
-            "AR-35#6"
+            "AR-35#6",
+            "therapy_on_the_unit"
           ]
         },
         {
@@ -703,7 +718,8 @@
           ],
           "direction": "descriptive",
           "usedBy": [
-            "RR"
+            "RR",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -779,7 +795,8 @@
           ],
           "direction": "positive",
           "usedBy": [
-            "RR"
+            "RR",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -804,7 +821,9 @@
           ],
           "direction": "mixed",
           "usedBy": [
-            "RR"
+            "RR",
+            "therapy_on_the_unit",
+            "therapy_reading_room"
           ]
         }
       ]
@@ -1157,7 +1176,8 @@
           ],
           "direction": "mixed",
           "usedBy": [
-            "RR"
+            "RR",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -1182,7 +1202,8 @@
           ],
           "direction": "mixed",
           "usedBy": [
-            "RR"
+            "RR",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -1279,11 +1300,11 @@
       "sourceId": "cuijpers-2023-cbt-depression-meta",
       "verifiedAgainst": {
         "spanType": "abstract",
-        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&rettype=abstract",
-        "retrievedAt": "2026-09-24",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=36640411&retmode=xml",
+        "retrievedAt": "2026-12-27",
         "pmid": "36640411",
         "doi": "10.1002/wps.21069",
-        "sourceSpan": "CBT was significantly more effective than other psychotherapies, but the difference was small (g=0.06; 95% CI: 0-0.12) and became non-significant in most sensitivity analyses. Combined treatment was more effective than pharmacotherapies alone at the short (g=0.51; 95% CI: 0.19-0.84) and long term (g=0.32; 95% CI: 0.09-0.55), but it was not more effective than CBT alone at either time point."
+        "sourceSpan": "CBT had moderate to large effects compared to control conditions such as care as usual and waitlist (g=0.79; 95% CI: 0.70-0.89), which remained similar in sensitivity analyses and were still significant at 6-12 month follow-up. CBT was significantly more effective than other psychotherapies, but the difference was small (g=0.06; 95% CI: 0-0.12) and became non-significant in most sensitivity analyses. The effects of CBT did not differ significantly from those of pharmacotherapies at the short term, but were significantly larger at 6-12 month follow-up (g=0.34; 95% CI: 0.09-0.58), although the number of trials was small, and the difference was not significant in all sensitivity analyses. Combined treatment was more effective than pharmacotherapies alone at the short (g=0.51; 95% CI: 0.19-0.84) and long term (g=0.32; 95% CI: 0.09-0.55), but it was not more effective than CBT alone at either time point. CBT was also effective as unguided self-help intervention (g=0.45; 95% CI: 0.31-0.60), in institutional settings (g=0.65; 95% CI: 0.21-1.08), and in children and adolescents (g=0.41; 95% CI: 0.25-0.57)."
       },
       "claims": [
         {
@@ -1295,7 +1316,8 @@
           ],
           "direction": "mixed",
           "usedBy": [
-            "AR-18"
+            "AR-18",
+            "AR-09"
           ]
         },
         {
@@ -1306,6 +1328,31 @@
             "became non-significant in most sensitivity analyses"
           ],
           "direction": "mixed",
+          "usedBy": [
+            "AR-18"
+          ]
+        },
+        {
+          "claimId": "ar-18-q6-cbt-vs-control",
+          "claimText": "CBT had moderate to large effects compared to control conditions (g=0.79; 95% CI: 0.70-0.89), but did not differ significantly from pharmacotherapies at the short term.",
+          "claimTerms": [
+            "moderate to large effects compared to control conditions",
+            "(g=0.79; 95% CI: 0.70-0.89)",
+            "did not differ significantly from those of pharmacotherapies at the short term"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "AR-18"
+          ]
+        },
+        {
+          "claimId": "ar-18-q4-formats-and-settings",
+          "claimText": "The effects of CBT were not limited to guided outpatient care: it was also effective as an unguided self-help intervention (g=0.45) and in institutional settings (g=0.65).",
+          "claimTerms": [
+            "effective as unguided self-help intervention (g=0.45",
+            "in institutional settings (g=0.65"
+          ],
+          "direction": "positive",
           "usedBy": [
             "AR-18"
           ]
@@ -1409,7 +1456,8 @@
           ],
           "direction": "positive",
           "usedBy": [
-            "AR-26"
+            "AR-26",
+            "AR-35"
           ]
         }
       ]
@@ -1561,7 +1609,8 @@
           ],
           "direction": "mixed",
           "usedBy": [
-            "RR"
+            "RR",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -1764,7 +1813,8 @@
           "direction": "mixed",
           "usedBy": [
             "T4",
-            "rp-brief-psych"
+            "rp-brief-psych",
+            "therapy_on_the_unit"
           ]
         }
       ]
@@ -1880,6 +1930,19 @@
           "direction": "positive",
           "usedBy": [
             "family_modalities"
+          ]
+        },
+        {
+          "claimId": "bipolar-psychotherapy-recurrence-and-depressive-symptoms",
+          "claimText": "In bipolar disorder, manualized psychotherapies were associated with lower recurrence rates than control treatments (OR 0.56); CBT and, with less certainty, family or conjoint therapy and interpersonal therapy were associated with stabilizing depressive symptoms.",
+          "claimTerms": [
+            "manualized treatments were associated with lower recurrence rates than control treatments (OR, 0.56",
+            "with less certainty, family or conjoint therapy",
+            "were associated with stabilizing depressive symptoms"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "canon_200"
           ]
         }
       ]
@@ -2173,12 +2236,12 @@
     {
       "sourceId": "cipriani-2018-antidepressant-nma",
       "verifiedAgainst": {
-        "spanType": "abstract",
-        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&retmode=xml",
-        "retrievedAt": "2026-09-24",
+        "spanType": "fulltext",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=29477251&retmode=xml (abstract sentences) + open-access full text PMC5889788 (last sentence of the Discussion); the cache holds that sentence after the PubMed abstract under the PMID",
+        "retrievedAt": "2026-12-27",
         "pmid": "29477251",
         "doi": "10.1016/S0140-6736(17)32802-7",
-        "sourceSpan": "We included placebo-controlled and head-to-head trials of 21 antidepressants used for the acute treatment of adults (≥18 years old and of both sexes) with major depressive disorder diagnosed according to standard operationalised criteria. We identified 28 552 citations and of these included 522 trials comprising 116 477 participants. In terms of efficacy, all antidepressants were more effective than placebo, with ORs ranging between 2·13 (95% credible interval [CrI] 1·89-2·41) for amitriptyline and 1·37 (1·16-1·63) for reboxetine. In head-to-head studies, agomelatine, amitriptyline, escitalopram, mirtazapine, paroxetine, venlafaxine, and vortioxetine were more effective than other antidepressants (range of ORs 1·19-1·96), whereas fluoxetine, fluvoxamine, reboxetine, and trazodone were the least efficacious drugs (0·51-0·84)."
+        "sourceSpan": "We included placebo-controlled and head-to-head trials of 21 antidepressants used for the acute treatment of adults (≥18 years old and of both sexes) with major depressive disorder diagnosed according to standard operationalised criteria. We identified 28 552 citations and of these included 522 trials comprising 116 477 participants. In terms of efficacy, all antidepressants were more effective than placebo, with ORs ranging between 2·13 (95% credible interval [CrI] 1·89-2·41) for amitriptyline and 1·37 (1·16-1·63) for reboxetine. For acceptability, only agomelatine (OR 0·84, 95% CrI 0·72-0·97) and fluoxetine (0·88, 0·80-0·96) were associated with fewer dropouts than placebo, whereas clomipramine was worse than placebo (1·30, 1·01-1·68). In head-to-head studies, agomelatine, amitriptyline, escitalopram, mirtazapine, paroxetine, venlafaxine, and vortioxetine were more effective than other antidepressants (range of ORs 1·19-1·96), whereas fluoxetine, fluvoxamine, reboxetine, and trazodone were the least efficacious drugs (0·51-0·84). Smaller differences between active drugs were found when placebo-controlled trials were included in the analysis, whereas there was more variability in efficacy and acceptability in head-to-head trials. We hope that these results will assist in shared decision making between patients, carers, and their clinicians."
       },
       "claims": [
         {
@@ -2192,6 +2255,41 @@
           "usedBy": [
             "canon_200",
             "rounds_questions"
+          ]
+        },
+        {
+          "claimId": "ar-48-q5-odds-ratio-range",
+          "claimText": "All antidepressants were more effective than placebo, with odds ratios ranging between 2·13 for amitriptyline and 1·37 for reboxetine.",
+          "claimTerms": [
+            "ORs ranging between 2·13",
+            "1·37 (1·16-1·63) for reboxetine"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "AR-48"
+          ]
+        },
+        {
+          "claimId": "ar-48-q5-differences",
+          "claimText": "The study found differences between antidepressants in both efficacy and acceptability, with more variability in head-to-head trials than when placebo-controlled trials were included.",
+          "claimTerms": [
+            "more variability in efficacy and acceptability in head-to-head trials",
+            "associated with fewer dropouts than placebo"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-48"
+          ]
+        },
+        {
+          "claimId": "ar-48-q5-shared-decisions",
+          "claimText": "The authors hope that the results will assist in shared decision making between patients, carers, and their clinicians.",
+          "claimTerms": [
+            "assist in shared decision making between patients, carers, and their clinicians"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-48"
           ]
         }
       ]
@@ -3258,10 +3356,10 @@
       "verifiedAgainst": {
         "spanType": "abstract",
         "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=16172203&retmode=xml",
-        "retrievedAt": "2026-09-27",
+        "retrievedAt": "2026-12-27",
         "pmid": "16172203",
         "doi": "10.1056/nejmoa051688",
-        "sourceSpan": "Overall, 74 percent of patients discontinued the study medication before 18 months (1061 of the 1432 patients who received at least one dose): 64 percent of those assigned to olanzapine, 75 percent of those assigned to perphenazine, 82 percent of those assigned to quetiapine, 74 percent of those assigned to risperidone, and 79 percent of those assigned to ziprasidone. The time to the discontinuation of treatment for any cause was significantly longer in the olanzapine group than in the quetiapine (P<0.001) or risperidone (P=0.002) group, but not in the perphenazine (P=0.021) or ziprasidone (P=0.028) group. The times to discontinuation because of intolerable side effects were similar among the groups, but the rates differed (P=0.04); olanzapine was associated with more discontinuation for weight gain or metabolic effects, and perphenazine was associated with more discontinuation for extrapyramidal effects. The majority of patients in each group discontinued their assigned treatment owing to inefficacy or intolerable side effects or for other reasons. Olanzapine was associated with greater weight gain and increases in measures of glucose and lipid metabolism."
+        "sourceSpan": "Overall, 74 percent of patients discontinued the study medication before 18 months (1061 of the 1432 patients who received at least one dose): 64 percent of those assigned to olanzapine, 75 percent of those assigned to perphenazine, 82 percent of those assigned to quetiapine, 74 percent of those assigned to risperidone, and 79 percent of those assigned to ziprasidone. The time to the discontinuation of treatment for any cause was significantly longer in the olanzapine group than in the quetiapine (P<0.001) or risperidone (P=0.002) group, but not in the perphenazine (P=0.021) or ziprasidone (P=0.028) group. The times to discontinuation because of intolerable side effects were similar among the groups, but the rates differed (P=0.04); olanzapine was associated with more discontinuation for weight gain or metabolic effects, and perphenazine was associated with more discontinuation for extrapyramidal effects. The majority of patients in each group discontinued their assigned treatment owing to inefficacy or intolerable side effects or for other reasons. Olanzapine was the most effective in terms of the rates of discontinuation, and the efficacy of the conventional antipsychotic agent perphenazine appeared similar to that of quetiapine, risperidone, and ziprasidone. Olanzapine was associated with greater weight gain and increases in measures of glucose and lipid metabolism."
       },
       "claims": [
         {
@@ -3277,7 +3375,8 @@
           "usedBy": [
             "CONCEPT#t_psychosis-pearl3:1@2",
             "AR-24#5",
-            "psychopharm_primer.md"
+            "psychopharm_primer.md",
+            "t_psychosis.md"
           ]
         },
         {
@@ -3292,6 +3391,18 @@
             "CONCEPT#t_psychosis-pearl3:1@2",
             "AR-24#5",
             "psychopharm_primer.md"
+          ]
+        },
+        {
+          "claimId": "ar-24-q7-perphenazine-similar",
+          "claimText": "The efficacy of perphenazine, a conventional antipsychotic, appeared similar to that of quetiapine, risperidone, and ziprasidone.",
+          "claimTerms": [
+            "the efficacy of the conventional antipsychotic agent perphenazine appeared similar to that of quetiapine, risperidone, and ziprasidone"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-24",
+            "t_psychosis.md"
           ]
         }
       ]
@@ -3351,10 +3462,10 @@
       "verifiedAgainst": {
         "spanType": "guideline-statement",
         "sourceEndpoint": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11351064/",
-        "retrievedAt": "2026-10-11",
+        "retrievedAt": "2026-12-27",
         "pmid": "38711351",
         "doi": "10.1177/07067437241245384",
-        "sourceSpan": "In some clinical situations, noninvasive neuromodulation treatments can be considered as first-choice treatments for MDD. For example, ECT can be used as first-line treatment in severe illness (e.g., MDE with psychotic or catatonic features, severe suicidal ideation, and deteriorating physical condition) or for patients who had a prior good response to ECT. Similarly, rTMS can be recommended as a first-choice treatment if there are tolerability concerns with medication options or if it was effective in a previous episode. Finally, except in emergent situations as mentioned above, rTMS should generally be considered before ECT, given its less invasive nature and that individuals may continue to work or attend school while undergoing rTMS. Although some studies show that prior poor response to ECT is associated with poor response to rTMS, other studies do not."
+        "sourceSpan": "For instance, lack of early improvement (i.e., less than 20% reduction in symptom scores at 2 to 4 weeks) after initiating an antidepressant is strongly associated with nonresponse and nonremission at later time points. Hence, a lack of early improvement by 4 weeks would trigger consideration of increasing the dose or switching the medication. The first steps in the assessment of poor response involve re-evaluating the diagnosis (e.g., a missed diagnosis of bipolar disorder), comorbidities, and adherence to treatment. In some clinical situations, noninvasive neuromodulation treatments can be considered as first-choice treatments for MDD. For example, ECT can be used as first-line treatment in severe illness (e.g., MDE with psychotic or catatonic features, severe suicidal ideation, and deteriorating physical condition) or for patients who had a prior good response to ECT. Similarly, rTMS can be recommended as a first-choice treatment if there are tolerability concerns with medication options or if it was effective in a previous episode. Finally, except in emergent situations as mentioned above, rTMS should generally be considered before ECT, given its less invasive nature and that individuals may continue to work or attend school while undergoing rTMS. Although some studies show that prior poor response to ECT is associated with poor response to rTMS, other studies do not."
       },
       "claims": [
         {
@@ -3368,6 +3479,32 @@
           "direction": "descriptive",
           "usedBy": [
             "psychopharm_primer.md"
+          ]
+        },
+        {
+          "claimId": "antidepressant-early-improvement-check",
+          "claimText": "A fall of less than 20% in the symptom score at 2 to 4 weeks after starting an antidepressant is strongly associated with later nonresponse, and a lack of early improvement by 4 weeks would trigger considering a higher dose or a switch.",
+          "claimTerms": [
+            "less than 20% reduction in symptom scores at 2 to 4 weeks",
+            "lack of early improvement by 4 weeks",
+            "increasing the dose or switching the medication"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "cotw_20261005_mddaug_ms3.md"
+          ]
+        },
+        {
+          "claimId": "poor-response-first-steps",
+          "claimText": "The first steps when the response to treatment is poor are to re-evaluate the diagnosis, including a missed bipolar disorder, comorbidities, and adherence.",
+          "claimTerms": [
+            "first steps in the assessment of poor response",
+            "missed diagnosis of bipolar disorder",
+            "adherence to treatment"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "cotw_20261005_mddaug_ms3.md"
           ]
         }
       ]
@@ -3437,11 +3574,11 @@
       "sourceId": "huhn-2019-antipsychotics",
       "verifiedAgainst": {
         "spanType": "abstract",
-        "sourceEndpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:31303314%20AND%20SRC:MED&resultType=core&format=json",
-        "retrievedAt": "2026-10-12",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=31303314&retmode=xml",
+        "retrievedAt": "2026-12-27",
         "pmid": "31303314",
         "doi": "10.1016/s0140-6736(19)31135-3",
-        "sourceSpan": "Effect size estimates suggested all antipsychotics reduced overall symptoms more than placebo (although not statistically significant for six drugs)"
+        "sourceSpan": "Effect size estimates suggested all antipsychotics reduced overall symptoms more than placebo (although not statistically significant for six drugs), with standardised mean differences ranging from -0·89 (95% CrI -1·08 to -0·71) for clozapine to -0·03 (-0·59 to 0·52) for levomepromazine (40 815 participants). Standardised mean differences compared with placebo for reduction of positive symptoms (31 179 participants) varied from -0·69 (95% CrI -0·86 to -0·52) for amisulpride to -0·17 (-0·31 to -0·04) for brexpiprazole, for negative symptoms (32 015 participants) from -0·62 (-0·84 to -0·39; clozapine) to -0·10 (-0·45 to 0·25; flupentixol), for depressive symptoms (19 683 participants) from -0·90 (-1·36 to -0·44; sulpiride) to 0·04 (-0·39 to 0·47; flupentixol)."
       },
       "claims": [
         {
@@ -3454,6 +3591,33 @@
           "direction": "mixed",
           "usedBy": [
             "psychopharm_primer.md"
+          ]
+        },
+        {
+          "claimId": "ar-45-overall-symptoms-range",
+          "claimText": "Effects on overall symptoms ranged from -0·89 for clozapine, the largest, to -0·03 for levomepromazine.",
+          "claimTerms": [
+            "ranging from -0·89",
+            "for clozapine to -0·03",
+            "for levomepromazine"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-45"
+          ]
+        },
+        {
+          "claimId": "ar-45-q3-positive-symptoms-range",
+          "claimText": "For positive symptoms, the largest effect was that of amisulpride (-0·69) and the smallest that of brexpiprazole (-0·17). Negative symptoms were analysed as well.",
+          "claimTerms": [
+            "varied from -0·69",
+            "for amisulpride to -0·17",
+            "for brexpiprazole",
+            "for negative symptoms"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-45"
           ]
         }
       ]
@@ -4251,6 +4415,21 @@
             "cotw_20261116_panic_ms3",
             "cotw_20261116_panic_res"
           ]
+        },
+        {
+          "claimId": "ssri-snri-effect-size-by-anxiety-disorder",
+          "claimText": "SSRIs and SNRIs remain first-line medication for anxiety disorders, with small to medium effect sizes compared with placebo: SMD -0.55 in generalized anxiety disorder, -0.67 in social anxiety disorder and -0.30 in panic disorder.",
+          "claimTerms": [
+            "remain first-line pharmacotherapy",
+            "small to medium effect sizes compared with placebo",
+            "[SMD], -0.55",
+            "social anxiety disorder: SMD, -0.67",
+            "panic disorder: SMD, -0.30"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "canon_200"
+          ]
         }
       ]
     },
@@ -4429,7 +4608,9 @@
           ],
           "direction": "positive",
           "usedBy": [
-            "t_gad.md"
+            "t_gad.md",
+            "canon_200",
+            "rounds_questions"
           ]
         },
         {
@@ -4453,7 +4634,9 @@
           ],
           "direction": "descriptive",
           "usedBy": [
-            "t_gad.md"
+            "t_gad.md",
+            "canon_200",
+            "rounds_questions"
           ]
         },
         {
@@ -4637,7 +4820,8 @@
           "direction": "descriptive",
           "usedBy": [
             "cotw_20261005_mddaug_ms3.md",
-            "cotw_20261005_mddaug_res.md"
+            "cotw_20261005_mddaug_res.md",
+            "canon_200"
           ]
         }
       ]
@@ -4769,6 +4953,1371 @@
       ]
     },
     {
+      "sourceId": "barlow-2000-cbt-imipramine-panic",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=10815116&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "10815116",
+        "doi": "10.1001/jama.283.19.2529",
+        "sourceSpan": "Both imipramine and CBT were significantly superior to placebo for the acute treatment phase as assessed by the PDSS (response rates for the intent-to-treat [ITT] analysis, 45.8%, 48.7%, and 21.7%; P=.05 and P=.03, respectively), but were not significantly different for the CGI (48. 2%, 53.9%, and 37.5%, respectively). The acute response rate for the combined treatment was 60.3% for the PDSS and 64.1% for the CGI; neither was significantly different from the other groups. Six months after treatment discontinuation, in the ITT analysis CGI response rates were 41.0% for CBT plus placebo, 31.9% for CBT alone, 19.7% for imipramine alone, 13% for placebo, and 26.3% for CBT combined with imipramine. Combining imipramine and CBT appeared to confer limited advantage acutely but more substantial advantage by the end of maintenance. Each treatment worked well immediately following treatment and during maintenance; CBT appeared durable in follow-up."
+      },
+      "claims": [
+        {
+          "claimId": "ar-49-q6-acute-response",
+          "claimText": "During acute treatment, response rates on the PDSS were 60.3% for the combined treatment, 48.7% for CBT and 45.8% for imipramine, and the combined treatment was not significantly different from the other groups.",
+          "claimTerms": [
+            "45.8%, 48.7%, and 21.7%",
+            "The acute response rate for the combined treatment was 60.3% for the PDSS",
+            "neither was significantly different from the other groups"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-49"
+          ]
+        },
+        {
+          "claimId": "ar-49-q6-limited-advantage-acutely",
+          "claimText": "Combining imipramine and CBT appeared to confer limited advantage acutely, not a significant one, but more substantial advantage by the end of maintenance.",
+          "claimTerms": [
+            "limited advantage acutely but more substantial advantage by the end of maintenance"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "AR-49"
+          ]
+        },
+        {
+          "claimId": "ar-49-q6-after-discontinuation",
+          "claimText": "Six months after treatment discontinuation, CGI response rates were 31.9% for CBT alone and 26.3% for CBT combined with imipramine, so the combination did not do better than CBT alone once treatment had stopped.",
+          "claimTerms": [
+            "Six months after treatment discontinuation",
+            "31.9% for CBT alone",
+            "26.3% for CBT combined with imipramine"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-49"
+          ]
+        },
+        {
+          "claimId": "ar-49-q2-durability",
+          "claimText": "Six months after treatment discontinuation, CGI response rates were 31.9% for CBT alone and 19.7% for imipramine alone. CBT appeared durable in follow-up, which the abstract does not say of imipramine.",
+          "claimTerms": [
+            "31.9% for CBT alone",
+            "19.7% for imipramine alone",
+            "CBT appeared durable in follow-up"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-49"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "inouye-1990-confusion-assessment-method",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=2240918&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "2240918",
+        "doi": "10.7326/0003-4819-113-12-941",
+        "sourceSpan": "To develop and validate a new standardized confusion assessment method (CAM) that enables nonpsychiatric clinicians to detect delirium quickly in high-risk settings. Conducted in general medicine wards and in an outpatient geriatric assessment center at Yale University (site 1) and in general medicine wards at the University of Chicago (site 2). The study included 56 subjects, ranging in age from 65 to 98 years. The CAM is sensitive, specific, reliable, and easy to use for identification of delirium."
+      },
+      "claims": [
+        {
+          "claimId": "ar-47-q2-setting-and-age",
+          "claimText": "The study included 56 subjects aged 65 to 98 years, from general medicine wards and an outpatient geriatric assessment center.",
+          "claimTerms": [
+            "general medicine wards",
+            "outpatient geriatric assessment center",
+            "56 subjects, ranging in age from 65 to 98 years"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-47"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "inouye-2001-nurse-recognition-delirium",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=11700159&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "11700159",
+        "doi": "10.1001/archinte.161.20.2467",
+        "sourceSpan": "Nurses identified delirium in only 19% of observations and 31% of patients compared with researchers. Four independent risk factors for underrecognition by nurses were identified: hypoactive delirium (adjusted odds ratio [OR], 7.4; 95% confidence interval [CI], 4.2-12.9), age 80 years and older (OR, 2.8; 95% CI, 1.7-4.7), vision impairment (OR, 2.2; 95% CI, 1.2-4.0), and dementia (OR, 2.1; 95% CI, 1.2-3.7). Recognition of delirium can be enhanced with education of nurses in delirium features, cognitive assessment, and factors associated with poor recognition."
+      },
+      "claims": [
+        {
+          "claimId": "ar-47-q6-nurse-recognition",
+          "claimText": "Nurses identified delirium in only 31% of patients compared with researchers.",
+          "claimTerms": [
+            "31% of patients compared with researchers"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-47"
+          ]
+        },
+        {
+          "claimId": "ar-47-q5-hypoactive-risk-factor",
+          "claimText": "Of the four independent risk factors for underrecognition by nurses, hypoactive delirium had the largest adjusted odds ratio (7.4).",
+          "claimTerms": [
+            "Four independent risk factors for underrecognition by nurses",
+            "hypoactive delirium (adjusted odds ratio [OR], 7.4"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-47"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "siddiqi-2006-delirium-occurrence",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=16648149&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "16648149",
+        "doi": "10.1093/ageing/afl005",
+        "sourceSpan": "Results for the occurrence of delirium in medical in-patients were available for 42 cohorts. Prevalence of delirium at admission ranged from 10 to 31%, incidence of new delirium per admission ranged from 3 to 29% and occurrence rate per admission varied between 11 and 42%."
+      },
+      "claims": [
+        {
+          "claimId": "ar-47-q5-prevalence-at-admission",
+          "claimText": "The prevalence of delirium at admission in medical in-patients ranged from 10 to 31%.",
+          "claimTerms": [
+            "Prevalence of delirium at admission ranged from 10 to 31%"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-47"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "wei-2008-cam-review",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=18384586&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "18384586",
+        "doi": "10.1111/j.1532-5415.2008.01674.x",
+        "sourceSpan": "The CAM has helped to improve identification of delirium in clinical and research settings. To optimize performance, the CAM should be scored based on observations made during formal cognitive testing, and training is recommended."
+      },
+      "claims": [
+        {
+          "claimId": "ar-47-cam-training",
+          "claimText": "To optimize performance, the CAM should be scored from observations made during formal cognitive testing, and training is recommended.",
+          "claimTerms": [
+            "scored based on observations made during formal cognitive testing",
+            "training is recommended"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-47"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "sackeim-2001-post-ect-continuation",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=11255384&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "11255384",
+        "doi": "10.1001/jama.285.10.1299",
+        "sourceSpan": "Over the 24-week trial, the relapse rate for placebo was 84% (95% confidence interval [CI], 70%-99%); for nortriptyline, 60% (95% CI, 41%-79%); and for nortriptyline-lithium, 39% (95% CI, 19%-59%). All but 1 instance of relapse with nortriptyline-lithium occurred within 5 weeks of ECT termination, while relapse continued throughout treatment with placebo or nortriptyline alone. Our study indicates that without active treatment, virtually all remitted patients relapse within 6 months of stopping ECT. The combination of nortriptyline and lithium is more effective, but the relapse rate is still high, particularly during the first month of continuation therapy."
+      },
+      "claims": [
+        {
+          "claimId": "ar-46-relapse-without-treatment",
+          "claimText": "Without active treatment, virtually all remitted patients relapse within 6 months of stopping ECT.",
+          "claimTerms": [
+            "without active treatment, virtually all remitted patients relapse within 6 months of stopping ECT"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-46"
+          ]
+        },
+        {
+          "claimId": "ar-33-q4-early-relapse",
+          "claimText": "With nortriptyline plus lithium, all but 1 relapse occurred within 5 weeks of ECT termination, and the relapse rate was still high, particularly during the first month of continuation therapy. With placebo or nortriptyline alone, relapse continued throughout the 24-week trial.",
+          "claimTerms": [
+            "within 5 weeks of ECT termination",
+            "relapse continued throughout treatment with placebo or nortriptyline alone",
+            "particularly during the first month of continuation therapy"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-33"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "leucht-2013-antipsychotics-nma",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=23810019&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "23810019",
+        "doi": "10.1016/S0140-6736(13)60733-3",
+        "sourceSpan": "Antipsychotics differed substantially in side-effects, and small but robust differences were seen in efficacy. Our findings challenge the straightforward classification of antipsychotics into first-generation and second-generation groupings. Rather, hierarchies in the different domains should help clinicians to adapt the choice of antipsychotic drug to the needs of individual patients."
+      },
+      "claims": [
+        {
+          "claimId": "ar-45-q3-classification",
+          "claimText": "The authors of the 2013 analysis wrote that their findings challenge the straightforward classification of antipsychotics into first-generation and second-generation groupings.",
+          "claimTerms": [
+            "challenge the straightforward classification of antipsychotics into first-generation and second-generation groupings"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-45"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "mcknight-2019-lithium-acute-mania-cochrane",
+      "verifiedAgainst": {
+        "spanType": "fulltext",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=31152444&retmode=xml (first sentence) + https://pmc.ncbi.nlm.nih.gov/articles/PMC6544558/table/CD004048-tblf-0005/ (characteristics table for Bowden 1994, risk of bias, 'Incomplete outcome data', the whole entry, which ends without a full stop); the cache holds that entry after the PubMed abstract under the PMID",
+        "retrievedAt": "2026-12-27",
+        "pmid": "31152444",
+        "doi": "10.1002/14651858.CD004048.pub4",
+        "sourceSpan": "We found 36 randomised controlled studies comparing lithium with placebo, one of 12 drugs, or electroconvulsive therapy for treatment of acute mania. Sixty‐four percent of participants in the placebo group and 61% in the lithium‐treated group failed to complete all 21 days of treatment compared with only 48% in the divalproex‐treated group"
+      },
+      "claims": [
+        {
+          "claimId": "ar-44-q6-bowden-dropouts",
+          "claimText": "In the 1994 divalproex trial (Bowden 1994), 61% of the lithium group failed to complete all 21 days of treatment, compared with 48% of the divalproex group.",
+          "claimTerms": [
+            "61% in the lithium-treated group failed to complete all 21 days of treatment",
+            "48% in the divalproex-treated group"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-44"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "swann-1997-depression-during-mania",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=9006398&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "9006398",
+        "doi": "10.1001/archpsyc.1997.01830130041008",
+        "sourceSpan": "In a parallel-group, double-blind study, 179 patients hospitalized for acute manic episodes were randomized to receive divalproex sodium, lithium carbonate, or placebo (ratio, 2:1:2). Depressive symptoms were associated with poor antimanic response to lithium and with better response to divalproex. These data suggest that even a modest level of pretreatment depression-related symptoms is a robust predictor of lithium nonresponse, and is associated with better response to divalproex."
+      },
+      "claims": [
+        {
+          "claimId": "ar-44-q6-depressive-symptoms",
+          "claimText": "In 179 patients hospitalized for acute manic episodes, depressive symptoms were associated with poor antimanic response to lithium and with better response to divalproex.",
+          "claimTerms": [
+            "179 patients hospitalized for acute manic episodes",
+            "Depressive symptoms were associated with poor antimanic response to lithium and with better response to divalproex"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "AR-44"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "guo-2015-measurement-based-care",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=26315978&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "26315978",
+        "doi": "10.1176/appi.ajp.2015.14050652",
+        "sourceSpan": "Significantly more patients in the measurement-based care group than in the standard treatment group achieved response (86.9% compared with 62.7%) and remission (73.8% compared with 28.8%). The measurement-based care group had significantly more treatment adjustments (44 compared with 23) and higher antidepressant dosages from week 2 to week 24. The results demonstrate the feasibility and effectiveness of measurement-based care for outpatients with moderate to severe major depression, suggesting that this approach can be incorporated in the clinical care of patients with major depression."
+      },
+      "claims": [
+        {
+          "claimId": "ar-39-q5-adjustments-remission",
+          "claimText": "The measurement-based care group had significantly more treatment adjustments (44 compared with 23), and significantly more of its patients achieved remission (73.8% compared with 28.8%).",
+          "claimTerms": [
+            "significantly more treatment adjustments (44 compared with 23)",
+            "remission (73.8% compared with 28.8%)"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "AR-39"
+          ]
+        },
+        {
+          "claimId": "ar-39-q5-feasible-effective",
+          "claimText": "The results demonstrate the feasibility and effectiveness of measurement-based care for outpatients with moderate to severe major depression.",
+          "claimTerms": [
+            "the feasibility and effectiveness of measurement-based care for outpatients with moderate to severe major depression"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "AR-39"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "dollar-2020-mbc-implementation",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=31318240&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "31318240",
+        "doi": "10.1037/ser0000368",
+        "sourceSpan": "Although the benefits of measurement-based care (MBC) are widely noted, MBC remains underutilized in mental health services. Subsequently, in January 2018 The Joint Commission (TJC) revised their behavioral health care standards to require implementation of MBC."
+      },
+      "claims": [
+        {
+          "claimId": "ar-39-joint-commission-requirement",
+          "claimText": "In January 2018 the Joint Commission revised its behavioral health care standards to require implementation of measurement-based care.",
+          "claimTerms": [
+            "in January 2018 The Joint Commission (TJC) revised their behavioral health care standards to require implementation of MBC"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-39"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "mann-2005-suicide-prevention-strategies",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=16249421&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "16249421",
+        "doi": "10.1001/jama.294.16.2064",
+        "sourceSpan": "Studies, published between 1966 and June 2005, included those that evaluated preventative interventions in major domains; education and awareness for the general public and for professionals; screening tools for at-risk individuals; treatment of psychiatric disorders; restricting access to lethal means; and responsible media reporting of suicide. Education of physicians and restricting access to lethal means were found to prevent suicide. Physician education in depression recognition and treatment and restricting access to lethal methods reduce suicide rates. Other interventions need more evidence of efficacy."
+      },
+      "claims": [
+        {
+          "claimId": "ar-36-q3-domains",
+          "claimText": "The review's major domains were education and awareness, screening tools for at-risk individuals, treatment of psychiatric disorders, restricting access to lethal means, and responsible media reporting of suicide. Safety planning is not among them.",
+          "claimTerms": [
+            "major domains",
+            "restricting access to lethal means",
+            "responsible media reporting of suicide"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-36"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "reinares-2008-caregiver-psychoeducation-bipolar",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=18452447&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "18452447",
+        "doi": "10.1111/j.1399-5618.2008.00588.x",
+        "sourceSpan": "A total of 113 medicated euthymic bipolar outpatients who lived with their caregivers were randomized into an experimental and a control group. Caregivers in the experimental group received twelve 90-min group psychoeducation sessions focused on knowledge of bipolar disorder and training in coping skills. Psychoeducation group intervention focused on the caregivers of bipolar patients carried a reduction of the percentage of patients with any mood recurrence (chi2 = 6.53; p = 0.011) and longer relapse-free intervals (log-rank chi(2) = 4.04; p = 0.044). A psychoeducation group intervention for the caregivers of bipolar patients is a useful adjunct to usual treatment for the patients in reducing the risk of recurrences, particularly mania and hypomania, in bipolar disorder."
+      },
+      "claims": [
+        {
+          "claimId": "ar-35-q6-caregiver-group",
+          "claimText": "Twelve 90-min group psychoeducation sessions for caregivers reduced the percentage of patients with any mood recurrence and the risk of recurrences, particularly mania and hypomania.",
+          "claimTerms": [
+            "twelve 90-min group psychoeducation sessions",
+            "a reduction of the percentage of patients with any mood recurrence",
+            "reducing the risk of recurrences, particularly mania and hypomania"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "AR-35"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "miklowitz-2003-family-focused-therapy",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=12963672&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "12963672",
+        "doi": "10.1001/archpsyc.60.9.904",
+        "sourceSpan": "This study was performed to determine whether combining family-focused therapy (FFT) with pharmacotherapy during a postepisode interval enhances patients' mood stability during maintenance treatment. In a randomized controlled trial, 101 bipolar patients were assigned to FFT and pharmacotherapy or a less intensive crisis management (CM) intervention and pharmacotherapy. Patients undergoing FFT had fewer relapses (11/31, 35%) and longer survival intervals (mean +/- SD, 73.5 +/- 28.8 weeks) than patients undergoing CM (38/70, 54%; mean +/- SD, 53.2 +/- 39.6 weeks; hazard ratio, 0.38; 95% confidence interval, 0.20-0.75; P =.003; intent to treat). Patients undergoing FFT showed greater reductions in mood disorder symptoms and better medication adherence during the 2 years than patients undergoing CM."
+      },
+      "claims": [
+        {
+          "claimId": "ar-35-q6-fft-relapse",
+          "claimText": "Of 101 bipolar patients randomized to pharmacotherapy with either family-focused therapy or crisis management, those undergoing family-focused therapy had fewer relapses (35% vs 54%; hazard ratio 0.38).",
+          "claimTerms": [
+            "fewer relapses (11/31, 35%)",
+            "patients undergoing CM (38/70, 54%",
+            "hazard ratio, 0.38"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "AR-35"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "robinson-2015-first-episode-prescriptions",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=25727536&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "25727536",
+        "doi": "10.1176/appi.ajp.2014.13101355",
+        "sourceSpan": "Prescription data at study entry were obtained from 404 participants in the Recovery After an Initial Schizophrenia Episode Project's Early Treatment Program (RAISE-ETP), a nationwide multisite effectiveness study for patients with first-episode schizophrenia spectrum disorders. The authors identified 159 patients (39.4% of the sample) who might benefit from changes in their psychotropic prescriptions. Of these, 8.8% received prescriptions for recommended antipsychotics at higher than recommended dosages; 32.1% received prescriptions for olanzapine (often at high dosages), 23.3% for more than one antipsychotic, 36.5% for an antipsychotic and also an antidepressant without a clear indication, 10.1% for psychotropic medications without an antipsychotic, and 1.2% for stimulants."
+      },
+      "claims": [
+        {
+          "claimId": "ar-34-q5-prescriptions-at-entry",
+          "claimText": "At study entry, 159 of 404 RAISE-ETP participants (39.4%) might have benefited from changes in their psychotropic prescriptions, higher than recommended dosages among the reasons.",
+          "claimTerms": [
+            "159 patients (39.4% of the sample) who might benefit from changes in their psychotropic prescriptions",
+            "at higher than recommended dosages"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-34"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "project-match-1998-three-year-outcomes",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=9756046&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "9756046",
+        "doi": "10.1111/j.1530-0277.1998.tb03912.x",
+        "sourceSpan": "With regard to the overall outcomes, the reductions in drinking that were observed in the first year after treatment were sustained over the 3-year follow-up period: almost 30% of the subjects were totally abstinent in months 37 to 39, whereas those who did report drinking nevertheless remained abstinent an average of two-thirds of the time. As in the 1-year follow-up, there were few differences among the three treatments, although TSF continued to show a possible slight advantage."
+      },
+      "claims": [
+        {
+          "claimId": "ar-32-q5-abstinence-months-37-39",
+          "claimText": "Almost 30% of the subjects were totally abstinent in months 37 to 39, and those who did report drinking remained abstinent an average of two-thirds of the time.",
+          "claimTerms": [
+            "almost 30% of the subjects were totally abstinent in months 37 to 39",
+            "remained abstinent an average of two-thirds of the time"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-32"
+          ]
+        },
+        {
+          "claimId": "ar-32-q6-few-differences",
+          "claimText": "There were few differences among the three treatments, although twelve-step facilitation continued to show a possible slight advantage.",
+          "claimTerms": [
+            "there were few differences among the three treatments",
+            "a possible slight advantage"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-32"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "cisler-1998-project-match-costs",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=9718102&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "9718102",
+        "doi": "10.15288/jsa.1998.59.503",
+        "sourceSpan": "Costs of delivering a 12-session Cognitive Behavioral Therapy (CBT), a 4-session Motivational Enhancement Therapy (MET) and a 12- session Twelve-Step Facilitation (TSF) treatment over 12 weeks were assessed for three treatment sites at two of the nine Project MATCH locations (Milwaukee, WI, and Providence, RI)."
+      },
+      "claims": [
+        {
+          "claimId": "ar-32-q6-session-counts",
+          "claimText": "Project MATCH compared a 12-session cognitive behavioral therapy, a 4-session motivational enhancement therapy and a 12-session twelve-step facilitation treatment, each over 12 weeks.",
+          "claimTerms": [
+            "12-session Cognitive Behavioral Therapy (CBT)",
+            "4-session Motivational Enhancement Therapy (MET)",
+            "Twelve-Step Facilitation (TSF) treatment over 12 weeks"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-32"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "reisberg-2003-memantine",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=12672860&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "12672860",
+        "doi": "10.1056/NEJMoa013128",
+        "sourceSpan": "Seventy-one patients discontinued treatment prematurely (42 taking placebo and 29 taking memantine). Memantine was not associated with a significant frequency of adverse events. Antiglutamatergic treatment reduced clinical deterioration in moderate-to-severe Alzheimer's disease, a phase associated with distress for patients and burden on caregivers, for which other treatments are not available."
+      },
+      "claims": [
+        {
+          "claimId": "ar-31-q4-discontinuation",
+          "claimText": "Fewer patients discontinued treatment prematurely while taking memantine (29) than while taking placebo (42), and memantine was not associated with a significant frequency of adverse events.",
+          "claimTerms": [
+            "42 taking placebo and 29 taking memantine",
+            "not associated with a significant frequency of adverse events"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "AR-31"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "geddes-2010-balance",
+      "verifiedAgainst": {
+        "spanType": "fulltext",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=20092882&retmode=xml (all but the last sentence) + authors' accepted manuscript in the Oxford University Research Archive, https://ora.ox.ac.uk/objects/uuid:17240470-bd3f-4b5a-b5a9-ca7ff03ea34f (Results, secondary outcomes, one whole sentence); the cache holds that sentence after the PubMed abstract under the PMID",
+        "retrievedAt": "2026-12-27",
+        "pmid": "20092882",
+        "doi": "10.1016/S0140-6736(09)61828-6",
+        "sourceSpan": "The primary outcome was initiation of new intervention for an emergent mood episode, which was compared between groups by Cox regression. Analysis was by intention to treat. This study is registered, number ISRCTN 55261332. 59 (54%) of 110 people in the combination therapy group, 65 (59%) of 110 in the lithium group, and 76 (69%) of 110 in the valproate group had a primary outcome event during follow-up. For people with bipolar I disorder, for whom long-term therapy is clinically indicated, both combination therapy with lithium plus valproate and lithium monotherapy are more likely to prevent relapse than is valproate monotherapy. BALANCE could neither reliably confirm nor refute a benefit of combination therapy compared with lithium monotherapy. The superiority of combination therapy over valproate semisodium was most apparent on manic relapses (HR 0.51, 95% CI 0.32 to 0.80, p=0.003) whereas the superiority of lithium over valproate semisodium was most apparent on depressive relapses (HR 0.63, 95% CI 0.41 to 0.96, p=0.03)."
+      },
+      "claims": [
+        {
+          "claimId": "ar-27-q3-depressive-relapses",
+          "claimText": "Lithium's superiority over valproate was most apparent on depressive relapses (HR 0.63), while the superiority of combination therapy over valproate was most apparent on manic relapses (HR 0.51).",
+          "claimTerms": [
+            "the superiority of lithium over valproate semisodium was most apparent on depressive relapses",
+            "most apparent on manic relapses"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-27"
+          ]
+        },
+        {
+          "claimId": "balance-combination-vs-lithium-alone-not-settled",
+          "claimText": "In bipolar I disorder, lithium alone and lithium plus valproate were each more likely to prevent relapse than valproate alone; the trial could neither confirm nor refute a benefit of the combination over lithium alone.",
+          "claimTerms": [
+            "more likely to prevent relapse than is valproate monotherapy",
+            "could neither reliably confirm nor refute a benefit of combination therapy compared with lithium monotherapy"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "sachs-2007-stepbd-antidepressant",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=17392295&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "17392295",
+        "doi": "10.1056/NEJMoa064135",
+        "sourceSpan": "The primary outcome was the percentage of subjects in each treatment group meeting the criterion for a durable recovery (8 consecutive weeks of euthymia). Forty-two of the 179 subjects (23.5%) receiving a mood stabilizer plus adjunctive antidepressant therapy had a durable recovery, as did 51 of the 187 subjects (27.3%) receiving a mood stabilizer plus a matching placebo (P=0.40). The use of adjunctive, standard antidepressant medication, as compared with the use of mood stabilizers, was not associated with increased efficacy or with increased risk of treatment-emergent affective switch."
+      },
+      "claims": [
+        {
+          "claimId": "ar-26-q2-no-added-benefit",
+          "claimText": "Adding an antidepressant to a mood stabilizer was not associated with increased efficacy: 23.5% had a durable recovery, compared with 27.3% of those given a mood stabilizer plus placebo.",
+          "claimTerms": [
+            "(23.5%) receiving a mood stabilizer plus adjunctive antidepressant therapy had a durable recovery",
+            "(27.3%) receiving a mood stabilizer plus a matching placebo",
+            "was not associated with increased efficacy"
+          ],
+          "direction": "negative",
+          "usedBy": [
+            "AR-26"
+          ]
+        },
+        {
+          "claimId": "ar-26-q4-durable-recovery",
+          "claimText": "About one in four patients in either group had a durable recovery (23.5% and 27.3%).",
+          "claimTerms": [
+            "(23.5%)",
+            "(27.3%)",
+            "durable recovery"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-26"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "reus-2016-apa-dementia-guideline",
+      "verifiedAgainst": {
+        "spanType": "guideline-statement",
+        "sourceEndpoint": "https://psychiatryonline.org/doi/10.1176/appi.books.9780890426807.ap02 (guideline statements, Statement 6, rated 1C, the whole statement); PubMed carries no abstract for the journal article under this PMID, so the cache holds the statement itself",
+        "retrievedAt": "2026-12-27",
+        "pmid": "27133416",
+        "doi": "10.1176/appi.ajp.2015.173501",
+        "sourceSpan": "APA recommends reviewing the clinical response to nonpharmacological interventions prior to nonemergency use of an antipsychotic medication to treat agitation or psychosis in patients with dementia."
+      },
+      "claims": [
+        {
+          "claimId": "ar-23-nonpharmacologic-first",
+          "claimText": "The APA recommends reviewing the clinical response to nonpharmacological interventions before nonemergency use of an antipsychotic to treat agitation or psychosis in patients with dementia.",
+          "claimTerms": [
+            "reviewing the clinical response to nonpharmacological interventions prior to nonemergency use of an antipsychotic medication"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-23"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "schneider-2006-catie-ad",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=17035647&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "17035647",
+        "doi": "10.1056/NEJMoa061240",
+        "sourceSpan": "In this 42-site, double-blind, placebo-controlled trial, 421 outpatients with Alzheimer's disease and psychosis, aggression, or agitation were randomly assigned to receive olanzapine (mean dose, 5.5 mg per day), quetiapine (mean dose, 56.5 mg per day), risperidone (mean dose, 1.0 mg per day), or placebo. Overall, 24% of patients who received olanzapine, 16% of patients who received quetiapine, 18% of patients who received risperidone, and 5% of patients who received placebo discontinued their assigned treatment owing to intolerability (P=0.009). Adverse effects offset advantages in the efficacy of atypical antipsychotic drugs for the treatment of psychosis, aggression, or agitation in patients with Alzheimer's disease."
+      },
+      "claims": [
+        {
+          "claimId": "ar-23-q4-adverse-effects-offset",
+          "claimText": "Adverse effects offset advantages in the efficacy of atypical antipsychotic drugs for psychosis, aggression, or agitation in patients with Alzheimer's disease.",
+          "claimTerms": [
+            "Adverse effects offset advantages in the efficacy of atypical antipsychotic drugs"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "AR-23"
+          ]
+        },
+        {
+          "claimId": "ar-23-q6-trial-arms",
+          "claimText": "Patients were randomly assigned to olanzapine, quetiapine, risperidone or placebo, so the trial did not test a nonpharmacologic approach.",
+          "claimTerms": [
+            "randomly assigned to receive olanzapine",
+            "or placebo"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-23"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "hamann-2005-shared-decisions-schizophrenia",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=16330606&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "16330606",
+        "doi": "10.1176/appi.ajp.162.12.2382",
+        "sourceSpan": "The authors administered the Autonomy Preference Index to 122 inpatients with schizophrenia. The patients expressed a desire for shared decision making that was slightly greater than that of primary care patients."
+      },
+      "claims": [
+        {
+          "claimId": "ar-20-q4-desire-for-shared-decisions",
+          "claimText": "Inpatients with schizophrenia expressed a desire for shared decision making that was slightly greater than that of primary care patients.",
+          "claimTerms": [
+            "inpatients with schizophrenia",
+            "a desire for shared decision making that was slightly greater than that of primary care patients"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-20"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "richards-2016-cobra",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=27461440&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "27461440",
+        "doi": "10.1016/S0140-6736(16)31140-0",
+        "sourceSpan": "BA was non-inferior to CBT (mITT: CBT 8·4 PHQ-9 points [SD 7·5], BA 8·4 PHQ-9 points [7·0], mean difference 0·1 PHQ-9 points [95% CI -1·3 to 1·5], p=0·89; PP: CBT 7·9 PHQ-9 points [7·3]; BA 7·8 [6·5], mean difference 0·0 PHQ-9 points [-1·5 to 1·6], p=0·99). We found that BA, a simpler psychological treatment than CBT, can be delivered by junior mental health workers with less intensive and costly training, with no lesser effect than CBT."
+      },
+      "claims": [
+        {
+          "claimId": "ar-18-cobra-noninferior",
+          "claimText": "Behavioural activation was non-inferior to CBT and can be delivered by junior mental health workers with less intensive and costly training.",
+          "claimTerms": [
+            "BA was non-inferior to CBT",
+            "can be delivered by junior mental health workers with less intensive and costly training"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "AR-18"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "lopez-munoz-2005-chlorpromazine-history",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=16433053&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "16433053",
+        "doi": "10.1080/10401230591002002",
+        "sourceSpan": "Finally, in the context of research on antihistaminic substances in France after World War II (Bovet, Halpern, Ducrot) the chlorpromazine was synthesized at Rhône-Poulenc Laboratories (Charpentier, Courvoisier, Koetschet) in December 1950. Its introduction in anaesthesiology, in the antishock area (lytic cocktails) and \"artificial hibernation\" techniques, is reviewed (Laborit), and its further psychiatric clinical introduction in 1952, with initial discrepancies between the Parisian Val-de-Grâce (Laborit, Hamon, Paraire) and Sainte-Anne (Delay, Deniker) hospital groups."
+      },
+      "claims": [
+        {
+          "claimId": "ar-16-q6-origin",
+          "claimText": "Chlorpromazine was synthesized in December 1950 in the context of research on antihistaminic substances in France, was introduced in anaesthesiology, including \"artificial hibernation\" techniques, and entered psychiatry in 1952.",
+          "claimTerms": [
+            "in the context of research on antihistaminic substances in France",
+            "Its introduction in anaesthesiology",
+            "\"artificial hibernation\" techniques",
+            "psychiatric clinical introduction in 1952"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-16"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "inouye-1999-multicomponent-delirium-prevention",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=10053175&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "10053175",
+        "doi": "10.1056/NEJM199903043400901",
+        "sourceSpan": "The intervention consisted of standardized protocols for the management of six risk factors for delirium: cognitive impairment, sleep deprivation, immobility, visual impairment, hearing impairment, and dehydration. Delirium developed in 9.9 percent of the intervention group as compared with 15.0 percent of the usual-care group, (matched odds ratio, 0.60; 95 percent confidence interval, 0.39 to 0.92). Intervention was associated with significant improvement in the degree of cognitive impairment among patients with cognitive impairment at admission and a reduction in the rate of use of sleep medications among all patients."
+      },
+      "claims": [
+        {
+          "claimId": "ar-14-q1-protocols-not-sleep-aids",
+          "claimText": "The intervention was a set of standardized protocols for six risk factors, sleep deprivation among them, not a sleep aid, and it was associated with a reduction in the rate of use of sleep medications among all patients.",
+          "claimTerms": [
+            "standardized protocols for the management of six risk factors for delirium",
+            "sleep deprivation",
+            "a reduction in the rate of use of sleep medications among all patients"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-14"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "kane-1988-clozapine-treatment-resistant",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=3046553&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "3046553",
+        "doi": "10.1001/archpsyc.1988.01800330013001",
+        "sourceSpan": "This report describes a multicenter clinical trial to assess clozapine's efficacy in the treatment of patients who are refractory to neuroleptics. When a priori criteria were used, 30% of the clozapine-treated patients were categorized as responders compared with 4% of chlorpromazine-treated patients. Clozapine produced significantly greater improvement on the Brief Psychiatric Rating Scale, Clinical Global Impression Scale, and Nurses' Observation Scale for Inpatient Evaluation; this improvement included \"negative\" as well as positive symptom areas."
+      },
+      "claims": [
+        {
+          "claimId": "ar-13-q5-response-30-vs-4",
+          "claimText": "By a priori criteria, 30% of the clozapine-treated patients were categorized as responders, compared with 4% of chlorpromazine-treated patients.",
+          "claimTerms": [
+            "30% of the clozapine-treated patients were categorized as responders compared with 4% of chlorpromazine-treated patients"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "AR-13"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "moncrieff-2003-clozapine-reexamination",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=12893670&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "12893670",
+        "doi": "10.1192/bjp.183.2.161",
+        "sourceSpan": "Ten trials were examined. Recent large-scale studies have not found a substantial advantage for clozapine, especially in terms of a clinically relevant effect. The benefits of clozapine compared with conventional treatment may not be substantial."
+      },
+      "claims": [
+        {
+          "claimId": "ar-13-q5-recent-trials",
+          "claimText": "In a re-examination of ten trials, recent large-scale studies had not found a substantial advantage for clozapine.",
+          "claimTerms": [
+            "Ten trials were examined",
+            "have not found a substantial advantage for clozapine"
+          ],
+          "direction": "negative",
+          "usedBy": [
+            "AR-13"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "tiihonen-2009-fin11",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=19595447&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "19595447",
+        "doi": "10.1016/S0140-6736(09)60742-X",
+        "sourceSpan": "Compared with current use of perphenazine, the highest risk for overall mortality was recorded for quetiapine (adjusted hazard ratio [HR] 1.41, 95% CI 1.09-1.82), and the lowest risk for clozapine (0.74, 0.60-0.91; p=0.0045 for the difference between clozapine vs perphenazine, and p<0.0001 for all other antipsychotic drugs). Long-term cumulative exposure (7-11 years) to any antipsychotic treatment was associated with lower mortality than was no drug use (0.81, 0.77-0.84). Long-term treatment with antipsychotic drugs is associated with lower mortality compared with no antipsychotic use."
+      },
+      "claims": [
+        {
+          "claimId": "ar-12-q4-lower-mortality",
+          "claimText": "Long-term cumulative exposure (7-11 years) to any antipsychotic treatment was associated with lower mortality than was no drug use (0.81).",
+          "claimTerms": [
+            "associated with lower mortality than was no drug use (0.81"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "AR-12"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "taipale-2020-fin20",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=31922669&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "31922669",
+        "doi": "10.1002/wps.20699",
+        "sourceSpan": "The adjusted hazard ratios (aHRs) for any somatic hospitalization and cardiovascular hospitalization were 1.00 (95% CI: 0.98-1.03) and 1.00 (95% CI: 0.92-1.07) during use of any antipsychotic compared to non-exposure periods within the same individual. The aHRs were 0.48 (95% CI: 0.46-0.51) for all-cause mortality, 0.62 (95% CI: 0.57-0.67) for cardiovascular mortality, and 0.52 (95% CI: 0.43-0.62) for suicide mortality during use vs. non-use of any antipsychotic. The most beneficial mortality outcome was associated with use of clozapine in terms of all-cause (aHR=0.39, 95% CI: 0.36-0.43), cardiovascular (aHR=0.55, 95% CI: 0.47-0.64) and suicide mortality (aHR=0.21, 95% CI: 0.15-0.29)."
+      },
+      "claims": [
+        {
+          "claimId": "ar-12-q4-cardiovascular-mortality",
+          "claimText": "The adjusted hazard ratio for cardiovascular mortality was 0.62 (95% CI: 0.57-0.67) during use compared with non-use of any antipsychotic.",
+          "claimTerms": [
+            "0.62 (95% CI: 0.57-0.67) for cardiovascular mortality",
+            "during use vs. non-use of any antipsychotic"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "AR-12"
+          ]
+        },
+        {
+          "claimId": "antipsychotic-use-all-cause-mortality",
+          "claimText": "In a Finnish national cohort, antipsychotic use was associated with about half the all-cause mortality of non-use (aHR 0.48), and mortality was lowest with clozapine (aHR 0.39).",
+          "claimTerms": [
+            "0.48 (95% CI: 0.46-0.51) for all-cause mortality",
+            "during use vs. non-use of any antipsychotic",
+            "associated with use of clozapine in terms of all-cause (aHR=0.39"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "kane-2020-prelapse",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=32667636&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "32667636",
+        "doi": "10.1001/jamapsychiatry.2020.2076",
+        "sourceSpan": "Site randomization assigned 19 clinics to encourage treatment with long-acting aripiprazole monohydrate (aripiprazole once monthly [AOM] condition) and 20 to provide treatment as usual (clinician's choice [CC] condition). For time to first hospitalization, the hazard ratio was 0.56 (95% CI, 0.34- 0.92; P = .02), favoring AOM. Long-acting injectable antipsychotic use by patients with early-phase schizophrenia can significantly delay time to hospitalization, a personally and economically important outcome."
+      },
+      "claims": [
+        {
+          "claimId": "ar-11-q4-first-hospitalization",
+          "claimText": "Encouraging treatment with a long-acting injectable in early-phase schizophrenia delayed the first hospitalization (hazard ratio 0.56).",
+          "claimTerms": [
+            "the hazard ratio was 0.56",
+            "can significantly delay time to hospitalization"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "AR-11"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "leucht-2012-antipsychotic-relapse-prevention",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=22560607&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "22560607",
+        "doi": "10.1016/S0140-6736(12)60239-6",
+        "sourceSpan": "Antipsychotic drugs significantly reduced relapse rates at 1 year (drugs 27%vs placebo 64%; risk ratio [RR] 0·40, 95% CI 0·33-0·49; number needed to treat to benefit [NNTB] 3, 95% CI 2-3). Limited evidence suggested better quality of life (standardised mean difference -0·62, 95% CI -1·15 to -0·09) and fewer aggressive acts (2%vs 12%; RR 0·27, 95% CI 0·15-0·52; NNTB 11, 6-100) with antipsychotic drugs than with placebo. Maintenance treatment with antipsychotic drugs benefits patients with schizophrenia. The advantages of these drugs must be weighed against their side-effects."
+      },
+      "claims": [
+        {
+          "claimId": "ar-11-relapse-1-year",
+          "claimText": "Antipsychotic drugs significantly reduced relapse rates at 1 year (27%, compared with 64% on placebo).",
+          "claimTerms": [
+            "significantly reduced relapse rates at 1 year",
+            "placebo 64%"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "AR-11"
+          ]
+        },
+        {
+          "claimId": "ar-11-q5-quality-of-life-aggression",
+          "claimText": "Limited evidence suggested better quality of life and fewer aggressive acts with antipsychotic drugs than with placebo.",
+          "claimTerms": [
+            "Limited evidence suggested better quality of life",
+            "fewer aggressive acts"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "AR-11"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "carson-2018-moca-cutoff",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=28731508&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "28731508",
+        "doi": "10.1002/gps.4756",
+        "sourceSpan": "Some studies have indicated that the originally suggested cutoff score of 26/30 leads to an inflated rate of false positives, particularly for those of older age and/or lower education. Meta-analysis revealed a cutoff score of 23/30 yielded the best diagnostic accuracy across a range of parameters. A MoCA cutoff score of 23, rather than the initially recommended score of 26, lowers the false positive rate and shows overall better diagnostic accuracy."
+      },
+      "claims": [
+        {
+          "claimId": "ar-10-q6-cutoff",
+          "claimText": "A MoCA cutoff score of 23, rather than the initially recommended score of 26, lowers the false positive rate and shows overall better diagnostic accuracy.",
+          "claimTerms": [
+            "A MoCA cutoff score of 23, rather than the initially recommended score of 26, lowers the false positive rate and shows overall better diagnostic accuracy"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-10"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "elkin-1989-tdcrp",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=2684085&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "2684085",
+        "doi": "10.1001/archpsyc.1989.01810110013002",
+        "sourceSpan": "Patients in all treatments showed significant reduction in depressive symptoms and improvement in functioning over the course of treatment. Significant differences among treatments were present only for the subgroup of patients who were more severely depressed and functionally impaired; here, there was some evidence of the effectiveness of interpersonal psychotherapy with these patients and strong evidence of the effectiveness of imipramine plus clinical management. In contrast, there were no significant differences among treatments, including placebo plus clinical management, for the less severely depressed and functionally impaired patients."
+      },
+      "claims": [
+        {
+          "claimId": "ar-09-q2-less-severe",
+          "claimText": "For the less severely depressed and functionally impaired patients there were no significant differences among treatments, including placebo plus clinical management.",
+          "claimTerms": [
+            "there were no significant differences among treatments, including placebo plus clinical management, for the less severely depressed and functionally impaired patients"
+          ],
+          "direction": "negative",
+          "usedBy": [
+            "AR-09"
+          ]
+        },
+        {
+          "claimId": "ar-09-q4-more-severe",
+          "claimText": "In the more severely depressed and functionally impaired patients, but not in the less severe group, treatments differed: there was strong evidence of the effectiveness of imipramine plus clinical management and some evidence for interpersonal psychotherapy.",
+          "claimTerms": [
+            "present only for the subgroup of patients who were more severely depressed and functionally impaired",
+            "some evidence of the effectiveness of interpersonal psychotherapy",
+            "strong evidence of the effectiveness of imipramine plus clinical management"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "AR-09"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "unutzer-2002-impact",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=12472325&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "12472325",
+        "doi": "10.1001/jama.288.22.2836",
+        "sourceSpan": "A total of 1801 patients aged 60 years or older with major depression (17%), dysthymic disorder (30%), or both (53%). Patients were randomly assigned to the IMPACT intervention (n = 906) or to usual care (n = 895). At 12 months, 45% of intervention patients had a 50% or greater reduction in depressive symptoms from baseline compared with 19% of usual care participants (odds ratio [OR], 3.45; 95% confidence interval [CI], 2.71-4.38; P<.001)."
+      },
+      "claims": [
+        {
+          "claimId": "ar-05-q3-12-months",
+          "claimText": "At 12 months, 45% of intervention patients had a 50% or greater reduction in depressive symptoms from baseline, compared with 19% of usual care participants.",
+          "claimTerms": [
+            "At 12 months, 45% of intervention patients had a 50% or greater reduction in depressive symptoms",
+            "19% of usual care participants"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "AR-05"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "hunkeler-2006-impact-long-term",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=16428253&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "16428253",
+        "doi": "10.1136/bmj.38683.710255.BE",
+        "sourceSpan": "Patients were randomly assigned to a 12 month collaborative care intervention (IMPACT) or usual care for depression. IMPACT patients fared significantly (P < 0.05) better than controls regarding continuation of antidepressant treatment, depressive symptoms, remission of depression, physical functioning, quality of life, self efficacy, and satisfaction with care at 18 and 24 months. Tailored collaborative care actively engages older adults in treatment for depression and delivers substantial and persistent long term benefits."
+      },
+      "claims": [
+        {
+          "claimId": "ar-05-q3-18-24-months",
+          "claimText": "At 18 and 24 months, IMPACT patients still fared significantly better than controls, depressive symptoms and remission of depression included.",
+          "claimTerms": [
+            "IMPACT patients fared significantly",
+            "remission of depression",
+            "at 18 and 24 months"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "AR-05"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "arean-2005-impact-minority-patients",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=15778641&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "15778641",
+        "doi": "10.1097/01.mlr.0000156852.09920.b1",
+        "sourceSpan": "Collaborative Care is significantly more effective than usual care for depressed older adults, regardless of their ethnicity. Intervention effects in ethnic minority participants were similar to those observed in whites."
+      },
+      "claims": [
+        {
+          "claimId": "ar-05-q3-ethnic-minority-patients",
+          "claimText": "Collaborative care was significantly more effective than usual care regardless of ethnicity, and its effects in ethnic minority participants were similar to those observed in whites.",
+          "claimTerms": [
+            "regardless of their ethnicity",
+            "Intervention effects in ethnic minority participants were similar to those observed in whites"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "AR-05"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "del-re-2012-therapist-effects-alliance",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=22922705&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "22922705",
+        "doi": "10.1016/j.cpr.2012.07.002",
+        "sourceSpan": "The patient-therapist ratio (PTR) was a significant moderator of the alliance-outcome correlation. Corroborating previous research, therapist variability in the alliance appears to be more important than patient variability for improved patient outcomes."
+      },
+      "claims": [
+        {
+          "claimId": "ar-04-q4-therapist-variability",
+          "claimText": "Therapist variability in the alliance appears to be more important than patient variability for improved patient outcomes.",
+          "claimTerms": [
+            "therapist variability in the alliance appears to be more important than patient variability for improved patient outcomes"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-04"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "baldwin-2007-therapist-patient-alliance",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=18085902&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "18085902",
+        "doi": "10.1037/0022-006X.75.6.842",
+        "sourceSpan": "Multilevel models were used to explore the relative importance of patient and therapist variability in the alliance as they relate to outcome among 331 patients seen by 80 therapists (therapist average caseload was 4.1). The results indicated that therapist variability in the alliance predicted outcome, whereas patient variability in the alliance was unrelated to outcome."
+      },
+      "claims": [
+        {
+          "claimId": "ar-04-q4-patient-variability",
+          "claimText": "Among 331 patients seen by 80 therapists, therapist variability in the alliance predicted outcome, whereas patient variability in the alliance was unrelated to outcome.",
+          "claimTerms": [
+            "therapist variability in the alliance predicted outcome",
+            "patient variability in the alliance was unrelated to outcome"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "AR-04"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "wampold-2015-common-factors",
+      "verifiedAgainst": {
+        "spanType": "fulltext",
+        "sourceEndpoint": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4592639/ (one whole sentence each from 'Alliance' and 'Treatment differences'; the reference number in the first is removed); the cache holds them after the PubMed abstract under the PMID",
+        "retrievedAt": "2026-12-27",
+        "pmid": "26407772",
+        "doi": "10.1002/wps.20238",
+        "sourceSpan": "The most recent meta-analysis of the alliance included nearly 200 studies involving over 14,000 patients and found that the aggregate correlation between alliance and outcome was about .27, which is equivalent to a Cohen’s d of 0.57, surpassing the threshold for a medium sized effect. Nevertheless, the various meta-analyses for psychotherapies in general or for specific disorders, if they do find differences among various types of treatment, typically find at most differences of approximately d=0.20, the value shown in Figure 1."
+      },
+      "claims": [
+        {
+          "claimId": "ar-04-q5-alliance-vs-treatment",
+          "claimText": "The link between alliance and outcome is equivalent to a d of 0.57, while meta-analyses that find differences among types of treatment typically find at most about d=0.20.",
+          "claimTerms": [
+            "equivalent to a Cohen's d of 0.57",
+            "typically find at most differences of approximately d=0.20"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-04"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "resick-2012-long-term-ptsd",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=22182261&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "22182261",
+        "doi": "10.1037/a0026602",
+        "sourceSpan": "Intention-to-treat (ITT) participants were assessed 5-10 years after participating in the study (M = 6.15, SD = 1.22). Substantial decreases in symptoms due to treatment (as reported in Resick, Nishith, Weaver, Astin, & Feuer, 2002) were maintained throughout the LTFU period, as evidenced by little change over time from posttreatment through follow-up (effect sizes ranging from pr = .03 to .14). The ITT examination of diagnostics indicated that 22.2% of CPT and 17.5% of PE participants met the diagnosis for PTSD according to the Clinician-Administered PTSD Scale (Blake et al., 1995) at the LTFU."
+      },
+      "claims": [
+        {
+          "claimId": "ar-15-q5-ptsd-at-follow-up",
+          "claimText": "When assessed 5-10 years after participating (M = 6.15), 22.2% of CPT and 17.5% of PE participants met the diagnosis for PTSD, so about four in five did not.",
+          "claimTerms": [
+            "assessed 5-10 years after participating in the study (M = 6.15",
+            "22.2% of CPT and 17.5% of PE participants met the diagnosis for PTSD"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "AR-15"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "daray-2026-cssrs-meta-analysis",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=40936460&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "40936460",
+        "doi": "10.1192/bjp.2025.10316",
+        "sourceSpan": "The meta-analysis included 27 studies with independent samples. Suicidal behaviour (pooled odds ratio 3.14, 95% CI 1.86-5.31) and suicide attempts (pooled odds ratio 2.78, 95% CI 1.82-4.24) were predictors of future non-fatal suicide attempts. Two studies linked higher suicidal ideation severity and a history of suicidal behaviour with an increased risk of fatal suicide attempts, though meta-analysis was not feasible for only two studies. Suicidal behaviour, suicide attempts and to a lesser extent suicidal ideation, identified using the C-SSRS, predicted future non-fatal suicide attempts."
+      },
+      "claims": [
+        {
+          "claimId": "ar-21-q5-suicidal-behaviour",
+          "claimText": "Suicidal behaviour (pooled odds ratio 3.14, 95% CI 1.86-5.31) was a predictor of future non-fatal suicide attempts.",
+          "claimTerms": [
+            "Suicidal behaviour (pooled odds ratio 3.14, 95% CI 1.86-5.31)",
+            "predictors of future non-fatal suicide attempts"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "AR-21"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "baldessarini-1996-lithium-discontinuation",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=8909329&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "8909329",
+        "doi": "10.4088/jcp.v57n1001",
+        "sourceSpan": "DSM-IV bipolar disorder patients (N = 161) were pooled from similar samples maintained on lithium for 4.2 +/- 3.1 years. Effects of discontinuing treatment abruptly (1-14 days) or gradually (15-30 days) were compared by survival analysis in clinically closely similar groups. After gradual versus rapid discontinuation, the overall median time to recurrence +/- SE differed by 5.0-fold (20.0 +/- 5.8 vs. 4.0 +/- 0.7 months; p < .0001). These pooled results strengthen the concept or a pharmacodynamic stress factor in early relapse after stopping lithium maintenance and support the conclusion that early recurrence risk can be minimized by discontinuing maintenance treatment gradually in both Type I and II bipolar disorders."
+      },
+      "claims": [
+        {
+          "claimId": "ar-27-q5-gradual-vs-rapid",
+          "claimText": "In 161 pooled patients, the median time to recurrence was 20.0 months when lithium was discontinued gradually (15-30 days) and 4.0 months when it was discontinued abruptly (1-14 days).",
+          "claimTerms": [
+            "abruptly (1-14 days) or gradually (15-30 days)",
+            "(20.0 +/- 5.8 vs. 4.0 +/- 0.7 months"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-27"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "bush-1996-catatonia-rating-scale",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=8686483&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "8686483",
+        "doi": "10.1111/j.1600-0447.1996.tb09814.x",
+        "sourceSpan": "To facilitate the systematic description of catatonic signs, we developed a catatonia rating examination, rating scale and screening instrument. We constructed a 23-item rating scale and a truncated 14-item screening instrument using operationalized definitions of signs ascribed to catatonia in published sources. Seven per cent (15/215) of consecutively admitted patients to an academic psychiatric in-patient facility met criteria for catatonia. It is concluded that catatonia is a distinct, moderately prevalent neuropsychiatric syndrome. The rating scale and screening instrument are reliable and valid."
+      },
+      "claims": [
+        {
+          "claimId": "ar-25-q1-distinct-syndrome",
+          "claimText": "The authors concluded that catatonia is a distinct, moderately prevalent neuropsychiatric syndrome; 15 of 215 consecutively admitted patients met criteria.",
+          "claimTerms": [
+            "catatonia is a distinct, moderately prevalent neuropsychiatric syndrome",
+            "(15/215) of consecutively admitted patients"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "AR-25"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "haussmann-2015-lithium-intoxication",
+      "verifiedAgainst": {
+        "spanType": "fulltext",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pmc&id=PMC4615994 (Haussmann R et al., Int J Bipolar Disord 2015;3:23; the cache holds the abstract and the whole paragraph this span opens)",
+        "retrievedAt": "2026-12-27",
+        "pmid": "26493348",
+        "doi": "10.1186/s40345-015-0040-2",
+        "sourceSpan": "Lithium concentrations should be measured every 2–4 h initially to evaluate treatment efficacy until concentrations approach therapeutic levels (Perrone 2015). If this is the case or if lithium serum levels constantly trend downward, patient lithium concentrations can be measured less frequently (i.e., every 6–12) until symptoms of intoxication resolve (Perrone 2015)."
+      },
+      "claims": [
+        {
+          "claimId": "lithium-toxicity-serial-level-interval",
+          "claimText": "In lithium intoxication, lithium concentrations should be measured every 2–4 h initially; once levels constantly trend downward they can be measured less frequently until symptoms of intoxication resolve.",
+          "claimTerms": [
+            "measured every 2–4 h initially",
+            "constantly trend downward",
+            "measured less frequently"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "cotw_20260803_lithium_ms3",
+            "cotw_20261109_lithium_ms3",
+            "cotw_20261109_lithium_res"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "cipriani-2013-lithium-suicide",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=23814104&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "23814104",
+        "doi": "10.1136/bmj.f3646",
+        "sourceSpan": "48 randomised controlled trials (6674 participants, 15 comparisons) were included. Lithium was more effective than placebo in reducing the number of suicides (odds ratio 0.13, 95% confidence interval 0.03 to 0.66) and deaths from any cause (0.38, 0.15 to 0.95). No clear benefits were observed for lithium compared with placebo in preventing deliberate self harm (0.60, 0.27 to 1.32)."
+      },
+      "claims": [
+        {
+          "claimId": "lithium-fewer-suicides-than-placebo",
+          "claimText": "In a meta-analysis of randomised trials in mood disorders, lithium was more effective than placebo in reducing the number of suicides, with an odds ratio of 0.13 and a wide 95% confidence interval of 0.03 to 0.66.",
+          "claimTerms": [
+            "more effective than placebo in reducing the number of suicides",
+            "odds ratio 0.13, 95% confidence interval 0.03 to 0.66"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "psychopharm_primer.md",
+            "t_mood",
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "ellison-2018-bpd-epidemiology",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=30447724&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "30447724",
+        "doi": "10.1016/j.psc.2018.07.008",
+        "sourceSpan": "Although results vary according to sampling method and assessment method, median point prevalence is roughly 1%, with higher or lower rates in certain community subpopulations. In clinical settings, the prevalence is around 10% to 12% in outpatient psychiatric clinics and 20% to 22% among inpatient clinics."
+      },
+      "claims": [
+        {
+          "claimId": "bpd-prevalence-inpatient",
+          "claimText": "In clinical settings, the prevalence of borderline personality disorder is around 20% to 22% among psychiatric inpatients, against around 10% to 12% in outpatient psychiatric clinics.",
+          "claimTerms": [
+            "20% to 22% among inpatient clinics",
+            "around 10% to 12% in outpatient psychiatric clinics"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "therapy_on_the_unit"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "staniszewska-2019-inpatient-experience",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=30894243&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "30894243",
+        "doi": "10.1192/bjp.2019.22",
+        "sourceSpan": "Studies (72) from 16 countries found four dimensions were consistently related to significantly influencing in-patients' experiences of crisis and recovery-focused care: the importance of high-quality relationships; averting negative experiences of coercion; a healthy, safe and enabling physical and social environment; and authentic experiences of patient-centred care."
+      },
+      "claims": [
+        {
+          "claimId": "inpatient-experience-relationships-coercion",
+          "claimText": "Across 72 studies from 16 countries, four dimensions were consistently related to in-patients' experiences of care; two of them were the importance of high-quality relationships and averting negative experiences of coercion.",
+          "claimTerms": [
+            "the importance of high-quality relationships",
+            "averting negative experiences of coercion",
+            "consistently related"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "therapy_on_the_unit"
+          ]
+        }
+      ]
+    },
+    {
       "sourceId": "lieslehto-2023-bpd-pharmacotherapy-suicide",
       "verifiedAgainst": {
         "spanType": "abstract",
@@ -4813,6 +6362,1088 @@
           "direction": "mixed",
           "usedBy": [
             "t_personality.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "howes-2009-dopamine-version-iii",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=19325164&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "19325164",
+        "doi": "10.1093/schbul/sbp006",
+        "sourceSpan": "Since version II, there have been over 6700 articles about dopamine and schizophrenia. We selectively review these data to provide an overview of the 5 critical streams of new evidence: neurochemical imaging studies, genetic evidence, findings on environmental risk factors, research into the extended phenotype, and animal studies. This hypothesis seeks to be comprehensive in providing a framework that links risk factors, including pregnancy and obstetric complications, stress and trauma, drug use, and genes, to increased presynaptic striatal dopaminergic function. It explains how a complex array of pathological, positron emission tomography, magnetic resonance imaging, and other findings, such as frontotemporal structural and functional abnormalities and cognitive impairments, may converge neurochemically to cause psychosis through aberrant salience and lead to a diagnosis of schizophrenia."
+      },
+      "claims": [
+        {
+          "claimId": "dopamine-version-iii-selective-review",
+          "claimText": "A selective review of the evidence published since version II proposes a framework that links risk factors to increased presynaptic striatal dopaminergic function, and psychosis to aberrant salience.",
+          "claimTerms": [
+            "We selectively review these data",
+            "to increased presynaptic striatal dopaminergic function",
+            "to cause psychosis through aberrant salience"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "geddes-2003-antidepressant-relapse-prevention",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=12606176&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "12606176",
+        "doi": "10.1016/S0140-6736(03)12599-8",
+        "sourceSpan": "Data were pooled from 31 randomised trials (4410 participants). Continuing treatment with antidepressants reduced the odds of relapse by 70% (95% CI 62-78; 2p<0.00001) compared with treatment discontinuation. The average rate of relapse on placebo was 41% compared with 18% on active treatment. The treatment effect seemed to persist for up to 36 months, although most trials were of 12 months' duration, and so the evidence on longer-term treatment requires confirmation."
+      },
+      "claims": [
+        {
+          "claimId": "continuing-antidepressants-odds-of-relapse",
+          "claimText": "Across 31 randomised trials, continuing antidepressants cut the odds of relapse by 70% compared with stopping them: 18% relapsed on active treatment and 41% on placebo.",
+          "claimTerms": [
+            "reduced the odds of relapse by 70%",
+            "41% compared with 18% on active treatment"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "gibbons-2012-fluoxetine-venlafaxine",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=22393205&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "22393205",
+        "doi": "10.1001/archgenpsychiatry.2011.2044",
+        "sourceSpan": "All sponsor-conducted randomized controlled trials of fluoxetine and venlafaxine. Patients in all age and drug groups had significantly greater improvement relative to control patients receiving placebo. The differential rate of improvement was largest for adults receiving fluoxetine (34.6% greater than those receiving placebo). Geriatric patients had the smallest drug-placebo differences, an 18.5% greater rate of improvement, 9.9% for response and 6.5% for remission. Baseline severity could not be shown to affect symptom reduction."
+      },
+      "claims": [
+        {
+          "claimId": "fluoxetine-venlafaxine-every-age-group",
+          "claimText": "In patient-level data from sponsor-conducted trials, fluoxetine and venlafaxine beat placebo in every age group; the rate of improvement was 34.6% greater in adults on fluoxetine, the largest difference, and 18.5% greater in geriatric patients, the smallest, and baseline severity could not be shown to affect symptom reduction.",
+          "claimTerms": [
+            "Patients in all age and drug groups had significantly greater improvement",
+            "34.6% greater than those receiving placebo",
+            "an 18.5% greater rate of improvement",
+            "Baseline severity could not be shown to affect symptom reduction"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "tiihonen-2017-antipsychotics-swedish-cohort",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=28593216&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "28593216",
+        "doi": "10.1001/jamapsychiatry.2017.1322",
+        "sourceSpan": "Prospectively gathered nationwide databases were linked to study the risk of rehospitalization and treatment failure from July 1, 2006, to December 31, 2013, among all patients in Sweden with a schizophrenia diagnosis who were 16 to 64 years of age in 2006 (29 823 patients in the total prevalent cohort; 4603 in the incident cohort of newly diagnosed patients). Within-individual analyses were used for primary analyses, in which each individual was used as his or her own control to eliminate selection bias. Long-acting injectable antipsychotic medications were associated with substantially lower risk of rehospitalization compared with equivalent oral formulations (HR, 0.78; 95% CI, 0.72-0.84 in the total cohort; HR, 0.68; 95% CI, 0.53-0.86 in the incident cohort). Clozapine and long-acting injectable antipsychotic medications were the pharmacologic treatments with the highest rates of prevention of relapse in schizophrenia. The risk of rehospitalization is about 20% to 30% lower during long-acting injectable treatments compared with equivalent oral formulations."
+      },
+      "claims": [
+        {
+          "claimId": "lai-vs-same-drug-by-mouth-rehospitalization",
+          "claimText": "In a nationwide Swedish cohort of patients with schizophrenia, the risk of rehospitalization was about 20% to 30% lower on long-acting injectables than on the same drugs by mouth, and clozapine and long-acting injectables had the highest rates of relapse prevention.",
+          "claimTerms": [
+            "about 20% to 30% lower during long-acting injectable treatments compared with equivalent oral formulations",
+            "Clozapine and long-acting injectable antipsychotic medications were the pharmacologic treatments with the highest rates of prevention of relapse"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "lahteenvuo-2018-bipolar-rehospitalization",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=29490359&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "29490359",
+        "doi": "10.1001/jamapsychiatry.2017.4711",
+        "sourceSpan": "This cohort study examined the risk of psychiatric, cardiovascular, and all-cause hospitalization from January 1, 1987, to December 31, 2012, among all patients in Finland who had been hospitalized for bipolar disorder (N = 18 018; mean follow-up time, 7.2 years) using prospectively gathered nationwide databases for hospitalization and dispensed medications. Results from sensitivity analyses showed consistent beneficial effects only for lithium and for long-acting injections compared with their oral counterparts. Lithium was the most effective mood stabilizer, and long-acting injections the most effective antipsychotics, in preventing hospitalization due to mental or physical illness."
+      },
+      "claims": [
+        {
+          "claimId": "lithium-lai-prevent-hospitalization-bipolar",
+          "claimText": "In a nationwide Finnish cohort of patients who had been hospitalized for bipolar disorder, lithium was the most effective mood stabilizer, and long-acting injections were the most effective antipsychotics, for preventing hospitalization.",
+          "claimTerms": [
+            "Lithium was the most effective mood stabilizer",
+            "long-acting injections the most effective antipsychotics"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "huhn-2014-pharmacotherapy-psychotherapy",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=24789675&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "24789675",
+        "doi": "10.1001/jamapsychiatry.2014.112",
+        "sourceSpan": "We included 61 meta-analyses on 21 psychiatric disorders, which contained 852 individual trials and 137,126 participants. The mean effect size of the meta-analyses was medium (mean, 0.50; 95% CI, 0.41-0.59). Effect sizes of psychotherapies vs placebo tended to be higher than those of medication, but direct comparisons, albeit usually based on few trials, did not reveal consistent differences. Because of the multiple differences in the methods used in pharmacotherapy and psychotherapy trials, indirect comparisons of their effect sizes compared with placebo or no treatment are problematic."
+      },
+      "claims": [
+        {
+          "claimId": "psychotherapy-vs-medication-effect-sizes",
+          "claimText": "Across 61 meta-analyses of 21 psychiatric disorders the mean effect size was 0.50; against placebo, effect sizes tended to be higher for psychotherapies than for medication, but direct comparisons, usually based on few trials, did not show consistent differences.",
+          "claimTerms": [
+            "mean, 0.50",
+            "tended to be higher than those of medication",
+            "did not reveal consistent differences"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "harrer-2025-psychotherapy-12-problems",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=40489181&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "40489181",
+        "doi": "10.1037/bul0000465",
+        "sourceSpan": "We leverage this novel infrastructure to summarize the effect of psychological treatment across 12 mental health problems and trace back the global expansion of psychotherapy research over the past 50 years. Including 1,029 studies with 85,952 patients, our results indicate small to moderate average benefits in treating psychosis (g = 0.32), suicidal ideation (g = 0.34), borderline personality disorder (g = 0.46), and prolonged grief (g = 0.49). In contrast, psychological interventions have large average effects on depression (g = 0.73), problem gambling (g = 0.80), panic (g = 0.83), generalized anxiety (g = 0.86), social anxiety (g = 0.95), obsessive-compulsive (g = 1.18), posttraumatic stress disorder (g = 1.18), and phobias (g = 1.25)."
+      },
+      "claims": [
+        {
+          "claimId": "psychotherapy-effects-by-problem",
+          "claimText": "Across 1,029 studies with 85,952 patients and 12 mental health problems, average effects were small to moderate for psychosis, suicidal ideation, borderline personality disorder and prolonged grief (g 0.32 to 0.49), and large for depression, problem gambling, anxiety disorders, OCD, PTSD and phobias (g 0.73 to 1.25).",
+          "claimTerms": [
+            "small to moderate average benefits in treating psychosis (g = 0.32)",
+            "prolonged grief (g = 0.49)",
+            "large average effects on depression (g = 0.73)",
+            "phobias (g = 1.25)"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "walkup-2008-cams",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=18974308&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "18974308",
+        "doi": "10.1056/NEJMoa0804633",
+        "sourceSpan": "The percentages of children who were rated as very much or much improved on the Clinician Global Impression-Improvement scale were 80.7% for combination therapy (P<0.001), 59.7% for cognitive behavioral therapy (P<0.001), and 54.9% for sertraline (P<0.001); all therapies were superior to placebo (23.7%). Combination therapy was superior to both monotherapies (P<0.001). Both cognitive behavioral therapy and sertraline reduced the severity of anxiety in children with anxiety disorders; a combination of the two therapies had a superior response rate."
+      },
+      "claims": [
+        {
+          "claimId": "cams-combination-superior",
+          "claimText": "In children with anxiety disorders, combining CBT and sertraline was superior to either treatment alone: 80.7% were very much or much improved, against 59.7% with CBT, 54.9% with sertraline and 23.7% with placebo.",
+          "claimTerms": [
+            "Combination therapy was superior to both monotherapies",
+            "80.7% for combination therapy",
+            "superior to placebo (23.7%)"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "comtois-2019-caring-texts-military",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=30758491&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "30758491",
+        "doi": "10.1001/jamapsychiatry.2018.4530",
+        "sourceSpan": "Primary outcomes were current suicidal ideation and suicide risk incidents (hospitalization or medical evacuation). Secondary outcomes were worst-point suicidal ideation, emergency department visits, and suicide attempts. Primary outcomes were nonsignificant. However, participants who received Caring Contacts (172 of 216 participants [79.6%]) had lower odds than those receiving standard care alone (179 of 204 participants [87.7%]) of experiencing any suicidal ideation between baseline and follow-up (odds ratio, 0.56 [95% CI, 0.33-0.95]; P = .03) and fewer had attempted suicide since baseline (21 of 233 [9.0%] in the group receiving Caring Contacts vs 34 of 228 [14.9%] in the standard-care group; odds ratio, 0.52 [95% CI, 0.29-0.92]; P = .03). This trial provides inconsistent results on the effectiveness of caring text messages between primary and secondary outcomes, but this inexpensive and scalable intervention offers promise for preventing suicide attempts and ideation in military personnel."
+      },
+      "claims": [
+        {
+          "claimId": "caring-texts-primary-null-attempts-secondary",
+          "claimText": "Among military personnel at risk of suicide, caring text messages made no significant difference to either primary outcome (current suicidal ideation, suicide risk incidents); among secondary outcomes, fewer people attempted suicide (9.0% vs 14.9%).",
+          "claimTerms": [
+            "Primary outcomes were nonsignificant",
+            "21 of 233 [9.0%]",
+            "34 of 228 [14.9%]",
+            "inconsistent results"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "danielsdottir-2024-aces-twins",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=38446452&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "38446452",
+        "doi": "10.1001/jamapsychiatry.2024.0039",
+        "sourceSpan": "This Swedish twin cohort study used a discordant twin pair design based on monozygotic (MZ) and dizygotic (DZ) twins. A greater number of ACEs was associated with increased odds of any psychiatric disorder in the full cohort (odds ratio [OR] per additional ACE, 1.52; 95% CI, 1.48-1.57). The association remained but ORs per additional ACE were attenuated in DZ (1.29; 95% CI, 1.14-1.47) and MZ (1.20; 95% CI, 1.02-1.40) twin pairs. This study found that associations between ACEs and adult mental health outcomes remained after controlling for shared genetic and environmental factors, which was particularly evident after multiple ACEs or sexual abuse."
+      },
+      "claims": [
+        {
+          "claimId": "aces-associations-remain-in-twins",
+          "claimText": "In Swedish twins, associations between adverse childhood experiences and adult psychiatric disorders weakened but remained after controlling for shared genetic and environmental factors, most evidently after multiple ACEs or sexual abuse.",
+          "claimTerms": [
+            "The association remained but ORs per additional ACE were attenuated",
+            "remained after controlling for shared genetic and environmental factors",
+            "particularly evident after multiple ACEs or sexual abuse"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "semkovska-2010-ect-cognition",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=20673880&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "20673880",
+        "doi": "10.1016/j.biopsych.2010.06.009",
+        "sourceSpan": "Twenty-four cognitive variables (84 studies, 2981 patients) were meta-analyzed. No standardized retrograde amnesia tests were identified. Cognitive abnormalities associated with ECT are mainly limited to the first 3 days posttreatment. Pretreatment functioning levels are subsequently recovered. After 15 days, processing speed, working memory, anterograde memory, and some aspects of executive function improve beyond baseline levels."
+      },
+      "claims": [
+        {
+          "claimId": "ect-cognitive-effects-first-days",
+          "claimText": "On standardized tests, cognitive abnormalities after ECT were mainly limited to the first 3 days, and after 15 days some functions were better than at baseline; no standardized tests of retrograde amnesia were identified.",
+          "claimTerms": [
+            "mainly limited to the first 3 days posttreatment",
+            "improve beyond baseline levels",
+            "No standardized retrograde amnesia tests were identified"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "goodwin-2022-psilocybin-trd",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=36322843&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "36322843",
+        "doi": "10.1056/NEJMoa2206443",
+        "sourceSpan": "Least-squares mean changes from baseline to week 3 in the score were -12.0 for 25 mg, -7.9 for 10 mg, and -5.4 for 1 mg; the difference between the 25-mg group and 1-mg group was -6.6 (95% confidence interval [CI], -10.2 to -2.9; P<0.001) and between the 10-mg group and 1-mg group was -2.5 (95% CI, -6.2 to 1.2; P = 0.18). In the 25-mg group, the incidences of response and remission at 3 weeks, but not sustained response at 12 weeks, were generally supportive of the primary results. In this phase 2 trial involving participants with treatment-resistant depression, psilocybin at a single dose of 25 mg, but not 10 mg, reduced depression scores significantly more than a 1-mg dose over a period of 3 weeks but was associated with adverse effects."
+      },
+      "claims": [
+        {
+          "claimId": "psilocybin-25mg-vs-1mg-week-3",
+          "claimText": "In treatment-resistant depression, a single 25 mg dose of psilocybin lowered depression scores more than a 1 mg dose at 3 weeks (MADRS change −12.0 vs −5.4); 10 mg did not, and the drug was associated with adverse effects.",
+          "claimTerms": [
+            "-12.0 for 25 mg",
+            "-5.4 for 1 mg",
+            "at a single dose of 25 mg, but not 10 mg",
+            "was associated with adverse effects"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "trivedi-2021-adapt-2",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=33497547&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "33497547",
+        "doi": "10.1056/NEJMoa2020214",
+        "sourceSpan": "The weighted average response across the two stages was 13.6% with naltrexone-bupropion and 2.5% with placebo, for an overall treatment effect of 11.1 percentage points (Wald z-test statistic, 4.53; P<0.001). Among adults with methamphetamine use disorder, the response over a period of 12 weeks among participants who received extended-release injectable naltrexone plus oral extended-release bupropion was low but was higher than that among participants who received placebo."
+      },
+      "claims": [
+        {
+          "claimId": "naltrexone-bupropion-methamphetamine-response",
+          "claimText": "In methamphetamine use disorder, extended-release naltrexone plus bupropion beat placebo, though the response was low: 13.6% against 2.5%.",
+          "claimTerms": [
+            "13.6% with naltrexone-bupropion and 2.5% with placebo",
+            "was low but was higher than that among participants who received placebo"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "degenhardt-2023-buprenorphine-methadone",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=37167985&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "37167985",
+        "doi": "10.1016/S2215-0366(23)00095-0",
+        "sourceSpan": "At timepoints beyond 1 month, retention was better for methadone than for buprenorphine: for example, at 6 months, the pooled effect favoured methadone in RCTs (risk ratio 0·76 [95% CI 0·67-0·85]; I·=74·2%; 16 studies, N=3151) and in observational studies (0·77 [0·68-0·86]; I·=98·5%; 21 studies, N=155 111). Evidence from trials and observational studies suggest that treatment retention is better for methadone than for sublingual buprenorphine. Comparative evidence on other outcomes examined showed few statistically significant differences and was generally based on small numbers of studies."
+      },
+      "claims": [
+        {
+          "claimId": "methadone-retention-vs-buprenorphine",
+          "claimText": "Treatment retention was better with methadone than with sublingual buprenorphine; other outcomes showed few statistically significant differences, generally from small numbers of studies.",
+          "claimTerms": [
+            "treatment retention is better for methadone than for sublingual buprenorphine",
+            "few statistically significant differences",
+            "small numbers of studies"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "ogonah-2023-forensic-violence-risk-tools",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=37739584&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "37739584",
+        "doi": "10.1016/S2215-0366(23)00256-0",
+        "sourceSpan": "A meta-analysis was conducted for violent recidivism on 29 independent external validations from 19 studies with at least 100 patients. Pooled AUCs for predicting violent outcomes ranged from 0·72 (0·65-0·79; I2=0%) for H10, to 0·69 for the Historical Clinical Risk Management-20 version 2 (95% CI 0·65-0·72; I2=0%) and Violence Risk Appraisal Guide (0·63-0·75; I2=0%), to 0·64 for the Static-99 (0·53-0·73; I2=45%). Current violence risk assessment tools in forensic mental health have mixed evidence of predictive performance."
+      },
+      "claims": [
+        {
+          "claimId": "hcr20-version-2-auc-violent-recidivism",
+          "claimText": "In forensic populations, version 2 of the HCR-20 had a pooled AUC of 0·69 (95% CI 0·65–0·72) for violent recidivism; overall, the evidence on how well violence risk tools predict was mixed.",
+          "claimTerms": [
+            "0·69 for the Historical Clinical Risk Management-20 version 2",
+            "mixed evidence of predictive performance"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "evidence_inpatient"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "atdjian-2024-cessation-seclusion-restraint",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=37461820&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "37461820",
+        "doi": "10.1176/appi.ps.202100538",
+        "sourceSpan": "The authors describe Pennsylvania State hospitals' nearly 10-year cessation of S-R use via their continuous adherence to 6CS. In contrast, the authors describe the significant decrease in S-R use during the implementation of 6CS at a public psychiatric hospital while under U.S. Department of Justice (DOJ) monitoring and the resumption of high S-R use after DOJ monitoring and adherence to 6CS ended."
+      },
+      "claims": [
+        {
+          "claimId": "pennsylvania-cessation-six-core-strategies",
+          "claimText": "The authors describe a nearly 10-year cessation of seclusion and mechanical restraint in Pennsylvania State hospitals with continuous adherence to the six core strategies.",
+          "claimTerms": [
+            "Pennsylvania State hospitals' nearly 10-year cessation of S-R use",
+            "their continuous adherence to 6CS"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "lin-2023-delirium-tools-older-adults",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=37527704&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "37527704",
+        "doi": "10.1016/j.arr.2023.102025",
+        "sourceSpan": "This study aimed to compare the diagnostic accuracy of the 4 'A's Test (4AT), Nursing Delirium Screening Scale (Nu-DESC), and Confusion Assessment Method (CAM) in detecting delirium among older adults in clinical settings. A total of 38 studies involving 7378 patients were included. The 4AT, Nu-DESC, and CAM had comparable sensitivity in detecting delirium (0.76, 0.78, and 0.80, respectively). However, the specificity of the CAM was higher than that of the 4AT (0.98 vs 0.89, P = .01) and Nu-DESC 0.99 vs 0.90, P = .003). The three tools exhibit comparable sensitivity, and the CAM has the highest specificity."
+      },
+      "claims": [
+        {
+          "claimId": "cam-highest-specificity-of-three-tools",
+          "claimText": "Among hospitalized older adults, the CAM had the highest specificity of three bedside tools (0.98, against 0.89 for the 4AT), with a sensitivity (0.80) comparable to the 4AT and the Nu-DESC.",
+          "claimTerms": [
+            "the CAM has the highest specificity",
+            "comparable sensitivity in detecting delirium",
+            "0.98 vs 0.89"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "evidence_inpatient"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "hshieh-2018-help-meta-analysis",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=30076080&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "30076080",
+        "doi": "10.1016/j.jagp.2018.06.007",
+        "sourceSpan": "Overall, 14 studies demonstrated significant reductions in delirium incidence (odds ratio [OR] 0.47, 95% confidence interval [CI] 0.37-0.59). The Hospital Elder Life Program is effective in reducing incidence of delirium and rate of falls, with a trend toward decreasing length of stay and preventing institutionalization."
+      },
+      "claims": [
+        {
+          "claimId": "help-delirium-incidence-odds",
+          "claimText": "Across 14 studies, the Hospital Elder Life Program roughly halved the odds of incident delirium (odds ratio 0.47, 95% CI 0.37 to 0.59).",
+          "claimTerms": [
+            "14 studies demonstrated significant reductions in delirium incidence",
+            "0.47, 95% confidence interval [CI] 0.37-0.59"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "evidence_inpatient"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "lewis-2022-dexmedetomidine-ventilated-adults",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=35648198&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "35648198",
+        "doi": "10.1007/s00134-022-06712-2",
+        "sourceSpan": "In total, 77 randomized trials (n = 11,997) were included. Compared to other sedatives, dexmedetomidine reduced the risk of delirium (RR 0.67, 95% CI 0.55 to 0.81; moderate certainty), the duration of mechanical ventilation (MD - 1.8 h, 95% CI - 2.89 to - 0.71; low certainty), and ICU length of stay (MD - 0.32 days, 95% CI - 0.42 to - 0.22; low certainty). Dexmedetomidine use increased the risk of bradycardia (RR 2.39, 95% CI 1.82 to 3.13; moderate certainty) and hypotension (RR 1.32, 95% CI 1.07 to 1.63; low certainty). In mechanically ventilated adults, the use of dexmedetomidine compared to other sedatives, resulted in a lower risk of delirium, and a modest reduction in duration of mechanical ventilation and ICU stay, but increased the risks of bradycardia and hypotension."
+      },
+      "claims": [
+        {
+          "claimId": "dexmedetomidine-delirium-ventilated-adults",
+          "claimText": "In mechanically ventilated adults (77 randomized trials), dexmedetomidine lowered the risk of delirium compared with other sedatives (RR 0.67, 95% CI 0.55 to 0.81) but increased the risks of bradycardia and hypotension.",
+          "claimTerms": [
+            "In mechanically ventilated adults",
+            "reduced the risk of delirium (RR 0.67, 95% CI 0.55 to 0.81",
+            "increased the risks of bradycardia and hypotension"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "evidence_inpatient"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "alvarez-marrodan-2014-maccat-t-spanish",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=24216012&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "24216012",
+        "doi": "10.1016/j.medcli.2013.07.029",
+        "sourceSpan": "160 subjects (80 Internal Medicine inpatients, 40 Psychiatric inpatients and 40 healthy controls). Inter-rater reliability: Intraclass correlation coefficient for Understanding=0.98, Appreciation=0.97, Reasoning=0.98, Expressing a choice=0.91. Spanish version of the MacCAT-T is feasible, reliable, and valid for assessing the capacity of patients to consent treatment."
+      },
+      "claims": [
+        {
+          "claimId": "maccat-t-spanish-interrater-reliability",
+          "claimText": "In the Spanish validation of the MacCAT-T (160 people), inter-rater reliability across its four areas ran from an intraclass correlation of 0.91 to 0.98.",
+          "claimTerms": [
+            "Understanding=0.98",
+            "Expressing a choice=0.91",
+            "feasible, reliable, and valid"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "evidence_inpatient"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "sheridan-rains-2019-involuntary-hospitalisation",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=30954479&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "30954479",
+        "doi": "10.1016/S2215-0366(19)30090-2",
+        "sourceSpan": "The median rate of involuntary hospitalisation was 106·4 (IQR 58·5 to 150·9) per 100 000 people, with Austria having the highest (282 per 100 000 individuals) and Italy the lowest (14·5 per 100 000 individuals) most recently available rates. We observed no relationship between annual involuntary hospitalisation rates and any characteristics of the legal framework. Variations between countries were large and for the most part unexplained. We found a higher annual incidence of involuntary hospitalisation to be associated with a lower rate of absolute poverty, with higher GDP and health-care spending per capita, a higher proportion of foreign-born individuals in a population, and larger numbers of inpatient beds, but limitations in ecological research must be noted, and the associations were weak."
+      },
+      "claims": [
+        {
+          "claimId": "involuntary-rates-unexplained-no-legal-link",
+          "claimText": "Most recent rates of involuntary hospitalisation ran from 14·5 per 100 000 people in Italy to 282 in Austria. The variation was mostly unexplained: there was no relationship with the legal framework, and the associations with national wealth and bed numbers were weak.",
+          "claimTerms": [
+            "no relationship between annual involuntary hospitalisation rates and any characteristics of the legal framework",
+            "for the most part unexplained",
+            "the associations were weak"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "evidence_inpatient"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "de-jong-2016-compulsory-admissions",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=27249180&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "27249180",
+        "doi": "10.1001/jamapsychiatry.2016.0501",
+        "sourceSpan": "Our meta-analyses included 13 RCTs comprising 2970 psychiatric patients. The meta-analysis of the RCTs on advance statements showed a significant 23% (RR, 0.77; 95% CI, 0.60-0.98; I2 = 2.2%) (n = 1102) risk reduction in compulsory admissions. In contrast, the RCTs on community treatment orders (RR, 0.95; 95% CI, 0.81-1.10; I2 = 0.0%) (n = 742), compliance enhancement (RR, 0.52; 95% CI, 0.11-2.37; I2 = 55.7%) (n = 250), and integrated treatment (RR, 0.71; 95% CI, 0.49-1.02; I2 = 49.0%) (n = 876) showed no significant risk reduction in compulsory admissions."
+      },
+      "claims": [
+        {
+          "claimId": "advance-statements-compulsory-admissions",
+          "claimText": "Advance statements reduced compulsory admissions (RR 0.77, 95% CI 0.60 to 0.98); community treatment orders, compliance enhancement and integrated treatment showed no significant reduction.",
+          "claimTerms": [
+            "advance statements showed a significant 23% (RR, 0.77; 95% CI, 0.60-0.98",
+            "showed no significant risk reduction in compulsory admissions"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "evidence_inpatient"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "morrato-2010-metabolic-testing",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=20048219&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "20048219",
+        "doi": "10.1001/archgenpsychiatry.2009.179",
+        "sourceSpan": "In 2003, the Food and Drug Administration (FDA) required a warning on diabetes risk for second-generation antipsychotic (SGA) drugs. California, Missouri, and Oregon. Initial testing rates for SGA-treated patients were low (glucose, 27%; lipids, 10%). In a Medicaid-receiving population, baseline glucose and lipid testing for SGA-treated patients was infrequent and showed little change following the diabetes warning and monitoring recommendations."
+      },
+      "claims": [
+        {
+          "claimId": "baseline-metabolic-testing-infrequent",
+          "claimText": "Among Medicaid patients starting a second-generation antipsychotic in California, Missouri and Oregon, baseline testing was infrequent (glucose 27%, lipids 10%) and changed little after the FDA's diabetes warning and the monitoring recommendations.",
+          "claimTerms": [
+            "glucose, 27%; lipids, 10%",
+            "was infrequent and showed little change following the diabetes warning and monitoring recommendations"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "hashimoto-2021-lamotrigine-maintenance-cochrane",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=34523118&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "34523118",
+        "doi": "10.1002/14651858.CD013575.pub2",
+        "sourceSpan": "The estimated risk ratio (RR) for recurrence of manic symptom at one year as measured by the Young Mania Rating Scale (YMRS) was 0.67, (95% confidence interval (CI) 0.51 to 0.87; 3 studies, 663 participants; low-certainty evidence) in favor of lamotrigine. In the comparison between lamotrigine and lithium, efficacy was similar between groups except for recurrence of mania episode at one year. Recurrence of manic symptoms was higher in the lamotrigine group than that of the lithium group (RR 2.13, 95% CI 1.32 to 3.44; 3 studies, 602 participants; moderate-certainty evidence)."
+      },
+      "claims": [
+        {
+          "claimId": "lamotrigine-mania-recurrence-one-year",
+          "claimText": "At one year, manic symptoms recurred less often on lamotrigine than on placebo (RR 0.67; 3 studies; low certainty) but more often than on lithium (RR 2.13; 3 studies; moderate certainty).",
+          "claimTerms": [
+            "was 0.67",
+            "low-certainty evidence) in favor of lamotrigine",
+            "higher in the lamotrigine group than that of the lithium group (RR 2.13",
+            "moderate-certainty evidence"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "goodwin-2004-lamotrigine-lithium-pooled",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=15096085&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "15096085",
+        "doi": "10.4088/jcp.v65n0321",
+        "sourceSpan": "Two clinical trials, prospectively designed for combined analysis, compared placebo, lithium, and lamotrigine for treatment of bipolar I disorder in recently depressed or manic patients. Results of additional analyses adjusted for index mood were similar; however, only lithium was superior to placebo for intervention for mania. Lamotrigine was effective against depression and mania, with more robust activity against depression. Lithium was effective against mania."
+      },
+      "claims": [
+        {
+          "claimId": "lamotrigine-more-robust-against-depression",
+          "claimText": "In two pooled maintenance trials in bipolar I disorder, lamotrigine was effective against depression and mania, with more robust activity against depression; after adjustment for index mood, only lithium was superior to placebo against mania.",
+          "claimTerms": [
+            "effective against depression and mania, with more robust activity against depression",
+            "only lithium was superior to placebo for intervention for mania"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "steinert-2017-psychodynamic-equivalence",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=28541091&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "28541091",
+        "doi": "10.1176/appi.ajp.2017.17010057",
+        "sourceSpan": "Twenty-three randomized controlled trials with 2,751 patients were included. Statistical analyses showed equivalence of psychodynamic therapy to comparison conditions for target symptoms at posttreatment (g=-0.153, 90% equivalence CI=-0.227 to -0.079) and at follow-up (g=-0.049, 90% equivalence CI=-0.137 to -0.038) because both CIs were included in the equivalence interval (-0.25 to 0.25). Results suggest equivalence of psychodynamic therapy to treatments established in efficacy."
+      },
+      "claims": [
+        {
+          "claimId": "psychodynamic-equivalent-to-established-treatments",
+          "claimText": "Across twenty-three randomized trials, psychodynamic therapy was equivalent, for target symptoms, to treatments with established efficacy.",
+          "claimTerms": [
+            "Twenty-three randomized controlled trials",
+            "equivalence of psychodynamic therapy to comparison conditions for target symptoms",
+            "treatments established in efficacy"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "cuijpers-2025-cbt-unified-meta-analyses",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=40238104&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "40238104",
+        "doi": "10.1001/jamapsychiatry.2025.0482",
+        "sourceSpan": "A total of 375 trials (423 comparisons) between CBT and controls were included among 32 968 patients. In this unified series of meta-analyses, CBT was probably effective in the treatment of mental disorders, including major depression, anxiety disorders, PTSD, OCD, and eating disorders, and possibly effective in psychotic and bipolar disorders. However, the effect sizes depended on the type of control condition."
+      },
+      "claims": [
+        {
+          "claimId": "cbt-probably-and-possibly-effective",
+          "claimText": "Across 375 trials, CBT was probably effective for major depression, anxiety disorders, PTSD, OCD and eating disorders, and possibly effective for psychotic and bipolar disorders; effect sizes depended on the control condition.",
+          "claimTerms": [
+            "CBT was probably effective",
+            "possibly effective in psychotic and bipolar disorders",
+            "depended on the type of control condition"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "breilmann-2019-benzodiazepines-panic-cochrane",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=30921478&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "30921478",
+        "doi": "10.1002/14651858.CD010677.pub2",
+        "sourceSpan": "The estimated risk ratio (RR) for a response to treatment was 1.65 (95% confidence interval (CI) 1.39 to 1.96) in favour of benzodiazepines, which corresponds to an estimated number needed to treat for an additional beneficial outcome (NNTB) of 4 (95% CI 3 to 7). We rated the quality of the evidence as low for both primary outcomes. Low-quality evidence shows a possible superiority of benzodiazepine over placebo in the short-term treatment of panic disorders. Moreover, the included studies were only short-term studies and did not examine the long-term efficacy nor the risks of dependency and withdrawal symptoms."
+      },
+      "claims": [
+        {
+          "claimId": "benzodiazepines-panic-response-short-term",
+          "claimText": "In short-term trials in panic disorder, benzodiazepines beat placebo for response (number needed to treat 4), on low-quality evidence; the trials did not examine long-term efficacy or the risks of dependency and withdrawal.",
+          "claimTerms": [
+            "(NNTB) of 4",
+            "Low-quality evidence shows a possible superiority of benzodiazepine over placebo in the short-term treatment",
+            "did not examine the long-term efficacy nor the risks of dependency and withdrawal symptoms"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "tsuda-2014-smoking-olanzapine-clozapine",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=24595134&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "24595134",
+        "doi": "10.1136/bmjopen-2013-004216",
+        "sourceSpan": "We included the studies that investigated the effects of smoking on the concentration to dose (C/D) ratio of olanzapine or clozapine. Seven association studies, comprising 1094 patients (652 smokers and 442 non-smokers) with schizophrenia or other psychiatric disorders, were included in the meta-analysis of olanzapine. The C/D ratio was significantly lower in smokers than in non-smokers (p<0.00001), and the mean difference was -0.75 (ng/mL)/(mg/day) (95% CI -0.89 to -0.61). Four association studies of clozapine were included in the meta-analysis of clozapine, comprising 196 patients (120 smokers and 76 non-smokers) with schizophrenia or other psychiatric disorders. The C/D ratio was significantly lower in smokers than in non-smokers (p<0.00001), and the mean difference was -1.11 (ng/mL)/(mg/day) (95% CI -1.53 to -0.70)."
+      },
+      "claims": [
+        {
+          "claimId": "smoking-lowers-concentration-for-dose",
+          "claimText": "For the same dose, smokers had lower olanzapine and clozapine concentrations than non-smokers.",
+          "claimTerms": [
+            "concentration to dose (C/D) ratio of olanzapine or clozapine",
+            "The C/D ratio was significantly lower in smokers than in non-smokers"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "cristea-2017-bpd-psychotherapies",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=28249086&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "28249086",
+        "doi": "10.1001/jamapsychiatry.2016.4287",
+        "sourceSpan": "Thirty-three trials (2256 participants) were included. For borderline-relevant outcomes combined (symptoms, self-harm, and suicide) at posttest, the investigated psychotherapies were moderately more effective than control interventions in stand-alone designs (g = 0.32; 95% CI, 0.14-0.51) and add-on designs (g = 0.40; 95% CI, 0.15-0.65). Thirteen trials reported borderline-relevant outcomes at follow-up (g = 0.45; 95% CI, 0.15-0.75). Dialectical behavior therapy (g = 0.34; 95% CI, 0.15-0.53) and psychodynamic approaches (g = 0.41; 95% CI, 0.12-0.69) were the only types of psychotherapies more effective than control interventions. Nonetheless, effects are small, inflated by risk of bias and publication bias, and particularly unstable at follow-up."
+      },
+      "claims": [
+        {
+          "claimId": "bpd-psychotherapy-effects-unstable-at-follow-up",
+          "claimText": "For borderline-relevant outcomes, psychotherapies beat control conditions at posttest (g 0.32 in stand-alone designs, 0.40 in add-on designs) and at follow-up (g 0.45), but the effects were inflated by bias and particularly unstable at follow-up.",
+          "claimTerms": [
+            "stand-alone designs (g = 0.32",
+            "add-on designs (g = 0.40",
+            "at follow-up (g = 0.45",
+            "particularly unstable at follow-up"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "cotw_20260827_bpd_res"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "lenze-2023-optimum",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=36867173&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "36867173",
+        "doi": "10.1056/NEJMoa2204462",
+        "sourceSpan": "We conducted a two-step, open-label trial involving adults 60 years of age or older with treatment-resistant depression. The difference between the aripiprazole-augmentation group and the switch-to-bupropion group was 2.79 points (95% CI, 0.56 to 5.02; P = 0.014, with a prespecified threshold P value of 0.017); the between-group differences were not significant for aripiprazole augmentation versus bupropion augmentation or for bupropion augmentation versus a switch to bupropion. Remission occurred in 28.9% of patients in the aripiprazole-augmentation group, 28.2% in the bupropion-augmentation group, and 19.3% in the switch-to-bupropion group. The rate of falls was highest with bupropion augmentation. In older adults with treatment-resistant depression, augmentation of existing antidepressants with aripiprazole improved well-being significantly more over 10 weeks than a switch to bupropion and was associated with a numerically higher incidence of remission."
+      },
+      "claims": [
+        {
+          "claimId": "aripiprazole-augmentation-vs-switch-older-adults",
+          "claimText": "In adults 60 or older with treatment-resistant depression, augmentation with aripiprazole improved well-being significantly more over 10 weeks than a switch to bupropion, with a numerically higher remission rate (28.9% vs 19.3%); it was not significantly better than augmentation with bupropion.",
+          "claimTerms": [
+            "improved well-being significantly more over 10 weeks than a switch to bupropion",
+            "a numerically higher incidence of remission",
+            "were not significant for aripiprazole augmentation versus bupropion augmentation"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "cotw_20261005_mddaug_res"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "cipriani-2011-acute-mania-nma",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=21851976&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "21851976",
+        "doi": "10.1016/S0140-6736(11)60873-8",
+        "sourceSpan": "The main outcomes were the mean change on mania rating scales and the number of patients who dropped out of the allocated treatment at 3 weeks. Haloperidol (standardised mean difference [SMD] -0·56 [95% CI -0·69 to -0·43]), risperidone (-0·50 [-0·63 to -0·38), olanzapine (-0·43 [-0·54 to -0·32], lithium (-0·37 [-0·63 to -0·11]), quetiapine (-0·37 [-0·51 to -0·23]), aripiprazole (-0·37 [-0·51 to -0·23]), carbamazepine (-0·36 [-0·60 to -0·11], asenapine (-0·30 [-0·53 to -0·07]), valproate (-0·20 [-0·37 to -0·04]), and ziprasidone (-0·20 [-0·37 to -0·03]) were significantly more effective than placebo, whereas gabapentin, lamotrigine, and topiramate were not. Overall, antipsychotic drugs were significantly more effective than mood stabilisers. Risperidone, olanzapine, and haloperidol should be considered as among the best of the available options for the treatment of manic episodes."
+      },
+      "claims": [
+        {
+          "claimId": "antipsychotics-vs-mood-stabilisers-acute-mania",
+          "claimText": "In acute mania, antipsychotic drugs were overall significantly more effective than mood stabilisers, and risperidone, olanzapine and haloperidol were among the best options.",
+          "claimTerms": [
+            "antipsychotic drugs were significantly more effective than mood stabilisers",
+            "among the best of the available options"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "cotw_20260928_mania_res"
+          ]
+        },
+        {
+          "claimId": "lamotrigine-gabapentin-topiramate-acute-mania-null",
+          "claimText": "In acute mania, lamotrigine, gabapentin and topiramate were not significantly more effective than placebo.",
+          "claimTerms": [
+            "whereas gabapentin, lamotrigine, and topiramate were not"
+          ],
+          "direction": "negative",
+          "usedBy": [
+            "cotw_20260928_mania_res",
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "project-beta-deescalation-2012",
+      "verifiedAgainst": {
+        "spanType": "fulltext",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pmc&id=PMC3298202 (Richmond JS et al., West J Emerg Med 2012;13(1):17-25; section 'Guideline: Staff Must Be Adequately Trained', three whole sentences from two passages); the cache holds those sentences after the PubMed abstract under the PMID",
+        "retrievedAt": "2026-12-28",
+        "pmid": "22461917",
+        "doi": "10.5811/westjem.2011.9.6864",
+        "sourceSpan": "This training is analogous to advanced cardiovascular life support training, ie, knowledge about skills can be taught in a classroom or can be learned from a book, but skills come only with practice. De-escalation skills can be learned by role playing and can be practiced in day-by-day encounters with nonagitated patients who are considered to be difficult in the sense of not conforming to what the clinician expects. However, it is the consensus of Project BETA De-escalation Workgroup members that verbal de-escalation frequently can be successful in less than 5 minutes."
+      },
+      "claims": [
+        {
+          "claimId": "beta-deescalation-under-5-minutes-consensus",
+          "claimText": "By the consensus of the Project BETA De-escalation Workgroup, verbal de-escalation can frequently be successful in less than 5 minutes.",
+          "claimTerms": [
+            "it is the consensus of Project BETA De-escalation Workgroup members",
+            "frequently can be successful in less than 5 minutes"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient"
+          ]
+        },
+        {
+          "claimId": "beta-deescalation-skills-come-with-practice",
+          "claimText": "De-escalation skills come only with practice and can be learned by role playing.",
+          "claimTerms": [
+            "skills come only with practice",
+            "can be learned by role playing"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "cotw_20270104_deescalation_ms3.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "yildiz-2023-bipolar-depression-nma",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=37595997&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "37595997",
+        "doi": "10.1016/S2215-0366(23)00199-2",
+        "sourceSpan": "We analysed data from 101 randomised controlled trials covering 20 081 participants, 8063 men (41·7%) and 11 263 women (58·3%; sex not available in four studies), mean age 41·0 years (range of means 28·7-53·6 years), and 68 medications and placebo. With moderate confidence in the evidence, olanzapine plus fluoxetine, quetiapine, olanzapine, lurasidone, lumateperone, cariprazine, and lamotrigine were more efficacious than placebo in reducing depressive symptoms, with SMDs ranging from 0·41 (95% CI 0·19-0·64) for olanzapine plus fluoxetine to 0·16 (0·03-0·29) for lamotrigine. Several other drugs might also be efficacious, but the confidence in the evidence was very low to low."
+      },
+      "claims": [
+        {
+          "claimId": "bipolar-depression-seven-options-moderate-confidence",
+          "claimText": "In acute bipolar depression, with moderate confidence in the evidence, olanzapine plus fluoxetine, quetiapine, olanzapine, lurasidone, lumateperone, cariprazine and lamotrigine were more efficacious than placebo; lamotrigine had the smallest effect (SMD 0·16).",
+          "claimTerms": [
+            "With moderate confidence in the evidence",
+            "quetiapine, olanzapine, lurasidone, lumateperone, cariprazine, and lamotrigine were more efficacious than placebo",
+            "0·16 (0·03-0·29) for lamotrigine"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "mccauley-2018-dbt-adolescents",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=29926087&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "29926087",
+        "doi": "10.1001/jamapsychiatry.2018.1109",
+        "sourceSpan": "Treatment duration was 6 months. Significant advantages were found for DBT on all primary outcomes after treatment: suicide attempts (65 [90.3%] of 72 receiving DBT vs 51 [78.9%] of 65 receiving IGST with no suicide attempts; odds ratio [OR], 0.30; 95% CI, 0.10-0.91), nonsuicidal self-injury (41 [56.9%] of 72 receiving DBT vs 26 [40.0%] of 65 receiving IGST with no self-injury; OR, 0.32; 95% CI, 0.13-0.70), and self-harm (39 [54.2%] of 72 receiving DBT vs 24 [36.9%] of 65 receiving IGST with no self-harm; OR, 0.33; 95% CI, 0.14-0.78). The advantage of DBT decreased, with no statistically significant between-group differences from 6 to 12 months (OR, 0.65; 95% CI, 0.12-3.36; P = .61)."
+      },
+      "claims": [
+        {
+          "claimId": "dbt-adolescents-after-treatment-and-follow-up",
+          "claimText": "In adolescents at high risk of suicide, 6 months of DBT did better than supportive therapy on suicide attempts and nonsuicidal self-injury after treatment, with no statistically significant differences between groups from 6 to 12 months.",
+          "claimTerms": [
+            "Treatment duration was 6 months",
+            "Significant advantages were found for DBT on all primary outcomes after treatment",
+            "no statistically significant between-group differences from 6 to 12 months"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "stetler-2011-depression-hpa",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=21257974&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "21257974",
+        "doi": "10.1097/PSY.0b013e31820ad12b",
+        "sourceSpan": "Although depressed individuals tended to display increased cortisol (d = 0.60; 95% confidence interval [CI], 0.54-0.66) and adrenocorticotropic hormone levels (d = 0.28; 95% CI, 0.16-0.41), they did not display elevations in corticotropin-releasing hormone (d = 0.02; 95% CI, -0.47-0.51). The magnitude of the cortisol effect was reduced by almost half (d = 0.33; 95% CI, 0.21-0.45) when analyses were limited to studies that met minimal methodological standards. Such a link is strongest among older inpatients who display melancholic or psychotic features of depression."
+      },
+      "claims": [
+        {
+          "claimId": "cortisol-in-depression-by-study-quality",
+          "claimText": "Depressed people tended to have higher cortisol than people without depression (d = 0.60), but the effect fell to 0.33 in studies that met minimal methodological standards; the link with HPA hyperactivity was strongest among older inpatients with melancholic or psychotic features.",
+          "claimTerms": [
+            "increased cortisol (d = 0.60",
+            "d = 0.33",
+            "minimal methodological standards",
+            "strongest among older inpatients who display melancholic or psychotic features of depression"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "mcknight-2012-lithium-toxicity",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=22265699&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "22265699",
+        "doi": "10.1016/S0140-6736(11)61516-X",
+        "sourceSpan": "The prevalence of clinical hypothyroidism was increased in patients taking lithium compared with those given placebo (odds ratio [OR] 5·78, 95% CI 2·00-16·67; p=0·001), and thyroid stimulating hormone was increased on average by 4·00 iU/mL (95% CI 3·90-4·10, p<0·0001)."
+      },
+      "claims": [
+        {
+          "claimId": "lithium-clinical-hypothyroidism-vs-placebo",
+          "claimText": "Clinical hypothyroidism was more common in patients taking lithium than in those given placebo (OR 5·78, 95% CI 2·00–16·67).",
+          "claimTerms": [
+            "The prevalence of clinical hypothyroidism was increased in patients taking lithium compared with those given placebo",
+            "5·78"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "fayyad-2017-adult-adhd-world-mental-health",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=27866355&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "27866355",
+        "doi": "10.1007/s12402-016-0208-3",
+        "sourceSpan": "The current report expands those previous findings to the 20 nationally or regionally representative WMH surveys that have now collected data on adult ADHD. Current DSM-IV/CIDI adult ADHD prevalence averaged 2.8% across surveys and was higher in high (3.6%)- and upper-middle (3.0%)- than low-/lower-middle (1.4%)-income countries. Conditional prevalence of current ADHD averaged 57.0% among childhood cases and 41.1% among childhood subthreshold cases."
+      },
+      "claims": [
+        {
+          "claimId": "adult-adhd-prevalence-and-persistence-wmh",
+          "claimText": "Across 20 World Mental Health Surveys, current adult ADHD averaged 2.8%, and 57.0% of childhood cases still had ADHD as adults.",
+          "claimTerms": [
+            "20 nationally or regionally representative WMH surveys",
+            "averaged 2.8% across surveys",
+            "averaged 57.0% among childhood cases"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "olagunju-2024-adult-adhd-review",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=39172673&retmode=xml",
+        "retrievedAt": "2026-12-27",
+        "pmid": "39172673",
+        "doi": "",
+        "sourceSpan": "ADHD diagnosed in childhood often persists into adulthood, with 14.6% of U.S. adults meeting the Diagnostic and Statistical Manual of Mental Disorders, 5th ed., criteria for ADHD."
+      },
+      "claims": [
+        {
+          "claimId": "adult-adhd-us-prevalence-afp-review",
+          "claimText": "The review states that 14.6% of U.S. adults meet DSM-5 criteria for ADHD, and that ADHD diagnosed in childhood often persists into adulthood.",
+          "claimTerms": [
+            "often persists into adulthood",
+            "14.6% of U.S. adults"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "canmat-isbd-bipolar-2018",
+      "verifiedAgainst": {
+        "spanType": "guideline-statement",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pmc&id=PMC5947163 (section on inadequate response in acute mania, one whole sentence); the cache holds it after the PubMed abstract under the PMID",
+        "retrievedAt": "2026-12-28",
+        "pmid": "29536616",
+        "doi": "10.1111/bdi.12609",
+        "sourceSpan": "An exception is that, despite level 1 evidence for monotherapy with paliperidone and ziprasidone, we do not recommend combination therapy with these agents due to lack of evidence for additional efficacy (see “No specific recommendation/agents that require further study” below)."
+      },
+      "claims": [
+        {
+          "claimId": "acute-mania-paliperidone-not-in-combination",
+          "claimText": "For acute mania, the guideline does not recommend combination therapy with paliperidone, for lack of evidence of additional efficacy.",
+          "claimTerms": [
+            "we do not recommend combination therapy with these agents",
+            "lack of evidence for additional efficacy"
+          ],
+          "direction": "negative",
+          "usedBy": [
+            "cotw_20270104_deescalation_res.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "papageorgiou-2002-advance-directives",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=12456522&retmode=xml",
+        "retrievedAt": "2026-12-28",
+        "pmid": "12456522",
+        "doi": "10.1192/bjp.181.6.513",
+        "sourceSpan": "In a randomised controlled trial in two psychiatric services in inner London, 156 in-patients about to be discharged from compulsory treatment under the Mental Health Act were recruited. The trial compared usual psychiatric care with usual care plus the completion of an advance directive. The primary outcome was the rate of compulsory readmission. Fifteen patients (19%) in the intervention group and 16 (21%) in the control group were readmitted compulsorily within 1 year of discharge. There was no difference in the numbers of compulsory readmissions, numbers of patients readmitted voluntarily, days spent in hospital or satisfaction with psychiatric services. Users' advance instruction directives had little observable impact on the outcome of care at 12 months."
+      },
+      "claims": [
+        {
+          "claimId": "inpatient-advance-directive-no-readmission-difference",
+          "claimText": "In a randomized trial of 156 inpatients about to be discharged from compulsory treatment, there was no difference in compulsory readmission within 1 year: 19% with an advance directive and 21% with usual care.",
+          "claimTerms": [
+            "156 in-patients about to be discharged from compulsory treatment",
+            "There was no difference in the numbers of compulsory readmissions",
+            "little observable impact"
+          ],
+          "direction": "negative",
+          "usedBy": [
+            "cotw_20270104_deescalation_ms3.md",
+            "cotw_20270104_deescalation_res.md"
           ]
         }
       ]

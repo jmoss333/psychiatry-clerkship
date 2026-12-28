@@ -734,7 +734,7 @@ test('no "three scenarios" copy survives', () => {
   })(cur);
   assert.ok(found.length >= 2, 'curriculum.json carries the tool blurb and aliases');
   for (const x of found) assert.doesNotMatch(JSON.stringify(x), THREE);
-  assert.ok(found.some((x) => x === 'Rehearse eight family conversations, then debrief four conversation skills. Draft, pending faculty review.'));
+  assert.ok(found.some((x) => x === 'Rehearse eight family conversations, then debrief four conversation skills.'));
   const common = readFileSync(new URL('../13_Faculty_Resources/_automation/site_build/common.py', import.meta.url), 'utf8');
   const line = common.split('\n').find((l) => l.includes('"family-meeting-sim.html":'));
   assert.ok(line && /struggling parent/.test(line) && /firearm/.test(line));

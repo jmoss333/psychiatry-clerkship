@@ -179,11 +179,40 @@ def test_held_landmark_recording_leaves_a_note_beside_its_paper():
             "a recording with no hold must stay"
         with open(page, encoding="utf-8") as fh:
             assert fh.read() == ("# Landmarks\n\n"
-                                 + entry % ("Held 2006", media_guard.HELD_NOTE, "held") + kept), \
-                "only the held player may change, and its title and paper link must stay"
+                                 + (entry % ("Held 2006", "", "held")).replace(
+                                     "_1:48_\n", media_guard.HELD_NOTE) + kept), \
+                "the held entry gives up its player and its length, and keeps its title and paper link"
         assert noted == 1, "must count the players it replaced, got %r" % (noted,)
         assert _stops(lambda: strip_missing_media(out, verbose=False)) is None, \
             "a reading whose held players are all text must build"
+    finally:
+        shutil.rmtree(out, ignore_errors=True)
+
+
+def test_landmark_reading_says_how_many_recordings_play():
+    # Known miss: half of the entries said that their recording was off, under an opening line that
+    # still promised fifty of them.
+    out = tempfile.mkdtemp(prefix="mediaguard_test_")
+    try:
+        records = [{"file": "audio/%02d_LM.m4a" % n, "served": n > 1} for n in (1, 2, 3)]
+        listing = _built_site(out, records, [])
+        page = os.path.join(out, "content", "landmark_trials.md")
+        opening = "# Landmarks\n\n> Three papers as audio overviews.\n\n"
+        entries = "".join('## Theme %d\n**Paper %d**  \u00b7  _1:48_\n'
+                          '<audio controls preload="none" src="audio/%02d_LM.m4a"></audio>\n\n' % (n, n, n)
+                          for n in (1, 2, 3))
+        _w(page, opening + entries)
+        held = media_guard.strip_held_audio(out, listing, verbose=False)
+        media_guard.note_held_audio(out, held, verbose=False)
+        with open(page, encoding="utf-8") as fh:
+            text = fh.read()
+        assert text.startswith(opening + media_guard.PLAYING_NOW % (2, 3) + "\n\n## Theme 1\n"), \
+            "the count belongs between the opening and the first theme, got %r" % (text[:220],)
+
+        _w(page, opening + entries)
+        media_guard.note_held_audio(out, [], verbose=False)
+        with open(page, encoding="utf-8") as fh:
+            assert fh.read() == opening + entries, "with nothing held back the page needs no count"
     finally:
         shutil.rmtree(out, ignore_errors=True)
 
@@ -202,6 +231,61 @@ def test_note_never_replaces_a_weekly_page_player():
             "a weekly page playing a held recording must still stop the build, got %r" % (message,)
     finally:
         shutil.rmtree(out, ignore_errors=True)
+
+
+def _reading_with_one_landmark(out, served):
+    """A built landmark reading with one older recording, and the paper's narration that replaces it."""
+    listing = _built_site(out, [{"file": "audio/09_LM_old.m4a", "served": served}], [])
+    entry = ('# Landmarks\n\n**Paper 1998**  \u00b7  _1:48_\n%s\n'
+             '<a href="https://doi.org/10.1/paper" target="_blank" rel="noopener">Paper (DOI)</a>\n')
+    page = os.path.join(out, "content", media_guard.LANDMARK_PAGE)
+    _w(page, entry % '<audio controls preload="none" src="audio/09_LM_old.m4a"></audio>')
+    src = media_guard.AUDIO_ORIGIN + "/listen/v1/papers/paper_1998--0a1b2c3.mp3"
+    papers = {"Paper 1998": {"src": src, "secs": 92, "replaces": "09_LM_old.m4a"},
+              "Elsewhere 1999": {"src": src, "secs": 60, "replaces": None}}
+    return page, papers, media_guard.strip_held_audio(out, listing, verbose=False)
+
+
+def test_paper_recorded_again_plays_where_its_held_recording_was():
+    out = tempfile.mkdtemp(prefix="mediaguard_test_")
+    try:
+        page, papers, held = _reading_with_one_landmark(out, served=False)
+        assert media_guard.play_voiced_papers(out, papers, held, verbose=False) == 1
+        assert media_guard.note_held_audio(out, held, verbose=False) == 0, \
+            "a paper that has been recorded again must not also say that its recording is off"
+        with open(page, encoding="utf-8") as fh:
+            assert fh.read() == (
+                "# Landmarks\n\n**Paper 1998**  \u00b7  _1:32_<br>_AI narration in Dr. Moss's voice_\n"
+                '<audio controls preload="none" src="%s"></audio>\n'
+                '<a href="https://doi.org/10.1/paper" target="_blank" rel="noopener">Paper (DOI)</a>\n'
+                % papers["Paper 1998"]["src"]), "only the length and the player may change"
+        assert _stops(lambda: strip_missing_media(out, verbose=False)) is None, \
+            "a narration is on the audio host, so the build must not look for its file"
+    finally:
+        shutil.rmtree(out, ignore_errors=True)
+
+
+def test_paper_recorded_again_stops_the_build_when_it_has_no_place():
+    # Two recordings of one paper, or a new one that never appears, would both pass in silence.
+    out = tempfile.mkdtemp(prefix="mediaguard_test_")
+    try:
+        page, papers, held = _reading_with_one_landmark(out, served=True)
+        message = _stops(lambda: media_guard.play_voiced_papers(out, papers, held, verbose=False))
+        assert message and "Paper 1998" in message and '"served": false for audio/09_LM_old.m4a' in message, \
+            "the older recording must be held back first, got %r" % (message,)
+        _w(page, "# Landmarks\n\nNothing plays here.\n")
+        message = _stops(lambda: media_guard.play_voiced_papers(out, papers, ["09_LM_old.m4a"], verbose=False))
+        assert message and "expected one player for audio/09_LM_old.m4a" in message, "got %r" % (message,)
+    finally:
+        shutil.rmtree(out, ignore_errors=True)
+
+
+def test_site_build_puts_the_new_recording_in_before_noting_the_held_one():
+    here = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(here, "build_deploy.py"), encoding="utf-8") as fh:
+        build = fh.read()
+    assert ("play_voiced_papers(OUT, _narration_index.papers(LIB), _held_audio)\n"
+            "note_held_audio(OUT, _held_audio)\nstrip_missing_media(OUT)\n") in build
 
 
 def test_site_build_applies_the_hold_between_linking_and_fingerprinting():

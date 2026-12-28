@@ -303,8 +303,10 @@ them) and any **DOIs/PMIDs** cited in curriculum text still resolve — via `doi
 Failures become idempotent issues (a no-HTTP-response is capped at P1 to avoid false P0 pages from
 bot-blocking). The scanner skips imported/archive-only citation copies so faculty issues route to
 live curriculum surfaces first. DOI checks stop at the DOI.org redirect layer: a DOI.org 3xx redirect
-counts as resolved, even if the downstream publisher blocks automation with 403. Stdlib-only; no extra
-secret. Test:
+counts as resolved, even if the downstream publisher blocks automation with 403. If doi.org or NCBI
+cannot be reached (no response, 401/403 or 5xx), an exact OpenAlex match on the same DOI or PMID counts
+instead and is named in the collector log; a match OpenAlex marks retracted is filed as a finding, and a
+404 from doi.org is never overruled. Stdlib-only; no extra secret. Test:
 
 ```
 python3 bin/run_citation_check.py --self-test                 # offline logic check

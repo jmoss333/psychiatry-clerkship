@@ -358,7 +358,9 @@ FAMILY_EVIDENCE_2026_11_BATCH2_IDS = {
 ALL_SOURCE_IDS = ALL_SOURCE_IDS | FAMILY_EVIDENCE_2026_11_BATCH2_IDS
 # ODDESSI carries a published correction (PMID 42721996); its text could not be retrieved on
 # 2026-11-22, which the identity note records. correctionStatus "corrected", pending faculty review.
-FAMILY_EVIDENCE_2026_11_CORRECTED_IDS = {"pilling-2026-oddessi"}
+# The Rodolico network meta-analysis carries one too (PMID 35218693), found 2026-12-27 when Therapy
+# on the Unit began to cite the paper; its text could not be read either, and the note says so.
+FAMILY_EVIDENCE_2026_11_CORRECTED_IDS = {"pilling-2026-oddessi", "rodolico-2022-family-nma"}
 VALIDATE = Path(__file__).with_name("validate.py")
 REGISTRY_CLI = Path(__file__).with_name("registry.py")
 ZOTERO_CONFIG_PATH = Path(__file__).with_name("zotero_config.json")
@@ -468,10 +470,92 @@ GAD_CLINIC_PAGE_2026_11_IDS = {
     "mayo-wilson-2014-social-anxiety-nma", "wolitzky-taylor-2008-specific-phobia",
 }
 ALL_SOURCE_IDS |= GAD_CLINIC_PAGE_2026_11_IDS
+# Papers that a corrected note in the landmark quizzes names (2026-12-27).
+QUIZ_CREDITS_2026_12_IDS = {
+    "barlow-2000-cbt-imipramine-panic", "inouye-1990-confusion-assessment-method",
+    "inouye-2001-nurse-recognition-delirium", "siddiqi-2006-delirium-occurrence", "wei-2008-cam-review",
+    "sackeim-2001-post-ect-continuation", "leucht-2013-antipsychotics-nma",
+    "mcknight-2019-lithium-acute-mania-cochrane", "swann-1997-depression-during-mania",
+    "guo-2015-measurement-based-care", "dollar-2020-mbc-implementation",
+    "mann-2005-suicide-prevention-strategies", "reinares-2008-caregiver-psychoeducation-bipolar",
+    "miklowitz-2003-family-focused-therapy", "robinson-2015-first-episode-prescriptions",
+    "project-match-1998-three-year-outcomes", "cisler-1998-project-match-costs", "reisberg-2003-memantine",
+    "geddes-2010-balance", "sachs-2007-stepbd-antidepressant", "reus-2016-apa-dementia-guideline",
+    "schneider-2006-catie-ad", "hamann-2005-shared-decisions-schizophrenia", "richards-2016-cobra",
+    "lopez-munoz-2005-chlorpromazine-history", "inouye-1999-multicomponent-delirium-prevention",
+    "kane-1988-clozapine-treatment-resistant", "moncrieff-2003-clozapine-reexamination",
+    "tiihonen-2009-fin11", "taipale-2020-fin20", "kane-2020-prelapse",
+    "leucht-2012-antipsychotic-relapse-prevention", "carson-2018-moca-cutoff", "elkin-1989-tdcrp",
+    "unutzer-2002-impact", "hunkeler-2006-impact-long-term", "arean-2005-impact-minority-patients",
+    "del-re-2012-therapist-effects-alliance", "baldwin-2007-therapist-patient-alliance",
+    "wampold-2015-common-factors", "resick-2012-long-term-ptsd", "daray-2026-cssrs-meta-analysis",
+    "baldessarini-1996-lithium-discontinuation",
+}
+ALL_SOURCE_IDS |= QUIZ_CREDITS_2026_12_IDS
+# Lithium-level schedule in the 2026-08-03 and 2026-11-09 lithium cases (library check, 2026-12-27).
+ALL_SOURCE_IDS |= {"haussmann-2015-lithium-intoxication"}
+# Two sources for Therapy on the Unit: inpatient prevalence of borderline personality disorder, and
+# what shapes patients' experience of an inpatient stay (library check, 2026-12-27).
+ALL_SOURCE_IDS |= {"ellison-2018-bpd-epidemiology", "staniszewska-2019-inpatient-experience"}
+# Papers behind the sentences corrected by the study-finding check of 2026-12-27: The Psychiatry Canon,
+# Evidence-Based Inpatient Psychiatry, the rounds questions and three resident cases.
+STUDY_FINDINGS_2026_12_IDS = {
+    "howes-2009-dopamine-version-iii",
+    "geddes-2003-antidepressant-relapse-prevention",
+    "gibbons-2012-fluoxetine-venlafaxine",
+    "tiihonen-2017-antipsychotics-swedish-cohort",
+    "lahteenvuo-2018-bipolar-rehospitalization",
+    "huhn-2014-pharmacotherapy-psychotherapy",
+    "harrer-2025-psychotherapy-12-problems",
+    "walkup-2008-cams",
+    "comtois-2019-caring-texts-military",
+    "danielsdottir-2024-aces-twins",
+    "semkovska-2010-ect-cognition",
+    "goodwin-2022-psilocybin-trd",
+    "trivedi-2021-adapt-2",
+    "degenhardt-2023-buprenorphine-methadone",
+    "ogonah-2023-forensic-violence-risk-tools",
+    "atdjian-2024-cessation-seclusion-restraint",
+    "lin-2023-delirium-tools-older-adults",
+    "hshieh-2018-help-meta-analysis",
+    "lewis-2022-dexmedetomidine-ventilated-adults",
+    "alvarez-marrodan-2014-maccat-t-spanish",
+    "sheridan-rains-2019-involuntary-hospitalisation",
+    "de-jong-2016-compulsory-admissions",
+    "morrato-2010-metabolic-testing",
+    "hashimoto-2021-lamotrigine-maintenance-cochrane",
+    "goodwin-2004-lamotrigine-lithium-pooled",
+    "steinert-2017-psychodynamic-equivalence",
+    "cuijpers-2025-cbt-unified-meta-analyses",
+    "breilmann-2019-benzodiazepines-panic-cochrane",
+    "tsuda-2014-smoking-olanzapine-clozapine",
+    "cristea-2017-bpd-psychotherapies",
+    "lenze-2023-optimum",
+    "cipriani-2011-acute-mania-nma",
+    "yildiz-2023-bipolar-depression-nma",
+    "mccauley-2018-dbt-adolescents",
+    "stetler-2011-depression-hpa",
+    "mcknight-2012-lithium-toxicity",
+    "fayyad-2017-adult-adhd-world-mental-health",
+    "olagunju-2024-adult-adhd-review",
+}
+ALL_SOURCE_IDS |= STUDY_FINDINGS_2026_12_IDS
+# The inpatient advance-directive trial added to the January 4, 2027 de-escalation case (evidence audit, 2026-12-28).
+ALL_SOURCE_IDS |= {"papageorgiou-2002-advance-directives"}
 # Published corrections are described in each identity note; these sources remain
 # pending faculty review. None changes the general claim used by the primer.
 PSYCHOPHARM_PRIMER_CORRECTED_IDS = {
     "huhn-2019-antipsychotics", "lam-2024-canmat-mdd", "mcpheeters-2023-aud",
+}
+# Same rule for the quiz-note sources: PubMed links a published correction to each, described in its identity note.
+QUIZ_CREDITS_2026_12_CORRECTED_IDS = {
+    "barlow-2000-cbt-imipramine-panic", "leucht-2013-antipsychotics-nma",
+    "reinares-2008-caregiver-psychoeducation-bipolar", "kane-2020-prelapse",
+}
+# Same rule for the study-finding check: a published correction exists for each, described in its identity note.
+STUDY_FINDINGS_2026_12_CORRECTED_IDS = {
+    "lahteenvuo-2018-bipolar-rehospitalization", "walkup-2008-cams", "degenhardt-2023-buprenorphine-methadone",
+    "mccauley-2018-dbt-adolescents",
 }
 
 
@@ -752,7 +836,8 @@ def test_published_schema_governance_is_required_for_every_canonical_source():
         expected_status = (
             "corrected"
             if source["id"] in (CORRECTED_IDS | PEER_REVIEW_WP9_2026_09_CORRECTED_IDS | PSYCHOPHARM_PRIMER_CORRECTED_IDS
-                                | FAMILY_EVIDENCE_2026_11_CORRECTED_IDS)
+                                | FAMILY_EVIDENCE_2026_11_CORRECTED_IDS | QUIZ_CREDITS_2026_12_CORRECTED_IDS
+                                | STUDY_FINDINGS_2026_12_CORRECTED_IDS)
             else "none-known"
         )
         assert source["governance"]["correctionStatus"] == expected_status, position

@@ -5123,7 +5123,7 @@
     },
     {
       "id": "qb_psy_005",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "psychosis",
       "competency": [
@@ -5145,7 +5145,7 @@
           "t": "The student is correct — second-generation agents show consistently superior efficacy in first-episode trials compared to older agents.",
           "trap": {
             "name": "Newer = better",
-            "note": "CATIE found first- and second-generation antipsychotics had broadly comparable effectiveness; the 'newer is better' framing is specifically what CATIE challenged."
+            "note": "CATIE does not show this. A first-generation drug, perphenazine, appeared similar in efficacy to three second-generation drugs: quetiapine, risperidone, and ziprasidone."
           }
         },
         {
@@ -5158,7 +5158,7 @@
           "t": "CATIE found perphenazine was superior to all second-generation agents for first-episode psychosis — first-generation agents should be chosen first.",
           "trap": {
             "name": "Older = better",
-            "note": "CATIE showed broadly comparable effectiveness — not that FGAs were superior; the lesson is that side-effect profile, not generation, drives the choice."
+            "note": "CATIE found perphenazine similar in efficacy to three second-generation drugs, not superior to them, and its patients had chronic schizophrenia."
           }
         },
         {
@@ -5170,9 +5170,9 @@
           }
         }
       ],
-      "why": "Newer = better, Older = better, and CATIE exception for first episode all invert or misapply the CATIE lesson. The conclusion of CATIE: effectiveness is broadly comparable across FGAs and SGAs; the clinically actionable difference is in the side-effect profile matched to the patient's individual vulnerability.",
-      "pearl": "CATIE: antipsychotic choice should be driven by the patient's metabolic, EPS, QTc, and sedation risk — not by generation or recency.",
-      "evidence": "t_psychosis.md — Choose the antipsychotic by side-effect profile, not by 'newer is better': CATIE showed first- and second-generation agents had broadly comparable effectiveness, with differences driven by tolerability."
+      "why": "Newer = better, Older = better, and CATIE exception for first episode all misread CATIE. A first-generation drug, perphenazine, appeared similar in efficacy to three second-generation drugs, while harms differed: olanzapine brought more weight gain and metabolic change, and perphenazine more stopping for extrapyramidal effects. So match the drug to prior response and to the patient's own side-effect risks.",
+      "pearl": "After CATIE, newer is not automatically better: weigh prior response and the patient's metabolic, EPS, QTc, and sedation risk, not generation or recency.",
+      "evidence": "t_psychosis.md — Choose the antipsychotic by prior response and side-effect profile together, not by 'newer is better': in CATIE, perphenazine, a first-generation drug, appeared similar in efficacy to quetiapine, risperidone, and ziprasidone, and patients stayed on olanzapine longer than on quetiapine or risperidone but with greater weight gain and metabolic change."
     },
     {
       "id": "qb_psy_006",

@@ -5,9 +5,12 @@ Each gate is proved by breaking it: an unreviewed card, a J edit after review, a
 unreviewed or edited ask mapping must each withhold exactly the cards they govern.
 """
 
+import contextlib
 import copy
+import io
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -29,16 +32,20 @@ def attested(record, mapping=True):
     return rec
 
 
-def lithium():
-    """The committed lithium card with its review blocks REMOVED.
+def pending(drug):
+    """The committed card of `drug` with its review blocks REMOVED.
 
     Never read live governance state in a test (CLAUDE.md): the committed record is
     pending on the feature branch and reviewed once attest/pending lands, and a test
     that assumed either would turn red when the faculty queue moved.
     """
-    rec = copy.deepcopy(next(r for r in PHARMACY["records"] if r["id"] == "lithium"))
+    rec = copy.deepcopy(next(r for r in PHARMACY["records"] if r["id"] == drug))
     rec["facultyReview"] = {"status": "pending"}
     return rec
+
+
+def lithium():
+    return pending("lithium")
 
 
 def ids(built):
@@ -108,6 +115,39 @@ class BuildDeckTest(unittest.TestCase):
     def test_deck_has_no_dose_literal(self):
         text = deck.render(deck.build({"records": [attested(r) for r in PHARMACY["records"]]}))
         self.assertEqual(vp.dose_literals(text), [])
+
+
+class CheckTest(unittest.TestCase):
+    """--check against a deck written when lithium was signed and olanzapine was not."""
+
+    def check(self, *records):
+        with tempfile.TemporaryDirectory() as tmp:
+            committed, registry = Path(tmp, "deck.json"), Path(tmp, "pharmacy.json")
+            before = {"records": [attested(lithium()), pending("olanzapine")]}
+            committed.write_text(deck.render(deck.build(before)), encoding="utf-8")
+            registry.write_text(json.dumps({"records": records}), encoding="utf-8")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = deck.main(["--check", "--pharmacy", str(registry), "--deck", str(committed)])
+        return code, out.getvalue()
+
+    def test_a_signature_alone_does_not_make_the_deck_stale(self):
+        code, out = self.check(attested(lithium()), attested(pending("olanzapine")))
+        self.assertEqual(code, 0)
+        self.assertIn("signed since it was written: olanzapine", out)
+
+    def test_a_withdrawn_card_makes_it_stale(self):
+        self.assertEqual(self.check(lithium(), pending("olanzapine"))[0], 1)
+        self.assertEqual(self.check(lithium(), attested(pending("olanzapine")))[0], 1)
+
+    def test_a_signature_does_not_hide_a_changed_card(self):
+        edited = lithium()
+        edited["boxedWarning"]["summary"] += " (edited)"
+        self.assertEqual(self.check(attested(edited), attested(pending("olanzapine")))[0], 1)
+
+    def test_a_signature_without_its_ask_mapping_is_stale(self):
+        half = attested(pending("olanzapine"), mapping=False)
+        self.assertEqual(self.check(attested(lithium()), half)[0], 1)
 
 
 if __name__ == "__main__":

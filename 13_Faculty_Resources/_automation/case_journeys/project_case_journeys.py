@@ -18,10 +18,13 @@ Rules (r2, see docs/case-journeys/README.md):
   * ids drop the `_draft` marker;
   * a tool link carrying an `anchor` (a pharmacy drug card) ships only while that card's
     facultyReview.status is `reviewed` in pharmacy.json; otherwise the link is held back and the
-    learner file carries the chapter without it. Re-run --write when the card is attested;
+    learner file carries the chapter without it. `--check` accepts a link still held back for a
+    card signed since the file was written, and names it: sign-offs share one pull request, so a
+    signature must not wait for a rebuild. `--write` adds the link. That changes a source of the
+    signed page one-patient-six-weeks.html, so do it when that page is due for a review anyway;
   * each chapter carries `practiceTasks` (which connected-practice tasks fit it) from
     docs/case-journeys/practice-coverage.json so the renderer can mark them as suggested.
-The script never edits the snapshot. `--check` exits 1 if any learner file differs.
+The script never edits the snapshot. `--check` exits 1 if any learner file differs in any other way.
 """
 import argparse, hashlib, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -57,10 +60,15 @@ def sha256(path):
         return hashlib.sha256(fh.read()).hexdigest()
 
 
-def attested_cards():
-    if not os.path.exists(PHARMACY):
+def attested_cards(path=PHARMACY):
+    if not os.path.exists(path):
         return set()
-    return {r['id'] for r in load(PHARMACY).get('records', []) if (r.get('facultyReview') or {}).get('status') == 'reviewed'}
+    return {r['id'] for r in load(path).get('records', []) if (r.get('facultyReview') or {}).get('status') == 'reviewed'}
+
+
+def anchors(case):
+    """The drug cards a case file links to."""
+    return {l['anchor'] for w in case.get('weeks', []) for l in w.get('links', []) if l.get('anchor')}
 
 
 def coverage_tasks():
@@ -83,7 +91,7 @@ def project_week(week, cards, coverage):
     return {k: out[k] for k in WEEK_ORDER if k in out} | {k: v for k, v in out.items() if k not in WEEK_ORDER}
 
 
-def project(snapshot, sources, review):
+def project(snapshot, sources, review, cards):
     cited = sorted({sid for w in snapshot['weeks'] for sid in (w.get('facultyNotes') or {}).get('sourceIds', [])})
     by_id = {s['id']: s for s in sources['sources']}
     missing = [sid for sid in cited if sid not in by_id]
@@ -101,7 +109,6 @@ def project(snapshot, sources, review):
         disclaimer = disclaimer[len(DRAFT_PREFIX):]
     out['disclaimer'] = disclaimer
     out['sources'] = [{'id': by_id[s]['id'], 'title': by_id[s]['title'], 'url': by_id[s]['url']} for s in cited]
-    cards = attested_cards()
     coverage = coverage_tasks()
     out['weeks'] = [project_week(w, cards, coverage) for w in snapshot['weeks']]
     return {k: out[k] for k in TOP_ORDER if k in out} | {k: v for k, v in out.items() if k not in TOP_ORDER}
@@ -113,12 +120,15 @@ def main():
     g.add_argument('--write', action='store_true')
     g.add_argument('--check', action='store_true')
     g.add_argument('--hashes', action='store_true', help='print snapshot SHA-256s for release-review.json')
+    ap.add_argument('--pharmacy', default=PHARMACY, help='drug-card registry to read sign-offs from')
+    ap.add_argument('--out', default=OUT, help='folder of learner files to write or check')
     args = ap.parse_args()
     sources = load(SOURCES)
     review = load(REVIEW)
     if args.hashes:
         print(json.dumps({c + '.json': sha256(os.path.join(SNAP, c + '.json')) for c in CASES}, indent=2))
         return 0
+    cards = attested_cards(args.pharmacy)
     bad = 0
     for case in CASES:
         snap_path = os.path.join(SNAP, case + '.json')
@@ -126,15 +136,22 @@ def main():
         if recorded != sha256(snap_path):
             print('release-review.json hash does not match %s' % snap_path)
             bad += 1
-        text = dump(project(load(snap_path), sources, review))
-        target = os.path.join(OUT, case + '.json')
+        snapshot = load(snap_path)
+        text = dump(project(snapshot, sources, review, cards))
+        target = os.path.join(args.out, case + '.json')
         if args.write:
             with open(target, 'w', encoding='utf-8') as fh:
                 fh.write(text)
             print('wrote', os.path.relpath(target, ROOT))
         else:
             current = open(target, encoding='utf-8').read() if os.path.exists(target) else ''
-            if current != text:
+            if current == text:
+                continue
+            linked = anchors(json.loads(current)) if current else set()
+            held = sorted((anchors(snapshot) & cards) - linked)
+            if held and current == dump(project(snapshot, sources, review, cards - set(held))):
+                print('%s.json: signed since it was written: %s. --write adds the link(s)' % (case, ', '.join(held)))
+            else:
                 print('learner file differs from projection:', os.path.relpath(target, ROOT))
                 bad += 1
     if args.check:

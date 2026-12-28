@@ -18,9 +18,7 @@ The **SAD PERSONS scale should not be used**: multiple studies demonstrate it pe
 
 The **Diefenbach et al. (2024) RCT** in JAMA Psychiatry (n=200) is the largest inpatient suicide prevention trial: up to 4 sessions of Brief Cognitive Behavioral Therapy produced a **60% reduction in the odds of a post-discharge suicide attempt** (OR 0.40, 95% CI 0.20–0.80; NNT = 7 — at this event rate the reduction in risk is nearer 50%) and a 71% reduction in readmissions among patients without substance use disorders.
 
-The Doupnik et al. (2020) meta-analysis of 14 studies found brief inpatient/acute-care suicide prevention interventions reduced subsequent attempts (pooled OR 0.69) and increased linkage to follow-up (OR 3.04). The following figure summarizes these outcomes:
-
-Figure 2 Forest Plots for 3 Study Outcomes: Depression, Linkage to Follow-up Care, and Subsequent Suicide Attempts
+The Doupnik et al. (2020) meta-analysis of 14 studies found brief inpatient/acute-care suicide prevention interventions reduced subsequent attempts (pooled OR 0.69) and increased linkage to follow-up (OR 3.04).
 
 ### Current Controversies
 
@@ -48,7 +46,7 @@ A major paradigm shift is underway: **prediction versus prevention**. Hawton et 
 
 For **imminent (24-hour) risk**, the **Brøset Violence Checklist (BVC)** and **Dynamic Appraisal of Situational Aggression (DASA)** have the best evidence. A meta-analysis of 31 studies (282,238 assessments; Dickens et al., 2020) found pooled effect sizes of Hedges' g = 1.35 (95% CI 1.15–1.56) for the BVC and g = 1.04 (95% CI 0.69–1.39) for the DASA. Both are rated as having acceptable utility and feasibility.
 
-For **medium/long-term risk**, the **HCR-20v3** is the most globally used structured professional judgment tool, with pooled AUC of 0.69 (95% CI 0.65–0.72) for violent recidivism in forensic populations. An international study found HCR-20v3 performance deteriorated after 6 months, suggesting **reassessment every 6 months** is needed to maintain predictive validity.
+For **medium/long-term risk**, the **HCR-20** is the most globally used structured professional judgment tool; version 2 had a pooled AUC of 0.69 (95% CI 0.65–0.72) for violent recidivism in forensic populations. An international study found HCR-20v3 performance deteriorated after 6 months, suggesting **reassessment every 6 months** is needed to maintain predictive validity.
 
 ### Current Controversies
 
@@ -68,7 +66,7 @@ A narrative review found that 67% of HCR-20 studies focused on predictive validi
 
 ### Strongest Evidence
 
-**Verbal de-escalation is first-line treatment** per APA and AAEP Project BETA guidelines, effective for a majority of patients within 5 minutes. A cluster randomized study across all Slovenian psychiatric hospitals found de-escalation training reduced aggressive events by **73%** (IRR 0.268) and physical restraints by **70%** (IRR 0.304). However, Cochrane reviews found **no RCTs** of de-escalation techniques for psychosis-induced aggression.
+**Verbal de-escalation is first-line treatment** per APA and AAEP Project BETA guidelines; by the Project BETA workgroup's consensus, it can frequently succeed in less than 5 minutes. A cluster randomized study across all Slovenian psychiatric hospitals found de-escalation training reduced aggressive events by **73%** (IRR 0.268) and physical restraints by **70%** (IRR 0.304). However, Cochrane reviews found **no RCTs** of de-escalation techniques for psychosis-induced aggression.
 
 When pharmacotherapy is needed, a landmark **individual participant data network meta-analysis** (Siafis et al., *Lancet Psychiatry* 2026; 2,705 participants, 13 RCTs) provides the most comprehensive comparison. Read the table below with the authors' own caveat in view: they rated confidence in these estimates **very low** (CINeMA), chiefly for imprecision and heterogeneity, and concluded only that combinations "might be among the most effective options." The intervals are wide — the top estimate spans a 17-fold range.
 
@@ -121,7 +119,7 @@ For **methamphetamine-related agitation**, IV midazolam 5 mg + droperidol 5 mg a
 
 Seclusion/restraint (S/R) may only be used as **last-resort interventions** per APA and Joint Commission standards. PTSD incidence after S/R ranges from 25–47%. Mechanical restraints have been associated with asphyxiation, cardiac arrest, and pulmonary embolism.
 
-The **Six Core Strategies (6CS)** for S/R reduction have the strongest implementation evidence: a multisite study of 43 facilities found the stabilized implementation group reduced seclusion hours by 19% and proportion restrained by 30%. CMS public reporting reduced restraint duration by 49% and seclusion by 54%. Pennsylvania State hospitals achieved near-cessation of S/R through continuous 6CS adherence.
+The **Six Core Strategies (6CS)** for S/R reduction have the strongest implementation evidence: a multisite study of 43 facilities found the stabilized implementation group reduced seclusion hours by 19% and proportion restrained by 30%. CMS public reporting reduced restraint duration by 49% and seclusion by 54%. Pennsylvania State hospitals report a nearly 10-year cessation of S/R use through continuous 6CS adherence.
 
 ---
 
@@ -129,13 +127,13 @@ The **Six Core Strategies (6CS)** for S/R reduction have the strongest implement
 
 ### Strongest Evidence
 
-The **Confusion Assessment Method (CAM)** remains the gold standard for delirium detection, with sensitivity 94–100%, specificity 90–95%, and interrater reliability κ = 0.92. A 2023 meta-analysis confirmed the CAM has the highest specificity (0.98) among bedside tools. Only 12–35% of delirium cases are recognized through routine clinical documentation.
+The **Confusion Assessment Method (CAM)** remains the gold standard for delirium detection, with sensitivity 94–100%, specificity 90–95%, and interrater reliability κ = 0.92. A 2023 meta-analysis in hospitalized older adults found the CAM had the highest specificity (0.98) of three bedside tools, with a sensitivity (0.80) comparable to the 4AT and Nu-DESC. Only 12–35% of delirium cases are recognized through routine clinical documentation.
 
-**Multicomponent non-pharmacological prevention** is the cornerstone of management. A meta-analysis of 14 HELP-based studies (Hshieh et al., 2018) showed a **53% reduction in incident delirium** (OR 0.47, 95% CI 0.37–0.59). The SCCM PADIS guidelines conditionally recommend these interventions.
+**Multicomponent non-pharmacological prevention** is the cornerstone of management. A meta-analysis of 14 HELP-based studies (Hshieh et al., 2018) showed **53% lower odds of incident delirium** (OR 0.47, 95% CI 0.37–0.59). The SCCM PADIS guidelines conditionally recommend these interventions.
 
 **Antipsychotics do not improve delirium outcomes.** The MIND-USA trial (n=566) found no difference in days alive without delirium or coma with haloperidol or ziprasidone vs. placebo. The AID-ICU trial (n=1,000) similarly found no significant difference in the primary outcome. Long-term MIND-USA follow-up showed no benefit at 3 or 12 months. The PADIS guidelines recommend **against** routine antipsychotic use for delirium.
 
-**Dexmedetomidine** has the strongest pharmacological evidence: a meta-analysis of 77 RCTs found it reduced delirium risk (RR 0.67, 95% CI 0.55–0.81) compared to other sedatives, though with increased bradycardia and hypotension.
+**Dexmedetomidine** has the strongest pharmacological evidence, in mechanically ventilated adults: a meta-analysis of 77 RCTs found it reduced delirium risk (RR 0.67, 95% CI 0.55–0.81) compared to other sedatives, though with increased bradycardia and hypotension.
 
 ### Practical Recommendations
 
@@ -191,7 +189,7 @@ The evidence base consists primarily of case series and open studies — **no hi
 
 Appelbaum's **four abilities model** — understanding, appreciation, reasoning, and expressing a choice — is the foundational framework, endorsed by the APA Resource Document on Decisional Capacity (2019). Capacity is always **decision-specific** and not determined solely by diagnosis.
 
-The **MacArthur Competence Assessment Tool for Treatment (MacCAT-T)** is the most widely used structured instrument, with excellent interrater reliability (ICC 0.92–0.98 across validations) and strong construct validity. A critical finding is that clinical assessment alone frequently **overestimates** capacity: in one study, 53.5% of schizophrenia patients were classified as impaired by MacCAT-T vs. only 18.4% by clinical assessment.
+The **MacArthur Competence Assessment Tool for Treatment (MacCAT-T)** is the most widely used structured instrument, with excellent interrater reliability (ICC 0.91–0.98 across its four areas in the Spanish validation) and strong construct validity. A critical finding is that clinical assessment alone frequently **overestimates** capacity: in one study, 53.5% of schizophrenia patients were classified as impaired by MacCAT-T vs. only 18.4% by clinical assessment.
 
 ### Practical Recommendations
 
@@ -219,11 +217,9 @@ A systematic review of 41 studies found involuntary patients had **equal or long
 
 ### Current Controversies
 
-The UN Convention on the Rights of Persons with Disabilities (CRPD) Committee holds that all persons have legal capacity at all times and that involuntary detention/treatment violates the Convention — a position **not universally accepted** within the UN system and strongly criticized by some academics. The WHO's 2023 guidance fundamentally rejects coercion, representing a decisive shift from its 2006 position. International involuntary hospitalization rates vary nearly **20-fold** (14.5 to 282 per 100,000), driven by legislative, cultural, and systemic factors.
+The UN Convention on the Rights of Persons with Disabilities (CRPD) Committee holds that all persons have legal capacity at all times and that involuntary detention/treatment violates the Convention — a position **not universally accepted** within the UN system and strongly criticized by some academics. The WHO's 2023 guidance fundamentally rejects coercion, representing a decisive shift from its 2006 position. International involuntary hospitalization rates vary nearly **20-fold** (14.5 to 282 per 100,000). The differences are mostly unexplained: they show no relationship to the legal framework, and only weak links to national wealth and bed numbers.
 
-**Advance statements** are the only intervention category showing a statistically significant reduction in compulsory admissions in meta-analysis. The following figure from de Jong et al. (2016) illustrates this finding:
-
-Figure 2 Relative Risk of Compulsory Admission per Subgroup of Intervention
+**Advance statements** are the only intervention category showing a statistically significant reduction in compulsory admissions in meta-analysis (de Jong et al. 2016: RR 0.77, 95% CI 0.60–0.98).
 
 ### Practical Recommendations
 
@@ -375,9 +371,9 @@ The **DIAMOND initiative** highlights the implementation gap: despite increased 
 | Post-discharge suicide prevention | Brief CBT for suicidal inpatients | 60% reduction in the *odds* of an attempt (NNT=7) | RCT, n=200 — Diefenbach 2024 (§1) |
 | Violence risk (imminent) | BVC/DASA screening | Hedges' g = 1.04–1.35 | Meta-analysis, 31 studies — Dickens 2020 (§2) |
 | Agitation pharmacotherapy | Antipsychotic + BZD combination | OR 12.93 vs. haloperidol alone (95% CrI 3.00–50.91) | IPD network meta-analysis, 13 RCTs — Siafis 2026; authors' confidence **very low** (§3) |
-| Delirium prevention | Multicomponent non-pharmacological (HELP) | 53% reduction in incident delirium | Meta-analysis, 14 studies — Hshieh 2018 (§6) |
+| Delirium prevention | Multicomponent non-pharmacological (HELP) | 53% lower odds of incident delirium | Meta-analysis, 14 studies — Hshieh 2018 (§6) |
 | Catatonia treatment | Lorazepam → ECT | 77% response / 55% remission (BZD); 80–100% (ECT) | Case series and open studies — Bot 2026 (§7) |
-| Capacity assessment | MacCAT-T | ICC 0.92–0.98 | Validation studies; no pooled estimate (§8) |
+| Capacity assessment | MacCAT-T | ICC 0.91–0.98 | One validation study (Spanish version); no pooled estimate (§8) |
 | Reducing compulsory admissions | Advance statements | Significant RR reduction | Meta-analysis — de Jong 2016 (§9) |
 | Family intervention | Family psychoeducation | OR 0.18 for relapse at 12 months | Network meta-analysis, 90 RCTs — Rodolico 2022 (§10) |
 | Discharge planning | Individualized planning | RR 0.89 for readmission | Cochrane review 2022, 33 RCTs (§11) |
@@ -388,8 +384,6 @@ The **DIAMOND initiative** highlights the implementation gap: despite increased 
 This table is an index, not a substitute for the sections it points to. Each § marks where the full estimate, its interval, and its caveats appear above, and every study named here has a DOI in the Sources list at the end of this page. "Strongest" means the strongest *available* evidence for that domain — for agitation pharmacotherapy that is still evidence the original authors rated very low in confidence.
 
 ---
-
-Would you like to explore any of these domains in greater depth — for example, specific pharmacological protocols for rapid tranquilization by clinical scenario, or implementation strategies for the Zero Suicide framework in inpatient settings?
 
 ### Sources
 

@@ -34,12 +34,16 @@
 # FAIL SAFE: every unexpected condition exits non-zero, i.e. BUILDS. Never skip on doubt —
 # a wasted build costs a dime, a wrongly skipped one ships stale content to a learner.
 #
-# A satellite can pass --published-baseline to compare with the active production deploy.
-# Netlify's cached revision describes a build, which may never have been published.
+# Every satellite passes --published-baseline, to compare with the version its visitors see.
+# Netlify's own CACHED_COMMIT_REF is the last commit it BUILT, which may never have been
+# published. And "when a build runs without cache, CACHED_COMMIT_REF will be the same as the
+# COMMIT_REF" (Netlify's docs, "Build environment variables"), so after a quiet spell every
+# change reads as no change and the merge is skipped without a word. The faculty console
+# (#1486, #1503) and the workforce tour (#1476) lost merged changes that way in December 2026.
 #
 # USAGE — from a satellite's netlify.toml, with paths relative to the REPO ROOT. Use a TOML
 # literal (single-quoted) string so the shell substitution survives verbatim:
-#   ignore = 'bash "$(git rev-parse --show-toplevel)/13_Faculty_Resources/_automation/site_build/netlify_ignore_scoped.sh" sp-proxy'
+#   ignore = 'bash "$(git rev-parse --show-toplevel)/13_Faculty_Resources/_automation/site_build/netlify_ignore_scoped.sh" --published-baseline sp-proxy'
 #
 # Falsification: tests/maintenance/test_netlify_ignore_scoped.py (run by the "Unit —
 # scheduled maintenance" gate in both ci.yml and bin/verify.sh).

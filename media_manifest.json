@@ -1094,6 +1094,18 @@
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
     },
     {
+      "file": "audio/24_LM_21_Linehan_1991_DBT_1_54.m4a",
+      "kind": "paper-overview-audio",
+      "sourceDoc": "07_Evidence_and_Reading/Landmark_Trials/landmark_trials_page.md",
+      "onDisk": true,
+      "assetShipped": false,
+      "served": false,
+      "heldBack": "2026-12-27, because a narration takes its place (12_Media/narration/papers/linehan_1991.listen.md). It says self-harm acts \"dropped by 50%\".",
+      "captions": false,
+      "textAlt": null,
+      "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
+    },
+    {
       "file": "audio/25_LM_25_Norcross_2011_Alliance_1_44.m4a",
       "kind": "paper-overview-audio",
       "sourceDoc": "07_Evidence_and_Reading/Landmark_Trials/landmark_trials_page.md",
@@ -1101,6 +1113,18 @@
       "assetShipped": false,
       "served": false,
       "heldBack": "2026-12-26, until it is corrected: it credits this paper with an analysis of over 200 studies, and says the work \"proves the relationship actually causes the healing\".",
+      "captions": false,
+      "textAlt": null,
+      "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
+    },
+    {
+      "file": "audio/27_LM_27_Appelbaum_1988_Capacity_1_49.m4a",
+      "kind": "paper-overview-audio",
+      "sourceDoc": "07_Evidence_and_Reading/Landmark_Trials/landmark_trials_page.md",
+      "onDisk": true,
+      "assetShipped": false,
+      "served": false,
+      "heldBack": "2026-12-27, because a narration takes its place (12_Media/narration/papers/appelbaum_1988.listen.md). It calls the four criteria \"clinical guidelines, not rigid legal standards\".",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
@@ -1161,6 +1185,18 @@
       "assetShipped": false,
       "served": false,
       "heldBack": "2026-12-26, until it is corrected: it says randomized trials show \"a massive 60% reduction in subsequent suicide attempts\".",
+      "captions": false,
+      "textAlt": null,
+      "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."
+    },
+    {
+      "file": "audio/38_LM_40_Gabbard_1995_Boundaries_1_46.m4a",
+      "kind": "paper-overview-audio",
+      "sourceDoc": "07_Evidence_and_Reading/Landmark_Trials/landmark_trials_page.md",
+      "onDisk": true,
+      "assetShipped": false,
+      "served": false,
+      "heldBack": "2026-12-27, until it is corrected: it introduces \"Gabbard's 1995 work\" by \"Otto Gabbard\", and calls secrecy \"the ultimate diagnostic red flag\".",
       "captions": false,
       "textAlt": null,
       "note": "What it says was read from two separate machine transcripts on 2026-12-26; nobody has listened to it all. No text alternative exists."

@@ -743,6 +743,16 @@
      fd_reading_question.js. Same verified-needle injection as FD_COTW_NEWEST; both sites share one
      value. The question itself is fetched on tap. Null or {} renders nothing. */
   var FD_READING_QUESTIONS=null;
+  /* "This week's listening" (week_listening.py): the recordings each week of this site's path plays,
+     in order -- {week: {page?, items: [{name|ref, src, secs}]}}, READ-ONLY, for fd_player.js. Same
+     verified-needle injection as FD_COTW_NEWEST; the resident build swaps in its own, because the
+     two sites have different paths. Null or {} renders nothing. */
+  var FD_WEEK_LISTENING=null;
+  /* Which quiz goes with which paper recording (paper_questions.py): {recording number: [quiz id,
+     how many questions]}, READ-ONLY, for fd_player.js. Same verified-needle injection as
+     FD_COTW_NEWEST; both sites share one value. The questions themselves stay in Spaced Review.
+     Null or {} offers none. */
+  var FD_PAPER_QUESTIONS=null;
   /* "Presenting tomorrow" (presenting_tomorrow.py, F4): which attested fields and which links each
      hospital phase shows, and the syndromes that qualify on this site. Same verified-needle
      injection as FD_MEDIA; the resident build swaps in its own value. The clinical lines come from
@@ -3716,6 +3726,8 @@
     live.alsoRows=rows;
     live.purposeHtml=facultyPreviewRequest?'':fdTodayPurpose(FD_INDEX,fdTodayPurposeId,fdTodayPurposeOpen,{prep:FD_PRESENTING,meta:FD_TOPIC_META,prepRef:fdTodayPrepRef,prepPhase:fdTodayPrepPhase,audience:FD_AUDIENCE});
     live.caseWeek=fdWeekCaseStep(FD_INDEX,FD_CASE_ARC,weekN);
+    /* The recordings follow this site's standard path, so an edition's own week shows none. */
+    live.listeningHtml=fdPlayer&&hasWeek&&!FD_INDEX.edition?fdPlayer.weekHtml(weekN):'';
     /* The newest case, handed in raw: fdNewCase (fd_today.js) decides from live.nowMs and the
        registry date whether Today announces it this week. Build data, not a device store, so it
        is shown in a faculty preview too. */
@@ -4403,7 +4415,7 @@
           fdMountReadingQuestions(body,(FD_READING_QUESTIONS||{})[ref],{save:facultyPreviewRequest?null:fdReadingQuestionSave});
           if(!facultyPreviewRequest&&item.kind==='read'){ var _seenProg=progLoad(); fdMountPageChanged(body,ref,renderedMarkdown,!!(_seenProg[ref]&&_seenProg[ref].done)); }
           if(fdPlayer){
-            var spoken=((FD_NARRATION&&FD_NARRATION.pages)||{})[ref];
+            var spoken=fdVoiceOf(ref);
             fdPlayer.enhance(contentEl.querySelector('.fd-reader'),{ref:ref,title:item.title,minutes:spoken&&spoken.minutes});
           }
           makeCollapsible(body); enhanceTables(body);
@@ -4513,12 +4525,16 @@
     });
   }
 
+  /* A reading's narration {src, minutes}, when it has a live one on this site. */
+  function fdVoiceOf(ref){return ((FD_NARRATION&&FD_NARRATION.pages)||{})[ref];}
+
   /* The listening bar (fd_player.js). The faculty preview keeps the plain players: what faculty
      sign there is the page, not this chrome. A failure here leaves the plain players too. */
   var fdPlayer=null;
   if(!facultyPreviewRequest)try{
-    fdPlayer=fdPlayerInstall({document:document,window:window,mount:document.getElementById('fdPlayerMount'),
-      open:function(ref){fdOpenRef(ref,'');}});
+    fdPlayer=fdPlayerInstall({document:document,window:window,mount:document.getElementById('fdPlayerMount'),weeks:FD_WEEK_LISTENING,quizzes:FD_PAPER_QUESTIONS,
+      nameOf:function(ref){return ((FD_INDEX.byRef||{})[ref]||{}).title||ref;},voiceOf:fdVoiceOf,
+      open:function(ref){fdOpenRef(ref,'');},page:function(){return fdController&&fdController.getState().openId||'';}});
   }catch(ignorePlayer){fdPlayer=null;}
 
   function fdCaptureAction(el){
@@ -4598,6 +4614,8 @@
     }
     el=target.closest&&target.closest('[data-media-side]');
     if(el){event.preventDefault();fdMediaSwitch(el);return;}
+    el=target.closest&&target.closest('[data-player-week]');
+    if(el){event.preventDefault();if(fdPlayer)fdPlayer.playWeek(el.getAttribute('data-player-week'));return;}
     el=target.closest&&target.closest('[data-capture-open]');
     if(el){
       event.preventDefault();

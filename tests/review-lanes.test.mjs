@@ -9,7 +9,7 @@ function laneHelpers() {
   const a = review.indexOf('/* ---------- review lanes ---------- */');
   const b = review.indexOf('/* ---------- end review lanes ---------- */', a);
   assert.ok(a >= 0 && b > a, 'lane helpers must be present in review.html');
-  return new Function(review.slice(a, b) + ';return {reviewLane,reviewLaneAllows,reviewInitialLane,reviewFocusedCard,reviewFocusAllowed,reviewVerifiedArticles,reviewVerifiedCompanions,reviewMissingDueIds,reviewReopenRevisedCards};')();
+  return new Function(review.slice(a, b) + ';return {reviewLane,reviewLaneAllows,reviewInitialLane,reviewFocusedCard,reviewFocusAllowed,reviewVerifiedArticles,reviewVerifiedCompanions,reviewMissingDueIds,reviewReopenRevisedCards,reviewPaperCards,REVIEW_PAPER_CARDS};')();
 }
 
 test('revised CATIE teaching becomes due once without erasing the learner schedule', () => {
@@ -164,6 +164,35 @@ test('companion focus respects the shared new-card limit while scheduled cards r
   assert.equal(reviewFocusAllowed(article,null,1),true);
   assert.equal(reviewFocusAllowed(article,{due:999999},0),true);
   assert.match(review,/focused&&reviewFocusAllowed\(focused,current\.cards\[focused\.id\],remaining\)/);
+});
+
+test('a link from a recording asks for its papers\' questions: due first, then unseen, papers in turn, ten at most', () => {
+  const {reviewPaperCards, REVIEW_PAPER_CARDS} = laneHelpers();
+  const deck = (id, count) => Array.from({length: count}, (_, i) => ({id: `${id}#${i}`, deck: id}));
+  const cards = [...deck('AR-06', 6), ...deck('AR-24', 6), ...deck('SP-27', 5), {id: 'CONCEPT#a', deck: 'AR-24'}, {id: 'TOPIC#b', deck: 'TOPIC'}];
+  const now = 1000;
+  const ask = (deckParam, state = {}) => reviewPaperCards(cards, state, `?tool=review.html&lane=landmark&deck=${deckParam}`, now).map((card) => card.id);
+  assert.deepEqual(ask('SP-27'), ['SP-27#0', 'SP-27#1', 'SP-27#2', 'SP-27#3', 'SP-27#4']);
+  const two = ask('AR-24,AR-06');
+  assert.equal(REVIEW_PAPER_CARDS, 10);
+  assert.equal(two.length, REVIEW_PAPER_CARDS);
+  assert.deepEqual(two.slice(0, 5), ['AR-24#0', 'AR-06#0', 'AR-24#1', 'AR-06#1', 'AR-24#2'], 'in the order the week plays them');
+  assert.deepEqual(ask('SP-27', {'SP-27#3': {due: now}, 'SP-27#0': {due: now + 1}, 'SP-27#1': {due: 0}}),
+    ['SP-27#1', 'SP-27#3', 'SP-27#2', 'SP-27#4', 'SP-27#0'], 'due, unseen, then the ones answered already');
+  for (const none of ['', 'AR-99', 'TOPIC', '%20', 'AR-24%23']) assert.deepEqual(ask(none), [], none || 'an empty value');
+  assert.deepEqual(reviewPaperCards(cards, {}, '?lane=landmark', now), [], 'an ordinary visit');
+  assert.deepEqual(reviewPaperCards(null, {}, '?deck=AR-24', now), [], 'before the cards arrive');
+});
+
+test('a paper\'s questions start once per visit, before the companion link, and are not held back by the new-card limit', () => {
+  const effect = review.slice(review.indexOf('if(!cards||sess||blockUnavailable)return;'), review.indexOf("else if(focused) setFocusNotice("));
+  const asked = effect.indexOf('if(!paperAsked.current){');
+  assert.ok(effect.indexOf('start(false); return;') < asked && asked < effect.indexOf("if(companionStatus==='loading')return;"),
+    'a timed block comes first, and the papers do not wait for the companion feed');
+  const paper = effect.slice(asked, effect.indexOf("if(companionStatus==='loading')return;"));
+  assert.match(paper, /^if\(!paperAsked\.current\)\{\s*paperAsked\.current=true;/);
+  assert.match(paper, /queue:paper,[^}]*sessionLane:lane\}/);
+  assert.doesNotMatch(paper, /effectiveNewPerDay|reviewFocusAllowed/);
 });
 
 test('malformed successful feed responses cannot become ready with false zero cards', () => {
