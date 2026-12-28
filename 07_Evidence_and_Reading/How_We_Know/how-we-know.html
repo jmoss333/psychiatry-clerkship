@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- [CLERKSHIP-META v1] tool="How We Know" version="1.0" built="2026-12-27" category="evidence" audience="trainee" settings="self-study" time="10min" summary="How this library ties what it says studies found to the source's own words, the rules it holds itself to, and one appraisal exercise. Educational; no PHI." -->
+<!-- [CLERKSHIP-META v1] tool="How We Know" version="1.0" built="2026-12-28" category="evidence" audience="trainee" settings="self-study" time="10min" summary="How this library ties what it says studies found to the source's own words, the rules it holds itself to, and one appraisal exercise. Educational; no PHI." -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How We Know — Evidence Provenance</title>
@@ -113,8 +113,8 @@ paper itself wrote — and the claim our teaching pages make from it. A validato
 a claim has no span, or if a positively-worded claim is licensed by a null or negative one.</p>
 
 <div class="stats">
-  <div class="stat"><b data-ledger="sources">213</b><span>sources with a stored verbatim span</span></div>
-  <div class="stat"><b data-ledger="claims">277</b><span>claims licensed by those spans</span></div>
+  <div class="stat"><b data-ledger="sources">254</b><span>sources with a stored verbatim span</span></div>
+  <div class="stat"><b data-ledger="claims">324</b><span>claims licensed by those spans</span></div>
   <div class="stat"><b data-ledger="maxAgeDays">730</b><span>days before a span must be re-verified</span></div>
   <div class="stat"><b data-ledger="backlog">12</b><span>legacy sources still awaiting verification</span></div>
 </div>
@@ -123,19 +123,19 @@ a claim has no span, or if a positively-worded claim is licensed by a null or ne
 <p>Each claim is tagged by the <em>direction</em> of what the paper found. Notice how much of the bar
 is not cleanly positive — this is the honest shape of a clinical literature, and it is the single
 best argument against reading only abstracts and conclusions.</p>
-<div class="bar" role="img" aria-label="Distribution of claim directions"><i data-ledger-share="mixed" style="width:21.66%;background:var(--fd-olive)"></i><i data-ledger-share="positive" style="width:32.13%;background:var(--fd-teal)"></i><i data-ledger-share="descriptive" style="width:39.71%;background:var(--fd-line-hover)"></i><i data-ledger-share="negative" style="width:6.50%;background:var(--fd-danger)"></i></div>
-<div class="legend"><span><i class="dot" style="background:var(--fd-olive)"></i> Mixed — <span data-ledger="mixed">60</span></span><span><i class="dot" style="background:var(--fd-teal)"></i> Positive — <span data-ledger="positive">89</span></span><span><i class="dot" style="background:var(--fd-line-hover)"></i> Descriptive — <span data-ledger="descriptive">110</span></span><span><i class="dot" style="background:var(--fd-danger)"></i> Negative — <span data-ledger="negative">18</span></span></div>
-<p style="font-size:14px">Only <strong><span data-ledger="positive">89</span> of
-<span data-ledger="claims">277</span></strong> claims report a clean positive finding. Another
-<strong><span data-ledger="mixed">60</span> are mixed</strong> — the paper found something, and also found
+<div class="bar" role="img" aria-label="Distribution of claim directions"><i data-ledger-share="mixed" style="width:25.00%;background:var(--fd-olive)"></i><i data-ledger-share="positive" style="width:32.10%;background:var(--fd-teal)"></i><i data-ledger-share="descriptive" style="width:36.42%;background:var(--fd-line-hover)"></i><i data-ledger-share="negative" style="width:6.48%;background:var(--fd-danger)"></i></div>
+<div class="legend"><span><i class="dot" style="background:var(--fd-olive)"></i> Mixed — <span data-ledger="mixed">81</span></span><span><i class="dot" style="background:var(--fd-teal)"></i> Positive — <span data-ledger="positive">104</span></span><span><i class="dot" style="background:var(--fd-line-hover)"></i> Descriptive — <span data-ledger="descriptive">118</span></span><span><i class="dot" style="background:var(--fd-danger)"></i> Negative — <span data-ledger="negative">21</span></span></div>
+<p style="font-size:14px">Only <strong><span data-ledger="positive">104</span> of
+<span data-ledger="claims">324</span></strong> claims report a clean positive finding. Another
+<strong><span data-ledger="mixed">81</span> are mixed</strong> — the paper found something, and also found
 a reason to doubt it. Copy that drops the second half is where most citation errors are born.
-The <span data-ledger="descriptive">110</span> descriptive ones report things like a rate or a
+The <span data-ledger="descriptive">118</span> descriptive ones report things like a rate or a
 recommendation, not whether something worked.</p>
 
 
 <h2>The rules this library holds itself to</h2>
 <div class="card">
-<div class="rule"><div class="n">1</div><div><h3>Every claim carries the source's own words.</h3><p style="margin:0">A sentence asserting what a paper found must ship with that paper's verbatim span in the same change. No span, no build.</p></div></div>
+<div class="rule"><div class="n">1</div><div><h3>Every claim carries the source's own words.</h3><p style="margin:0">A sentence asserting what a paper found must ship with that paper's verbatim span in the same change. A claim in the ledger without one stops the build.</p></div></div>
 <div class="rule"><div class="n">2</div><div><h3>Read the results, not the title or the conclusion.</h3><p style="margin:0">A review pass found that a majority of early annotations needed amendment, and a handful said close to the opposite of the paper — all of them written from titles.</p></div></div>
 <div class="rule"><div class="n">3</div><div><h3>When claim and paper disagree, the claim is what changes.</h3><p style="margin:0">The stored policy is explicit: <em>"Rewrite the claim to match the paper. Do not edit the span, and do not move the claim to a paper that does not support it."</em> Trimming the inconvenient half of a quotation is the error, not the fix.</p></div></div>
 <div class="rule"><div class="n">4</div><div><h3>Evidence expires.</h3><p style="margin:0">A span older than the policy's maximum age must be re-verified against the source before the claim it licenses can keep standing.</p></div></div>
@@ -159,7 +159,7 @@ recommendation, not whether something worked.</p>
 <footer>
   <p style="margin-bottom:6px"><strong>Provenance.</strong> Figures and spans
   on this page are generated from <code>evidence_annotations.json</code> (faculty owner:
-  Joshua Moss, MD; ledger last updated <span data-ledger="updated">2026-12-27</span>) by <code>bin/build_how_we_know.py</code>.
+  Joshua Moss, MD; ledger last updated <span data-ledger="updated">2026-12-28</span>) by <code>bin/build_how_we_know.py</code>.
 </p>
   <p style="margin-bottom:0">Educational metadata only; faculty review remains required for clinical
   recommendations. All clinical content in this library is synthetic or de-identified.</p>
@@ -177,7 +177,7 @@ document.querySelectorAll('button.reveal').forEach(function(btn){
                            : btn.textContent.replace('Show', 'Hide');
   });
 });
-var FEEDBACK = {"a": ["no", "Close, but it drops the uncertainty. The span reports a pooled estimate with a wide confidence interval, I\u00b2 = 88 and acknowledged publication bias. Stating the point estimate alone as fact leaves out the half of the finding that tells you how far to trust it."], "b": ["no", "Not licensed. The paper measures a rate; it makes no comparison to any other period or population. A superlative is its own claim and needs its own evidence."], "c": ["ok", "Correct. It keeps the figure and the caveats that came attached to it. This is what the stored claim actually says."]};
+var FEEDBACK = {"a": ["no", "Close, but it drops the uncertainty. The span reports a pooled estimate with a wide confidence interval, I\u00b2 = 88 and acknowledged publication bias. Stating the point estimate alone as fact leaves out the half of the finding that tells you how far to trust it."], "b": ["no", "Not licensed. The span gives a rate for the first week and one for the first month; it ranks neither against the rest of psychiatry. A superlative is its own claim and needs its own evidence."], "c": ["ok", "Correct. It keeps the figure and the caveats that came attached to it. This is what the stored claim actually says."]};
 document.querySelectorAll('input[name="q1"]').forEach(function(input){
   input.addEventListener('change', function(){
     var f = FEEDBACK[input.value], box = document.getElementById('v1');
