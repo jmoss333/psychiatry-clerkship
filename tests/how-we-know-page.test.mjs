@@ -80,6 +80,28 @@ test('a page that marks no figure is left alone; one that lost a figure stops th
   for (const [i, name] of ['mixed', 'updated', 'negative', 'debt'].entries()) assert.match(stopped[i].stopped ?? '', new RegExp(name));
 });
 
+test('a ledger that has grown since does not make the signed page out of date', () => {
+  const run = spawnSync('python3', ['-c', `
+import contextlib, io, json, pathlib, sys, tempfile
+sys.path.insert(0, "bin")
+import build_how_we_know as how
+with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+    ledger, page = pathlib.Path(folder) / "ledger.json", str(pathlib.Path(folder) / "page.html")
+    doc = json.loads(how.ANNOTATIONS.read_text(encoding="utf-8"))
+    how.ANNOTATIONS = ledger
+    ledger.write_text(json.dumps(doc), encoding="utf-8")
+    how.main(["--without-corrections", "--out", page])
+    doc["updated"] = "2099-01-01"
+    doc["annotations"][0]["claims"] *= 2
+    ledger.write_text(json.dumps(doc), encoding="utf-8")
+    grown = how.main(["--without-corrections", "--check", "--out", page])
+    with open(page, "a", encoding="utf-8") as words:
+        words.write("one more word")
+    reworded = how.main(["--without-corrections", "--check", "--out", page])
+sys.exit(0 if (grown, reworded) == (0, 1) else "grown %s, reworded %s" % (grown, reworded))`], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+});
+
 test('the build reads the ledger into the page both sites ship', () => {
   assert.match(readFileSync(join(SITE, 'build_deploy.py'), 'utf8'), /_hwk_counts\.fill\(/);
 });
