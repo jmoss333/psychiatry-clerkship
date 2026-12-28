@@ -1,6 +1,6 @@
 {
   "_note": "Resolved citation metadata, written by bin/refresh_citation_attribution_cache.py and read by bin/check_citation_attribution.py, which never touches the network. Keyed by lowercased DOI and by PMID. status 'not-found' is a verdict (the service answered and there is no such paper) and FAILS the gate; an identifier absent from this file also fails, because a gate that skips what it cannot resolve rebuilds the hole PR #672 walked through. Refresh is a deliberate human act, never a CI step.",
-  "refreshedAt": "2026-12-27",
+  "refreshedAt": "2026-12-28",
   "dois": {
     "10.1001/archinte.166.10.1092": {
       "title": "A Brief Measure for Assessing Generalized Anxiety Disorder",
@@ -5765,6 +5765,27 @@
       "status": "resolved",
       "resolvedAt": "2026-09-27",
       "pmid": "27900734"
+    },
+    "10.1192/bjp.181.6.513": {
+      "title": "Advance directives for patients compulsorily admitted to hospital with serious mental illness",
+      "container": "Br J Psychiatry",
+      "containerAlt": [
+        "Br J Psychiatry",
+        "British Journal of Psychiatry",
+        "The British journal of psychiatry : the journal of mental science"
+      ],
+      "year": 2002,
+      "authors": [
+        "Papageorgiou",
+        "King",
+        "Janmohamed",
+        "Davidson",
+        "Dawson"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-28",
+      "pmid": "12456522"
     },
     "10.1192/bjp.2019.22": {
       "title": "Experiences of in-patient mental health services: systematic review",

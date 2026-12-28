@@ -200,8 +200,8 @@ if _crisis_res_gap:
 print("crisis block injected (resident-only pass):",len(_crisis_res_done),"content page(s)")
 
 # Resident-only markdown is written fresh above (not inherited via the copytree), so it
-# needs the same banner-strip + contrast fix every MS3 content page already received.
-common.strip_review_banners(OUT)
+# needs the same passes every MS3 content page already received: the claim anchors and the
+# contrast fix here, and the words about its own review once the tools below are in place too.
 # RES_EXTRA pages are copied from source AFTER the MS3 strip, so they need their own.
 _evidence_ids=[s.get("id") for s in json.load(open(OUT+"/evidence_registry.json",encoding="utf-8")).get("sources",[])]
 common.strip_claim_anchors(OUT, _evidence_ids)
@@ -223,6 +223,8 @@ for src,dst,_title in PROTO_TOOLS:
     pack_src=p[:-len(".html")]+".pack.json"
     if os.path.exists(pack_src):
         shutil.copyfile(pack_src, OUT+"/tools/"+dst[:-len(".html")]+".pack.json")
+common.strip_review_banners(OUT)
+common.label_facilitator_notes(OUT)
 
 # Apply the full shared page pass over the resident build. Idempotent, so the pages
 # inherited from the MS3 copytree are untouched and only the newly-written rp-* tools

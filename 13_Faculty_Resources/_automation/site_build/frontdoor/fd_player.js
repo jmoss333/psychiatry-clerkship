@@ -5,12 +5,13 @@
    could talk over each other, and the phone's lock screen showed nothing to press.
 
    WHAT IT TAKES OVER: the library's own recordings only -- the landmark paper overviews
-   (audio/NN_LM_...), the landmark briefs on the week pages (audio_oe/OE-...) and the Reader's
-   "Listen" narration (.fd-listen__audio). Each native player on a mounted reading becomes one Play
-   button that drives the shared bar. A link to a reading that is marked data-narration, as a week's
-   pairing can write one (pairings_block.py), gets the same button beside it. The voices inside
-   teaching cases keep their own controls: a case clip belongs to the exact line it sits beside.
-   Starting any of them still pauses the bar.
+   (audio/NN_LM_..., or listen/v1/papers/... on the audio host for one that was recorded again), the
+   landmark briefs on the week pages (audio_oe/OE-...) and the Reader's "Listen" narration
+   (.fd-listen__audio). Each native player on a mounted reading becomes one Play button that drives
+   the shared bar. A link to a reading that is marked data-narration, as a week's pairing can write
+   one (pairings_block.py), gets the same button beside it. The voices inside teaching cases keep
+   their own controls: a case clip belongs to the exact line it sits beside. Starting any of them
+   still pauses the bar.
 
    A page with a narration also gets a small Listen button above its title: on the status line, or on
    a phone in the back link's row. On the pages that carry the crisis block the Listen box sits under
@@ -57,9 +58,10 @@ var FD_PLAYER_RATES=[1,1.25,1.5,0.85];
    and the last ones are the sign-off. */
 var FD_PLAYER_EDGE=10;
 var FD_PLAYER_ACTIONS=['play','pause','stop','seekbackward','seekforward','seekto'];
-var FD_PLAYER_PAPER_RE=/^(?:audio\/\d+_LM_[^\/?#]+|audio_oe\/OE-\d+_[^\/?#]+)\.m4a$/;
-/* The number a paper's recording carries in its file name, which its quiz is listed under. */
-var FD_PLAYER_NUMBER_RE=/^audio(?:\/\d+_(LM_\d+)|_oe\/(OE-\d+))_/;
+var FD_PLAYER_PAPER_RE=/^(?:(?:audio\/\d+_LM_[^\/?#]+|audio_oe\/OE-\d+_[^\/?#]+)\.m4a|https:\/\/[^\/?#]+\/listen\/v1\/papers\/[a-z]+_\d{4}--[0-9a-f]{7}\.mp3)$/;
+/* The number a paper's recording carries in its file name, which its quiz is listed under. A
+   narration has the paper's own key there instead: linehan_1991. */
+var FD_PLAYER_NUMBER_RE=/^(?:audio(?:\/\d+_(LM_\d+)|_oe\/(OE-\d+))_|https:\/\/[^\/?#]+\/listen\/v1\/papers\/([a-z]+_\d{4})--)/;
 /* Spaced Review asks at most this many at a time (REVIEW_PAPER_CARDS in review.html). */
 var FD_PLAYER_ASK_MAX=10;
 
@@ -176,7 +178,7 @@ function fdPlayerListIdle(list){
 function fdPlayerAsk(list, quizzes){
   var ids=[], total=0, title='';
   for(var i=0;i<list.length;i++){
-    var m=FD_PLAYER_NUMBER_RE.exec(list[i].src), number=m?m[1]||m[2]:'';
+    var m=FD_PLAYER_NUMBER_RE.exec(list[i].src), number=m?m[1]||m[2]||m[3]:'';
     if(!number||!quizzes||!Object.prototype.hasOwnProperty.call(quizzes,number)) continue;
     ids.push(quizzes[number][0]); total+=quizzes[number][1]; title=list[i].title;
   }

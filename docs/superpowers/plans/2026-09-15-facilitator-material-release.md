@@ -1,7 +1,10 @@
 # Facilitator material: delivery and label policy
 
-**Status:** OPEN — faculty decision required. Nothing in this document has been applied
-beyond the one correction noted under "What was already fixed".
+**Status:** DECIDED 2026-09-24, Option B: relabel only (`decisions.json`,
+`facilitator-material-relabel-only`). Applied 2026-12-27 in the build
+(`site_build/common.py`, `label_facilitator_notes`): every case now heads the notes
+"Facilitator notes (try the questions first)" on both sites. The sources keep their authors'
+headings, so no signature changed. The rest of this document is the record from before the decision.
 **Raised by:** faculty attestation review, 2026-09-14 (shared issue 2 of 4).
 **Owner of the decision:** Joshua Moss, MD. This is a release-policy call, not an agent call.
 

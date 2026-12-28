@@ -82,7 +82,8 @@ For every `adopt`, `cite` or `supersedes` row, in **one change**:
 3. Edit the page prose. **The stored claim and the page sentence must say the same thing** —
    the validator checks the stored claim, not your prose, so that consistency is on you.
 4. If the edit lands before Dr. Moss re-attests, tag the page's review-status line:
-   `**Pending re-attestation:** <fact> added <date> (<source>)`.
+   `**Pending re-attestation:** <fact> added <date> (<source>)`. The tag is for `oe_scan.py
+   --pending`; the build leaves it off the learner page, whose own notice already says so.
 5. Run the gates:
    ```bash
    python3 13_Faculty_Resources/_automation/validate_evidence_annotations.py

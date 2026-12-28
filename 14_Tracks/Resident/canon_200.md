@@ -18,9 +18,9 @@ This list was compiled by systematically surveying the evidence landscape across
 
 These are the 25 papers that, taken together, define the intellectual foundation of modern psychiatry. A graduating resident who deeply understands these 25 papers possesses the conceptual scaffolding for the entire field.
 
-**1. STARD — Rush et al., "STARD: Revising Conventional Wisdom," CNS Drugs 2009 (summary of all phases)**
+**1. STAR\*D — Rush et al., "STAR\*D: Revising Conventional Wisdom," CNS Drugs 2009 (summary of all phases)**
 
-The largest and most influential effectiveness trial in psychiatry. Enrolled 4,041 outpatients with MDD across sequential treatment steps. Demonstrated ~33% remission with initial citalopram, declining rates with each subsequent step, and a cumulative remission of ~35–67% (depending on analytic method). Established that no single antidepressant is clearly superior, both switching and augmentation are reasonable strategies, and measurement-based care is feasible. Every treatment algorithm in depression traces back to STARD.
+The largest and most influential effectiveness trial in psychiatry. Enrolled 4,041 outpatients with MDD across sequential treatment steps. Demonstrated ~33% remission with initial citalopram, declining rates with each subsequent step, and a cumulative remission of ~35–67% (depending on analytic method). Established that no single antidepressant is clearly superior, both switching and augmentation are reasonable strategies, and measurement-based care is feasible. Every treatment algorithm in depression traces back to STAR\*D.
 
 **2. CATIE — Lieberman et al., "Effectiveness of Antipsychotic Drugs in Patients with Chronic Schizophrenia," NEJM 2005**
 
@@ -64,7 +64,7 @@ The landmark GWAS (36,989 cases, 113,075 controls) identifying 128 independent a
 
 **12. Howes & Kapur, "The Dopamine Hypothesis of Schizophrenia: Version III — The Final Common Pathway," Schizophr Bull 2009**
 
-The most cited modern formulation of the dopamine hypothesis, synthesizing >6,700 articles to propose that multiple risk factors converge on increased presynaptic striatal dopaminergic function, leading to psychosis via aberrant salience. Essential conceptual framework for understanding psychosis.
+The most cited modern formulation of the dopamine hypothesis. A selective review of the literature since version II, it proposes that multiple risk factors converge on increased presynaptic striatal dopaminergic function, leading to psychosis via aberrant salience. Essential conceptual framework for understanding psychosis.
 
 **13. Mann et al., "Suicide Prevention Strategies: A Systematic Review," JAMA 2005**
 
@@ -88,7 +88,7 @@ Meta-analysis of 48 RCTs (6,674 participants) finding fewer suicides with lithiu
 
 **18. BALANCE Trial — Geddes et al., "Lithium Plus Valproate Combination Therapy vs Monotherapy for Bipolar I Disorder," Lancet 2010**
 
-The definitive lithium vs. valproate comparison (N=330), establishing lithium's superiority over valproate monotherapy and supporting combination therapy. Anchors bipolar maintenance treatment guidelines worldwide.
+The definitive lithium vs. valproate comparison (N=330). Lithium alone and lithium plus valproate were each more likely to prevent relapse than valproate alone; the trial could neither confirm nor refute a benefit of the combination over lithium alone. Anchors bipolar maintenance treatment guidelines worldwide.
 
 **19. Moncrieff et al., "The Serotonin Theory of Depression: A Systematic Umbrella Review," Mol Psychiatry 2022**
 
@@ -116,7 +116,7 @@ The definitive AUD pharmacotherapy trial (N=1,383) establishing naltrexone's eff
 
 **25. Stanley et al., "Safety Planning Intervention With Follow-up vs Usual Care," JAMA Psychiatry 2018**
 
-Demonstrated that the Safety Planning Intervention reduced suicidal behaviors by ~50% over 6 months. The most impactful brief intervention in suicide prevention and now standard of care.
+In a cohort comparison at nine VA emergency departments, the Safety Planning Intervention with telephone follow-up was associated with 45% fewer suicidal behaviors over 6 months than usual care (3.03% vs. 5.29%; OR 0.56). The most impactful brief intervention in suicide prevention and now standard of care.
 
 ---
 
@@ -148,7 +148,7 @@ Demonstrated that the Safety Planning Intervention reduced suicidal behaviors by
 
 **37.** Henssler et al., "Incidence of Antidepressant Discontinuation Symptoms," Lancet Psychiatry 2024 — 31% incidence (vs 17% after placebo); authors estimate ~15% attributable (one in six to seven patients), though the within-RCT drug-placebo difference was 8%
 
-**38.** Geddes et al., "Relapse Prevention with Antidepressant Drug Treatment in Depressive Disorders," Lancet 2003 — Continuing antidepressants reduces relapse by 70%
+**38.** Geddes et al., "Relapse Prevention with Antidepressant Drug Treatment in Depressive Disorders," Lancet 2003 — Continuing antidepressants cut the odds of relapse by 70% (18% relapsed on active treatment vs. 41% on placebo)
 
 **39.** Keller et al., "A Comparison of Nefazodone, CBASP, and Their Combination for Chronic Depression," NEJM 2000 — Combination 73% response vs. ~48% monotherapy
 
@@ -156,9 +156,9 @@ Demonstrated that the Safety Planning Intervention reduced suicidal behaviors by
 
 **41.** Brent et al., "Switching to Another SSRI or to Venlafaxine With or Without CBT for Adolescents With SSRI-Resistant Depression (TORDIA)," JAMA 2008 (24-week outcomes: Emslie et al., AJP 2010) — CBT augmentation superior; SSRI switch = venlafaxine switch
 
-**42.** Gibbons et al., "Benefits from Antidepressants: Synthesis of Patient-Level Outcomes," Arch Gen Psychiatry 2012 — Fluoxetine/venlafaxine: 27.7% greater improvement vs. placebo; reduced suicidal ideation
+**42.** Gibbons et al., "Benefits from Antidepressants: Synthesis of Patient-Level Outcomes," Arch Gen Psychiatry 2012 — Fluoxetine and venlafaxine beat placebo in every age group, most in adults on fluoxetine (34.6% greater improvement) and least in geriatric patients (18.5%); baseline severity made no measurable difference
 
-**43.** Pigott et al., "What Are the Treatment Remission Rates in STARD? A Reanalysis," BMJ Open 2023 — Cumulative remission ~35% (vs. originally reported 67%)
+**43.** Pigott et al., "What Are the Treatment Remission Rates in STAR\*D? A Reanalysis," BMJ Open 2023 — Cumulative remission ~35% (vs. originally reported 67%)
 
 **44.** Hieronymus et al., "Influence of Baseline Severity on SSRI Effects," Lancet Psychiatry 2019 — No significant severity-by-treatment interaction using depressed mood item
 
@@ -176,9 +176,9 @@ Demonstrated that the Safety Planning Intervention reduced suicidal behaviors by
 
 **49.** Leucht et al., "Comparative Efficacy of 15 Antipsychotic Drugs," Lancet 2013 — Efficacy hierarchy established; clozapine SMD 0.88
 
-**50.** Tiihonen et al., "Real-World Effectiveness of Antipsychotic Treatments (Swedish Cohort)," JAMA Psychiatry 2017 — LAIs 20–30% better than oral equivalents; clozapine lowest rehospitalization
+**50.** Tiihonen et al., "Real-World Effectiveness of Antipsychotic Treatments (Swedish Cohort)," JAMA Psychiatry 2017 — Rehospitalization risk 20–30% lower on LAIs than on the same drugs by mouth; clozapine and LAIs prevented relapse best
 
-**51.** Taipale et al., "20-Year Follow-Up of Physical Morbidity and Mortality (FIN20)," World Psychiatry 2020 — Antipsychotic use halves mortality; clozapine most protective (aHR 0.39)
+**51.** Taipale et al., "20-Year Follow-Up of Physical Morbidity and Mortality (FIN20)," World Psychiatry 2020 — Antipsychotic use was associated with about half the all-cause mortality of non-use (aHR 0.48); lowest with clozapine (aHR 0.39)
 
 **52.** Tiihonen et al., "11-Year Follow-Up of Mortality in Schizophrenia (FIN11)," Lancet 2009 — Long-term antipsychotic use associated with lower mortality than non-use
 
@@ -220,13 +220,13 @@ Demonstrated that the Safety Planning Intervention reduced suicidal behaviors by
 
 **69.** Song et al., "Suicidal Behavior During Lithium and Valproate Treatment," AJP 2017 — Within-individual design: lithium reduced suicide events 14%; valproate no effect
 
-**70.** Lähteenvuo et al., "Real-World Effectiveness of Pharmacologic Treatments for Bipolar Disorder," JAMA Psychiatry 2018 — Lithium lowest rehospitalization risk among oral agents
+**70.** Lähteenvuo et al., "Real-World Effectiveness of Pharmacologic Treatments for Bipolar Disorder," JAMA Psychiatry 2018 — Lithium the most effective mood stabilizer, and long-acting injections the most effective antipsychotics, for preventing hospitalization
 
 **71.** Calabrese et al., "Quetiapine for Bipolar I or II Depression (BOLDER I)," AJP 2005 — Response 58% vs. 36% placebo
 
 **72.** Tohen et al., "OFC for Bipolar I Depression," Arch Gen Psychiatry 2003 — OFC superior to olanzapine and placebo
 
-**73.** Yildiz et al., "Pharmacological Interventions for Acute Bipolar Depression (NMA)," Lancet Psychiatry 2023 — OFC, quetiapine, lurasidone, cariprazine effective; lithium not
+**73.** Yildiz et al., "Pharmacological Interventions for Acute Bipolar Depression (NMA)," Lancet Psychiatry 2023 — With moderate confidence, seven options beat placebo: OFC, quetiapine, olanzapine, lurasidone, lumateperone, cariprazine and lamotrigine (smallest effect, SMD 0.16)
 
 **74.** Miklowitz et al., "Psychosocial Treatments for Bipolar Depression (STEP-BD)," Arch Gen Psychiatry 2007 — Intensive psychotherapy (CBT/IPSRT/FFT) superior to brief treatment
 
@@ -266,19 +266,19 @@ Demonstrated that the Safety Planning Intervention reduced suicidal behaviors by
 
 **90.** Cristea et al., "Efficacy of Psychotherapies for BPD," JAMA Psychiatry 2017 — Moderate effects (g=0.32); DBT and psychodynamic approaches effective
 
-**91.** McCauley et al., "DBT for Adolescents at High Risk for Suicide," JAMA Psychiatry 2018 — DBT superior for reducing suicide attempts and NSSI in adolescents
+**91.** McCauley et al., "DBT for Adolescents at High Risk for Suicide," JAMA Psychiatry 2018 — DBT beat supportive therapy for suicide attempts and NSSI after 6 months of treatment; the difference was no longer significant from 6 to 12 months
 
 **92.** Wampold, "How Important Are the Common Factors in Psychotherapy?" World Psychiatry 2015 — Meta-analytic evidence for alliance, empathy, expectations as key mechanisms
 
 **93.** Cuijpers et al., "The Role of Common Factors in Psychotherapy Outcomes," Annu Rev Clin Psychol 2019 — No factor meets all criteria for validated mechanism; common vs. specific debate unresolved
 
-**94.** Huhn et al., "Efficacy of Pharmacotherapy and Psychotherapy for Adult Psychiatric Disorders," JAMA Psychiatry 2014 — Mean SMD 0.50; psychotherapy effect sizes tend larger than pharmacotherapy
+**94.** Huhn et al., "Efficacy of Pharmacotherapy and Psychotherapy for Adult Psychiatric Disorders," JAMA Psychiatry 2014 — Mean SMD 0.50; against placebo, psychotherapy effect sizes ran larger than medication, but direct comparisons showed no consistent difference
 
-**95.** Harrer et al., "Effectiveness of Psychotherapy: Metapsy Meta-Analytic Research Domain," Psychol Bull 2025 — 1,029 studies, 85,952 patients: large effects across 12 disorders
+**95.** Harrer et al., "Effectiveness of Psychotherapy: Metapsy Meta-Analytic Research Domain," Psychol Bull 2025 — 1,029 studies, 85,952 patients, 12 mental health problems: large effects for depression, problem gambling, anxiety disorders, OCD, PTSD and phobias (g 0.73–1.25); small to moderate for psychosis, suicidal ideation, BPD and prolonged grief (g 0.32–0.49)
 
 **96.** Cuijpers et al., "CBT Across 10 Disorders (Unified Meta-Analyses)," JAMA Psychiatry 2025 — Effect sizes g=0.31 (bipolar) to g=1.27 (PTSD)
 
-**97.** Miklowitz et al., "Adjunctive Psychotherapy for Bipolar Disorder (Component NMA)," JAMA Psychiatry 2021 — CBT, FFT, IPSRT improve depression outcomes
+**97.** Miklowitz et al., "Adjunctive Psychotherapy for Bipolar Disorder (Component NMA)," JAMA Psychiatry 2021 — Manualized therapies were associated with fewer recurrences than control treatments (OR 0.56); CBT and, with less certainty, family or conjoint and interpersonal therapy with more stable depressive symptoms
 
 **98.** Leichsenring et al., "Psychodynamic Therapy Meets Evidence-Based Medicine," Lancet Psychiatry 2015 — 64 RCTs supporting PDT efficacy across multiple disorders
 
@@ -290,15 +290,15 @@ Demonstrated that the Safety Planning Intervention reduced suicidal behaviors by
 
 ### E. ANXIETY DISORDERS & OCD (Papers 101–115)
 
-**101.** Slee et al., "Pharmacological Treatments for GAD (NMA)," Lancet 2019 — Duloxetine, pregabalin, venlafaxine, escitalopram most efficacious
+**101.** Slee et al., "Pharmacological Treatments for GAD (NMA)," Lancet 2019 — Duloxetine, pregabalin, venlafaxine and escitalopram beat placebo with relatively good acceptability; quetiapine had the largest effect but was poorly tolerated
 
-**102.** Walkup et al., "CBT, Sertraline, and Their Combination in Pediatric Anxiety (CAMS)," NEJM 2008 — Combination superior (remission 46–68%) to monotherapies
+**102.** Walkup et al., "CBT, Sertraline, and Their Combination in Pediatric Anxiety (CAMS)," NEJM 2008 — Combination superior to either treatment alone: 80.7% much or very much improved vs. 59.7% (CBT), 54.9% (sertraline) and 23.7% (placebo)
 
 **103.** Skapinakis et al., "Pharmacological and Psychotherapeutic Interventions for OCD (NMA)," Lancet Psychiatry 2016 — All SSRIs and clomipramine effective; behavioral therapy > SSRIs
 
 **104.** Mayo-Wilson et al., "Psychological and Pharmacological Interventions for Social Anxiety Disorder (NMA)," Lancet Psychiatry 2014 — Individual CBT and SSRIs/venlafaxine effective
 
-**105.** Szuhany & Simon, "Anxiety Disorders: A Review," JAMA 2022 — Comprehensive review: benzodiazepines g=0.50, SSRIs g=0.33
+**105.** Szuhany & Simon, "Anxiety Disorders: A Review," JAMA 2022 — Comprehensive review: SSRIs and SNRIs remain first-line, with small to medium effects vs. placebo (SMD 0.55 in GAD, 0.67 in social anxiety disorder, 0.30 in panic disorder)
 
 **106.** Denys et al., "DBS of vALIC for Refractory OCD," AJP 2020 — 52% responders, 40% Y-BOCS reduction (N=70)
 
@@ -376,7 +376,7 @@ Demonstrated that the Safety Planning Intervention reduced suicidal behaviors by
 
 **139.** Bryan et al., "Brief CBT for Suicidal Military Personnel (MSPIRE)," JAMA Psychiatry 2025 — BCBT vs. active comparator: HR 0.25 for attempts
 
-**140.** Comtois et al., "Caring Text Messages for Suicide Prevention in Military," JAMA Psychiatry 2019 — Caring texts reduced attempts (9% vs. 15%)
+**140.** Comtois et al., "Caring Text Messages for Suicide Prevention in Military," JAMA Psychiatry 2019 — Primary outcomes not significant; among secondary outcomes, fewer service members attempted suicide (9% vs. 15%)
 
 ---
 
@@ -398,7 +398,7 @@ Demonstrated that the Safety Planning Intervention reduced suicidal behaviors by
 
 **148.** Sullivan et al., "Schizophrenia as a Complex Trait: Meta-analysis of Twin Studies," Arch Gen Psychiatry 2003 — Heritability 81%
 
-**149.** Stetler & Miller, "Depression and HPA Activation: A Quantitative Summary," Psychosom Med 2011 — Cortisol d=0.60 in depression; strongest in melancholic/psychotic
+**149.** Stetler & Miller, "Depression and HPA Activation: A Quantitative Summary," Psychosom Med 2011 — Cortisol d=0.60 in depression, but 0.33 in studies that met minimal methodological standards; HPA link strongest in older inpatients with melancholic or psychotic features
 
 **150.** Belmaker & Agam, "Major Depressive Disorder," NEJM 2008 — Comprehensive neurobiology review
 
@@ -420,7 +420,7 @@ Demonstrated that the Safety Planning Intervention reduced suicidal behaviors by
 
 **159.** Kendler et al., "Evidence for Multiple Genetic Factors Underlying DSM-IV Criteria for Major Depression," JAMA Psychiatry 2013 — Three independent genetic factors for depression symptoms
 
-**160.** Daníelsdóttir et al., "Adverse Childhood Experiences and Adult Mental Health Outcomes (Twin Study)," JAMA Psychiatry 2024 — Most ACE-disorder associations attenuated by familial confounding; sexual abuse exception
+**160.** Daníelsdóttir et al., "Adverse Childhood Experiences and Adult Mental Health Outcomes (Twin Study)," JAMA Psychiatry 2024 — ACE–disorder associations weakened but remained after accounting for shared genes and environment, most clearly after multiple ACEs or sexual abuse
 
 ---
 
@@ -434,7 +434,7 @@ Demonstrated that the Safety Planning Intervention reduced suicidal behaviors by
 
 **164.** Kellner et al., "Continuation ECT in Geriatric Depression (PRIDE Phase 2)," AJP 2016 — Continuation ECT + meds superior to meds alone
 
-**165.** Semkovska & McLoughlin, "Objective Cognitive Performance Associated with ECT," Biol Psychiatry 2010 — Cognitive deficits limited to 3 days; improvement after 15 days
+**165.** Semkovska & McLoughlin, "Objective Cognitive Performance Associated with ECT," Biol Psychiatry 2010 — Cognitive deficits mainly limited to the first 3 days, with some functions better than baseline after 15 days; no standardized tests of retrograde amnesia were found
 
 **166.** Espinoza & Kellner, "Electroconvulsive Therapy," NEJM 2022 — Authoritative review: response 60–80%, remission 50–60%
 
@@ -452,7 +452,7 @@ Demonstrated that the Safety Planning Intervention reduced suicidal behaviors by
 
 **173.** Conroy & Holtzheimer, "Neuromodulation Strategies for Depression," AJP 2021 — Comprehensive review of all modalities
 
-**174.** Goodwin et al., "Single-Dose Psilocybin for Treatment-Resistant Depression (COMPASS)," NEJM 2022 — 25 mg: remission 29% vs. 7% control
+**174.** Goodwin et al., "Single-Dose Psilocybin for Treatment-Resistant Depression (COMPASS)," NEJM 2022 — A single 25 mg dose lowered depression scores more than 1 mg at 3 weeks (MADRS −12.0 vs. −5.4)
 
 **175.** Carhart-Harris et al., "Trial of Psilocybin vs Escitalopram for Depression," NEJM 2021 — No significant primary difference; secondaries favored psilocybin
 
@@ -468,7 +468,7 @@ Demonstrated that the Safety Planning Intervention reduced suicidal behaviors by
 
 **179.** Jonas et al., "Pharmacotherapy for Adults with AUD (AHRQ Review)," JAMA 2014 — Acamprosate NNT=12 to prevent return to any drinking; naltrexone 50 mg NNT=12 to prevent return to heavy drinking (NNT=20 for any drinking)
 
-**180.** Trivedi et al., "Bupropion and Naltrexone in Methamphetamine Use Disorder (ADAPT-2)," NEJM 2021 — First positive pharmacotherapy trial: 13.6% vs. 2.5% response
+**180.** Trivedi et al., "Bupropion and Naltrexone in Methamphetamine Use Disorder (ADAPT-2)," NEJM 2021 — Extended-release naltrexone plus bupropion beat placebo, though response was low: 13.6% vs. 2.5%
 
 **181.** Anthenelli et al., "Neuropsychiatric Safety and Efficacy of Varenicline, Bupropion, and NRT (EAGLES)," Lancet 2016 — Varenicline > bupropion > NRT > placebo; no excess NP AEs
 
@@ -478,7 +478,7 @@ Demonstrated that the Safety Planning Intervention reduced suicidal behaviors by
 
 **184.** Project MATCH Research Group, "Matching Alcoholism Treatments to Client Heterogeneity," J Stud Alcohol 1997 — All three treatments effective; matching hypothesis unsupported
 
-**185.** Degenhardt et al., "Buprenorphine vs Methadone for Opioid Dependence," Lancet Psychiatry 2023 — Methadone better retention; buprenorphine better safety
+**185.** Degenhardt et al., "Buprenorphine vs Methadone for Opioid Dependence," Lancet Psychiatry 2023 — Methadone better retention; few significant differences on other outcomes, from small numbers of studies
 
 **186.** HEALing Communities Study Consortium, "Community-Based Cluster-Randomized Trial to Reduce Opioid Overdose Deaths," NEJM 2024 — No significant reduction in OOD (aRR 0.91)
 

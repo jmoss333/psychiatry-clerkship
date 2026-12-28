@@ -62,6 +62,17 @@ def _load_sites():
     return module.SITES
 
 
+def _scoped_tomls(sites):
+    """[(toml, its ignore line)] for every satellite, and for metrics/, which has no project yet."""
+    tomls = [site["toml"] for site in sites if site["scope"] is not None]
+    lines = [
+        (toml, IGNORE_LINE.match(line))
+        for toml in [*tomls, "metrics/netlify.toml"]
+        for line in (REPO_ROOT / toml).read_text().splitlines()
+    ]
+    return [(toml, match) for toml, match in lines if match]
+
+
 def _git(cwd, *args):
     subprocess.run(
         ["git", "-c", "user.email=t@example.invalid", "-c", "user.name=t", *args],
@@ -175,6 +186,41 @@ class ScopedIgnoreScriptTest(unittest.TestCase):
         self.assertEqual(result.returncode, BUILD, result.stdout + result.stderr)
         self.assertIn("context=deploy-preview is not production", result.stdout)
 
+    def test_a_sites_own_change_publishes_without_a_build_cache(self):
+        """Run every scoped site's real ignore command the way Netlify does after a quiet month.
+
+        Netlify's docs: "When a build runs without cache, CACHED_COMMIT_REF will be the same
+        as the COMMIT_REF." A rule that compares with it then sees no change in anything, and
+        the merge is never published. The faculty console (#1486, #1503) and the workforce
+        tour (#1476) lost merged changes that way in December 2026.
+        """
+        for toml, match in _scoped_tomls(_load_sites()):
+            with self.subTest(toml=toml):
+                repo = self.tmp / match.group("scope").replace("/", "-")
+                script = repo / SCRIPT.relative_to(REPO_ROOT)
+                page = repo / match.group("scope") / "index.html"
+                for path in (script, page):
+                    path.parent.mkdir(parents=True)
+                shutil.copy2(SCRIPT, script)
+                page.write_text("one\n")
+                _git(self.tmp, "init", "-q", "-b", "main", str(repo))
+                _git(repo, "add", "-A")
+                _git(repo, "commit", "-qm", "published")
+                published = _rev(repo)
+                page.write_text("two\n")
+                _git(repo, "commit", "-qam", "merged, not published yet")
+                refs = {"COMMIT_REF": _rev(repo), "CACHED_COMMIT_REF": _rev(repo)}
+                mocked = {k: v for k, v in self._published(commit_ref=published).items() if v}
+                result = subprocess.run(
+                    ["bash", "-c", match.string.split("'")[1]],
+                    cwd=str((repo / toml).parent),
+                    env={**os.environ, **mocked, **refs, "CONTEXT": "production"},
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(result.returncode, BUILD, result.stdout + result.stderr)
+                self.assertIn(f"between {published} and", result.stdout)
+
     def test_ineligible_published_metadata_builds(self):
         self._commit_change("elsewhere/notes.md")
         for overrides in ({"context": "deploy-preview"}, {"branch": "different"},
@@ -257,7 +303,6 @@ class ScopeDeclarationTest(unittest.TestCase):
                 )
                 match = matches[0]
                 self.assertEqual(match.group("scope"), site["scope"])
-                self.assertEqual(bool(match.group("published")), site["scope"] == "sp-proxy")
                 resolved = (toml_path.parent / match.group("script")).resolve()
                 self.assertEqual(
                     resolved,

@@ -158,9 +158,12 @@ export function branchSyncNotice(branchSync) {
     parts.push(`Its base is ${behind} commit${behind === 1 ? '' : 's'} behind ${baseBranch}, `
       + 'so the queue below may be stale.');
   }
+  // `main` refuses to merge a branch that is behind it, so there is nothing to press here:
+  // the hourly sweep does both halves (rolling-pr-sweep.mjs).
   parts.push(stranded
     ? 'Reopen it, then merge it (merge commit, not squash) before attesting further.'
-    : 'Merge the rolling pull request (merge commit, not squash) before attesting further.');
+    : 'Once an hour the console brings the pull request up to date and merges it by itself when '
+      + 'its checks pass. If it is still open the next day, open it to see why.');
   let href = null;
   try {
     const url = new URL(String(branchSync.rollingPr));

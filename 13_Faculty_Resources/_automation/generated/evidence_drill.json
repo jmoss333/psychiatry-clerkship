@@ -732,24 +732,24 @@
    "stem": "This claim on restraint_case.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Chieze et al. · 2019 · Front Psychiatry",
-     "c": true,
-     "sourceId": "chieze-2019-seclusion-restraint-effects",
+     "t": "Bot et al. · 2026 · Acta Psychiatr Scand",
+     "sourceId": "bot-2026-benzodiazepines-catatonia",
      "key": "A"
     },
     {
-     "t": "Stanley et al. · 2012 · Cognitive and Behavioral Practice",
-     "sourceId": "stanley-brown-2012-safety-planning",
+     "t": "Chieze et al. · 2019 · Front Psychiatry",
+     "c": true,
+     "sourceId": "chieze-2019-seclusion-restraint-effects",
      "key": "B"
+    },
+    {
+     "t": "Hukkanen et al. · 2011 · Br J Clin Pharmacol",
+     "sourceId": "hukkanen-2011-nicotine-cyp1a2",
+     "key": "C"
     },
     {
      "t": "Välimäki et al. · 2025 · Cochrane Database Syst Rev",
      "sourceId": "valimaki-2025-post-incident-debriefing-cochrane",
-     "key": "C"
-    },
-    {
-     "t": "Volkow et al. · 2016 · New England Journal of Medicine",
-     "sourceId": "volkow-2016-addiction-brain-disease",
      "key": "D"
     }
    ],
@@ -777,13 +777,13 @@
      "key": "A"
     },
     {
-     "t": "Moncrieff · 2003 · Br J Psychiatry",
-     "sourceId": "moncrieff-2003-clozapine-reexamination",
+     "t": "Meyer · 2001 · J Clin Psychopharmacol",
+     "sourceId": "meyer-2001-clozapine-smoking-cessation",
      "key": "B"
     },
     {
-     "t": "Taipale et al. · 2020 · World Psychiatry",
-     "sourceId": "taipale-2020-fin20",
+     "t": "Steinberg et al. · 2024 · Suicide Life Threat Behav",
+     "sourceId": "steinberg-2024",
      "key": "C"
     },
     {
@@ -812,24 +812,24 @@
    "stem": "This claim on safety_events.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "U.S. Food and Drug Administration · 2026",
-     "sourceId": "fda-prozac-label-maoi-switching",
+     "t": "Bourque et al. · 2011 · Psychol Med",
+     "sourceId": "bourque-2011-migration-psychosis",
      "key": "A"
-    },
-    {
-     "t": "Henken et al. · 2007 · Cochrane Database Syst Rev",
-     "sourceId": "henken-2007-family-therapy-depression-cochrane",
-     "key": "B"
     },
     {
      "t": "Marcus et al. · 2018 · Psychiatr Serv",
      "c": true,
      "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
+     "key": "B"
+    },
+    {
+     "t": "Sackeim et al. · 2001 · JAMA",
+     "sourceId": "sackeim-2001-post-ect-continuation",
      "key": "C"
     },
     {
-     "t": "McKnight et al. · 2019 · Cochrane Database Syst Rev",
-     "sourceId": "mcknight-2019-lithium-acute-mania-cochrane",
+     "t": "Wolitzky-Taylor et al. · 2008 · Clin Psychol Rev",
+     "sourceId": "wolitzky-taylor-2008-specific-phobia",
      "key": "D"
     }
    ],
@@ -1692,13 +1692,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Shaffer et al. · 2015 · Psychiatr Serv",
-     "sourceId": "shaffer-2015-brief-cti",
+     "t": "Dollar et al. · 2020 · Psychol Serv",
+     "sourceId": "dollar-2020-mbc-implementation",
      "key": "A"
     },
     {
-     "t": "Soler et al. · 2022 · Acta Psychiatr Scand",
-     "sourceId": "soler-2022",
+     "t": "Kleiman et al. · 2026 · JAMA Psychiatry",
+     "sourceId": "kleiman-2026",
      "key": "B"
     },
     {
@@ -1732,13 +1732,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Alon et al. · 2024 · Psychiatry Res",
-     "sourceId": "alon-2024-sdoh-mdd-umbrella",
+     "t": "Haselden et al. · 2019 · Psychiatr Serv",
+     "sourceId": "haselden-2019-family-involvement-followup",
      "key": "A"
     },
     {
-     "t": "National Institute for Health and Care Excellence · 2023",
-     "sourceId": "nice-delirium-cg103",
+     "t": "Siry et al. · 2021 · General hospital psychiatry",
+     "sourceId": "siry-2021-lethal-means-clinician-views",
      "key": "B"
     },
     {

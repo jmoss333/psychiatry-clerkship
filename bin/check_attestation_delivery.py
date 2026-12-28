@@ -25,7 +25,7 @@ delivery failure.
 Runs daily as a step of maintenance-release-watch.yml (after the morning publish), and by
 hand: `python3 bin/check_attestation_delivery.py` (uses GITHUB_TOKEN, or `gh auth token`).
 Read-only: it never opens a PR, merges, publishes or writes a ledger. The healing half is
-faculty-console/rolling-pr-sweep.mjs (every 15 min); this is the check that the healing works.
+faculty-console/rolling-pr-sweep.mjs (every hour); this is the check that the healing works.
 
 Exit: 0 = every signature is delivered or inside its grace period; 1 = at least one is
 stuck past its grace period; 2 = could not check (a site or GitHub read failed) -- never 0.

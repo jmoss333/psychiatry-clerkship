@@ -918,7 +918,7 @@ import paper_questions as _paper_questions
 if _spa_t.count(_paper_questions.NEEDLE)!=1:
     print("BUILD ABORTED — FD_PAPER_QUESTIONS needle missing or duplicated in spa_index.html")
     raise SystemExit(1)
-_pq_index,_pq_off,_pq_unlisted=_paper_questions.build_or_abort(OUT)
+_pq_index,_pq_off,_pq_unlisted=_paper_questions.build_or_abort(LIB,OUT)
 _spa_t=_spa_t.replace(_paper_questions.NEEDLE,"var FD_PAPER_QUESTIONS=%s;"%frontdoor_catalog._inline_json(_pq_index))
 print("paper questions: %d recording(s)%s%s"%(len(_pq_index),"; recording is off: "+", ".join(_pq_off) if _pq_off else "",
     "; no quiz listed for: "+", ".join(_pq_unlisted) if _pq_unlisted else ""))
@@ -979,6 +979,7 @@ print("tools:",len(tools)," md copied:",len(md)-len(missing)," missing:",missing
 # hard-fails any shipped page a transform silently missed.
 import glob as _glob
 common.strip_review_banners(OUT)
+common.label_facilitator_notes(OUT)
 # [^source-id] is reviewer bookkeeping, not learner text. Pass the real ids so a
 # regex sample or array index that looks like an anchor is left alone.
 common.strip_claim_anchors(OUT, [s.get("id") for s in _canonical_evidence.get("sources", [])])
@@ -1028,8 +1029,10 @@ print("polish pass: banners stripped, contrast darkened, <main>+favicon on tools
 
 # ---------- MEDIA GUARD: drop <video> embeds whose asset was never exported ----------
 # Keeps per-week / per-tool embeds from shipping as broken players when only the reels exist.
-# A landmark recording held back above leaves a line of text where its player was.
-from media_guard import note_held_audio, strip_missing_media
+# A landmark recording held back above gives way to the paper's recording in Dr. Moss's voice, when
+# it has one, and otherwise to a line of text where its player was.
+from media_guard import note_held_audio, play_voiced_papers, strip_missing_media
+play_voiced_papers(OUT, _narration_index.papers(LIB), _held_audio)
 note_held_audio(OUT, _held_audio)
 strip_missing_media(OUT)
 
