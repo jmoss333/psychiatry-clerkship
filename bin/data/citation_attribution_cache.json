@@ -1,6 +1,6 @@
 {
   "_note": "Resolved citation metadata, written by bin/refresh_citation_attribution_cache.py and read by bin/check_citation_attribution.py, which never touches the network. Keyed by lowercased DOI and by PMID. status 'not-found' is a verdict (the service answered and there is no such paper) and FAILS the gate; an identifier absent from this file also fails, because a gate that skips what it cannot resolve rebuilds the hole PR #672 walked through. Refresh is a deliberate human act, never a CI step.",
-  "refreshedAt": "2026-12-27",
+  "refreshedAt": "2026-12-28",
   "dois": {
     "10.1001/archinte.166.10.1092": {
       "title": "A Brief Measure for Assessing Generalized Anxiety Disorder",
@@ -427,6 +427,28 @@
       "status": "resolved",
       "resolvedAt": "2026-10-26",
       "pmid": "42862568"
+    },
+    "10.1001/jamanetworkopen.2023.17130": {
+      "title": "Comparative Effectiveness of Pharmacotherapies for the Risk of Attempted or Completed Suicide Among Persons With Borderline Personality Disorder",
+      "container": "JAMA Netw Open",
+      "containerAlt": [
+        "JAMA Netw Open",
+        "JAMA Network Open",
+        "JAMA network open"
+      ],
+      "year": 2023,
+      "authors": [
+        "Lieslehto",
+        "Tiihonen",
+        "Lähteenvuo",
+        "Mittendorfer-Rutz",
+        "Tanskanen",
+        "Taipale"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-26",
+      "pmid": "37285156"
     },
     "10.1001/jamanetworkopen.2024.35895": {
       "title": "Buprenorphine-Precipitated Withdrawal Among Hospitalized Patients Using Fentanyl",
@@ -2089,6 +2111,25 @@
       "resolvedAt": "2026-09-27",
       "pmid": "31837914"
     },
+    "10.1016/j.euroneuro.2021.10.003": {
+      "title": "Lithium treatment of Bipolar disorder in adults: A systematic review of randomized trials and meta-analyses",
+      "container": "European Neuropsychopharmacology",
+      "containerAlt": [
+        "Eur Neuropsychopharmacol",
+        "European Neuropsychopharmacology",
+        "European neuropsychopharmacology : the journal of the European College of Neuropsychopharmacology"
+      ],
+      "year": 2022,
+      "authors": [
+        "Fountoulakis",
+        "Tohen",
+        "Zarate"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-28",
+      "pmid": "34980362"
+    },
     "10.1016/j.genhosppsych.2010.03.006": {
       "title": "The Patient Health Questionnaire Somatic, Anxiety, and Depressive Symptom Scales: a systematic review",
       "container": "General Hospital Psychiatry",
@@ -3253,6 +3294,26 @@
       "resolvedAt": "2026-09-27",
       "pmid": "34642461"
     },
+    "10.1038/s41380-024-02705-3": {
+      "title": "Comparative efficacy, safety, and tolerability of pharmacotherapies for acute mania in adults: a systematic review and network meta-analysis of randomized controlled trials",
+      "container": "Mol Psychiatry",
+      "containerAlt": [
+        "Mol Psychiatry",
+        "Molecular Psychiatry",
+        "Molecular psychiatry"
+      ],
+      "year": 2024,
+      "authors": [
+        "Huang",
+        "He",
+        "Liu",
+        "Xu"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-28",
+      "pmid": "39191865"
+    },
     "10.1038/s41572-020-00223-4": {
       "title": "Delirium",
       "container": "Nat Rev Dis Primers",
@@ -3324,6 +3385,30 @@
       "status": "resolved",
       "resolvedAt": "2026-09-27",
       "pmid": "34650179"
+    },
+    "10.1038/s41598-024-61795-9": {
+      "title": "Comparison of 8-vs-12 weeks, adapted dialectical behavioral therapy (DBT) for borderline personality disorder in routine psychiatric inpatient treatment—A naturalistic study",
+      "container": "Sci Rep",
+      "containerAlt": [
+        "Sci Rep",
+        "Scientific Reports",
+        "Scientific reports"
+      ],
+      "year": 2024,
+      "authors": [
+        "Kujovic",
+        "Benz",
+        "Riesbeck",
+        "Mollamehmetoglu",
+        "Becker-Sadzio",
+        "Margittai",
+        "Bahr",
+        "Meisenzahl"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-26",
+      "pmid": "38760498"
     },
     "10.1055/s-0038-1677050": {
       "title": "Movement Disorders Emergencies",
@@ -5146,6 +5231,26 @@
       "resolvedAt": "2026-09-27",
       "pmid": "32867516"
     },
+    "10.1176/appi.ajp.2020.20030238": {
+      "title": "Electroconvulsive Therapy in Mania: A Review of 80 Years of Clinical Experience",
+      "container": "AJP",
+      "containerAlt": [
+        "AJP",
+        "Am J Psychiatry",
+        "American Journal of Psychiatry",
+        "The American journal of psychiatry"
+      ],
+      "year": 2021,
+      "authors": [
+        "Elias",
+        "Thomas",
+        "Sackeim"
+      ],
+      "source": "crossref+pubmed",
+      "status": "resolved",
+      "resolvedAt": "2026-12-28",
+      "pmid": "33167675"
+    },
     "10.1176/appi.ajp.20240298": {
       "title": "Dialectical Behavior Therapy Versus Serotonin Reuptake Inhibitor Treatment for Suicidal Behavior in Borderline Personality Disorder: A Randomized Controlled Trial",
       "container": "AJP",
@@ -6429,52 +6534,6 @@
       "status": "resolved",
       "resolvedAt": "2026-09-27",
       "pmid": "37236789"
-    },
-    "10.1001/jamanetworkopen.2023.17130": {
-      "title": "Comparative Effectiveness of Pharmacotherapies for the Risk of Attempted or Completed Suicide Among Persons With Borderline Personality Disorder",
-      "container": "JAMA Netw Open",
-      "containerAlt": [
-        "JAMA Netw Open",
-        "JAMA Network Open",
-        "JAMA network open"
-      ],
-      "year": 2023,
-      "authors": [
-        "Lieslehto",
-        "Tiihonen",
-        "Lähteenvuo",
-        "Mittendorfer-Rutz",
-        "Tanskanen",
-        "Taipale"
-      ],
-      "source": "crossref+pubmed",
-      "status": "resolved",
-      "resolvedAt": "2026-12-26",
-      "pmid": "37285156"
-    },
-    "10.1038/s41598-024-61795-9": {
-      "title": "Comparison of 8-vs-12 weeks, adapted dialectical behavioral therapy (DBT) for borderline personality disorder in routine psychiatric inpatient treatment—A naturalistic study",
-      "container": "Sci Rep",
-      "containerAlt": [
-        "Sci Rep",
-        "Scientific Reports",
-        "Scientific reports"
-      ],
-      "year": 2024,
-      "authors": [
-        "Kujovic",
-        "Benz",
-        "Riesbeck",
-        "Mollamehmetoglu",
-        "Becker-Sadzio",
-        "Margittai",
-        "Bahr",
-        "Meisenzahl"
-      ],
-      "source": "crossref+pubmed",
-      "status": "resolved",
-      "resolvedAt": "2026-12-26",
-      "pmid": "38760498"
     }
   },
   "pmids": {
