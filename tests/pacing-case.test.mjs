@@ -99,7 +99,7 @@ test('the ending lists the checks, opens the library and starts a clean second t
 
 test('nothing on the first screen gives the answer away', () => {
   assert.doesNotMatch(open().page(), /akathisia/i);
-  const outside = html.replace(/<script>[\s\S]*?<\/script>/, '').replace(/<style>[\s\S]*?<\/style>/, '');
+  const outside = html.split(blocks[0][0]).join('');
   assert.doesNotMatch(outside, /akathisia/i);
   // The review banner prints this reason above the case until faculty sign it.
   const { reason = '' } = JSON.parse(read('13_Faculty_Resources/reviewed.json'))['pacing-case.html'];
