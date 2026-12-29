@@ -1521,6 +1521,61 @@ class CitationScanTests(unittest.TestCase):
         self.assertEqual(found, ["10.1002/14651858.CD000088.pub3"])
 
 
+class SourceIntegrityWiringTests(unittest.TestCase):
+    """The weekly job asks about registry sources and about every other cited paper. Each half
+    files what it found whatever happens to the other, and the receipt the monthly review ages
+    is written only when both looked."""
+
+    ROW = {"pmid": "5", "doi": "", "licensesClaims": False, "recordedCorrectionStatus": "none-known",
+           "supersededBy": [], "worst": "P1",
+           "findings": [{"kind": "retracted", "severity": "P1",
+                         "signal": {"via": "pubmed", "refSource": "J. 2020"}}]}
+    COUNTS = {"sourcesDeclared": 1, "sourcesIdentified": 1, "pubmedExamined": 1, "crossrefExamined": 0,
+              "unverifiableById": [], "doiNotInCrossref": [], "sourcesWithFindings": 1,
+              "findingCounts": {"P0": 0, "P1": 1, "P2": 0}}
+
+    def run_job(self, registry_error=None, cited_error=None):
+        module = run_citation_check._integrity_module()
+        registry = {**self.COUNTS, "rows": [{**self.ROW, "id": "in-registry"}]}
+        cited = {**self.COUNTS, "filesRead": 2, "identifiersFound": 9, "identifiersInRegistry": 8,
+                 "rows": [{**self.ROW, "id": "pmid:5", "citedIn": ["03_Core_Topics/a.md"]}]}
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            mock.patch.object(module, "examine", side_effect=registry_error, return_value=registry),
+            mock.patch.object(module, "examine_cited", side_effect=cited_error, return_value=cited) as asked,
+            mock.patch.object(run_citation_check, "_integrity_module", return_value=module),
+            contextlib.redirect_stdout(io.StringIO()),
+            contextlib.redirect_stderr(io.StringIO()),
+        ):
+            path = Path(tmp) / "receipt.json"
+            findings = run_citation_check.check_source_integrity(receipt_path=str(path))
+            receipt = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+        # The cited half subtracts what the registry covers, so it must be handed all of it.
+        self.assertEqual(asked.call_args.args[0], module.load_registry())
+        return [(f["source_id"], f["change_type"]) for f in findings], findings, receipt
+
+    def test_both_halves_file_and_the_receipt_counts_both(self):
+        filed, findings, receipt = self.run_job()
+        self.assertEqual(filed, [("in-registry", "retracted"), ("pmid:5", "retracted")])
+        self.assertEqual(findings[1]["affects"], ["03_Core_Topics/a.md"])
+        self.assertEqual(receipt["sourcesDeclared"], 1)
+        self.assertEqual(receipt["citedPapers"]["identifiersFound"], 9)
+
+    def test_a_failed_cited_half_keeps_the_registry_findings_and_writes_no_receipt(self):
+        for error in (run_citation_check._integrity_module().IntegrityError("HTTP 429"), KeyError("bug")):
+            filed, findings, receipt = self.run_job(cited_error=error)
+            self.assertEqual(filed, [("in-registry", "retracted"), ("source-integrity", "check-unavailable")])
+            self.assertIn("cited papers", findings[1]["summary"])
+            self.assertIsNone(receipt)
+
+    def test_a_failed_registry_half_keeps_the_cited_findings_and_writes_no_receipt(self):
+        module = run_citation_check._integrity_module()
+        with mock.patch.object(run_citation_check, "_integrity_module", return_value=module):
+            filed, _findings, receipt = self.run_job(registry_error=module.IntegrityError("HTTP 429"))
+        self.assertEqual(filed, [("source-integrity", "check-unavailable"), ("pmid:5", "retracted")])
+        self.assertIsNone(receipt)
+
+
 class SuppressionSemanticsTests(unittest.TestCase):
     """A closed issue is a FIXED condition, not a permanently silenced one.
 
