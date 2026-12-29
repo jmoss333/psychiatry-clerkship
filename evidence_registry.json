@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "owner": "Joshua Moss, MD",
   "usageNotice": "Educational metadata only; faculty review remains required for clinical recommendations.",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "surveillance": {
     "version": 1,
     "updated": "2026-07-08",
@@ -20582,6 +20582,148 @@
             "date": "2026-12-28",
             "note": "Randomized trial in two psychiatric services in inner London. It supports one line in each version of the January 4, 2027 de-escalation case: an advance directive completed around discharge from compulsory inpatient care made no difference to compulsory readmission within a year. Only the abstract was read. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
             "reason": "The evidence audit of the January 4 case (2026-12-28) found that neither version mentioned the nearest inpatient trial, which found no benefit. Registered so the added sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "carbon-2018-td-risk-fga-sga",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Tardive dyskinesia risk with first- and second-generation antipsychotics in comparative randomized controlled trials: a meta-analysis",
+        "authors": [
+          {
+            "family": "Carbon",
+            "given": "M"
+          },
+          {
+            "family": "Kane",
+            "given": "JM"
+          },
+          {
+            "family": "Leucht",
+            "given": "S"
+          },
+          {
+            "family": "Correll",
+            "given": "CU"
+          }
+        ],
+        "organization": "",
+        "year": 2018,
+        "journal": "World Psychiatry",
+        "volume": "17",
+        "pages": "330-340",
+        "doi": "10.1002/wps.20579",
+        "pmid": "30192088",
+        "url": "https://doi.org/10.1002/wps.20579"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 30192088 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-29",
+        "note": "Meta-analysis of 57 head-to-head randomized trials lasting at least 3 months. It supports the tardive dyskinesia question on the rounds page, which had given 3.9% and 5.5% a year; those come from an earlier review of 12 studies (Correll and Schenk 2008, PMID 18332662). Most trials lasted about a year, and prior exposure to first-generation antipsychotics was poorly reported. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "meta-analysis of randomized controlled trials",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-29",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "antipsychotics",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "Tardive dyskinesia develops less often on second-generation than on first-generation antipsychotics (2.6% vs 6.5% a year), but it still develops.",
+        "noteHistory": [
+          {
+            "date": "2026-12-29",
+            "note": "Meta-analysis of 57 head-to-head randomized trials lasting at least 3 months. It supports the tardive dyskinesia question on the rounds page, which had given 3.9% and 5.5% a year; those come from an earlier review of 12 studies (Correll and Schenk 2008, PMID 18332662). Most trials lasted about a year, and prior exposure to first-generation antipsychotics was poorly reported. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The reference audit of 2026-12-29 found that rounds question 10 gave figures that its key paper does not contain. Registered so each figure carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hauser-2017-kinect-3",
+      "type": "primary-study",
+      "citation": {
+        "title": "KINECT 3: A Phase 3 Randomized, Double-Blind, Placebo-Controlled Trial of Valbenazine for Tardive Dyskinesia",
+        "authors": [
+          {
+            "family": "Hauser",
+            "given": "RA"
+          },
+          {
+            "family": "Factor",
+            "given": "SA"
+          },
+          {
+            "family": "Marder",
+            "given": "SR"
+          },
+          {
+            "family": "Knesevich",
+            "given": "MA"
+          },
+          {
+            "family": "Ramirez",
+            "given": "PM"
+          },
+          {
+            "family": "Jimenez",
+            "given": "R"
+          },
+          {
+            "family": "Burke",
+            "given": "J"
+          },
+          {
+            "family": "Liang",
+            "given": "GS"
+          },
+          {
+            "family": "O'Brien",
+            "given": "CF"
+          }
+        ],
+        "organization": "",
+        "year": 2017,
+        "journal": "Am J Psychiatry",
+        "volume": "174",
+        "pages": "476-484",
+        "doi": "10.1176/appi.ajp.2017.16091037",
+        "pmid": "28320223",
+        "url": "https://doi.org/10.1176/appi.ajp.2017.16091037"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 28320223 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-29",
+        "note": "Six-week phase 3 trial of valbenazine in 225 adults with moderate or severe tardive dyskinesia. It supports the tardive dyskinesia question on the rounds page. Some authors work for the manufacturer, Neurocrine Biosciences. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-29",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "antipsychotics",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "KINECT 3: over 6 weeks, valbenazine 80 mg a day lowered AIMS dyskinesia scores by about 3 points more than placebo.",
+        "noteHistory": [
+          {
+            "date": "2026-12-29",
+            "note": "Six-week phase 3 trial of valbenazine in 225 adults with moderate or severe tardive dyskinesia. It supports the tardive dyskinesia question on the rounds page. Some authors work for the manufacturer, Neurocrine Biosciences. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The reference audit of 2026-12-29 found that rounds question 10 gave figures that its key paper does not contain. Registered so each figure carries its source's own words. Registration, not faculty review."
           }
         ]
       }

@@ -159,9 +159,9 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Answer:** Involuntary orofacial and extremity movements after months-to-years of dopamine receptor-blocking agent exposure. First-line treatment: VMAT2 inhibitors (valbenazine, deutetrabenazine).
 
-- **Evidence:** Annualized incidence ~3.9% with SGAs vs. ~5.5% with FGAs. In KINECT-3, valbenazine 80 mg improved AIMS by −3.2 vs. −0.1 with placebo.
+- **Evidence:** In a 2018 meta-analysis of 57 head-to-head trials, annualized incidence was 2.6% with SGAs vs. 6.5% with FGAs. In KINECT-3, valbenazine 80 mg improved AIMS by −3.2 vs. −0.1 with placebo at 6 weeks.
 
-- **Key paper:** Correll & Citrome, J Clin Psychiatry 2021. [DOI: 10.4088/JCP.NU20016AH2C](https://doi.org/10.4088/JCP.NU20016AH2C)
+- **Key paper:** Carbon et al., World Psychiatry 2018 [DOI: 10.1002/wps.20579](https://doi.org/10.1002/wps.20579); Hauser et al., Am J Psychiatry 2017 (KINECT-3) [DOI: 10.1176/appi.ajp.2017.16091037](https://doi.org/10.1176/appi.ajp.2017.16091037); Correll & Citrome, J Clin Psychiatry 2021. [DOI: 10.4088/JCP.NU20016AH2C](https://doi.org/10.4088/JCP.NU20016AH2C)
 
 - **Pearl:** Anticholinergics (benztropine) treat **acute EPS** but **worsen tardive dyskinesia** — a critical distinction.
 
@@ -647,7 +647,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Answer:** A directive, client-centered counseling style that explores and resolves ambivalence about behavior change. Four processes: engaging, focusing, evoking, planning.
 
-- **Evidence:** Meta-analysis: OR 1.55 favoring MI over comparison conditions in medical settings. Effective for substance use reduction (SMD 0.48 vs. no intervention).
+- **Evidence:** In the 2023 Cochrane review (93 studies), MI may reduce substance use compared with no intervention over short follow-up, but may make little to no difference compared with treatment as usual or another active treatment. The authors had moderate to no confidence in the evidence.
 
 - **Key paper:** Schwenker et al., Cochrane 2023. [DOI: 10.1002/14651858.CD008063.pub3](https://doi.org/10.1002/14651858.CD008063.pub3)
 

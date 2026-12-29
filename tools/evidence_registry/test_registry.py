@@ -542,6 +542,8 @@ STUDY_FINDINGS_2026_12_IDS = {
 ALL_SOURCE_IDS |= STUDY_FINDINGS_2026_12_IDS
 # The inpatient advance-directive trial added to the January 4, 2027 de-escalation case (evidence audit, 2026-12-28).
 ALL_SOURCE_IDS |= {"papageorgiou-2002-advance-directives"}
+# The two papers behind the figures in rounds question 10, whose key paper contains neither (reference audit, 2026-12-29).
+ALL_SOURCE_IDS |= {"carbon-2018-td-risk-fga-sga", "hauser-2017-kinect-3"}
 # Published corrections are described in each identity note; these sources remain
 # pending faculty review. None changes the general claim used by the primer.
 PSYCHOPHARM_PRIMER_CORRECTED_IDS = {
