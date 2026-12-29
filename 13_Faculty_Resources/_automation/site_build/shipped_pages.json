@@ -3,7 +3,7 @@
   "generated_from": {
     "cotw_registry.json": "f11ae8aa745f4e9bc7da2c470d0a5a85b0378f1793286bd42b665dd937eae42e",
     "site_extras.py": "a92f85fbf791696fdba16f394b6c92a3b434f44025a2938eb375e15d1611d75f",
-    "site_manifest.json": "4cce13c16768ea5e65f0cb1a3b4a2fa1664aa2bb88f59136c019558ca1904cdf"
+    "site_manifest.json": "62d9764ee72f253ac84e8ad5666500aebb636d78bdc4eb3b752f06607282cdfc"
   },
   "pages": [
     {
@@ -1149,6 +1149,17 @@
       "slug": "osce.md",
       "source": "14_Tracks/MS3/Student_Ready_Pack/06_osce_cases/osce_station_set.md",
       "title": "OSCE Stations"
+    },
+    {
+      "kind": "tool",
+      "producer": "site_manifest",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "slug": "pacing-case.html",
+      "source": "08_Cases_and_Simulation/pacing-case.html",
+      "title": "What’s Behind the Pacing?"
     },
     {
       "kind": "page",
