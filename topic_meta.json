@@ -1277,7 +1277,9 @@
       "wolitzky-taylor-2008-specific-phobia"
     ],
     "facultyReview": {
-      "status": "pending"
+      "status": "reviewed",
+      "reviewer": "Joshua Moss, MD",
+      "lastReviewed": "2026-12-29"
     }
   },
   "t_sud.md": {
@@ -6717,7 +6719,9 @@
       "marcus-2018-vha-psychiatric-inpatient-safety"
     ],
     "facultyReview": {
-      "status": "pending"
+      "status": "reviewed",
+      "reviewer": "Joshua Moss, MD",
+      "lastReviewed": "2026-12-29"
     }
   },
   "restraint_case.md": {
@@ -6791,7 +6795,9 @@
       "valimaki-2025-post-incident-debriefing-cochrane"
     ],
     "facultyReview": {
-      "status": "pending"
+      "status": "reviewed",
+      "reviewer": "Joshua Moss, MD",
+      "lastReviewed": "2026-12-29"
     }
   },
   "ms3_book_catalog.md": {
