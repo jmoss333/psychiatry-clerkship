@@ -68,6 +68,16 @@ test('the page ranks no group, and promises only what the ledger holds', () => {
   assert.doesNotMatch(page, /each clinical claim|every clinical claim/i);
 });
 
+test('the page learners get marks its figures for the build, and repeats no sentence that says too much', () => {
+  const [shown] = filled([readFileSync(join(ROOT, '07_Evidence_and_Reading/How_We_Know/how-we-know.html'), 'utf8')]);
+  assert.match(shown, new RegExp(`data-ledger="claims">${claims.length}<`));
+  assert.doesNotMatch(shown, /largest group|how small the|each clinical claim|every clinical claim/i);
+  /* A sentence nobody entered in the ledger builds. And the exercise's paper does compare: the first
+     week with the days after it (IRR 2.99), and its rates with the global one (PMC6475206). */
+  assert.doesNotMatch(shown, /no span, no build|makes no comparison/i);
+  assert.doesNotMatch(readFileSync(join(ROOT, 'curriculum.json'), 'utf8'), /how each claim here is tied/);
+});
+
 test('old figures become the ledger\'s, and nothing else on the page changes', () => {
   const old = page.replace(/(data-ledger="\w+"[^>]*>)[^<]*/g, '$11').replace(/(data-ledger-share="\w+" style="width:)[\d.]+/g, '$12.5');
   assert.notEqual(old, page);
