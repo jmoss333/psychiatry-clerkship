@@ -32,7 +32,8 @@ extraSources) that the registry half does not already ask about. Three things di
     means something only from a check that can still see one;
   - these papers license no stored claim, so a retraction is P1 here. The weekly job raises
     it to P0 when a page under 04_Acute_and_Safety/ cites the paper.
-A paper cited with neither a DOI nor a PMID cannot be watched, and is not counted here.
+A link to PubMed Central counts as a citation of that paper's PMID. A paper cited with none of
+the three cannot be watched, and is not counted here.
 
 SEVERITY. P0 a retraction of a source that licenses at least one stored claim; P1 any
 other retraction, an expression of concern, an erratum on a licensing source, or an
@@ -194,6 +195,7 @@ def identifiers(source: dict) -> tuple[str, str]:
 CITED_DOI_RE = re.compile(r"\b10\.\d{4,9}/[^\s\"'<>\\|`]+", re.I)
 CITED_PMID_RE = re.compile(r"\bPMID:?\s*\]?\(?\s*(\d{4,9})\b"
                            r"|\b(?:pubmed\.ncbi\.nlm\.nih\.gov|ncbi\.nlm\.nih\.gov/pubmed)/(\d{4,9})\b", re.I)
+CITED_PMCID_RE = re.compile(r"\bPMC\d{4,9}\b", re.I)
 
 
 def clean_doi(raw: str) -> str:
@@ -211,7 +213,7 @@ def clean_doi(raw: str) -> str:
 
 
 def cited_identifiers(root: Path = ROOT) -> tuple[dict, dict, int]:
-    """Every DOI and PMID in the text of every shipped file.
+    """Every DOI, PMID and PMCID in the text of every shipped file.
 
     Returns ({(kind, id): {file, ...}}, {doi: pmid}, files read). A DOI and a PMID are paired
     as one paper only where some line carries exactly one of each and no other line pairs that
@@ -231,7 +233,8 @@ def cited_identifiers(root: Path = ROOT) -> tuple[dict, dict, int]:
         for line in text.splitlines():
             dois = {clean_doi(m) for m in CITED_DOI_RE.findall(line)}
             pmids = {a or b for a, b in CITED_PMID_RE.findall(line)}
-            for kind, idents in (("doi", dois), ("pmid", pmids)):
+            pmcids = {m.upper() for m in CITED_PMCID_RE.findall(line)}
+            for kind, idents in (("doi", dois), ("pmid", pmids), ("pmcid", pmcids)):
                 for ident in idents:
                     found.setdefault((kind, ident), set()).add(rel)
             if len(dois) == 1 and len(pmids) == 1:
@@ -265,7 +268,7 @@ def cited_sources(found: dict, pairs: dict, registry: list[dict]) -> tuple[list[
 
 
 def parse_pubmed_xml(text: str) -> dict[str, dict]:
-    """PMID -> {pubTypes, corrections: [{kind, refType, refSource, pmid}], doi if it has one}. Only the
+    """PMID -> {pubTypes, corrections: [{kind, refType, refSource, pmid}], doi and pmc if any}. Only the
     RefTypes in PUBMED_REFTYPES are kept; CommentIn/CommentOn are conversation, not status."""
     try:
         root = ET.fromstring(text)
@@ -276,12 +279,12 @@ def parse_pubmed_xml(text: str) -> dict[str, dict]:
     # back in the same set under different roots. Reading only <PubmedArticle> made every book
     # PMID look unknown to PubMed and filed a false P1 "pmid-unresolved" (#878, #879).
     records = [(art.find("MedlineCitation"), "Article/PublicationTypeList/PublicationType",
-                art.find("PubmedData/ArticleIdList/ArticleId[@IdType='doi']"))
+                art.findall("PubmedData/ArticleIdList/ArticleId"))
                for art in root.iter("PubmedArticle")]
     records += [(art.find("BookDocument"), "PublicationType",
-                 art.find("BookDocument/ArticleIdList/ArticleId[@IdType='doi']"))
+                 art.findall("BookDocument/ArticleIdList/ArticleId"))
                 for art in root.iter("PubmedBookArticle")]
-    for doc, pub_type_path, doi in records:
+    for doc, pub_type_path, article_ids in records:
         if doc is None:
             continue
         pmid = (doc.findtext("PMID") or "").strip()
@@ -301,8 +304,9 @@ def parse_pubmed_xml(text: str) -> dict[str, dict]:
         if "Retracted Publication" in pub_types and not any(c["kind"] == "retracted" for c in corrections):
             corrections.append({"kind": "retracted", "refType": "PublicationType", "refSource": "Retracted Publication", "pmid": ""})
         out[pmid] = {"pubTypes": pub_types, "corrections": corrections}
-        if doi is not None and doi.text:
-            out[pmid]["doi"] = doi.text.strip().lower()
+        for article_id in article_ids:
+            if article_id.get("IdType") in ("doi", "pmc") and article_id.text:
+                out[pmid][article_id.get("IdType")] = article_id.text.strip().lower()
     return out
 
 
@@ -438,6 +442,8 @@ def render_cited(summary: dict) -> str:
     ]
     if summary["doiNotInCrossref"]:
         lines.append("  doi not in crossref (informational): " + ", ".join(summary["doiNotInCrossref"]))
+    if summary["pmcNotInPubmed"]:
+        lines.append("  linked through PMC but not in PubMed, NOT checked: " + ", ".join(summary["pmcNotInPubmed"]))
     lines += _finding_lines(flagged)
     lines.append("cited papers: %s — P0 %d · P1 %d · P2 %d" % (
         "%d finding(s) across %d paper(s)" % (sum(c.values()), len(flagged)) if flagged else "clean",
@@ -519,13 +525,13 @@ def fetch_pubmed(pmids: list[str]) -> dict[str, dict]:
     return out
 
 
-def search_pubmed(dois: list[str]) -> list[str]:
-    """PMIDs PubMed offers for these DOIs. Candidates only: the caller keeps one when the
-    record itself carries the DOI."""
+def search_pubmed(idents: list[str]) -> list[str]:
+    """PMIDs PubMed offers for these DOIs or PMCIDs. Candidates only: the caller keeps one when
+    the record itself carries the identifier."""
     out: list[str] = []
     key = os.environ.get("NCBI_API_KEY", "").strip()
-    for i in range(0, len(dois), PUBMED_SEARCH_BATCH):
-        term = " OR ".join(f'"{d}"[AID]' for d in dois[i:i + PUBMED_SEARCH_BATCH])
+    for i in range(0, len(idents), PUBMED_SEARCH_BATCH):
+        term = " OR ".join(f'"{x}"[AID]' for x in idents[i:i + PUBMED_SEARCH_BATCH])
         params = {"db": "pubmed", "term": term, "retmode": "json", "retmax": 200,
                   "tool": "clerkship-source-integrity"}
         if key:
@@ -590,6 +596,11 @@ def examine_cited(registry: list[dict], *, root: Path = ROOT, pubmed_only: bool 
     pubmed_fetch = pubmed_fetch or fetch_pubmed
     crossref_fetch_many = crossref_fetch_many or fetch_crossref_many
     found, pairs, files_read = cited_identifiers(root)
+    # A PubMed Central link names a paper by a third id: read it as that paper's PMID.
+    pmc_links = {ident: found.pop((kind, ident)) for kind, ident in list(found) if kind == "pmcid"}
+    for pmid, record in pubmed_fetch(sorted(set(pubmed_search(sorted(pmc_links))))).items():
+        found.setdefault(("pmid", pmid), set()).update(pmc_links.pop(record.get("pmc", "").upper(), ()))
+    found = {key: files for key, files in found.items() if files}
     sources, cited_in = cited_sources(found, pairs, registry)
     ids = [identifiers(s) for s in sources]
     dois = sorted({d for _, d in ids if d})
@@ -624,7 +635,7 @@ def examine_cited(registry: list[dict], *, root: Path = ROOT, pubmed_only: bool 
     for row in summary["rows"]:
         row["citedIn"] = cited_in[row["id"]]
     return {**summary, "filesRead": files_read, "identifiersFound": len(found),
-            "identifiersInRegistry": len(found) - outside}
+            "identifiersInRegistry": len(found) - outside, "pmcNotInPubmed": sorted(pmc_links)}
 
 
 def examine(sources: list[dict], licensing: set[str], *, pubmed_only: bool,
@@ -859,10 +870,11 @@ def self_test() -> int:
                "10.3389/fmed.2024.1", "10.1056/nejmoa1", "10.1001/a.b"])
     own = parse_pubmed_xml(
         "<S><PubmedArticle><MedlineCitation><PMID>7</PMID></MedlineCitation><PubmedData><ArticleIdList>"
-        "<ArticleId IdType='doi'>10.9/OWN</ArticleId></ArticleIdList><ReferenceList><Reference><ArticleIdList>"
+        "<ArticleId IdType='doi'>10.9/OWN</ArticleId><ArticleId IdType='pmc'>PMC77</ArticleId></ArticleIdList><ReferenceList><Reference><ArticleIdList>"
         "<ArticleId IdType='doi'>10.9/cited</ArticleId></ArticleIdList></Reference></ReferenceList></PubmedData>"
         "</PubmedArticle></S>")
-    expect("parse: a record's DOI is its own, never one from its reference list", own["7"]["doi"] == "10.9/own")
+    expect("parse: a record's DOI and PMC id are its own, never one from its reference list",
+           (own["7"]["doi"], own["7"]["pmc"]) == ("10.9/own", "pmc77"))
 
     def tree(root, files, extra=()):
         """A minimal checkout: pages, and the shipped_pages.json that names them."""
@@ -879,16 +891,19 @@ def self_test() -> int:
                 "2. Bad. [link](https://doi.org/10.9999/BAD).\n"
                 "3. Two on a line: doi:10.9999/x, https://pubmed.ncbi.nlm.nih.gov/4031/ and PMID: 4032\n",
         "b.json": '{"note": "PMID: 4041", "also": "10.9999/known-by-doi", "and": "PMID 4051"}\n',
+        "c.md": "Free at https://pmc.ncbi.nlm.nih.gov/articles/PMC4061/ and /PMC4062/ and /PMC1000002/\n",
     }
     reg_sources = [_src("s-clean", pmid="1000002", doi="10.9999/clean"), _src("s-doi", doi="10.9999/known-by-doi")]
     retraction = [{"kind": "retracted", "refType": "RetractionIn", "refSource": "J. 2020", "pmid": "9"}]
     control = {CONTROL_PMID: {"pubTypes": [], "corrections": retraction}}
     records = {**control, "4041": {"corrections": retraction, "doi": "10.9999/bad"},
-               **{p: {"corrections": []} for p in ("4031", "4032", "4051")}}
+               **{p: {"corrections": []} for p in ("4031", "4032", "4051")},
+               "4061": {"corrections": retraction, "pmc": "pmc4061"}, "1000002": {"corrections": [], "pmc": "pmc1000002"}}
     answers = {CONTROL_DOI: [{"kind": "retracted"}], "10.9999/bad": [], "10.9999/x": None}
 
     def cited_run(root, records=records, answers=answers):
-        return examine_cited(reg_sources, root=Path(root), pubmed_search=lambda dois: ["4041"],
+        return examine_cited(reg_sources, root=Path(root),
+                             pubmed_search=lambda ids: ["4061", "1000002"] if "PMC4061" in ids else ["4041"],
                              pubmed_fetch=lambda pmids: {p: records[p] for p in pmids if p in records},
                              crossref_fetch_many=lambda dois: {d: answers.get(d) for d in dois})
 
@@ -903,23 +918,25 @@ def self_test() -> int:
         tree(td, pages)
         found, pairs, files_read = cited_identifiers(Path(td))
         expect("cited: every shipped file is read, extraSources included",
-               files_read == 2 and found[("pmid", "4041")] == {"b.json"})
+               files_read == 3 and found[("pmid", "4041")] == {"b.json"})
         expect("cited: one DOI and one PMID on a line are one paper; a crowded line pairs nothing",
                pairs == {"10.9999/clean": "1000002"})
-        todo, _ = cited_sources(found, pairs, reg_sources)
+        todo, _ = cited_sources({k: v for k, v in found.items() if k[0] != "pmcid"}, pairs, reg_sources)
         expect("cited: identifiers the registry half asks about are left to it, the rest are all asked",
                [s["id"] for s in todo] == ["doi:10.9999/bad", "doi:10.9999/x", "pmid:4031", "pmid:4032", "pmid:4041", "pmid:4051"])
         rep = cited_run(td)
         bad = [r for r in rep["rows"] if r["findings"]]
         expect("cited: a retracted paper outside the registry is a P1, filed once, with every page that cites it",
                [(r["id"], r["pmid"], r["worst"], r["citedIn"]) for r in bad]
-               == [("doi:10.9999/bad", "4041", "P1", ["a.md", "b.json"])])
+               == [("doi:10.9999/bad", "4041", "P1", ["a.md", "b.json"]), ("pmid:4061", "4061", "P1", ["c.md"])])
+        expect("cited: a PMC link is its paper's PMID, left to the registry if it holds that; one PubMed cannot match is named",
+               rep["pmcNotInPubmed"] == ["PMC4062"] and "NOT checked: PMC4062" in render_cited(rep))
         expect("cited: coverage is stated", (rep["filesRead"], rep["identifiersFound"], rep["identifiersInRegistry"],
-                                             rep["sourcesDeclared"]) == (2, 9, 3, 5))
+                                             rep["sourcesDeclared"]) == (3, 10, 3, 6))
         expect("cited: a DOI Crossref does not know is listed", rep["doiNotInCrossref"] == ["doi:10.9999/x"])
         text = render_cited(rep)
         expect("render: the cited half names its coverage and its finding",
-               text.startswith("cited papers: 2 shipped file(s) read") and "P1  doi:10.9999/bad" in text)
+               text.startswith("cited papers: 3 shipped file(s) read") and "P1  doi:10.9999/bad" in text)
         raises("cited: PubMed not reporting the control retraction is undeterminable",
                lambda: cited_run(td, records={**records, CONTROL_PMID: {"corrections": []}}))
         raises("cited: Crossref not reporting the control retraction is undeterminable",
