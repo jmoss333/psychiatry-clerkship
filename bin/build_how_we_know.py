@@ -6,7 +6,8 @@ The page teaches critical appraisal using this library's OWN evidence ledger and
 corrections. Nothing in it is invented, and nothing in it is hand-maintained twice:
 
   - Statistics (source count, claim count, direction split, policy max age, backlog size)
-    are read live from evidence_annotations.json.
+    are read live from evidence_annotations.json. The site build fills them in again on every
+    build (site_build/how_we_know_counts.py), so a shipped page never falls behind the ledger.
   - Verbatim spans and claim text are read live from the same file, so a corrected claim
     updates the page the moment it is corrected.
   - The CORRECTION LEDGER is derived from git history: every commit touching
@@ -19,7 +20,7 @@ So the workflow is: correct a claim in the normal way, run this, and the page ha
 
 Usage:
   python3 bin/build_how_we_know.py              # write the page
-  python3 bin/build_how_we_know.py --check      # exit 1 if the page on disk is out of date
+  python3 bin/build_how_we_know.py --check      # exit 1 if the page's words are out of date
   python3 bin/build_how_we_know.py --ledger     # print the derived correction ledger as JSON
   python3 bin/build_how_we_know.py --out PATH   # write somewhere else
   python3 bin/build_how_we_know.py --without-corrections           # the learner-facing edition
@@ -37,6 +38,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "13_Faculty_Resources" / "_automation" / "site_build"))
+import how_we_know_counts  # noqa: E402
+
 ANNOTATIONS = ROOT / "evidence_annotations.json"
 TEACHING = ROOT / "13_Faculty_Resources" / "how_we_know_teaching.json"
 DEFAULT_OUT = ROOT / "_prototypes" / "how-we-know" / "how-we-know.html"
@@ -46,7 +50,6 @@ DEFAULT_OUT = ROOT / "_prototypes" / "how-we-know" / "how-we-know.html"
 # render(..., public=True) and assert_public().
 PUBLIC_OUT = ROOT / "07_Evidence_and_Reading" / "How_We_Know" / "how-we-know.html"
 
-DIRECTION_ORDER = ["mixed", "positive", "descriptive", "negative"]
 DIRECTION_COLOR = {
     "mixed": "var(--fd-olive)",
     "positive": "var(--fd-teal)",
@@ -70,25 +73,6 @@ def index_annotations(doc):
         for claim in ann.get("claims", []):
             by_claim[claim["claimId"]] = (ann["sourceId"], claim)
     return by_source, by_claim
-
-
-def ledger_stats(doc):
-    counts = {}
-    n_claims = 0
-    for ann in doc["annotations"]:
-        for claim in ann.get("claims", []):
-            counts[claim["direction"]] = counts.get(claim["direction"], 0) + 1
-            n_claims += 1
-    policy = doc.get("policy", {})
-    return {
-        "sources": len(doc["annotations"]),
-        "claims": n_claims,
-        "directions": counts,
-        "maxAgeDays": policy.get("maxAgeDays"),
-        "backlog": len(policy.get("orphanBacklog", [])),
-        "updated": doc.get("updated"),
-        "owner": doc.get("owner"),
-    }
 
 
 # ------------------------------------------------------- correction ledger (git)
@@ -210,19 +194,13 @@ def span_block(ann, note="", phrases=None, element_id=None, hidden=False):
     )
 
 
-def render(stats, by_source, teaching, ledger, public=False):
-    d = stats["directions"]
-    total = stats["claims"] or 1
-    positive = d.get("positive", 0)
-
+def render(doc, teaching, ledger, public=False):
+    by_source, _ = index_annotations(doc)
     bar, legend = "", ""
-    for name in DIRECTION_ORDER:
-        n = d.get(name, 0)
-        if not n:
-            continue
-        bar += f'<i style="width:{n / total * 100:.2f}%;background:{DIRECTION_COLOR[name]}"></i>'
-        legend += (f'<span><i class="dot" style="background:{DIRECTION_COLOR[name]}"></i> '
-                   f'{name.capitalize()} — {n}</span>')
+    for name, color in DIRECTION_COLOR.items():
+        bar += f'<i data-ledger-share="{name}" style="width:0%;background:{color}"></i>'
+        legend += (f'<span><i class="dot" style="background:{color}"></i> '
+                   f'{name.capitalize()} — <span data-ledger="{name}"></span></span>')
 
     corrections_html = ""
     for i, c in enumerate(teaching["corrections"], start=1):
@@ -306,26 +284,21 @@ by hand.{honest}</p>
     if public:
         meta = ('<!-- [CLERKSHIP-META v1] tool="How We Know" version="1.0" built="%s" '
                 'category="evidence" audience="trainee" settings="self-study" time="10min" '
-                'summary="How this library ties each clinical claim to the source\'s own words, '
+                'summary="How this library ties what it says studies found to the source\'s own words, '
                 'the rules it holds itself to, and one appraisal exercise. Educational; no PHI." -->\n'
-                % esc(stats["updated"]))
+                % esc(doc["updated"]))
     lede_tail = "" if public else " — including the places where we got it wrong and had to correct it"
     provenance = "Figures and spans" if public else "Figures, spans and the correction ledger"
     if public:
         corrections_html, ledger_section = "", ""
 
-    return TEMPLATE \
+    page = TEMPLATE \
         .replace("{{META}}", meta) \
         .replace("{{LEDE_TAIL}}", lede_tail) \
         .replace("{{PROVENANCE_SUBJECT}}", provenance) \
         .replace("{{PROVENANCE_TAIL}}", "" if public else "\n  Corrections are derived from the repository's own commit history.") \
         .replace("{{BAR}}", bar) \
         .replace("{{LEGEND}}", legend) \
-        .replace("{{N_SOURCES}}", str(stats["sources"])) \
-        .replace("{{N_CLAIMS}}", str(stats["claims"])) \
-        .replace("{{MAX_AGE}}", str(stats["maxAgeDays"])) \
-        .replace("{{BACKLOG}}", str(stats["backlog"])) \
-        .replace("{{N_POSITIVE}}", str(positive)) \
         .replace("{{CORRECTIONS}}", corrections_html) \
         .replace("{{LEDGER}}", ledger_section) \
         .replace("{{RULES}}", rules_html) \
@@ -333,8 +306,8 @@ by hand.{honest}</p>
         .replace("{{EX_SPAN}}", span_block(ex_ann)) \
         .replace("{{EX_OPTIONS}}", options) \
         .replace("{{FEEDBACK_JSON}}", json.dumps(feedback)) \
-        .replace("{{OWNER}}", esc(stats["owner"])) \
-        .replace("{{UPDATED}}", esc(stats["updated"]))
+        .replace("{{OWNER}}", esc(doc["owner"]))
+    return how_we_know_counts.fill(page, doc)
 
 
 TEMPLATE = r"""<!doctype html>
@@ -386,7 +359,7 @@ p{margin:0 0 14px;color:var(--fd-text-mid)}
 .bar{display:flex;height:12px;border-radius:7px;overflow:hidden;border:1px solid var(--fd-line);margin:6px 0 10px}
 .bar i{display:block}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--fd-text-mid);margin-bottom:8px}
-.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend>span{display:inline-flex;align-items:center;gap:6px}
 .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
 .card{background:var(--fd-surface);border:1px solid var(--fd-line);border-radius:13px;
   padding:22px 22px 18px;margin:16px 0;box-shadow:var(--fd-shadow-card)}
@@ -438,8 +411,8 @@ code{background:var(--fd-chip);padding:1px 6px;border-radius:5px;font-size:13px}
 <header class="hero">
   <p class="kicker">Evidence &amp; Reading · Critical Appraisal</p>
   <h1>How We Know</h1>
-  <p class="lede">Every clinical claim in this library is stored next to the source's own words.
-  This page opens that ledger{{LEDE_TAIL}}.</p>
+  <p class="lede">This library keeps a ledger of what it says studies found. Each claim in it is stored
+  next to the source's own words. This page opens that ledger{{LEDE_TAIL}}.</p>
   <p style="margin-bottom:0">If you only take one thing from this page: <strong>a citation is not
   evidence.</strong> A paper can be real, peer-reviewed, correctly formatted and still not contain
   the number someone attributed to it.</p>
@@ -451,21 +424,24 @@ paper itself wrote — and the claim our teaching pages make from it. A validato
 a claim has no span, or if a positively-worded claim is licensed by a null or negative one.</p>
 
 <div class="stats">
-  <div class="stat"><b>{{N_SOURCES}}</b><span>sources with a stored verbatim span</span></div>
-  <div class="stat"><b>{{N_CLAIMS}}</b><span>claims licensed by those spans</span></div>
-  <div class="stat"><b>{{MAX_AGE}}</b><span>days before a span must be re-verified</span></div>
-  <div class="stat"><b>{{BACKLOG}}</b><span>legacy sources still awaiting verification</span></div>
+  <div class="stat"><b data-ledger="sources"></b><span>sources with a stored verbatim span</span></div>
+  <div class="stat"><b data-ledger="claims"></b><span>claims licensed by those spans</span></div>
+  <div class="stat"><b data-ledger="maxAgeDays"></b><span>days before a span must be re-verified</span></div>
+  <div class="stat"><b data-ledger="backlog"></b><span>legacy sources still awaiting verification</span></div>
 </div>
 
 <h3 style="margin-top:26px">What the evidence actually looks like</h3>
-<p>Each claim is tagged by the <em>direction</em> of what the paper found. Notice how small the
-cleanly positive slice is — this is the honest shape of a clinical literature, and it is the single
+<p>Each claim is tagged by the <em>direction</em> of what the paper found. Notice how much of the bar
+is not cleanly positive — this is the honest shape of a clinical literature, and it is the single
 best argument against reading only abstracts and conclusions.</p>
 <div class="bar" role="img" aria-label="Distribution of claim directions">{{BAR}}</div>
 <div class="legend">{{LEGEND}}</div>
-<p style="font-size:14px">Only <strong>{{N_POSITIVE}} of {{N_CLAIMS}}</strong> claims report a clean
-positive finding. The largest group is <strong>mixed</strong> — the paper found something, and also
-found a reason to doubt it. Copy that drops the second half is where most citation errors are born.</p>
+<p style="font-size:14px">Only <strong><span data-ledger="positive"></span> of
+<span data-ledger="claims"></span></strong> claims report a clean positive finding. Another
+<strong><span data-ledger="mixed"></span> are mixed</strong> — the paper found something, and also found
+a reason to doubt it. Copy that drops the second half is where most citation errors are born.
+The <span data-ledger="descriptive"></span> descriptive ones report things like a rate, a recommendation
+or a comparison.</p>
 {{CORRECTIONS}}
 {{LEDGER}}
 <h2>The rules this library holds itself to</h2>
@@ -482,7 +458,7 @@ found a reason to doubt it. Copy that drops the second half is where most citati
 <footer>
   <p style="margin-bottom:6px"><strong>Provenance.</strong> {{PROVENANCE_SUBJECT}}
   on this page are generated from <code>evidence_annotations.json</code> (faculty owner:
-  {{OWNER}}; ledger last updated {{UPDATED}}) by <code>bin/build_how_we_know.py</code>.
+  {{OWNER}}; ledger last updated <span data-ledger="updated"></span>) by <code>bin/build_how_we_know.py</code>.
 {{PROVENANCE_TAIL}}</p>
   <p style="margin-bottom:0">Educational metadata only; faculty review remains required for clinical
   recommendations. All clinical content in this library is synthetic or de-identified.</p>
@@ -538,8 +514,8 @@ def self_test():
     ann = {"sourceId": "s1", "verifiedAgainst": {"pmid": "1", "doi": "10.1/x", "retrievedAt": "2026-01-01",
                                                  "spanType": "abstract", "sourceSpan": "The span."},
            "claims": [{"claimId": "c1", "claimText": "The claim.", "direction": "mixed"}]}
-    stats = {"sources": 1, "claims": 1, "maxAgeDays": 730, "backlog": 0, "owner": "Owner",
-             "updated": "2026-01-01", "directions": {"mixed": 1}}
+    doc = {"owner": "Owner", "updated": "2026-01-01", "annotations": [ann],
+           "policy": {"maxAgeDays": 730, "orphanBacklog": []}}
     teaching = {"corrections": [{"sourceId": "s1", "heading": "H", "caughtOn": "2026-01-01", "lede": "L",
                                  "beforeLabel": "B", "before": "b", "revealLabel": "R", "fixLede": "F",
                                  "closer": "C"}],
@@ -550,8 +526,8 @@ def self_test():
     ledger = [{"claimId": "c1", "sourceId": "s1", "kind": "reworded", "date": "2026-01-01", "commit": "abc"}]
     checks = []
     try:
-        full = render(stats, {"s1": ann}, teaching, ledger)
-        public = render(stats, {"s1": ann}, teaching, ledger, public=True)
+        full = render(doc, teaching, ledger)
+        public = render(doc, teaching, ledger, public=True)
     except Exception as exc:  # the fixture no longer fits render(): say so rather than pass
         print("self-test: could not render the fixture: %r" % (exc,))
         return 2
@@ -619,21 +595,24 @@ def main(argv=None):
         args.out = PUBLIC_OUT if public else DEFAULT_OUT
 
     doc = load_json(ANNOTATIONS)
-    by_source, _ = index_annotations(doc)
-    ledger = derive_ledger()
+    ledger = [] if public and not args.ledger else derive_ledger()
 
     if args.ledger:
         json.dump(ledger, sys.stdout, indent=2)
         print()
         return 0
 
-    page = render(ledger_stats(doc), by_source, load_json(TEACHING), ledger, public=public)
+    page = render(doc, load_json(TEACHING), ledger, public=public)
     if public:
         assert_public(page)
 
     if args.check:
         current = args.out.read_text(encoding="utf-8") if args.out.exists() else ""
-        if current != page:
+        # `built` is the ledger's date when the page was written, and nobody reads it: a newer
+        # ledger alone must not ask for a new page, because a new page needs a new signature.
+        current, wanted = (re.sub(r'(?<= built=")[^"]*', "", text, count=1)
+                           for text in (how_we_know_counts.fill(current, doc), page))
+        if current != wanted:
             print(f"how-we-know is out of date: {_shown(args.out)}", file=sys.stderr)
             print("regenerate with: python3 bin/build_how_we_know.py"
                   + (" --without-corrections" if public else ""), file=sys.stderr)
@@ -643,8 +622,8 @@ def main(argv=None):
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(page, encoding="utf-8")
-    print(f"wrote {_shown(args.out)} "
-          f"({len(doc['annotations'])} sources, {len(ledger)} corrections on the record)")
+    print(f"wrote {_shown(args.out)} ({len(doc['annotations'])} sources"
+          + ("" if public else f", {len(ledger)} corrections on the record") + ")")
     return 0
 
 
