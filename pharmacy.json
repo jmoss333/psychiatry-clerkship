@@ -889,7 +889,7 @@
       ],
       "rxcui": "61381",
       "dailymedSetId": "b418946a-1ab4-4d89-a012-d94fc361a3c4",
-      "labelVersionDate": "2026-02-11",
+      "labelVersionDate": "2026-10-06",
       "mechanism": {
         "t1": "D2 and 5-HT2A antagonist with prominent H1 and muscarinic antagonism."
       },
@@ -1057,7 +1057,7 @@
         ],
         "sourceRevision": "dab9787035e46b1ee15f94e274dd328f50a1103e",
         "sourceSha256": "614545dd1488b3b55e9f45426be0d42715687ec92faf5348e9446fa763236074",
-        "labelVerifiedOn": "2026-09-29",
+        "labelVerifiedOn": "2026-12-29",
         "labelReceipt": "olanzapine",
         "carried": {
           "drug_class": "Atypical Antipsychotic",
@@ -8400,7 +8400,7 @@
       ],
       "rxcui": "3322",
       "dailymedSetId": "260e2041-2bb3-482f-850e-b5d47a7bdbe6",
-      "labelVersionDate": "2026-08-11",
+      "labelVersionDate": "2026-12-15",
       "mechanism": {
         "t1": "Positive allosteric modulator of the GABA-A receptor; long-lived active metabolites."
       },
@@ -8466,8 +8466,8 @@
         ],
         "dangerous": [
           {
-            "name": "Respiratory depression with opioids or alcohol",
-            "recognize": "Oversedation, slow breathing.",
+            "name": "Respiratory depression, alone or with opioids, alcohol or other sedatives",
+            "recognize": "Oversedation, slow breathing. Use caution if respiratory function is impaired.",
             "firstMove": "Check the MAR for opioids; escalate."
           },
           {
@@ -8492,7 +8492,8 @@
         "keyTraps": [
           "Opioids, alcohol, and other sedatives",
           "In hepatic impairment, reach for a LOT drug (Lorazepam, Oxazepam, Temazepam) \u2014 glucuronidation is preserved in cirrhosis; the oxidative CYP450 pathway (chlordiazepoxide, diazepam) is not.",
-          "Contraindicated in acute narrow-angle glaucoma; in open-angle glaucoma, use only with appropriate glaucoma therapy."
+          "Contraindicated in known hypersensitivity to diazepam or any ingredient, and in acute narrow-angle glaucoma; in open-angle glaucoma, use only with appropriate glaucoma therapy.",
+          "CYP3A4 or CYP2C19 inhibitors raise diazepam levels and can prolong sedation; inducers can lower them."
         ]
       },
       "populations": {
@@ -8554,7 +8555,7 @@
           "familyExplainer.text": "J",
           "familyExplainer.handoutRef": "R"
         },
-        "labelVerifiedOn": "2026-09-29",
+        "labelVerifiedOn": "2026-12-29",
         "labelReceipt": "diazepam",
         "reconnectRecords": [
           "medications[name=Diazepam]"
@@ -8640,6 +8641,7 @@
           "adverseEffects.common[1]",
           "adverseEffects.common[2]",
           "adverseEffects.dangerous[0].firstMove",
+          "adverseEffects.dangerous[0].name",
           "adverseEffects.dangerous[0].recognize",
           "adverseEffects.dangerous[1].firstMove",
           "adverseEffects.dangerous[2].firstMove",
@@ -8652,6 +8654,7 @@
           "interactions.cyp",
           "interactions.keyTraps[0]",
           "interactions.keyTraps[2]",
+          "interactions.keyTraps[3]",
           "mechanism.t1",
           "monitoring",
           "populations.hepatic"
