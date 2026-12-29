@@ -50,7 +50,12 @@ Every rule below is tagged with what enforces it: `[gate: …]` names the check 
   ONLY what `governance.correctionStatus` / `supersededBy` do not already record; P0 is a
   retraction of a source that licenses a claim; run it from a machine with real egress, a
   datacenter runner is bot-blocked by some hosts; it never edits the registry — recording a
-  correction is faculty's), `check_review_cadence.py` (NAMES the sources `lastReviewed` +
+  correction is faculty's. **Since 2026-12-29 it also asks about every other paper cited by DOI or
+  PMID on a shipped page** — 435 of the 633 such papers were outside the registry, so a
+  retraction would have gone unreported; a cited retraction, expression of concern or unknown PMID
+  is filed by itself with the pages that cite it, corrections and newer versions are one digest line; each run
+  must also see one known retraction from each service or it is exit 2; a PubMed Central link
+  counts as its paper's PMID, and a paper cited with none of the three cannot be watched), `check_review_cadence.py` (NAMES the sources `lastReviewed` +
   `reviewCadence` make due, overdue or due within 30/90 days — `monthly_review.py` only counts
   them; same month-end clamping, pinned by the self-test. **Policy 2026-09-19: a green
   guideline-surveillance examination counts as a surveilled source's review** — credit is
