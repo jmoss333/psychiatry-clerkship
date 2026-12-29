@@ -532,7 +532,7 @@ This list necessarily omits important papers in several areas that a comprehensi
 
 . Lieberman JA, Stroup TS, McEvoy JP, et al. The New England Journal of Medicine. 2005;353(12):1209-23. doi:10.1056/NEJMoa051688.
 
-. Nasrallah HA. The Journal of Clinical Psychiatry. 2007;68 Suppl 1:5-11.
+. Nasrallah HA. The Journal of Clinical Psychiatry. 2007;68 Suppl 1:5-11. PMID: 17286522.
 
 . Manschreck TC, Boshes RA. Harvard Review of Psychiatry. 2007 Sep-Oct;15(5):245-58. doi:10.1080/10673220701679838.
 
@@ -690,7 +690,7 @@ This list necessarily omits important papers in several areas that a comprehensi
 
 . Calabrese JR, Bowden CL, Sachs G, et al. The Journal of Clinical Psychiatry. 2003;64(9):1013-24. doi:10.4088/jcp.v64n0906.
 
-. Bowden CL, Brugger AM, Swann AC, et al. JAMA. 1994 Mar 23-30;271(12):918-24.
+. Bowden CL, Brugger AM, Swann AC, et al. JAMA. 1994 Mar 23-30;271(12):918-24. PMID: 8120960.
 
 . Cipriani A, Barbui C, Salanti G, et al. Lancet (London, England). 2011;378(9799):1306-15. doi:10.1016/S0140-6736(11)60873-8.
 
@@ -906,7 +906,7 @@ This list necessarily omits important papers in several areas that a comprehensi
 
 . Carhart-Harris R, Giribaldi B, Watts R, et al. The New England Journal of Medicine. 2021;384(15):1402-1411. doi:10.1056/NEJMoa2032994.
 
-. DeVeaugh-Geiss J, Landau P, Katz R. Psychopharmacology Bulletin. 1989;25(1):36-40.
+. DeVeaugh-Geiss J, Landau P, Katz R. Psychopharmacology Bulletin. 1989;25(1):36-40. PMID: 2672070.
 
 . Cohen SE, Storosum BW, Zantvoord JB, et al. The British Journal of Psychiatry : The Journal of Mental Science. 2025;:1-8. doi:10.1192/bjp.2025.87.
 
@@ -940,7 +940,7 @@ This list necessarily omits important papers in several areas that a comprehensi
 
 . Rae Olmsted KL, Bartoszek M, Mulvaney S, et al. JAMA Psychiatry. 2020;77(2):130-138. doi:10.1001/jamapsychiatry.2019.3474.
 
-. Semenya AM, Bhatnagar P. American Family Physician. 2024;110(4):385-392.
+. Semenya AM, Bhatnagar P. American Family Physician. 2024;110(4):385-392. PMID: 39418554.
 
 . Raskind MA, Peskind ER, Chow B, et al. The New England Journal of Medicine. 2018;378(6):507-517. doi:10.1056/NEJMoa1507598.
 
@@ -969,6 +969,70 @@ This list necessarily omits important papers in several areas that a comprehensi
 . Kotov R, Krueger RF, Watson D, et al. Annual Review of Clinical Psychology. 2021;17:83-108. doi:10.1146/annurev-clinpsy-081219-093304.
 
 . McGrath JJ, Al-Hamzawi A, Alonso J, et al. The Lancet. Psychiatry. 2023;10(9):668-681. doi:10.1016/S2215-0366(23)00193-1.
+
+. Elkin I, Shea MT, Watkins JT, et al. National Institute of Mental Health Treatment of Depression Collaborative Research Program. General effectiveness of treatments. Archives of General Psychiatry. 1989;46(11):971-82; discussion 983. doi:10.1001/archpsyc.1989.01810110013002.
+
+. Anton RF, O'Malley SS, Ciraulo DA, et al. Combined pharmacotherapies and behavioral interventions for alcohol dependence: the COMBINE study: a randomized controlled trial. JAMA. 2006;295(17):2003-17. doi:10.1001/jama.295.17.2003.
+
+. Geddes JR, Carney SM, Davies C, et al. Relapse prevention with antidepressant drug treatment in depressive disorders: a systematic review. Lancet (London, England). 2003;361(9358):653-61. doi:10.1016/S0140-6736(03)12599-8.
+
+. Brent D, Emslie G, Clarke G, et al. Switching to another SSRI or to venlafaxine with or without cognitive behavioral therapy for adolescents with SSRI-resistant depression: the TORDIA randomized controlled trial. JAMA. 2008;299(8):901-913. doi:10.1001/jama.299.8.901.
+
+. Wunderink L, Nieboer RM, Wiersma D, et al. Recovery in remitted first-episode psychosis at 7 years of follow-up of an early dose reduction/discontinuation or maintenance treatment strategy: long-term follow-up of a 2-year randomized clinical trial. JAMA Psychiatry. 2013;70(9):913-20. doi:10.1001/jamapsychiatry.2013.19.
+
+. Foa EB, Liebowitz MR, Kozak MJ, et al. Randomized, placebo-controlled trial of exposure and ritual prevention, clomipramine, and their combination in the treatment of obsessive-compulsive disorder. The American Journal of Psychiatry. 2005;162(1):151-61. doi:10.1176/appi.ajp.162.1.151.
+
+. Walkup JT, Albano AM, Piacentini J, et al. Cognitive behavioral therapy, sertraline, or a combination in childhood anxiety. The New England Journal of Medicine. 2008;359(26):2753-66. doi:10.1056/NEJMoa0804633.
+
+. Skapinakis P, Caldwell DM, Hollingworth W, et al. Pharmacological and psychotherapeutic interventions for management of obsessive-compulsive disorder in adults: a systematic review and network meta-analysis. The Lancet. Psychiatry. 2016;3(8):730-739. doi:10.1016/S2215-0366(16)30069-4.
+
+. Mayo-Wilson E, Dias S, Mavranezouli I, et al. Psychological and pharmacological interventions for social anxiety disorder in adults: a systematic review and network meta-analysis. The Lancet. Psychiatry. 2014;1(5):368-76. doi:10.1016/S2215-0366(14)70329-3.
+
+. Denys D, Graat I, Mocking R, et al. Efficacy of Deep Brain Stimulation of the Ventral Anterior Limb of the Internal Capsule for Refractory Obsessive-Compulsive Disorder: A Clinical Cohort of 70 Patients. The American Journal of Psychiatry. 2020;177(3):265-271. doi:10.1176/appi.ajp.2019.19060656.
+
+. Penninx BW, Pine DS, Holmes EA, et al. Anxiety disorders. Lancet (London, England). 2021;397(10277):914-927. doi:10.1016/S0140-6736(21)00359-7.
+
+. Shalev A, Liberzon I, Marmar C. Post-Traumatic Stress Disorder. The New England Journal of Medicine. 2017;376(25):2459-2469. doi:10.1056/NEJMra1612499.
+
+. de Moraes Costa G, Zanatta FB, Ziegelmann PK, et al. Pharmacological treatments for adults with post-traumatic stress disorder: A network meta-analysis of comparative efficacy and acceptability. Journal of Psychiatric Research. 2020;130:412-420. doi:10.1016/j.jpsychires.2020.07.046.
+
+. Brown GK, Ten Have T, Henriques GR, et al. Cognitive therapy for the prevention of suicide attempts: a randomized controlled trial. JAMA. 2005;294(5):563-70. doi:10.1001/jama.294.5.563.
+
+. Sackeim HA, Haskett RF, Mulsant BH, et al. Continuation pharmacotherapy in the prevention of relapse following electroconvulsive therapy: a randomized controlled trial. JAMA. 2001;285(10):1299-307. doi:10.1001/jama.285.10.1299.
+
+. Fudala PJ, Bridge TP, Herbert S, et al. Office-based treatment of opiate addiction with a sublingual-tablet formulation of buprenorphine and naloxone. The New England Journal of Medicine. 2003;349(10):949-58. doi:10.1056/NEJMoa022164.
+
+. Lee JD, Nunes EV, Novo P, et al. Comparative effectiveness of extended-release naltrexone versus buprenorphine-naloxone for opioid relapse prevention (X:BOT): a multicentre, open-label, randomised controlled trial. Lancet (London, England). 2018;391(10118):309-318. doi:10.1016/S0140-6736(17)32812-X.
+
+. D'Onofrio G, O'Connor PG, Pantalon MV, et al. Emergency department-initiated buprenorphine/naloxone treatment for opioid dependence: a randomized clinical trial. JAMA. 2015;313(16):1636-44. doi:10.1001/jama.2015.3474.
+
+. Jonas DE, Amick HR, Feltner C, et al. Pharmacotherapy for adults with alcohol use disorders in outpatient settings: a systematic review and meta-analysis. JAMA. 2014;311(18):1889-900. doi:10.1001/jama.2014.3628.
+
+. Trivedi MH, Walker R, Ling W, et al. Bupropion and Naltrexone in Methamphetamine Use Disorder. The New England Journal of Medicine. 2021;384(2):140-153. doi:10.1056/NEJMoa2020214.
+
+. Anthenelli RM, Benowitz NL, West R, et al. Neuropsychiatric safety and efficacy of varenicline, bupropion, and nicotine patch in smokers with and without psychiatric disorders (EAGLES): a double-blind, randomised, placebo-controlled clinical trial. Lancet (London, England). 2016;387(10037):2507-20. doi:10.1016/S0140-6736(16)30272-0.
+
+. Garbutt JC, Kranzler HR, O'Malley SS, et al. Efficacy and tolerability of long-acting injectable naltrexone for alcohol dependence: a randomized controlled trial. JAMA. 2005;293(13):1617-25. doi:10.1001/jama.293.13.1617.
+
+. Krupitsky E, Nunes EV, Ling W, et al. Injectable extended-release naltrexone for opioid dependence: a double-blind, placebo-controlled, multicentre randomised trial. Lancet (London, England). 2011;377(9776):1506-13. doi:10.1016/S0140-6736(11)60358-9.
+
+. Project MATCH Research Group. Matching Alcoholism Treatments to Client Heterogeneity: Project MATCH posttreatment drinking outcomes. Journal of Studies on Alcohol. 1997;58(1):7-29. PMID: 8979210.
+
+. Degenhardt L, Clark B, Macpherson G, et al. Buprenorphine versus methadone for the treatment of opioid dependence: a systematic review and meta-analysis of randomised and observational studies. The Lancet. Psychiatry. 2023;10(6):386-402. doi:10.1016/S2215-0366(23)00095-0.
+
+. HEALing Communities Study Consortium, Samet JH, El-Bassel N, et al. Community-Based Cluster-Randomized Trial to Reduce Opioid Overdose Deaths. The New England Journal of Medicine. 2024;391(11):989-1001. doi:10.1056/NEJMoa2401177.
+
+. Clinical Guideline Committee (CGC) Members, ASAM Team, AAAP Team, et al. The ASAM/AAAP Clinical Practice Guideline on the Management of Stimulant Use Disorder. Journal of Addiction Medicine. 2024;18(1S Suppl 1):1-56. doi:10.1097/ADM.0000000000001299.
+
+. Gray KM, Carpenter MJ, Baker NL, et al. A double-blind randomized controlled trial of N-acetylcysteine in cannabis-dependent adolescents. The American Journal of Psychiatry. 2012;169(8):805-12. doi:10.1176/appi.ajp.2012.12010055.
+
+. Mattick RP, Breen C, Kimber J, et al. Buprenorphine maintenance versus placebo or methadone maintenance for opioid dependence. The Cochrane Database of Systematic Reviews. 2014;2014(2):CD002207. doi:10.1002/14651858.CD002207.pub4.
+
+. Jorenby DE, Hays JT, Rigotti NA, et al. Efficacy of varenicline, an alpha4beta2 nicotinic acetylcholine receptor partial agonist, vs placebo or sustained-release bupropion for smoking cessation: a randomized controlled trial. JAMA. 2006;296(1):56-63. doi:10.1001/jama.296.1.56.
+
+. Fluoxetine Bulimia Nervosa Collaborative Study Group. Fluoxetine in the treatment of bulimia nervosa. A multicenter, placebo-controlled, double-blind trial. Archives of General Psychiatry. 1992;49(2):139-47. PMID: 1550466.
+
+. Russell GF, Szmukler GI, Dare C, et al. An evaluation of family therapy in anorexia nervosa and bulimia nervosa. Archives of General Psychiatry. 1987;44(12):1047-56. doi:10.1001/archpsyc.1987.01800240021004.
 
 ---
 *Residency-level reference; verify citations against the primary sources. Reviewed and attested by Joshua Moss, MD (2026-07-09). Joshua Moss, MD | Psychiatrist*

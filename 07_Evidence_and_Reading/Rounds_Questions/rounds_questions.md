@@ -10,7 +10,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** DSM-5 eliminated Schneiderian first-rank symptoms as having special diagnostic weight.
 
-- **Key paper:** Tandon et al., Schizophr Res 2013 — DSM-5 schizophrenia definition and rationale.
+- **Key paper:** Tandon et al., Schizophr Res 2013 — DSM-5 schizophrenia definition and rationale. [DOI: 10.1016/j.schres.2013.05.028](https://doi.org/10.1016/j.schres.2013.05.028)
 
 - **Pearl:** The mnemonic "**D**elusions, **H**allucinations, **D**isorganized speech, **D**isorganized behavior, **N**egative symptoms" — at least 2 required, at least 1 from the first three.
 
@@ -20,7 +20,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Schizophreniform disorder does not require functional decline.
 
-- **Key paper:** Crawford & Go, Am Fam Physician 2022.
+- **Key paper:** Crawford & Go, Am Fam Physician 2022. [PMID: 36260895](https://pubmed.ncbi.nlm.nih.gov/36260895/)
 
 - **Pearl:** If a patient presents with first-episode psychosis and has been symptomatic for 3 months, the working diagnosis is schizophreniform — it "upgrades" to schizophrenia at 6 months.
 
@@ -30,7 +30,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Up to 60% of patients have clinically prominent negative symptoms; they are the strongest predictor of poor functional outcomes.
 
-- **Key paper:** McCutcheon et al., JAMA Psychiatry 2020.
+- **Key paper:** McCutcheon et al., JAMA Psychiatry 2020. [DOI: 10.1001/jamapsychiatry.2019.3360](https://doi.org/10.1001/jamapsychiatry.2019.3360)
 
 - **Pearl:** Always distinguish **primary** negative symptoms (intrinsic to schizophrenia) from **secondary** ones (caused by depression, medication side effects, social deprivation) — secondary causes are treatable.
 
@@ -40,7 +40,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** SGAs add potent 5-HT2A antagonism, which may reduce EPS and modestly improve negative symptoms.
 
-- **Key paper:** Leucht et al., Am J Psychiatry 2024 — concise review of antipsychotic history and classification.
+- **Key paper:** Leucht et al., Am J Psychiatry 2024 — concise review of antipsychotic history and classification. [DOI: 10.1176/appi.ajp.20240738](https://doi.org/10.1176/appi.ajp.20240738)
 
 - **Pearl:** The FGA/SGA distinction is increasingly considered clinically unhelpful — what matters is the individual drug's receptor-binding profile and side-effect signature.
 
@@ -111,7 +111,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Phase 2 showed clozapine was superior for patients who failed initial treatment for efficacy reasons.
 
-- **Key paper:** Lieberman et al., NEJM 2005.
+- **Key paper:** Lieberman et al., NEJM 2005. [DOI: 10.1056/NEJMoa051688](https://doi.org/10.1056/NEJMoa051688)
 
 - **Pearl:** CATIE's bottom line — **no SGA is clearly superior to a well-chosen FGA**, and drug selection should be individualized by side-effect profile, not by generation.
 
@@ -121,7 +121,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Kane et al. (1988): 30% response to clozapine vs. 4% chlorpromazine in TRS. InterSePT trial: clozapine reduced suicidal behavior vs. olanzapine (HR 0.76).
 
-- **Key paper:** Kane et al., Arch Gen Psychiatry 1988.
+- **Key paper:** Kane et al., Arch Gen Psychiatry 1988. [DOI: 10.1001/archpsyc.1988.01800330013001](https://doi.org/10.1001/archpsyc.1988.01800330013001)
 
 - **Pearl:** Clozapine is the **only** antipsychotic with demonstrated superiority in TRS and the **only** one FDA-approved for reducing suicidality — yet it remains vastly underutilized.
 
@@ -131,7 +131,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Agranulocytosis occurs in ~1% of patients; 85–90% of cases occur in the first year.
 
-- **Key paper:** Marder & Cannon, NEJM 2019.
+- **Key paper:** Marder & Cannon, NEJM 2019. [DOI: 10.1056/NEJMra1808803](https://doi.org/10.1056/NEJMra1808803)
 
 - **Pearl:** The starting dose is 12.5 mg — titrate slowly. Other serious risks include seizures (~4%), myocarditis (~1%), gastrointestinal hypomotility (ask about bowel habits daily and treat constipation proactively; ileus can be fatal), and severe metabolic effects.
 
@@ -141,7 +141,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Incidence 0.01–0.2%; virtually all cases occur within 30 days of starting or dose-changing the offending agent.
 
-- **Key paper:** Wijdicks & Ropper, NEJM 2024.
+- **Key paper:** Wijdicks & Ropper, NEJM 2024. [DOI: 10.1056/NEJMra2404606](https://doi.org/10.1056/NEJMra2404606)
 
 - **Pearl:** NMS is increasingly viewed as a form of **malignant catatonia** precipitated by dopamine blockade — this explains why ECT can be effective in refractory cases.
 
@@ -151,7 +151,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Hunter Criteria for serotonin syndrome emphasize clonus as the key distinguishing feature.
 
-- **Key paper:** Boyer & Shannon, NEJM 2005.
+- **Key paper:** Boyer & Shannon, NEJM 2005. [DOI: 10.1056/NEJMra041867](https://doi.org/10.1056/NEJMra041867)
 
 - **Pearl:** **Clonus = serotonin syndrome; rigidity = NMS.** This single distinction is the highest-yield differentiator.
 
@@ -161,7 +161,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Annualized incidence ~3.9% with SGAs vs. ~5.5% with FGAs. In KINECT-3, valbenazine 80 mg improved AIMS by −3.2 vs. −0.1 with placebo.
 
-- **Key paper:** Correll & Citrome, J Clin Psychiatry 2021.
+- **Key paper:** Correll & Citrome, J Clin Psychiatry 2021. [DOI: 10.4088/JCP.NU20016AH2C](https://doi.org/10.4088/JCP.NU20016AH2C)
 
 - **Pearl:** Anticholinergics (benztropine) treat **acute EPS** but **worsen tardive dyskinesia** — a critical distinction.
 
@@ -171,7 +171,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** The RAISE-ETP trial showed CSC improved quality of life, symptoms, and functioning vs. usual care, especially with shorter duration of untreated psychosis.
 
-- **Key paper:** Kane et al., Am J Psychiatry 2016 (RAISE-ETP).
+- **Key paper:** Kane et al., Am J Psychiatry 2016 (RAISE-ETP). [DOI: 10.1176/appi.ajp.2015.15050632](https://doi.org/10.1176/appi.ajp.2015.15050632)
 
 - **Pearl:** Early improvement is often visible within **2 weeks**, and its absence is a warning sign — check adherence and dose — but first-episode patients can respond late, so give an adequate trial (≥4–6 weeks at a therapeutic dose) before switching.
 
@@ -181,7 +181,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** DSM-5 shifted to a longitudinal lifetime assessment; diagnostic instability is common (mean ~9.5 years to diagnosis).
 
-- **Key paper:** Malaspina et al., Schizophr Res 2013.
+- **Key paper:** Malaspina et al., Schizophr Res 2013. [DOI: 10.1016/j.schres.2013.04.026](https://doi.org/10.1016/j.schres.2013.04.026)
 
 - **Pearl:** The key question is: "Has this patient ever had psychosis **without** a mood episode?" If yes (for ≥2 weeks) → schizoaffective disorder only if mood episodes have also been present for the majority of the total illness duration (active and residual phases); otherwise schizophrenia. If psychosis only occurs during mood episodes → mood disorder with psychotic features.
 
@@ -191,7 +191,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Olanzapine and clozapine carry the highest metabolic risk; ziprasidone and lurasidone the lowest. Despite an FDA warning and guidelines, testing was infrequent: of Medicaid patients starting a second-generation antipsychotic in three states, 27% had baseline glucose testing and 10% had lipid testing.
 
-- **Key paper:** Morrato et al., Arch Gen Psychiatry 2010.
+- **Key paper:** Morrato et al., Arch Gen Psychiatry 2010. [DOI: 10.1001/archgenpsychiatry.2009.179](https://doi.org/10.1001/archgenpsychiatry.2009.179)
 
 - **Pearl:** If a patient gains >7% body weight on an antipsychotic, consider switching to a lower-risk agent (aripiprazole, ziprasidone, lurasidone) before adding metformin.
 
@@ -201,7 +201,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** QTc ≥500 ms or increase >60 ms from baseline is considered high-risk for torsades de pointes.
 
-- **Key paper:** Tisdale JE et al., "Drug-Induced Arrhythmias: A Scientific Statement From the American Heart Association," *Circulation* 2020;142(15):e214–e233.
+- **Key paper:** Tisdale JE et al., "Drug-Induced Arrhythmias: A Scientific Statement From the American Heart Association," *Circulation* 2020;142(15):e214–e233. [DOI: 10.1161/CIR.0000000000000905](https://doi.org/10.1161/CIR.0000000000000905)
 
 - **Pearl:** Always check electrolytes (K⁺, Mg²⁺) before starting QT-prolonging agents — hypokalemia and hypomagnesemia dramatically increase arrhythmia risk.
 
@@ -211,7 +211,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** PET studies show elevated presynaptic dopamine synthesis capacity in the striatum of patients with schizophrenia.
 
-- **Key paper:** McCutcheon et al., JAMA Psychiatry 2020.
+- **Key paper:** McCutcheon et al., JAMA Psychiatry 2020. [DOI: 10.1001/jamapsychiatry.2019.3360](https://doi.org/10.1001/jamapsychiatry.2019.3360)
 
 - **Pearl:** This "two-pathway" model explains why D2 blockade improves positive symptoms but can worsen negative symptoms and cognition — and why clozapine (with its low D2 affinity and muscarinic activity) may work differently.
 
@@ -223,7 +223,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** MDD has a lifetime prevalence of ~20%; it is the leading cause of disability worldwide.
 
-- **Key paper:** Park & Zarate, NEJM 2019.
+- **Key paper:** Park & Zarate, NEJM 2019. [DOI: 10.1056/NEJMcp1712493](https://doi.org/10.1056/NEJMcp1712493)
 
 - **Pearl:** Always ask about **anhedonia** — patients may deny "feeling depressed" but endorse loss of interest/pleasure, which is equally sufficient for diagnosis.
 
@@ -233,7 +233,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Relapse rates were higher for patients requiring more steps and for those who responded but did not remit.
 
-- **Key paper:** Rush et al., Am J Psychiatry 2006 (STAR\*D).
+- **Key paper:** Rush et al., Am J Psychiatry 2006 (STAR\*D). [DOI: 10.1176/ajp.2006.163.11.1905](https://doi.org/10.1176/ajp.2006.163.11.1905)
 
 - **Pearl:** STAR\*D's most actionable lesson: **aim for remission, not just response** — patients who only respond (vs. remit) have nearly double the relapse rate.
 
@@ -243,7 +243,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** All SSRIs have similar efficacy; selection is based on side-effect profile, drug interactions, and cost.
 
-- **Key paper:** Cipriani et al., Lancet 2018 — network meta-analysis of 21 antidepressants.
+- **Key paper:** Cipriani et al., Lancet 2018 — network meta-analysis of 21 antidepressants. [DOI: 10.1016/S0140-6736(17)32802-7](https://doi.org/10.1016/S0140-6736(17)32802-7)
 
 - **Pearl:** Fluoxetine has the longest half-life (parent + norfluoxetine = weeks), making it the least likely to cause discontinuation syndrome — and the most problematic for drug interactions after stopping.
 
@@ -253,7 +253,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Most dangerous combination: MAOI + SSRI/SNRI. Most cases resolve within 24 hours of drug discontinuation.
 
-- **Key paper:** Boyer & Shannon, NEJM 2005.
+- **Key paper:** Boyer & Shannon, NEJM 2005. [DOI: 10.1056/NEJMra041867](https://doi.org/10.1056/NEJMra041867)
 
 - **Pearl:** **Clonus is the hallmark** — spontaneous clonus in a patient on a serotonergic agent is serotonin syndrome until proven otherwise. Treat with benzodiazepines; cyproheptadine (5-HT2A antagonist) for moderate-severe cases.
 
@@ -263,7 +263,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Modern food production has reduced tyramine content; the diet is less restrictive than historically taught.
 
-- **Key paper:** Gardner et al., J Clin Psychiatry 1996 — the "user-friendly MAOI diet."
+- **Key paper:** Gardner et al., J Clin Psychiatry 1996 — the "user-friendly MAOI diet." [PMID: 8617704](https://pubmed.ncbi.nlm.nih.gov/8617704/)
 
 - **Pearl:** The most dangerous **drug** interaction with MAOIs is meperidine (can cause coma/death) — always check before ordering pain medications.
 
@@ -273,7 +273,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** The SSRI→MAOI transition is the most dangerous direction; MAOI→SSRI also requires a 2-week washout.
 
-- **Key paper:** Chamberlain & Baldwin, CNS Drugs 2021.
+- **Key paper:** Chamberlain & Baldwin, CNS Drugs 2021. [DOI: 10.1007/s40263-021-00832-x](https://doi.org/10.1007/s40263-021-00832-x)
 
 - **Pearl:** The "5-week fluoxetine rule" is one of the most commonly tested pharmacology facts on shelf exams.
 
@@ -283,7 +283,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Bipolar I requires at least one manic episode; bipolar II requires hypomania (≥4 days, no hospitalization/psychosis) + major depressive episode.
 
-- **Key paper:** Carvalho et al., NEJM 2020.
+- **Key paper:** Carvalho et al., NEJM 2020. [DOI: 10.1056/NEJMra1906193](https://doi.org/10.1056/NEJMra1906193)
 
 - **Pearl:** The key distinction between mania and hypomania is **functional impairment and psychotic features** — hypomania by definition does not cause marked impairment or require hospitalization.
 
@@ -293,7 +293,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** The BALANCE trial showed lithium monotherapy and lithium + valproate were both superior to valproate monotherapy for relapse prevention.
 
-- **Key paper:** BALANCE investigators, Lancet 2010.
+- **Key paper:** BALANCE investigators, Lancet 2010. [DOI: 10.1016/S0140-6736(09)61828-6](https://doi.org/10.1016/S0140-6736(09)61828-6)
 
 - **Pearl:** Match the mood stabilizer to the **polarity** — lithium and quetiapine prevent both poles; lamotrigine mainly prevents depression; valproate and carbamazepine are better for mania.
 
@@ -303,7 +303,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Clinical hypothyroidism was more common on lithium than on placebo (OR 5.78, 95% CI 2.00–16.67).
 
-- **Key paper:** McKnight et al., Lancet 2012.
+- **Key paper:** McKnight et al., Lancet 2012. [DOI: 10.1016/S0140-6736(11)61516-X](https://doi.org/10.1016/S0140-6736(11)61516-X)
 
 - **Pearl:** The three organs to monitor on lithium: **thyroid** (TSH), **kidneys** (creatinine), and **parathyroid** (calcium). Levels are drawn 12 hours post-dose.
 
@@ -313,7 +313,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Any condition causing volume depletion (vomiting, diarrhea, febrile illness) can precipitate toxicity.
 
-- **Key paper:** FDA lithium label.
+- **Key paper:** FDA lithium label. [DailyMed](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f7f5b69a-c2a1-4586-a189-1475d41387c0)
 
 - **Pearl:** If a patient on lithium needs an analgesic, use **acetaminophen** — not ibuprofen. If they need a diuretic, **loop diuretics** are safer than thiazides (though still require monitoring).
 
@@ -323,7 +323,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** The VA/DoD recommends against valproate, carbamazepine, and topiramate in individuals of childbearing potential.
 
-- **Key paper:** Hernandez-Diaz et al., Neurology 2025.
+- **Key paper:** Hernandez-Diaz et al., Neurology 2025. [DOI: 10.1212/WNL.0000000000213786](https://doi.org/10.1212/WNL.0000000000213786)
 
 - **Pearl:** **Lamotrigine is the safest mood stabilizer in pregnancy** — but requires slow titration due to Stevens-Johnson syndrome risk, and levels drop significantly during pregnancy due to increased glucuronidation.
 
@@ -333,7 +333,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** ECT is the most effective treatment for severe depression; effect size 0.91 vs. sham.
 
-- **Key paper:** Espinoza & Kellner, NEJM 2022.
+- **Key paper:** Espinoza & Kellner, NEJM 2022. [DOI: 10.1056/NEJMra2034954](https://doi.org/10.1056/NEJMra2034954)
 
 - **Pearl:** The main limitation of ECT is **relapse** — >50% relapse if treatment is stopped after remission. Continuation ECT or pharmacotherapy (antidepressant + lithium) is essential.
 
@@ -343,7 +343,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Esketamine + SSRI/SNRI showed higher remission than quetiapine XR + SSRI/SNRI at 8 weeks (27.1% vs. 17.6%) in the ESCAPE-TRD trial.
 
-- **Key paper:** Reif et al., NEJM 2023 (ESCAPE-TRD); see also Anand et al., NEJM 2023 — ketamine vs. ECT for nonpsychotic TRD.
+- **Key paper:** Reif et al., NEJM 2023 (ESCAPE-TRD) [DOI: 10.1056/NEJMoa2304145](https://doi.org/10.1056/NEJMoa2304145); see also Anand et al., NEJM 2023 — ketamine vs. ECT for nonpsychotic TRD. [DOI: 10.1056/NEJMoa2302399](https://doi.org/10.1056/NEJMoa2302399)
 
 - **Pearl:** Esketamine requires a REMS program with at least 2 hours of on-site post-dose monitoring (including pulse oximetry) for sedation, dissociation, and respiratory depression in a REMS-certified healthcare setting — it cannot be prescribed for home use.
 
@@ -353,7 +353,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Observational data consistently support an anti-suicide effect; RCT data are mixed.
 
-- **Key paper:** Cipriani et al., BMJ 2013.
+- **Key paper:** Cipriani et al., BMJ 2013. [DOI: 10.1136/bmj.f3646](https://doi.org/10.1136/bmj.f3646)
 
 - **Pearl:** The anti-suicide effect may be independent of mood stabilization — lithium may reduce impulsivity and aggression through serotonergic mechanisms.
 
@@ -363,7 +363,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Mood disorders are present in one-third to one-half of suicide deaths. Suicidal prevalence is greater in bipolar disorder than MDD.
 
-- **Key paper:** Fazel & Runeson, NEJM 2020.
+- **Key paper:** Fazel & Runeson, NEJM 2020. [DOI: 10.1056/NEJMra1902944](https://doi.org/10.1056/NEJMra1902944)
 
 - **Pearl:** The highest-risk period is the **first week after psychiatric discharge** — always ensure close follow-up and means restriction counseling.
 
@@ -373,7 +373,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Screening instruments identify ideation but have limited predictive value for suicidal behaviour. The USPSTF (2023) found the evidence **insufficient** to assess the balance of benefits and harms of screening asymptomatic adults for suicide risk in primary care (I statement) — which is a verdict on population screening, not a licence to skip risk assessment in a patient who has disclosed.
 
-- **Key paper:** USPSTF, JAMA 2023 — screening for depression and suicide risk.
+- **Key paper:** USPSTF, JAMA 2023 — screening for depression and suicide risk. [DOI: 10.1001/jama.2023.9297](https://doi.org/10.1001/jama.2023.9297)
 
 - **Pearl:** Ask directly: "Are you thinking about killing yourself?" Direct questioning does **not** increase suicidal ideation — this is a persistent myth.
 
@@ -383,7 +383,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Highest risk with paroxetine and venlafaxine (short half-lives); lowest with fluoxetine. Resolves quickly if the medication is restarted.
 
-- **Key paper:** Kalfas et al., JAMA Psychiatry 2025.
+- **Key paper:** Kalfas et al., JAMA Psychiatry 2025. [DOI: 10.1001/jamapsychiatry.2025.1362](https://doi.org/10.1001/jamapsychiatry.2025.1362)
 
 - **Pearl:** Distinguish from relapse: discontinuation symptoms have **rapid onset** (days) and include physical symptoms (electric shocks, dizziness) not typical of depression; relapse takes weeks.
 
@@ -393,7 +393,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Bipolar II patients spend more time depressed than manic; depression is the predominant source of morbidity.
 
-- **Key paper:** McIntyre et al., Lancet 2020.
+- **Key paper:** McIntyre et al., Lancet 2020. [DOI: 10.1016/S0140-6736(20)31544-0](https://doi.org/10.1016/S0140-6736(20)31544-0)
 
 - **Pearl:** Antidepressant monotherapy is **contraindicated** in bipolar I (risk of mania switch) and controversial in bipolar II — always pair with a mood stabilizer.
 
@@ -403,7 +403,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** In the 2021 Cochrane review, mania came back less often than on placebo at 1 year (RR 0.67; 3 trials, low certainty) but more often than on lithium (RR 2.13; 3 trials, moderate certainty). In two pooled 18-month trials, lamotrigine worked better against depression than against mania (Goodwin et al., J Clin Psychiatry 2004).
 
-- **Key paper:** Hashimoto et al., Cochrane Database Syst Rev 2021 (summary: Salisbury-Afshar, Am Fam Physician 2022).
+- **Key paper:** Hashimoto et al., Cochrane Database Syst Rev 2021 [DOI: 10.1002/14651858.CD013575.pub2](https://doi.org/10.1002/14651858.CD013575.pub2) (summary: Salisbury-Afshar, Am Fam Physician 2022 [PMID: 36126005](https://pubmed.ncbi.nlm.nih.gov/36126005/)).
 
 - **Pearl:** If a patient develops **any rash** during lamotrigine titration, stop the drug immediately and evaluate for SJS — do not rechallenge without dermatology consultation.
 
@@ -413,7 +413,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Mixed features are associated with higher suicide risk, poorer treatment response, and more rapid cycling.
 
-- **Key paper:** Carvalho et al., NEJM 2020.
+- **Key paper:** Carvalho et al., NEJM 2020. [DOI: 10.1056/NEJMra1906193](https://doi.org/10.1056/NEJMra1906193)
 
 - **Pearl:** Mixed states are a **psychiatric emergency** — these patients are simultaneously agitated, dysphoric, and impulsive, creating the highest-risk combination for suicide.
 
@@ -425,7 +425,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** A network meta-analysis found duloxetine, pregabalin, venlafaxine, and escitalopram more efficacious than placebo with relatively good acceptability; quetiapine had the largest effect but was poorly tolerated.
 
-- **Key paper:** Slee et al., Lancet 2019.
+- **Key paper:** Slee et al., Lancet 2019. [DOI: 10.1016/S0140-6736(18)31793-8](https://doi.org/10.1016/S0140-6736(18)31793-8)
 
 - **Pearl:** Early SSRI improvement is usually visible by 2–4 weeks and full response often takes 6–8 weeks; treatment should continue ≥12 months — up to 50% relapse if discontinued before 1 year.
 
@@ -435,7 +435,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** In short-term panic disorder trials, benzodiazepines beat placebo for response with NNT = 4 (low-quality evidence), but they carry risks of dependence, withdrawal, and fatal interactions with alcohol/opioids.
 
-- **Key paper:** Szuhany & Simon, JAMA 2022.
+- **Key paper:** Szuhany & Simon, JAMA 2022. [DOI: 10.1001/jama.2022.22744](https://doi.org/10.1001/jama.2022.22744)
 
 - **Pearl:** If using a benzodiazepine as a bridge, use a **fixed-dose schedule** (not PRN) for the first 2–4 weeks while the SSRI takes effect, then taper.
 
@@ -445,7 +445,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** CBT for panic disorder has response rates of 70–90% in treatment completers.
 
-- **Key paper:** Penninx et al., Lancet 2021.
+- **Key paper:** Penninx et al., Lancet 2021. [DOI: 10.1016/S0140-6736(21)00359-7](https://doi.org/10.1016/S0140-6736(21)00359-7)
 
 - **Pearl:** Patients with panic disorder are exquisitely sensitive to somatic side effects — start low, go slow, and warn them that initial jitteriness is temporary and not dangerous.
 
@@ -455,7 +455,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Cochrane review (Williams et al., 2022): SSRIs showed a beneficial effect vs. placebo on treatment response — the risk of failing to respond was RR 0.66 (95% CI 0.59–0.74; 8 studies, 1,078 participants), with PTSD symptoms improving in 58% of SSRI participants vs. 35% on placebo (moderate-certainty evidence).
 
-- **Key paper:** Schnurr et al., Ann Intern Med 2024 — VA/DoD PTSD guideline synopsis.
+- **Key paper:** Schnurr et al., Ann Intern Med 2024 — VA/DoD PTSD guideline synopsis. [DOI: 10.7326/M23-2757](https://doi.org/10.7326/M23-2757)
 
 - **Pearl:** **Benzodiazepines are not recommended for PTSD** — the 2023 VA/DoD guideline recommends against them (as it does cannabis and cannabis-derived products). The usual rationale offered is that benzodiazepines blunt the extinction learning that exposure-based therapy depends on.
 
@@ -477,7 +477,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** NNT = 5 for SSRIs vs. placebo in OCD; full remission with pharmacotherapy alone is low (~11%).
 
-- **Key paper:** Grant, NEJM 2014.
+- **Key paper:** Grant, NEJM 2014. [DOI: 10.1056/NEJMcp1402176](https://doi.org/10.1056/NEJMcp1402176)
 
 - **Pearl:** If a patient with OCD hasn't responded to an SSRI at 8 weeks, **increase the dose** before switching — many patients respond only at maximum doses.
 
@@ -487,7 +487,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** The POTS trial showed combined CBT + sertraline was superior to either monotherapy in pediatric OCD.
 
-- **Key paper:** POTS Team, JAMA 2004.
+- **Key paper:** POTS Team, JAMA 2004. [DOI: 10.1001/jama.292.16.1969](https://doi.org/10.1001/jama.292.16.1969)
 
 - **Pearl:** ERP works mainly through **inhibitory learning** — the patient confronts feared stimuli while resisting compulsions and learns that the feared outcome does not occur and that distress is tolerable; anxiety need not fall within the session. Avoidance reinforces OCD.
 
@@ -497,7 +497,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Simpson et al., JAMA Psychiatry 2013 showed ERP augmentation was superior to risperidone augmentation.
 
-- **Key paper:** Simpson et al., JAMA Psychiatry 2013.
+- **Key paper:** Simpson et al., JAMA Psychiatry 2013. [DOI: 10.1001/jamapsychiatry.2013.1932](https://doi.org/10.1001/jamapsychiatry.2013.1932)
 
 - **Pearl:** Clomipramine (a TCA with potent serotonin reuptake inhibition) is an alternative to SSRIs but has a worse side-effect profile — reserve for SSRI failures.
 
@@ -507,7 +507,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** OCD and OCPD can co-occur but are distinct entities with different treatments.
 
-- **Key paper:** Grant, NEJM 2014.
+- **Key paper:** Grant, NEJM 2014. [DOI: 10.1056/NEJMcp1402176](https://doi.org/10.1056/NEJMcp1402176)
 
 - **Pearl:** The patient with OCD says "I know this is irrational but I can't stop." The patient with OCPD says "I don't understand why everyone else isn't this organized."
 
@@ -517,7 +517,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Social anxiety disorder is among the most common anxiety disorders (second to specific phobia), with onset typically in adolescence.
 
-- **Key paper:** Penninx et al., Lancet 2021.
+- **Key paper:** Penninx et al., Lancet 2021. [DOI: 10.1016/S0140-6736(21)00359-7](https://doi.org/10.1016/S0140-6736(21)00359-7)
 
 - **Pearl:** Beta-blockers address **peripheral** symptoms (tremor, tachycardia, sweating) but do not treat the cognitive component — they are appropriate only for discrete performance situations, not generalized social anxiety.
 
@@ -529,7 +529,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Symptom-triggered dosing based on CIWA-Ar reduces total benzodiazepine dose and treatment duration (median 9 vs. 68 hours in one RCT).
 
-- **Key paper:** Schuckit, NEJM 2014.
+- **Key paper:** Schuckit, NEJM 2014. [DOI: 10.1056/NEJMra1407298](https://doi.org/10.1056/NEJMra1407298)
 
 - **Pearl:** If the patient is delirious or cannot report symptoms reliably, contact the treating team and use the unit’s monitoring pathway.
 
@@ -539,7 +539,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Withdrawal delirium (delirium tremens) has mortality up to 4% in hospitalized patients.
 
-- **Key paper:** Haber, NEJM 2025.
+- **Key paper:** Haber, NEJM 2025. [DOI: 10.1056/NEJMra2306511](https://doi.org/10.1056/NEJMra2306511)
 
 - **Pearl:** Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together.
 
@@ -549,7 +549,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Risk factors: prior DT, concurrent illness, older age, heavy prolonged use, elevated CIWA score at presentation.
 
-- **Key paper:** Schuckit, NEJM 2014.
+- **Key paper:** Schuckit, NEJM 2014. [DOI: 10.1056/NEJMra1407298](https://doi.org/10.1056/NEJMra1407298)
 
 - **Pearl:** The timeline of alcohol withdrawal: tremor/anxiety (6–24h) → seizures (12–48h) → hallucinations (12–48h) → delirium tremens (48–96h). Seizures can occur **before** DT.
 
@@ -559,7 +559,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Naltrexone NNT = 11 for preventing return to heavy drinking; acamprosate NNT = 11 for preventing any drinking.
 
-- **Key paper:** McPheeters et al., JAMA 2023.
+- **Key paper:** McPheeters et al., JAMA 2023. [DOI: 10.1001/jama.2023.19761](https://doi.org/10.1001/jama.2023.19761)
 
 - **Pearl:** Naltrexone is a μ-opioid antagonist — it is **contraindicated** in patients currently using or dependent on opioids (precipitates withdrawal). The oral label warns about liver injury; acute hepatitis is a reason to avoid it, not a labeled contraindication. Acamprosate is safe in liver disease but contraindicated in severe renal impairment.
 
@@ -569,7 +569,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Validated against CINA scale (Pearson r = 0.85). For buprenorphine initiation, guidelines put the start at roughly COWS ≥ 8–12 (ASAM's 2023 fentanyl guidance: ≥ 8 with at least one objective sign).
 
-- **Key paper:** Wesson & Ling, J Psychoactive Drugs 2003.
+- **Key paper:** Wesson & Ling, J Psychoactive Drugs 2003. [DOI: 10.1080/02791072.2003.10400007](https://doi.org/10.1080/02791072.2003.10400007)
 
 - **Pearl:** COWS assesses **objective** signs (pupil size, pulse, gooseflesh, yawning) — it is more reliable than patient self-report for timing buprenorphine induction.
 
@@ -579,7 +579,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** 24-month discontinuation: 88.8% buprenorphine vs. 81.5% methadone. Both reduce all-cause mortality vs. no treatment.
 
-- **Key paper:** Nosyk et al., JAMA 2024.
+- **Key paper:** Nosyk et al., JAMA 2024. [DOI: 10.1001/jama.2024.16954](https://doi.org/10.1001/jama.2024.16954)
 
 - **Pearl:** Buprenorphine is a **partial agonist** — it can precipitate withdrawal if given while full agonists are still present. Start buprenorphine once objective withdrawal is present — roughly COWS ≥ 8–12 depending on the guideline (ASAM's 2023 fentanyl guidance: ≥ 8 with at least one objective sign). With fentanyl, precipitated withdrawal still happens in a minority of standard starts, so plan the start with your team; if it happens, the first treatment is more buprenorphine. Low-dose and high-dose initiation are recognised alternatives your team may use.
 
@@ -589,7 +589,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Naloxone is available over-the-counter (Narcan nasal spray) since 2023.
 
-- **Key paper:** Harris et al., JAMA 2026.
+- **Key paper:** Harris et al., JAMA 2026. [DOI: 10.1001/jama.2025.26348](https://doi.org/10.1001/jama.2025.26348)
 
 - **Pearl:** After naloxone administration, observe for **at least 2 hours** — the opioid may outlast naloxone, causing recurrent respiratory depression.
 
@@ -599,7 +599,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Effective only in supervised/open-label settings (effect size 0.82 supervised vs. 0.26 unsupervised).
 
-- **Key paper:** Kranzler & Soyka, JAMA 2018.
+- **Key paper:** Kranzler & Soyka, JAMA 2018. [DOI: 10.1001/jama.2018.11406](https://doi.org/10.1001/jama.2018.11406)
 
 - **Pearl:** Disulfiram works through **aversion**, not craving reduction — it requires motivation and supervised administration to be effective.
 
@@ -609,7 +609,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Opioid withdrawal is intensely uncomfortable but rarely life-threatening (unlike alcohol/benzodiazepine withdrawal).
 
-- **Key paper:** Harris et al., JAMA 2026.
+- **Key paper:** Harris et al., JAMA 2026. [DOI: 10.1001/jama.2025.26348](https://doi.org/10.1001/jama.2025.26348)
 
 - **Pearl:** The mnemonic for opioid withdrawal is essentially "the opposite of intoxication" — everything that was suppressed becomes hyperactive.
 
@@ -619,7 +619,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Alcohol use disorder affects ~29 million Americans; only ~7% receive treatment.
 
-- **Key paper:** Haber, NEJM 2025.
+- **Key paper:** Haber, NEJM 2025. [DOI: 10.1056/NEJMra2306511](https://doi.org/10.1056/NEJMra2306511)
 
 - **Pearl:** **Wernicke's triad** (confusion, ataxia, ophthalmoplegia) is a medical emergency — all three features are present in only a minority of cases (16% in the classic necropsy series). Treat empirically with high-dose IV thiamine if suspected.
 
@@ -629,7 +629,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Treat with high-dose parenteral thiamine (500 mg IV TID for 3 days per some protocols); oral thiamine is inadequately absorbed in people with alcohol use disorder.
 
-- **Key paper:** Haber, NEJM 2025.
+- **Key paper:** Haber, NEJM 2025. [DOI: 10.1056/NEJMra2306511](https://doi.org/10.1056/NEJMra2306511)
 
 - **Pearl:** **Confabulation** (fabricating memories to fill gaps) is the hallmark of Korsakoff's — the patient is not lying; they genuinely believe their fabricated memories.
 
@@ -639,7 +639,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Benzodiazepine withdrawal can be protracted (weeks to months) and should be tapered gradually.
 
-- **Key paper:** Schuckit, NEJM 2014.
+- **Key paper:** Schuckit, NEJM 2014. [DOI: 10.1056/NEJMra1407298](https://doi.org/10.1056/NEJMra1407298)
 
 - **Pearl:** The board-answer mnemonic: "**ABC** withdrawal can kill" — **A**lcohol, **B**enzodiazepines, **B**arbiturates (and **C**an kill).
 
@@ -649,7 +649,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Meta-analysis: OR 1.55 favoring MI over comparison conditions in medical settings. Effective for substance use reduction (SMD 0.48 vs. no intervention).
 
-- **Key paper:** Schwenker et al., Cochrane 2023.
+- **Key paper:** Schwenker et al., Cochrane 2023. [DOI: 10.1002/14651858.CD008063.pub3](https://doi.org/10.1002/14651858.CD008063.pub3)
 
 - **Pearl:** The key MI skill is **responding to sustain talk and discord with reflection rather than argument** (formerly called "rolling with resistance") — arguing with a patient about their substance use increases sustain talk and discord; reflecting their ambivalence back to them promotes change.
 
@@ -659,7 +659,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** MI is most effective in the contemplation and preparation stages.
 
-- **Key paper:** Bischof et al., Dtsch Arztebl Int 2021.
+- **Key paper:** Bischof et al., Dtsch Arztebl Int 2021. [DOI: 10.3238/arztebl.m2021.0014](https://doi.org/10.3238/arztebl.m2021.0014)
 
 - **Pearl:** A patient in **precontemplation** doesn't see a problem — pushing for action will backfire. Focus on building rapport and raising awareness.
 
@@ -669,7 +669,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** AUDIT (10 items) and AUDIT-C (3 items) are now preferred for screening due to better sensitivity for hazardous drinking.
 
-- **Key paper:** Haber, NEJM 2025.
+- **Key paper:** Haber, NEJM 2025. [DOI: 10.1056/NEJMra2306511](https://doi.org/10.1056/NEJMra2306511)
 
 - **Pearl:** CAGE identifies dependence but misses hazardous drinking — AUDIT-C is better for universal screening in primary care.
 
@@ -681,7 +681,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Clinicians fail to recognize >50% of delirium cases; hypoactive delirium is most commonly missed.
 
-- **Key paper:** Marcantonio, NEJM 2017.
+- **Key paper:** Marcantonio, NEJM 2017. [DOI: 10.1056/NEJMcp1605501](https://doi.org/10.1056/NEJMcp1605501)
 
 - **Pearl:** **If uncertain, treat as delirium until proven otherwise** — delirium is reversible and potentially life-threatening; dementia is not an emergency.
 
@@ -691,7 +691,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** CAM sensitivity 94–100%, specificity 90–95% when administered by trained assessors.
 
-- **Key paper:** Oh et al., JAMA 2017.
+- **Key paper:** Oh et al., JAMA 2017. [DOI: 10.1001/jama.2017.12067](https://doi.org/10.1001/jama.2017.12067)
 
 - **Pearl:** Test attention at the bedside by asking the patient to recite the **months of the year backward** or spell "WORLD" backward — inability to do so is the cardinal feature of delirium.
 
@@ -701,7 +701,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Dementia is the strongest predisposing factor for delirium — the two commonly coexist.
 
-- **Key paper:** Fong et al., Lancet Neurol 2015.
+- **Key paper:** Fong et al., Lancet Neurol 2015. [DOI: 10.1016/S1474-4422(15)00101-5](https://doi.org/10.1016/S1474-4422(15)00101-5)
 
 - **Pearl:** The mnemonic **DELIRIUM**: Drugs, Electrolytes, Lack of drugs (withdrawal), Infection, Reduced sensory input, Intracranial pathology, Urinary/fecal retention, Myocardial/pulmonary causes.
 
@@ -711,7 +711,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Hypoactive delirium is often misdiagnosed as depression or dementia.
 
-- **Key paper:** Oh et al., JAMA 2017.
+- **Key paper:** Oh et al., JAMA 2017. [DOI: 10.1001/jama.2017.12067](https://doi.org/10.1001/jama.2017.12067)
 
 - **Pearl:** The "quiet" delirious patient is the most dangerous — hypoactive delirium is associated with higher mortality, in part because it goes unrecognized.
 
@@ -721,7 +721,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Incapacity is common among medical inpatients (~26%) but recognized in only ~42% of cases.
 
-- **Key paper:** Sessums et al., JAMA 2011.
+- **Key paper:** Sessums et al., JAMA 2011. [DOI: 10.1001/jama.2011.1023](https://doi.org/10.1001/jama.2011.1023)
 
 - **Pearl:** Capacity is **decision-specific and temporal** — a patient may lack capacity for one decision but retain it for another. Any physician can assess capacity; psychiatry consultation is not required.
 
@@ -731,7 +731,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** The Aid to Capacity Evaluation (ACE) is the best validated bedside instrument (LR+ 8.5).
 
-- **Key paper:** Sessums et al., JAMA 2011.
+- **Key paper:** Sessums et al., JAMA 2011. [DOI: 10.1001/jama.2011.1023](https://doi.org/10.1001/jama.2011.1023)
 
 - **Pearl:** A patient who refuses treatment is not automatically incapacitated — the threshold for capacity should be proportional to the **risk of the decision** (sliding scale).
 
@@ -741,7 +741,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** 47 of 51 U.S. jurisdictions allow commitment based on criteria beyond dangerousness (grave disability, inability to meet basic needs).
 
-- **Key paper:** Barnard et al., Psychiatr Serv 2025.
+- **Key paper:** Barnard et al., Psychiatr Serv 2025. [DOI: 10.1176/appi.ps.20240589](https://doi.org/10.1176/appi.ps.20240589)
 
 - **Pearl:** Involuntary commitment is a **legal process** requiring judicial review — an emergency hold (its length is set by state statute; in Maine there is no 72-hour hold: after an emergency admission, a staff practitioner must certify a second opinion within 24 hours, and the hospital must convert to informal admission or apply to the District Court within 3 days, or discharge — see the Maine Law Navigator) is the initial step, not a final disposition.
 
@@ -751,7 +751,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** MMSE scores <20 increase likelihood of incapacity (LR 6.3), but scores 20–24 are non-discriminatory.
 
-- **Key paper:** Sessums et al., JAMA 2011.
+- **Key paper:** Sessums et al., JAMA 2011. [DOI: 10.1001/jama.2011.1023](https://doi.org/10.1001/jama.2011.1023)
 
 - **Pearl:** Always attempt to **optimize** capacity before declaring incapacity — treat delirium, simplify information, use interpreters, choose the patient's best time of day.
 
@@ -763,7 +763,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Any personality disorder prevalence ~10.5% in the general population.
 
-- **Key paper:** Sharp, NEJM 2022.
+- **Key paper:** Sharp, NEJM 2022. [DOI: 10.1056/NEJMra2120164](https://doi.org/10.1056/NEJMra2120164)
 
 - **Pearl:** The cluster mnemonic: "**A** is weird, **B** is wild, **C** is worried."
 
@@ -773,7 +773,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Prevalence ~1–3%; ~22% of psychiatric inpatients. Lifetime comorbidity: anxiety 84.5%, mood disorders 82.7%, substance use 78.2%.
 
-- **Key paper:** Leichsenring et al., JAMA 2023.
+- **Key paper:** Leichsenring et al., JAMA 2023. [DOI: 10.1001/jama.2023.0589](https://doi.org/10.1001/jama.2023.0589)
 
 - **Pearl:** **Splitting** (seeing people as all-good or all-bad) is the hallmark defense mechanism — it often manifests on inpatient units as the patient idealizing one staff member while devaluing another.
 
@@ -783,7 +783,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** DBT vs. TAU (Cochrane 2020): BPD severity SMD −0.60; self-harm SMD −0.28.
 
-- **Key paper:** Linehan et al., JAMA Psychiatry 2015.
+- **Key paper:** Linehan et al., JAMA Psychiatry 2015. [DOI: 10.1001/jamapsychiatry.2014.3039](https://doi.org/10.1001/jamapsychiatry.2014.3039)
 
 - **Pearl:** **Benzodiazepines should be avoided in BPD** — they can worsen impulsivity and behavioral dyscontrol, and patients with BPD are at high risk for substance misuse.
 
@@ -793,7 +793,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** DBT skills training alone also shows benefit (BPD severity SMD −0.66).
 
-- **Key paper:** Bohus et al., Lancet 2021.
+- **Key paper:** Bohus et al., Lancet 2021. [DOI: 10.1016/S0140-6736(21)00476-1](https://doi.org/10.1016/S0140-6736(21)00476-1)
 
 - **Pearl:** DBT uniquely balances **acceptance** (mindfulness, distress tolerance) with **change** (emotion regulation, interpersonal effectiveness) — this dialectic is what makes it effective for patients who feel invalidated by pure change-focused therapies.
 
@@ -803,7 +803,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Prevalence 2–4%; more common in males; tends to improve with advancing age.
 
-- **Key paper:** Black, Can J Psychiatry 2015.
+- **Key paper:** Black, Can J Psychiatry 2015. [DOI: 10.1177/070674371506000703](https://doi.org/10.1177/070674371506000703)
 
 - **Pearl:** ASPD is the only personality disorder that **requires a childhood precursor** (conduct disorder) — without it, the diagnosis cannot be made regardless of adult behavior.
 
@@ -813,7 +813,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Vaillant's 50-year longitudinal study showed mature defenses predicted better psychosocial and health outcomes.
 
-- **Key paper:** Soldz & Vaillant, J Nerv Ment Dis 1998.
+- **Key paper:** Soldz & Vaillant, J Nerv Ment Dis 1998. [DOI: 10.1097/00005053-199802000-00006](https://doi.org/10.1097/00005053-199802000-00006)
 
 - **Pearl:** When a student uses a defense mechanism on rounds (e.g., intellectualizing about a difficult patient), name it gently — it's a powerful teaching moment about how universal these mechanisms are.
 
@@ -823,7 +823,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** A meta-analysis of 23 RCTs found psychodynamic therapy equivalent, for target symptoms, to treatments with established efficacy.
 
-- **Key paper:** Steinert et al., Am J Psychiatry 2017.
+- **Key paper:** Steinert et al., Am J Psychiatry 2017. [DOI: 10.1176/appi.ajp.2017.17010057](https://doi.org/10.1176/appi.ajp.2017.17010057)
 
 - **Pearl:** CBT asks "What are you thinking right now and is it accurate?" Psychodynamic therapy asks "Why do you keep ending up in this pattern?"
 
@@ -833,7 +833,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** A 2025 unified series of meta-analyses (375 trials) found CBT probably effective for depression, anxiety disorders, PTSD, OCD, and eating disorders, and possibly effective for psychotic and bipolar disorders; effect sizes depended on the control condition.
 
-- **Key paper:** Cuijpers et al., JAMA Psychiatry 2025.
+- **Key paper:** Cuijpers et al., JAMA Psychiatry 2025. [DOI: 10.1001/jamapsychiatry.2025.0482](https://doi.org/10.1001/jamapsychiatry.2025.0482)
 
 - **Pearl:** CBT is the **most versatile psychotherapy** — if you can only remember one therapy for boards, CBT is first-line or co-first-line for nearly every condition.
 
@@ -843,7 +843,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** First-line for mild-to-moderate depression alongside CBT.
 
-- **Key paper:** Park & Zarate, NEJM 2019.
+- **Key paper:** Park & Zarate, NEJM 2019. [DOI: 10.1056/NEJMcp1712493](https://doi.org/10.1056/NEJMcp1712493)
 
 - **Pearl:** IPT is particularly useful for depression triggered by a **life event** (loss, divorce, retirement) — it directly addresses the interpersonal context of the mood episode.
 
@@ -853,7 +853,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** SSD no longer requires symptoms to be "medically unexplained" — it can coexist with recognized medical conditions.
 
-- **Key paper:** Bass & Halligan, Lancet 2014.
+- **Key paper:** Bass & Halligan, Lancet 2014. [DOI: 10.1016/S0140-6736(13)62186-8](https://doi.org/10.1016/S0140-6736(13)62186-8)
 
 - **Pearl:** The key question is **motivation**: "Does this patient want to be sick (factitious) or want something from being sick (malingering)?" In SSD, the patient genuinely suffers.
 
@@ -863,7 +863,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Hoover's sign (functional leg weakness normalizes with contralateral hip flexion) and tremor entrainment are key positive diagnostic signs.
 
-- **Key paper:** Espay et al., JAMA Neurol 2018.
+- **Key paper:** Espay et al., JAMA Neurol 2018. [DOI: 10.1001/jamaneurol.2018.1264](https://doi.org/10.1001/jamaneurol.2018.1264)
 
 - **Pearl:** **La belle indifférence is not diagnostically useful** — it is neither sensitive nor specific for conversion disorder and should not be used to make or exclude the diagnosis.
 
@@ -873,7 +873,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** The therapeutic relationship is the most important intervention — patients feel dismissed when told "it's all in your head."
 
-- **Key paper:** Löwe et al., Lancet 2024.
+- **Key paper:** Löwe et al., Lancet 2024. [DOI: 10.1016/S0140-6736(24)00623-8](https://doi.org/10.1016/S0140-6736(24)00623-8)
 
 - **Pearl:** The goal is **functional improvement**, not symptom elimination. Schedule regular visits to reduce ER utilization and prevent iatrogenic harm from unnecessary workups.
 
@@ -885,7 +885,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Three presentations: combined, predominantly inattentive, predominantly hyperactive-impulsive.
 
-- **Key paper:** Volkow & Swanson, NEJM 2013.
+- **Key paper:** Volkow & Swanson, NEJM 2013. [DOI: 10.1056/NEJMcp1212625](https://doi.org/10.1056/NEJMcp1212625)
 
 - **Pearl:** DSM-5 raised the age-of-onset criterion from 7 to **12** and lowered the adult symptom threshold from 6 to **5** — both changes improved diagnostic sensitivity.
 
@@ -895,7 +895,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** >90% of patients show benefit from stimulants; ~40% respond to only one class (methylphenidate vs. amphetamine), so trial of both may be needed.
 
-- **Key paper:** Cortese, NEJM 2020.
+- **Key paper:** Cortese, NEJM 2020. [DOI: 10.1056/NEJMra1917069](https://doi.org/10.1056/NEJMra1917069)
 
 - **Pearl:** If a patient doesn't respond to methylphenidate, **try an amphetamine** (or vice versa) before concluding stimulants have failed — response is idiosyncratic between the two classes.
 
@@ -905,7 +905,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Atomoxetine effect size ~0.64 in children, ~0.33 in adults — lower than stimulants but still clinically meaningful.
 
-- **Key paper:** Posner et al., Lancet 2020.
+- **Key paper:** Posner et al., Lancet 2020. [DOI: 10.1016/S0140-6736(19)33004-1](https://doi.org/10.1016/S0140-6736(19)33004-1)
 
 - **Pearl:** Atomoxetine takes **4–6 weeks** for full effect (unlike stimulants, which work immediately) — counsel patients about this delay.
 
@@ -915,7 +915,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Estimates vary widely: 2.8% of adults on average across 20 World Mental Health Surveys, in which 57% of childhood cases still had ADHD as adults (Fayyad 2017), against the 14.6% of U.S. adults given in the review below.
 
-- **Key paper:** Olagunju & Ghoddusi, Am Fam Physician 2024.
+- **Key paper:** Olagunju & Ghoddusi, Am Fam Physician 2024. [PMID: 39172673](https://pubmed.ncbi.nlm.nih.gov/39172673/)
 
 - **Pearl:** Hyperactivity in adults often manifests as **internal restlessness** rather than overt motor hyperactivity — ask about feeling "driven by a motor" or inability to relax.
 
@@ -925,7 +925,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** DSM-5 consolidated autistic disorder, Asperger's, childhood disintegrative disorder, and PDD-NOS under one ASD diagnosis and added sensory features.
 
-- **Key paper:** Hirota & King, JAMA 2023.
+- **Key paper:** Hirota & King, JAMA 2023. [DOI: 10.1001/jama.2022.23661](https://doi.org/10.1001/jama.2022.23661)
 
 - **Pearl:** ASD is now diagnosed on a **spectrum with severity levels** (1–3 based on support needs) rather than as discrete subtypes — "Asperger's" is no longer a separate diagnosis.
 
@@ -935,7 +935,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Risperidone and aripiprazole for irritability: SMD ~1.1.
 
-- **Key paper:** Hirota & King, JAMA 2023.
+- **Key paper:** Hirota & King, JAMA 2023. [DOI: 10.1001/jama.2022.23661](https://doi.org/10.1001/jama.2022.23661)
 
 - **Pearl:** ASD and ADHD can now be **co-diagnosed** (DSM-5 removed the exclusion) — this is important because ~30–50% of children with ASD also meet criteria for ADHD.
 
@@ -945,7 +945,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Nearly one-third of individuals with ASD have intellectual disability or minimal verbal ability.
 
-- **Key paper:** Lord et al., Lancet 2018.
+- **Key paper:** Lord et al., Lancet 2018. [DOI: 10.1016/S0140-6736(18)31129-2](https://doi.org/10.1016/S0140-6736(18)31129-2)
 
 - **Pearl:** Repetitive behaviors and stereotypies also occur in intellectual disability without ASD — the key differentiator is social communication that falls below what the child's general developmental level would predict.
 
@@ -957,7 +957,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** CBT-I is equivalent to pharmacotherapy short-term but superior long-term. Sleep hygiene alone is **not effective** as standalone treatment.
 
-- **Key paper:** Morin & Buysse, NEJM 2024.
+- **Key paper:** Morin & Buysse, NEJM 2024. [DOI: 10.1056/NEJMcp2305655](https://doi.org/10.1056/NEJMcp2305655)
 
 - **Pearl:** The most counterintuitive but effective CBT-I technique is **sleep restriction** — limiting time in bed to match actual sleep time increases sleep drive and consolidates sleep.
 
@@ -967,7 +967,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** The AASM conditionally recommends against sleep hygiene as single therapy.
 
-- **Key paper:** Morin & Buysse, NEJM 2024.
+- **Key paper:** Morin & Buysse, NEJM 2024. [DOI: 10.1056/NEJMcp2305655](https://doi.org/10.1056/NEJMcp2305655)
 
 - **Pearl:** **Trazodone** is the most commonly prescribed sleep medication in the U.S. despite having less evidence than alternatives — know this for boards, but also know it's not guideline-recommended first-line.
 
@@ -977,7 +977,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** The critical active components of CBT-I are cognitive restructuring, sleep restriction, and stimulus control — not sleep hygiene.
 
-- **Key paper:** Furukawa et al., JAMA Psychiatry 2024.
+- **Key paper:** Furukawa et al., JAMA Psychiatry 2024. [DOI: 10.1001/jamapsychiatry.2023.5060](https://doi.org/10.1001/jamapsychiatry.2023.5060)
 
 - **Pearl:** Telling a patient to "practice good sleep hygiene" without offering CBT-I is like telling a person with diabetes to "eat better" without providing structured dietary counseling — it's necessary but insufficient.
 
@@ -989,7 +989,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** AN has **one of the highest mortality rates among psychiatric conditions**; ~one-third of deaths are cardiovascular.
 
-- **Key paper:** Trapani & Rubino, Pediatrics 2025.
+- **Key paper:** Trapani & Rubino, Pediatrics 2025. [DOI: 10.1542/peds.2024-070304](https://doi.org/10.1542/peds.2024-070304)
 
 - **Pearl:** **Refeeding syndrome** (hypophosphatemia, hypokalemia, hypomagnesemia → cardiac failure, seizures) is the most dangerous complication of nutritional rehabilitation — check phosphate daily during refeeding.
 
@@ -999,7 +999,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Suicide attempts occur in 31.4% of patients with bulimia nervosa.
 
-- **Key paper:** Attia & Walsh, JAMA 2025.
+- **Key paper:** Attia & Walsh, JAMA 2025. [DOI: 10.1001/jama.2025.0132](https://doi.org/10.1001/jama.2025.0132)
 
 - **Pearl:** **Metabolic alkalosis + hypokalemia** in a young patient should raise suspicion for purging — this electrolyte pattern is the laboratory signature of self-induced vomiting.
 
@@ -1009,7 +1009,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Fluoxetine reduces binge-purge frequency in bulimia; the effective dose (60 mg) is higher than the typical antidepressant dose.
 
-- **Key paper:** Fluoxetine Bulimia Nervosa Collaborative Study Group, Arch Gen Psychiatry 1992 — the 60 mg/day bulimia trial behind the fluoxetine indication; McElroy et al., Neuropsychopharmacology 2016 — the two pivotal phase 3 lisdexamfetamine trials in binge eating disorder.
+- **Key paper:** Fluoxetine Bulimia Nervosa Collaborative Study Group, Arch Gen Psychiatry 1992 — the 60 mg/day bulimia trial behind the fluoxetine indication [PMID: 1550466](https://pubmed.ncbi.nlm.nih.gov/1550466/); McElroy et al., Neuropsychopharmacology 2016 — the two pivotal phase 3 lisdexamfetamine trials in binge eating disorder. [DOI: 10.1038/npp.2015.275](https://doi.org/10.1038/npp.2015.275)
 
 - **Pearl:** The dose of fluoxetine for bulimia (60 mg) is higher than for depression (20 mg) — similar to OCD, eating disorders require higher SSRI doses.
 
@@ -1021,7 +1021,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Fluoxetine's CYP2D6 inhibition persists for weeks after discontinuation due to norfluoxetine's long half-life.
 
-- **Key paper:** Spina et al., Clin Ther 2008.
+- **Key paper:** Spina et al., Clin Ther 2008. [DOI: 10.1016/s0149-2918(08)80047-1](https://doi.org/10.1016/s0149-2918(08)80047-1)
 
 - **Pearl:** If a patient is on multiple medications, **escitalopram or sertraline** are the safest SSRI choices from a drug-interaction standpoint.
 
@@ -1031,7 +1031,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** In a 2014 meta-analysis, smokers had lower olanzapine and clozapine concentrations for the same dose than non-smokers. Dose adjustments are needed when patients start or stop smoking — this is a common inpatient scenario.
 
-- **Key paper:** Tsuda et al., BMJ Open 2014.
+- **Key paper:** Tsuda et al., BMJ Open 2014. [DOI: 10.1136/bmjopen-2013-004216](https://doi.org/10.1136/bmjopen-2013-004216)
 
 - **Pearl:** It's the **polycyclic aromatic hydrocarbons** in smoke (not nicotine) that induce CYP1A2 — nicotine patches do not affect drug levels.
 
@@ -1041,7 +1041,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** CYP2D6 and CYP2C19 poor/intermediate metabolizer status significantly affects exposure to aripiprazole, haloperidol, risperidone, escitalopram, and sertraline.
 
-- **Key paper:** Milosavljevic et al., JAMA Psychiatry 2021.
+- **Key paper:** Milosavljevic et al., JAMA Psychiatry 2021. [DOI: 10.1001/jamapsychiatry.2020.3643](https://doi.org/10.1001/jamapsychiatry.2020.3643)
 
 - **Pearl:** Pharmacogenomics is most useful **after treatment failure** — it can explain why a patient didn't respond or had excessive side effects, guiding the next medication choice.
 
@@ -1051,7 +1051,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** This warning led to decreased antidepressant prescribing in children and adolescents; ecological analyses linked that drop to a concurrent increase in youth suicide attempts, though the causal interpretation remains debated.
 
-- **Key paper:** Gibbons et al., *Am J Psychiatry* 2007; Lu et al., *BMJ* 2014.
+- **Key paper:** Gibbons et al., *Am J Psychiatry* 2007 [DOI: 10.1176/appi.ajp.2007.07030454](https://doi.org/10.1176/appi.ajp.2007.07030454); Lu et al., *BMJ* 2014. [DOI: 10.1136/bmj.g3596](https://doi.org/10.1136/bmj.g3596)
 
 - **Pearl:** The teaching point is the **unintended consequence** — a warning meant to improve safety was associated with reduced treatment and a possible net increase in harm. Monitor closely early in treatment rather than withholding effective care.
 
