@@ -1826,5 +1826,15 @@
     "reason": "New fictional speaking-turn exercise; pending faculty review.",
     "at": "2026-12-09",
     "by": "Pending faculty review"
+  },
+  "pacing-case.html": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New one-minute bedside case drawn from the Anxiety, OCD & Trauma page; pending faculty review.",
+    "at": "2026-12-29",
+    "by": "Pending faculty review"
   }
 }

@@ -225,6 +225,7 @@ _TOOLKW_MS3 = {
     "family-turn-map.html": "family meeting speaking turns patient voice interruption invite patient to finish student communication",
     "three-chairs.html": "three chairs empty chair going home what stays private checking in rupture repair Sam Jo family meeting communication boundaries privacy listening consent expectations handoff support person",
     "deescalation-rehearsal.html": "verbal de-escalation rehearsal practice say it aloud frightened pacing patient agitation calm words personal space limit setting offer choices restless legs role-play simulation observer checklist",
+    "pacing-case.html": "what's behind the pacing one-minute case akathisia restlessness anxious antipsychotic dose increase side effect inner urge to move differential",
     "family-listening-lab.html": "family meeting listening communication repair clarification patient voice support person student role-play",
     "family-meeting-sim.html": "family meeting simulator simulation rehearsal angry parent ambivalent spouse silent teen adolescent guardian discharge meeting involuntary hold interpreter household co-parents two homes older adult psychosis siblings struggling parent validation agenda safety planning means safety firearm non-blaming repair",
     "one-patient-six-weeks.html": "one patient six weeks longitudinal case arc six week rotation timeline alliance interview mental status exam differential diagnosis medical rule out medication ambivalence family collateral safety suicide discharge handoff reflection",

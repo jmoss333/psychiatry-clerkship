@@ -417,8 +417,18 @@ def expected_tool_count(root: Path, site: str) -> int:
         or rehearsals[0].get("source") != "08_Cases_and_Simulation/deescalation-rehearsal.html"
     ):
         raise GovernanceError("shipped_pages.json: invalid De-escalation Rehearsal registration")
+    pacing = [page for page in pages if page.get("slug") == "pacing-case.html"]
+    if len(pacing) > 1:
+        raise GovernanceError("shipped_pages.json: duplicate pacing case")
+    if pacing and (
+        pacing[0].get("kind") != "tool"
+        or pacing[0].get("sites") != ["ms3", "res"]
+        or pacing[0].get("source") != "08_Cases_and_Simulation/pacing-case.html"
+    ):
+        raise GovernanceError("shipped_pages.json: invalid pacing case registration")
     return (EXPECTED_TOOL_COUNTS[site] + int(site == "ms3" and bool(additions))
-            + int(bool(labs)) + int(bool(maps)) + int(bool(chairs)) + int(bool(rehearsals)))
+            + int(bool(labs)) + int(bool(maps)) + int(bool(chairs)) + int(bool(rehearsals))
+            + int(bool(pacing)))
 
 
 def validate_expected_tool_count(site: str, item_count: int, *, root: Path = ROOT) -> None:
