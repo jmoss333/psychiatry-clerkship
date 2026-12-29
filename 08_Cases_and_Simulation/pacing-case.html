@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head>
+<!-- [CLERKSHIP-META v1] tool="What's Behind the Pacing?" version="1.0" built="2026-12-29" category="clinical-reasoning" audience="trainee,ms3,resident" settings="inpatient,self-study" time="1min" authorship="ai-assisted" summary="One fictional patient in one minute: find two clues, choose what moves up the list, and check before anyone changes a medication. Nothing is saved." -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>What’s Behind the Pacing? | One-minute case</title>
+<style>
+/* Layout only. Every color, size and radius is a shared token, so the page follows the Library theme. */
+*{box-sizing:border-box}
+body{font-family:var(--fd-font-face);margin:0 auto;padding:0 var(--fd-radius-xl) var(--fd-radius-xl);max-width:46rem;color:var(--fd-text);background:var(--fd-bg);line-height:var(--fd-leading-normal);overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--fd-focus);outline-offset:2px}
+[tabindex="-1"]:focus-visible{outline:none}
+h1{font-size:var(--fd-font-3xl);line-height:var(--fd-leading-tight);margin:.2rem 0 .8rem}
+p,li{font-size:var(--fd-font-lg)}
+p{margin:0 0 .8rem}
+a{color:var(--fd-teal-deep)}
+.pc-scene{display:block;width:calc(100% + 2*var(--fd-radius-xl));margin:0 calc(-1*var(--fd-radius-xl));height:clamp(9rem,27vh,17rem);object-fit:cover;object-position:18% 40%}
+.pc-steps{display:flex;gap:.35rem;list-style:none;margin:1rem 0 .7rem;padding:0}
+.pc-steps li{flex:1;height:.4rem;border-radius:var(--fd-radius-pill);background:var(--fd-ring-track)}
+.pc-steps .pc-done{background:var(--fd-teal)}
+.pc-count{font-size:var(--fd-font-md);color:var(--fd-text-mid);margin:0}
+.pc-quote{font-size:var(--fd-font-section);font-weight:600;margin-bottom:.3rem}
+.pc-list{display:grid;gap:.7rem;margin:.8rem 0 1rem}
+.pc-choice{width:100%;min-height:58px;text-align:left;padding:.8rem 1rem;border:1px solid var(--fd-line-strong);border-radius:var(--fd-radius-lg);background:var(--fd-surface);font-size:var(--fd-font-lg);font-weight:600}
+.pc-choice span{display:block}
+.pc-tag{font-size:var(--fd-font-md);font-weight:700;color:var(--fd-teal-deep)}
+.pc-open,.pc-best{border-color:var(--fd-teal-deep);background:var(--fd-teal-wash)}
+.pc-choice:disabled{cursor:default;color:inherit;opacity:1}
+.pc-note{background:var(--fd-callout);border-radius:var(--fd-radius-lg);padding:1rem 1.1rem;margin:0 0 1rem}
+.pc-check{margin:0 0 1rem;padding-left:1.3rem}
+.pc-check li{margin:.35rem 0}
+.pc-actions{display:grid;gap:.7rem;margin:0 0 1rem}
+.pc-btn{display:block;width:100%;min-height:54px;padding:.8rem 1.2rem;border:1px solid var(--fd-line-strong);border-radius:var(--fd-radius-lg);background:var(--fd-surface);color:var(--fd-text);font-size:var(--fd-font-lg);font-weight:600;text-align:center;text-decoration:none}
+.pc-primary{background:var(--fd-teal-deep);border-color:var(--fd-teal-deep);color:var(--fd-on-accent)}
+footer{border-top:1px solid var(--fd-line);margin-top:1.2rem;padding-top:.8rem}
+footer p{font-size:var(--fd-font-md);color:var(--fd-text-mid)}
+</style></head>
+<body>
+<img class="pc-scene" src="/illustrations/pacing-hallway.webp" width="2172" height="724" alt="A patient walks along a quiet inpatient hallway.">
+<main>
+<ol class="pc-steps" id="steps" aria-hidden="true"></ol>
+<p class="pc-count" id="count"></p>
+<h1 id="title" tabindex="-1">What’s behind the pacing?</h1>
+<noscript><p>Turn on JavaScript to try this case. It is also on the <a href="/?page=t_anxiety.md">Anxiety, OCD &amp; Trauma page</a>.</p></noscript>
+<div id="story"></div>
+<div class="pc-list" id="work"></div>
+<div id="note" role="status"></div>
+<div class="pc-actions" id="actions"></div>
+</main>
+<footer>
+<p>Fictional practice with a made-up patient. It is not medical advice and does not replace your supervisor or local policy. Nothing you tap is recorded or saved.</p>
+<p>The full bedside case and its teaching: <a href="/?page=t_anxiety.md">Anxiety, OCD &amp; Trauma on the Inpatient Unit</a>.</p>
+</footer>
+<script>
+'use strict';
+// The bedside case and its teaching come from t_anxiety.md ("What’s behind the pacing?").
+const clues=[
+{ask:'Ask the patient',from:'What the patient says',text:'“I feel like I have to keep moving.”'},
+{ask:'Check the medication history',from:'Medication history',text:'The antipsychotic dose was increased yesterday.'}];
+const causes=[
+{say:'The stress of being admitted',note:'Anxiety can look just like this. But an urge to keep moving that starts the day after an antipsychotic increase moves akathisia up the list.'},
+{say:'Akathisia, a medication side effect',best:true,note:'Yes. An urge to keep moving that starts the day after an antipsychotic increase moves akathisia up the list.'},
+{say:'Psychosis getting worse',note:'This is the costly miss. If this is akathisia, raising the antipsychotic again is the cardinal error.'}];
+const checks=['Ask about the inner urge to move.','Look for the signs of akathisia.','Check the timing against the dose change.'];
+const $=id=>document.getElementById(id);
+const make=(tag,className,text)=>{const e=document.createElement(tag);if(className)e.className=className;if(text)e.textContent=text;return e};
+const say=(text,className)=>$('story').append(make('p',className,text));
+function button(label,primary,go){const b=make('button','pc-btn'+(primary?' pc-primary':''),label);b.type='button';b.onclick=go;$('actions').append(b);return b}
+function step(n,title){
+ for(const id of ['steps','story','work','note','actions'])$(id).replaceChildren();
+ for(let i=0;i<3;i++)$('steps').append(make('li',i<=n?'pc-done':''));
+ $('count').textContent='Fictional bedside case. Step '+(n+1)+' of 3.';
+ $('title').textContent=title;
+}
+function look(first){
+ step(0,'What’s behind the pacing?');
+ say('Nursing note: “Pacing in the hallway. Appears anxious.”','pc-quote');
+ say('You see him first. Find two more clues.');
+ let found=0;
+ for(const c of clues){
+  const b=make('button','pc-choice',c.ask);b.type='button';
+  b.onclick=()=>{b.onclick=null;b.disabled=true;b.className='pc-choice pc-open';b.textContent='';b.append(make('span','pc-tag',c.from));b.append(make('span','',c.text));
+   if(++found===clues.length)button('I have both clues',true,choose).focus()};
+  $('work').append(b);
+ }
+ if(!first)$('title').focus();
+}
+function choose(){
+ step(1,'What moves up your list?');
+ say('He feels he has to keep moving. His antipsychotic went up yesterday.');
+ const rows=causes.map(c=>{const b=make('button','pc-choice',c.say);b.type='button';b.onclick=()=>pick(c,rows);$('work').append(b);return b});
+ $('title').focus();
+}
+function pick(chosen,rows){
+ rows.forEach((b,i)=>{const c=causes[i];b.onclick=null;b.disabled=true;b.textContent='';b.append(make('span','',c.say));
+  if(c.best){b.className='pc-choice pc-best';b.append(make('span','pc-tag',c===chosen?'Your choice, and the best one':'Moves up the list'))}
+  else if(c===chosen)b.append(make('span','pc-tag','Your choice'))});
+ $('note').append(make('p','pc-note',chosen.note));
+ button('What would I check first?',true,check);
+}
+function check(){
+ step(2,'Before anyone changes a medication');
+ const list=make('ol','pc-check');for(const c of checks)list.append(make('li','',c));$('story').append(list);
+ $('note').append(make('p','pc-note','That is the habit to practice: find the clue, name the possibility, check before acting. This is one case from the Psychiatry Clerkship Library at MMC, Sanford.'));
+ const home=make('a','pc-btn pc-primary','Open the library');home.href='/';home.target='_top';$('actions').append(home);
+ button('Try the case again',false,()=>look());
+ $('title').focus();
+}
+look(true);
+</script></body></html>

@@ -375,6 +375,19 @@
         "agitation.md",
         "violence.md"
       ]
+    },
+    {
+      "file": "pacing-case.html",
+      "title": "What’s Behind the Pacing?",
+      "sourcePath": "08_Cases_and_Simulation/pacing-case.html",
+      "category": "clinical-reasoning",
+      "riskLevel": "moderate",
+      "disclaimerType": "fictional-simulation-supervision-local-policy",
+      "storageKeys": [],
+      "evidenceIds": [],
+      "relatedPages": [
+        "t_anxiety.md"
+      ]
     }
   ]
 }
