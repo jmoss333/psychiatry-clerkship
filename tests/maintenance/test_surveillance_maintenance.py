@@ -1538,6 +1538,7 @@ class SourceIntegrityWiringTests(unittest.TestCase):
         module = run_citation_check._integrity_module()
         registry = {**self.COUNTS, "rows": [{**self.ROW, "id": "in-registry"}]}
         cited = {**self.COUNTS, "filesRead": 2, "identifiersFound": 9, "identifiersInRegistry": 8,
+                 "pmcNotInPubmed": [],
                  "rows": [{**self.ROW, "id": "pmid:5", "citedIn": ["03_Core_Topics/a.md"]}]}
         with (
             tempfile.TemporaryDirectory() as tmp,

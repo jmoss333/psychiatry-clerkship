@@ -361,6 +361,7 @@ def integrity_receipt(summary, cited, when=None):
             "papersOutsideRegistry": cited.get("sourcesDeclared"),
             "pubmedExamined": cited.get("pubmedExamined"),
             "crossrefExamined": cited.get("crossrefExamined"),
+            "pmcNotInPubmed": len(cited.get("pmcNotInPubmed", [])),
             "findingCounts": cited.get("findingCounts"),
             "papersWithFindings": cited.get("sourcesWithFindings"),
         },
@@ -390,9 +391,10 @@ def check_source_integrity(receipt_path=INTEGRITY_RECEIPT):
         print("  ! source-integrity could not determine: %s" % exc, file=sys.stderr)
         findings.append(integrity_unavailable_finding("registry sources: %s" % exc))
     try:
-        cited = SI.examine_cited(sources)
-        findings += cited_findings_from_summary(cited)
-        print(SI.render_cited(cited).splitlines()[0])
+        answer = SI.examine_cited(sources)
+        filed = cited_findings_from_summary(answer)
+        print(SI.render_cited(answer).splitlines()[0])
+        findings, cited = findings + filed, answer  # last, so a failure above files nothing by halves
     except Exception as exc:  # noqa: BLE001 - this half may not cost the run its other findings
         print("  ! cited papers could not be determined: %s" % exc, file=sys.stderr)
         findings.append(integrity_unavailable_finding("cited papers: %s" % exc, half="cited-papers"))
