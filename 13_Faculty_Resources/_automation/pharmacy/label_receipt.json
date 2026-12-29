@@ -416,18 +416,18 @@
         "genericNames": [
           "DIAZEPAM"
         ],
-        "labelsMatched": 87,
-        "labelsWithBoxedWarning": 84
+        "labelsMatched": 88,
+        "labelsWithBoxedWarning": 85
       },
       "reference": {
         "setId": "260e2041-2bb3-482f-850e-b5d47a7bdbe6",
-        "effectiveDate": "2026-08-11",
+        "effectiveDate": "2026-12-15",
         "brand": "Valium",
-        "manufacturer": "Waylis Therapuetics LLC",
+        "manufacturer": "Waylis Therapeutics LLC",
         "chosenBy": "referenceBrand",
         "boxedWarningPresent": true,
         "boxedWarningLead": "WARNING: RISKS FROM CONCOMITANT USE WITH OPIOIDS; ABUSE, MISUSE, AND ADDICTION; and DEPENDENCE AND WITHDRAWAL REACTIONS Concomitant use of benzodiazepines and opioids may result in profound sedation, respiratory depression, coma, and death.",
-        "indicationsLead": "INDICATIONS Valium is indicated for the management of anxiety disorders or for the short- term relief of the symptoms of anxiety. Anxiety or tension associated with the stress of everyday life usually does not require treatment with an anxiolytic. In acute alcohol withdrawal, Valium may be useful in the symptomatic relief of acute agitation, tremor, impending or acute delirium tremens and hallucinosis. Valium is a useful adjunct for the relief of skeletal muscle spasm due to reflex spasm to local pathology (such as inflammation of the muscles or joints, or secondary to trauma), spasticity caused by upper motor neuron disorders (such as cerebral palsy and paraplegia), athetosis, and stiff-man syndrome. Oral Valium may be used adjunctively in convulsive disorders, although it has not proved useful as the sole therapy. The effectiveness of Valium in long-term use, that is, more than 4 months, has not been assessed by systematic clinical studies. The physician should periodically reassess the usefulness of the drug for the individual patient.",
+        "indicationsLead": "1 INDICATIONS AND USAGE VALIUM is indicated for the: Treatment of anxiety disorders Short-term treatment of anxiety symptoms Treatment of tremor, acute agitation, hallucinosis, and impending delirium tremens or delirium tremens in acute alcohol withdrawal Adjunctive treatment of skeletal muscle spasm due to: reflex spasm to local pathology spasticity caused by upper motor neuron disorders athetosis stiff-person syndrome Adjunctive treatment of seizure disorders Limitations of Use The effectiveness of VALIUM for long-term use (greater than 4 months) has not been evaluated. VALIUM is not recommended as maintenance monotherapy for the treatment of seizure disorders. VALIUM is a benzodiazepine indicated for the: ( 1 ) Treatment of anxiety disorders Short-term treatment of anxiety symptoms Treatment of tremor, acute agitation, hallucinosis, and impending delirium tremens or delirium tremens in acute alcohol withdrawal Adjunctive treatment of skeletal muscle spasm due to reflex spasm to local pathology, spasticity caused by upper motor neuron disorders, athetosis, or stiff-person syndrome Adjunctive treatment of seizure disorders Limitations of Use The effectiveness of VALIUM for long-term use (greater than 4 months) has not been evaluated ( 1 ) VALIUM is not recommended as maintenance monotherapy for the treatment of seizure disorders ( 1 )",
         "brandsSeen": [
           "Valium",
           "Valtoco"
@@ -435,7 +435,7 @@
         "dailymedResolves": true
       },
       "problems": [],
-      "verifiedOn": "2026-09-29"
+      "verifiedOn": "2026-12-29"
     },
     "diphenhydramine": {
       "rxnorm": {
@@ -1129,12 +1129,12 @@
         "genericNames": [
           "OLANZAPINE"
         ],
-        "labelsMatched": 97,
-        "labelsWithBoxedWarning": 97
+        "labelsMatched": 107,
+        "labelsWithBoxedWarning": 107
       },
       "reference": {
         "setId": "b418946a-1ab4-4d89-a012-d94fc361a3c4",
-        "effectiveDate": "2026-02-11",
+        "effectiveDate": "2026-10-06",
         "brand": "Zyprexa",
         "manufacturer": "H2-Pharma LLC",
         "chosenBy": "referenceBrand",
@@ -1142,6 +1142,7 @@
         "boxedWarningLead": "WARNING: INCREASED MORTALITY IN ELDERLY PATIENTS WITH DEMENTIA-RELATED PSYCHOSIS Elderly patients with dementia-related psychosis treated with antipsychotic drugs are at an increased risk of death. Analyses of seventeen placebo-controlled t",
         "indicationsLead": "1 INDICATIONS AND USAGE ZYPREXA \u00ae (olanzapine) is an atypical antipsychotic indicated: As oral formulation for the: Treatment of schizophrenia. ( 1.1 ) Adults: Efficacy was established in three clinical trials in patients with schizophrenia: two 6-week trials and one maintenance trial. ( 14.1 ) Adolescents (ages 13-17): Efficacy was established in one 6-week trial in patients with schizophrenia ( 14.1 ). The increased potential (in adolescents compared with adults) for weight gain and dyslipidemia may lead clinicians to consider prescribing other drugs first in adolescents. ( 1.1 ) Acute treatment of manic or mixed episodes associated with bipolar I disorder and maintenance treatment of bipolar I disorder. ( 1.2 ) Adults: Efficacy was established in three clinical trials in patients with manic or mixed episodes of bipolar I disorder: two 3- to 4-week trials and one maintenance trial. ( 14.2 ) Adolescents (ages 13-17): Efficacy was established in one 3-week trial in patients with manic or mixed episodes associated with bipolar I disorder ( 14.2 ). The increased potential (in adolescents compared with adults) for weight gain and dyslipidemia may lead clinicians to consider prescribing other drugs first in adolescents. ( 1.2 ) Medication therapy for pediatric patients with schizophrenia or bipolar I disorder should be undertaken only after a thorough diagnostic evaluation and with careful consideration of the potential risks. ( 1.3 ) Adjunct to valproate or lithium in the treatment of manic or mixed episodes associated with bipolar I disorder. ( 1.2 ) Efficacy was established in two 6-week clinical trials in adults ( 14.2 ). Maintenance efficacy has not been systematically evaluated. As ZYPREXA IntraMuscular for the: Treatment of acute agitation associated with schizophrenia and bipolar I mania. ( 1.4 ) Efficacy was established in three 1-day trials in adults. ( 14.3 ) As ZYPREXA and Fluoxetine in Combination for the: Treatment of depressive episodes associated with bi",
         "brandsSeen": [
+          "WELTRUZA",
           "Zyprexa",
           "ZYPREXA Intramuscular",
           "ZYPREXA Relprevv",
@@ -1150,7 +1151,7 @@
         "dailymedResolves": true
       },
       "problems": [],
-      "verifiedOn": "2026-09-29"
+      "verifiedOn": "2026-12-29"
     },
     "paliperidone": {
       "rxnorm": {
