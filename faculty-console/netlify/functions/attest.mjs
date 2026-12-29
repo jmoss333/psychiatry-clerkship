@@ -2,11 +2,16 @@ import {encodeEvidenceResponse} from './evidence-response.mjs';
 import { readEvidencePage, decideEvidence, EvidenceError } from './evidence-review.mjs';
 import { ContentPreviewError, loadContentPreviewSites, previewChanged, previewServes, requireContentPreviews } from './_shared/content-preview.mjs';
 import { bankFilesForSlug, bankRevisionFor, sectionKey } from './_shared/bank-fingerprint.mjs';
+import {
+  HISTORY_PAGE, changesSince, changesToPart, historyStart, landedChanges, mapLimit, namedByPull,
+  pullRequestsFor, versionBefore, versionsByDay,
+} from './_shared/landed-changes.mjs';
 // Faculty attestation — authenticated commit-on-save (Netlify Functions v2, ESM).
 // Secrets remain server-side. The browser supplies only x-faculty-key.
 
 import {
   STALE_REASON,
+  canonicalCotwRegistryEntry,
   canonicalTopicMetaRecord,
   clinicalManifestForSlug,
   clinicalSourceSha,
@@ -75,6 +80,14 @@ const SHIPPED_PAGES_PATH = '13_Faculty_Resources/_automation/site_build/shipped_
 // reads, so it is hashed alongside the page source — minus `facultyReview`, which records the
 // attesting itself (attestation-hash.mjs).
 const TOPIC_META_PATH = 'topic_meta.json';
+// The third part, for a Case of the Week: its library listing (one-line summary, date, topic,
+// tags). Read here only to show what changed in it; what ships comes from SHIPPED_PAGES_PATH.
+const COTW_REGISTRY_PATH = '08_Cases_and_Simulation/case-of-the-week/cotw_registry.json';
+// The two files many pages have a part in, and one page's part as its fingerprint covers it.
+const SHARED_PARTS = {
+  [TOPIC_META_PATH]: topicMetaRecordText,
+  [COTW_REGISTRY_PATH]: (doc, slug) => JSON.stringify(caseListing(doc, slug)),
+};
 const QBANK_PATH = 'question_bank.json';
 // The Essentials selection (curriculum.json → essentials.{ms3,resident}) orders the queue;
 // it is advisory and never gates a load — see readEssentials.
@@ -1032,7 +1045,7 @@ function createRepositoryGateway({ settings, fetchImpl, treeCache }) {
     return { files, truncated: files.length >= 300 };
   }
 
-  /** The merged pull request into the base branch that brought `sha`, or null. Read-only. */
+  /** The merged pull request into the base branch that brought `sha`, or null when GitHub names none. */
   async function pullRequestForCommit(sha) {
     const response = await githubRequest(
       fetchImpl,
@@ -1046,14 +1059,17 @@ function createRepositoryGateway({ settings, fetchImpl, treeCache }) {
       return null;
     }
     if (!Array.isArray(pulls)) return null;
-    const merged = pulls.filter(isRecord)
-      .find(pull => pull.merged_at && isRecord(pull.base) && pull.base.ref === settings.baseBranch);
+    // More than one can hold the commit; the first to merge is the one that brought it.
+    const [merged] = pulls.filter(isRecord)
+      .filter(pull => typeof pull.merged_at === 'string' && isRecord(pull.base) && pull.base.ref === settings.baseBranch)
+      .sort((left, right) => left.merged_at.localeCompare(right.merged_at));
     if (!merged || !Number.isSafeInteger(merged.number)) return null;
     return {
       number: merged.number,
       title: typeof merged.title === 'string' ? merged.title : '',
       url: githubHttpsUrl(merged.html_url) || '',
-      mergedAt: typeof merged.merged_at === 'string' ? merged.merged_at : '',
+      mergedAt: merged.merged_at,
+      mergeCommitSha: typeof merged.merge_commit_sha === 'string' ? merged.merge_commit_sha : '',
     };
   }
 
@@ -1763,20 +1779,6 @@ function diffCacheFor(repository) {
   return cache;
 }
 
-async function mapLimit(values, limit, fn) {
-  const results = new Array(values.length);
-  let next = 0;
-  async function worker() {
-    while (next < values.length) {
-      const index = next;
-      next += 1;
-      results[index] = await fn(values[index], index);
-    }
-  }
-  await Promise.all(Array.from({ length: Math.min(limit, values.length) }, worker));
-  return results;
-}
-
 /** Pages whose signature no longer fits their text — drift, not "never bound" or "unverified". */
 function driftedItems(state) {
   return state.items.filter(item => item.stale === true
@@ -1786,11 +1788,12 @@ function driftedItems(state) {
 }
 
 /**
- * Every drifted page, grouped by the commit (PR) that changed one of its source files on or
- * after the day it was signed. "On or after the day" is the honest bound for a row that only
- * records a date: it can include a same-day change the reviewer had already seen, never omit
- * one they had not. Bounded: at most MAX_CHANGE_QUERIES file histories per load; a page
- * whose history was not read is reported as unchecked, never as unchanged.
+ * Every drifted page, grouped by the pull request that changed one of its source files and
+ * landed on or after the day it was signed (_shared/landed-changes.mjs). "On or after the day"
+ * is the honest bound for a row that only records a date: it can include a same-day change the
+ * reviewer had already seen, never omit one they had not. Bounded: at most MAX_CHANGE_QUERIES
+ * file histories per load; a page whose history was not read is reported as unchecked, never
+ * as unchanged.
  */
 async function buildChangeView(repository, settings) {
   const contentHead = await repository.head();
@@ -1801,51 +1804,50 @@ async function buildChangeView(repository, settings) {
   // there appears in no source file's history. So each page's record as it stood before its
   // signing day is compared with the record now; when they differ, topic_meta.json's own
   // history since that day joins the page's change list. Many corrections edit that one file,
-  // so the list can name a correction that only touched OTHER pages' records: a superset,
-  // never an omission — and the per-page diff shows "no change to this page" for those.
-  const records = await recordChanges(repository, settings, drifted);
+  // so only those that changed THIS page's record are listed (changesToPart below).
+  // A Case of the Week's library listing is covered the same way, in the case registry.
+  const versions = await versionsByDay(repository, settings.baseBranch, drifted.map(item => item.at));
+  const records = await recordChanges(repository, settings, drifted, versions, TOPIC_META_PATH);
+  const cases = drifted.filter(item => cotwRegistryHashForSlug(shipped, item.slug));
+  const listings = await recordChanges(repository, settings, cases, versions, COTW_REGISTRY_PATH);
   const queries = new Map();
   const perPage = drifted.map((item) => {
     const recordChanged = records.get(item.slug);
-    const sources = sourcesForSlug(shipped, item.slug);
-    const paths = recordChanged === true ? [...sources, TOPIC_META_PATH] : sources;
+    const listingChanged = listings.get(item.slug);
+    const paths = sourcesForSlug(shipped, item.slug)
+      .concat(recordChanged ? TOPIC_META_PATH : [], listingChanged ? COTW_REGISTRY_PATH : []);
     for (const path of paths) queries.set(`${path}\u0000${item.at}`, { path, at: item.at });
-    return { item, sources: paths, recordChanged };
+    return { item, paths, recordChanged, compared: recordChanged !== null && listingChanged !== null };
   });
   const wanted = [...queries.entries()];
   const asked = wanted.slice(0, MAX_CHANGE_QUERIES);
   const histories = new Map();
   await mapLimit(asked, CHANGE_QUERY_CONCURRENCY, async ([key, { path, at }]) => {
     const commits = await repository.listCommits({
-      sha: settings.baseBranch,
-      path,
-      since: `${at}T00:00:00Z`,
+      sha: settings.baseBranch, path, since: historyStart(at), perPage: HISTORY_PAGE,
     });
-    histories.set(key, commits.map(commitSummary));
+    // A full page of history may have been cut short, so it does not count as read.
+    if (commits.length < HISTORY_PAGE) histories.set(key, commits.map(commitSummary));
   });
+  const landed = await landedChanges(repository, [...histories.values()].flat());
 
   const pages = [];
   const unchecked = [];
-  for (const { item, sources, recordChanged } of perPage) {
-    const keys = sources.map(path => `${path}\u0000${item.at}`);
-    // An uncompared record is the same kind of gap as an unread history: unchecked, not clean.
-    if (recordChanged !== true && recordChanged !== false) {
+  const docs = new Map();
+  for (const { item, paths, recordChanged, compared } of perPage) {
+    // An uncompared record, an unread history and a commit GitHub could not place are the same
+    // kind of gap: unchecked, not clean.
+    const found = paths.map((path) => {
+      const history = compared && histories.get(`${path}\u0000${item.at}`);
+      return history ? changesSince(landed, history, item.at) : null;
+    });
+    if (found.includes(null)) {
       unchecked.push(item.slug);
       continue;
     }
-    if (!keys.every(key => histories.has(key))) {
-      unchecked.push(item.slug);
-      continue;
-    }
-    const seen = new Set();
-    const commits = [];
-    for (const key of keys) {
-      for (const summary of histories.get(key)) {
-        if (seen.has(summary.sha)) continue;
-        seen.add(summary.sha);
-        commits.push(summary);
-      }
-    }
+    const own = await Promise.all(paths.map((path, index) => (SHARED_PARTS[path]
+      ? changesToPart(repository, path, found[index], item.slug, SHARED_PARTS[path], docs) : found[index])));
+    const commits = [...new Map(own.flat().map(change => [change.sha, change])).values()];
     pages.push({ slug: item.slug, title: item.title, kind: item.kind, at: item.at, commits, recordChanged });
   }
   const { groups, unexplained } = groupDriftedByChange(pages);
@@ -1885,49 +1887,45 @@ async function buildChangeView(repository, settings) {
 }
 
 /**
- * slug → true (its topic_meta record changed since the day it was signed), false (it did
- * not), or null (it could not be compared on this load — reported unchecked, never clean).
- * One base lookup and one topic_meta read per distinct signing DATE, not per page: the 89
- * drifted pages of 2026-09-26 carried nine dates between them.
+ * slug → true (its part of the shared file `path` changed since the day it was signed), false
+ * (it did not), or null (it could not be compared on this load — reported unchecked, never
+ * clean). One read of the file per distinct signing DATE, not per page: the 89 drifted pages
+ * of 2026-09-26 carried nine dates between them.
  */
-async function recordChanges(repository, settings, drifted) {
-  const result = new Map();
-  if (!drifted.length) return result;
+async function recordChanges(repository, settings, items, versions, path) {
+  const textOf = SHARED_PARTS[path];
+  const result = new Map(items.map(item => [item.slug, null]));
+  if (!items.length) return result;
   let current;
   try {
-    const file = await repository.read(TOPIC_META_PATH, { ref: settings.branch });
-    current = isRecord(file.json) ? file.json : {};
+    current = (await repository.read(path, { ref: settings.branch })).json;
   } catch {
-    for (const item of drifted) result.set(item.slug, null);
     return result;
   }
   const before = new Map();
-  await mapLimit([...new Set(drifted.map(item => item.at))], 4, async (at) => {
+  await mapLimit([...new Set(items.map(item => item.at))].filter(at => versions.has(at)), 4, async (at) => {
+    const ref = versions.get(at);
     try {
-      const commits = await repository.listCommits({
-        sha: settings.baseBranch,
-        until: `${at}T00:00:00Z`,
-        perPage: 1,
-      });
-      const ref = typeof commits[0]?.sha === 'string' ? commits[0].sha : null;
-      if (!ref) {
-        before.set(at, {});
-        return;
-      }
-      const file = await repository.read(TOPIC_META_PATH, { ref });
-      before.set(at, isRecord(file.json) ? file.json : {});
+      before.set(at, ref ? (await repository.read(path, { ref })).json : {});
     } catch (error) {
-      before.set(at, error instanceof GithubError && error.notFound ? {} : null);
+      if (error instanceof GithubError && error.notFound) before.set(at, {});
     }
   });
-  const fingerprint = (doc, slug) => (Object.hasOwn(doc, slug) && isRecord(doc[slug])
-    ? canonicalTopicMetaRecord(doc[slug]).toString('utf8')
-    : null);
-  for (const item of drifted) {
-    const then = before.get(item.at);
-    result.set(item.slug, then ? fingerprint(then, item.slug) !== fingerprint(current, item.slug) : null);
+  for (const { slug, at } of items) {
+    if (before.has(at)) result.set(slug, textOf(before.get(at), slug) !== textOf(current, slug));
   }
   return result;
+}
+
+/** A case's library listing (summary, date, topic, tags) as its fingerprint covers it, or null. */
+function caseListing(doc, slug) {
+  try {
+    const fields = Object.entries(JSON.parse(canonicalCotwRegistryEntry(slug, doc).toString('utf8')));
+    return Object.fromEntries(fields.filter(([key]) => key !== 'fingerprint')
+      .map(([key, value]) => [`case listing: ${key}`, value]));
+  } catch {
+    return null;
+  }
 }
 
 async function readAt(repository, path, ref) {
@@ -1956,11 +1954,12 @@ async function fileChange(repository, path, base, head) {
   };
 }
 
-async function recordAt(repository, slug, ref) {
+async function recordAt(repository, slug, ref, path = TOPIC_META_PATH, pick = doc => doc[slug]) {
   if (!ref) return null;
   try {
-    const file = await repository.read(TOPIC_META_PATH, { ref });
-    return isRecord(file.json) && isRecord(file.json[slug]) ? file.json[slug] : null;
+    const { json } = await repository.read(path, { ref });
+    const found = isRecord(json) ? pick(json, slug) : null;
+    return isRecord(found) ? found : null;
   } catch (error) {
     if (error instanceof GithubError && error.notFound) return null;
     throw error;
@@ -1970,7 +1969,8 @@ async function recordAt(repository, slug, ref) {
 /**
  * What changed on one page: either everything since the day it was signed (no `sha`), or
  * exactly what one commit changed (`sha`). Word-level hunks per source file, plus the page's
- * topic_meta record key by key (quiz, key points…) — everything its fingerprint covers.
+ * topic_meta record key by key (quiz, key points…) and, for a case, its library listing —
+ * everything its fingerprint covers.
  */
 async function buildDiffView(repository, settings, slug, sha) {
   if (!VIEW_SLUG.test(slug)) throw new HttpError('changes.invalid_slug', 400, 'That page name is not valid.');
@@ -2005,8 +2005,7 @@ async function buildDiffView(repository, settings, slug, sha) {
       throw new HttpError('changes.no_signature', 404, 'That page has no signing date to compare against.');
     }
     since = row.at;
-    const before = await repository.listCommits({ sha: settings.baseBranch, until: `${row.at}T00:00:00Z`, perPage: 1 });
-    base = typeof before[0]?.sha === 'string' ? before[0].sha : null;
+    base = await versionBefore(repository, settings.baseBranch, row.at);
     head = await repository.headOf(settings.baseBranch);
   }
 
@@ -2015,10 +2014,12 @@ async function buildDiffView(repository, settings, slug, sha) {
   const cacheKey = `${settings.repo}|${sha ? 'commit' : 'since'}|${slug}|${base}|${head}`;
   const cache = diffCacheFor(repository);
   if (cache.has(cacheKey)) return cache.get(cacheKey);
-  const [files, recordBefore, recordAfter] = await Promise.all([
+  const isCase = cotwRegistryHashForSlug(shipped, slug) !== null;
+  const [files, recordBefore, recordAfter, ...listing] = await Promise.all([
     mapLimit(sources, 3, path => fileChange(repository, path, base, head)),
     recordAt(repository, slug, base),
     recordAt(repository, slug, head),
+    ...(isCase ? [base, head] : []).map(ref => recordAt(repository, slug, ref, COTW_REGISTRY_PATH, caseListing)),
   ]);
   const result = {
     view: 'diff',
@@ -2029,7 +2030,7 @@ async function buildDiffView(repository, settings, slug, sha) {
     commit,
     compareUrl: base ? `https://github.com/${settings.repo}/compare/${base}...${head}` : null,
     files,
-    record: recordDiff(recordBefore, recordAfter),
+    record: [...recordDiff(recordBefore, recordAfter), ...recordDiff(...listing)],
   };
   cache.set(cacheKey, result);
   while (cache.size > DIFF_CACHE_LIMIT) cache.delete(cache.keys().next().value);
@@ -2045,7 +2046,6 @@ async function buildDiffView(repository, settings, slug, sha) {
 // ───────────────────────────────────────────────────────────────────────────────────────
 
 const MAX_INCOMING_PR_LOOKUPS = 40;
-const HISTORY_PAGE = 100;
 
 // Key-order-free equality for two ledger rows.
 function stableJson(value) {
@@ -2164,31 +2164,11 @@ async function buildIncomingView(repository, settings) {
   // A commit names its PR only when it is a squash or the merge commit itself; the content
   // commits of a merge-commit PR name none. Ask which merged PR brought each such commit
   // (bounded, fail-soft: an unanswered commit keeps its own short sha as its group).
-  const unnamed = [...new Map(Object.values(commitsByPath).flat()
-    .filter(summary => !summary.pr && summary.sha)
-    .map(summary => [summary.sha, summary])).values()];
-  const named = new Map();
-  await mapLimit(unnamed.slice(0, MAX_INCOMING_PR_LOOKUPS), CHANGE_QUERY_CONCURRENCY, async (summary) => {
-    try {
-      const pull = await repository.pullRequestForCommit(summary.sha);
-      if (pull) named.set(summary.sha, pull);
-    } catch {
-      /* keep the commit's own identity */
-    }
-  });
+  const pulls = await pullRequestsFor(repository,
+    Object.values(commitsByPath).flat().filter(summary => !summary.pr), MAX_INCOMING_PR_LOOKUPS);
   for (const path of Object.keys(commitsByPath)) {
-    commitsByPath[path] = commitsByPath[path].map((summary) => {
-      const pull = named.get(summary.sha);
-      return pull
-        ? {
-          ...summary,
-          pr: pull.number,
-          title: pull.title || summary.title,
-          url: pull.url || summary.url,
-          date: pull.mergedAt || summary.date,
-        }
-        : summary;
-    });
+    commitsByPath[path] = commitsByPath[path].map(summary => (
+      pulls.get(summary.sha) ? namedByPull(summary, pulls.get(summary.sha)) : summary));
   }
 
   const unchecked = [];
