@@ -875,7 +875,7 @@
     },
     {
       "id": "qb_per_001",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "personality",
       "competency": [
@@ -928,7 +928,7 @@
     },
     {
       "id": "qb_per_002",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "personality",
       "competency": [
@@ -2499,7 +2499,7 @@
     },
     {
       "id": "qb_saf_009",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "safety",
       "competency": [
@@ -3601,7 +3601,7 @@
     },
     {
       "id": "qb_pha_006",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "pharm",
       "competency": [
@@ -3655,7 +3655,7 @@
     },
     {
       "id": "qb_pha_007",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "pharm",
       "competency": [
@@ -3761,7 +3761,7 @@
     },
     {
       "id": "qb_pha_009",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "pharm",
       "competency": [
@@ -3867,7 +3867,7 @@
     },
     {
       "id": "qb_pha_011",
-      "status": "draft",
+      "status": "attested",
       "type": "two-tier",
       "category": "pharm",
       "competency": [
@@ -5071,7 +5071,7 @@
     },
     {
       "id": "qb_psy_004",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "psychosis",
       "competency": [
@@ -6583,7 +6583,7 @@
     },
     {
       "id": "qb_per_005",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "personality",
       "competency": [
@@ -6742,7 +6742,7 @@
     },
     {
       "id": "qb_per_004",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "personality",
       "competency": [
@@ -9513,7 +9513,7 @@
     },
     {
       "id": "qb_rel_014",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "relational",
       "competency": [
@@ -10722,7 +10722,7 @@
     },
     {
       "id": "qb_saf_017",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "safety",
       "competency": [
