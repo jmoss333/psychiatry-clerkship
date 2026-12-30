@@ -1479,7 +1479,8 @@ def assert_page_contract(out_dir, label=""):
 # it before use.
 # ---------------------------------------------------------------------------
 
-SW_EXCLUDE_PREFIXES = ("audio/", "audio_oe/", "media/", "anki/")
+# podcast/ is for podcast apps: no page opens it.
+SW_EXCLUDE_PREFIXES = ("audio/", "audio_oe/", "media/", "anki/", "podcast/")
 SW_EXCLUDE_EXTS = (".mp4", ".vtt", ".m4a", ".mp3", ".wav")
 # The last two names are files no learner opens, kept out of the offline cache by the owner's
 # decision of 2026-11-29 (D-2026-11-29-01). They were 829,748 bytes of the resident precache.
