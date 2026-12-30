@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "owner": "Joshua Moss, MD",
   "usageNotice": "Educational metadata only; faculty review remains required for clinical recommendations.",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "policy": {
     "rule": "Every claim the library makes about a source must be licensed by a stored verbatim span from that source.",
     "maxAgeDays": 730,
@@ -1177,6 +1177,7 @@
           "direction": "mixed",
           "usedBy": [
             "RR",
+            "rounds_questions",
             "therapy_on_the_unit"
           ]
         }
@@ -7444,6 +7445,57 @@
           "usedBy": [
             "cotw_20270104_deescalation_ms3.md",
             "cotw_20270104_deescalation_res.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "carbon-2018-td-risk-fga-sga",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=30192088&retmode=xml",
+        "retrievedAt": "2026-12-29",
+        "pmid": "30192088",
+        "doi": "10.1002/wps.20579",
+        "sourceSpan": "Data from 57 head-to-head RCTs, including 32 FGA and 86 SGA arms, were meta-analyzed, yielding 32 FGA-SGA pairs and 35 SGA-SGA pairs. The annualized TD incidence across FGA arms was 6.5% (95% CI: 5.3-7.8%) vs. 2.6% (95% CI: 2.0-3.1%) across SGA arms. TD risk and annualized rates were lower with SGAs vs. FGAs (RR=0.47, 95% CI: 0.39-0.57, p<0.0001, k=28; RaR=0.35, 95% CI: 0.28-0.45, p<0.0001, number-needed-to-treat, NNT=20)."
+      },
+      "claims": [
+        {
+          "claimId": "td-annual-incidence-sga-vs-fga",
+          "claimText": "Across 57 head-to-head trials, annualized tardive dyskinesia incidence was 2.6% with second-generation and 6.5% with first-generation antipsychotics.",
+          "claimTerms": [
+            "57 head-to-head RCTs",
+            "The annualized TD incidence across FGA arms was 6.5%",
+            "2.6% (95% CI: 2.0-3.1%) across SGA arms"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "hauser-2017-kinect-3",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=28320223&retmode=xml",
+        "retrievedAt": "2026-12-29",
+        "pmid": "28320223",
+        "doi": "10.1176/appi.ajp.2017.16091037",
+        "sourceSpan": "Least squares mean change from baseline to week 6 in AIMS dyskinesia score was -3.2 for the 80 mg/day group, compared with -0.1 for the placebo group, a significant difference. AIMS dyskinesia score was also reduced in the 40 mg/day group (-1.9 compared with -0.1)."
+      },
+      "claims": [
+        {
+          "claimId": "valbenazine-aims-six-weeks",
+          "claimText": "At 6 weeks, AIMS dyskinesia scores changed by -3.2 on valbenazine 80 mg/day and -0.1 on placebo.",
+          "claimTerms": [
+            "from baseline to week 6 in AIMS dyskinesia score was -3.2 for the 80 mg/day group",
+            "compared with -0.1 for the placebo group, a significant difference"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "rounds_questions"
           ]
         }
       ]
