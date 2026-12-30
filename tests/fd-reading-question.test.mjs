@@ -121,6 +121,9 @@ test('a placement the bank does not support stops the build', () => {
     [[row({ question: 'qb_saf_999' })], /not in the question bank/],
     [[row({ question: 'qb_saf_003' })], /does not list example\.md/],
     [[row({ question: 'qb_saf_002' })], /type two-tier/],
+    [[row({ replayFrom: 'qb_saf_001' })], /distinct bank item/],
+    [[row({ replayFrom: 'qb_saf_003' })], /distinct bank item for example\.md/],
+    [[row({ replayFrom: 'qb_saf_999' })], /distinct bank item/],
     [[row(), row({ after: 'Third' })], /placed twice/],
     [[row({ after: ' ' })], /exactly page, question and after/],
     [[{ ...row(), stem: 'copied text' }], /exactly page, question and after/],
@@ -143,6 +146,11 @@ test('the section must be on the built page exactly once', () => {
     assert.equal(check('# T\n\n## First\n\nx\n\n## Second\n\ny\n').status, 0);
     assert.match(check('# T\n\n## First\n\n### Second\n').stdout, /0 times/);
     assert.match(check('## Second\n\n## Second\n').stdout, /2 times/);
+    writeFileSync(join(dir, 'content', 'example.md'), '## Second\n\n## Second!\n');
+    const collision = python('rq.check_headings(data["rows"], data["dir"])', {
+      rows: [row({ replayFrom: 'qb_saf_002' })], dir: join(dir, 'content'),
+    });
+    assert.match(collision.stdout, /ambiguous replay section anchor/);
     const missing = python('rq.check_headings(data["rows"], data["dir"])', { rows: [row({ page: 'gone.md' })], dir: join(dir, 'content') });
     assert.match(missing.stdout, /not a built page/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
@@ -186,6 +194,27 @@ test('a question outside the released bank is left off the page and reported, wi
   assert.deepEqual(index, { 'example.md': [{ id: 'qb_saf_001', after: 'Second' }] });
   assert.deepEqual(Object.keys(document.questions), ['qb_saf_001']);
   assert.deepEqual(Object.keys(document.questions.qb_saf_001).sort(), ['category', 'options', 'pages', 'pearl', 'stem', 'why']);
+});
+
+test('replay uses the guide anchor and requires both distinct items in the public projection', () => {
+  const after = "Differential & can't-miss mimics";
+  const rows = [row({ after, replayFrom: 'qb_saf_002' })];
+  const source = { ...ITEM, id: 'qb_saf_002', status: 'attested' };
+  const transfer = { ...ITEM, id: 'qb_saf_001', status: 'attested' };
+  function replays(items) {
+    const run = python('print(json.dumps(rq.derive(data["rows"], data["bank"])[0]["replays"]))', {
+      rows, bank: { items },
+    });
+    assert.equal(run.status, 0, run.stderr);
+    return JSON.parse(run.stdout);
+  }
+  const guide = readFileSync(new URL('frontdoor/fd_guide.js', SITE), 'utf8');
+  const guideSlug = new Function(`${guide}\nreturn fdGuideSlug;`)();
+  assert.deepEqual(replays([source, transfer]), {
+    qb_saf_002: { page: 'example.md', section: guideSlug(after), title: after, question: 'qb_saf_001' },
+  });
+  assert.deepEqual(replays([transfer]), {});
+  assert.deepEqual(replays([source]), {});
 });
 
 test('the placements in the repo agree with the question bank', () => {
