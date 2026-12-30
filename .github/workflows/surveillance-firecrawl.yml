@@ -43,10 +43,15 @@ jobs:
         id: collect
         env:
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          SHARDED_EVIDENCE_INBOX: ${{ vars.FIRECRAWL_SHARDED_INBOX }}
         run: |
+          storage_args=()
+          if [ "$SHARDED_EVIDENCE_INBOX" = "true" ]; then
+            storage_args+=(--sharded-storage)
+          fi
           code=0
           python3 13_Faculty_Resources/_automation/surveillance/bin/run_firecrawl_review.py \
-            --out-dir "$RUNNER_TEMP/firecrawl/run" || code=$?
+            --out-dir "$RUNNER_TEMP/firecrawl/run" "${storage_args[@]}" || code=$?
           echo "result=$code" >> "$GITHUB_OUTPUT"
           if [ "$code" -gt 2 ]; then exit "$code"; fi
       - name: Publish rolling surveillance inbox
