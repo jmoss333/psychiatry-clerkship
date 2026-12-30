@@ -1261,6 +1261,7 @@
     },
     {
       "extraSources": [
+        "13_Faculty_Resources/_automation/site_build/reading_questions.json",
         "question_bank.json"
       ],
       "kind": "tool",
