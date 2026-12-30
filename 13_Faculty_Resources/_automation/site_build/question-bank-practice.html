@@ -600,6 +600,7 @@ function mountReplayLinks(host, missedIds){
       var url=new URL('../',location.href);
       url.searchParams.set('page',replay.page);
       url.searchParams.set('guideSection',replay.section);
+      url.searchParams.set('replayFrom',id);
       var block=document.createElement('div');
       block.className='fb-block';
       var label=document.createElement('span');

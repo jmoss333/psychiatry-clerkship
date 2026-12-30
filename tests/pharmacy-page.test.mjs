@@ -111,7 +111,7 @@ test('review.html serves RX# from the verified feed, and a withdrawn card goes q
   assert.match(REVIEW, /\/\*__RX_RETRIEVAL__\*\//);
   assert.match(REVIEW, /reviewFetchVerifiedSource\(fetch\("\.\.\/pharmacy_public\.json"\),"pharmacy"\)\.then\(rxVerifiedPublic\)/);
   assert.match(REVIEW, /out=out\.concat\(rxRecallCards\(res\[7\]\|\|\{\}\)\)/);
-  assert.match(REVIEW, /'reasoning','pharmacy'\]/, 'the digest key list includes pharmacy');
+  assert.match(REVIEW, /var keys=\[[^\]]*'pharmacy'/, 'the digest key list includes pharmacy');
   const missing = slice(REVIEW, 'function reviewMissingDueIds', '/* ---------- end review lanes');
   const fn = new Function(`${missing}\nreturn reviewMissingDueIds;`)();
   assert.deepEqual(fn([], { cards: { 'RX#gone#boxed': { due: 0 } } }, 10), [],

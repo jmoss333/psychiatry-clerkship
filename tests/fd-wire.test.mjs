@@ -338,11 +338,12 @@ test('leaving Care clears a transient intent while Care-to-Care does not invent 
 });
 
 test('guide context never leaks into another resource or a practice iframe', () => {
-  const context = { search: '?page=source.md&guideFind=private+query&guideSection=one&case=c1' };
+  const context = { search: '?page=source.md&guideFind=private+query&guideSection=one&replayFrom=qb_saf_002&case=c1' };
   const out = F.fdDispatch({ 'data-fd-open': 'practice.html' }, context, roleContext);
   const params = new URLSearchParams(out.route);
   assert.equal(params.has('guideFind'), false);
   assert.equal(params.has('guideSection'), false);
+  assert.equal(params.has('replayFrom'), false);
   assert.equal(params.get('case'), 'c1');
 });
 

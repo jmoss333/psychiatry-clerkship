@@ -151,9 +151,11 @@ def derive(placements: list, public_bank: dict) -> tuple[dict, dict, list]:
             continue
         questions[item["id"]] = {key: item[key] for key in
                                  ("pages", "category", "stem", "options", "why", "pearl")}
-        index.setdefault(row["page"], []).append({"id": item["id"], "after": row["after"]})
+        placement = {"id": item["id"], "after": row["after"]}
+        index.setdefault(row["page"], []).append(placement)
         source_id = row.get(REPLAY_FIELD)
         if source_id in released:
+            placement[REPLAY_FIELD] = source_id
             replays[source_id] = {
                 "page": row["page"], "section": guide_section_id(row["after"]),
                 "title": row["after"], "question": item["id"],

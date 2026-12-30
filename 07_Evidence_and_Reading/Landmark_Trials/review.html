@@ -169,6 +169,7 @@ var GRADE_NAMES=["Again","Hard","Good","Easy"]; // grade buttons stay 0-3; mappe
 /*__FAM_RETRIEVAL__*/
 /*__RX_RETRIEVAL__*/
 /*__CONCEPT_RECALL__*/
+/*__READING_REPLAY__*/
 
 /* Readable label for a content ref ("t_mood.md" -> "Mood"). Shared by the topic-card titles and
    the receipt's re-read links so one page never gets two spellings. */
@@ -356,7 +357,7 @@ function reviewQbInventoryFromDocument(doc){
 function reviewSourceDigestsFromDocument(doc){
   var node=doc&&doc.getElementById('cw-review-source-digests'),value;
   try{value=JSON.parse(node&&node.textContent||'');}catch(_){throw Error('Current review source checks are unavailable. Reload and try again.');}
-  var keys=['articles','topics','family','communication','reasoning','pharmacy'];
+  var keys=['articles','topics','family','communication','reasoning','pharmacy','replay'];
   if(!reviewRestoreObject(value)||Object.keys(value).length!==keys.length||keys.some(function(key){return !/^[0-9a-f]{64}$/.test(value[key]||'');}))
     throw Error('Current review source checks are incomplete. Reload and try again.');
   return value;
@@ -570,6 +571,60 @@ function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()
 
 /* ---------- theme ---------- */
 function toggleTheme(setTheme){var nx=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nx);try{localStorage.setItem("cw_theme",nx);}catch(_){ } setTheme(nx); if(framed){try{window.parent.postMessage({type:"theme",mode:nx},"*");}catch(_){ }}}
+
+function DailyReadingReplay(){
+  var [due,setDue]=useState(function(){return cwReadingReplayDue(Date.now());});
+  var [question,setQuestion]=useState(null), [status,setStatus]=useState('');
+  var [answer,setAnswer]=useState(null), stem=useRef(null);
+  useEffect(function(){
+    if(stem.current)stem.current.focus();
+  },[question]);
+  useEffect(function(){
+    if(question)return;
+    function refresh(){setDue(cwReadingReplayDue(Date.now()));}
+    window.addEventListener('focus',refresh);
+    return function(){window.removeEventListener('focus',refresh);};
+  },[question]);
+  if(!due)return null;
+
+  function open(){
+    var entry=cwReadingReplayDue(Date.now());
+    setDue(entry);
+    if(!entry)return;
+    setStatus('loading');
+    reviewFetchVerifiedSource(fetch('../reading_questions.json'),'replay').then(function(feed){
+      var item=cwReadingReplayQuestion(feed,entry);
+      setQuestion(item);
+      setStatus('');
+      if(!item)setDue(null);
+    }).catch(function(){setStatus('unavailable');});
+  }
+  function choose(option){
+    if(answer)return;
+    setAnswer({option:option,saved:cwReadingReplayComplete(due,Date.now())});
+  }
+  var right=answer&&question.options.find(function(option){return option.c===true;});
+  return e('section',{className:'panel','aria-labelledby':'daily-reading-replay'},
+    e('h2',{id:'daily-reading-replay'},answer&&answer.saved?'Concept replay complete':'Concept replay due'),
+    !question?e(React.Fragment,null,
+      e('p',null,'Try the follow-up question from your reading again.'),
+      e('button',{type:'button',className:'btn ghost',onClick:open,disabled:status==='loading'},'Answer follow-up'),
+      e('div',{role:'status',className:'muted'},status==='loading'?'Loading the question…':
+        status==='unavailable'?'The question didn’t load. Check your connection and try again.':'')):
+    e(React.Fragment,null,
+      e('p',{className:'qtext',tabIndex:-1,ref:stem},question.stem),
+      e('div',{className:'opts',role:'group','aria-label':'Follow-up answer choices'},question.options.map(function(option){
+        var result=answer?(option===right?' correct':option===answer.option?' wrong':''):'';
+        return e('button',{type:'button',key:option.key,className:'opt'+result,'aria-disabled':!!answer,
+          onClick:function(){choose(option);}},e('span',{className:'kx'},option.key),e('span',null,option.t));
+      })),
+      e('div',{role:'status'},answer?e('div',{className:'fb'},
+        e('b',null,answer.option===right?'Correct.':'Not quite. The correct answer is '+right.key+'.'),
+        answer.option.trap?e('p',null,e('b',null,answer.option.trap.name+'. '),answer.option.trap.note):null,
+        e('p',null,e('b',null,'Why. '),question.why),
+        e('p',null,e('b',null,'Pearl. '),question.pearl),
+        e('p',null,answer.saved?'Follow-up complete.':'This browser couldn’t save completion.')):null)));
+}
 
 function App(){
   var ld=useState(null),cards=ld[0],setCards=ld[1];
@@ -963,6 +1018,7 @@ function App(){
   var incomplete=selectedIncomplete;
   return e("div",{className:"wrap"},head,announcement,conceptStatus!=="ready"?conceptNotice:null,articleNotice,practiceNotice,companionNotice,focusNotice?e("div",{className:"panel",role:"status"},focusNotice):null,nextDue,
     e("div",{className:"lead"},"Choose what to practice. Both lanes share one spaced-repetition schedule; answer before revealing, then rate your recall honestly."),
+    e(DailyReadingReplay),
     e("div",{className:"lanes",role:"group","aria-label":"Review lane"},
       e("button",{type:"button",className:"lane","aria-pressed":lane==='clerkship',onClick:function(){setLane('clerkship');}},
         e("span",{className:"lane__name"},"Clerkship Review"),

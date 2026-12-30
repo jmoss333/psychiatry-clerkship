@@ -90,6 +90,7 @@ class ConceptBuildTests(unittest.TestCase):
             'communication': 'communication_cases.json',
             'reasoning': 'reasoning_cases.json',
             'pharmacy': 'pharmacy_public.json',
+            'replay': 'reading_questions.json',
         }
         for key, relative in sources.items():
             path = self.out / relative

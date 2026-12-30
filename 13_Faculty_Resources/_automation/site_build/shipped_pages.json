@@ -1323,9 +1323,11 @@
         "07_Evidence_and_Reading/Landmark_Trials/quizzes.json",
         "13_Faculty_Resources/_automation/site_build/concept_candidates.json",
         "13_Faculty_Resources/_automation/site_build/concept_evidence_links.json",
+        "13_Faculty_Resources/_automation/site_build/reading_questions.json",
         "13_Faculty_Resources/_automation/site_build/review_companion_pairs.json",
         "communication_cases.json",
         "family_systems_scenarios.json",
+        "question_bank.json",
         "reasoning_cases.json",
         "reasoning_cases_resident.json"
       ],
