@@ -738,13 +738,13 @@
      "key": "A"
     },
     {
-     "t": "Sackeim et al. · 2001 · JAMA",
-     "sourceId": "sackeim-2001-post-ect-continuation",
+     "t": "Haselden et al. · 2019 · Psychiatr Serv",
+     "sourceId": "haselden-2019-family-involvement-followup",
      "key": "B"
     },
     {
-     "t": "Steinert et al. · 2017 · Am J Psychiatry",
-     "sourceId": "steinert-2017-psychodynamic-equivalence",
+     "t": "Lam et al. · 2024 · Can J Psychiatry",
+     "sourceId": "lam-2024-canmat-mdd",
      "key": "C"
     },
     {
@@ -772,24 +772,24 @@
    "stem": "This claim on restraint_case.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "American Psychiatric Association · 2026",
-     "sourceId": "apa-practice-guidelines",
+     "t": "Chieze et al. · 2019 · Front Psychiatry",
+     "sourceId": "chieze-2019-seclusion-restraint-effects",
      "key": "A"
     },
     {
-     "t": "Chieze et al. · 2019 · Front Psychiatry",
-     "sourceId": "chieze-2019-seclusion-restraint-effects",
+     "t": "Simmonds-Buckley et al. · 2019 · Behav Ther",
+     "sourceId": "simmonds-buckley-2019",
      "key": "B"
-    },
-    {
-     "t": "Kearns et al. · 2025 · Behav Ther",
-     "sourceId": "kearns-2025",
-     "key": "C"
     },
     {
      "t": "Välimäki et al. · 2025 · Cochrane Database Syst Rev",
      "c": true,
      "sourceId": "valimaki-2025-post-incident-debriefing-cochrane",
+     "key": "C"
+    },
+    {
+     "t": "Vigen et al. · 2011 · Am J Psychiatry",
+     "sourceId": "vigen-2011-catie-ad-cognition",
      "key": "D"
     }
    ],
@@ -812,24 +812,24 @@
    "stem": "This claim on safety_events.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Dixon et al. · 1999 · Psychiatr Serv",
-     "sourceId": "dixon-1999-family-services",
+     "t": "Elkin et al. · 1989 · Arch Gen Psychiatry",
+     "sourceId": "elkin-1989-tdcrp",
      "key": "A"
+    },
+    {
+     "t": "Goldstein et al. · 2024 · Perm J",
+     "sourceId": "goldstein-2024",
+     "key": "B"
     },
     {
      "t": "Marcus et al. · 2018 · Psychiatr Serv",
      "c": true,
      "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
-     "key": "B"
-    },
-    {
-     "t": "Richards et al. · 2016 · Lancet",
-     "sourceId": "richards-2016-cobra",
      "key": "C"
     },
     {
-     "t": "Semkovska et al. · 2010 · Biol Psychiatry",
-     "sourceId": "semkovska-2010-ect-cognition",
+     "t": "Penzenik et al. · 2026 · J Rural Health",
+     "sourceId": "penzenik-2026",
      "key": "D"
     }
    ],
@@ -1692,13 +1692,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Geddes et al. · 2003 · Lancet",
-     "sourceId": "geddes-2003-antidepressant-relapse-prevention",
+     "t": "Hamann et al. · 2005 · Am J Psychiatry",
+     "sourceId": "hamann-2005-shared-decisions-schizophrenia",
      "key": "A"
     },
     {
-     "t": "Goodwin et al. · 2022 · N Engl J Med",
-     "sourceId": "goodwin-2022-psilocybin-trd",
+     "t": "Lieberman et al. · 2005 · The New England Journal of Medicine",
+     "sourceId": "lieberman-2005-catie",
      "key": "B"
     },
     {
@@ -1732,18 +1732,18 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Yatham et al. · 2018 · Bipolar Disorders",
-     "sourceId": "canmat-isbd-bipolar-2018",
+     "t": "Sullivan et al. · 2020 · Am J Emerg Med",
+     "sourceId": "sullivan-2020-ketamine-agitation-meta",
      "key": "A"
-    },
-    {
-     "t": "Geddes et al. · 2003 · Lancet",
-     "sourceId": "geddes-2003-antidepressant-relapse-prevention",
-     "key": "B"
     },
     {
      "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
      "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
+     "key": "B"
+    },
+    {
+     "t": "Varese et al. · 2025 · Health Technol Assess",
+     "sourceId": "varese-2025",
      "key": "C"
     },
     {

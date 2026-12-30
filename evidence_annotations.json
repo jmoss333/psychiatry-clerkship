@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "owner": "Joshua Moss, MD",
   "usageNotice": "Educational metadata only; faculty review remains required for clinical recommendations.",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "policy": {
     "rule": "Every claim the library makes about a source must be licensed by a stored verbatim span from that source.",
     "maxAgeDays": 730,
@@ -2242,7 +2242,7 @@
         "retrievedAt": "2026-12-27",
         "pmid": "29477251",
         "doi": "10.1016/S0140-6736(17)32802-7",
-        "sourceSpan": "We included placebo-controlled and head-to-head trials of 21 antidepressants used for the acute treatment of adults (≥18 years old and of both sexes) with major depressive disorder diagnosed according to standard operationalised criteria. We identified 28 552 citations and of these included 522 trials comprising 116 477 participants. In terms of efficacy, all antidepressants were more effective than placebo, with ORs ranging between 2·13 (95% credible interval [CrI] 1·89-2·41) for amitriptyline and 1·37 (1·16-1·63) for reboxetine. For acceptability, only agomelatine (OR 0·84, 95% CrI 0·72-0·97) and fluoxetine (0·88, 0·80-0·96) were associated with fewer dropouts than placebo, whereas clomipramine was worse than placebo (1·30, 1·01-1·68). In head-to-head studies, agomelatine, amitriptyline, escitalopram, mirtazapine, paroxetine, venlafaxine, and vortioxetine were more effective than other antidepressants (range of ORs 1·19-1·96), whereas fluoxetine, fluvoxamine, reboxetine, and trazodone were the least efficacious drugs (0·51-0·84). Smaller differences between active drugs were found when placebo-controlled trials were included in the analysis, whereas there was more variability in efficacy and acceptability in head-to-head trials. We hope that these results will assist in shared decision making between patients, carers, and their clinicians."
+        "sourceSpan": "We included placebo-controlled and head-to-head trials of 21 antidepressants used for the acute treatment of adults (≥18 years old and of both sexes) with major depressive disorder diagnosed according to standard operationalised criteria. We identified 28 552 citations and of these included 522 trials comprising 116 477 participants. In terms of efficacy, all antidepressants were more effective than placebo, with ORs ranging between 2·13 (95% credible interval [CrI] 1·89-2·41) for amitriptyline and 1·37 (1·16-1·63) for reboxetine. For acceptability, only agomelatine (OR 0·84, 95% CrI 0·72-0·97) and fluoxetine (0·88, 0·80-0·96) were associated with fewer dropouts than placebo, whereas clomipramine was worse than placebo (1·30, 1·01-1·68). In head-to-head studies, agomelatine, amitriptyline, escitalopram, mirtazapine, paroxetine, venlafaxine, and vortioxetine were more effective than other antidepressants (range of ORs 1·19-1·96), whereas fluoxetine, fluvoxamine, reboxetine, and trazodone were the least efficacious drugs (0·51-0·84). For acceptability, agomelatine, citalopram, escitalopram, fluoxetine, sertraline, and vortioxetine were more tolerable than other antidepressants (range of ORs 0·43-0·77), whereas amitriptyline, clomipramine, duloxetine, fluvoxamine, reboxetine, trazodone, and venlafaxine had the highest dropout rates (1·30-2·32). 46 (9%) of 522 trials were rated as high risk of bias, 380 (73%) trials as moderate, and 96 (18%) as low; and the certainty of evidence was moderate to very low. Smaller differences between active drugs were found when placebo-controlled trials were included in the analysis, whereas there was more variability in efficacy and acceptability in head-to-head trials. We hope that these results will assist in shared decision making between patients, carers, and their clinicians."
       },
       "claims": [
         {
@@ -2291,6 +2291,19 @@
           "direction": "descriptive",
           "usedBy": [
             "AR-48"
+          ]
+        },
+        {
+          "claimId": "ssri-head-to-head-differences",
+          "claimText": "In head-to-head studies, escitalopram and paroxetine were among the more effective antidepressants, and fluoxetine and fluvoxamine were among the least efficacious; the certainty of evidence was moderate to very low.",
+          "claimTerms": [
+            "escitalopram, mirtazapine, paroxetine, venlafaxine, and vortioxetine were more effective than other antidepressants",
+            "fluoxetine, fluvoxamine, reboxetine, and trazodone were the least efficacious drugs",
+            "the certainty of evidence was moderate to very low"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "rounds_questions"
           ]
         }
       ]
@@ -4198,7 +4211,7 @@
         "retrievedAt": "2026-11-20",
         "pmid": "11763003",
         "doi": "10.1097/00004714-200112000-00005",
-        "sourceSpan": "A mean increase in clozapine levels of 71.9% (442.4 ng/ml +/- 598.8 ng/ml) occurred upon smoking cessation"
+        "sourceSpan": "Clozapine level changes were analyzed in 11 patients at Oregon State Hospital who were on stable clozapine doses, before and after implementation of a hospital-wide nonsmoking policy. A mean increase in clozapine levels of 71.9% (442.4 ng/ml +/- 598.8 ng/ml) occurred upon smoking cessation (p < .034) from a baseline level of 550.2 ng/ml (+/- 160.18 ng/ml). Elimination of statistically extreme results generated a mean increase of 57.4 % or 284.1 ng/ml (+/- 105.2 ng/ml) for the remaining cases (p < .001) and permitted construction of a linear model which explains 80.9% of changes in clozapine levels upon smoking cessation (F = 34.9;p = .001): clozapine level as nonsmoker = 45.3 + 1.474 (clozapine level as smoker)."
       },
       "claims": [
         {
@@ -4210,6 +4223,19 @@
           "direction": "descriptive",
           "usedBy": [
             "psychopharm_primer.md"
+          ]
+        },
+        {
+          "claimId": "clozapine-rise-after-smoking-ban",
+          "claimText": "In 11 patients on stable clozapine doses, levels rose by a mean of 71.9% on smoking cessation under a hospital-wide nonsmoking policy, or 57.4 % after statistically extreme results were removed.",
+          "claimTerms": [
+            "11 patients at Oregon State Hospital who were on stable clozapine doses",
+            "A mean increase in clozapine levels of 71.9%",
+            "Elimination of statistically extreme results generated a mean increase of 57.4 %"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
           ]
         }
       ]
@@ -4744,6 +4770,7 @@
           ],
           "direction": "positive",
           "usedBy": [
+            "rounds_questions",
             "t_gad.md"
           ]
         }
@@ -5012,6 +5039,18 @@
           "direction": "descriptive",
           "usedBy": [
             "AR-49"
+          ]
+        },
+        {
+          "claimId": "cbt-imipramine-placebo-acute-response",
+          "claimText": "For acute treatment, intent-to-treat response rates on the PDSS were 48.7% for CBT, 45.8% for imipramine and 21.7% for placebo; the groups were not significantly different on the CGI.",
+          "claimTerms": [
+            "response rates for the intent-to-treat [ITT] analysis, 45.8%, 48.7%, and 21.7%",
+            "were not significantly different for the CGI"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "rounds_questions"
           ]
         }
       ]
@@ -7494,6 +7533,375 @@
             "compared with -0.1 for the placebo group, a significant difference"
           ],
           "direction": "positive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "correll-schooler-2020-negative-symptoms",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=32110026&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "32110026",
+        "doi": "10.2147/NDT.S225643",
+        "sourceSpan": "Negative symptoms are common in schizophrenia; up to 60% of patients may have prominent clinically relevant negative symptoms that require treatment."
+      },
+      "claims": [
+        {
+          "claimId": "negative-symptoms-prominent-up-to-60",
+          "claimText": "Up to 60% of patients with schizophrenia may have prominent, clinically relevant negative symptoms.",
+          "claimTerms": [
+            "up to 60% of patients may have prominent clinically relevant negative symptoms"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "yildirim-2023-schizoaffective-course",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=37782519&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "37782519",
+        "doi": "10.1097/NMD.0000000000001694",
+        "sourceSpan": "Sixty-two inpatients diagnosed with SAD according to DSM-5 diagnostic criteria are included in this study. Furthermore, the time that elapsed between the first psychiatric application of the patients and the diagnosis of SAD is 9.5 ± 7.3 years."
+      },
+      "claims": [
+        {
+          "claimId": "schizoaffective-time-to-diagnosis",
+          "claimText": "In one study of inpatients with schizoaffective disorder, the diagnosis came a mean of 9.5 years after first psychiatric contact.",
+          "claimTerms": [
+            "Sixty-two inpatients",
+            "the time that elapsed between the first psychiatric application of the patients and the diagnosis of SAD is 9.5 ± 7.3 years"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "hasin-2018-mdd-epidemiology",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=29450462&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "29450462",
+        "doi": "10.1001/jamapsychiatry.2017.4602",
+        "sourceSpan": "Of the 36 309 adult participants in NESARC-III, 12-month and lifetime prevalences of MDD were 10.4% and 20.6%, respectively."
+      },
+      "claims": [
+        {
+          "claimId": "mdd-lifetime-prevalence-us",
+          "claimText": "Among US adults, lifetime prevalence of major depressive disorder was 20.6%.",
+          "claimTerms": [
+            "12-month and lifetime prevalences of MDD were 10.4% and 20.6%, respectively"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "park-zarate-2019-depression-primary-care",
+      "verifiedAgainst": {
+        "spanType": "fulltext",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pmc&id=PMC6727965 (one sentence from 'The Clinical Problem'; the cache holds those sentences after the PubMed abstract under the PMID)",
+        "retrievedAt": "2026-12-30",
+        "pmid": "30726688",
+        "doi": "10.1056/NEJMcp1712493",
+        "sourceSpan": "In 2015, depressive disorders were estimated to be the third leading cause of disability worldwide."
+      },
+      "claims": [
+        {
+          "claimId": "depression-third-leading-cause-disability",
+          "claimText": "In 2015, depressive disorders were estimated to be the third leading cause of disability worldwide.",
+          "claimTerms": [
+            "depressive disorders were estimated to be the third leading cause of disability worldwide"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "hernandez-diaz-2025-asm-malformations",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=40669027&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "40669027",
+        "doi": "10.1212/WNL.0000000000213786",
+        "sourceSpan": "The risk of major malformations was 2.1% (52/2,461) for lamotrigine, 2.0% (26/1,283) for levetiracetam, 2.8% (32/1,132) for carbamazepine, 5.1% (26/510) for topiramate, 2.8% (12/423) for phenytoin, 9.2% (31/337) for valproate, 1.5% (5/327) for oxcarbazepine, 1.5% (4/270) for gabapentin, 1.3% (3/228) for zonisamide, 6.0% (12/200) for phenobarbital, 3.2% (2/62) for pregabalin, and 0% (0/88) for lacosamide."
+      },
+      "claims": [
+        {
+          "claimId": "malformations-carbamazepine-namer",
+          "claimText": "In the North American registry, major malformations followed 2.8% of first-trimester carbamazepine exposures, 9.2% of valproate exposures and 2.1% of lamotrigine exposures.",
+          "claimTerms": [
+            "2.1% (52/2,461) for lamotrigine",
+            "2.8% (32/1,132) for carbamazepine",
+            "9.2% (31/337) for valproate"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "tomson-2018-eurap-malformations",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=29680205&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "29680205",
+        "doi": "10.1016/S1474-4422(18)30107-8",
+        "sourceSpan": "Of those eligible, 7355 pregnancies were exposed to one of the eight antiepileptic drugs for which the prevalence of major congenital malformations was 142 (10·3%) of 1381 pregnancies for valproate, 19 (6·5%) of 294 for phenobarbital, eight (6·4%) of 125 for phenytoin, 107 (5·5%) of 1957 for carbamazepine, six (3·9%) of 152 for topiramate, ten (3·0%) of 333 for oxcarbazepine, 74 (2·9%) of 2514 for lamotrigine, and 17 (2·8%) of 599 for levetiracetam. The prevalence of major congenital malformations increased with the dose at time of conception for carbamazepine (p=0·0140), lamotrigine (p=0·0145), phenobarbital (p=0·0390), and valproate (p<0·0001)."
+      },
+      "claims": [
+        {
+          "claimId": "malformations-carbamazepine-eurap",
+          "claimText": "In the EURAP registry, major congenital malformations followed 5·5% of carbamazepine pregnancies, and prevalence increased with dose.",
+          "claimTerms": [
+            "107 (5·5%) of 1957 for carbamazepine",
+            "The prevalence of major congenital malformations increased with the dose at time of conception for carbamazepine"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "qin-nordentoft-2005-suicide-hospitalization",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=15809410&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "15809410",
+        "doi": "10.1001/archpsyc.62.4.427",
+        "sourceSpan": "This study demonstrates that there are 2 sharp peaks of risk for suicide around psychiatric hospitalization, one in the first week after admission and another in the first week after discharge;"
+      },
+      "claims": [
+        {
+          "claimId": "suicide-risk-peaks-admission-discharge",
+          "claimText": "Suicide risk has two sharp peaks around psychiatric hospitalization, in the first week after admission and in the first week after discharge.",
+          "claimTerms": [
+            "one in the first week after admission and another in the first week after discharge"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "saitz-1994-symptom-triggered-withdrawal",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=8046805&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "8046805",
+        "doi": "",
+        "sourceSpan": "The median duration of treatment in the symptom-triggered group was 9 hours, compared with 68 hours in the fixed-schedule group (P < .001). The symptom-triggered group received 100 mg of chlordiazepoxide, and the fixed-schedule group received 425 mg (P < .001)."
+      },
+      "claims": [
+        {
+          "claimId": "symptom-triggered-shorter-treatment",
+          "claimText": "Median treatment lasted 9 hours with symptom-triggered dosing and 68 hours with fixed-schedule dosing.",
+          "claimTerms": [
+            "The median duration of treatment in the symptom-triggered group was 9 hours, compared with 68 hours in the fixed-schedule group"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "amato-2010-benzodiazepines-withdrawal-cochrane",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=20238336&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "20238336",
+        "doi": "10.1002/14651858.CD005063.pub3",
+        "sourceSpan": "Comparing benzodiazepines versus placebo, benzodiazepines performed better for seizures, 3 studies, 324 participants, RR 0.16 (0.04 to 0.69), no statistically significant difference for the other outcomes considered."
+      },
+      "claims": [
+        {
+          "claimId": "benzodiazepines-withdrawal-seizures",
+          "claimText": "Compared with placebo, benzodiazepines reduced alcohol withdrawal seizures (RR 0.16; 3 studies, 324 participants), with no statistically significant difference for the other outcomes.",
+          "claimTerms": [
+            "benzodiazepines performed better for seizures, 3 studies, 324 participants, RR 0.16",
+            "no statistically significant difference for the other outcomes considered"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "tompkins-2009-cows-validation",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=19647958&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "19647958",
+        "doi": "10.1016/j.drugalcdep.2009.07.001",
+        "sourceSpan": "The Pearson's correlation coefficient for peak COWS and CINA scores during the naloxone challenge session was 0.85 (p<0.001)."
+      },
+      "claims": [
+        {
+          "claimId": "cows-cina-correlation",
+          "claimText": "Peak COWS and CINA scores during a naloxone challenge had a Pearson correlation of 0.85.",
+          "claimTerms": [
+            "The Pearson's correlation coefficient for peak COWS and CINA scores during the naloxone challenge session was 0.85"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "black-2015-aspd-natural-history",
+      "verifiedAgainst": {
+        "spanType": "fulltext",
+        "sourceEndpoint": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4500180/ (Abstract and introduction, one sentence each; the cache holds those sentences after the PubMed abstract under the PMID)",
+        "retrievedAt": "2026-12-30",
+        "pmid": "26175389",
+        "doi": "10.1177/070674371506000703",
+        "sourceSpan": "While chronic and lifelong for most people with ASPD, the disorder tends to improve with advancing age. Lifetime prevalence for ASPD is reported to range from 2% to 4% in men and from 0.5% to 1% in women."
+      },
+      "claims": [
+        {
+          "claimId": "aspd-prevalence-by-sex",
+          "claimText": "Lifetime prevalence of antisocial personality disorder is reported as 2% to 4% in men and 0.5% to 1% in women, and the disorder tends to improve with advancing age.",
+          "claimTerms": [
+            "2% to 4% in men and from 0.5% to 1% in women",
+            "the disorder tends to improve with advancing age"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "cortese-2018-adhd-medications-nma",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=30097390&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "30097390",
+        "doi": "10.1016/S2215-0366(18)30269-4",
+        "sourceSpan": "For ADHD core symptoms rated by clinicians in children and adolescents closest to 12 weeks, all included drugs were superior to placebo (eg, SMD -1·02, 95% CI -1·19 to -0·85 for amphetamines, -0·78, -0·93 to -0·62 for methylphenidate, -0·56, -0·66 to -0·45 for atomoxetine). In adults (clinicians' ratings), amphetamines (SMD -0·79, 95% CI -0·99 to -0·58), methylphenidate (-0·49, -0·64 to -0·35), bupropion (-0·46, -0·85 to -0·07), and atomoxetine (-0·45, -0·58 to -0·32), but not modafinil (0·16, -0·28 to 0·59), were better than placebo."
+      },
+      "claims": [
+        {
+          "claimId": "stimulant-effect-sizes-by-age",
+          "claimText": "On clinicians' ratings near 12 weeks, standardized mean differences from placebo in children and adolescents were -1·02 for amphetamines and -0·78 for methylphenidate; in adults they were -0·79 and -0·49.",
+          "claimTerms": [
+            "SMD -1·02, 95% CI -1·19 to -0·85 for amphetamines, -0·78",
+            "amphetamines (SMD -0·79",
+            "methylphenidate (-0·49"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "lord-2018-autism-spectrum-disorder",
+      "verifiedAgainst": {
+        "spanType": "fulltext",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pmc&id=PMC7398158 (one sentence; the cache holds those sentences after the PubMed abstract under the PMID)",
+        "retrievedAt": "2026-12-30",
+        "pmid": "30078460",
+        "doi": "10.1016/S0140-6736(18)31129-2",
+        "sourceSpan": "Statistics vary tremendously, with 11–65% of school-age children with ASD reported as having intellectual disabilities (IQ <70)."
+      },
+      "claims": [
+        {
+          "claimId": "asd-intellectual-disability-range",
+          "claimText": "Reported rates of intellectual disability among school-age children with autism spectrum disorder vary from 11% to 65%.",
+          "claimTerms": [
+            "Statistics vary tremendously, with 11–65% of school-age children with ASD reported as having intellectual disabilities"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "maenner-2023-addm-autism-prevalence",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=36952288&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "36952288",
+        "doi": "10.15585/mmwr.ss7202a1",
+        "sourceSpan": "Among the 4,165 (66.7%) children with ASD with information on cognitive ability, 37.9% were classified as having an intellectual disability."
+      },
+      "claims": [
+        {
+          "claimId": "asd-intellectual-disability-us-2020",
+          "claimText": "Among children with autism spectrum disorder and information on cognitive ability, 37.9% were classified as having an intellectual disability.",
+          "claimTerms": [
+            "children with ASD with information on cognitive ability, 37.9% were classified as having an intellectual disability"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "udo-2019-suicide-attempts-eating-disorders",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=31234891&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "31234891",
+        "doi": "10.1186/s12916-019-1352-3",
+        "sourceSpan": "Prevalence estimates of suicide attempts were 24.9% (for AN), 15.7% (for AN-R), 44.1% (for AN-BP), 31.4% (for BN), and 22.9% (for BED)."
+      },
+      "claims": [
+        {
+          "claimId": "suicide-attempts-bulimia-lifetime",
+          "claimText": "Among US adults with lifetime bulimia nervosa, 31.4% had attempted suicide.",
+          "claimTerms": [
+            "Prevalence estimates of suicide attempts were",
+            "31.4% (for BN)"
+          ],
+          "direction": "descriptive",
           "usedBy": [
             "rounds_questions"
           ]
