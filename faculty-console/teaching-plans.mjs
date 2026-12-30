@@ -103,6 +103,7 @@ export function teachingPlan(selection) {
     setup: fullStation
       ? 'Before starting the clock, open the reading and assign the three roles.'
       : 'Use your own 10-minute timer with the station’s role cards.',
+    rolePickerPath: topic === 'handoff' && audience === 'res' && fullStation ? '/handoff-roles.html' : null,
     reading, practice, roles,
     steps: steps.map(([minutes, title, instruction]) => ({ minutes, title, instruction })),
   };

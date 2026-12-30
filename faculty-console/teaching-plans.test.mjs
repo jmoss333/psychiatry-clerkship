@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 import { teachingPlan } from './teaching-plans.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -22,6 +23,8 @@ test('the eight teaching plans fit the time and point to the selected audienceâ€
         const label = [topic, audience, minutes].join('/');
         assert.equal(plan.competency, competency, label);
         assert.equal(plan.steps.reduce((total, step) => total + step.minutes, 0), minutes, label);
+        assert.equal(plan.rolePickerPath,
+          topic === 'handoff' && audience === 'res' && minutes === 20 ? '/handoff-roles.html' : null, label);
 
         for (const { href } of [plan.reading, plan.practice, ...plan.roles]) {
           const url = new URL(href);
@@ -54,4 +57,17 @@ test('invalid query parameters fall back to the default plan', () => {
     teachingPlan({ topic: 'toString', audience: 'https://example.org', minutes: '60' }),
     teachingPlan({ topic: 'capacity', audience: 'ms3', minutes: 10 }),
   );
+});
+
+test('the Faculty Console can render a QR code with the learner siteâ€™s vendored encoder', () => {
+  const name = 'qrcode-generator-1.4.4.js';
+  const vendor = readFileSync(new URL(`vendor/${name}`, import.meta.url), 'utf8');
+  const learnerCopy = new URL(`13_Faculty_Resources/_automation/site_build/vendor/${name}`, root);
+  assert.equal(vendor, readFileSync(learnerCopy, 'utf8'));
+  const browser = {};
+  runInNewContext(vendor, browser);
+  const qr = browser.qrcode(0, 'M');
+  qr.addData('https://deploy-preview-1535--clerkship-faculty-attest.netlify.app/handoff-roles.html');
+  qr.make();
+  assert.match(qr.createDataURL(4, 16), /^data:image\/gif;base64,R0lGOD/);
 });

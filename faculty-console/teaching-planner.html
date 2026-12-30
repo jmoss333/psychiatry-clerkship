@@ -46,6 +46,16 @@
       </div>
       <p id="plan-objective" class="objective"></p>
       <p id="plan-setup" class="setup"></p>
+      <section id="session-share" aria-labelledby="session-share-title" hidden>
+        <h3 id="session-share-title">Session QR code</h3>
+        <div class="session-share-body">
+          <img id="session-qr" alt="QR code to pick a handoff role" width="148" height="148" hidden>
+          <div>
+            <p id="session-share-instruction">Scan to choose Presenter, Receiver, or Observer.</p>
+            <a id="session-link">Open role picker</a>
+          </div>
+        </div>
+      </section>
       <h3>Run the session</h3>
       <ol id="plan-agenda"></ol>
       <div class="materials">
@@ -60,6 +70,7 @@
       </div>
     </article>
   </main>
+  <script src="./vendor/qrcode-generator-1.4.4.js" defer></script>
   <script type="module" src="./teaching-planner.mjs"></script>
 </body>
 </html>

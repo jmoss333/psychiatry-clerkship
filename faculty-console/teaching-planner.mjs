@@ -20,6 +20,26 @@ function linkRow(resource, prefix = '') {
   return item;
 }
 
+function renderSessionShare(rolePickerPath) {
+  byId('session-share').hidden = !rolePickerPath;
+  if (!rolePickerPath) return;
+
+  const href = new URL(rolePickerPath, location.origin).href;
+  byId('session-link').href = href;
+  const image = byId('session-qr');
+  if (image.hasAttribute('src')) return;
+
+  try {
+    const qr = globalThis.qrcode(0, 'M');
+    qr.addData(href, 'Byte');
+    qr.make();
+    image.src = qr.createDataURL(4, 16);
+    image.hidden = false;
+  } catch {
+    byId('session-share-instruction').textContent = 'QR code unavailable. Use the role picker link.';
+  }
+}
+
 function render(plan, announce) {
   const { title, audienceLabel, competency, minutes } = plan;
   const meta = `${audienceLabel} · ${minutes} minutes · ${competency}`;
@@ -27,6 +47,7 @@ function render(plan, announce) {
   byId('plan-title').textContent = title;
   byId('plan-objective').textContent = plan.objective;
   byId('plan-setup').textContent = plan.setup;
+  renderSessionShare(plan.rolePickerPath);
   let start = 0;
   byId('plan-agenda').replaceChildren(...plan.steps.map(step => {
     const item = element('li', '');
