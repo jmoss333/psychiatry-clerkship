@@ -425,7 +425,8 @@
         },
         "keyTraps": [
           "Other QT-prolonging agents",
-          "Anticholinergic stacking to treat EPS"
+          "Anticholinergic stacking to treat EPS",
+          "The decanoate injection label says it is not for children under 12."
         ]
       },
       "pearls": {
@@ -6106,7 +6107,7 @@
       "contraindications": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
         "Starting an MAOI within 14 days of stopping paroxetine",
-        "With pimozide or thioridazine"
+        "With pimozide or thioridazine. Some labels revised in 2026 add other QT-prolonging drugs that CYP2D6 clears"
       ],
       "boxedWarning": {
         "present": true,
@@ -12373,7 +12374,7 @@
         "Narcolepsy"
       ],
       "contraindications": [
-        "With an MAOI, or within 14 days of stopping one"
+        "With an MAOI, or within 14 days of stopping one. Some labels revised in 2026 add pheochromocytoma, now or in the past"
       ],
       "boxedWarning": {
         "present": true,
