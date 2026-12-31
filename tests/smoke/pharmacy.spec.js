@@ -87,7 +87,13 @@ test('depth and family toggles preserve the current revealed quiz card and focus
   }
 });
 
-test('scenario and comparison controls retain keyboard focus through updates', async ({ page, baseURL }) => {
+test('scenario and comparison controls retain keyboard focus through updates', async ({ page, request, baseURL }) => {
+  // The comparison needs three drugs. How many ship is up to faculty review (two on 2026-12-31, when
+  // two cards went back for signature), so stand-ins top up whatever is signed today.
+  const data = await feed(request, baseURL);
+  for (const n of [1, 2]) data.agents.push({ ...data.agents[0], id: `stand-in-${n}`, generic: `Stand-in ${n}` });
+  await page.route('**/pharmacy_public.json', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(data) }));
   await page.goto(`${baseURL}/tools/pharmacy.html`, { waitUntil: 'domcontentloaded' });
   const scenario = page.locator('#scenarios button').first();
   await scenario.focus();
