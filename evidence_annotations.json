@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "owner": "Joshua Moss, MD",
   "usageNotice": "Educational metadata only; faculty review remains required for clinical recommendations.",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "policy": {
     "rule": "Every claim the library makes about a source must be licensed by a stored verbatim span from that source.",
     "maxAgeDays": 730,
@@ -2217,17 +2217,18 @@
         "retrievedAt": "2026-09-24",
         "pmid": "26234327",
         "doi": "10.1176/appi.ps.201400362",
-        "sourceSpan": "A sample of 149 adults with a psychiatric inpatient readmission within 30 days of a prior psychiatric hospitalization was referred to an acute level of service coordination (ASC) available at six provider organizations implementing BCTI. A comparison cohort of 224 adults served by ASC at the same organizations before implementation of BCTI was derived from administrative data. The proportion of individuals readmitted within 30 days of a discharge was lower for the BCTI cohort (28%) than the comparison cohort (47%) (p<.001)."
+        "sourceSpan": "A sample of 149 adults with a psychiatric inpatient readmission within 30 days of a prior psychiatric hospitalization was referred to an acute level of service coordination (ASC) available at six provider organizations implementing BCTI. A comparison cohort of 224 adults served by ASC at the same organizations before implementation of BCTI was derived from administrative data. The proportion of individuals readmitted within 30 days of a discharge was lower for the BCTI cohort (28%) than the comparison cohort (47%) (p<.001). Longer-term readmission rates also were lower in the BCTI cohort but were not significantly different from the comparison cohort (44% versus 52%)."
       },
       "claims": [
         {
           "claimId": "brief-cti-nonrandomized-30-day",
-          "claimText": "In a non-randomized comparison of 149 adults receiving brief critical time intervention with a cohort of 224 adults served before implementation, 30-day readmission was lower in the intervention cohort (28% vs 47%, p<.001).",
+          "claimText": "In a non-randomized comparison of 149 adults receiving brief critical time intervention with a cohort of 224 adults served before implementation, 30-day readmission was lower in the intervention cohort (28% vs 47%, p<.001); longer-term readmission was not significantly different (44% vs 52%).",
           "claimTerms": [
             "before implementation of BCTI was derived from administrative data",
-            "lower for the BCTI cohort (28%) than the comparison cohort (47%)"
+            "lower for the BCTI cohort (28%) than the comparison cohort (47%)",
+            "not significantly different from the comparison cohort (44% versus 52%)"
           ],
-          "direction": "positive",
+          "direction": "mixed",
           "usedBy": [
             "evidence_inpatient"
           ]
@@ -3703,7 +3704,7 @@
         "retrievedAt": "2026-11-27",
         "pmid": "37039129",
         "doi": "10.1177/02698811231158232",
-        "sourceSpan": "In terms of first-line treatments, there is most evidence for benzodiazepines and ECT (Pelzer et al., 2018). Pelzer et al. (2018) reported 17 studies describing benzodiazepine use in patients with catatonia. Most used lorazepam 1–4 mg per day, with some using up to 16 mg per day. An adequate trial may be considered complete when catatonia is adequately treated, titration has been stopped due to side effects or dose has reached at least 16 mg per day. In malignant catatonia, commence a trial of lorazepam at 8 mg/day (PO, IM or IV), titrating up according to response and tolerability up to a maximum of 24 mg/day."
+        "sourceSpan": "In terms of first-line treatments, there is most evidence for benzodiazepines and ECT (Pelzer et al., 2018). Pelzer et al. (2018) reported 17 studies describing benzodiazepine use in patients with catatonia. Most used lorazepam 1–4 mg per day, with some using up to 16 mg per day. An adequate trial may be considered complete when catatonia is adequately treated, titration has been stopped due to side effects or dose has reached at least 16 mg per day. In malignant catatonia, commence a trial of lorazepam at 8 mg/day (PO, IM or IV), titrating up according to response and tolerability up to a maximum of 24 mg/day. Response rates are similar: 59–100% for ECT and 66–100% in Western studies of benzodiazepines (although some Asian studies found lower response rates) (Pelzer et al., 2018). No studies were found comparing bilateral versus unilateral ECT for catatonia. Number of sessions ranged from 3 to 35 sessions with a mean of 9 sessions (Leroy et al., 2018). Where ECT is administered, bilateral ECT should be considered. Number of ECT sessions should be decided on the basis of treatment response, risks and side effects."
       },
       "claims": [
         {
@@ -3727,6 +3728,30 @@
             "Most used lorazepam 1–4 mg per day",
             "at least 16 mg per day",
             "maximum of 24 mg/day"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        },
+        {
+          "claimId": "bap-response-rates-ect-benzodiazepines",
+          "claimText": "Response rates were 59–100% for ECT and 66–100% in Western studies of benzodiazepines.",
+          "claimTerms": [
+            "59–100% for ECT and 66–100% in Western studies of benzodiazepines"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        },
+        {
+          "claimId": "bap-ect-course-and-placement",
+          "claimText": "ECT courses ranged from 3 to 35 sessions with a mean of 9, and the number should follow response, risks and side effects. Bilateral ECT should be considered; no studies were found comparing bilateral with unilateral ECT for catatonia.",
+          "claimTerms": [
+            "ranged from 3 to 35 sessions with a mean of 9 sessions",
+            "bilateral ECT should be considered",
+            "No studies were found comparing bilateral versus unilateral ECT"
           ],
           "direction": "descriptive",
           "usedBy": [
@@ -7904,6 +7929,384 @@
           "direction": "descriptive",
           "usedBy": [
             "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "solmi-2018-catatonia-prevalence",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=29140521&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "29140521",
+        "doi": "10.1093/schbul/sbx157",
+        "sourceSpan": "Across 74 studies (cross-sectional = 32, longitudinal = 26, retrospective = 16) providing data collected from 1935 to 2017 across all continents, mean catatonia prevalence was 9.0% (k = 80, n = 110764; 95% CI = 6.9-11.7, I2 = 98%, publication bias P < .01), decreasing to 7.8% (k = 19, n = 7612, 95% CI = 7-8.7, I2 = 38.9%) in a subgroup with low heterogeneity. Catatonia prevalence was 23.9% (k = 8, n = 1168, 95% CI = 10-46.9, I2 = 96%) in patients undergoing ECT/having elevated creatinine phosphokinase. Excluding ECT samples, the catatonia prevalence was 8.1% (k = 72, n = 109606, 95% CI = 6.1-10.5, I2 = 98%, publication bias P < .01), with sensitivity analyses demonstrating that country of study origin (P < .001), treatment setting (P = .003), main underlying condition (P < .001), and sample size (P < .001)moderated catatonia prevalence, being highest in Uganda (48.5%, k = 1) and lowest in Mexico (1.9%, 95% CI = 0.4-8.8, I2 = 67%, k = 2), highest in nonpsychiatric out- or inpatient services (15.8%, 95% CI = 8.1-28.4, I2 = 97%, k = 15)and lowest in psychiatric outpatients services (3.2%, 95% CI = 1.7-6.1, I2 = 50%, k = 3), highest in presence of medical or neurological illness with no comorbid psychiatric condition (20.6%, 95% CI = 11.5-34.2, I2 = 95%, k = 10)and lowest in mixed psychiatric samples (5.7%, 95% CI = 4.2-7.7, I2 =98%, k = 43), highest in studies with sample sizes <100 (20.7%, 95% CI = 12.8-31.6, I2 = 90%, k = 17) and lowest in studies with sample sizes >1000 (2.3%, 95% CI = 1.3-3.9, I2 = 99%, k = 16)."
+      },
+      "claims": [
+        {
+          "claimId": "catatonia-prevalence-clinical-samples",
+          "claimText": "Across 74 studies, mean catatonia prevalence was 9.0% (95% CI 6.9-11.7), and it was lowest in mixed psychiatric samples (5.7%).",
+          "claimTerms": [
+            "mean catatonia prevalence was 9.0%",
+            "lowest in mixed psychiatric samples (5.7%"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "zingela-2022-catatonia-acute-unit",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=35259194&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "35259194",
+        "doi": "10.1371/journal.pone.0264944",
+        "sourceSpan": "Up to 241 participants were screened and 44 (18.3%) had catatonia. All 44 cases were identified through the BFCSI while the DSM-5 identified only 16 (6.6%%) of the 44 cases even though the remaining 28 (63.6%) participants still required treatment for catatonic symptoms."
+      },
+      "claims": [
+        {
+          "claimId": "catatonia-one-acute-unit",
+          "claimText": "In one acute mental health unit, 44 of up to 241 screened participants (18.3%) had catatonia; the Bush-Francis screening instrument identified all of them and DSM-5 only 16 (6.6%).",
+          "claimTerms": [
+            "44 (18.3%) had catatonia",
+            "DSM-5 identified only 16"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "celofiga-2022-deescalation-slovenia",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=35463507&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "35463507",
+        "doi": "10.3389/fpsyt.2022.856153",
+        "sourceSpan": "Compared to the control group, the incidence rate of aggressive events was 73% lower in the experimental group (IRR = 0.268, 95% CI [0.221; 0.342]), while the rate of severe events was 86% lower (IRR = 0.142, 95% CI [0.107; 0.189]). During the intervention period, the incidence rate of physical restraints due to aggression in the experimental group decreased to 30% of the rate in the control group (IRR = 0.304, 95% CI [0.238; 0.386]). No reduction in the incidence of restraint used for reasons unrelated to aggression was observed."
+      },
+      "claims": [
+        {
+          "claimId": "deescalation-training-aggression-restraint",
+          "claimText": "De-escalation training lowered the rate of aggressive events by 73% (IRR 0.268) and of physical restraint due to aggression to 30% of the control rate (IRR 0.304); restraint for reasons unrelated to aggression did not fall.",
+          "claimTerms": [
+            "incidence rate of aggressive events was 73% lower",
+            "(IRR = 0.304",
+            "No reduction in the incidence of restraint used for reasons unrelated to aggression"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "siafis-2026-rapid-tranquilisation-ipd-nma",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=42259329&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "42259329",
+        "doi": "10.1016/S2215-0366(26)00097-0",
+        "sourceSpan": "In moderate agitation, odds of achieving sedation relative to haloperidol monotherapy were higher with antipsychotic-benzodiazepine combinations (odds ratio [OR] 12·93, 95% credible interval [95% CrI] 3·00-50·91; relative risk [RR] 1·58), benzodiazepines (5·52, 1·37-21·02; 1·49), and other antipsychotics (4·54, 1·35-14·45; 1·45). In severe agitation, antipsychotic-benzodiazepine combinations were more effective than haloperidol (4·86, 1·28-17·54; 1·73), whereas results were uncertain for benzodiazepines (2·09, 0·58-6·99; 1·38) and other antipsychotics (1·70, 0·62-4·59; 1·28). Confidence in these estimates was very low, mainly due to imprecision and heterogeneity."
+      },
+      "claims": [
+        {
+          "claimId": "rapid-tranquilisation-by-severity",
+          "claimText": "Relative to haloperidol, the odds of sedation in moderate agitation were higher with antipsychotic-benzodiazepine combinations (OR 12·93), benzodiazepines (5·52) and other antipsychotics (4·54); in severe agitation only the combinations were more effective (4·86), and results for the others were uncertain. Confidence was very low.",
+          "claimTerms": [
+            "In severe agitation, antipsychotic-benzodiazepine combinations were more effective than haloperidol (4·86, 1·28-17·54",
+            "results were uncertain for benzodiazepines (2·09, 0·58-6·99",
+            "other antipsychotics (1·70, 0·62-4·59",
+            "Confidence in these estimates was very low"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "huf-2007-trec-rio-haloperidol-promethazine",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=17954515&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "17954515",
+        "doi": "10.1136/bmj.39339.448819.AE",
+        "sourceSpan": "number needed to treat 6, 95% confidence interval 4 to 16; P=0.002). No differences were found after 20 minutes. However, 10 cases of acute dystonia occurred, all in the haloperidol alone group."
+      },
+      "claims": [
+        {
+          "claimId": "haloperidol-promethazine-20-minutes",
+          "claimText": "Haloperidol plus promethazine had a number needed to treat of 6 for being tranquil or asleep by 20 minutes, with no differences after 20 minutes; all 10 cases of acute dystonia were in the haloperidol-alone group.",
+          "claimTerms": [
+            "number needed to treat 6",
+            "No differences were found after 20 minutes",
+            "10 cases of acute dystonia occurred, all in the haloperidol alone group"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "andersen-ranberg-2022-aid-icu",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=36286254&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "36286254",
+        "doi": "10.1056/NEJMoa2211868",
+        "sourceSpan": "At 90 days, the mean number of days alive and out of the hospital was 35.8 (95% confidence interval [CI], 32.9 to 38.6) in the haloperidol group and 32.9 (95% CI, 29.9 to 35.8) in the placebo group, with an adjusted mean difference of 2.9 days (95% CI, -1.2 to 7.0) (P = 0.22). Mortality at 90 days was 36.3% in the haloperidol group and 43.3% in the placebo group (adjusted absolute difference, -6.9 percentage points [95% CI, -13.0 to -0.6])."
+      },
+      "claims": [
+        {
+          "claimId": "aid-icu-primary-and-mortality",
+          "claimText": "At 90 days, days alive and out of the hospital did not differ significantly between haloperidol and placebo (35.8 vs. 32.9; P=0.22), while mortality was 36.3% with haloperidol and 43.3% with placebo (adjusted absolute difference -6.9 percentage points, 95% CI -13.0 to -0.6).",
+          "claimTerms": [
+            "(P = 0.22)",
+            "Mortality at 90 days was 36.3% in the haloperidol group and 43.3% in the placebo group"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "goncalves-bradley-2022-discharge-planning-cochrane",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=35199849&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "35199849",
+        "doi": "10.1002/14651858.CD000313.pub6",
+        "sourceSpan": "Participants allocated to discharge planning and who were in hospital for a medical condition had a small reduction in the initial hospital length of stay (MD - 0.73, 95% confidence interval (CI) - 1.33 to - 0.12; 11 trials, 2113 participants; moderate-certainty evidence), and a relative reduction in readmission to hospital over an average of three months follow-up (RR 0.89, 95% CI 0.81 to 0.97; 17 trials, 5126 participants; moderate-certainty evidence)."
+      },
+      "claims": [
+        {
+          "claimId": "discharge-planning-medical-patients",
+          "claimText": "Among participants in hospital for a medical condition, discharge planning gave a small reduction in length of stay (MD -0.73) and in readmission over about three months (RR 0.89, 95% CI 0.81 to 0.97).",
+          "claimTerms": [
+            "who were in hospital for a medical condition",
+            "RR 0.89, 95% CI 0.81 to 0.97"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "tomita-herman-2012-cti-rehospitalization",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=22810163&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "22810163",
+        "doi": "10.1176/appi.ps.201100468",
+        "sourceSpan": "After discharge from inpatient psychiatric treatment, 150 previously homeless men and women were randomly assigned to receive either usual services only or CTI in addition to usual services. Study participants were assessed every six weeks for 18 months after entering the community. At the end of the follow-up period, psychiatric rehospitalization was significantly lower for the group assigned to CTI compared with the usual services group (odds ratio=.11, 95% confidence interval=.01-.96)."
+      },
+      "claims": [
+        {
+          "claimId": "cti-rehospitalization-end-of-follow-up",
+          "claimText": "In a randomized trial of 150 previously homeless adults, psychiatric rehospitalization at the end of the 18-month follow-up was lower with Critical Time Intervention than with usual services (OR .11, 95% CI .01-.96).",
+          "claimTerms": [
+            "150 previously homeless men and women were randomly assigned",
+            "odds ratio=.11, 95% confidence interval=.01-.96"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "brearly-2020-attend-telehealth",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=32031208&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "32031208",
+        "doi": "10.1093/ajhp/zxz314",
+        "sourceSpan": "Twenty patients completed on-unit training, and 16 unique patients were seen for at least 1 outpatient appointment. Inpatient readmission rates were lower for ATTEND patients than with standard care (5% versus 19%, respectively). Wait times until first postdischarge mental health appointment were reduced by a mean of 18.6 (S.D., 8.8) days."
+      },
+      "claims": [
+        {
+          "claimId": "attend-pilot-sixteen-patients",
+          "claimText": "In a pilot in which 16 patients were seen for at least one outpatient appointment, readmission was lower than with standard care (5% versus 19%) and waits fell by a mean of 18.6 days.",
+          "claimTerms": [
+            "16 unique patients were seen",
+            "5% versus 19%",
+            "18.6 (S.D., 8.8) days"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "lewis-2025-padis-focused-update",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=39982143&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "39982143",
+        "doi": "10.1097/CCM.0000000000006574",
+        "sourceSpan": "The task force was unable to issue recommendations on the administration of benzodiazepines to treat anxiety, and the use of antipsychotics to treat delirium."
+      },
+      "claims": [
+        {
+          "claimId": "padis-2025-no-antipsychotic-recommendation",
+          "claimText": "The 2025 focused update of the critical-care guideline was unable to issue a recommendation on the use of antipsychotics to treat delirium.",
+          "claimTerms": [
+            "unable to issue recommendations",
+            "the use of antipsychotics to treat delirium"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "desouza-2022-ed-tranquilization-nma",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=34823192&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "34823192",
+        "doi": "10.1016/j.ajem.2021.11.011",
+        "sourceSpan": "The NMA found that ketamine (SUCRA = 93.0%) is most likely to have superior effectiveness; droperidol-midazolam (SUCRA = 78.8%) is most likely to be safest. There are concerns with study quality and imprecision. Quality of the point estimates varied for effectiveness but mostly rated \"very low\" for safety."
+      },
+      "claims": [
+        {
+          "claimId": "ketamine-ranked-highest-effectiveness",
+          "claimText": "A network meta-analysis of severely agitated emergency-department adults ranked ketamine most likely to have superior effectiveness (SUCRA 93.0%), with concerns about study quality and imprecision.",
+          "claimTerms": [
+            "ketamine (SUCRA = 93.0%) is most likely to have superior effectiveness",
+            "There are concerns with study quality and imprecision"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "kersting-2019-coercive-measures-harm",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=31244695&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "31244695",
+        "doi": "10.3389/fpsyt.2019.00400",
+        "sourceSpan": "In total, 67 eligible studies (mainly case reports and case series) of very heterogeneous quality were included. Death was the most frequently reported harm: cardiac arrest by chest compression in 14 studies, cardiac arrest by strangulation in 9, and pulmonary embolism in 8 studies. However, there is a significant lack of data on the incidence of such adverse events related to coercive interventions."
+      },
+      "claims": [
+        {
+          "claimId": "coercive-measures-reported-deaths",
+          "claimText": "In 67 studies, mainly case reports and case series, death was the most frequently reported harm of coercive measures: cardiac arrest by chest compression in 14 studies, cardiac arrest by strangulation in 9 and pulmonary embolism in 8. Data on how often this happens are lacking.",
+          "claimTerms": [
+            "mainly case reports and case series",
+            "cardiac arrest by chest compression in 14 studies, cardiac arrest by strangulation in 9, and pulmonary embolism in 8 studies",
+            "significant lack of data on the incidence"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "apa-2025-delirium-guideline",
+      "verifiedAgainst": {
+        "spanType": "guideline-statement",
+        "sourceEndpoint": "psychiatry.org APA-Delirium-Practice-Guideline-Under-Copyrighting.pdf, Guideline Statement Summary, statements 9 and 13",
+        "retrievedAt": "2026-12-31",
+        "pmid": "40887950",
+        "doi": "10.1176/appi.ajp.25182013",
+        "sourceSpan": "APA recommends (1C) that antipsychotic agents not be used to prevent delirium or hasten its resolution. APA suggests (2C) that melatonin and ramelteon not be used to prevent or treat delirium."
+      },
+      "claims": [
+        {
+          "claimId": "apa-2025-antipsychotics-melatonin",
+          "claimText": "The APA recommends that antipsychotic agents not be used to prevent delirium or hasten its resolution (1C), and suggests that melatonin and ramelteon not be used to prevent or treat delirium (2C).",
+          "claimTerms": [
+            "antipsychotic agents not be used to prevent delirium or hasten its resolution",
+            "melatonin and ramelteon not be used to prevent or treat delirium"
+          ],
+          "direction": "negative",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "acep-2024-severe-agitation-policy",
+      "verifiedAgainst": {
+        "spanType": "guideline-statement",
+        "sourceEndpoint": "acepnow.com 'ACEP's New Clinical Policy on Severe Agitation' (recommendations as published in Ann Emerg Med 2024;83:e1-e30)",
+        "retrievedAt": "2026-12-31",
+        "pmid": "38105109",
+        "doi": "10.1016/j.annemergmed.2023.09.010",
+        "sourceSpan": "For more rapid and efficacious treatment of severe agitation in the emergency department, use a combination of droperidol and midazolam or an atypical antipsychotic in combination with midazolam. In situations where safety of the patient, bystanders, or staff is a concern, consider ketamine (intravenous or intramuscular) to rapidly treat severe agitation in the ED"
+      },
+      "claims": [
+        {
+          "claimId": "acep-severe-agitation-levels",
+          "claimText": "For severe agitation in the emergency department, ACEP's Level B advice is droperidol plus midazolam or an atypical antipsychotic plus midazolam; its Level C consensus advice is to consider ketamine where safety is a concern.",
+          "claimTerms": [
+            "use a combination of droperidol and midazolam or an atypical antipsychotic in combination with midazolam",
+            "consider ketamine (intravenous or intramuscular)"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "ncish-annual-report-2026",
+      "verifiedAgainst": {
+        "spanType": "fulltext",
+        "sourceEndpoint": "https://sites.manchester.ac.uk/ncish/reports/annual-report-2026/ (contact with services)",
+        "retrievedAt": "2026-12-31",
+        "sourceSpan": "At the final service contact, the immediate risk of suicide was viewed as not present or low in the majority of patients (11,750, or 81%); this proportion has not changed over the report period."
+      },
+      "claims": [
+        {
+          "claimId": "ncish-2026-low-or-no-immediate-risk",
+          "claimText": "Among UK mental health patients who died by suicide in 2013-2023, clinicians had viewed immediate risk as not present or low at the final service contact in 81%.",
+          "claimTerms": [
+            "not present or low in the majority of patients (11,750, or 81%)"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient.md"
           ]
         }
       ]

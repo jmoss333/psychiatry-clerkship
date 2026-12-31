@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "owner": "Joshua Moss, MD",
   "usageNotice": "Educational metadata only; faculty review remains required for clinical recommendations.",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "surveillance": {
     "version": 1,
     "updated": "2026-07-08",
@@ -21879,6 +21879,1473 @@
             "date": "2026-12-30",
             "note": "US national survey (NESARC-III) of 36,171 adults. It supports the suicide-attempt figure in rounds question 92, which had described survey respondents as patients. The figure is lifetime prevalence. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
             "reason": "The number check of 2026-12-29 compared every figure in the Rounds Questions with its cited paper and found that question 92 did not name the source of its suicide-attempt figure. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "solmi-2018-catatonia-prevalence",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Prevalence of Catatonia and Its Moderators in Clinical Samples: Results from a Meta-analysis and Meta-regression Analysis",
+        "authors": [
+          {
+            "family": "Solmi",
+            "given": "M"
+          },
+          {
+            "family": "Pigato",
+            "given": "GG"
+          },
+          {
+            "family": "Roiter",
+            "given": "B"
+          },
+          {
+            "family": "Guaglianone",
+            "given": "A"
+          },
+          {
+            "family": "Martini",
+            "given": "L"
+          },
+          {
+            "family": "Fornaro",
+            "given": "M"
+          },
+          {
+            "family": "Monaco",
+            "given": "F"
+          },
+          {
+            "family": "Carvalho",
+            "given": "AF"
+          },
+          {
+            "family": "Stubbs",
+            "given": "B"
+          },
+          {
+            "family": "Veronese",
+            "given": "N"
+          },
+          {
+            "family": "Correll",
+            "given": "CU"
+          }
+        ],
+        "organization": "",
+        "year": 2018,
+        "journal": "Schizophr Bull",
+        "volume": "44",
+        "pages": "1133-1150",
+        "doi": "10.1093/schbul/sbx157",
+        "pmid": "29140521",
+        "url": "https://doi.org/10.1093/schbul/sbx157"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 29140521: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Meta-analysis of catatonia frequency in 74 studies. It supports the prevalence figures in section 7 of the evidence page, which had given 9-20% for acute psychiatric inpatients. Heterogeneity was very high. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review and meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "catatonia",
+          "epidemiology"
+        ],
+        "clerkshipRelevance": "Catatonia prevalence averaged 9.0% across clinical samples and 5.7% in mixed psychiatric samples.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Meta-analysis of catatonia frequency in 74 studies. It supports the prevalence figures in section 7 of the evidence page, which had given 9-20% for acute psychiatric inpatients. Heterogeneity was very high. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The figure check of 2026-12-31 compared every figure on Evidence-Based Inpatient Psychiatry with its source and found that section 7 gave a range its cited meta-analysis does not support. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zingela-2022-catatonia-acute-unit",
+      "type": "primary-study",
+      "citation": {
+        "title": "A prospective descriptive study on prevalence of catatonia and correlates in an acute mental health unit in Nelson Mandela Bay, South Africa",
+        "authors": [
+          {
+            "family": "Zingela",
+            "given": "Z"
+          },
+          {
+            "family": "Stroud",
+            "given": "L"
+          },
+          {
+            "family": "Cronje",
+            "given": "J"
+          },
+          {
+            "family": "Fink",
+            "given": "M"
+          },
+          {
+            "family": "Van Wyk",
+            "given": "S"
+          }
+        ],
+        "organization": "",
+        "year": 2022,
+        "journal": "PLoS One",
+        "volume": "17",
+        "pages": "e0264944",
+        "doi": "10.1371/journal.pone.0264944",
+        "pmid": "35259194",
+        "url": "https://doi.org/10.1371/journal.pone.0264944"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 35259194: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Screening of 241 admissions to one acute mental health unit in South Africa. It supports the single-unit prevalence and the BFCRS-against-DSM-5 comparison in section 7. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "prospective descriptive study",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "catatonia",
+          "epidemiology"
+        ],
+        "clerkshipRelevance": "In one acute unit, 18.3% of screened admissions had catatonia on the Bush-Francis screen and 6.6% by DSM-5.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Screening of 241 admissions to one acute mental health unit in South Africa. It supports the single-unit prevalence and the BFCRS-against-DSM-5 comparison in section 7. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The figure check of 2026-12-31 compared every figure on Evidence-Based Inpatient Psychiatry with its source and found that section 7 folded one unit's figure into a general range. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "celofiga-2022-deescalation-slovenia",
+      "type": "primary-study",
+      "citation": {
+        "title": "Effectiveness of De-Escalation in Reducing Aggression and Coercion in Acute Psychiatric Units. A Cluster Randomized Study",
+        "authors": [
+          {
+            "family": "Celofiga",
+            "given": "A"
+          },
+          {
+            "family": "Kores Plesnicar",
+            "given": "B"
+          },
+          {
+            "family": "Koprivsek",
+            "given": "J"
+          },
+          {
+            "family": "Moskon",
+            "given": "M"
+          },
+          {
+            "family": "Benkovic",
+            "given": "D"
+          },
+          {
+            "family": "Gregoric Kumperscak",
+            "given": "H"
+          }
+        ],
+        "organization": "",
+        "year": 2022,
+        "journal": "Front Psychiatry",
+        "volume": "13",
+        "pages": "856153",
+        "doi": "10.3389/fpsyt.2022.856153",
+        "pmid": "35463507",
+        "url": "https://doi.org/10.3389/fpsyt.2022.856153"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 35463507: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Cluster randomized trial in the acute wards of all Slovenian psychiatric hospitals. It supports the de-escalation figures in section 3, which had left out that restraint for other reasons did not fall. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "multicenter cluster randomized trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "agitation",
+          "de-escalation",
+          "restraint"
+        ],
+        "clerkshipRelevance": "De-escalation training cut aggressive events by 73% and restraint for aggression by about 70%, with no change in restraint for other reasons.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Cluster randomized trial in the acute wards of all Slovenian psychiatric hospitals. It supports the de-escalation figures in section 3, which had left out that restraint for other reasons did not fall. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The figure check of 2026-12-31 compared every figure on Evidence-Based Inpatient Psychiatry with its source and found that section 3 stated the restraint result without its limit. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "siafis-2026-rapid-tranquilisation-ipd-nma",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Comparative effectiveness and safety of pharmacological treatments for rapid tranquilisation in emergency settings: a systematic review and individual participant data network meta-analysis",
+        "authors": [
+          {
+            "family": "Siafis",
+            "given": "S"
+          },
+          {
+            "family": "Philipona",
+            "given": "F"
+          },
+          {
+            "family": "Nomura",
+            "given": "N"
+          },
+          {
+            "family": "Milosavljević",
+            "given": "F"
+          },
+          {
+            "family": "Chalkou",
+            "given": "K"
+          },
+          {
+            "family": "Schneider-Thoma",
+            "given": "J"
+          },
+          {
+            "family": "Bighelli",
+            "given": "I"
+          },
+          {
+            "family": "Lorenz",
+            "given": "C"
+          },
+          {
+            "family": "Dib",
+            "given": "JE"
+          },
+          {
+            "family": "Tharyan",
+            "given": "P"
+          },
+          {
+            "family": "Chan",
+            "given": "EW"
+          },
+          {
+            "family": "Knott",
+            "given": "JC"
+          },
+          {
+            "family": "Yap",
+            "given": "CY"
+          },
+          {
+            "family": "Mantovani",
+            "given": "C"
+          },
+          {
+            "family": "Martel",
+            "given": "ML"
+          },
+          {
+            "family": "Honer",
+            "given": "WG"
+          },
+          {
+            "family": "Scheuring",
+            "given": "E"
+          },
+          {
+            "family": "Huf",
+            "given": "G"
+          },
+          {
+            "family": "Alexander",
+            "given": "J"
+          },
+          {
+            "family": "Raveendran",
+            "given": "NS"
+          },
+          {
+            "family": "Coutinho",
+            "given": "ES"
+          },
+          {
+            "family": "Priller",
+            "given": "J"
+          },
+          {
+            "family": "Adams",
+            "given": "CE"
+          },
+          {
+            "family": "Salanti",
+            "given": "G"
+          },
+          {
+            "family": "Leucht",
+            "given": "S"
+          }
+        ],
+        "organization": "",
+        "year": 2026,
+        "journal": "Lancet Psychiatry",
+        "volume": "13",
+        "pages": "567-580",
+        "doi": "10.1016/S2215-0366(26)00097-0",
+        "pmid": "42259329",
+        "url": "https://doi.org/10.1016/S2215-0366(26)00097-0"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 42259329: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Individual participant data network meta-analysis of rapid tranquillization (13 trials, 2,705 participants). It supports the table in section 3, which had shown the moderate-agitation results only, and section 4, whose ratio of odds ratios is not in the abstract and was removed. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "individual participant data network meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "agitation",
+          "rapid tranquilization",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "In severe agitation, only antipsychotic-benzodiazepine combinations were clearly more effective than haloperidol; confidence was very low.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Individual participant data network meta-analysis of rapid tranquillization (13 trials, 2,705 participants). It supports the table in section 3, which had shown the moderate-agitation results only, and section 4, whose ratio of odds ratios is not in the abstract and was removed. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The figure check of 2026-12-31 compared every figure on Evidence-Based Inpatient Psychiatry with its source and found that sections 3 and 4 gave the moderate-agitation results only, plus one figure that could not be confirmed. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "huf-2007-trec-rio-haloperidol-promethazine",
+      "type": "primary-study",
+      "citation": {
+        "title": "Rapid tranquillisation in psychiatric emergency settings in Brazil: pragmatic randomised controlled trial of intramuscular haloperidol versus intramuscular haloperidol plus promethazine",
+        "authors": [
+          {
+            "family": "Huf",
+            "given": "G"
+          },
+          {
+            "family": "Coutinho",
+            "given": "ES"
+          },
+          {
+            "family": "Adams",
+            "given": "CE"
+          }
+        ],
+        "organization": "",
+        "year": 2007,
+        "journal": "BMJ",
+        "volume": "335",
+        "pages": "869",
+        "doi": "10.1136/bmj.39339.448819.AE",
+        "pmid": "17954515",
+        "url": "https://doi.org/10.1136/bmj.39339.448819.AE"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 17954515: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "TREC-Rio trial of intramuscular haloperidol with or without promethazine in 316 agitated patients. It supports section 3, which had left out that the groups did not differ after 20 minutes. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "pragmatic randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "agitation",
+          "rapid tranquilization",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "Adding promethazine to haloperidol calmed more people at 20 minutes (NNT 6) and prevented acute dystonia; there was no difference later.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "TREC-Rio trial of intramuscular haloperidol with or without promethazine in 316 agitated patients. It supports section 3, which had left out that the groups did not differ after 20 minutes. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The figure check of 2026-12-31 compared every figure on Evidence-Based Inpatient Psychiatry with its source and found that section 3 left out that the benefit was limited to 20 minutes. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "andersen-ranberg-2022-aid-icu",
+      "type": "primary-study",
+      "citation": {
+        "title": "Haloperidol for the Treatment of Delirium in ICU Patients",
+        "authors": [
+          {
+            "family": "Andersen-Ranberg",
+            "given": "NC"
+          },
+          {
+            "family": "Poulsen",
+            "given": "LM"
+          },
+          {
+            "family": "Perner",
+            "given": "A"
+          },
+          {
+            "family": "Wetterslev",
+            "given": "J"
+          },
+          {
+            "family": "Estrup",
+            "given": "S"
+          },
+          {
+            "family": "Hästbacka",
+            "given": "J"
+          },
+          {
+            "family": "Morgan",
+            "given": "M"
+          },
+          {
+            "family": "Citerio",
+            "given": "G"
+          },
+          {
+            "family": "Caballero",
+            "given": "J"
+          },
+          {
+            "family": "Lange",
+            "given": "T"
+          },
+          {
+            "family": "Kjær",
+            "given": "MN"
+          },
+          {
+            "family": "Ebdrup",
+            "given": "BH"
+          },
+          {
+            "family": "Engstrøm",
+            "given": "J"
+          },
+          {
+            "family": "Olsen",
+            "given": "MH"
+          },
+          {
+            "family": "Oxenbøll Collet",
+            "given": "M"
+          },
+          {
+            "family": "Mortensen",
+            "given": "CB"
+          },
+          {
+            "family": "Weber",
+            "given": "SO"
+          },
+          {
+            "family": "Andreasen",
+            "given": "AS"
+          },
+          {
+            "family": "Bestle",
+            "given": "MH"
+          },
+          {
+            "family": "Uslu",
+            "given": "B"
+          },
+          {
+            "family": "Scharling Pedersen",
+            "given": "H"
+          },
+          {
+            "family": "Gramstrup Nielsen",
+            "given": "L"
+          },
+          {
+            "family": "Toft Boesen",
+            "given": "HC"
+          },
+          {
+            "family": "Jensen",
+            "given": "JV"
+          },
+          {
+            "family": "Nebrich",
+            "given": "L"
+          },
+          {
+            "family": "La Cour",
+            "given": "K"
+          },
+          {
+            "family": "Laigaard",
+            "given": "J"
+          },
+          {
+            "family": "Haurum",
+            "given": "C"
+          },
+          {
+            "family": "Olesen",
+            "given": "MW"
+          },
+          {
+            "family": "Overgaard-Steensen",
+            "given": "C"
+          },
+          {
+            "family": "Westergaard",
+            "given": "B"
+          },
+          {
+            "family": "Brand",
+            "given": "B"
+          },
+          {
+            "family": "Kingo Vesterlund",
+            "given": "G"
+          },
+          {
+            "family": "Thornberg Kyhnauv",
+            "given": "P"
+          },
+          {
+            "family": "Mikkelsen",
+            "given": "VS"
+          },
+          {
+            "family": "Hyttel-Sørensen",
+            "given": "S"
+          },
+          {
+            "family": "de Haas",
+            "given": "I"
+          },
+          {
+            "family": "Aagaard",
+            "given": "SR"
+          },
+          {
+            "family": "Nielsen",
+            "given": "LO"
+          },
+          {
+            "family": "Eriksen",
+            "given": "AS"
+          },
+          {
+            "family": "Rasmussen",
+            "given": "BS"
+          },
+          {
+            "family": "Brix",
+            "given": "H"
+          },
+          {
+            "family": "Hildebrandt",
+            "given": "T"
+          },
+          {
+            "family": "Schønemann-Lund",
+            "given": "M"
+          },
+          {
+            "family": "Fjeldsøe-Nielsen",
+            "given": "H"
+          },
+          {
+            "family": "Kuivalainen",
+            "given": "AM"
+          },
+          {
+            "family": "Mathiesen",
+            "given": "O"
+          }
+        ],
+        "organization": "",
+        "year": 2022,
+        "journal": "N Engl J Med",
+        "volume": "387",
+        "pages": "2425-2435",
+        "doi": "10.1056/NEJMoa2211868",
+        "pmid": "36286254",
+        "url": "https://doi.org/10.1056/NEJMoa2211868"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 36286254: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "AID-ICU trial of haloperidol for delirium in 1,000 ICU patients. It supports section 6, which had reported the primary outcome only. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "delirium",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "Haloperidol did not significantly increase days alive and out of hospital at 90 days; mortality, a secondary outcome, was lower.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "AID-ICU trial of haloperidol for delirium in 1,000 ICU patients. It supports section 6, which had reported the primary outcome only. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The figure check of 2026-12-31 compared every figure on Evidence-Based Inpatient Psychiatry with its source and found that section 6 left out a secondary mortality result in the opposite direction. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "goncalves-bradley-2022-discharge-planning-cochrane",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Discharge planning from hospital",
+        "authors": [
+          {
+            "family": "Gonçalves-Bradley",
+            "given": "DC"
+          },
+          {
+            "family": "Lannin",
+            "given": "NA"
+          },
+          {
+            "family": "Clemson",
+            "given": "L"
+          },
+          {
+            "family": "Cameron",
+            "given": "ID"
+          },
+          {
+            "family": "Shepperd",
+            "given": "S"
+          }
+        ],
+        "organization": "",
+        "year": 2022,
+        "journal": "Cochrane Database Syst Rev",
+        "volume": "2",
+        "pages": "CD000313",
+        "doi": "10.1002/14651858.CD000313.pub6",
+        "pmid": "35199849",
+        "url": "https://doi.org/10.1002/14651858.CD000313.pub6"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 35199849: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Cochrane review of discharge planning (33 trials, 12,242 participants). It supports section 11, which had not said that the readmission and length-of-stay results are for people admitted with a medical condition. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "Cochrane systematic review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "discharge",
+          "readmission",
+          "cochrane"
+        ],
+        "clerkshipRelevance": "In people admitted for a medical condition, discharge planning modestly lowered readmission (RR 0.89) and length of stay.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Cochrane review of discharge planning (33 trials, 12,242 participants). It supports section 11, which had not said that the readmission and length-of-stay results are for people admitted with a medical condition. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The figure check of 2026-12-31 compared every figure on Evidence-Based Inpatient Psychiatry with its source and found that section 11 did not name the population the results apply to. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tomita-herman-2012-cti-rehospitalization",
+      "type": "primary-study",
+      "citation": {
+        "title": "The impact of critical time intervention in reducing psychiatric rehospitalization after hospital discharge",
+        "authors": [
+          {
+            "family": "Tomita",
+            "given": "A"
+          },
+          {
+            "family": "Herman",
+            "given": "DB"
+          }
+        ],
+        "organization": "",
+        "year": 2012,
+        "journal": "Psychiatr Serv",
+        "volume": "63",
+        "pages": "935-937",
+        "doi": "10.1176/appi.ps.201100468",
+        "pmid": "22810163",
+        "url": "https://doi.org/10.1176/appi.ps.201100468"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 22810163: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Secondary report of the Critical Time Intervention trial (150 previously homeless adults with severe mental illness). It supports section 12, which had not said that the odds ratio covers only the end of follow-up. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "readmission",
+          "homelessness",
+          "discharge"
+        ],
+        "clerkshipRelevance": "Critical Time Intervention lowered the odds of rehospitalization at the end of an 18-month follow-up (OR 0.11), with a very wide interval.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Secondary report of the Critical Time Intervention trial (150 previously homeless adults with severe mental illness). It supports section 12, which had not said that the odds ratio covers only the end of follow-up. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The figure check of 2026-12-31 compared every figure on Evidence-Based Inpatient Psychiatry with its source and found that section 12 gave the odds ratio without its period. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "brearly-2020-attend-telehealth",
+      "type": "primary-study",
+      "citation": {
+        "title": "Improvement of postinpatient psychiatric follow-up for veterans using telehealth",
+        "authors": [
+          {
+            "family": "Brearly",
+            "given": "TW"
+          },
+          {
+            "family": "Goodman",
+            "given": "CS"
+          },
+          {
+            "family": "Haynes",
+            "given": "C"
+          },
+          {
+            "family": "McDermott",
+            "given": "K"
+          },
+          {
+            "family": "Rowland",
+            "given": "JA"
+          }
+        ],
+        "organization": "",
+        "year": 2020,
+        "journal": "Am J Health Syst Pharm",
+        "volume": "77",
+        "pages": "288-294",
+        "doi": "10.1093/ajhp/zxz314",
+        "pmid": "32031208",
+        "url": "https://doi.org/10.1093/ajhp/zxz314"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 32031208: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Description of a pilot pharmacist telehealth clinic for veterans after psychiatric discharge. It supports section 13, which had not said how small the pilot was. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "pilot program description",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "discharge",
+          "telehealth",
+          "readmission"
+        ],
+        "clerkshipRelevance": "A pilot telehealth clinic that saw 16 patients reported shorter waits and fewer readmissions than the general inpatient rate.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Description of a pilot pharmacist telehealth clinic for veterans after psychiatric discharge. It supports section 13, which had not said how small the pilot was. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The figure check of 2026-12-31 compared every figure on Evidence-Based Inpatient Psychiatry with its source and found that section 13 did not say that 16 patients were seen or what they were compared with. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lewis-2025-padis-focused-update",
+      "type": "guideline",
+      "citation": {
+        "title": "A Focused Update to the Clinical Practice Guidelines for the Prevention and Management of Pain, Anxiety, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption in Adult Patients in the ICU",
+        "authors": [
+          {
+            "family": "Lewis",
+            "given": "K"
+          },
+          {
+            "family": "Balas",
+            "given": "MC"
+          },
+          {
+            "family": "Stollings",
+            "given": "JL"
+          },
+          {
+            "family": "McNett",
+            "given": "M"
+          },
+          {
+            "family": "Girard",
+            "given": "TD"
+          },
+          {
+            "family": "Chanques",
+            "given": "G"
+          },
+          {
+            "family": "Kho",
+            "given": "ME"
+          },
+          {
+            "family": "Pandharipande",
+            "given": "PP"
+          },
+          {
+            "family": "Weinhouse",
+            "given": "GL"
+          },
+          {
+            "family": "Brummel",
+            "given": "NE"
+          },
+          {
+            "family": "Chlan",
+            "given": "LL"
+          },
+          {
+            "family": "Cordoza",
+            "given": "M"
+          },
+          {
+            "family": "Duby",
+            "given": "JJ"
+          },
+          {
+            "family": "Gélinas",
+            "given": "C"
+          },
+          {
+            "family": "Hall-Melnychuk",
+            "given": "EL"
+          },
+          {
+            "family": "Krupp",
+            "given": "A"
+          },
+          {
+            "family": "Louzon",
+            "given": "PR"
+          },
+          {
+            "family": "Tate",
+            "given": "JA"
+          },
+          {
+            "family": "Young",
+            "given": "B"
+          },
+          {
+            "family": "Jennings",
+            "given": "R"
+          },
+          {
+            "family": "Hines",
+            "given": "A"
+          },
+          {
+            "family": "Ross",
+            "given": "C"
+          },
+          {
+            "family": "Carayannopoulos",
+            "given": "KL"
+          },
+          {
+            "family": "Aldrich",
+            "given": "JM"
+          }
+        ],
+        "organization": "",
+        "year": 2025,
+        "journal": "Crit Care Med",
+        "volume": "53",
+        "pages": "e711-e727",
+        "doi": "10.1097/CCM.0000000000006574",
+        "pmid": "39982143",
+        "url": "https://doi.org/10.1097/CCM.0000000000006574"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 39982143: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Society of Critical Care Medicine 2025 focused update of the 2018 PADIS guideline. It supports section 6, which had cited only the 2018 position on antipsychotics. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "clinical practice guideline",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "delirium",
+          "icu",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "The 2025 critical-care update could not make a recommendation on antipsychotics for delirium.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Society of Critical Care Medicine 2025 focused update of the 2018 PADIS guideline. It supports section 6, which had cited only the 2018 position on antipsychotics. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The figure check of 2026-12-31 compared every figure on Evidence-Based Inpatient Psychiatry with its source and found that section 6 cited the 2018 position as current. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "desouza-2022-ed-tranquilization-nma",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Rapid tranquilization of the agitated patient in the emergency department: A systematic review and network meta-analysis",
+        "authors": [
+          {
+            "family": "deSouza",
+            "given": "IS"
+          },
+          {
+            "family": "Thode",
+            "given": "HC"
+          },
+          {
+            "family": "Shrestha",
+            "given": "P"
+          },
+          {
+            "family": "Allen",
+            "given": "R"
+          },
+          {
+            "family": "Koos",
+            "given": "J"
+          },
+          {
+            "family": "Singer",
+            "given": "AJ"
+          }
+        ],
+        "organization": "",
+        "year": 2022,
+        "journal": "Am J Emerg Med",
+        "volume": "51",
+        "pages": "363-373",
+        "doi": "10.1016/j.ajem.2021.11.011",
+        "pmid": "34823192",
+        "url": "https://doi.org/10.1016/j.ajem.2021.11.011"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 34823192: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Network meta-analysis of rapid tranquilization in severely agitated emergency-department adults (11 trials). It supports the ketamine sentence in section 4, which had attached the very low confidence rating to effectiveness; the paper gives that rating mostly to safety. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "network meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "agitation",
+          "rapid tranquilization",
+          "emergency"
+        ],
+        "clerkshipRelevance": "Ketamine ranked highest for effectiveness in severely agitated emergency patients, with concerns about study quality and imprecision.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Network meta-analysis of rapid tranquilization in severely agitated emergency-department adults (11 trials). It supports the ketamine sentence in section 4, which had attached the very low confidence rating to effectiveness; the paper gives that rating mostly to safety. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The figure check of 2026-12-31 compared every figure on Evidence-Based Inpatient Psychiatry with its source and found that section 4 attached a confidence rating to the wrong outcome. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kersting-2019-coercive-measures-harm",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Physical Harm and Death in the Context of Coercive Measures in Psychiatric Patients: A Systematic Review",
+        "authors": [
+          {
+            "family": "Kersting",
+            "given": "XAK"
+          },
+          {
+            "family": "Hirsch",
+            "given": "S"
+          },
+          {
+            "family": "Steinert",
+            "given": "T"
+          }
+        ],
+        "organization": "",
+        "year": 2019,
+        "journal": "Front Psychiatry",
+        "volume": "10",
+        "pages": "400",
+        "doi": "10.3389/fpsyt.2019.00400",
+        "pmid": "31244695",
+        "url": "https://doi.org/10.3389/fpsyt.2019.00400"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 31244695: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Systematic review of physical harm from coercive measures (67 studies, mainly case reports and case series). It supports the restraint-harm sentence in section 5, which its cited review does not contain. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "restraint",
+          "safety"
+        ],
+        "clerkshipRelevance": "Deaths during restraint have been reported from chest compression, strangulation and pulmonary embolism; how often is unknown.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Systematic review of physical harm from coercive measures (67 studies, mainly case reports and case series). It supports the restraint-harm sentence in section 5, which its cited review does not contain. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The figure check of 2026-12-31 compared every figure on Evidence-Based Inpatient Psychiatry with its source and found that section 5 named three harms its cited review does not report. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "apa-2025-delirium-guideline",
+      "type": "guideline",
+      "citation": {
+        "title": "The American Psychiatric Association Practice Guideline for the Prevention and Treatment of Delirium",
+        "authors": [
+          {
+            "family": "Crone",
+            "given": "C"
+          },
+          {
+            "family": "Fochtmann",
+            "given": "LJ"
+          },
+          {
+            "family": "Ahmed",
+            "given": "I"
+          },
+          {
+            "family": "Balas",
+            "given": "MC"
+          },
+          {
+            "family": "Boland",
+            "given": "R"
+          },
+          {
+            "family": "Escobar",
+            "given": "JI"
+          },
+          {
+            "family": "Heinrich",
+            "given": "T"
+          },
+          {
+            "family": "Jackson-Triche",
+            "given": "M"
+          },
+          {
+            "family": "Levenson",
+            "given": "JL"
+          },
+          {
+            "family": "Mattison",
+            "given": "M"
+          },
+          {
+            "family": "McCullen Truett",
+            "given": "J"
+          },
+          {
+            "family": "Oldham",
+            "given": "MA"
+          },
+          {
+            "family": "Seritan",
+            "given": "A"
+          },
+          {
+            "family": "Fochtmann",
+            "given": "LJ"
+          },
+          {
+            "family": "Hong",
+            "given": "SH"
+          }
+        ],
+        "organization": "",
+        "year": 2025,
+        "journal": "Am J Psychiatry",
+        "volume": "182",
+        "pages": "880-884",
+        "doi": "10.1176/appi.ajp.25182013",
+        "pmid": "40887950",
+        "url": "https://doi.org/10.1176/appi.ajp.25182013"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 40887950: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "The American Psychiatric Association's 2025 delirium guideline for adults (executive summary in the American Journal of Psychiatry). PubMed carries no abstract; the statements were read in the APA's own copy of the guideline. It excludes delirium from alcohol or sedative withdrawal. Annotation is AI-drafted and awaits faculty signature."
+      },
+      "requiredAccess": "fulltext",
+      "governance": {
+        "evidenceLevel": "clinical practice guideline",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "delirium",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "Do not use antipsychotics to prevent delirium or shorten it; use multicomponent nonpharmacological care.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "The American Psychiatric Association's 2025 delirium guideline for adults (executive summary in the American Journal of Psychiatry). PubMed carries no abstract; the statements were read in the APA's own copy of the guideline. It excludes delirium from alcohol or sedative withdrawal. Annotation is AI-drafted and awaits faculty signature.",
+            "reason": "The figure check of 2026-12-31 compared every figure on Evidence-Based Inpatient Psychiatry with its source and found that section 6 did not cite the current APA guideline. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "acep-2024-severe-agitation-policy",
+      "type": "guideline",
+      "citation": {
+        "title": "Clinical Policy: Critical Issues in the Evaluation and Management of Adult Out-of-Hospital or Emergency Department Patients Presenting With Severe Agitation: Approved by the ACEP Board of Directors, October 6, 2023",
+        "authors": [
+          {
+            "family": "Thiessen",
+            "given": "MEW"
+          },
+          {
+            "family": "Godwin",
+            "given": "SA"
+          },
+          {
+            "family": "Hatten",
+            "given": "BW"
+          },
+          {
+            "family": "Whittle",
+            "given": "JA"
+          },
+          {
+            "family": "Haukoos",
+            "given": "JS"
+          },
+          {
+            "family": "Diercks",
+            "given": "DB"
+          },
+          {
+            "family": "Diercks",
+            "given": "DB"
+          },
+          {
+            "family": "Wolf",
+            "given": "SJ"
+          },
+          {
+            "family": "Anderson",
+            "given": "JD"
+          },
+          {
+            "family": "Byyny",
+            "given": "R"
+          },
+          {
+            "family": "Carpenter",
+            "given": "CR"
+          },
+          {
+            "family": "Friedman",
+            "given": "B"
+          },
+          {
+            "family": "Gemme",
+            "given": "SR"
+          },
+          {
+            "family": "Gerardo",
+            "given": "CJ"
+          },
+          {
+            "family": "Godwin",
+            "given": "SA"
+          },
+          {
+            "family": "Hahn",
+            "given": "SA"
+          },
+          {
+            "family": "Hatten",
+            "given": "BW"
+          },
+          {
+            "family": "Haukoos",
+            "given": "JS"
+          },
+          {
+            "family": "Kaji",
+            "given": "A"
+          },
+          {
+            "family": "Kwok",
+            "given": "H"
+          },
+          {
+            "family": "Lo",
+            "given": "BM"
+          },
+          {
+            "family": "Mace",
+            "given": "SE"
+          },
+          {
+            "family": "Moran",
+            "given": "M"
+          },
+          {
+            "family": "Promes",
+            "given": "SB"
+          },
+          {
+            "family": "Shah",
+            "given": "KH"
+          },
+          {
+            "family": "Shih",
+            "given": "RD"
+          },
+          {
+            "family": "Silvers",
+            "given": "SM"
+          },
+          {
+            "family": "Slivinski",
+            "given": "A"
+          },
+          {
+            "family": "Smith",
+            "given": "MD"
+          },
+          {
+            "family": "Thiessen",
+            "given": "MEW"
+          },
+          {
+            "family": "Tomaszewski",
+            "given": "CA"
+          },
+          {
+            "family": "Valente",
+            "given": "JH"
+          },
+          {
+            "family": "Wall",
+            "given": "SP"
+          },
+          {
+            "family": "Westafer",
+            "given": "LM"
+          },
+          {
+            "family": "Yu",
+            "given": "Y"
+          },
+          {
+            "family": "Cantrill",
+            "given": "SV"
+          },
+          {
+            "family": "Finnell",
+            "given": "JT"
+          },
+          {
+            "family": "Schulz",
+            "given": "T"
+          },
+          {
+            "family": "Vandertulip",
+            "given": "K"
+          }
+        ],
+        "organization": "",
+        "year": 2024,
+        "journal": "Ann Emerg Med",
+        "volume": "83",
+        "pages": "e1-e30",
+        "doi": "10.1016/j.annemergmed.2023.09.010",
+        "pmid": "38105109",
+        "url": "https://doi.org/10.1016/j.annemergmed.2023.09.010"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 38105109: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "American College of Emergency Physicians clinical policy on severe agitation, approved October 6, 2023. It replaces the 2017 psychiatric-patient policy as the source for ketamine in section 4. PubMed carries no abstract; the recommendations were read as ACEP published them in ACEP Now. Annotation is AI-drafted and awaits faculty signature."
+      },
+      "requiredAccess": "fulltext",
+      "governance": {
+        "evidenceLevel": "clinical policy",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "agitation",
+          "rapid tranquilization",
+          "emergency"
+        ],
+        "clerkshipRelevance": "ACEP gives ketamine a Level C consensus recommendation and combinations with midazolam a Level B one.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "American College of Emergency Physicians clinical policy on severe agitation, approved October 6, 2023. It replaces the 2017 psychiatric-patient policy as the source for ketamine in section 4. PubMed carries no abstract; the recommendations were read as ACEP published them in ACEP Now. Annotation is AI-drafted and awaits faculty signature.",
+            "reason": "The figure check of 2026-12-31 compared every figure on Evidence-Based Inpatient Psychiatry with its source and found that section 4 cited the 2017 policy, which a newer one covers. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ncish-annual-report-2026",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "Annual Report 2026: UK patient and general population data, 2013-2023",
+        "authors": [],
+        "organization": "National Confidential Inquiry into Suicide and Safety in Mental Health, University of Manchester",
+        "year": 2026,
+        "journal": "",
+        "volume": "",
+        "pages": "",
+        "doi": "",
+        "pmid": "",
+        "url": "https://sites.manchester.ac.uk/ncish/reports/annual-report-2026/"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "The inquiry's own report page at the University of Manchester: title, year and data period.",
+        "verifiedAt": "2026-12-31",
+        "note": "UK national inquiry into suicide by mental health patients, annual report 2026 (data for 2013-2023). It supports the clinician-rated risk figure in section 1, which had given nearly 90% with no source. Annotation is AI-drafted and awaits faculty signature."
+      },
+      "requiredAccess": "fulltext",
+      "governance": {
+        "evidenceLevel": "national surveillance report",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "suicide",
+          "risk-formulation"
+        ],
+        "clerkshipRelevance": "Most patients who died by suicide had been rated at low or no immediate risk at their last contact.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "UK national inquiry into suicide by mental health patients, annual report 2026 (data for 2013-2023). It supports the clinician-rated risk figure in section 1, which had given nearly 90% with no source. Annotation is AI-drafted and awaits faculty signature.",
+            "reason": "The figure check of 2026-12-31 compared every figure on Evidence-Based Inpatient Psychiatry with its source and found that section 1 gave an older, unsourced figure. Registration, not faculty review."
           }
         ]
       }
