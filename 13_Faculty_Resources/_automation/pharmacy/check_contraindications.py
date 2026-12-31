@@ -27,8 +27,9 @@ names either the phrases that carry it onto the card (`card`) or why it is left 
     python3 13_Faculty_Resources/_automation/pharmacy/check_contraindications.py --live [--only ID ...]
 
 --live (network, by hand): fetches each label and checks that its section text is the pinned
-one, that every quoted statement is in it word for word, and that no sentence of it is
-missing from the file. Run it after changing a statement or re-pinning a label.
+one (L3; a label that moved on is reported, never read in its place), that every quoted
+statement is in it word for word (L1), and that no word of it is missing from the file (L2).
+Run it after changing a statement or re-pinning a label.
 
 Exit 0 clean, 1 a finding, 2 could not check.
 """
@@ -138,11 +139,14 @@ def body(section):
 
 
 def uncovered(section_text, quotes):
-    """What is left of a section once every recorded statement is taken out of it."""
+    """What is left of a section once every recorded statement is taken out of it.
+
+    Any word left counts, however short: "Coma." can be a whole contraindication.
+    """
     rest = plain(section_text)
     for quote in sorted((plain(q) for q in quotes), key=len, reverse=True):
         rest = rest.replace(quote, " ")
-    return [part for part in re.split(r"[.;:]", rest) if len(re.findall(r"[a-z]{3,}", part)) > 2]
+    return [part for part in re.split(r"[.;:]", rest) if re.search(r"[a-z0-9]", part)]
 
 
 def check_live(pharmacy, pins, statements, only=(), fetch=drift.fetch):
@@ -157,7 +161,13 @@ def check_live(pharmacy, pins, statements, only=(), fetch=drift.fetch):
         if xml is None:
             raise drift.CouldNotCheck("%s: DailyMed has no file for %s" % (rid, pin["setId"]))
         label = drift.parse_spl(xml)
-        texts = [body(label["sections"][key]) for key in section_hashes(pin) if key in label["sections"]]
+        pinned, live = section_hashes(pin), section_hashes(drift.pin_entry(label, [], "")[0])
+        if live != pinned:
+            findings.append("L3 %s: DailyMed's contraindications text is not the pinned one (pinned "
+                            "version %s, now %s); re-pin the label and read it again"
+                            % (rid, pin.get("version"), label["version"]))
+            continue
+        texts = [body(label["sections"][key]) for key in pinned]
         whole = plain(" ".join(texts))
         quotes = [s["quote"] for s in entry.get("statements", [])]
         for quote in quotes:
