@@ -1018,18 +1018,18 @@
      "key": "A"
     },
     {
-     "t": "Fontanella et al. · 2020 · JAMA Netw Open",
-     "sourceId": "fontanella-2020-youth-followup-suicide",
+     "t": "Leucht et al. · 2012 · Lancet",
+     "sourceId": "leucht-2012-antipsychotic-relapse-prevention",
      "key": "B"
+    },
+    {
+     "t": "Lin et al. · 2023 · Ageing Res Rev",
+     "sourceId": "lin-2023-delirium-tools-older-adults",
+     "key": "C"
     },
     {
      "t": "Välimäki et al. · 2025 · Cochrane Database Syst Rev",
      "sourceId": "valimaki-2025-post-incident-debriefing-cochrane",
-     "key": "C"
-    },
-    {
-     "t": "Wang et al. · 2025 · J Affect Disord",
-     "sourceId": "wang-2025-lithium-suicidality",
      "key": "D"
     }
    ],
@@ -1052,18 +1052,18 @@
    "stem": "This claim on restraint_case.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Yatham et al. · 2018 · Bipolar Disorders",
-     "sourceId": "canmat-isbd-bipolar-2018",
+     "t": "Chieze et al. · 2019 · Front Psychiatry",
+     "sourceId": "chieze-2019-seclusion-restraint-effects",
      "key": "A"
     },
     {
-     "t": "Chieze et al. · 2019 · Front Psychiatry",
-     "sourceId": "chieze-2019-seclusion-restraint-effects",
+     "t": "McKnight et al. · 2019 · Cochrane Database Syst Rev",
+     "sourceId": "mcknight-2019-lithium-acute-mania-cochrane",
      "key": "B"
     },
     {
-     "t": "Sackeim et al. · 2001 · JAMA",
-     "sourceId": "sackeim-2001-post-ect-continuation",
+     "t": "Qin et al. · 2005 · Arch Gen Psychiatry",
+     "sourceId": "qin-nordentoft-2005-suicide-hospitalization",
      "key": "C"
     },
     {
@@ -1092,13 +1092,13 @@
    "stem": "This claim on safety_events.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Cohen-Chazani et al. · 2022 · Psychiatry",
-     "sourceId": "cohen-chazani-2022",
+     "t": "Geddes et al. · 2010 · Lancet",
+     "sourceId": "geddes-2010-balance",
      "key": "A"
     },
     {
-     "t": "Larochelle et al. · 2018 · Ann Intern Med",
-     "sourceId": "larochelle-2018-moud-mortality",
+     "t": "Hauser et al. · 2017 · Am J Psychiatry",
+     "sourceId": "hauser-2017-kinect-3",
      "key": "B"
     },
     {
@@ -1108,8 +1108,8 @@
      "key": "C"
     },
     {
-     "t": "Steinberg et al. · 2024 · Suicide Life Threat Behav",
-     "sourceId": "steinberg-2024",
+     "t": "Saitz et al. · 1994 · JAMA",
+     "sourceId": "saitz-1994-symptom-triggered-withdrawal",
      "key": "D"
     }
    ],
@@ -1972,13 +1972,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Hashimoto et al. · 2021 · Cochrane Database Syst Rev",
-     "sourceId": "hashimoto-2021-lamotrigine-maintenance-cochrane",
+     "t": "Bastos et al. · 2025 · J Dual Diagn",
+     "sourceId": "bastos-maia-2025",
      "key": "A"
     },
     {
-     "t": "Tomson et al. · 2018 · Lancet Neurol",
-     "sourceId": "tomson-2018-eurap-malformations",
+     "t": "Leaune et al. · 2019 · Harv Rev Psychiatry",
+     "sourceId": "leaune-2019-patient-suicide-trainees",
      "key": "B"
     },
     {
@@ -2012,13 +2012,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "American Society of Addiction Medicine · 2020",
-     "sourceId": "asam-alcohol-withdrawal-2020",
+     "t": "Cuijpers et al. · 2007 · Clin Psychol Rev",
+     "sourceId": "cuijpers-2007",
      "key": "A"
     },
     {
-     "t": "Carson et al. · 2018 · Int J Geriatr Psychiatry",
-     "sourceId": "carson-2018-moca-cutoff",
+     "t": "Fayyad et al. · 2017 · Atten Defic Hyperact Disord",
+     "sourceId": "fayyad-2017-adult-adhd-world-mental-health",
      "key": "B"
     },
     {

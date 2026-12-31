@@ -562,6 +562,24 @@ ALL_SOURCE_IDS |= {
     "maenner-2023-addm-autism-prevalence",
     "udo-2019-suicide-attempts-eating-disorders",
 }
+# The sources behind corrected or newly limited figures on Evidence-Based Inpatient Psychiatry (figure check, 2026-12-31).
+ALL_SOURCE_IDS |= {
+    "solmi-2018-catatonia-prevalence",
+    "zingela-2022-catatonia-acute-unit",
+    "celofiga-2022-deescalation-slovenia",
+    "siafis-2026-rapid-tranquilisation-ipd-nma",
+    "huf-2007-trec-rio-haloperidol-promethazine",
+    "andersen-ranberg-2022-aid-icu",
+    "goncalves-bradley-2022-discharge-planning-cochrane",
+    "tomita-herman-2012-cti-rehospitalization",
+    "brearly-2020-attend-telehealth",
+    "lewis-2025-padis-focused-update",
+    "desouza-2022-ed-tranquilization-nma",
+    "kersting-2019-coercive-measures-harm",
+    "apa-2025-delirium-guideline",
+    "acep-2024-severe-agitation-policy",
+    "ncish-annual-report-2026",
+}
 # Three topics the library did not cover: after a patient's suicide, kratom and 7-OH, xanomeline-trospium (2026-12-31).
 ALL_SOURCE_IDS |= {
     "jupina-2024-patient-suicide-hcp",
