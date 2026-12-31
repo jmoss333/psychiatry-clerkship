@@ -113,8 +113,9 @@ function fdReadingQuestionAnswer(host, item, button, save){
     else if(b===button) b.classList.add('is-missed');
     if(tag) b.insertAdjacentHTML('beforeend','<span class="fd-rq__tag">'+fdReadingQuestionEsc(tag)+'</span>');
   }
-  host.querySelector('.fd-rq__feedback').innerHTML=result.html;
-  if(save) save(host.getAttribute('data-reading-question'), item, result.correct);
+  var feedback=host.querySelector('.fd-rq__feedback');
+  feedback.innerHTML=result.html;
+  if(save) save(host.getAttribute('data-reading-question'), item, result.correct, feedback);
 }
 
 function fdReadingQuestionOpen(host, load, save){
@@ -143,6 +144,24 @@ function fdReadingQuestionOpen(host, load, save){
    this one cannot see, so spa_index.html hands the function across once it is injected. */
 var fdReadingQuestionLead=null;
 
+function fdReadingQuestionReplaySave(save, source, entrySource){
+  if(!save || !source || source!==entrySource) return save;
+  return function(id,item,correct,feedback){
+    save(id,item,correct);
+    var status=cwReadingReplaySchedule(source,id,Date.now());
+    var messages={
+      scheduled:'This follow-up will come back in Daily Review in 3 days in this browser.',
+      pending:'This follow-up is already scheduled in Daily Review in this browser.',
+      complete:'You already completed this follow-up in Daily Review.',
+      unavailable:'This browser couldn’t save a Daily Review reminder.'
+    };
+    var note=feedback.ownerDocument.createElement('p');
+    note.className='fd-rq__note';
+    note.textContent=messages[status];
+    feedback.appendChild(note);
+  };
+}
+
 /* The section title an element opens, or ''. On a page written without h2s the bold label that
    starts a paragraph is the title, by the reading guide's own rule, so a question ends the same
    section "On this page" lists. */
@@ -167,11 +186,11 @@ function fdMountReadingQuestions(body, placements, options){
     if(!node) continue;
     while(node.nextElementSibling&&!fdReadingQuestionSection(node.nextElementSibling,byLead)) node=node.nextElementSibling;
     node.insertAdjacentHTML('afterend', fdReadingQuestionHostHtml(placements[p].id));
-    (function(host){
+    (function(host,save){
       host.addEventListener('toggle',function(){
-        if(host.open) fdReadingQuestionOpen(host, opts.load||fdReadingQuestionLoad, opts.save);
+        if(host.open) fdReadingQuestionOpen(host, opts.load||fdReadingQuestionLoad, save);
       });
-    })(node.nextElementSibling);
+    })(node.nextElementSibling,fdReadingQuestionReplaySave(opts.save,placements[p].replayFrom,opts.replayFrom));
     mounted++;
   }
   return mounted;

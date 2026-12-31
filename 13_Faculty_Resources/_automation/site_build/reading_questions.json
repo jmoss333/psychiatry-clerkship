@@ -10,6 +10,7 @@
     { "page": "t_mood.md", "question": "qb_mood_006", "after": "Differential & can't-miss mimics" },
     { "page": "t_mood.md", "question": "qb_mood_015", "after": "Disposition & discharge essentials" },
     { "page": "t_anxiety.md", "question": "qb_anx_001", "after": "Differential & can't-miss mimics" },
-    { "page": "t_anxiety.md", "question": "qb_anx_014", "after": "Exam treatment anchors" }
+    { "page": "t_anxiety.md", "question": "qb_anx_014", "after": "Exam treatment anchors" },
+    { "page": "t_neurodev.md", "question": "qb_cdev_003", "after": "Differential & can't-miss mimics", "replayFrom": "qb_chd_001" }
   ]
 }

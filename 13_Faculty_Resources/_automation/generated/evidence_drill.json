@@ -738,13 +738,13 @@
      "key": "A"
     },
     {
-     "t": "Haselden et al. · 2019 · Psychiatr Serv",
-     "sourceId": "haselden-2019-family-involvement-followup",
+     "t": "Engel · 1977 · Science",
+     "sourceId": "engel-1977-biopsychosocial-model",
      "key": "B"
     },
     {
-     "t": "Lam et al. · 2024 · Can J Psychiatry",
-     "sourceId": "lam-2024-canmat-mdd",
+     "t": "Spitzer et al. · 2006 · Arch Intern Med",
+     "sourceId": "spitzer-2006-gad7",
      "key": "C"
     },
     {
@@ -777,14 +777,14 @@
      "key": "A"
     },
     {
-     "t": "Simmonds-Buckley et al. · 2019 · Behav Ther",
-     "sourceId": "simmonds-buckley-2019",
-     "key": "B"
-    },
-    {
      "t": "Välimäki et al. · 2025 · Cochrane Database Syst Rev",
      "c": true,
      "sourceId": "valimaki-2025-post-incident-debriefing-cochrane",
+     "key": "B"
+    },
+    {
+     "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
+     "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
      "key": "C"
     },
     {
@@ -812,24 +812,24 @@
    "stem": "This claim on safety_events.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Elkin et al. · 1989 · Arch Gen Psychiatry",
-     "sourceId": "elkin-1989-tdcrp",
+     "t": "Camacho-Gomez et al. · 2020 · Schizophr Bull",
+     "sourceId": "camacho-gomez-2020",
      "key": "A"
     },
     {
-     "t": "Goldstein et al. · 2024 · Perm J",
-     "sourceId": "goldstein-2024",
+     "t": "Ferguson et al. · 2026 · Crisis",
+     "sourceId": "ferguson-2026",
      "key": "B"
+    },
+    {
+     "t": "Jonas et al. · 2014 · JAMA",
+     "sourceId": "jonas-2014-aud-pharmacotherapy",
+     "key": "C"
     },
     {
      "t": "Marcus et al. · 2018 · Psychiatr Serv",
      "c": true,
      "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
-     "key": "C"
-    },
-    {
-     "t": "Penzenik et al. · 2026 · J Rural Health",
-     "sourceId": "penzenik-2026",
      "key": "D"
     }
    ],
@@ -1692,13 +1692,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Hamann et al. · 2005 · Am J Psychiatry",
-     "sourceId": "hamann-2005-shared-decisions-schizophrenia",
+     "t": "U.S. Food and Drug Administration · 2026",
+     "sourceId": "fda-prozac-label-maoi-switching",
      "key": "A"
     },
     {
-     "t": "Lieberman et al. · 2005 · The New England Journal of Medicine",
-     "sourceId": "lieberman-2005-catie",
+     "t": "Schünemann et al. · 2025 · Clin Psychol Eur",
+     "sourceId": "schunemann-2025",
      "key": "B"
     },
     {
@@ -1732,18 +1732,18 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Sullivan et al. · 2020 · Am J Emerg Med",
-     "sourceId": "sullivan-2020-ketamine-agitation-meta",
+     "t": "Batelaan et al. · 2017 · BMJ",
+     "sourceId": "batelaan-2017-antidepressant-discontinuation-anxiety",
      "key": "A"
+    },
+    {
+     "t": "Reinares et al. · 2008 · Bipolar Disord",
+     "sourceId": "reinares-2008-caregiver-psychoeducation-bipolar",
+     "key": "B"
     },
     {
      "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
      "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
-     "key": "B"
-    },
-    {
-     "t": "Varese et al. · 2025 · Health Technol Assess",
-     "sourceId": "varese-2025",
      "key": "C"
     },
     {

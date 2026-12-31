@@ -360,6 +360,7 @@ function fdParamsWithoutRoute(search,frameRef){
   /* Passage context belongs to the current reading, never the next activity iframe. */
   params.delete('guideFind');
   params.delete('guideSection');
+  params.delete('replayFrom');
   params.delete('handoffFocus');
   if(params.has('station')){
     if(fdOwn(FD_OSCE_CIRCUITS,params.get('station'))) params.delete('round');
