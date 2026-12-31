@@ -8,7 +8,7 @@ An evidence reference for the inpatient stay, admission through discharge — fo
 
 ### Strongest Evidence
 
-The **Columbia-Suicide Severity Rating Scale (C-SSRS)** is the most widely endorsed tool. A 2025 meta-analysis found prior suicidal behavior predicted future attempts (pooled OR 3.14, 95% CI 1.86–5.31), and in an inpatient cohort of 1,055 adults, the C-SSRS demonstrated AUC = 0.757 for post-discharge suicide-related behavior. The Joint Commission (NPSG 15.01.01, which requires a validated screening tool but names none) accepts the C-SSRS, and the VA/DoD 2024 Clinical Practice Guideline endorses it for screening. However, a systematic review using GRADE found that **no instrument fulfilled requirements for sufficient diagnostic accuracy** (sensitivity >80% and specificity >50%).
+The **Columbia-Suicide Severity Rating Scale (C-SSRS)** is the most widely endorsed tool. A 2025 meta-analysis found prior suicidal behavior predicted future attempts (pooled OR 3.14, 95% CI 1.86–5.31), and in an inpatient cohort of 1,055 adults, the C-SSRS demonstrated AUC = 0.757 for post-discharge suicide-related behavior. The Joint Commission accepts the C-SSRS (its suicide-risk requirement asks for a validated screening tool but names none; since January 1, 2026 it is National Performance Goal 8 for hospitals, and NPSG 15.01.01 for behavioral health care organizations), and the VA/DoD 2024 Clinical Practice Guideline endorses it for screening. However, a systematic review using GRADE found that **no instrument fulfilled requirements for sufficient diagnostic accuracy** (sensitivity >80% and specificity >50%).
 
 The **SAD PERSONS scale should not be used**: multiple studies demonstrate it performs no better than chance (AUC 0.55–0.59), with sensitivity as low as 1% for repeat self-harm. The VA/DoD 2024 guideline explicitly excludes it.
 
@@ -22,7 +22,7 @@ The Doupnik et al. (2020) meta-analysis of 14 studies found brief inpatient/acut
 
 ### Current Controversies
 
-A major paradigm shift is underway: **prediction versus prevention**. Hawton et al. (2022, Lancet Psychiatry) argue for shifting from risk prediction to therapeutic assessment, formulation, and risk management. UK/NICE and Australian/New Zealand guidelines now advise against using risk scales for prediction and treatment allocation, while US and European guidelines still endorse structured tools as adjuncts. Nearly 90% of UK mental health patients who died by suicide were rated as no/low risk at their last clinical contact.
+A major paradigm shift is underway: **prediction versus prevention**. Hawton et al. (2022, Lancet Psychiatry) argue for shifting from risk prediction to therapeutic assessment, formulation, and risk management. UK/NICE and Australian/New Zealand guidelines now advise against using risk scales for prediction and treatment allocation, while US and European guidelines still endorse structured tools as adjuncts. In the UK national inquiry, clinicians had rated immediate suicide risk as low or not present at the final contact in 81% of mental health patients who later died by suicide (2013–2023; [NCISH Annual Report 2026](https://sites.manchester.ac.uk/ncish/reports/annual-report-2026/)).
 
 ### Practical Recommendations
 
@@ -66,20 +66,20 @@ A narrative review found that 67% of HCR-20 studies focused on predictive validi
 
 ### Strongest Evidence
 
-**Verbal de-escalation is first-line treatment** per APA and AAEP Project BETA guidelines; by the Project BETA workgroup's consensus, it can frequently succeed in less than 5 minutes. A cluster randomized study across all Slovenian psychiatric hospitals found de-escalation training reduced aggressive events by **73%** (IRR 0.268) and physical restraints by **70%** (IRR 0.304). However, Cochrane reviews found **no RCTs** of de-escalation techniques for psychosis-induced aggression.
+**Verbal de-escalation is first-line treatment** per APA and AAEP Project BETA guidelines; by the Project BETA workgroup's consensus, it can frequently succeed in less than 5 minutes. A cluster randomized study across all Slovenian psychiatric hospitals found de-escalation training reduced aggressive events by **73%** (IRR 0.268) and physical restraints for aggression by **70%** (IRR 0.304); restraint for other reasons did not fall. However, Cochrane reviews found **no RCTs** of de-escalation techniques for psychosis-induced aggression.
 
 When pharmacotherapy is needed, a landmark **individual participant data network meta-analysis** (Siafis et al., *Lancet Psychiatry* 2026; 2,705 participants, 13 RCTs) provides the most comprehensive comparison. Read the table below with the authors' own caveat in view: they rated confidence in these estimates **very low** (CINeMA), chiefly for imprecision and heterogeneity, and concluded only that combinations "might be among the most effective options." The intervals are wide — the top estimate spans a 17-fold range.
 
-| Agent/Class | Effectiveness vs. Haloperidol (Moderate Agitation) | Key Considerations |
-| --- | --- | --- |
-| Antipsychotic + BZD combinations | OR 12.93 (3.00–50.91) | Most effective; monitor for hypotension |
-| Benzodiazepines (midazolam, lorazepam) | OR 5.52 (1.37–21.02) | Fastest onset (midazolam 8.5 min); respiratory depression risk |
-| Other antipsychotics (droperidol, olanzapine, haloperidol+promethazine) | OR 4.54 (1.35–14.45) | Olanzapine well-tolerated; droperidol comparable |
-| Haloperidol monotherapy | Reference | Least effective; EPS risk |
+| Agent/Class | Effectiveness vs. Haloperidol (Moderate Agitation) | Effectiveness vs. Haloperidol (Severe Agitation) | Key Considerations |
+| --- | --- | --- | --- |
+| Antipsychotic + BZD combinations | OR 12.93 (3.00–50.91) | OR 4.86 (1.28–17.54) | Most effective; monitor for hypotension |
+| Benzodiazepines (midazolam, lorazepam) | OR 5.52 (1.37–21.02) | OR 2.09 (0.58–6.99), uncertain | Fastest onset (midazolam 8.5 min); respiratory depression risk |
+| Other antipsychotics (droperidol, olanzapine, haloperidol+promethazine) | OR 4.54 (1.35–14.45) | OR 1.70 (0.62–4.59), uncertain | Olanzapine well-tolerated; droperidol comparable |
+| Haloperidol monotherapy | Reference | Reference | Least effective; EPS risk |
 
 ### Landmark Studies
 
-The **TREC trials** established haloperidol + promethazine as superior to haloperidol alone (NNT = 6 for tranquility at 20 min), with all 10 dystonia cases occurring in the haloperidol-alone group — the trial was stopped early. The TREC-India trial found IM olanzapine and IM haloperidol + promethazine were similarly effective at 15 minutes, but olanzapine required significantly more additional drugs (43% vs. 21%).
+The **TREC trials** established haloperidol + promethazine as superior to haloperidol alone (NNT = 6 for tranquility at 20 min; no difference after 20 minutes), with all 10 dystonia cases occurring in the haloperidol-alone group — the trial was stopped early. The TREC-India trial found IM olanzapine and IM haloperidol + promethazine were similarly effective at 15 minutes, but olanzapine required significantly more additional drugs (43% vs. 21%).
 
 **Inhaled loxapine** achieves peak plasma concentration in ~2 minutes and was significantly faster than IM aripiprazole in the PLACID trial (median 50 vs. 60 min to response; P = 0.0005), but carries a black box warning for bronchospasm and requires REMS enrollment.
 
@@ -101,13 +101,13 @@ The **TREC trials** established haloperidol + promethazine as superior to halope
 
 ### Key Evidence Summary
 
-The 2026 network meta-analysis confirmed that **treatment effect differences between agents are smaller in severe agitation** than moderate agitation (ratio of ORs 0.38, 95% CI 0.17–0.80), meaning agent selection matters more for moderately agitated patients. Confidence in all estimates was low to very low.
+In the 2026 network meta-analysis, **only the antipsychotic + benzodiazepine combination was clearly more effective than haloperidol in severe agitation** (OR 4.86, 95% CrI 1.28–17.54); results for benzodiazepines alone and for other antipsychotics were uncertain (§3). Confidence in these estimates was very low.
 
 For **methamphetamine-related agitation**, IV midazolam 5 mg + droperidol 5 mg achieved adequate sedation at 10 min in 85% vs. 47% (droperidol alone) and 50% (olanzapine alone).
 
 ### Current Controversies
 
-- **Ketamine** for agitation is emerging but limited to ACEP Level C consensus recommendations; a network meta-analysis ranked it highest for effectiveness (SUCRA 93%) but with very low confidence
+- **Ketamine** for agitation is emerging. ACEP's severe-agitation policy (approved October 2023) gives it a Level C consensus recommendation, for when safety is a concern. Its Level B advice is droperidol plus midazolam, or an atypical antipsychotic plus midazolam (but never IM olanzapine with an IM benzodiazepine; see §3). A network meta-analysis ranked ketamine highest for effectiveness (SUCRA 93%) in severely agitated emergency-department adults, with concerns about study quality and imprecision
 
 - **IV vs. IM route**: IV combinations may be faster but carry greater hemodynamic risks; most guidelines recommend avoiding IV treatments
 
@@ -117,7 +117,7 @@ For **methamphetamine-related agitation**, IV midazolam 5 mg + droperidol 5 mg a
 
 ## 5. Seclusion and Restraint
 
-Seclusion/restraint (S/R) may only be used as **last-resort interventions** per APA and Joint Commission standards. PTSD incidence after S/R ranges from 25–47%. Mechanical restraints have been associated with asphyxiation, cardiac arrest, and pulmonary embolism.
+Seclusion/restraint (S/R) may only be used as **last-resort interventions** per APA and Joint Commission standards. PTSD incidence after S/R ranges from 25–47%. Deaths have been reported during coercive measures, mainly restraint: a systematic review of 67 studies, mostly case reports and case series, found cardiac arrest from chest compression in 14, cardiac arrest from strangulation in 9, and pulmonary embolism in 8 (Kersting et al., 2019). How often this happens is not known.
 
 The **Six Core Strategies (6CS)** for S/R reduction have the strongest implementation evidence: a multisite study of 43 facilities found the stabilized implementation group reduced seclusion hours by 19% and proportion restrained by 30%. CMS public reporting reduced restraint duration by 49% and seclusion by 54%. Pennsylvania State hospitals report a nearly 10-year cessation of S/R use through continuous 6CS adherence.
 
@@ -129,9 +129,9 @@ The **Six Core Strategies (6CS)** for S/R reduction have the strongest implement
 
 The **Confusion Assessment Method (CAM)** remains the gold standard for delirium detection, with sensitivity 94–100%, specificity 90–95%, and interrater reliability κ = 0.92. A 2023 meta-analysis in hospitalized older adults found the CAM had the highest specificity (0.98) of three bedside tools, with a sensitivity (0.80) comparable to the 4AT and Nu-DESC. Only 12–35% of delirium cases are recognized through routine clinical documentation.
 
-**Multicomponent non-pharmacological prevention** is the cornerstone of management. A meta-analysis of 14 HELP-based studies (Hshieh et al., 2018) showed **53% lower odds of incident delirium** (OR 0.47, 95% CI 0.37–0.59). The SCCM PADIS guidelines conditionally recommend these interventions.
+**Multicomponent non-pharmacological prevention** is the cornerstone of management. A meta-analysis of 14 HELP-based studies (Hshieh et al., 2018) showed **53% lower odds of incident delirium** (OR 0.47, 95% CI 0.37–0.59). The APA guideline (2025) recommends them (1B), and the SCCM PADIS guideline (2018) does so conditionally for ICU patients.
 
-**Antipsychotics do not improve delirium outcomes.** The MIND-USA trial (n=566) found no difference in days alive without delirium or coma with haloperidol or ziprasidone vs. placebo. The AID-ICU trial (n=1,000) similarly found no significant difference in the primary outcome. Long-term MIND-USA follow-up showed no benefit at 3 or 12 months. The PADIS guidelines recommend **against** routine antipsychotic use for delirium.
+**Antipsychotics have not been shown to shorten delirium.** The MIND-USA trial (n=566) found no difference in days alive without delirium or coma with haloperidol or ziprasidone vs. placebo. The AID-ICU trial (n=1,000) similarly found no significant difference in its primary outcome, days alive and out of the hospital at 90 days. Deaths at 90 days, a secondary outcome, were lower with haloperidol (36.3% vs. 43.3%; adjusted difference −6.9 percentage points, 95% CI −13.0 to −0.6), a finding that needs confirmation. Long-term MIND-USA follow-up showed no benefit at 3 or 12 months. The APA's 2025 delirium guideline recommends **against** using antipsychotics to prevent delirium or hasten its resolution (1C), and suggests not using melatonin or ramelteon to prevent or treat it (2C). For ICU patients, the 2018 PADIS guideline suggested against routine antipsychotic use; its 2025 focused update could not make a recommendation on antipsychotics.
 
 **Dexmedetomidine** has the strongest pharmacological evidence, in mechanically ventilated adults: a meta-analysis of 77 RCTs found it reduced delirium risk (RR 0.67, 95% CI 0.55–0.81) compared to other sedatives, though with increased bradycardia and hypotension.
 
@@ -153,11 +153,11 @@ The **Confusion Assessment Method (CAM)** remains the gold standard for delirium
 
 ### Strongest Evidence
 
-Catatonia prevalence in acute psychiatric inpatient settings is **9–20%**, with mood disorders (not schizophrenia) being the most common underlying condition. The **Bush-Francis Catatonia Rating Scale (BFCRS)** is the most widely used and recommended instrument, with a screening cutoff of ≥2 items. Notably, the BFCRS identifies substantially more cases than DSM-5 criteria alone (18.3% vs. 6.6% prevalence in one study).
+A 2018 meta-analysis put catatonia prevalence at **9.0%** across clinical samples (95% CI 6.9–11.7) and at 5.7% in mixed psychiatric samples, with very high heterogeneity. A screening study in one acute mental health unit found 18.3%. The **Bush-Francis Catatonia Rating Scale (BFCRS)** is the most widely used and recommended instrument, with a screening cutoff of ≥2 items. Notably, the BFCRS identifies substantially more cases than DSM-5 criteria alone (18.3% vs. 6.6% prevalence in one study).
 
-**Lorazepam** is effective in up to 90% of acute catatonia cases. A 2026 meta-analysis (Bot et al., 53 studies, predominantly case series) found an overall remission rate of 55% and response rate of 77%, with a mean BFCRS reduction of 11.88 points (Cohen's d = −3.15). The lorazepam challenge test (2 mg IV) is both diagnostic and therapeutic.
+**Lorazepam** and other benzodiazepines are first-line; the BAP guideline gives response rates of 66–100% in Western studies. A 2026 meta-analysis (Bot et al., 53 studies, predominantly case series) found an overall remission rate of 55% and response rate of 77%, with a mean BFCRS reduction of 11.88 points (Cohen's d = −3.15). The lorazepam challenge test (2 mg IV) is both diagnostic and therapeutic.
 
-**ECT** is the definitive treatment, with response rates of **80–100%**, including up to 60% of benzodiazepine non-responders. The FDA reclassified ECT devices in 2018 as indicated for catatonia. Effects can be expected after 4–6 sessions; bitemporal placement is generally preferred.
+**ECT** is the definitive treatment, with response rates of **59–100%** (BAP guideline). The FDA reclassified ECT devices in 2018 as indicated for catatonia. In the studies the guideline reviewed, courses averaged 9 sessions (range 3–35); the number should follow response. It says bilateral ECT should be considered, and found no study comparing bilateral with unilateral placement.
 
 ### Differentiating Catatonia from NMS
 
@@ -265,7 +265,7 @@ Implementation remains poor despite strong guideline recommendations. Key barrie
 
 ### Strongest Evidence
 
-The 2022 Cochrane review (33 RCTs, 12,242 participants) found individualized discharge planning reduced readmissions (RR 0.89, 95% CI 0.81–0.97) and shortened length of stay (MD −0.73 days), though evidence for psychiatric populations specifically was limited. Effective components include pre- and post-discharge psychoeducation, structured needs assessments, medication reconciliation, transition managers, and inpatient-outpatient provider communication.
+The 2022 Cochrane review (33 RCTs, 12,242 participants) found that, in people admitted for a medical condition, individualized discharge planning reduced readmissions (RR 0.89, 95% CI 0.81–0.97) and shortened length of stay (MD −0.73 days), though evidence for psychiatric populations specifically was limited. Effective components include pre- and post-discharge psychoeducation, structured needs assessments, medication reconciliation, transition managers, and inpatient-outpatient provider communication.
 
 **Scheduling an outpatient appointment** at discharge is significantly associated with attending follow-up, regardless of pre-admission engagement level. Patients with no prior outpatient care were three times more likely to follow up within 7 days when an appointment was scheduled.
 
@@ -295,7 +295,7 @@ Thirty-day psychiatric readmission rates range from 7–17% across studies. The 
 
 Unmet social needs stack **dose-dependently**: in an all-cause analysis of US hospital readmissions (not limited to psychiatric admissions), 30-day readmission climbed from ~11.5% for patients with no documented social risk to ~63.5% for those with five domains of need (adjusted OR up to ~12.55; Bensken et al., *JGIM* 2021; doi:10.1007/s11606-021-06646-3). This reframes the social history as a readmission-risk instrument, not a formality — and ties directly to §11's finding that follow-up within 7 days of discharge is associated with reduced suicide risk.
 
-**Critical Time Intervention (CTI)** has the strongest RCT evidence for readmission reduction. The landmark Herman et al. trial (n=150, formerly homeless with SMI) found CTI significantly reduced rehospitalization (OR 0.11, 95% CI 0.01–0.96) and homelessness (OR 0.22). In a non-randomised comparison with a pre-implementation cohort, Brief CTI was associated with lower 30-day readmission (28% vs 47%, P < .001; Shaffer et al., 2015).
+**Critical Time Intervention (CTI)** has the strongest RCT evidence for readmission reduction. The landmark Herman et al. trial (n=150, formerly homeless with SMI) found CTI significantly reduced rehospitalization (OR 0.11, 95% CI 0.01–0.96) and homelessness (OR 0.22) during the last 18 weeks of an 18-month follow-up. The rehospitalization estimate is very imprecise. In a non-randomised comparison with a pre-implementation cohort, Brief CTI was associated with lower 30-day readmission (28% vs 47%, P < .001; Shaffer et al., 2015). Over longer follow-up, the difference was not significant (44% vs 52%).
 
 However, meta-analyses of transitional interventions overall show **modest, often non-significant** effects on readmission (pooled OR 0.76, 95% CI 0.55–1.05). The **ENRICH trial** (n=590), the definitive RCT of peer support for psychiatric discharge, found **no significant effect** on readmission (RR 0.97, 95% CI 0.82–1.14).
 
@@ -315,7 +315,7 @@ However, meta-analyses of transitional interventions overall show **modest, ofte
 
 ### Post-Discharge Follow-Up
 
-The **Safety Planning Intervention with structured telephone follow-up (SPI+)**, studied in suicidal VHA emergency-department patients not requiring admission, was associated with 45% fewer suicidal behaviors over 6 months and more than double the odds of engaging in outpatient care. The VA/DoD 2024 guideline recommends periodic caring communications for 12 months post-discharge, with moderate-quality evidence showing a 43% reduction in suicide attempts at 1 year.
+The **Safety Planning Intervention with structured telephone follow-up (SPI+)**, studied in suicidal VHA emergency-department patients not requiring admission, was associated with 45% fewer suicidal behaviors over 6 months and more than double the odds of engaging in outpatient care. The VA/DoD 2024 guideline suggests (a weak recommendation) periodic caring communications for 12 months after a hospitalization related to suicide risk, with moderate-quality evidence showing a 43% reduction in suicide attempts at 1 year.
 
 <section class="bedside-case visual-practice" id="study-denominators" aria-labelledby="study-question">
 <header><p class="case-kicker">Read the study · Six months after an emergency department visit</p><h3 id="study-question">Thirty-six versus twenty-four. Which group had the higher rate?</h3><p>On rounds, a student reads out the number of patients with documented suicidal behavior after discharge. “There were more in the group that got follow-up. Am I reading that right?”</p></header>
@@ -333,7 +333,7 @@ The **Safety Planning Intervention with structured telephone follow-up (SPI+)**,
 <button type="button" class="case-link" data-study-reset>Start again</button></div>
 </section>
 
-Telehealth follow-up shows promise: the ATTEND pilot reduced wait times by 18.6 days and showed lower readmission rates (5% vs. 19%). Telehealth partial hospitalization was as effective as in-person treatment with higher completion rates (72.9% vs. 62.3%).
+Telehealth follow-up shows promise: in the ATTEND pilot, which saw 16 patients, wait times fell by a mean of 18.6 days and readmission was lower than the general inpatient rate (5% vs. 19%). Telehealth partial hospitalization was as effective as in-person treatment with higher completion rates (72.9% vs. 62.3%).
 
 ### Collaborative Care
 
@@ -370,14 +370,14 @@ The **DIAMOND initiative** highlights the implementation gap: despite increased 
 | Inpatient suicide prevention | Environmental safety (MHEOCC) | 67% reduction in inpatient suicide | Before–after, system-wide — Watts 2012; sustained Watts 2017 (§1) |
 | Post-discharge suicide prevention | Brief CBT for suicidal inpatients | 60% reduction in the *odds* of an attempt (NNT=7) | RCT, n=200 — Diefenbach 2024 (§1) |
 | Violence risk (imminent) | BVC/DASA screening | Hedges' g = 1.04–1.35 | Meta-analysis, 31 studies — Dickens 2020 (§2) |
-| Agitation pharmacotherapy | Antipsychotic + BZD combination | OR 12.93 vs. haloperidol alone (95% CrI 3.00–50.91) | IPD network meta-analysis, 13 RCTs — Siafis 2026; authors' confidence **very low** (§3) |
+| Agitation pharmacotherapy | Antipsychotic + BZD combination | OR 12.93 vs. haloperidol alone in moderate agitation (95% CrI 3.00–50.91); OR 4.86 in severe (1.28–17.54) | IPD network meta-analysis, 13 RCTs — Siafis 2026; authors' confidence **very low** (§3) |
 | Delirium prevention | Multicomponent non-pharmacological (HELP) | 53% lower odds of incident delirium | Meta-analysis, 14 studies — Hshieh 2018 (§6) |
-| Catatonia treatment | Lorazepam → ECT | 77% response / 55% remission (BZD); 80–100% (ECT) | Case series and open studies — Bot 2026 (§7) |
+| Catatonia treatment | Lorazepam → ECT | 77% response / 55% remission (BZD); 59–100% response (ECT) | Case series and open studies — Bot 2026; BAP guideline 2023 (§7) |
 | Capacity assessment | MacCAT-T | ICC 0.91–0.98 | One validation study (Spanish version); no pooled estimate (§8) |
 | Reducing compulsory admissions | Advance statements | Significant RR reduction | Meta-analysis — de Jong 2016 (§9) |
 | Family intervention | Family psychoeducation | OR 0.18 for relapse at 12 months | Network meta-analysis, 90 RCTs — Rodolico 2022 (§10) |
-| Discharge planning | Individualized planning | RR 0.89 for readmission | Cochrane review 2022, 33 RCTs (§11) |
-| Readmission reduction | Critical Time Intervention | OR 0.11 for rehospitalization | RCT, n=150 — Herman et al. (§12) |
+| Discharge planning | Individualized planning | RR 0.89 for readmission, in people admitted for a medical condition | Cochrane review 2022, 33 RCTs (§11) |
+| Readmission reduction | Critical Time Intervention | OR 0.11 for rehospitalization in the last 18 weeks of follow-up (95% CI 0.01–0.96) | RCT, n=150 — Herman et al. (§12) |
 | Collaborative care | CoCM (IMPACT model) | OR 3.45 for treatment response | RCT, n=1,801 — IMPACT trial (§13) |
 | Post-discharge follow-up | SPI + telephone follow-up | 45% fewer suicidal behaviors | Propensity-scored cohort — Stanley 2018 (§13) |
 
@@ -420,6 +420,8 @@ This table is an index, not a substitute for the sections it points to. Each § 
 - Hawton K, Lascelles K, Pitman A, Gilbert S, Silverman M. The Lancet. Psychiatry. 2022;9(11):922-928. doi:10.1016/S2215-0366(22)00232-2.
 
 - Knipe D, Padmanathan P, Newton-Howes G, Chan LF, Kapur N. Lancet (London, England). 2022;399(10338):1903-1916. doi:10.1016/S0140-6736(22)00173-8.
+
+- National Confidential Inquiry into Suicide and Safety in Mental Health. Annual Report 2026: UK patient and general population data, 2013–2023. University of Manchester (2026).
 
 - Fazel S, Runeson B. The New England Journal of Medicine. 2020;382(3):266-274. doi:10.1056/NEJMra1902944.
 
@@ -471,7 +473,7 @@ This table is an index, not a substitute for the sections it points to. Each § 
 
 - Yap CYL, Taylor DM, Knott JC, et al. Addiction (Abingdon, England). 2017;112(7):1262-1269. doi:10.1111/add.13780.
 
-- Nazarian DJ, Broder JS, Thiessen MEW, et al. Annals of Emergency Medicine. 2017;69(4):480-498. doi:10.1016/j.annemergmed.2017.01.036.
+- Thiessen MEW, Godwin SA, Hatten BW, et al. Annals of Emergency Medicine. 2024;83(1):e1-e30. doi:10.1016/j.annemergmed.2023.09.010.
 
 - deSouza IS, Thode HC, Shrestha P, et al. The American Journal of Emergency Medicine. 2022;51:363-373. doi:10.1016/j.ajem.2021.11.011.
 
@@ -480,6 +482,8 @@ This table is an index, not a substitute for the sections it points to. Each § 
 - The Joint Commission. Joint Commission (2024).
 
 - Chieze M, Hurst S, Kaiser S, Sentissi O. Frontiers in Psychiatry. 2019;10:491. doi:10.3389/fpsyt.2019.00491.
+
+- Kersting XAK, Hirsch S, Steinert T. Frontiers in Psychiatry. 2019;10:400. doi:10.3389/fpsyt.2019.00400.
 
 - Wieman DA, Camacho-Gonsalves T, Huckshorn KA, Leff S. Psychiatric Services (Washington, D.C.). 2014;65(3):345-51. doi:10.1176/appi.ps.201300210.
 
@@ -494,6 +498,10 @@ This table is an index, not a substitute for the sections it points to. Each § 
 - Marcantonio ER. The New England Journal of Medicine. 2017;377(15):1456-1466. doi:10.1056/NEJMcp1605501.
 
 - Devlin JW, Skrobik Y, Gélinas C, et al. Critical Care Medicine. 2018;46(9):e825-e873. doi:10.1097/CCM.0000000000003299.
+
+- Lewis K, Balas MC, Stollings JL, et al. Critical Care Medicine. 2025;53(3):e711-e727. doi:10.1097/CCM.0000000000006574.
+
+- Crone C, Fochtmann LJ, Ahmed I, et al. The American Journal of Psychiatry. 2025;182(9):880-884. doi:10.1176/appi.ajp.25182013.
 
 - Girard TD, Exline MC, Carson SS, et al. The New England Journal of Medicine. 2018;379(26):2506-2516. doi:10.1056/NEJMoa1808217.
 
@@ -672,4 +680,4 @@ This table is an index, not a substitute for the sections it points to. Each § 
 - Solberg LI, Crain AL, Maciosek MV, et al. Annals of Family Medicine. 2015;13(5):412-20. doi:10.1370/afm.1842.
 
 ---
-*Evidence summary for teaching; verify against current guidelines and primary sources before clinical use. Reviewed and attested by Joshua Moss, MD (2026-07-09). Joshua Moss, MD | Psychiatrist* · **Pending re-attestation:** Open Dialogue trial result, family-psychoeducation relapse figures and recommendation, family-involvement recommendation, and depression family-therapy evidence changed 2026-11-22 (Pilling 2026; Rodolico 2022; Haselden 2019; Lemmens 2009; Henken 2007)
+*Evidence summary for teaching; verify against current guidelines and primary sources before clinical use. Reviewed and attested by Joshua Moss, MD (2026-07-09). Joshua Moss, MD | Psychiatrist* · **Pending re-attestation:** figures, limits and sources corrected 2026-12-31 after a check of every figure against its paper (§1, §3–7, §11–13 and the summary table)
