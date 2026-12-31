@@ -16,9 +16,10 @@ names either the phrases that carry it onto the card (`card`) or why it is left 
         a label with no such section says so, and the pin agrees;
     C3  every `card` phrase appears on the card;
     C4  every statement has `card` phrases or a `notOnCard` reason, never neither or both;
-    C5  every line on the card carries at least one statement's phrase, so the card claims
-        nothing its label does not say. A card whose label lists only hypersensitivity
-        carries the one line NONE_LISTED;
+    C5  every line on the card carries at least one statement's phrase, and the card's lines are
+        exactly the `lines` recorded beside the statements. A phrase cannot vouch for words
+        added next to it, so any new wording has to be put beside the label's own text. A card
+        whose label lists only hypersensitivity carries the one line NONE_LISTED;
     C6  the list is a label fact (class L), like the boxed warning summary: this gate holds it
         to the label, so adding it does not reopen a signed card. A new wording still needs
         Josh's approval of the pull request that carries it.
@@ -113,6 +114,9 @@ def check(pharmacy, pins, statements):
             if lines != [fixed]:
                 findings.append("C5 %s: nothing to carry over, so the list must read only %r" % (rid, fixed))
             continue
+        if entry.get("lines") != lines:
+            findings.append("C5 %s: the card's wording is not the wording recorded beside its label "
+                            "statements (`lines`); check it against the label, then record it" % rid)
         for line in lines:
             if not any(phrase in fold(line) for phrase in phrases):
                 findings.append("C5 %s: no label statement stands behind %r" % (rid, line))

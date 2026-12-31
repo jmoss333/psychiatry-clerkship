@@ -36,7 +36,7 @@ def world():
         "otcol": {"setId": "s-3", "sections": {"WARNINGS SECTION": "dd"},
                   "codes": {"WARNINGS SECTION": "34071-1"}}}}
     statements = {"agents": {
-        "examplol": {"sections": {"4": section_hash(LABEL)}, "statements": [
+        "examplol": {"sections": {"4": section_hash(LABEL)}, "lines": ["Use with pimozide."], "statements": [
             {"quote": "Examplol is contraindicated in patients: taking pimozide", "card": ["pimozide"]},
             {"quote": "with known hypersensitivity to examplol", "notOnCard": "hypersensitivity"}]},
         "plainol": {"sections": {"CONTRAINDICATIONS SECTION": "cc"}, "statements": [
@@ -78,7 +78,7 @@ def case_card_leaves_out_a_statement():
     # The haloperidol and sertraline gap of 2026-12-31: the label says it, the card does not.
     def drop(p, i, s):
         p["records"][0]["contraindications"] = ["Use with other drugs."]
-    assert found(drop) == ["C3", "C5"]
+    assert found(drop) == ["C3", "C5", "C5"]
 
 
 def case_label_moved():
@@ -92,8 +92,15 @@ def case_statement_needs_exactly_one_answer():
 
 
 def case_card_claims_more_than_the_label():
-    assert found(lambda p, i, s: p["records"][0]["contraindications"].append("Red hair.")) == ["C5"]
+    assert found(lambda p, i, s: p["records"][0]["contraindications"].append("Red hair.")) == ["C5", "C5"]
     assert found(lambda p, i, s: p["records"][1].update(contraindications=["Red hair."])) == ["C5"]
+
+
+def case_a_phrase_cannot_vouch_for_words_beside_it():
+    def add(p, i, s):
+        p["records"][0]["contraindications"] = ["Use with pimozide or in people with red hair."]
+    assert found(add) == ["C5"]
+    assert found(lambda p, i, s: s["agents"]["examplol"].pop("lines")) == ["C5"]
 
 
 def case_not_a_label_fact():
