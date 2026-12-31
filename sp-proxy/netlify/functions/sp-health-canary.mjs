@@ -287,10 +287,11 @@ async function probeActor({
   studentPasscode,
   caseId,
   encounterId,
+  beforeConverse,
   setTimeoutImpl,
   clearTimeoutImpl,
 }) {
-  const body = await fetchJsonLeg({
+  const post = (payload, timeoutMs) => fetchJsonLeg({
     fetchImpl,
     url: `${siteOrigin}/api/sp`,
     init: {
@@ -301,22 +302,29 @@ async function probeActor({
         Accept: 'application/json',
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        caseId,
-        encounterId,
-        message: ACTOR_PROBE_MESSAGE,
-        mode: 'converse',
-        turnId: 1,
-        turns: [],
-      }),
+      body: JSON.stringify(payload),
       redirect: 'error',
     },
     codes: ACTOR_LEG_CODES,
-    timeoutMs: ACTOR_TIMEOUT_MS,
+    timeoutMs,
     bodyLimit: ACTOR_BODY_LIMIT,
     setTimeoutImpl,
     clearTimeoutImpl,
   });
+  const opening = await post({ caseId, encounterId, mode: 'open', turnId: 0 }, REQUEST_TIMEOUT_MS);
+  if (typeof opening?.transcriptReceipt !== 'string' || !opening.transcriptReceipt) {
+    throw new CanaryFailure('actor_contract');
+  }
+  beforeConverse();
+  const body = await post({
+    caseId,
+    encounterId,
+    message: ACTOR_PROBE_MESSAGE,
+    mode: 'converse',
+    turnId: 1,
+    turns: [],
+    transcriptReceipt: opening.transcriptReceipt,
+  }, ACTOR_TIMEOUT_MS);
 
   if (!body
     || typeof body !== 'object'
@@ -402,18 +410,17 @@ export function createHealthCanary({
       // behaviour. So the canary uses a live actor POST exactly when learners
       // can, and never otherwise.
       //
-      // The clock stays out here rather than inside probeActor, so that function
-      // keeps returning nothing at all and the D6 argument above it holds
-      // literally: it has no return path a reply could ever travel.
+      // The opening handshake does not contribute to actor response latency.
       let replyLatencyBucket = 'not-probed';
       if (health.learnerReady) {
-        const startedAt = elapsedNow();
+        let startedAt;
         await probeActor({
           fetchImpl,
           siteOrigin,
           studentPasscode,
           caseId: selectProbeCaseId(health.caseIds, checkedAt),
           encounterId: newEncounterId(),
+          beforeConverse() { startedAt = elapsedNow(); },
           setTimeoutImpl,
           clearTimeoutImpl,
         });

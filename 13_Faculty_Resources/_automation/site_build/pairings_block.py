@@ -17,6 +17,14 @@ time rather than shipping a dead link to a learner. External kinds (book/audiobo
 podcast) are schema-supported but carry a verifiedOn/verifiedBy stamp and are P2, gated
 on the link check in the gap scan's §6 step 1.
 
+A "listen" item may also name a page (2026-12-26, Dr. Moss's choice for Week 6): one of the
+library's own readings, heard in its AI narration. Whether a narration is live depends on the
+site and on the page's signature, so resolve() is given the live ones and leaves the line out
+while there is none, and the build log names it. The line links to the reading, which has its own
+Listen box, and is marked data-narration, so that the listening bar (fd_player.js) puts a Play
+button beside it, as every other week's line has. The page names the reading, never the file: the
+bar takes that from the site's own list of live narrations (narration_index.py).
+
 Collapsible by faculty decision (Dr. Moss, 2026-09-04): the block ships as a <details>
 element collapsed by default, so a week page a learner skims is not made longer by it,
 while the <summary> still names the week's topic. <details>/<summary> is natively
@@ -108,14 +116,18 @@ def load_site_titles(lib_root):
     return {(page["kind"], page["slug"]): page["title"] for page in document["pages"]}
 
 
-def resolve(data, lib_root):
+def resolve(data, lib_root, voices=None):
     """Attach audio_oe titles/durations/filenames and page/tool display titles.
+
+    voices: {page: {"src", "secs"}}, the narrations live on the site being built
+    (week_listening.narrations). A listen item that names a page is left out while that page has
+    none, and named in the result's "left_out".
 
     Returns a NEW dict; the caller's data is not mutated, so repeated calls are safe.
     """
     audio = load_audio_index(lib_root)
     titles = load_site_titles(lib_root)
-    pairings = []
+    pairings, left_out = [], []
     for pairing in data["pairings"]:
         items = []
         for item in pairing["items"]:
@@ -128,6 +140,11 @@ def resolve(data, lib_root):
                         % (pairing["id"], item["kind"], item.get("ref"), SHIPPED_PAGES)
                     )
                 item["title"] = titles[key]
+            if item.get("role") == "listen" and item.get("kind") == "page":
+                item["_voice"] = (voices or {}).get(item["ref"])
+                if not item["_voice"]:
+                    left_out.append("%s (%s)" % (item["ref"], pairing["id"]))
+                    continue
             if item.get("kind") == "audio_oe":
                 key = str(item.get("ref", "")).strip().lstrip("0") or "0"
                 row = audio.get(key)
@@ -146,6 +163,7 @@ def resolve(data, lib_root):
         pairings.append(pairing)
     out = dict(data)
     out["pairings"] = pairings
+    out["left_out"] = left_out
     return out
 
 
@@ -182,6 +200,18 @@ def _render_item(item):
     rather than navigating — the same shape landmark_trials_page.md uses for /audio/."""
     kind = item.get("kind")
     label = ROLE_LABEL.get(item.get("role"), item.get("role", ""))
+
+    if item.get("_voice"):
+        return (
+            '<li><strong>%s (%s)</strong> — <a href="?page=%s" data-narration>%s</a> '
+            '<span class="pairing-src">— AI narration</span></li>'
+            % (
+                _esc(label),
+                "%d:%02d" % divmod(item["_voice"]["secs"], 60),
+                _attr(item["ref"]),
+                _esc(item["title"]),
+            )
+        )
 
     if kind == "page":
         return '<li><strong>%s</strong> — <a href="?page=%s">%s</a></li>' % (
@@ -316,9 +346,11 @@ def inject_markdown(text, data, dst, audience):
 
 
 if __name__ == "__main__":
+    import week_listening
+
     here = os.path.dirname(os.path.abspath(__file__))
     lib = os.path.abspath(os.path.join(here, "..", "..", ".."))
-    _data = resolve(load(lib), lib)
+    _data = resolve(load(lib), lib, week_listening.narrations(lib, "ms3"))
     for _n in range(1, 7):
         print("---- week%d.md ----" % _n)
         print(render_markdown(pairing_for(_data, _n, "ms3"), _data.get("renderMode")))

@@ -18,9 +18,7 @@ The **SAD PERSONS scale should not be used**: multiple studies demonstrate it pe
 
 The **Diefenbach et al. (2024) RCT** in JAMA Psychiatry (n=200) is the largest inpatient suicide prevention trial: up to 4 sessions of Brief Cognitive Behavioral Therapy produced a **60% reduction in the odds of a post-discharge suicide attempt** (OR 0.40, 95% CI 0.20–0.80; NNT = 7 — at this event rate the reduction in risk is nearer 50%) and a 71% reduction in readmissions among patients without substance use disorders.
 
-The Doupnik et al. (2020) meta-analysis of 14 studies found brief inpatient/acute-care suicide prevention interventions reduced subsequent attempts (pooled OR 0.69) and increased linkage to follow-up (OR 3.04). The following figure summarizes these outcomes:
-
-Figure 2 Forest Plots for 3 Study Outcomes: Depression, Linkage to Follow-up Care, and Subsequent Suicide Attempts
+The Doupnik et al. (2020) meta-analysis of 14 studies found brief inpatient/acute-care suicide prevention interventions reduced subsequent attempts (pooled OR 0.69) and increased linkage to follow-up (OR 3.04).
 
 ### Current Controversies
 
@@ -48,7 +46,7 @@ A major paradigm shift is underway: **prediction versus prevention**. Hawton et 
 
 For **imminent (24-hour) risk**, the **Brøset Violence Checklist (BVC)** and **Dynamic Appraisal of Situational Aggression (DASA)** have the best evidence. A meta-analysis of 31 studies (282,238 assessments; Dickens et al., 2020) found pooled effect sizes of Hedges' g = 1.35 (95% CI 1.15–1.56) for the BVC and g = 1.04 (95% CI 0.69–1.39) for the DASA. Both are rated as having acceptable utility and feasibility.
 
-For **medium/long-term risk**, the **HCR-20v3** is the most globally used structured professional judgment tool, with pooled AUC of 0.69 (95% CI 0.65–0.72) for violent recidivism in forensic populations. An international study found HCR-20v3 performance deteriorated after 6 months, suggesting **reassessment every 6 months** is needed to maintain predictive validity.
+For **medium/long-term risk**, the **HCR-20** is the most globally used structured professional judgment tool; version 2 had a pooled AUC of 0.69 (95% CI 0.65–0.72) for violent recidivism in forensic populations. An international study found HCR-20v3 performance deteriorated after 6 months, suggesting **reassessment every 6 months** is needed to maintain predictive validity.
 
 ### Current Controversies
 
@@ -68,7 +66,7 @@ A narrative review found that 67% of HCR-20 studies focused on predictive validi
 
 ### Strongest Evidence
 
-**Verbal de-escalation is first-line treatment** per APA and AAEP Project BETA guidelines, effective for a majority of patients within 5 minutes. A cluster randomized study across all Slovenian psychiatric hospitals found de-escalation training reduced aggressive events by **73%** (IRR 0.268) and physical restraints by **70%** (IRR 0.304). However, Cochrane reviews found **no RCTs** of de-escalation techniques for psychosis-induced aggression.
+**Verbal de-escalation is first-line treatment** per APA and AAEP Project BETA guidelines; by the Project BETA workgroup's consensus, it can frequently succeed in less than 5 minutes. A cluster randomized study across all Slovenian psychiatric hospitals found de-escalation training reduced aggressive events by **73%** (IRR 0.268) and physical restraints by **70%** (IRR 0.304). However, Cochrane reviews found **no RCTs** of de-escalation techniques for psychosis-induced aggression.
 
 When pharmacotherapy is needed, a landmark **individual participant data network meta-analysis** (Siafis et al., *Lancet Psychiatry* 2026; 2,705 participants, 13 RCTs) provides the most comprehensive comparison. Read the table below with the authors' own caveat in view: they rated confidence in these estimates **very low** (CINeMA), chiefly for imprecision and heterogeneity, and concluded only that combinations "might be among the most effective options." The intervals are wide — the top estimate spans a 17-fold range.
 
@@ -95,7 +93,7 @@ The **TREC trials** established haloperidol + promethazine as superior to halope
 
 - Midazolam 5 mg IM is the fastest-acting agent but carries respiratory depression risk
 
-- Avoid haloperidol monotherapy — it is the least effective option with the highest EPS risk
+- In acute psychiatric agitation, avoid haloperidol monotherapy — it is the least effective option with the highest EPS risk. This does not apply to delirium: there, use a low-dose antipsychotic alone if one is needed, and avoid benzodiazepines for routine delirium management. Use them only for a specific indication identified by the treating team (see §6).
 
 ---
 
@@ -121,7 +119,7 @@ For **methamphetamine-related agitation**, IV midazolam 5 mg + droperidol 5 mg a
 
 Seclusion/restraint (S/R) may only be used as **last-resort interventions** per APA and Joint Commission standards. PTSD incidence after S/R ranges from 25–47%. Mechanical restraints have been associated with asphyxiation, cardiac arrest, and pulmonary embolism.
 
-The **Six Core Strategies (6CS)** for S/R reduction have the strongest implementation evidence: a multisite study of 43 facilities found the stabilized implementation group reduced seclusion hours by 19% and proportion restrained by 30%. CMS public reporting reduced restraint duration by 49% and seclusion by 54%. Pennsylvania State hospitals achieved near-cessation of S/R through continuous 6CS adherence.
+The **Six Core Strategies (6CS)** for S/R reduction have the strongest implementation evidence: a multisite study of 43 facilities found the stabilized implementation group reduced seclusion hours by 19% and proportion restrained by 30%. CMS public reporting reduced restraint duration by 49% and seclusion by 54%. Pennsylvania State hospitals report a nearly 10-year cessation of S/R use through continuous 6CS adherence.
 
 ---
 
@@ -129,13 +127,13 @@ The **Six Core Strategies (6CS)** for S/R reduction have the strongest implement
 
 ### Strongest Evidence
 
-The **Confusion Assessment Method (CAM)** remains the gold standard for delirium detection, with sensitivity 94–100%, specificity 90–95%, and interrater reliability κ = 0.92. A 2023 meta-analysis confirmed the CAM has the highest specificity (0.98) among bedside tools. Only 12–35% of delirium cases are recognized through routine clinical documentation.
+The **Confusion Assessment Method (CAM)** remains the gold standard for delirium detection, with sensitivity 94–100%, specificity 90–95%, and interrater reliability κ = 0.92. A 2023 meta-analysis in hospitalized older adults found the CAM had the highest specificity (0.98) of three bedside tools, with a sensitivity (0.80) comparable to the 4AT and Nu-DESC. Only 12–35% of delirium cases are recognized through routine clinical documentation.
 
-**Multicomponent non-pharmacological prevention** is the cornerstone of management. A meta-analysis of 14 HELP-based studies (Hshieh et al., 2018) showed a **53% reduction in incident delirium** (OR 0.47, 95% CI 0.37–0.59). The SCCM PADIS guidelines conditionally recommend these interventions.
+**Multicomponent non-pharmacological prevention** is the cornerstone of management. A meta-analysis of 14 HELP-based studies (Hshieh et al., 2018) showed **53% lower odds of incident delirium** (OR 0.47, 95% CI 0.37–0.59). The SCCM PADIS guidelines conditionally recommend these interventions.
 
 **Antipsychotics do not improve delirium outcomes.** The MIND-USA trial (n=566) found no difference in days alive without delirium or coma with haloperidol or ziprasidone vs. placebo. The AID-ICU trial (n=1,000) similarly found no significant difference in the primary outcome. Long-term MIND-USA follow-up showed no benefit at 3 or 12 months. The PADIS guidelines recommend **against** routine antipsychotic use for delirium.
 
-**Dexmedetomidine** has the strongest pharmacological evidence: a meta-analysis of 77 RCTs found it reduced delirium risk (RR 0.67, 95% CI 0.55–0.81) compared to other sedatives, though with increased bradycardia and hypotension.
+**Dexmedetomidine** has the strongest pharmacological evidence, in mechanically ventilated adults: a meta-analysis of 77 RCTs found it reduced delirium risk (RR 0.67, 95% CI 0.55–0.81) compared to other sedatives, though with increased bradycardia and hypotension.
 
 ### Practical Recommendations
 
@@ -145,7 +143,7 @@ The **Confusion Assessment Method (CAM)** remains the gold standard for delirium
 
 - Reserve antipsychotics for severe hyperactive delirium with behavioral disturbance refractory to non-pharmacological measures
 
-- Use benzodiazepines only for alcohol/benzodiazepine withdrawal delirium
+- Avoid benzodiazepines for routine delirium management. They can worsen confusion and sedation. The treating team may use them for a specific indication such as alcohol or sedative withdrawal, an active seizure, catatonia, or a specific toxidrome.
 
 - Prefer dexmedetomidine over benzodiazepines for ICU sedation
 
@@ -175,7 +173,7 @@ The evidence base consists primarily of case series and open studies — **no hi
 
 - Perform a lorazepam challenge test (2 mg IV; 1 mg in elderly)
 
-- If positive, continue scheduled lorazepam (minimum TID; typical maintenance 8–24 mg/day)
+- If positive, continue scheduled lorazepam (minimum TID), titrated to response. In the studies the BAP catatonia guideline reviewed, most used lorazepam 1–4 mg per day, with some using up to 16 mg per day; it counts a trial as adequate once catatonia is adequately treated, titration has stopped because of side effects, or the dose has reached at least 16 mg per day; in malignant catatonia it recommends starting at 8 mg/day and titrating to a maximum of 24 mg/day (British Association for Psychopharmacology catatonia guideline, Rogers et al., *J Psychopharmacol* 2023; doi:10.1177/02698811231158232)
 
 - If benzodiazepines insufficient or malignant features present, initiate ECT urgently
 
@@ -191,7 +189,7 @@ The evidence base consists primarily of case series and open studies — **no hi
 
 Appelbaum's **four abilities model** — understanding, appreciation, reasoning, and expressing a choice — is the foundational framework, endorsed by the APA Resource Document on Decisional Capacity (2019). Capacity is always **decision-specific** and not determined solely by diagnosis.
 
-The **MacArthur Competence Assessment Tool for Treatment (MacCAT-T)** is the most widely used structured instrument, with excellent interrater reliability (ICC 0.92–0.98 across validations) and strong construct validity. A critical finding is that clinical assessment alone frequently **overestimates** capacity: in one study, 53.5% of schizophrenia patients were classified as impaired by MacCAT-T vs. only 18.4% by clinical assessment.
+The **MacArthur Competence Assessment Tool for Treatment (MacCAT-T)** is the most widely used structured instrument, with excellent interrater reliability (ICC 0.91–0.98 across its four areas in the Spanish validation) and strong construct validity. A critical finding is that clinical assessment alone frequently **overestimates** capacity: in one study, 53.5% of schizophrenia patients were classified as impaired by MacCAT-T vs. only 18.4% by clinical assessment.
 
 ### Practical Recommendations
 
@@ -219,11 +217,9 @@ A systematic review of 41 studies found involuntary patients had **equal or long
 
 ### Current Controversies
 
-The UN Convention on the Rights of Persons with Disabilities (CRPD) Committee holds that all persons have legal capacity at all times and that involuntary detention/treatment violates the Convention — a position **not universally accepted** within the UN system and strongly criticized by some academics. The WHO's 2023 guidance fundamentally rejects coercion, representing a decisive shift from its 2006 position. International involuntary hospitalization rates vary nearly **20-fold** (14.5 to 282 per 100,000), driven by legislative, cultural, and systemic factors.
+The UN Convention on the Rights of Persons with Disabilities (CRPD) Committee holds that all persons have legal capacity at all times and that involuntary detention/treatment violates the Convention — a position **not universally accepted** within the UN system and strongly criticized by some academics. The WHO's 2023 guidance fundamentally rejects coercion, representing a decisive shift from its 2006 position. International involuntary hospitalization rates vary nearly **20-fold** (14.5 to 282 per 100,000). The differences are mostly unexplained: they show no relationship to the legal framework, and only weak links to national wealth and bed numbers.
 
-**Advance statements** are the only intervention category showing a statistically significant reduction in compulsory admissions in meta-analysis. The following figure from de Jong et al. (2016) illustrates this finding:
-
-Figure 2 Relative Risk of Compulsory Admission per Subgroup of Intervention
+**Advance statements** are the only intervention category showing a statistically significant reduction in compulsory admissions in meta-analysis (de Jong et al. 2016: RR 0.77, 95% CI 0.60–0.98).
 
 ### Practical Recommendations
 
@@ -241,27 +237,27 @@ Figure 2 Relative Risk of Compulsory Admission per Subgroup of Intervention
 
 ### Strongest Evidence
 
-**Family psychoeducation (FPE)** has the most robust evidence base, supported by over 100 RCTs. A *Lancet Psychiatry* network meta-analysis (Rodolico et al., 2022; 90 RCTs, 10,340 participants) comparing 11 family intervention models found FPE was the most efficacious for relapse prevention in schizophrenia at 12 months: OR 0.18 (95% CI 0.12–0.27), with only 10% relapsing vs. 37% with treatment as usual. Even the simplest form of family psychoeducation was ranked among the most efficacious, suggesting that informing families about illness, symptoms, and treatment options has a protective role.
+**Family psychoeducation (FPE)** has the most robust evidence base. A *Lancet Psychiatry* network meta-analysis (Rodolico et al., 2022; 90 RCTs, 10,340 participants) comparing 11 family intervention models found FPE was the most efficacious for relapse prevention in schizophrenia at 12 months: OR 0.18 (95% CI 0.12–0.27) versus treatment as usual, with confidence in the estimates ranging from moderate to very low across comparisons; trials in which all patients were acutely ill were excluded. Even the simplest form of family psychoeducation was ranked among the most efficacious, suggesting that informing families about illness, symptoms, and treatment options has a protective role.
 
-An RCT of 83 hospitalized patients with major depression found that at 15 months, treatment response rates were **49% (multi-family group therapy), 24% (single-family therapy), and 9% (TAU)**.
+An RCT of 83 hospitalized patients with major depression found that at 15 months, treatment response rates were **49% (multi-family group therapy), 24% (single-family therapy), and 9% (TAU)**, each family therapy added to treatment as usual (Lemmens et al., 2009). An earlier Cochrane review (6 trials, 519 participants) found the evidence too heterogeneous and sparse to judge family therapy for depression; in a trial of a family intervention given during the hospital stay, patients with unipolar depression did better without it, which the review rates as limited evidence (Henken et al., Cochrane 2007).
 
 **Family involvement in discharge planning** is significantly associated with outpatient follow-up: any family involvement with inpatient staff was associated with follow-up within 7 days (OR 2.79) and 30 days (OR 3.07).
 
 ### Current Controversies
 
-The **Open Dialogue** approach has generated substantial interest but **no completed RCT exists**; the ODDESSI trial is ongoing. Non-randomized Finnish studies reported impressive outcomes (82% with no/mild psychotic symptoms at 2 years, only 35% needing neuroleptics), but these cannot be attributed to the intervention without controlled data.
+The **Open Dialogue** approach has generated substantial interest. Its first randomized trial (ODDESSI; 494 adults presenting in crisis to community mental health services in England, cluster-randomized) found no significant difference in time to first relapse versus treatment as usual (marginal HR 0.95, 95% CI 0.67–1.32). As secondary outcomes, Open Dialogue was associated with lower probabilities of psychiatric inpatient admission and re-referral, and with better self-rated recovery (Pilling et al., 2026). Earlier non-randomized Finnish reports of favorable outcomes cannot be attributed to the intervention without controlled data.
 
 Implementation remains poor despite strong guideline recommendations. Key barriers include confidentiality concerns, organizational culture, and clinician uncertainty about family involvement.
 
 ### Practical Recommendations
 
-- Offer family psychoeducation to all patients with psychotic disorders and their families — even brief, simple formats are effective
+- Offer family psychoeducation to all patients with psychotic disorders and their families — start with simple psychoeducation and plan for a multi-session course
 
-- Involve families in discharge planning — it significantly increases follow-up attendance
+- Involve families in discharge planning — it is associated with higher follow-up attendance (Haselden 2019)
 
 - Address confidentiality proactively with patients and families
 
-- For mood disorders, consider multi-family group therapy during hospitalization
+- For mood disorders, multi-family group therapy started in hospital has single-trial support (Lemmens 2009); the wider evidence is sparse and mixed (Henken 2007)
 
 ---
 
@@ -330,8 +326,8 @@ The **Safety Planning Intervention with structured telephone follow-up (SPI+)**,
 </div>
 <div data-study-controls hidden><div class="case-choices" role="group" aria-label="Chart view"><button type="button" data-study-view="rate" aria-pressed="true">Per 1,000 patients</button><button type="button" data-study-view="count" aria-pressed="false">Original groups</button></div></div>
 <div><p class="case-kicker">MS3 · Read the numbers</p><h4>What can you tell from the two counts alone?</h4><div class="case-choices" role="group" aria-label="Interpret the event counts"><button type="button" data-study-pick="more" aria-pressed="false">The rate was higher with follow-up.</button><button type="button" data-study-pick="base" aria-pressed="false">I need the size of each group.</button><button type="button" data-study-pick="same" aria-pressed="false">The groups had similar rates.</button></div></div>
-<div data-study-result hidden><div class="vp-result"><h4>Compare like with like</h4><p data-study-answer="more" hidden>More people in the follow-up group had an event, and many more people were in that group to begin with. Compare the proportion in each group.</p><p data-study-answer="base" hidden>Yes. Divide each count by the number of people in that group. Now both groups can be compared on the same scale.</p><p data-study-answer="same" hidden>A difference of twelve events could mean very different things in groups of different sizes. Check each group’s denominator.</p><p>About 30 per 1,000 in the combined-care group had a documented event, compared with 53 per 1,000 in usual care. The observed difference was about 23 per 1,000 over six months.</p></div>
-<div class="study-claim"><p class="case-kicker">Resident · Explain the finding on rounds</p><p>Sites in the Veterans Health Administration provided either usual care or a safety plan with follow-up calls. Enrolled patients were leaving an emergency department after clinicians had determined that hospitalization was unnecessary.</p><h4>Which claim would you put in the teaching note?</h4><div class="case-choices" role="group" aria-label="Choose the study claim"><button type="button" data-study-claim="call" aria-pressed="false">The telephone calls produced the whole difference.</button><button type="button" data-study-claim="cohort" aria-pressed="false">Fewer patients had documented suicidal behavior in the combined-care group.</button><button type="button" data-study-claim="individual" aria-pressed="false">The two rates tell us whether our inpatient can go home.</button></div></div>
+<div data-study-result hidden><div class="vp-result"><h4>Compare like with like</h4><p data-study-answer="more" hidden>More people in the follow-up group had an event, and many more people were in that group to begin with. Compare the proportion in each group.</p><p data-study-answer="base" hidden>Yes. Divide each count by the number of people in that group. Now both groups can be compared on the same scale.</p><p data-study-answer="same" hidden>A difference of twelve events could mean very different things in groups of different sizes. Check each group’s denominator.</p><p>The study reported documented events in 36 of 1,186 patients (3.03%) in the combined-care group and 24 of 454 (5.29%) in usual care, or about 30 versus 53 per 1,000. The observed difference was about 23 per 1,000 over six months.</p></div>
+<div class="study-claim"><p class="case-kicker">Resident · Explain the finding on rounds</p><p>Sites in the Veterans Health Administration provided either usual care or a safety plan with follow-up calls. Enrolled patients were leaving an emergency department after clinicians had determined that hospitalization was unnecessary.</p><h4>Which claim would you put in the teaching note?</h4><div class="case-choices" role="group" aria-label="Choose the study claim"><button type="button" data-study-claim="call" aria-pressed="false">The telephone calls produced the whole difference.</button><button type="button" data-study-claim="cohort" aria-pressed="false">A smaller proportion of patients in the combined-care group had documented suicidal behavior during follow-up.</button><button type="button" data-study-claim="individual" aria-pressed="false">The two rates tell us whether our inpatient can go home.</button></div></div>
 <div data-study-debrief class="vp-result" hidden tabindex="-1"><h4>What the study supports</h4><p data-study-reply="call" hidden>The study evaluated safety planning and follow-up calls together. Sites provided different care, so the comparison cannot isolate the effect of the calls or exclude other differences between sites.</p><p data-study-reply="cohort" hidden>That describes the measured outcome and preserves the limits of a nonrandomized comparison. Differences between patients or sites may also have contributed.</p><p data-study-reply="individual" hidden>The study followed groups of ED patients already judged suitable for discharge. An individual inpatient’s disposition requires a current assessment with the treating team.</p><details class="vp-handoff"><summary>How would you explain it to a patient?</summary><blockquote>“In one study, about three in a hundred people who made a plan and got follow-up calls had suicidal behavior recorded over the next six months. It was about five in a hundred with usual care. What kind of follow-up would help you?”</blockquote></details>
 <details class="vp-handoff"><summary>Check the primary study</summary><p>Stanley and colleagues call this a <q>cohort comparison study</q>. It followed patients from nine emergency departments for six months. The authors counted patients with documented suicidal behavior during follow-up. Their comparison included 1,640 participants. <a href="https://pubmed.ncbi.nlm.nih.gov/29998307/" target="_blank" rel="noopener noreferrer">Read the 2018 study in JAMA Psychiatry</a>.</p></details></div>
 <button type="button" class="case-link" data-study-reset>Start again</button></div>
@@ -375,9 +371,9 @@ The **DIAMOND initiative** highlights the implementation gap: despite increased 
 | Post-discharge suicide prevention | Brief CBT for suicidal inpatients | 60% reduction in the *odds* of an attempt (NNT=7) | RCT, n=200 — Diefenbach 2024 (§1) |
 | Violence risk (imminent) | BVC/DASA screening | Hedges' g = 1.04–1.35 | Meta-analysis, 31 studies — Dickens 2020 (§2) |
 | Agitation pharmacotherapy | Antipsychotic + BZD combination | OR 12.93 vs. haloperidol alone (95% CrI 3.00–50.91) | IPD network meta-analysis, 13 RCTs — Siafis 2026; authors' confidence **very low** (§3) |
-| Delirium prevention | Multicomponent non-pharmacological (HELP) | 53% reduction in incident delirium | Meta-analysis, 14 studies — Hshieh 2018 (§6) |
+| Delirium prevention | Multicomponent non-pharmacological (HELP) | 53% lower odds of incident delirium | Meta-analysis, 14 studies — Hshieh 2018 (§6) |
 | Catatonia treatment | Lorazepam → ECT | 77% response / 55% remission (BZD); 80–100% (ECT) | Case series and open studies — Bot 2026 (§7) |
-| Capacity assessment | MacCAT-T | ICC 0.92–0.98 | Validation studies; no pooled estimate (§8) |
+| Capacity assessment | MacCAT-T | ICC 0.91–0.98 | One validation study (Spanish version); no pooled estimate (§8) |
 | Reducing compulsory admissions | Advance statements | Significant RR reduction | Meta-analysis — de Jong 2016 (§9) |
 | Family intervention | Family psychoeducation | OR 0.18 for relapse at 12 months | Network meta-analysis, 90 RCTs — Rodolico 2022 (§10) |
 | Discharge planning | Individualized planning | RR 0.89 for readmission | Cochrane review 2022, 33 RCTs (§11) |
@@ -388,8 +384,6 @@ The **DIAMOND initiative** highlights the implementation gap: despite increased 
 This table is an index, not a substitute for the sections it points to. Each § marks where the full estimate, its interval, and its caveats appear above, and every study named here has a DOI in the Sources list at the end of this page. "Strongest" means the strongest *available* evidence for that domain — for agitation pharmacotherapy that is still evidence the original authors rated very low in confidence.
 
 ---
-
-Would you like to explore any of these domains in greater depth — for example, specific pharmacological protocols for rapid tranquilization by clinical scenario, or implementation strategies for the Zero Suicide framework in inpatient settings?
 
 ### Sources
 
@@ -597,6 +591,10 @@ Would you like to explore any of these domains in greater depth — for example,
 
 - Lemmens GM, Eisler I, Buysse A, Heene E, Demyttenaere K. Psychotherapy and Psychosomatics. 2009;78(2):98-105. doi:10.1159/000201935.
 
+- Henken HT, Huibers MJ, Churchill R, Restifo KK, Roelofs JJ. Cochrane Database of Systematic Reviews. 2007;(3):CD006728. doi:10.1002/14651858.CD006728.
+
+- Pilling S, Craig T, Clarke K, et al. The Lancet. Psychiatry. 2026;13(10):841-851. doi:10.1016/S2215-0366(26)00229-4.
+
 - Haselden M, Corbeil T, Tang F, et al. Psychiatric Services (Washington, D.C.). 2019;70(10):860-866. doi:10.1176/appi.ps.201900028.
 
 - Pilling S, Clarke K, Parker G, et al. Contemporary Clinical Trials. 2022;113:106664. doi:10.1016/j.cct.2021.106664.
@@ -674,4 +672,4 @@ Would you like to explore any of these domains in greater depth — for example,
 - Solberg LI, Crain AL, Maciosek MV, et al. Annals of Family Medicine. 2015;13(5):412-20. doi:10.1370/afm.1842.
 
 ---
-*Evidence summary for teaching; verify against current guidelines and primary sources before clinical use. Reviewed and attested by Joshua Moss, MD (2026-07-09). Joshua Moss, MD | Psychiatrist*
+*Evidence summary for teaching; verify against current guidelines and primary sources before clinical use. Reviewed and attested by Joshua Moss, MD (2026-07-09). Joshua Moss, MD | Psychiatrist* · **Pending re-attestation:** Open Dialogue trial result, family-psychoeducation relapse figures and recommendation, family-involvement recommendation, and depression family-therapy evidence changed 2026-11-22 (Pilling 2026; Rodolico 2022; Haselden 2019; Lemmens 2009; Henken 2007)

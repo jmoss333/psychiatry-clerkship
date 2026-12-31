@@ -216,7 +216,7 @@ function cwReceipt(spec){
       h+='<button type="button" class="cw-receipt__btn'+(a.primary?' is-primary':'')+'"'+(a.id?' id="'+cwReceiptEsc(a.id)+'"':'')+'>'+cwReceiptEsc(a.label)+'</button>';
     }
   }
-  h+='<button type="button" class="cw-receipt__btn" data-cw-receipt-home'+(s.homeId?' id="'+cwReceiptEsc(s.homeId)+'"':'')+'>Back to Today</button>';
+  h+='<button type="button" class="cw-receipt__btn" data-cw-receipt-home'+(s.homeId?' id="'+cwReceiptEsc(s.homeId)+'"':'')+'>Back to This week</button>';
   if(progress){
     h+='<span class="cw-receipt__blockline">'+(next?('Block · '+progress.done+' of '+progress.total+' done'):('Block complete · '+progress.total+' of '+progress.total+' done'))+'</span>';
     if(!next&&typeof blockClear==='function') blockClear();

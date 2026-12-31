@@ -11,12 +11,16 @@ this job verifies two things lychee does NOT cover:
      it here (and flip `verified`).
   2. **DOIs and PMIDs** cited in curriculum text — resolved against doi.org and
      NCBI eutils. A citation that no longer resolves is a retraction/typo signal.
+     When doi.org or NCBI cannot be reached at all, an exact OpenAlex match counts
+     instead (see openalex_match); a "not found" from either is never overruled.
   3. **Source integrity** (2026-09-19, WS-7): `bin/check_source_integrity.py` asks PubMed
      and Crossref whether each registry source still STANDS — retraction, erratum,
      expression of concern, newer version — and only what the registry does not already
-     record becomes a finding (job "source-integrity"). A transport failure is a single P2
+     record becomes a finding (job "source-integrity"). Since 2026-12-29 it asks the same
+     about every other paper cited by DOI or PMID on a shipped page. The two halves run
+     apart, so one cannot cost the other its findings: a transport failure in either is a P2
      "check-unavailable" finding, never silence, and the receipt for the monthly review
-     (history/source_integrity_receipt.json) is written only by a determinate run.
+     (history/source_integrity_receipt.json) is written only when both could determine.
 
 Emits findings conforming to config/finding.schema.json (job "link-source-monitor")
 to --out; the existing sync_findings.py turns them into idempotent issues, and
@@ -30,7 +34,7 @@ Usage:
   python3 run_citation_check.py --out findings.json --skip-integrity # no PubMed/Crossref
   python3 run_citation_check.py --self-test                          # no network, logic check
 """
-import os, re, sys, json, time, argparse, urllib.request, urllib.error
+import os, re, sys, json, time, argparse, urllib.request, urllib.error, urllib.parse
 import lib_surveillance as L
 
 UA = "curriculum-surveillance-citation-check/1.0 (+education; contact faculty)"
@@ -156,6 +160,32 @@ def classify_doi(doi, retries=2):
     return False, "broken-link", None, None, "doi.org unreachable after retries: %s" % detail
 
 
+def _undetermined(code):
+    """Did the primary route fail to answer, rather than answer "no such identifier"?"""
+    return code is None or code in (401, 403) or code >= 500
+
+
+def openalex_match(kind, ident):
+    """Return OpenAlex's record for this DOI/PMID, or None if there is no exact match.
+
+    A fallback for when doi.org or NCBI cannot be reached, so an outage or a blocked host
+    does not file a broken-citation issue against every page. Exact means the record carries
+    this identifier as its own; OpenAlex merges versions, and a sibling is not the paper
+    cited. Every failure is None: no answer never counts as a match.
+    """
+    url = ("https://api.openalex.org/works/%s:%s?select=id,doi,ids,is_retracted"
+           % (kind, urllib.parse.quote(ident)))
+    try:
+        req = urllib.request.Request(url, method="GET")
+        req.add_header("User-Agent", UA)
+        with urllib.request.urlopen(req, timeout=TIMEOUT_S) as r:
+            work = json.loads(r.read())
+    except (OSError, ValueError):
+        return None
+    own = work.get("doi") if kind == "doi" else (work.get("ids") or {}).get("pmid")
+    return work if (own or "").lower().endswith("/" + ident.lower()) else None
+
+
 def _finding(source_id, source_name, url, change_type, code, redirect_to, affects, action):
     fp = L.fingerprint(source_id, change_type, redirect_to or url)
     ev = {}
@@ -244,10 +274,60 @@ def integrity_findings_from_summary(summary, when=None):
     return out
 
 
-def integrity_unavailable_finding(reason, when=None):
+CITED_ROUTINE = {
+    "erratum": "a published correction",
+    "superseded": "a newer version",
+}
+
+
+def cited_findings_from_summary(summary, when=None):
+    """Pure: an examine_cited() summary -> findings.
+
+    A retraction, an expression of concern or a PMID PubMed does not know is filed by
+    itself, with the pages that cite the paper in `affects`, so an acute-safety page raises it.
+    A correction or a newer version (P2) is routine, and these papers have no registry row to
+    record it on, so one line per paper would refill the monthly digest every week: those go in
+    as one line per kind, with every paper and its pages in the evidence and not in `affects`,
+    where one acute-safety page would raise the whole line to an issue.
+    """
+    when = when or L.utcnow()
+    pages = {row["id"]: row.get("citedIn", []) for row in summary.get("rows", [])}
+    out, routine = [], {}
+    for f in integrity_findings_from_summary(summary, when=when):
+        if f["change_type"] in CITED_ROUTINE:
+            routine.setdefault(f["change_type"], {}).setdefault(f["source_id"], []).append(
+                f["evidence"]["refSource"] or f["evidence"]["doi"])
+            continue
+        f["affects"] = pages[f["source_id"]]
+        f["recommended_action"] = (
+            "Read the notice (or correct the PMID, if PubMed does not know it), then fix or replace "
+            "the citation on the pages listed. This paper is not in evidence_registry.json; to keep "
+            "citing it knowingly, add it there with governance.correctionStatus set, which also "
+            "stops this re-filing.")
+        out.append(f)
+    for change_type, papers in sorted(routine.items()):
+        fp = L.fingerprint("cited-papers", change_type, "weekly")
+        out.append({
+            "finding_id": fp, "fingerprint": fp, "job": "source-integrity",
+            "source_id": "cited-papers", "source_name": "Papers cited outside the registry",
+            "source_url": "", "source_type": "html", "detected_at": when,
+            "change_type": change_type, "severity": "P2",
+            "summary": "%d cited paper(s) outside the evidence registry have %s; this week's "
+                       "citation_audit report names each paper, notice and page"
+                       % (len(papers), CITED_ROUTINE[change_type]),
+            "evidence": {"papers": [{"id": sid, "notices": notices, "citedIn": pages[sid]}
+                                    for sid, notices in sorted(papers.items())]},
+            "affects": [],
+            "recommended_action": "Read a notice when next editing the page that cites the paper.",
+            "status": "new",
+        })
+    return out
+
+
+def integrity_unavailable_finding(reason, when=None, half="weekly"):
     """A transport failure is reported, never swallowed (silence != stability)."""
     when = when or L.utcnow()
-    fp = L.fingerprint("source-integrity", "check-unavailable", "weekly")
+    fp = L.fingerprint("source-integrity", "check-unavailable", half)
     return {
         "finding_id": fp, "fingerprint": fp, "job": "source-integrity",
         "source_id": "source-integrity", "source_name": "Source integrity check",
@@ -261,7 +341,7 @@ def integrity_unavailable_finding(reason, when=None):
     }
 
 
-def integrity_receipt(summary, when=None):
+def integrity_receipt(summary, cited, when=None):
     """Content-free counts for monthly_review.py. Written only by a determinate run."""
     return {
         "schemaVersion": 1,
@@ -274,11 +354,23 @@ def integrity_receipt(summary, when=None):
         "unverifiableById": len(summary.get("unverifiableById", [])),
         "findingCounts": summary.get("findingCounts"),
         "sourcesWithFindings": summary.get("sourcesWithFindings"),
+        "citedPapers": {
+            "filesRead": cited.get("filesRead"),
+            "identifiersFound": cited.get("identifiersFound"),
+            "identifiersInRegistry": cited.get("identifiersInRegistry"),
+            "papersOutsideRegistry": cited.get("sourcesDeclared"),
+            "pubmedExamined": cited.get("pubmedExamined"),
+            "crossrefExamined": cited.get("crossrefExamined"),
+            "pmcNotInPubmed": len(cited.get("pmcNotInPubmed", [])),
+            "findingCounts": cited.get("findingCounts"),
+            "papersWithFindings": cited.get("sourcesWithFindings"),
+        },
     }
 
 
 def check_source_integrity(receipt_path=INTEGRITY_RECEIPT):
-    """Ask PubMed and Crossref about every identified registry source (network)."""
+    """Ask PubMed and Crossref about every identified registry source, then about every other
+    paper a shipped page cites (network)."""
     try:
         SI = _integrity_module()
     except Exception as exc:  # noqa: BLE001 - a missing module is not "all sources stand"
@@ -286,21 +378,35 @@ def check_source_integrity(receipt_path=INTEGRITY_RECEIPT):
         return [integrity_unavailable_finding("module unavailable: %s" % exc)]
     try:
         sources = SI.load_registry()
-        licensing = SI.licensing_ids()
-        summary = SI.examine(sources, licensing, pubmed_only=False)
     except SI.IntegrityError as exc:
         print("  ! source-integrity could not determine: %s" % exc, file=sys.stderr)
         return [integrity_unavailable_finding(str(exc))]
-    findings = integrity_findings_from_summary(summary)
-    os.makedirs(os.path.dirname(receipt_path), exist_ok=True)
-    with open(receipt_path, "w", encoding="utf-8") as fh:
-        json.dump(integrity_receipt(summary), fh, indent=2, sort_keys=True)
-        fh.write("\n")
-    c = summary["findingCounts"]
-    print("source-integrity: %d declared, %d identified, %d via PubMed, %d via Crossref -> "
-          "%d finding(s) (P0 %d · P1 %d · P2 %d)" % (
-              summary["sourcesDeclared"], summary["sourcesIdentified"], summary["pubmedExamined"],
-              summary["crossrefExamined"], len(findings), c["P0"], c["P1"], c["P2"]))
+
+    findings, summary, cited = [], None, None
+    try:
+        summary = SI.examine(sources, SI.licensing_ids(), pubmed_only=False)
+        findings += integrity_findings_from_summary(summary)
+        print(SI.render(summary).splitlines()[0])
+    except SI.IntegrityError as exc:
+        print("  ! source-integrity could not determine: %s" % exc, file=sys.stderr)
+        findings.append(integrity_unavailable_finding("registry sources: %s" % exc))
+    try:
+        answer = SI.examine_cited(sources)
+        filed = cited_findings_from_summary(answer)
+        print(SI.render_cited(answer).splitlines()[0])
+        findings, cited = findings + filed, answer  # last, so a failure above files nothing by halves
+    except Exception as exc:  # noqa: BLE001 - this half may not cost the run its other findings
+        print("  ! cited papers could not be determined: %s" % exc, file=sys.stderr)
+        findings.append(integrity_unavailable_finding("cited papers: %s" % exc, half="cited-papers"))
+
+    if summary and cited:
+        os.makedirs(os.path.dirname(receipt_path), exist_ok=True)
+        with open(receipt_path, "w", encoding="utf-8") as fh:
+            json.dump(integrity_receipt(summary, cited), fh, indent=2, sort_keys=True)
+            fh.write("\n")
+    by_severity = {s: sum(f["severity"] == s for f in findings) for s in ("P0", "P1", "P2")}
+    print("source-integrity: %d finding(s) (P0 %d · P1 %d · P2 %d)" % (
+        len(findings), by_severity["P0"], by_severity["P1"], by_severity["P2"]))
     return findings
 
 
@@ -431,7 +537,7 @@ def scan_curriculum_citations(root):
             except Exception:
                 continue
             for m in DOI_RE.finditer(text):
-                doi = m.group(0).rstrip(".,);]")
+                doi = m.group(0).rstrip(".,:);]")
                 if doi.lower().endswith("/full"):
                     doi = doi[:-5]
                 yield "doi", doi, "https://doi.org/" + doi, rel
@@ -457,9 +563,17 @@ def check_citations(root, checked=None):
         ok, ct, code, redir, detail = (classify_doi(ident) if kind == "doi"
                                        else classify(check_url))
         time.sleep(THROTTLE_S)
+        sid = "%s:%s" % (kind, ident)
+        if not ok and _undetermined(code):
+            work = openalex_match(kind, ident)
+            if work and work.get("is_retracted"):
+                ct, detail = "retracted", detail + "; OpenAlex marks this work retracted"
+            elif work:
+                print("citation-check: %s accepted on an exact OpenAlex match %s (%s)"
+                      % (sid, work.get("id"), detail))
+                continue
         if ok:
             continue
-        sid = "%s:%s" % (kind, ident)
         action = ("Cited %s `%s` no longer resolves (%s). Verify the reference is "
                   "correct / not retracted; fix the citation on the page(s) and re-attest."
                   % (kind.upper(), ident, detail))
@@ -519,8 +633,24 @@ def self_test():
         "a Crossref erratum PubMed already cites is the same event, filed once"
     u = integrity_unavailable_finding("simulated")
     assert u["change_type"] == "check-unavailable" and u["severity"] == "P2" and "simulated" in u["summary"]
-    r = integrity_receipt(fake, when="2026-09-19T00:00:00+00:00")
+    cited = {"sourcesDeclared": 3, "findingCounts": {"P0": 0, "P1": 1, "P2": 3}, "rows": [
+        {"id": "doi:10.1/r", "pmid": "5", "doi": "10.1/r", "citedIn": ["04_Acute_and_Safety/x.md"], "findings": [
+            {"kind": "retracted", "severity": "P1", "signal": {"via": "pubmed", "refSource": "J. 2020"}}]},
+        {"id": "doi:10.1/e", "pmid": "6", "doi": "10.1/e", "citedIn": ["04_Acute_and_Safety/x.md"], "findings": [
+            {"kind": "erratum", "severity": "P2", "signal": {"via": "pubmed", "refSource": "J. 2021"}},
+            {"kind": "erratum", "severity": "P2", "signal": {"via": "crossref", "doi": "10.1/e2"}}]},
+        {"id": "doi:10.1/f", "pmid": "", "doi": "10.1/f", "citedIn": ["b.md"], "findings": [
+            {"kind": "erratum", "severity": "P2", "signal": {"via": "crossref", "doi": "10.1/f2"}}]}]}
+    got = cited_findings_from_summary(cited, when="2026-12-29T00:00:00+00:00")
+    assert [(c["source_id"], c["change_type"]) for c in got] == [("doi:10.1/r", "retracted"), ("cited-papers", "erratum")], got
+    assert got[0]["affects"] == ["04_Acute_and_Safety/x.md"] and L.escalate(got[0]) == "P0", \
+        "a cited retraction names its pages, and an acute-safety page raises it to P0"
+    assert "2 cited paper(s)" in got[1]["summary"] and L.escalate(got[1]) == "P2"
+    assert got[1]["evidence"]["papers"][0] == {
+        "id": "doi:10.1/e", "notices": ["J. 2021", "10.1/e2"], "citedIn": ["04_Acute_and_Safety/x.md"]}
+    r = integrity_receipt(fake, cited, when="2026-09-19T00:00:00+00:00")
     assert r["state"] == "success" and r["sourcesDeclared"] == 2 and r["findingCounts"]["P0"] == 1
+    assert r["citedPapers"]["papersOutsideRegistry"] == 3
     assert "rows" not in r and "summary" not in r, "receipt must stay content-free"
     assert _browser_required_soft_failure({"link_check": "browser_required"}, 403)
     assert _browser_required_soft_failure({"link_check": "browser_required"}, None)

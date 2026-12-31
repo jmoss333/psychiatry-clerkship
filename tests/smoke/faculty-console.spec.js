@@ -2667,6 +2667,77 @@ async function unlockPhone(page, { path = '/m/', heading = 'Needs review' } = {}
   await expect(page.getByRole('heading', { name: heading })).toBeVisible();
 }
 
+for (const layout of ['desktop', 'phone']) {
+  test(`published content preview refreshes its receipt on ${layout} after a stale response`, async ({ page }) => {
+    if (layout === 'phone') await page.setViewportSize(PHONE);
+    const deployment = (id, revision) => ({
+      site: 'ms3', deployId: id.repeat(24), revision: revision.repeat(40),
+      url: `https://${id.repeat(24)}--une-ms3-psychiatry.netlify.app`,
+    });
+    const first = deployment('a', 'c');
+    const next = deployment('b', 'd');
+    await installRepositoryApi(page, workflowBank(), { stateExtras: { contentPreviewSites: { ms3: first, res: null } } });
+    await page.route('**/api/attest?view=changes', route => fulfillJson(route, 200, { view: 'changes', groups: [], pages: {} }));
+    await page.route('**/api/attest?view=content-preview-sites', route => fulfillJson(route, 200, { ms3: next, res: null }));
+    for (const release of [first, next]) {
+      await page.route(`${release.url}/**`, route => route.fulfill({
+        status: 200,
+        contentType: 'text/html',
+        body: `<!doctype html><h1>Published synthetic review</h1><script>
+          const query = new URLSearchParams(location.search);
+          window.parent.postMessage({ type: 'faculty-preview-status', surface: 'page', status: 'ready',
+            reviewKey: query.get('reviewKey'), reviewToken: query.get('reviewToken') }, '*');
+        </script>`,
+      }));
+    }
+    const submitted = [];
+    await page.route('**/api/attest', async route => {
+      if (route.request().method() !== 'POST') return route.fallback();
+      submitted.push(route.request().postDataJSON().contentPreviews['t_mood.md']);
+      if (submitted.length > 1) return route.fallback();
+      await fulfillJson(route, 409, { error: { code: 'content.preview_changed', message: 'Review the current preview.' } });
+    });
+    const frame = page.locator(layout === 'phone' ? '#learner-frame' : '#learner-preview-frame');
+    const acknowledgements = layout === 'phone' ? ['#ack-complete', '#ack-accuracy', '#ack-interactions']
+      : ['#review-complete-item', '#review-content-accuracy', '#review-content-interactions'];
+    async function sign() {
+      if (layout === 'phone') await page.getByRole('button', { name: 'Attest', exact: true }).click();
+      for (const selector of acknowledgements) {
+        await page.locator(selector).check();
+      }
+      return (layout === 'phone' ? page.getByRole('button', { name: 'Sign', exact: true })
+        : page.locator('#attest-current-item')).click();
+    }
+    if (layout === 'phone') await unlockPhone(page, { path: '/m/?item=page:t_mood.md', heading: 'Synthetic mood disorders page' });
+    else await unlock(page, { path: '/?item=page:t_mood.md' });
+    await expect(frame).toHaveAttribute('src', new RegExp(first.deployId));
+    await expect(page.getByText(/Published revision c{12}/)).toBeVisible();
+    await sign();
+    const staleNotice = layout === 'phone' ? page : page.locator('#content-action-result');
+    await expect(staleNotice.getByText(/Review the current preview/)).toBeVisible();
+    if (layout === 'desktop') await expect(page.locator('#attest-current-item')).toBeDisabled();
+    await page.getByRole('button', { name: layout === 'phone' ? 'Retry' : 'Retry preview', exact: true }).click();
+    await expect(frame).toHaveAttribute('src', new RegExp(next.deployId));
+    await expect(page.getByText(/Published revision d{12}/)).toBeVisible();
+    if (layout === 'phone') {
+      await page.getByRole('button', { name: 'Attest', exact: true }).click();
+      await expect(page.getByRole('button', { name: 'Sign', exact: true })).toBeDisabled();
+      await page.getByRole('button', { name: 'Close', exact: true }).click();
+      await sign();
+    } else {
+      for (const selector of acknowledgements) {
+        await expect(page.locator(selector)).toBeChecked({ checked: false });
+      }
+      expect(submitted).toHaveLength(1);
+      const attest = page.locator('#attest-current-item');
+      await expect(attest).toHaveText(/^Attest this page — reviewed · accurate for .+ · links tested$/);
+      await attest.click();
+    }
+    await expect.poll(() => submitted.length).toBe(2);
+    expect(submitted).toEqual([first, next].map(({ url, ...proof }) => proof));
+  });
+}
+
 test.describe('phone client', () => {
   test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
@@ -3705,7 +3776,8 @@ test.describe('individual medication review', () => {
       if (process.env.MEDICATION_QA_DIR) await page.screenshot({ path: `${process.env.MEDICATION_QA_DIR}/${width}-${theme}-before.png`, fullPage: true });
       await approve.focus(); await page.keyboard.press('Enter');
       await expect(page.getByRole('link', { name: 'Open commit receipt for Synthetic medication two' })).toBeVisible();
-      await expect(page.getByRole('status')).toContainText('Saved status reloaded');
+      // While the page reloads, "Loading saved medications…" is a second status for a moment.
+      await expect(page.getByRole('status').filter({ hasText: 'Saved status reloaded' })).toBeVisible();
       await expect(approve).toBeDisabled();
       expect(fixture.posts).toHaveLength(1); expect(fixture.posts[0].id).toBe('synthetic-two');
       expect(fixture.snapshot().registry.json.records[0].facultyReview.status).toBe('pending');
@@ -3753,7 +3825,7 @@ test.describe('individual medication review', () => {
   });
   test('stale branch prevents approval and saved strings render as text, not markup', async ({ page }) => {
     const fixture = await medicationFixture(page, { needsSync: true, hostile: true }); await confirmMedication(page);
-    await expect(page.getByRole('alert')).toContainText('behind main');
+    await expect(page.getByRole('alert')).toContainText('catches up by itself at the top of the hour');
     await expect(page.locator('#medication-heading')).toHaveText('<img src=x onerror=alert(1)>');
     await expect(page.locator('img')).toHaveCount(0); await expect(page.getByRole('button', { name: 'Approve this medication' })).toBeDisabled(); expect(fixture.posts).toHaveLength(0);
   });

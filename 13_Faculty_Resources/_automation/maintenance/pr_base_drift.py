@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""Publish a nonblocking Check Run when current main drifts under an open PR.
+"""Report how current main differs from the bases of open pull requests.
 
-The workflow runs trusted code from ``main`` after ``main`` moves. It fetches PR
-objects for analysis only: it never checks out, rebases, pushes, merges, labels, or
-comments on a contributor branch. A conflict, material overlap, superseded change,
-or unavailable scan is reported with the neutral conclusion so this advisory cannot
-become an accidental merge gate.
+The reporter reads GitHub's open PR inventory and analyzes Git objects without
+checking out contributor code. The workflow publishes a Markdown step summary.
+Use --dry-run to inspect the existing JSON evidence for each selected PR.
 """
 
 from __future__ import annotations
@@ -16,7 +14,6 @@ import os
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -24,10 +21,9 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "bin"))
-from pr_preflight import analyse, changed_files, git  # noqa: E402
+from pr_preflight import PreflightError, analyse, changed_files, git  # noqa: E402
 
 
-CHECK_NAME = "PR base drift (advisory)"
 API_VERSION = "2022-11-28"
 API_TIMEOUT_SECONDS = 20
 MAX_API_BYTES = 2_000_000
@@ -72,35 +68,26 @@ def _reject_constant(_value):
     raise DriftError("API response is not JSON")
 
 
-def _api_json(repository, token, endpoint, *, method="GET", payload=None,
-              opener=None, expected=(200,)):
+def _api_json(repository, token, endpoint, *, opener=None):
     repository = _repository(repository)
     token = _token(token)
     if (not isinstance(endpoint, str) or not endpoint or endpoint.startswith("/")
             or "\n" in endpoint or "\r" in endpoint):
         raise DriftError("API endpoint is invalid")
-    body = None
-    if payload is not None:
-        try:
-            body = json.dumps(payload, separators=(",", ":")).encode("utf-8")
-        except (TypeError, ValueError) as exc:
-            raise DriftError("API payload is invalid") from exc
     request = Request(
         f"https://api.github.com/repos/{repository}/{endpoint}",
-        data=body,
-        method=method,
+        method="GET",
         headers={
             "Accept": "application/vnd.github+json",
             "Authorization": f"Bearer {token}",
             "X-GitHub-Api-Version": API_VERSION,
-            "Content-Type": "application/json",
         },
     )
     client = opener or build_opener(_NoRedirect())
     try:
         response = client.open(request, timeout=API_TIMEOUT_SECONDS)
         try:
-            if getattr(response, "status", None) not in expected:
+            if getattr(response, "status", None) != 200:
                 raise DriftError("API response failed")
             raw = response.read(MAX_API_BYTES + 1)
         finally:
@@ -176,8 +163,8 @@ def _behind_phrase(count):
     return f"{count} commit{'s' if count != 1 else ''} behind main"
 
 
-def build_check_output(report):
-    """Map a preflight report to a bounded, nonblocking GitHub check result."""
+def build_report_output(report):
+    """Map a preflight report to an advisory result with bounded detail."""
     if not isinstance(report, dict):
         raise DriftError("analysis report is malformed")
     verdict = report.get("verdict")
@@ -257,53 +244,13 @@ def unavailable_output():
     }
 
 
-def upsert_check(repository, head_sha, number, output, token, *, opener=None,
-                 completed_at=None):
-    """Create or refresh the latest same-name Check Run on one PR head."""
-    _repository(repository)
-    if not isinstance(head_sha, str) or SAFE_SHA.fullmatch(head_sha) is None:
-        raise DriftError("head SHA is invalid")
-    if not isinstance(number, int) or isinstance(number, bool) or not 1 <= number <= 1_000_000_000:
-        raise DriftError("pull request number is invalid")
-    if (not isinstance(output, dict) or output.get("conclusion") not in ("success", "neutral")
-            or any(not isinstance(output.get(key), str) for key in ("title", "summary", "text"))):
-        raise DriftError("check output is malformed")
-    completed_at = completed_at or datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
-    query = urlencode({"check_name": CHECK_NAME, "filter": "latest", "per_page": 100})
-    listing = _api_json(
-        repository, token, f"commits/{head_sha}/check-runs?{query}", opener=opener,
+def render_summary_item(repository, number, head_sha, output):
+    return (
+        f"## [PR #{number}](https://github.com/{repository}/pull/{number})"
+        f" · {output['title']}\n\n"
+        f"Examined head `{head_sha}`.\n\n"
+        f"{output['summary']}\n\n{output['text']}\n"
     )
-    if (not isinstance(listing, dict) or not isinstance(listing.get("check_runs"), list)
-            or len(listing["check_runs"]) > 100):
-        raise DriftError("check run listing is malformed")
-    ids = []
-    for item in listing["check_runs"]:
-        if (not isinstance(item, dict) or item.get("name") != CHECK_NAME
-                or not isinstance(item.get("id"), int) or isinstance(item.get("id"), bool)
-                or item["id"] <= 0):
-            raise DriftError("check run entry is malformed")
-        ids.append(item["id"])
-    if len(ids) > 1:
-        raise DriftError("latest check run listing is ambiguous")
-    body = {
-        "name": CHECK_NAME,
-        "status": "completed",
-        "conclusion": output["conclusion"],
-        "completed_at": completed_at,
-        "external_id": f"pr-base-drift:{number}",
-        "output": {key: output[key] for key in ("title", "summary", "text")},
-    }
-    if ids:
-        endpoint, method, expected = f"check-runs/{ids[0]}", "PATCH", (200,)
-    else:
-        body["head_sha"] = head_sha
-        endpoint, method, expected = "check-runs", "POST", (200, 201)
-    result = _api_json(
-        repository, token, endpoint, method=method, payload=body, opener=opener,
-        expected=expected,
-    )
-    if not isinstance(result, dict) or not isinstance(result.get("id"), int):
-        raise DriftError("check run write response is malformed")
 
 
 def _git_fetch(root, *refspecs):
@@ -348,7 +295,7 @@ def main(argv=None, *, opener=None):
         if not (root / ".git").exists():
             raise DriftError("repository checkout is unavailable")
         _git_fetch(root, "+refs/heads/main:refs/remotes/origin/main")
-        base = "origin/main"
+        base = git(["rev-parse", "origin/main"], root)
         pulls = fetch_open_pulls(repository, token, opener=opener)
         wanted = set(args.pr)
         if any(not isinstance(number, int) or not 1 <= number <= 1_000_000_000 for number in wanted):
@@ -358,10 +305,14 @@ def main(argv=None, *, opener=None):
             missing = wanted - {pull["number"] for pull in pulls}
             if missing:
                 raise DriftError("requested pull request is not open against main")
-    except DriftError as exc:
+    except (DriftError, PreflightError) as exc:
+        if not args.dry_run:
+            print("# PR base drift advisory\n\nOpen PR evidence is unavailable. Inspect the workflow log.")
         print(f"pr-base-drift: unavailable: {exc}", file=sys.stderr)
         return 2
 
+    if not args.dry_run:
+        print(f"# PR base drift advisory\n\nExamined {len(pulls)} open PRs against main `{base}`.\n")
     failures = []
     for pull in pulls:
         head_sha = pull["headSha"]
@@ -369,7 +320,7 @@ def main(argv=None, *, opener=None):
             head_sha, report = _analyse_pull(
                 root, base, pull, repository, token, opener=opener,
             )
-            output = build_check_output(report)
+            output = build_report_output(report)
         except Exception as exc:
             failures.append(pull["number"])
             output = unavailable_output()
@@ -377,17 +328,14 @@ def main(argv=None, *, opener=None):
         if args.dry_run:
             print(json.dumps({"number": pull["number"], "headSha": head_sha, **output},
                              sort_keys=True))
-            continue
-        try:
-            upsert_check(repository, head_sha, pull["number"], output, token, opener=opener)
-        except DriftError as exc:
-            failures.append(pull["number"])
-            print(f"pr-base-drift: #{pull['number']} check write failed: {exc}", file=sys.stderr)
+        else:
+            print(render_summary_item(repository, pull["number"], head_sha, output))
     if failures:
         print("pr-base-drift: incomplete for PR(s): "
               + ", ".join(f"#{number}" for number in sorted(set(failures))), file=sys.stderr)
         return 2
-    print(f"pr-base-drift: examined {len(pulls)} open PR(s) against current main")
+    if args.dry_run:
+        print(f"pr-base-drift: examined {len(pulls)} open PR(s) against current main")
     return 0
 
 

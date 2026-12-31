@@ -11,16 +11,7 @@
     "note": "The ReConnect Psychiatry System is the upstream steward for crisis-resource data and runs a scheduled verification steward that stages corrections for human review rather than self-editing crisis numbers. This snapshot is DERIVED from that dataset, not an exact copy: each value below was independently re-verified against its official source on the recorded date. A live cross-repo import is deliberately not used — Netlify checks out only this repo, so an absolute path to the ReConnect working copy does not exist on the build runner, and CLAUDE.md forbids hard-coded /Users paths in tracked .py (CI lints for it). See docs/superpowers/specs/2026-07-27-crisis-contacts-988-design.md for what a true live import would require.",
     "upstreamFreshnessCaveat": "At snapshot time ReConnect's own quality guard reported the crisis category at 10.2% fresh (115 of 128 records past its 90-day window), with open handoffs HANDOFF_crisis_freshness_20260720.md and HANDOFF_P0_crisis_alerts_20260720.md. Values here were therefore verified against official sources directly rather than copied from upstream."
   },
-  "upstreamDiscrepancies": [
-    {
-      "reconnectRecord": "crisis[1] — Crisis Text Line",
-      "upstreamValue": "Text HELLO to 741741",
-      "verifiedValue": "Text HOME to 741741",
-      "verificationSource": "https://www.crisistextline.org/",
-      "verifiedOn": "2026-07-27",
-      "action": "Clerkship snapshot uses the verified value. Correction should be filed upstream against ReConnect."
-    }
-  ],
+  "upstreamDiscrepancies": [],
   "unitEscalationNote": "On the unit, a patient in immediate danger is an escalation to your supervising resident or attending and the charge nurse — not a phone call. These lines are what you put IN a patient's safety plan, what families use after discharge, and what you can use yourself.",
   "resources": [
     {
@@ -57,7 +48,7 @@
       "scope": "maine",
       "verificationSource": "https://www.maine.gov/dhhs/obh/support-services/mental-health-services/crisis-services",
       "verifiedOn": "2026-07-27",
-      "reconnectRecord": "crisis[10] — Maine DHHS / Community Providers"
+      "reconnectRecord": "crisis[9] — Maine Crisis Line"
     },
     {
       "id": "veterans_crisis_line",

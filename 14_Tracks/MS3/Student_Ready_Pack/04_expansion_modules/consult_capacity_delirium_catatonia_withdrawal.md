@@ -146,6 +146,7 @@ Poor consult question:
   <button type="button" class="next" id="gc-repair" hidden></button>
   <button type="button" class="next" id="gc-meaning" hidden>“When you say ‘I can’t do this,’ what feels hardest right now?”</button>
   <div id="gc-clue-panel" class="voice" aria-live="polite" hidden><span>Patient</span><blockquote id="gc-clue" tabindex="-1"></blockquote></div>
+  <div id="gc-recording"></div>
   <section id="gc-questions" hidden>
     <h4>What do you want to ask him?</h4>
     <div class="options" role="group" aria-label="Choose a follow-up question">
@@ -169,6 +170,7 @@ Poor consult question:
 </section>
 <footer><a id="gc-contacts" href="#grief-unit-contacts">Unit and crisis contacts</a><button type="button" id="gc-reset">Start again</button></footer>
 <template data-grief-common>
+<div data-grief-player><p class="case-kicker">Interviewer · Josh’s synthetic voice</p><audio controls preload="none" data-grief-clip="GC-01" aria-label="Hear the clarification question in Josh’s synthetic voice" aria-describedby="gc-meaning"></audio></div>
 <span data-text="opening-presence">“Yeah. Thanks. Her name was Lynn. I keep picking up my phone to call her.”</span>
 <span data-text="opening-practical">“There’s a list of people a mile long. Could you just sit for a minute first?”</span>
 <span data-text="opening-history">“Before today? She called me at breakfast. We were arguing about where I’d left her car keys.”</span>
@@ -179,6 +181,7 @@ Poor consult question:
 <span data-text="patient-label">Patient · At the bedside</span>
 </template>
 <template data-grief-version="a" data-requires="support" data-match="call">
+<div data-grief-player><p class="case-kicker">Patient · Synthetic voice</p><audio controls preload="none" data-grief-clip="GC-02" aria-label="Hear the patient’s reply" aria-describedby="gc-clue"></audio></div>
 <span data-text="clue">“It’s our son. I’ve got his number up on my phone. How do you tell your kid his mom died? I can’t make myself press the button.”</span>
 <span data-text="teaching">The call to his son was the part he could name. Asking what he wanted gave him a choice about company and privacy. If he agrees, offer to check back after the call. Tears on the day of a loss can be part of acute grief. Assess other symptoms and safety concerns as the history warrants.</span>
 <span data-text="question-support">“Would you like some privacy to call your son, or would it help if I stayed?”</span>
@@ -197,6 +200,7 @@ Poor consult question:
 <span data-text="update" data-after="safety">“His wife died this afternoon. He wants to tell his son himself and asked me to sit with him while he calls. He denied current suicidal thoughts when I asked. I’ll stay and offer to check back after.”</span>
 </template>
 <template data-grief-version="b" data-requires="safety" data-match="urgent" data-urgent="true">
+<div data-grief-player><p class="case-kicker">Patient · Synthetic voice</p><audio controls preload="none" data-grief-clip="GC-03" aria-label="Hear the patient’s reply" aria-describedby="gc-clue"></audio></div>
 <span data-text="clue">“I keep wishing I could go with her. I haven’t said that to my daughter. She’s got enough on her plate.”</span>
 <span data-text="teaching">His wish to be with Lynn needed clarification. His next words established current suicidal thoughts and that he felt unsafe alone. Stay with him and involve the bedside nurse and supervising resident immediately. They can assess urgency, intent, access to means, and what will keep him safe. He can still choose whom he wants with him.</span>
 <span data-text="question-support">“Is there someone else you’d like here with us?”</span>
@@ -342,7 +346,7 @@ Alcohol withdrawal red flags:
 - Autonomic instability.
 - Confusion or hallucinosis.
 - Severe tremor or agitation.
-- Wernicke risk: malnutrition, confusion, ataxia, ophthalmoplegia, or heavy alcohol use. Verify thiamine is given before or with glucose/carbohydrate when possible; do not delay emergency glucose for true hypoglycemia.
+- Wernicke risk: malnutrition, confusion, ataxia, ophthalmoplegia, or heavy alcohol use. Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together.
 
 Opioid withdrawal is usually not life-threatening by itself but is very
 distressing and changes risk, engagement, and discharge planning.
@@ -360,7 +364,7 @@ Student role:
 - Identify risk and escalate.
 - Do not invent a withdrawal protocol.
 - Know whether your unit uses CIWA-Ar, COWS, or other local tools.
-- Name thiamine-before/with-glucose as a red-flag safety check, because carbohydrate loading can worsen thiamine depletion and precipitate Wernicke encephalopathy.
+- Name prompt thiamine as a red-flag safety check, because prolonged glucose without thiamine may raise the risk of Wernicke encephalopathy. Never delay urgently needed glucose.
 
 Guideline anchor: ASAM alcohol withdrawal management guideline and pocket guide.
 
@@ -393,13 +397,6 @@ Use this structure:
 | Mutism/withdrawal | catatonia, severe depression, psychosis, delirium, trauma response, neurologic illness |
 | Refusal of care | capacity, fear/mistrust, psychosis, delirium, values, communication failure |
 | Hallucinations | delirium, substance, psychosis, mood disorder, trauma, sensory impairment |
-
-## Faculty Review Checklist
-
-- Confirm local legal language for capacity and involuntary care.
-- Confirm local withdrawal protocols.
-- Confirm local delirium and catatonia workflows.
-- Add hospital-specific paging/escalation instructions.
 
 Plain-English note: this module teaches students what to notice, how to ask the
 right question, and when to escalate. It deliberately avoids pretending students

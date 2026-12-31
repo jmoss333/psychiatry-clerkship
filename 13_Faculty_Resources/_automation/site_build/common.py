@@ -34,6 +34,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import time
 
@@ -107,7 +108,9 @@ def tok(text):
 # Groups that were present on the MS3 build.
 _GROUPS_MS3 = [
     ["bpd", "borderline", "borderline personality", "emotionally unstable", "eupd"],
-    ["anxiety", "panic", "panic attack", "generalized anxiety", "gad", "worry"],
+    # Keep broad anxiety searches from being dominated by panic case transcripts.
+    ["anxiety", "generalized anxiety", "gad", "worry"],
+    ["panic", "panic attack"],
     ["depression", "depressed", "mdd", "major depressive", "low mood", "hopeless"],
     ["bipolar", "manic", "mania", "bipolar disorder", "mood stabilizer"],
     ["ptsd", "trauma", "post traumatic", "complex trauma", "cptsd"],
@@ -219,6 +222,11 @@ _TOOLKW_MS3 = {
     "communication-practice.html": "what do you say next communication practice branching dialogue rapid spoken drill say it out loud rehearsal timer 20 second suicide psychosis validation rupture repair medication ambivalence family meeting collateral motivational interviewing relational skills",
     "diagnostic-reasoning.html": "diagnostic reasoning workbench differential diagnosis problem representation illness script bayesian updating diagnostic humility anchoring premature closure syndrome formulation inpatient psychiatry case practice delirium catatonia mania psychosis substance trauma personality",
     "family-systems.html": "family systems practice collateral call family meeting discharge barrier map expressed emotion psychoeducation confidentiality boundaries means safety caregiver support inpatient psychiatry",
+    "family-turn-map.html": "family meeting speaking turns patient voice interruption invite patient to finish student communication",
+    "three-chairs.html": "three chairs empty chair going home what stays private checking in rupture repair Sam Jo family meeting communication boundaries privacy listening consent expectations handoff support person",
+    "deescalation-rehearsal.html": "verbal de-escalation rehearsal practice say it aloud frightened pacing patient agitation calm words personal space limit setting offer choices restless legs role-play simulation observer checklist",
+    "pacing-case.html": "what's behind the pacing one-minute case akathisia restlessness anxious antipsychotic dose increase side effect inner urge to move differential",
+    "family-listening-lab.html": "family meeting listening communication repair clarification patient voice support person student role-play",
     "family-meeting-sim.html": "family meeting simulator simulation rehearsal angry parent ambivalent spouse silent teen adolescent guardian discharge meeting involuntary hold interpreter household co-parents two homes older adult psychosis siblings struggling parent validation agenda safety planning means safety firearm non-blaming repair",
     "one-patient-six-weeks.html": "one patient six weeks longitudinal case arc six week rotation timeline alliance interview mental status exam differential diagnosis medical rule out medication ambivalence family collateral safety suicide discharge handoff reflection",
     # #429 — intent mapping for medication refusal, SUBMITTED FOR FACULTY REVIEW.
@@ -242,7 +250,7 @@ _TOOLKW_MS3 = {
     "how-we-know.html": "how we know evidence provenance verbatim span citation critical appraisal source claim ledger journal club what the paper says",
     "review.html": "daily review spaced repetition srs flashcards sm-2 retention schedule due cards study streak memory test enhanced learning forgetting curve anki",
     "feedback.html": "feedback improve library suggest resource report broken link error confusing helpful rating comment survey suggestion box contact",
-    "decision-aids.html": "algorithms decision aids visual trees flowchart rule out first move escalation ladder agitation restraint nms serotonin syndrome hyperthermia alcohol withdrawal timeline delirium tremens ciwa score bands catatonia psychosis differential dark mode",
+    "decision-aids.html": "algorithms decision aids visual trees flowchart rule out first move escalation ladder agitation restraint nms serotonin syndrome hyperthermia alcohol withdrawal timeline delirium tremens ciwa catatonia psychosis differential dark mode",
     "bfcrs.html": "bush francis catatonia rating scale bfcrs bfcsi catatonia screening immobility stupor mutism posturing catalepsy waxy flexibility negativism mitgehen gegenhalten echopraxia lorazepam challenge severity score",
     "question-bank-practice.html": "practice questions question bank comat shelf exam vignette single best answer sba two-tier confidence calibration trap feedback spaced repetition category filter mood psychosis anxiety substance neurocognitive pharmacology safety personality relational ethics",
 }
@@ -627,26 +635,6 @@ CLINICAL_CSS_LINK = '<link rel="stylesheet" href="/clinical-warm.css">'
 _CLINICAL_CSS_LINK_RE = re.compile(r"<link[^>]+clinical-warm\.css", re.IGNORECASE)
 
 
-# Red means safety in the tools (2026-10-03). A tool that ships its own [data-theme="dark"] block
-# is never linked to clinical-warm.css (that would override its dark palette), so the teal
-# --primary override in that stylesheet cannot reach it. This style carries ONLY the --primary
-# family, with the SAME values as clinical-warm.css's "Tools: red means safety" block and its
-# dark block -- tests/tool-palette.test.mjs fails if the two drift. It also carries --cw-accent,
-# the crisis block's left rule: The Interview Room declares that token itself (as its green
-# accent), and the crisis rule must be the safety red on every tool (2026-10-03). It is injected before
-# </head>, after the tool's own <style>, and its :root comes before its dark rule: equal
-# specificity, so source order is what makes each theme pick the right value.
-TOOL_PALETTE_STYLE = (
-    '<style data-cw-palette="red-means-safety">'
-    ':root{--primary:#3a7d6e;--primary-dark:#2c6356;--primary-d:#2c6356;'
-    '--primary-light:#e8f2ef;--primary-l:#e8f2ef;--primary-ink:#2c6356;--cw-accent:#a34132}'
-    '[data-theme="dark"]{--primary:#5fa392;--primary-dark:#7fc0ae;--primary-d:#7fc0ae;'
-    '--primary-light:rgba(95,163,146,.16);--primary-l:rgba(95,163,146,.16);--primary-ink:#8fd0be;'
-    '--cw-accent:#d97a68}'
-    '</style>'
-)
-
-
 def _links_clinical_css(text):
     """True only when the shared dark-token stylesheet is linked as an ELEMENT.
 
@@ -857,14 +845,72 @@ HUB_LINK = (
 )
 
 
+# What a page says about its own review never ships. The site's notice above every page and tool
+# gives the live answer, read from the sign-off ledger on each build. Words in the page are fixed, so
+# they go wrong the day it is signed or changed: on 2026-12-27 six signed pages still called
+# themselves pending. Only the built copy changes, so no signature on a source is touched.
+_REVIEW_STAMP = r"eviewed and attested by [^()\n]{3,60}?(?: \(\d{4}-\d\d-\d\d\)| — \d{4}-\d\d-\d\d)"
+_PAGE_REVIEW_WORDS = re.compile(
+    r"^> \*\*Review status:\*\*.*\n?"
+    r"|^> \*\*R" + _REVIEW_STAMP + r"\.\*\*[ \t]*\n?"
+    r"|(?:^| · )\*\*Pending re-attestation:\*\*.*"
+    r"|(?: —|;| and) r" + _REVIEW_STAMP +
+    r"| R" + _REVIEW_STAMP + r"\."
+    r"| and carry faculty signature as of \d{4}-\d\d-\d\d"
+    r"| Pending faculty attestation\.",
+    re.MULTILINE,
+)
+# A tool's label sits inside its code, so it is matched word for word. When one of these tools is next
+# edited for another reason, take the label out of its source and delete its row here.
+_TOOL_REVIEW_WORDS = {
+    "family-meeting-sim.html": (
+        ('<span class="pill draft">Draft · faculty review pending</span>', ""),
+        ('<span class="pill draft">Draft</span>', ""),
+    ),
+    "interaction-cards.html": ((", faculty-attested 2026-08-23.", "."),),
+    "rp-post-event-huddle.html": (
+        (" Event 1 attested 2026-09-04; Event 2 pending faculty attestation.", ""),
+    ),
+}
+
+
 def strip_review_banners(out_dir):
-    """Remove learner-facing '> **Review status:**' blockquotes from built markdown."""
+    """Take what each built page and tool says about its own review out of it."""
+    n = 0
+    tools = [os.path.join(out_dir, "tools", name) for name in sorted(_TOOL_REVIEW_WORDS)]
+    for f in glob.glob(os.path.join(out_dir, "content", "*.md")) + [f for f in tools if os.path.exists(f)]:
+        with open(f, encoding="utf-8") as fh:
+            t = fh.read()
+        t2 = _PAGE_REVIEW_WORDS.sub("", t) if f.endswith(".md") else t
+        for words, instead in _TOOL_REVIEW_WORDS.get(os.path.basename(f), ()):
+            t2 = t2.replace(words, instead)
+        if t2 != t:
+            with open(f, "w", encoding="utf-8") as fh:
+                fh.write(t2)
+            n += 1
+    return n
+
+
+# DECISION: facilitator-material-relabel-only (decisions.json, 2026-09-24). The notes for whoever
+# leads a Case of the Week stay on the learner page, but their headings said "not for learner
+# distribution" to the learner reading them. The built page gets one label that is true there.
+_FACILITATOR_HEADING = re.compile(
+    r"^(#{1,6} (?:Part 2 — )?Facilitator (?:notes|guide)).*"
+    r"(?:\n+\*\(Keep separate from the learner handout\.\)\*)?",
+    re.IGNORECASE | re.MULTILINE,
+)
+
+
+def label_facilitator_notes(out_dir):
+    """Head the notes for whoever leads a case with words that are true on a learner page."""
     n = 0
     for f in glob.glob(os.path.join(out_dir, "content", "*.md")):
-        t = open(f, encoding="utf-8").read()
-        t2 = re.sub(r"(?m)^> \*\*Review status:\*\*.*\n?", "", t)
+        with open(f, encoding="utf-8") as fh:
+            t = fh.read()
+        t2 = _FACILITATOR_HEADING.sub(r"\1 (try the questions first)", t, count=1)
         if t2 != t:
-            open(f, "w", encoding="utf-8").write(t2)
+            with open(f, "w", encoding="utf-8") as fh:
+                fh.write(t2)
             n += 1
     return n
 
@@ -1034,12 +1080,14 @@ def apply_dark_mode(path, is_index=False, cache_bust=None, page_slug=None, injec
     # skipped the injection. Nothing failed — the shell simply stayed light with data-theme="dark"
     # stamped on <html>. Same fix applied to the missing-asset check below, which was fooled
     # identically and so could not report it.
-    if '[data-theme="dark"]' not in t and not _links_clinical_css(t) and "</head>" in t:
+    #
+    # EVERY tool links it since 2026-12-25 (the Clear look), including the eight that ship their own
+    # [data-theme="dark"] block. Those used to be skipped so the shared sheet could not override
+    # their private palettes; one look across the library means it now should. Linked after the
+    # tool's own <style>, so the shared tokens win in both themes, and any token only that tool
+    # declares (The Interview Room's room colours) keeps its own light and dark values.
+    if not _links_clinical_css(t) and "</head>" in t:
         t = t.replace("</head>", CLINICAL_CSS_LINK + "\n</head>", 1)
-    elif (not is_index and not _links_clinical_css(t) and "</head>" in t
-          and 'data-cw-palette="red-means-safety"' not in t):
-        # Self-themed tool: it keeps its own palette, minus the red-adjacent brand accent.
-        t = t.replace("</head>", TOOL_PALETTE_STYLE + "\n</head>", 1)
 
     # Usage analytics. Injected here so every polished page carries it from one
     # source; the emitter itself sends only allowlisted keys. The default site
@@ -1127,11 +1175,13 @@ SNIPPET_MARKERS = {
     "/*__FD_CARE_SEARCH__*/": "frontdoor/fd_care_search.js",
     "/*__FD_CARE__*/": "frontdoor/fd_care.js",
     "/*__FD_READER__*/": "frontdoor/fd_reader.js",
+    "/*__FD_PLAYER__*/": "frontdoor/fd_player.js",
     "/*__FD_OSCE_STATION__*/": "frontdoor/fd_osce_station.js",
     "/*__FD_MORGAN_EXPOSURE__*/": "frontdoor/fd_morgan_exposure.js",
     "/*__FD_FEVER_EXAMS__*/": "frontdoor/fd_fever_exams.js",
     "/*__FD_BEDSIDE_CASES__*/": "frontdoor/fd_bedside_cases.js",
     "/*__FD_REF_EVIDENCE__*/": "frontdoor/fd_ref_evidence.js",
+    "/*__FD_READING_QUESTION__*/": "frontdoor/fd_reading_question.js",
     "/*__FD_PAGE_CHANGED__*/": "frontdoor/fd_page_changed.js",
     "/*__FD_CASE_ROUNDS__*/": "frontdoor/fd_case_rounds.js",
     "/*__FD_GUIDE__*/": "frontdoor/fd_guide.js",
@@ -1351,8 +1401,8 @@ def page_contract_failures(out_dir):
             missing.append('#root anchor for the skip link')
         if "cw_theme" not in t:
             missing.append("pre-paint theme init (cw_theme)")
-        if not _links_clinical_css(t) and '[data-theme="dark"]' not in t:
-            missing.append("dark-mode tokens (clinical-warm.css link or inline block)")
+        if not _links_clinical_css(t):
+            missing.append("shared design tokens (clinical-warm.css link)")
         if 'rel="icon"' not in t:
             missing.append("favicon link")
         if not is_index and "<!--ifn-->" not in t:
@@ -1431,7 +1481,16 @@ def assert_page_contract(out_dir, label=""):
 
 SW_EXCLUDE_PREFIXES = ("audio/", "audio_oe/", "media/", "anki/")
 SW_EXCLUDE_EXTS = (".mp4", ".vtt", ".m4a", ".mp3", ".wav")
-SW_EXCLUDE_NAMES = {"sw.js", "robots.txt", "404.html", "tool-governance.json"}
+# The last two names are files no learner opens, kept out of the offline cache by the owner's
+# decision of 2026-11-29 (D-2026-11-29-01). They were 829,748 bytes of the resident precache.
+# - tools/rotation-curator.html: the faculty edition builder (audience="faculty", hidden in
+#   nav, in libraryExclude and searchExclude). Its "offline by contract" (NO_NETWORK_PAGES)
+#   means the page itself makes no network requests. It says nothing about precaching.
+# - og-card.png: the social-preview image. Only the shell's og:image tag names it.
+SW_EXCLUDE_NAMES = {
+    "sw.js", "robots.txt", "404.html", "tool-governance.json",
+    "tools/rotation-curator.html", "og-card.png",
+}
 # Netlify control files at the publish root are CONSUMED by Netlify at deploy time and
 # never served: a GET for /_headers or /_redirects returns 404. One unservable PRECACHE
 # entry makes `cache.addAll()` reject, so the install event fails and the worker never
@@ -1444,7 +1503,11 @@ SW_NETLIFY_RESERVED_ROOT_NAMES = {"_headers", "_redirects", "netlify.toml"}
 # content PR (#1281) put the resident precache at 10,491,905 bytes, 6,145 over, and every
 # precached byte was pages, JSON, CSS or scripts. check-static-site.mjs (section 7c) enforces
 # the same number; test_common.py pins the two together.
-SW_PRECACHE_BUDGET_BYTES = 11 * 1024 * 1024
+# Raised 11 -> 12 MiB on 2026-12-19 (owner's decision, D-2026-12-19-01): with #1315 merged with
+# main, the resident precache came to 11,614,958 bytes, 80,622 over. Main had about 11 KB of
+# headroom, and the new file was a 91,646-byte case illustration (.webp). Case illustrations stay
+# precached so the exercises that use them keep their pictures offline.
+SW_PRECACHE_BUDGET_BYTES = 12 * 1024 * 1024
 SW_TEMPLATE_NAME = "sw_template.js"
 _SW_VERSION_ANCHOR = "VERSION='__VERSION__';"
 _SW_KILL_ANCHOR = "KILL=__KILL__;"
@@ -1572,6 +1635,18 @@ def inject_review_source_digests(out_dir):
     return digests
 
 
+def slim_shell(out):
+    """Leave the source comments out of the shell's published copy (slim_shell.mjs).
+
+    Call it once the shell is finished and before emit_service_worker, whose VERSION hashes the
+    published bytes. The resident build starts from the slimmed MS3 shell, so none of its text
+    anchors may be a comment; one that is stops that build with its usual missing-needle error.
+    """
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "slim_shell.mjs")
+    done = subprocess.run(["node", script, str(out)], check=True, stdout=subprocess.PIPE, text=True)
+    print(done.stdout.strip())
+
+
 def emit_service_worker(out_dir, kill=None):
     """Walk `out_dir` and write a per-site `sw.js` with an embedded precache list.
 
@@ -1586,7 +1661,7 @@ def emit_service_worker(out_dir, kill=None):
     - VERSION = sha256(one `path:sha256(bytes)` line per precached file, sorted,
       newline-joined)[:12] — deterministic and media-independent, so unrelated
       media re-encodes never bump the cache version (see module docstring).
-    - Budget: sum of precached byte sizes must stay <= 11 MiB, else the build
+    - Budget: sum of precached byte sizes must stay <= 12 MiB, else the build
       aborts via `sys.exit` with the offending size — a runaway precache list
       would make first-load worse for the offline win it's meant to buy.
     - `kill` (or env `SW_KILL=="1"`) emits `var KILL=true;`, which makes the

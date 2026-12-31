@@ -12,11 +12,13 @@ import {
 } from '../faculty-console/netlify/functions/attest.mjs';
 import { clinicalMarkdown } from '../faculty-console/attestation-hash.mjs';
 import { itemRevision } from '../faculty-console/netlify/functions/qbank-actions.mjs';
+import { fixtureContentPreviewBody, fixtureContentPreviewSites } from './_faculty-console-preview.mjs';
 
 const API_URL = 'https://faculty.example/api/attest';
 const API_ORIGIN = new URL(API_URL).origin;
 const FACULTY_KEY = 'synthetic-faculty-key';
 const TOKEN = 'synthetic-github-token';
+const TOKEN_USER = { name: 'Synthetic Token User', email: 'token-user@example.invalid' };
 const MAX_BANK_BYTES = 4 * 1024 * 1024;
 const REVIEWED_SHA = 'a'.repeat(40);
 const MANIFEST_SHA = 'b'.repeat(40);
@@ -437,6 +439,9 @@ function createGithubMock({
       return jsonResponse(200, { object: { type: 'commit', sha: branchHead } });
     }
 
+    // GitHub's answer for a commit no merged pull request brought. A fixture that has one says so.
+    if (method === 'GET' && /\/commits\/[a-f0-9]{40}\/pulls$/.test(url)) return jsonResponse(200, []);
+
     // ONE recursive tree per load is the whole read path for content hashes: every source
     // file's blob sha comes from here, so the console fetches no page content at all.
     if (method === 'GET' && git.startsWith('trees/')) {
@@ -466,7 +471,7 @@ function createGithubMock({
       const body = JSON.parse(String(init.body));
       blobBodies.push(body);
       const sha = blobBodies.length === 1 ? FIRST_WRITE_SHA : SECOND_WRITE_SHA;
-      blobs.set(sha, JSON.parse(Buffer.from(body.content, 'base64').toString('utf8')));
+      blobs.set(sha, { content: body.content, json: JSON.parse(Buffer.from(body.content, 'base64').toString('utf8')) });
       return jsonResponse(201, { sha });
     }
 
@@ -477,6 +482,7 @@ function createGithubMock({
       trees.set(sha, {
         baseTree: body.base_tree,
         blob: body.tree?.[0]?.sha,
+        path: body.tree?.[0]?.path,
       });
       return jsonResponse(201, { sha });
     }
@@ -490,11 +496,16 @@ function createGithubMock({
         parent: body.parents?.[0],
         blob: tree?.blob,
         tree: body.tree,
+        path: tree?.path,
+        message: body.message,
+        // As GitHub does: a commit POSTed without an author is authored by the token's user.
+        author: body.author ?? TOKEN_USER,
+        committer: body.committer,
       });
       commitTrees.set(sha, body.tree);
       return jsonResponse(201, {
         sha,
-        html_url: `https://github.example/commit/${sha}`,
+        html_url: `https://github.example/commit/${tree?.path === REVIEWED_PATH ? commitBodies.length : sha}`,
       });
     }
 
@@ -516,12 +527,19 @@ function createGithubMock({
       if (!proposed || body.force !== false || proposed.parent !== branchHead) {
         return jsonResponse(422, { message: 'Synthetic non-fast-forward ref update.' });
       }
-      const bank = blobs.get(proposed.blob);
-      files[QBANK_PATH].json = clone(bank);
-      files[QBANK_PATH].sha = proposed.blob;
+      const written = blobs.get(proposed.blob);
+      const target = files[proposed.path];
+      if (proposed.path === REVIEWED_PATH) {
+        putBodies.push({ path: proposed.path, body: {
+          content: written.content,
+          message: proposed.message, author: proposed.author, committer: proposed.committer, sha: target.sha, branch: 'main',
+        } });
+      }
+      target.json = clone(written.json);
+      target.sha = proposed.blob;
       branchHead = body.sha;
       snapshots.set(branchHead, fileSnapshot(files));
-      effectiveWrites.push({ path: QBANK_PATH, sha: proposed.blob, head: branchHead });
+      effectiveWrites.push({ path: proposed.path, sha: proposed.blob, head: branchHead });
       const overriddenResponse = await afterRefUpdate?.({
         attempt: refAttempt,
         call,
@@ -614,6 +632,7 @@ function createGithubMock({
 function handlerWith(mock, envOverrides = {}, options = {}) {
   return createHandler({
     fetchImpl: mock.fetchImpl,
+    getContentPreviewSites: async () => fixtureContentPreviewSites(BRANCH_HEAD_SHA),
     ...options,
     env: {
       GITHUB_TOKEN: TOKEN,
@@ -640,7 +659,7 @@ function apiRequest(method, {
   let requestBody;
   if (body !== undefined) {
     requestHeaders.set('Content-Type', 'application/json');
-    requestBody = typeof body === 'string' ? body : JSON.stringify(body);
+    requestBody = typeof body === 'string' ? body : JSON.stringify(fixtureContentPreviewBody(body, BRANCH_HEAD_SHA));
   }
   return new Request(url, { method, headers: requestHeaders, body: requestBody });
 }
@@ -834,6 +853,22 @@ test('a Case-of-the-Week page attests through the ordinary single-slug write pat
   assert.equal(saved['cotw_20260831_catatonia_res.md'].status, 'reviewed');
   assert.equal(saved['cotw_20260831_catatonia_res.md'].by, 'Synthetic Reviewer');
   assert.equal(saved['cotw_20260831_catatonia_res.md'].at, '2026-09-01');
+});
+
+test('a bound content sign-off is authored AND committed by the console identity (gate L4)', async () => {
+  // 2026-12-02 to the fix: the bound path wrote through the Git Data API with a committer
+  // only, GitHub filled the author in as the token's user, and L4 failed every content
+  // sign-off on attest/pending (#1375) — so the rolling PR's armed auto-merge never fired.
+  const consoleIdentity = { name: 'Faculty Attestation Console', email: 'configured-console@example.invalid' };
+  const mock = createGithubMock({ files: cotwFiles(), sources: cotwSources() });
+  const response = await handlerWith(mock, { ATTESTER_EMAIL: consoleIdentity.email })(apiRequest('POST', {
+    body: { target: 'content', changes: { 'cotw_20260831_catatonia_ms3.md': true } },
+  }));
+  assert.equal(response.status, 200);
+  assert.equal(mock.commitBodies.length, 1, 'the sign-off makes exactly one Git Data commit');
+  assert.deepEqual(mock.commitBodies[0].author, consoleIdentity);
+  assert.deepEqual(mock.commitBodies[0].committer, consoleIdentity);
+  assert.equal(mock.calls.filter(call => call.method === 'PUT' && call.path === REVIEWED_PATH).length, 0);
 });
 
 test('a malformed or missing shipped_pages.json fails closed, never a short queue', async () => {
@@ -1095,7 +1130,7 @@ test('learner deployment allows framing only by the exact faculty console origin
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), camera=(), microphone=(self)
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; media-src 'self' blob: https://sp-interview-proxy.netlify.app; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://sp-interview-proxy.netlify.app https://clerkship-metrics.netlify.app https://clerkship-faculty-attest.netlify.app; frame-src 'self'; frame-ancestors 'self' https://clerkship-faculty-attest.netlify.app
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; media-src 'self' blob: https://sp-interview-proxy.netlify.app https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://sp-interview-proxy.netlify.app https://clerkship-metrics.netlify.app https://clerkship-faculty-attest.netlify.app; frame-src 'self'; frame-ancestors 'self' https://clerkship-faculty-attest.netlify.app
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 /content/*
@@ -1141,7 +1176,7 @@ test('learner deployment allows framing only by the exact faculty console origin
   const csp = rootHeaders.match(/^\s*Content-Security-Policy: (.+)$/m)?.[1];
   assert.equal(
     csp,
-    "default-src 'self'; img-src 'self' data:; media-src 'self' blob: https://sp-interview-proxy.netlify.app; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://sp-interview-proxy.netlify.app https://clerkship-metrics.netlify.app https://clerkship-faculty-attest.netlify.app; frame-src 'self'; frame-ancestors 'self' https://clerkship-faculty-attest.netlify.app",
+    "default-src 'self'; img-src 'self' data:; media-src 'self' blob: https://sp-interview-proxy.netlify.app https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://sp-interview-proxy.netlify.app https://clerkship-metrics.netlify.app https://clerkship-faculty-attest.netlify.app; frame-src 'self'; frame-ancestors 'self' https://clerkship-faculty-attest.netlify.app",
   );
   assert.doesNotMatch(csp, /frame-ancestors[^;]*\*/);
 });
@@ -2387,11 +2422,11 @@ test('qbank and content no-op requests perform no commit', async () => {
       .filter(call => call.method === 'GET')
       .map(call => call.path || call.git),
     [
+      'ref/heads/main',
       REVIEWED_PATH,
       SHIPPED_PAGES_PATH,
-      'ref/heads/main',
-      `trees/${BRANCH_HEAD_SHA}`,
       TOPIC_META_PATH,
+      `trees/${BRANCH_HEAD_SHA}`,
     ],
   );
 });
@@ -2555,6 +2590,45 @@ test('attesting a pending item preserves risk, note, and hash fields exactly and
   );
 });
 
+test('content attestation reads and writes against the same parent and rejects a source change during a branch race', async () => {
+  const sources = defaultSources();
+  const mock = createGithubMock({ sources, onRefUpdate({ advanceBranch }) {
+    sources['04_Assessment/mse.html'] = Buffer.from('<p>Updated fixture text.</p>');
+    advanceBranch();
+  } });
+  const response = await handlerWith(mock)(apiRequest('POST', {
+    body: { target: 'content', changes: { 'mse-tool': true } },
+  }));
+
+  await expectError(response, { status: 409, code: 'content.review_changed' });
+  assert.deepEqual(mock.commitBodies.map(({ parents }) => parents), [[BRANCH_HEAD_SHA]]);
+  for (const path of [REVIEWED_PATH, SHIPPED_PAGES_PATH, TOPIC_META_PATH]) {
+    assert.deepEqual(mock.calls.filter(call => call.path === path).map(call => new URL(call.url).searchParams.get('ref')),
+      [BRANCH_HEAD_SHA, MANIFEST_RACE_HEAD_SHA]);
+  }
+  assert.deepEqual(mock.effectiveWrites, []);
+  assert.deepEqual(mock.putBodies, []);
+});
+
+test('content attestation can retry an unrelated branch change without replacing a newer ledger row', async () => {
+  const mock = createGithubMock({ onRefUpdate({ attempt, advanceBranch }) {
+    if (attempt !== 1) return;
+    advanceBranch(files => {
+      files[REVIEWED_PATH].json['t_mood.md'].note = 'Concurrent fixture note.';
+      files[REVIEWED_PATH].sha = UNRELATED_REVIEWED_SHA;
+    });
+  } });
+  const response = await handlerWith(mock)(apiRequest('POST', {
+    body: { target: 'content', changes: { 'mse-tool': true } },
+  }));
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(mock.commitBodies.map(({ parents }) => parents), [[BRANCH_HEAD_SHA], [MANIFEST_RACE_HEAD_SHA]]);
+  assert.equal(mock.effectiveWrites.length, 1);
+  assert.equal(mock.files[REVIEWED_PATH].json['mse-tool'].status, 'reviewed');
+  assert.equal(mock.files[REVIEWED_PATH].json['t_mood.md'].note, 'Concurrent fixture note.');
+});
+
 test('reopening a reviewed item preserves risk, note, and hash fields, sets the pending reviewer, and stores the supplied reason', async () => {
   const mock = createGithubMock({ files: governedFiles() });
   const response = await handlerWith(mock)(apiRequest('POST', {
@@ -2641,7 +2715,14 @@ test('a reopen reason at exactly the 240-character limit is accepted and stored 
     },
   }));
   assert.equal(response.status, 200);
-  const saved = JSON.parse(Buffer.from(mock.putBodies[0].body.content, 'base64').toString('utf8'));
+  const writes = mock.calls.filter(call => call.method === 'PUT' && call.path === REVIEWED_PATH);
+  assert.equal(writes.length, 1, 'a reopen makes exactly one Contents API PUT');
+  assert.equal(mock.commitBodies.length, 0);
+  const { author, committer, content } = mock.putBodies[0].body;
+  const consoleIdentity = { name: 'Faculty Attestation Console', email: 'faculty@clerkship.local' };
+  assert.deepEqual(author, consoleIdentity);
+  assert.deepEqual(committer, consoleIdentity);
+  const saved = JSON.parse(Buffer.from(content, 'base64').toString('utf8'));
   assert.equal(saved['t_mood.md'].reason, reason);
   assert.equal(reason.length, 240);
 });
@@ -3300,26 +3381,34 @@ test('a branch in sync reports no lag', async () => {
    dropped as "nothing to do": `updated: 0`, no commit, and the browser reporting "This
    content review was not saved." over an item it was showing as needing review. */
 
-test('a drifted row re-attests, and the press that repairs it is not dropped as a no-op', async () => {
+test('a drifted row re-attests only after the matching learner deployment is reviewed', async () => {
   const files = boundFiles();
   const boundAt = files[REVIEWED_PATH].json['t_mood.md'].contentHash;
   const mock = createGithubMock({ files });
-  const handler = handlerWith(mock);
+  let learnerRevision = BRANCH_HEAD_SHA;
+  const handler = handlerWith(mock, {}, { getContentPreviewSites: async () => fixtureContentPreviewSites(learnerRevision) });
 
   const before = await (await handler(apiRequest('GET'))).json();
   assert.equal(before.items.find(item => item.slug === 't_mood.md').status, 'reviewed');
 
   // Editing a page is a new commit, so the head moves with the bytes.
   mock.sources['01_Core/t_mood.md'] = DRIFTED_MOOD_SOURCE;
-  mock.advanceBranch();
+  const nextRelease = 'ab'.repeat(20);
+  mock.advanceBranch(undefined, nextRelease);
 
   const drifted = (await (await handler(apiRequest('GET'))).json())
     .items.find(item => item.slug === 't_mood.md');
   assert.equal(drifted.status, 'unreviewed');
   assert.equal(drifted.stale, true);
 
+  const stale = await handler(apiRequest('POST', { body: { target: 'content', changes: { 't_mood.md': true } } }));
+  await expectError(stale, { status: 409, code: 'content.preview_changed' });
+  assert.deepEqual(mock.effectiveWrites, []);
+
+  learnerRevision = nextRelease;
+
   const response = await handler(apiRequest('POST', {
-    body: { target: 'content', changes: { 't_mood.md': true } },
+    body: fixtureContentPreviewBody({ target: 'content', changes: { 't_mood.md': true } }, learnerRevision),
   }));
   const payload = await response.json();
   assert.equal(response.status, 200);
@@ -3401,6 +3490,7 @@ const CHANGE_PARENT_SHA = 'e3'.repeat(20);
 const CHANGE_773_SHA = 'd2'.repeat(20);
 const CHANGE_700_SHA = 'f4'.repeat(20);
 const ORIGINAL_MOOD_SOURCE = defaultSources()['01_Core/t_mood.md'];
+const UNANSWERED = Symbol('GitHub does not answer');
 
 function commitRecord(sha, message, date) {
   return {
@@ -3418,7 +3508,11 @@ function contentsObject(bytes) {
 /* t_mood.md was signed on 2026-07-01 against ORIGINAL_MOOD_SOURCE. Two corrections touched
    its source since: #700 on the signing day itself, and #773 on 2026-09-24, which is what
    drifted it. `history` overrides what the commit list returns per source path. */
-function changeHistoryMock({ history, files = boundFiles(), attestBranch = false } = {}) {
+function changeHistoryMock({
+  history, files = boundFiles(), attestBranch = false, pulls = {}, landings = {}, before = [
+    commitRecord(CHANGE_BASE_SHA, 'older', '2026-06-30T09:00:00Z'),
+  ],
+} = {}) {
   const commitsFor = history || {
     '01_Core/t_mood.md': [
       commitRecord(CHANGE_773_SHA, 'fix(content): Major/Moderate peer-review findings (#773)', '2026-09-24T12:00:00Z'),
@@ -3437,8 +3531,22 @@ function changeHistoryMock({ history, files = boundFiles(), attestBranch = false
         return jsonResponse(200, { object: { type: 'commit', sha: FIRST_COMMIT_SHA } });
       }
       if (url.pathname === '/repos/synthetic/faculty-console/commits') {
-        if (url.searchParams.get('until')) return jsonResponse(200, [commitRecord(CHANGE_BASE_SHA, 'older', '2026-06-30T09:00:00Z')]);
-        return jsonResponse(200, commitsFor[url.searchParams.get('path')] || []);
+        if (url.searchParams.get('until')) return jsonResponse(200, before.slice(0, Number(url.searchParams.get('per_page'))));
+        const since = url.searchParams.get('since') || '';
+        return jsonResponse(200, (commitsFor[url.searchParams.get('path')] || [])
+          .filter(record => record.commit.committer.date >= since));
+      }
+      // The merged pull requests that hold a commit, or UNANSWERED when the question fails.
+      const asked = url.pathname.match(/\/commits\/([a-f0-9]{40})\/pulls$/)?.[1];
+      if (asked && pulls[asked] === UNANSWERED) return jsonResponse(502, { message: 'Synthetic failure.' });
+      if (asked && Object.hasOwn(pulls, asked)) return jsonResponse(200, [pulls[asked]].flat());
+      const landing = call.git.startsWith('commits/') && call.git.slice('commits/'.length);
+      if (landing && landings[landing] === UNANSWERED) return jsonResponse(502, { message: 'Synthetic failure.' });
+      if (landing && Object.hasOwn(landings, landing)) {
+        return jsonResponse(200, {
+          sha: landing, message: 'Merge pull request', committer: { date: '2026-09-25T12:00:00Z' },
+          parents: landings[landing].map(sha => ({ sha })),
+        });
       }
       if (call.git === `commits/${CHANGE_773_SHA}`) {
         return jsonResponse(200, {
@@ -3512,15 +3620,16 @@ test('?view=changes groups each drifted page by the correction that changed it',
   assert.equal(payload.statement, 'I have reviewed these corrections and attest to every page '
     + 'they changed, as each page reads today.');
 
-  // The history asked for is the signed page's own source, from the start of its signing day,
-  // and — because its record changed — topic_meta.json's, from the same day.
+  // The history asked for is the signed page's own source and — because its record changed —
+  // topic_meta.json's, both from sixty days before the signing day: a change written earlier
+  // than the signature can land after it.
   const histories = mock.calls
     .filter(call => new URL(call.url).pathname.endsWith('/commits'))
     .map(call => new URL(call.url).searchParams)
     .filter(query => query.get('path'));
   assert.deepEqual(histories.map(query => query.get('path')).sort(), ['01_Core/t_mood.md', TOPIC_META_PATH]);
   for (const query of histories) {
-    assert.equal(query.get('since'), '2026-07-01T00:00:00Z');
+    assert.equal(query.get('since'), '2026-05-02T00:00:00Z');
     assert.equal(query.get('sha'), 'main');
   }
   assertReadOnly(mock);
@@ -3676,6 +3785,405 @@ test('the change views need the faculty key like everything else', async () => {
   assert.equal(mock.calls.length, 0, 'nothing is read for an unauthenticated view');
 });
 
+/* One entry per pull request (2026-12-29). Main takes merge commits, so a page's file history
+   names the steps INSIDE a pull request, most of them without its number. On 2026-12-28 the 47
+   pages changed since they were signed were listed as 45 corrections, eleven of them plain
+   syncs with main; 27 pull requests explain them all. Pinned here: GitHub is asked which
+   merged pull request brought each commit; a pull request is one entry, shown whole; what
+   counts is when a change LANDED, not when it was written, so one written before the signing
+   day and merged after it is listed (it was missed until now); a Case of the Week's library
+   listing is part of its fingerprint, so a change there is named and shown; and a question
+   GitHub does not answer leaves the page unchecked, never clean. */
+
+const MERGE_SHA = '1a'.repeat(20); // the merge commit a pull request landed as
+const STEP_1_SHA = '2b'.repeat(20);
+const STEP_2_SHA = '3c'.repeat(20);
+const SYNC_SHA = '4d'.repeat(20);
+
+function landedPull(number, mergedAt, landing = MERGE_SHA) {
+  return {
+    number,
+    title: `Synthetic pull request ${number}`,
+    merged_at: mergedAt,
+    merge_commit_sha: landing,
+    html_url: `https://github.com/synthetic/faculty-console/pull/${number}`,
+    base: { ref: 'main' },
+  };
+}
+
+// #1274: two steps and a sync with main, landed as one merge commit on 2026-09-25.
+function mergedPullMock() {
+  const pull = landedPull(1274, '2026-09-25T12:00:00Z');
+  return changeHistoryMock({
+    history: {
+      '01_Core/t_mood.md': [
+        commitRecord(SYNC_SHA, 'Merge main into synthetic/bedside-audit', '2026-09-24T18:00:00Z'),
+        commitRecord(STEP_2_SHA, 'Second wording pass', '2026-09-24T10:00:00Z'),
+        commitRecord(STEP_1_SHA, 'First wording pass', '2026-09-20T10:00:00Z'),
+      ],
+    },
+    pulls: { [SYNC_SHA]: pull, [STEP_2_SHA]: pull, [STEP_1_SHA]: pull },
+    landings: { [MERGE_SHA]: [CHANGE_PARENT_SHA, SYNC_SHA] },
+  });
+}
+
+async function changesOf(mock) {
+  const response = await handlerWith(mock)(viewRequest({ view: 'changes' }));
+  assert.equal(response.status, 200);
+  return response.json();
+}
+
+test('?view=changes lists a pull request once, however many commits it holds, and shows all of it', async () => {
+  const mock = mergedPullMock();
+  const payload = await changesOf(mock);
+  assert.deepEqual(payload.groups, [{
+    id: 'pr:1274',
+    pr: 1274,
+    sha: MERGE_SHA,
+    title: 'Synthetic pull request 1274',
+    date: '2026-09-25T12:00:00Z',
+    url: 'https://github.com/synthetic/faculty-console/pull/1274',
+    slugs: ['t_mood.md'],
+  }]);
+  assert.deepEqual(payload.pages['t_mood.md'].changes, [{ id: 'pr:1274', sameDay: false }]);
+
+  // "Show what #1274 changed on this page" asks for the entry's own commit: the landing one,
+  // read against main as it was just before, so the steps are shown together.
+  const diff = await (await handlerWith(mock)(viewRequest({
+    view: 'diff', slug: 't_mood.md', sha: payload.groups[0].sha,
+  }))).json();
+  assert.equal(diff.base, CHANGE_PARENT_SHA);
+  assert.equal(diff.files[0].status, 'modified');
+  assertReadOnly(mock);
+});
+
+test('one press on a pull request re-signs a page all of its commits changed', async () => {
+  const mock = mergedPullMock();
+  const payload = await (await handlerWith(mock)(batchPress({
+    mode: 'correction', statement: CORRECTION_STATEMENT, corrections: ['pr:1274'],
+  }))).json();
+  assert.deepEqual(payload.signed.map(item => item.slug), ['t_mood.md']);
+  assert.deepEqual(payload.excluded, []);
+});
+
+test('a question GitHub does not answer leaves the page unchecked, and a press leaves it out', async () => {
+  const pull = landedPull(1274, '2026-09-25T12:00:00Z');
+  const steps = [
+    commitRecord(STEP_2_SHA, 'Second wording pass', '2026-09-24T10:00:00Z'),
+    commitRecord(STEP_1_SHA, 'First wording pass', '2026-09-20T10:00:00Z'),
+  ];
+  for (const [question, answers] of [
+    ['which pull request brought one of its commits', {
+      pulls: { [STEP_2_SHA]: pull, [STEP_1_SHA]: UNANSWERED }, landings: { [MERGE_SHA]: [CHANGE_PARENT_SHA, STEP_2_SHA] },
+    }],
+    ['what the pull request landed as', {
+      pulls: { [STEP_2_SHA]: pull, [STEP_1_SHA]: pull }, landings: { [MERGE_SHA]: UNANSWERED },
+    }],
+  ]) {
+    const mock = changeHistoryMock({ history: { '01_Core/t_mood.md': steps }, ...answers });
+    const payload = await changesOf(mock);
+    assert.deepEqual([payload.unchecked, payload.groups, payload.partial], [['t_mood.md'], [], true], question);
+
+    const press = await (await handlerWith(mock)(batchPress({
+      mode: 'correction', statement: CORRECTION_STATEMENT, corrections: ['pr:1274'],
+    }))).json();
+    assert.deepEqual(press.signed, [], question);
+    assert.match(press.excluded.find(item => item.slug === 't_mood.md').reason, /could not be traced on this press/, question);
+    assertReadOnly(mock);
+  }
+});
+
+test('a change written before the signing day and merged after it is listed', async () => {
+  const mock = changeHistoryMock({
+    history: { '01_Core/t_mood.md': [commitRecord(STEP_1_SHA, 'Reword the lithium line', '2026-06-20T10:00:00Z')] },
+    pulls: { [STEP_1_SHA]: landedPull(1272, '2026-07-05T12:00:00Z') },
+    landings: { [MERGE_SHA]: [CHANGE_PARENT_SHA, STEP_1_SHA] },
+  });
+  const payload = await changesOf(mock);
+  assert.deepEqual(payload.groups.map(group => [group.id, group.date]), [['pr:1272', '2026-07-05T12:00:00Z']]);
+  assert.deepEqual(payload.pages['t_mood.md'].changes, [{ id: 'pr:1272', sameDay: false }]);
+  assert.deepEqual(payload.unexplained, []);
+});
+
+test('a change that had already landed when the signing day began is not listed', async () => {
+  const mock = changeHistoryMock({
+    history: { '01_Core/t_mood.md': [
+      commitRecord(CHANGE_773_SHA, 'fix(content): findings (#773)', '2026-09-24T12:00:00Z'),
+      commitRecord(STEP_1_SHA, 'Part of what was signed', '2026-06-20T10:00:00Z'),
+    ] },
+    pulls: {
+      [CHANGE_773_SHA]: landedPull(773, '2026-09-24T12:00:00Z', CHANGE_773_SHA),
+      [STEP_1_SHA]: landedPull(690, '2026-06-30T23:59:59Z'),
+    },
+    landings: { [MERGE_SHA]: [CHANGE_PARENT_SHA, STEP_1_SHA] },
+  });
+  const payload = await changesOf(mock);
+  // #773 is a squash: the commit in the page's history is the landing itself.
+  assert.deepEqual(payload.groups.map(group => [group.id, group.sha]), [['pr:773', CHANGE_773_SHA]]);
+  assert.equal(payload.partial, false);
+});
+
+test('a change merged on the signing day says so, whenever it was written', async () => {
+  const mock = changeHistoryMock({
+    history: { '01_Core/t_mood.md': [commitRecord(STEP_1_SHA, 'Reword the lithium line', '2026-06-20T10:00:00Z')] },
+    pulls: { [STEP_1_SHA]: landedPull(1272, '2026-07-01T00:00:00Z') },
+    landings: { [MERGE_SHA]: [CHANGE_PARENT_SHA, STEP_1_SHA] },
+  });
+  const payload = await changesOf(mock);
+  assert.deepEqual(payload.pages['t_mood.md'].changes, [{ id: 'pr:1272', sameDay: true }]);
+});
+
+test('a commit no pull request brought keeps an entry of its own, when it is certain it came later', async () => {
+  const history = date => ({ '01_Core/t_mood.md': [commitRecord(STEP_1_SHA, 'Reword the lithium line', date)] });
+  const later = await changesOf(changeHistoryMock({ history: history('2026-09-20T10:00:00Z') }));
+  assert.deepEqual(later.groups.map(group => [group.id, group.sha]), [[`sha:${STEP_1_SHA.slice(0, 12)}`, STEP_1_SHA]]);
+  assert.deepEqual(later.unchecked, []);
+
+  // Written before the signing day, and nobody can say when main got it.
+  const earlier = await changesOf(changeHistoryMock({ history: history('2026-06-20T10:00:00Z') }));
+  assert.deepEqual([earlier.unchecked, earlier.unexplained, earlier.partial], [['t_mood.md'], [], true]);
+});
+
+test('a commit two merged pull requests hold belongs to the one that merged first', async () => {
+  const mock = changeHistoryMock({
+    history: { '01_Core/t_mood.md': [commitRecord(STEP_1_SHA, 'Shared by a stacked branch', '2026-09-20T10:00:00Z')] },
+    pulls: { [STEP_1_SHA]: [
+      landedPull(1506, '2026-09-26T12:00:00Z', STEP_2_SHA), landedPull(1505, '2026-09-25T12:00:00Z'),
+    ] },
+    landings: { [MERGE_SHA]: [CHANGE_PARENT_SHA, STEP_1_SHA] },
+  });
+  assert.deepEqual((await changesOf(mock)).groups.map(group => group.id), ['pr:1505']);
+});
+
+test('a pull request rebased onto main is listed commit by commit: no one commit shows all of it', async () => {
+  // GitHub names the LAST rebased commit as the landing, and it has one parent: the step before.
+  const pull = landedPull(1173, '2026-09-24T12:00:00Z', STEP_2_SHA);
+  const mock = changeHistoryMock({
+    history: { '01_Core/t_mood.md': [
+      commitRecord(STEP_2_SHA, 'Second step', '2026-09-24T12:00:00Z'),
+      commitRecord(STEP_1_SHA, 'First step (#1173)', '2026-09-24T11:59:00Z'),
+    ] },
+    pulls: { [STEP_2_SHA]: pull, [STEP_1_SHA]: pull },
+    landings: { [STEP_2_SHA]: [STEP_1_SHA] },
+  });
+  const payload = await changesOf(mock);
+  assert.deepEqual(payload.groups.map(group => [group.id, group.sha, group.date]), [
+    ['pr:1173', STEP_2_SHA, '2026-09-24T12:00:00Z'],
+    [`sha:${STEP_1_SHA.slice(0, 12)}`, STEP_1_SHA, '2026-09-24T12:00:00Z'],
+  ]);
+});
+
+test('a number in a commit title is not proof of the pull request it landed with', async () => {
+  const mock = changeHistoryMock({
+    history: { '01_Core/t_mood.md': [commitRecord(STEP_1_SHA, 'Squashed into a branch (#1401)', '2026-09-20T10:00:00Z')] },
+    pulls: { [STEP_1_SHA]: [
+      { ...landedPull(1401, '2026-09-20T10:00:00Z', STEP_1_SHA), base: { ref: 'synthetic/topic' } },
+      landedPull(1400, '2026-09-25T12:00:00Z'),
+    ] },
+    landings: { [MERGE_SHA]: [CHANGE_PARENT_SHA, STEP_1_SHA] },
+  });
+  assert.deepEqual((await changesOf(mock)).groups.map(group => group.id), ['pr:1400']);
+});
+
+test('?view=changes reports a history GitHub may have cut short as unchecked, not complete', async () => {
+  const mock = changeHistoryMock({
+    history: { '01_Core/t_mood.md': Array.from({ length: 100 }, (_, index) => commitRecord(
+      index.toString(16).padStart(2, '0').repeat(20), `edit ${index}`, '2026-09-20T10:00:00Z')) },
+  });
+  const payload = await changesOf(mock);
+  assert.deepEqual(payload.unchecked, ['t_mood.md']);
+  assert.deepEqual(payload.groups, []);
+});
+
+test('the version a page was signed at is one main had, not a step of a pull request still open that day', async () => {
+  // Newest first, as GitHub lists them: a step of #1272, a squash into #1272's branch whose
+  // title carries a number, then the newest version main itself had when the day began.
+  const open = landedPull(1272, '2026-07-05T12:00:00Z');
+  const mock = changeHistoryMock({
+    before: [
+      commitRecord(STEP_2_SHA, 'Second wording pass', '2026-06-30T22:00:00Z'),
+      commitRecord(STEP_1_SHA, 'First wording pass (#1271)', '2026-06-30T20:00:00Z'),
+      commitRecord(CHANGE_BASE_SHA, 'fix(content): older (#690)', '2026-06-30T09:00:00Z'),
+    ],
+    pulls: {
+      [STEP_2_SHA]: open, [STEP_1_SHA]: open, [CHANGE_BASE_SHA]: landedPull(690, '2026-06-30T09:00:00Z', CHANGE_BASE_SHA),
+    },
+  });
+  const diff = await (await handlerWith(mock)(viewRequest({ view: 'diff', slug: 't_mood.md' }))).json();
+  assert.equal(diff.base, CHANGE_BASE_SHA);
+  // The same version answers "did this page's record change": the fixture's record differs
+  // there and nowhere else, so a wrong starting point would call it unchanged.
+  assert.equal((await changesOf(mock)).pages['t_mood.md'].recordChanged, true);
+
+  // Not known this time: no page of that day is called clean, and no diff starts at a guess.
+  const silent = changeHistoryMock({
+    before: [commitRecord(CHANGE_BASE_SHA, 'fix(content): older (#690)', '2026-06-30T09:00:00Z')],
+    pulls: { [CHANGE_BASE_SHA]: UNANSWERED },
+  });
+  assert.deepEqual((await changesOf(silent)).unchecked, ['t_mood.md']);
+  assert.equal((await handlerWith(silent)(viewRequest({ view: 'diff', slug: 't_mood.md' }))).status, 502);
+});
+
+test('GitHub is asked about a landed commit once per running console, not once per look', async () => {
+  const mock = mergedPullMock();
+  const questions = () => mock.calls.filter(call => call.url.endsWith('/pulls') || call.git === `commits/${MERGE_SHA}`).length;
+  const first = await changesOf(mock);
+  const asked = questions();
+  assert.equal(asked, 4, 'three commits and the commit they landed as');
+  assert.deepEqual((await changesOf(mock)).groups, first.groups);
+  assert.equal(questions(), asked);
+});
+
+/* topic_meta.json holds every page's record, so most changes to that file are changes to some
+   other page. On 2026-12-28 five signed pages each named up to five pull requests that had only
+   added or edited another page's record, and could not be re-signed before those were signed too. */
+const OTHER_RECORD_SHA = '80'.repeat(20); // #801: edits another page's record
+const OWN_RECORD_SHA = '82'.repeat(20); // #802, landed on top of it: edits this page's record
+const RECORD_PARENT_SHA = '7f'.repeat(20); // main just before #801
+
+function sharedRecordMock({ history = [OWN_RECORD_SHA, OTHER_RECORD_SHA], unread = null } = {}) {
+  const files = boundFiles();
+  const now = files[TOPIC_META_PATH].json;
+  const before = clone(now);
+  before['t_mood.md'].shelfBlueprint = [];
+  const otherOnly = clone(before);
+  otherOnly['t_other.md'] = { title: 'Another page' };
+  const versions = { [RECORD_PARENT_SHA]: before, [OTHER_RECORD_SHA]: otherOnly, [OWN_RECORD_SHA]: now };
+  const records = {
+    [OWN_RECORD_SHA]: commitRecord(OWN_RECORD_SHA, 'Mood quiz wording (#802)', '2026-09-26T12:00:00Z'),
+    [OTHER_RECORD_SHA]: commitRecord(OTHER_RECORD_SHA, 'New page elsewhere (#801)', '2026-09-25T12:00:00Z'),
+  };
+  const mock = changeHistoryMock({
+    files,
+    history: {
+      '01_Core/t_mood.md': [commitRecord(CHANGE_773_SHA, 'fix(content): findings (#773)', '2026-09-24T12:00:00Z')],
+      [TOPIC_META_PATH]: history.map(sha => records[sha]),
+    },
+    landings: { [OTHER_RECORD_SHA]: [RECORD_PARENT_SHA], [OWN_RECORD_SHA]: [OTHER_RECORD_SHA] },
+  });
+  const rest = mock.fetchImpl;
+  mock.fetchImpl = async (input, init) => {
+    const url = new URL(String(input));
+    const ref = url.searchParams.get('ref');
+    const own = url.pathname.endsWith(`/contents/${TOPIC_META_PATH}`) && Object.hasOwn(versions, ref);
+    if (!own) return rest(input, init);
+    mock.versionsRead = [...(mock.versionsRead || []), ref];
+    return ref === unread ? jsonResponse(500, { message: 'Synthetic failure.' })
+      : jsonResponse(200, contentsObject(`${JSON.stringify(versions[ref], null, 2)}\n`));
+  };
+  return mock;
+}
+
+test('a change to the file every record lives in is listed only for a page whose own record it changed', async () => {
+  const mock = sharedRecordMock();
+  const payload = await changesOf(mock);
+  assert.equal(payload.pages['t_mood.md'].recordChanged, true);
+  assert.deepEqual(payload.groups.map(group => group.id), ['pr:802', 'pr:773']);
+  assertReadOnly(mock);
+
+  // The press agrees: naming the two that touched the page signs it.
+  const press = await (await handlerWith(sharedRecordMock())(batchPress({
+    mode: 'correction', statement: CORRECTION_STATEMENT, corrections: ['pr:773', 'pr:802'],
+  }))).json();
+  assert.equal(press.updated, 1);
+});
+
+test('a change to that file stays listed when GitHub does not show what it did', async () => {
+  const mock = sharedRecordMock({ unread: RECORD_PARENT_SHA });
+  assert.deepEqual((await changesOf(mock)).groups.map(group => group.id), ['pr:802', 'pr:801', 'pr:773']);
+});
+
+test('when no listed change accounts for a changed record, every one of them stays listed', async () => {
+  const mock = sharedRecordMock({ history: [OTHER_RECORD_SHA] });
+  assert.deepEqual((await changesOf(mock)).groups.map(group => group.id), ['pr:801', 'pr:773']);
+});
+
+test('what a landed change did to a record is looked up once per running console', async () => {
+  const mock = sharedRecordMock();
+  const first = await changesOf(mock);
+  assert.deepEqual(mock.versionsRead.sort(), [RECORD_PARENT_SHA, OTHER_RECORD_SHA, OWN_RECORD_SHA].sort(),
+    'each version is read once, though #801 is after one change and before the other');
+  assert.deepEqual((await changesOf(mock)).groups, first.groups);
+  assert.equal(mock.versionsRead.length, 3);
+});
+
+/* A Case of the Week's library listing (its one-line summary, date, topic and tags) is part of
+   its fingerprint, but lives in cotw_registry.json, neither a source file nor a topic_meta
+   record. #1475 changed that one line for two signed cases, and the list said "No text change". */
+function caseListingMock({ registryStatus = 200 } = {}) {
+  const slug = 'cotw_20260831_catatonia_ms3.md';
+  const signedWeek = { ...COTW_WEEK, tldr_ms3: 'Thiamine goes before glucose.' };
+  const changedWeek = { ...COTW_WEEK, tldr_ms3: 'Thiamine is given without delaying glucose.' };
+  const signedFiles = cotwFiles([signedWeek]);
+  const files = cotwFiles([changedWeek]);
+  for (const page of cotwPages(changedWeek)) {
+    files[REVIEWED_PATH].json[page.slug] = {
+      status: 'reviewed', at: '2026-09-01', by: 'Synthetic Reviewer', risk: { kind: 'clinical', level: 'moderate' },
+      contentHash: expectedDigest(signedFiles, cotwSources([signedWeek]), page.slug),
+    };
+  }
+  const mock = createGithubMock({
+    files,
+    sources: cotwSources([changedWeek]),
+    beforeRequest: (call) => {
+      const url = new URL(call.url);
+      const path = url.searchParams.get('path');
+      if (url.pathname.endsWith('/commits')) {
+        if (url.searchParams.get('until')) return jsonResponse(200, [commitRecord(CHANGE_BASE_SHA, 'older', '2026-08-30T09:00:00Z')]);
+        return jsonResponse(200, path === COTW_REGISTRY_PATH
+          ? [commitRecord(CHANGE_773_SHA, 'Thiamine wording (#773)', '2026-09-24T12:00:00Z')] : []);
+      }
+      if (call.git === `commits/${CHANGE_773_SHA}`) {
+        return jsonResponse(200, { sha: CHANGE_773_SHA, message: 'Thiamine wording (#773)',
+          committer: { date: '2026-09-24T12:00:00Z' }, parents: [{ sha: CHANGE_PARENT_SHA }] });
+      }
+      const old = [CHANGE_BASE_SHA, CHANGE_PARENT_SHA].includes(url.searchParams.get('ref'));
+      if (call.path === COTW_REGISTRY_PATH && old) {
+        return registryStatus === 200 ? jsonResponse(200, contentsObject(signedFiles[COTW_REGISTRY_PATH].rawBody))
+          : jsonResponse(registryStatus, { message: 'Synthetic failure.' });
+      }
+      if (Object.hasOwn(mock.sources, call.path)) return jsonResponse(200, contentsObject(mock.sources[call.path]));
+      return undefined;
+    },
+  });
+  return { mock, slug };
+}
+
+test('a change to a case\'s library listing is named and shown, not called "no text change"', async () => {
+  const { mock, slug } = caseListingMock();
+  const payload = await changesOf(mock);
+  assert.equal(payload.drifted, 1, 'the resident twin renders its own summary, which did not change');
+  assert.deepEqual(payload.unexplained, []);
+  assert.deepEqual(payload.groups.map(group => [group.id, group.slugs]), [['pr:773', [slug]]]);
+  assert.deepEqual(payload.pages[slug].changes, [{ id: 'pr:773', sameDay: false }]);
+
+  for (const query of [{ sha: CHANGE_773_SHA }, {}]) {
+    const diff = await (await handlerWith(mock)(viewRequest({ view: 'diff', slug, ...query }))).json();
+    assert.deepEqual(diff.record.map(change => change.key), ['case listing: tldr']);
+    const words = kind => diff.record[0].hunks.flatMap(hunk => hunk.rows).flatMap(row => row.segments)
+      .filter(segment => segment.t === kind).map(segment => segment.s).join(' ');
+    assert.match(words('del'), /goes before/);
+    assert.match(words('add'), /is given without delaying/);
+  }
+  assertReadOnly(mock);
+});
+
+test('a case first listed since the version it is compared with shows its whole listing', async () => {
+  const { mock, slug } = caseListingMock({ registryStatus: 404 });
+  assert.deepEqual((await changesOf(mock)).groups.map(group => [group.id, group.slugs]), [['pr:773', [slug]]]);
+  const diff = await (await handlerWith(mock)(viewRequest({ view: 'diff', slug }))).json();
+  assert.deepEqual(diff.record.map(change => change.key), [
+    'audience', 'blueprint', 'date', 'epa', 'label', 'read', 'source', 'stages', 'tldr', 'topic', 'workflow',
+  ].map(key => `case listing: ${key}`));
+});
+
+test('a case whose earlier listing cannot be read is unchecked, never clean', async () => {
+  const { mock, slug } = caseListingMock({ registryStatus: 500 });
+  const payload = await changesOf(mock);
+  assert.deepEqual(payload.unchecked, [slug]);
+  assert.deepEqual(payload.unexplained, []);
+});
+
 /* One press, many pages (2026-09-26). Two new press kinds: a BASELINE ("I attest this content
    as it reads today") over everything that needs a signature, and a CORRECTION press over named
    corrections. The rules pinned here: the statement must arrive verbatim; every row binds to
@@ -3708,7 +4216,7 @@ function batchMock({ files = defaultFiles(), sources = defaultSources(), ...opti
 }
 
 function batchPress(body) {
-  return apiRequest('POST', { body: { target: 'content', ...body } });
+  return apiRequest('POST', { body: { target: 'content', contentHead: BRANCH_HEAD_SHA, ...body } });
 }
 
 function savedJson(mock, index) {
@@ -3746,7 +4254,21 @@ test('a baseline press signs every item that needs a signature, in one commit, b
   }
   assert.deepEqual(saved['mse-tool'].risk, { kind: 'general', level: 'low' }, 'everything else on the row is kept');
   assert.equal(Object.hasOwn(payload, 'questions'), false, 'questions: false leaves the bank alone');
-  assertNoQbankWrite({ ...mock, putBodies: [] });
+  assert.deepEqual(mock.effectiveWrites.map(write => write.path), [REVIEWED_PATH]);
+});
+
+test('a baseline press refuses a content edit made after the faculty preview', async () => {
+  const mock = batchMock();
+  const handler = handlerWith(mock);
+  const preview = await (await handler(viewRequest({ view: 'batch', mode: 'baseline' }))).json();
+  assert.equal(preview.contentHead, BRANCH_HEAD_SHA);
+  mock.advanceBranch(files => {
+    files[TOPIC_META_PATH].json['t_mood.md'] = { tldr: 'Updated synthetic teaching text.' };
+  });
+  await expectError(await handler(batchPress({
+    mode: 'baseline', statement: BASELINE_STATEMENT, questions: false, contentHead: preview.contentHead,
+  })), { status: 409, code: 'content.preview_changed' });
+  assertNoQbankWrite(mock);
 });
 
 test('a many-page press needs its statement verbatim, and a malformed one reads and writes nothing', async () => {
@@ -3960,7 +4482,7 @@ test('an explicitly empty baseline question snapshot never sweeps in current dra
   assert.equal(response.status, 200, JSON.stringify(payload));
   assert.equal(payload.questions.updated, 0);
   assert.deepEqual(payload.questions.signed, []);
-  assert.equal(mock.blobBodies.length, 0);
+  assert.deepEqual(mock.effectiveWrites.map(write => write.path), [REVIEWED_PATH]);
   assert.equal(mock.files[QBANK_PATH].json.items[0].status, 'draft');
 });
 
@@ -3968,7 +4490,7 @@ test('a baseline question retry never renews approval after the selected draft c
   const mock = batchMock({
     files: defaultFiles(uncuedBank()),
     onRefUpdate: ({ attempt, advanceBranch }) => {
-      if (attempt !== 1) return;
+      if (attempt !== 2) return;
       advanceBranch(files => { files[QBANK_PATH].json.items[0].pearl = 'A concurrent edit.'; });
       return jsonResponse(422, { message: 'Synthetic non-fast-forward ref update.' });
     },
@@ -3981,7 +4503,7 @@ test('a baseline question retry never renews approval after the selected draft c
   assert.equal(response.status, 200, JSON.stringify(payload));
   assert.equal(payload.questions.updated, 0);
   assert.equal(payload.questions.error.code, 'qbank.conflict');
-  assert.equal(mock.effectiveWrites.length, 0);
+  assert.deepEqual(mock.effectiveWrites.map(write => write.path), [REVIEWED_PATH]);
   assert.equal(mock.files[QBANK_PATH].json.items[0].status, 'draft');
 });
 
@@ -4015,7 +4537,7 @@ test('a baseline attests the structurally ready draft questions in the same pres
   assert.deepEqual(payload.questions.excluded.map(item => item.id), ['qb_moo_903', 'qb_moo_904']);
   assert.match(payload.questions.excluded[0].reason, /quality warning: Review the negative wording/);
   assert.match(payload.questions.excluded[1].reason, /correct answer is the longest option/);
-  const bank = atomicBank(mock);
+  const bank = atomicBank(mock, 1);
   assert.equal(bank.items.find(item => item.id === 'qb_moo_900').status, 'attested');
   assert.equal(bank.items.find(item => item.id === 'qb_moo_903').status, 'draft', 'a warned question is never swept in');
   assert.equal(bank.items.find(item => item.id === 'qb_moo_904').status, 'draft', 'a length-cued question is never swept in');
@@ -4034,7 +4556,7 @@ test('a tie for longest is not a length cue (the ratchet counts only a UNIQUELY 
 test('a question half that fails is reported beside the signed pages, never as a failed press', async () => {
   const mock = batchMock({
     files: defaultFiles(uncuedBank()),
-    onRefUpdate: () => jsonResponse(500, { message: 'Synthetic ref failure.' }),
+    onRefUpdate: ({ attempt }) => attempt === 2 ? jsonResponse(500, { message: 'Synthetic ref failure.' }) : undefined,
   });
   const questionSnapshot = await baselineQuestionSnapshot(mock);
   const response = await handlerWith(mock)(batchPress({ mode: 'baseline', statement: BASELINE_STATEMENT, questionSnapshot }));

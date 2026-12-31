@@ -9,7 +9,7 @@ The MS3 [Consult module](?page=exp_consult.md) teaches *what to notice and when 
 | | Serotonin syndrome | Neuroleptic malignant syndrome |
 |---|---|---|
 | **Trigger** | Serotonergic agent started/increased | Dopamine antagonist (or abrupt dopaminergic withdrawal) |
-| **Onset** | Fast — usually <24 h | Slow — 1–3 days (up to ~2 weeks) |
+| **Onset** | Fast — usually <24 h | Slower — usually within 2 weeks of a start or increase (often days); evolves over 1–3 days |
 | **Neuromuscular** | **Clonus** (esp. lower-extremity), hyperreflexia, myoclonus, tremor | **"Lead-pipe" rigidity**, bradyreflexia |
 | **Autonomic / temp** | Hyperthermia, tachycardia, diaphoresis, mydriasis, hyperactive bowel | Hyperthermia, labile BP/HR, diaphoresis |
 | **Labs / dx** | Clinical — **Hunter criteria** (spontaneous clonus; or inducible clonus + agitation/diaphoresis; or ocular clonus + agitation; etc.) | Clinical — **CK often >1,000 U/L**, leukocytosis |
@@ -19,7 +19,7 @@ The MS3 [Consult module](?page=exp_consult.md) teaches *what to notice and when 
 **Board trap:** in serotonin syndrome, **physical restraints are contraindicated** — isometric muscle contraction worsens hyperthermia and lactic acidosis. Sedate instead.
 
 ## Catatonia — the lorazepam challenge
-- Screen with the BFCRS. **Lorazepam challenge 2 mg IV** (1 mg if elderly or respiratory risk); a **≥50% reduction in BFCRS** within ~10–30 min is a positive challenge — both diagnostic and therapeutic.
+- Screen with the BFCRS. **Lorazepam challenge 2 mg IV** (1 mg if elderly or respiratory risk); re-examine about 5 minutes after the dose. A **≥50% reduction in BFCRS** is a positive challenge — both diagnostic and therapeutic.
 - Response is generally reported at roughly **60–80%** (2026 meta-analysis: 77% response, 55% full remission) — good, but not near-universal; titrate to an adequate standing regimen, often up to ~16 mg/day (higher only under close monitoring), and when the response is still partial or absent after an adequate trial, move to ECT rather than continuing to climb — immediately in malignant catatonia.
 - **ECT is definitive** — effective in 60–100%, and first-line for malignant catatonia or benzodiazepine non-response.
 - **Avoid antipsychotics** in suspected catatonia — they can precipitate or worsen NMS (malignant catatonia and NMS overlap on a spectrum).
@@ -34,6 +34,11 @@ The MS3 [Consult module](?page=exp_consult.md) teaches *what to notice and when 
 - **Activated charcoal does not bind lithium** — consider whole-bowel irrigation for sustained-release ingestions.
 - Recheck levels after dialysis — **rebound** from tissue redistribution is expected.
 
+## Alcohol withdrawal (CIWA-Ar)
+- **ASAM 2020 severity examples for interpretable CIWA-Ar scores:** <10 mild, 10–18 moderate, and ≥19 severe. Use your unit’s protocol and the full clinical picture for management.
+- **Use CIWA-Ar only when the patient can reliably report symptoms.** If they cannot, use the treating team’s monitoring pathway. For alcohol withdrawal delirium, the treating team selects an appropriate objective monitoring scale and manages dosing under the unit’s protocol.
+- A prior withdrawal seizure or delirium tremens warrants early assessment and treatment planning even when the score is low.
+
 ## QTc / torsades de pointes
 - **Act at QTc ≥500 ms, or an increase ≥60 ms** from baseline.
 - Replete **K⁺ >4.0 mEq/L** and **Mg²⁺ >2.0 mg/dL**; reconcile every QT-prolonging drug and interaction.
@@ -44,7 +49,7 @@ The MS3 [Consult module](?page=exp_consult.md) teaches *what to notice and when 
 ## Delirium — the numbers you'll be asked
 - **Multicomponent non-pharmacologic prevention (HELP)** is first-line and reduces incident delirium by roughly **40–53% (OR ~0.47)** (Hshieh 2015 meta-analysis).
 - **Antipsychotics do not prevent or shorten delirium:** MIND-USA (n=566) found haloperidol and ziprasidone no better than placebo. Reserve low-dose, short-course antipsychotics for *distressing* agitation only.
-- **Benzodiazepines worsen delirium** — except when the delirium is withdrawal-related.
+- **Benzodiazepines.** Avoid benzodiazepines for routine delirium management. They can worsen confusion and sedation. The treating team may use them for a specific indication such as alcohol or sedative withdrawal, an active seizure, catatonia, or a specific toxidrome.
 - Dexmedetomidine reduces delirium vs. benzodiazepine sedation in the ICU (context-specific; don't over-generalize to the floor).
 
 ## Decisional capacity — quick epidemiology

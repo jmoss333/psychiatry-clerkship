@@ -65,7 +65,7 @@ var FD_ACTION_SEMANTICS={
      seeds the dialog with the Library filter's query (zero results, filtered footer). */
   'data-fd-library-filter':'filter Library titles and hints',
   'data-fd-library-filter-clear':'clear the Library filter',
-  'data-fd-search-task':'open the selected collateral task',
+  'data-fd-search-task':'open the activity named by a search result',
   'data-fd-search-query':'seed the search dialog with the Library filter query',
   'data-fd-care-intent':'choose a transient Care navigator task',
   'data-fd-care-clear':'clear the transient Care navigator task',
@@ -91,7 +91,7 @@ var FD_ACTION_SEMANTICS={
   'data-fd-role':'choose learner role',
   'data-fd-step':'toggle session protocol step',
   'data-fd-back':'return to originating tab',
-  'data-fd-home':fdLandsOnEssentials()?'return to Library Essentials':'return to Today',
+  'data-fd-home':fdLandsOnEssentials()?'return to Library Essentials':'return to This week',
   'data-fd-search':'open search dialog',
   'data-fd-search-return':'return to the saved search results',
   'data-fd-change-week':'reopen week setup',
@@ -346,10 +346,13 @@ function fdPrepareFrameParams(search){
   return 'prepareTask='+task[0]+'&prepareMinutes='+minutes[0];
 }
 
-function fdParamsWithoutRoute(search){
+function fdParamsWithoutRoute(search,frameRef){
   var params;
   try{ params=new URLSearchParams(String(search||'').replace(/^\?/,'')); }
   catch(_){ return new URLSearchParams(); }
+  /* A rehearsal entry belongs only to the oral trainer iframe opened by this route. */
+  if(frameRef!=='oral.html'||params.get('tool')!==frameRef||
+      params.getAll('rehearsal').length!==1||params.get('rehearsal')!=='rounds')params.delete('rehearsal');
   params.delete('page');
   params.delete('tool');
   params.delete('tab');
@@ -377,10 +380,11 @@ function fdSearchOutsideBlock(search,nextRef){
   var params=new URLSearchParams(String(search||'').replace(/^\?/,''));
   /* The communication case belongs to its own tool, including on a shared deep link. */
   if(params.get('tool')==='communication-practice.html'&&nextRef!=='communication-practice.html')params.delete('case');
-  /* Review lane and one-card focus are route-local. Ordinary Back/tab/resource
-     navigation must not carry either into a later direct Review visit. */
+  /* Review lane, one-card focus and one paper's questions are route-local. Ordinary Back/tab/resource
+     navigation must not carry any of them into a later direct Review visit. */
   params.delete('lane');
   params.delete('focus');
+  params.delete('deck');
   if(params.has('block')){
     params.delete('block'); params.delete('n'); params.delete('limit'); params.delete('cat'); params.delete('resume');
   }
@@ -423,12 +427,13 @@ function fdRouteForRef(ref, search, blockNavigation, origin, reviewNavigation){
     var preparation=new URLSearchParams(fdPrepareFrameParams(search));
     preparation.forEach(function(value,key){params.set(key,value);});
   }
-  /* A deliberate Review deep link carries its lane and companion focus. Other Front Door
-     navigation clears them, so a later ordinary visit starts in the default Review lane. */
+  /* A deliberate Review deep link carries its lane, companion focus and paper questions. Other Front
+     Door navigation clears them, so a later ordinary visit starts in the default Review lane. */
   if(ref==='review.html'&&reviewNavigation===true){
     var lane=previous.get('lane');
     if(lane) params.set('lane',lane);
     if(lane&&lane!=='all'&&previous.has('focus')) params.set('focus',previous.get('focus'));
+    if(lane==='landmark'&&previous.has('deck')) params.set('deck',previous.get('deck'));
   }
   var tab=origin&&fdValidTab(origin.tab)?origin.tab:previous.get('tab');
   var view=origin?origin.libraryView:previous.get('library');
@@ -725,13 +730,17 @@ function fdDispatch(attrs, context, state){
       };
     }
     tab=fdValidTab(s.tab)?s.tab:'today';
-    var resourceRoute=fdRouteForRef(ref,c.search,c.blockNavigation,s,c.reviewNavigation);
-    var collateralTask=s.searchOpen&&a['data-fd-search-task']==='collateral';
-    if(collateralTask&&ref==='communication-practice.html'){
+    var task=s.searchOpen&&a['data-fd-search-task'];
+    var roundsRehearsal=task==='rounds'&&ref==='oral.html';
+    /* A standalone rehearsal uses the current tab, without the originating tool's case or format. */
+    var resourceRoute=fdRouteForRef(ref,roundsRehearsal?'':c.search,c.blockNavigation,s,c.reviewNavigation);
+    if(roundsRehearsal){
+      resourceRoute+='&rehearsal=rounds';
+    }else if(task==='collateral'&&ref==='communication-practice.html'){
       var practiceRoute=new URLSearchParams(resourceRoute);
       practiceRoute.set('case','collateral_questions_001');
       resourceRoute='?'+practiceRoute.toString();
-    }else if(!collateralTask&&s.searchOpen&&s.query&&!fdIsTool(ref)){
+    }else if(task!=='collateral'&&s.searchOpen&&s.query&&!fdIsTool(ref)){
       resourceRoute+='&guideFind='+encodeURIComponent(String(s.query).trim().slice(0,160));
     }
     return {
@@ -801,7 +810,8 @@ function fdDispatch(attrs, context, state){
     var libraryTask=a['data-fd-library-task'];
     if(s.screen!=='app'||s.tab!=='library'||s.openId||s.sheet||s.searchOpen||
        !fdValidLibraryTask(libraryTask)) return {patch:{},route:null,effect:null};
-    return {patch:{libraryTask:libraryTask},route:null,effect:null};
+    /* A pressed task chip releases on a second tap. The phone row has no separate "All" chip. */
+    return {patch:{libraryTask:libraryTask===s.libraryTask?'all':libraryTask},route:null,effect:null};
   }
   if(fdOwn(a,'data-fd-tool-pin')||fdOwn(a,'data-fd-tool-pins-clear')||
      fdOwn(a,'data-fd-reading-place-remove')||fdOwn(a,'data-fd-reading-places-clear')||fdOwn(a,'data-fd-continuity-show')){
@@ -1163,7 +1173,7 @@ function fdClearDeviceData(store){
 
 function fdResourceRequest(ref, search){
   var r=String(ref||''), kind=/\.html$/.test(r)?'tool':'read';
-  var params=ref==='prepare-for-tomorrow.html'?new URLSearchParams(fdPrepareFrameParams(search)):fdParamsWithoutRoute(search);
+  var params=ref==='prepare-for-tomorrow.html'?new URLSearchParams(fdPrepareFrameParams(search)):fdParamsWithoutRoute(search,ref);
   var toolExtra='';
   if(kind==='tool'){
     if(typeof toolExtraFromParams==='function') toolExtra=toolExtraFromParams(params);
@@ -2074,6 +2084,7 @@ function fdWire(root, initialState, opts){
          page agree with the store. It follows the render deliberately: whether the browser
          honours it or not, nothing is left on screen claiming data that is gone. */
       if(o.disposeReadingPlace)o.disposeReadingPlace();
+      if(o.forgetListening)o.forgetListening();
       fdClearDeviceData(localStorage);
       if(win&&win.location&&win.location.reload) win.location.reload();
     } else if(effect.type==='set-exam-date'){
@@ -2688,9 +2699,9 @@ function fdWire(root, initialState, opts){
   function focusHandler(event){
     if(destroyed||!startupCommitted||previewActive()) return;
     var target=event&&event.target;
-    var control=target&&target.closest?target.closest('.fd-kit__tool-tabs [data-fd-kit-tool],.fd-kit__index-track [data-fd-kit-section],.fd-quicktools--pills [data-fd-open]'):null;
+    var control=target&&target.closest?target.closest('.fd-kit__tool-tabs [data-fd-kit-tool],.fd-library__filters [data-fd-kit-section],.fd-library__filters [data-fd-library-task],.fd-quicktools--pills [data-fd-open]'):null;
     if(!control) return;
-    var strip=control.closest('.fd-kit__tool-tabs,.fd-kit__index-track,.fd-quicktools--pills');
+    var strip=control.closest('.fd-kit__tool-tabs,.fd-library__filters,.fd-quicktools--pills');
     if(!strip||!strip.getBoundingClientRect||!control.getBoundingClientRect) return;
     var frame=strip.getBoundingClientRect(), box=control.getBoundingClientRect();
     var style=win&&win.getComputedStyle?win.getComputedStyle(strip):null;

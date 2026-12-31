@@ -140,6 +140,7 @@ export function contentEligibility(item, ui = {}) {
   return deriveAttestationEligibility({
     item,
     previewStatus: ui.previewStatus || 'loading',
+    contentPreviewVerified: ui.contentPreviewVerified,
     retryAttempted: ui.retryAttempted === true,
     completeItemReviewed: ui.completeItemReviewed === true,
     separateTabReviewed: ui.separateTabReviewed === true,

@@ -95,6 +95,34 @@ test('the retired red-team row stays retired (decision sp-redteam-signoff-retire
   assert.doesNotMatch(fs.readFileSync(script, 'utf8'), /def measure_red_team/);
 });
 
+test('a question sent back to draft is owed a signature; retired ones are not counted', () => {
+  // #1404 moved three attested questions back to draft and #1405 re-signed two of them; with no
+  // row for questions, qb_cog_004 waited unnamed. A retired question is off every surface.
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wnj-qb-'));
+  const bank = path.join(tmp, 'question_bank.json');
+  fs.writeFileSync(bank, JSON.stringify({ items: [
+    { id: 'qb_a_001', status: 'attested' },
+    { id: 'qb_cog_004', status: 'draft' },
+    { id: 'qb_old_009', status: 'draft', retired: true },
+  ] }));
+  try {
+    const out = py(`
+from pathlib import Path
+J.QBANK = Path(${JSON.stringify(bank)})
+print(J.measure_draft_questions())
+print(J.describe_draft_questions())
+print(J.evaluate({"measure": J.measure_draft_questions})[0])`);
+    const [measured, detail, status] = out.split('\n');
+    assert.equal(measured, '(1, 2)');
+    assert.equal(detail, 'Sign or retire 1 draft question: qb_cog_004');
+    assert.equal(status, 'waiting');
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+  const keys = JSON.parse(run(['--json']).stdout).map((row) => row.key);
+  assert.ok(keys.includes('draft-questions'), keys.join(', '));
+});
+
 test('a page whose text changed after review is owed a re-attestation, not settled', () => {
   // Root cause 2 of the 2026-09-16 breach: a reviewed row named a person and a date and
   // never the text. Once it names the text, an edit to that text is visible — and it is

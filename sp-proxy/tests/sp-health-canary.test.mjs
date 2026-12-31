@@ -108,21 +108,24 @@ function responseFor(body = VALID_HEALTH, {
   });
 }
 
-// Routes by method the way the deployed function does: GET is the contract
-// leg, POST is the live converse turn.
+const OPENING_RECEIPT = 'fixture-transcript-receipt';
+
 function routedFetch({
   health = () => responseFor(),
+  open = () => responseFor({ transcriptReceipt: OPENING_RECEIPT }),
   actor = () => responseFor(VALID_ACTOR_TURN),
   record = null,
 } = {}) {
   return async (url, init) => {
     record?.push({ url, init });
-    return init?.method === 'POST' ? actor(url, init) : health(url, init);
+    if (init?.method !== 'POST') return health(url, init);
+    if (JSON.parse(init.body).mode === 'open') return open(url, init);
+    return actor(url, init);
   };
 }
 
 function postsIn(requests) {
-  return requests.filter(({ init }) => init?.method === 'POST');
+  return requests.filter(({ init }) => init?.method === 'POST' && JSON.parse(init.body).mode === 'converse');
 }
 
 async function createCanaryHarness({
@@ -295,7 +298,7 @@ test('validateHealth never returns or hashes case title text', async () => {
   assert.doesNotMatch(JSON.stringify(first), /Synthetic|different/i);
 });
 
-test('scheduled canary performs an authenticated contract GET, then one live converse turn, and persists a redacted success receipt', async () => {
+test('scheduled canary performs an authenticated contract GET, opening and one live turn, then persists a redacted success receipt', async () => {
   const requests = [];
   const store = memoryStore();
   const { handler } = await createCanaryHarness({
@@ -306,7 +309,7 @@ test('scheduled canary performs an authenticated contract GET, then one live con
   const result = await handler(scheduledRequest());
 
   assert.equal(result, undefined);
-  assert.equal(requests.length, 2);
+  assert.equal(requests.length, 3);
 
   // Leg 1 -- the contract GET, unchanged.
   assert.equal(requests[0].url, `${SITE_URL}/api/sp`);
@@ -336,18 +339,24 @@ test('scheduled canary performs an authenticated contract GET, then one live con
     'Content-Type': 'application/json',
   });
   assert.equal(requests[1].init.signal instanceof AbortSignal, true);
-  const probe = JSON.parse(requests[1].init.body);
+  const opening = JSON.parse(requests[1].init.body);
+  assert.deepEqual(opening, { caseId: 'case-1', encounterId: PROBE_ENCOUNTER_ID, mode: 'open', turnId: 0 });
+  assert.deepEqual(requests[2].init.headers, requests[1].init.headers);
+  const probe = JSON.parse(requests[2].init.body);
   assert.deepEqual(Object.keys(probe).sort(), [
     'caseId',
     'encounterId',
     'message',
     'mode',
+    'transcriptReceipt',
     'turnId',
     'turns',
   ]);
   assert.equal(probe.mode, 'converse');
   assert.equal(probe.caseId, 'case-1');
   assert.equal(probe.turnId, 1);
+  assert.equal(probe.transcriptReceipt, OPENING_RECEIPT);
+  assert.equal(probe.encounterId, opening.encounterId);
   assert.deepEqual(probe.turns, []);
   assert.match(probe.encounterId, /^[A-Za-z0-9_-]{22}$/);
   assert.equal(typeof probe.message, 'string');
@@ -1073,6 +1082,8 @@ test('scheduled canary gives the actor leg twenty seconds and records actor_time
   assert.deepEqual(timerCalls, [
     { method: 'set', milliseconds: 8_000 },
     { method: 'clear', id: 8_000 },
+    { method: 'set', milliseconds: 8_000 },
+    { method: 'clear', id: 8_000 },
     { method: 'set', milliseconds: 20_000 },
     { method: 'clear', id: 20_000 },
   ]);
@@ -1099,6 +1110,9 @@ test('a draft pack is probed with no actor turn at all, and says so honestly', a
     fetchImpl: routedFetch({
       record: requests,
       health: () => responseFor({ ...VALID_HEALTH, packStatus: 'draft-pending-attestation' }),
+      open: () => {
+        throw new Error('the canary must not open an encounter for a draft pack');
+      },
       actor: () => {
         throw new Error('the canary must not POST to a pack that refuses POSTs');
       },
@@ -1108,6 +1122,7 @@ test('a draft pack is probed with no actor turn at all, and says so honestly', a
   await handler(scheduledRequest());
 
   assert.deepEqual(postsIn(requests), []);
+  assert.equal(requests.length, 1);
   assert.equal(store.writes.length, 1);
   assert.equal(store.writes[0].value.state, 'success');
   assert.equal(store.writes[0].value.learnerReady, false);

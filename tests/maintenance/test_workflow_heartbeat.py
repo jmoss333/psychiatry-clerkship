@@ -323,6 +323,7 @@ class WorkflowHeartbeatTests(unittest.TestCase):
             EXPECTATIONS,
             {
                 "maintenance-sp-health-monitor.yml": 16,
+                "approved-head-guard.yml": 3,
                 "production-release-train.yml": 14,
                 "maintenance-production-canary.yml": 30,
                 "maintenance-release-watch.yml": 30,
@@ -1445,13 +1446,14 @@ class DelegationHandoffTests(unittest.TestCase):
     def test_the_exclusion_is_not_vacuous(self):
         # If EXPECTATIONS ever became all-maintenance/surveillance, the test
         # above would pass over an empty set and stop meaning anything. Today
-        # ci.yml and production-release-train.yml are the rows the escalation does
-        # not cover (neither is maintenance-*/surveillance-*), so a failed run of
-        # either keeps the heartbeat itself red; when that stops being true this
-        # assertion is the prompt to re-read the pair.
+        # ci.yml, production-release-train.yml and approved-head-guard.yml are the
+        # rows the escalation does not cover (none is maintenance-*/surveillance-*),
+        # so a failed run of any keeps the heartbeat itself red; when that stops
+        # being true this assertion is the prompt to re-read the set. A guard sweep
+        # that trips a PR fails by design; the next slot, with the label gone, passes.
         self.assertEqual(
             set(EXPECTATIONS) - heartbeat_module.ESCALATED_WORKFLOWS,
-            {"ci.yml", "production-release-train.yml"},
+            {"ci.yml", "production-release-train.yml", "approved-head-guard.yml"},
         )
 
 

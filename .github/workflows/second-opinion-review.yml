@@ -1,0 +1,71 @@
+name: Second-opinion review (advisory)
+
+# Posts one advisory review comment per pull request, written through the OpenAI API with the
+# repo secret OPENAI_REVIEW_KEY. bin/second_opinion_review.py holds what is sent, what is left
+# out (curriculum content, binaries, lockfiles), the secret and PHI scrub, and the comment
+# format; the rule is in docs/agent-guide/automation-and-audit-tools.md.
+#
+# ADVISORY ONLY. It never blocks a merge: the job is continue-on-error, the script exits 0 on
+# every runtime failure, and this check is not, and should not become, a required check. Without
+# the secret it does nothing and says so in a notice.
+#
+# Runs when a PR is opened, reopened or marked ready, and when the `second-opinion` label is
+# added (the re-run; the script removes the label again). Not on every push, to keep spend low.
+# TRUST BOUNDARY. `pull_request_target` runs this file and the checked-out script from the BASE
+# branch, with the secret; the PR's own code is never checked out or run, so a PR (same-repo or
+# fork) cannot edit the code that holds the key. The diff is read only as data, through the API.
+# Never add `ref:` to the checkout, never run anything from the PR head. Forks are skipped too.
+# Consequence: a change to this workflow or script takes effect only once it is on main.
+#
+# The model is the repo variable OPENAI_REVIEW_MODEL, with a default below. The spend cap is the
+# OpenAI project limit with "Enforce a hard limit" turned on; without that toggle it only alerts.
+#
+# Its own workflow rather than a ci.yml step, so it adds no step to ci.yml's pinned inventory.
+on:
+  pull_request_target:
+    types: [opened, reopened, ready_for_review, labeled]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Pull request number to review
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: second-opinion-${{ github.event.pull_request.number || inputs.pr_number }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.action != 'labeled' ||
+      github.event.label.name == 'second-opinion'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      # Base-branch code only: no `ref:`, so this is the trusted script, not the PR's.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 1
+          lfs: false
+          persist-credentials: false
+
+      - name: Unit — second-opinion scrub and filters
+        run: python3 bin/second_opinion_review.py --self-test
+
+      - name: Second-opinion review
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENAI_REVIEW_KEY: ${{ secrets.OPENAI_REVIEW_KEY }}
+          OPENAI_REVIEW_MODEL: ${{ vars.OPENAI_REVIEW_MODEL || 'gpt-6.2-sol' }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+          EVENT_ACTION: ${{ github.event.action }}
+          EVENT_LABEL: ${{ github.event.label.name }}
+        run: python3 bin/second_opinion_review.py

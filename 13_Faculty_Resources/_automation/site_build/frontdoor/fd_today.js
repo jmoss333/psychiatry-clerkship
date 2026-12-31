@@ -10,7 +10,8 @@
      4. "Also today" -- the device-store rows that did not win, as flat rows with a status mark;
         in the week a Case of the Week ships, its announcement row sits here too (fdNewCase)
      5. the preparation chooser (fdTodayPurpose; the shell owns its open state)
-     6. "This week" -- the week's rows, with "N of M done" at the right
+     6. "This week" -- the week's rows, with "N of M done" at the right; above them its listening,
+        one button (fd_player.js), where the week has any
      7. "On the unit this week" -- derived from longitudinal_case.json, only where the tool ships
      8. the rail (desktop): Safety kit, Quick tools, Learning activity & review
    Removed from Today: the seven-day activity strip (D2 -- fdConsistency still renders, inside
@@ -41,6 +42,7 @@
      state.purposeHtml  the preparation chooser (fdTodayPurpose, rendered by the shell)
      state.offlineHtml  the offline-readiness receipt
      state.statusHtml   a bare status line after the Also rows (the concept-count status, no due row)
+     state.listeningHtml the week's listening (fdPlayer.weekHtml), or '' where it has none
      state.caseWeek     fdWeekCaseStep(...) -- this week's step of the longitudinal case, or null
      state.newCase      the build-injected FD_COTW_NEWEST ({slug, title, date}), raw; fdNewCase
                         decides from state.nowMs whether Today announces it this week
@@ -568,6 +570,71 @@ function fdNewCaseRow(c, item){
   '</button>';
 }
 
+/* ---- "Updated since you read it": readings an author corrected after the learner read them -------
+   Pure over three inputs the shell hands in: state.contentUpdates, the build-injected
+   FD_CONTENT_UPDATES ([{ref, updated}] -- every shipped reading carrying an author's
+   content-updated marker, newest first, from content_updates.py); state.progressRaw, the
+   cw_progress_v1 map ({ref: {done, at}}); and state.pageSeen, the reader's cw_page_seen_v1 map
+   ({ref: {v, at}}, fd_page_changed.js), where v is the marker the device last saw on that page.
+
+   A row shows for a reading only when ALL of these hold: it is in this site's index as a reading;
+   the learner marked it done; and the learner has not opened it since the update. "Not opened
+   since" reads the reader's own record first -- the marker it last saw differs from the current
+   one -- so the row and the reader's one-time notice agree, and opening the page clears both.
+   A page this device never opened since the reader started recording (no cw_page_seen_v1 row)
+   falls back to the day it was marked done: done strictly before the marker's date means the
+   learner read the earlier version. Done on or after that date shows nothing -- the author's
+   date can precede the day the change shipped, so that case can miss a row, but it never
+   announces a page the learner demonstrably read after it changed.
+
+   Only pages the learner read are announced. A changelog of every edit would tell a learner who
+   never opened a page that it changed, which asks for nothing; this asks for one reread.
+   Capped at FD_UPDATED_READS_MAX rows, newest first; the kicker carries "N of M" when more are
+   waiting, and each row leaves as its page is reopened. Never the Now card: these join Also
+   today after the Case-of-the-Week row and before saved questions. Copy is audience-neutral. */
+var FD_UPDATED_READS_MAX=3;
+var FD_UPDATED_DAY_RE=/^\d{4}-\d{2}-\d{2}$/;
+
+function fdUpdatedReads(updates, index, progressRaw, pageSeen){
+  var out=[], list=Object.prototype.toString.call(updates)==='[object Array]'?updates:[];
+  var byRef=(index&&index.byRef)||{}, prog=progressRaw&&typeof progressRaw==='object'?progressRaw:{};
+  var seen=pageSeen&&typeof pageSeen==='object'&&!Array.isArray(pageSeen)?pageSeen:{};
+  var own=Object.prototype.hasOwnProperty, taken={};
+  for(var i=0;i<list.length;i++){
+    var u=list[i];
+    if(!u||typeof u.ref!=='string'||!u.ref||typeof u.updated!=='string'||!FD_UPDATED_DAY_RE.test(u.updated)) continue;
+    if(own.call(taken,u.ref)) continue;
+    var item=own.call(byRef,u.ref)?byRef[u.ref]:null;
+    if(!item||item.kind!=='read'||typeof item.title!=='string'||!item.title) continue;
+    var entry=own.call(prog,u.ref)?prog[u.ref]:null;
+    if(!entry||entry.done!==true) continue;
+    var row=own.call(seen,u.ref)?seen[u.ref]:null, stale;
+    if(row&&typeof row==='object'){
+      /* A first-version reader row ({h, at}) recorded no marker: read as "no marker seen". */
+      stale=(typeof row.v==='string'?row.v:'')!==u.updated;
+    } else {
+      stale=typeof entry.at==='string'&&FD_UPDATED_DAY_RE.test(entry.at)&&entry.at<u.updated;
+    }
+    if(!stale) continue;
+    taken[u.ref]=true;
+    out.push({ref:u.ref, title:item.title, updated:u.updated, governance:item.governance||null});
+  }
+  /* The build already sorts newest first; sort again so a hand-built fixture cannot reorder Today. */
+  out.sort(function(a,b){ return a.updated<b.updated?1:a.updated>b.updated?-1:(a.ref<b.ref?-1:a.ref>b.ref?1:0); });
+  return out;
+}
+
+function fdUpdatedReadRow(u, n, total){
+  if(!u) return '';
+  var count=total>1?' · '+n+' of '+total:'';
+  return '<button type="button" class="fd-newcase fd-newcase--updated" data-fd-open="'+fdEsc(u.ref)+'">'+
+    '<span class="fd-newcase__kicker">Updated since you read it'+count+' · '+fdEsc(u.updated)+'</span>'+
+    '<span class="fd-newcase__title">'+fdEsc(u.title)+'</span>'+
+    governanceBadge(u.governance,{compact:true})+
+    '<span class="fd-newcase__action">Reread →</span>'+
+  '</button>';
+}
+
 function fdToday(index, state){
   var st=state||{};
   var idx=index||{byRef:{}, weeks:[], columns:[], kit:[]};
@@ -657,6 +724,14 @@ function fdToday(index, state){
     var lastRow=shellRows.length?shellRows[shellRows.length-1]:null;
     if(lastRow&&lastRow.mark==='plus') rows.splice(rows.length-1,0,caseRow); else rows.push(caseRow);
   }
+  /* Readings corrected since the learner read them (fdUpdatedReads), after the case row and before
+     saved questions, which still close the list. */
+  var updated=fdUpdatedReads(st.contentUpdates,idx,st.progressRaw,st.pageSeen);
+  for(var ur=0;ur<updated.length&&ur<FD_UPDATED_READS_MAX;ur++){
+    var updRow=fdAlsoRow({mark:'ring',html:fdUpdatedReadRow(updated[ur],ur+1,updated.length)});
+    var tailRow=shellRows.length?shellRows[shellRows.length-1]:null;
+    if(tailRow&&tailRow.mark==='plus') rows.splice(rows.length-1,0,updRow); else rows.push(updRow);
+  }
   out+='<h2 class="fd-sectionhead fd-also">Also today</h2>';
   if(rows.length) out+='<div class="fd-alsolist">'+rows.join('')+'</div>';
   /* A bare status line the shell may hand in (the transient concept-count status when nothing is
@@ -683,6 +758,7 @@ function fdToday(index, state){
   if(hasWeek){
     out+='<div class="fd-listhead"><h2 class="fd-sectionhead">'+(idx.path&&idx.path.id==='ms3-six-week'?'Suggested this week':'This week')+'</h2>'+
       '<span class="fd-listhead__count">'+progress.done+' of '+progress.total+' done</span></div>';
+    if(st.listeningHtml) out+=st.listeningHtml;
     out+='<div class="fd-list">';
     for(var i=0;i<wItems.length;i++){ out+=fdRow(wItems[i], i, done); }
     out+='</div>';

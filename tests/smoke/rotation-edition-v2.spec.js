@@ -728,6 +728,8 @@ async function exerciseLearnerSurfaces(page, artifact, audience) {
     config.pathItems.filter((item) => item.week === placement.week)
       .sort((left, right) => left.order - right.order).map((item) => item.ref),
   );
+  // "This week's listening" plays the standard path's week, never an edition's.
+  await expect(page.locator('.fd-weekly')).toHaveCount(0);
 
   await activateTab('Path');
   await expect(page.locator('.fd-path')).toBeVisible();

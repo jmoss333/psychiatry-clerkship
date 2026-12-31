@@ -44,7 +44,11 @@ test('Netlify 14.5.4 manifest schedules the private canary and the realtime reap
   assert.equal(status?.schedule, undefined);
   assert.deepEqual(status?.routes ?? [], []);
 
-  // The reaper is the only other scheduled function: every five minutes, so a
+  // The Practice transcript purge runs once a day (decision practice-transcripts-opt-in).
+  const purge = byName('practice-transcript-purge');
+  assert.equal(purge?.schedule, '17 8 * * *');
+  assert.deepEqual(purge?.routes ?? [], []);
+  // The reaper is the other scheduled function: every five minutes, so a
   // call past its deadline is hung up within one cycle.
   assert.equal(reaper?.runtimeVersion, 'nodejs20.x');
   assert.equal(reaper?.schedule, '*/5 * * * *');
@@ -55,8 +59,12 @@ test('Netlify 14.5.4 manifest schedules the private canary and the realtime reap
   assert.deepEqual(realtime?.routes ?? [], []);
   assert.equal(voice?.schedule, undefined);
   assert.deepEqual(voice?.routes ?? [], []);
+  // The tutor is reached through the TOML rewrite, like the faculty view, and is not scheduled.
+  const tutor = byName('practice-tutor');
+  assert.equal(tutor?.schedule, undefined);
+  assert.deepEqual(tutor?.routes ?? [], []);
   assert.deepEqual(
     manifest.functions.filter((entry) => entry.schedule !== undefined).map((entry) => entry.name).sort(),
-    ['sp-health-canary', 'sp-realtime-reaper'],
+    ['practice-transcript-purge', 'sp-health-canary', 'sp-realtime-reaper'],
   );
 });

@@ -28,7 +28,7 @@
 - **Inpatient psychotherapy for major depression: meta-analysis** — Schefft et al., *Acta Psychiatr Scand* 2019. PMID 30520019 · Library
   Pooled benefit over control is small and durable — g = 0.24, NNT 7.4, holding at 12 months (g = 0.21) — and comparisons against waitlist or non-standardized control tended to run larger than against structured routine care. The authors' own phrase: "a small but sustained effect." Carry the number, not the slogan.
 - **Psychotherapy in the inpatient setting: moderators** — Cohen-Chazani et al., *Psychiatry* 2022. PMID 35442174 · Library
-  Across 37 samples (4,443 inpatients), psychotherapy's specific contribution was d = 0.43 (CI 0.06–0.81); therapy orientation had no significant effect, and diagnosis moderated outcome. A real effect — not a brand effect.
+  Of 37 samples (4,443 inpatients), the 15 with a control group put psychotherapy's specific contribution at d = 0.43 (CI 0.06–0.81); therapy orientation had no significant effect, and diagnosis moderated outcome. A real effect — not a brand effect.
 
 *Worth saying out loud: this literature is thin — that's a finding, not an omission. What a real ward team can deliver is an under-studied question.*
 
@@ -79,7 +79,7 @@
 ## Family intervention and expressed emotion
 
 - ★ **Family intervention for schizophrenia** — Pharoah et al., *Cochrane* 2010. PMID 21154340 · Open (PMC)
-  The canonical review (53 RCTs in all): family intervention "may decrease the frequency of relapse" (32 RCTs; RR 0.55, NNT 7) and "may also reduce hospital admission" (8 RCTs; RR 0.78, CI 0.6–1.0, NNT 8), with better medication adherence too. The authors' own hedge — effects "may be overestimated due to the poor methodological quality" — is part of the finding: the same rigor lesson Tarrier & Wykes teach, arriving in the domain's foundational citation.
+  The 2010 review (53 RCTs in all): family intervention "may decrease the frequency of relapse" (32 RCTs; RR 0.55, NNT 7) and "may also reduce hospital admission" (8 RCTs; RR 0.78, CI 0.6–1.0, NNT 8), with better medication adherence too. The authors' own hedge — effects "may be overestimated due to the poor methodological quality" — is part of the finding: the same rigor lesson Tarrier & Wykes teach, arriving in the domain's foundational citation. Its 2024 Cochrane update (Chien et al., PMID 39364773; 26 RCTs) rates the relapse evidence low-certainty (RR 0.66 up to one month after the intervention; 4 RCTs, 229 participants) and finds that it may make little to no difference to hospital admission up to one month after the intervention (RR 0.81; 2 RCTs, 153 participants; low certainty).
 - **Expressed emotion and relapse: meta-analysis** — Ma et al., *Psychol Med* 2021. PMID 33568244 · Library
   The empirical floor under family work: high expressed emotion predicts early relapse (OR 4.87 within 12 months), criticism predicts relapse (OR 2.22), and warmth protects (OR 0.35). A measured, modifiable relapse predictor.
 - **Family intervention in first-episode psychosis to 24 months** — Camacho-Gomez & Castellví, *Schizophr Bull* 2020. PMID 31050757 · Open (PMC)

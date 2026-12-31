@@ -38,8 +38,10 @@ one place: the console site's Netlify environment.
   silently reverting to the personal token would be the forgeable identity back, with a dashboard
   that says otherwise.
 - **The sweep, release status, red-team revisions and care-profile reads keep `GITHUB_TOKEN`.**
-  None of them pushes to the branch; the sweep's PR creation and auto-merge arming are PR
-  operations, not pushes, and release status needs Checks/Actions read the App does not carry.
+  None of them pushes to the branch, with one exception; the sweep's PR creation and auto-merge
+  arming are PR operations, not pushes, and release status needs Checks/Actions read the App does
+  not carry. The exception (since December 2026) is the sweep's merge of `main` into
+  `attest/pending`: that is a push, so it takes the App's token whenever the App is configured.
 
 ## Consequences
 
@@ -50,6 +52,14 @@ one place: the console site's Netlify environment.
   that is **dirty** (a `reviewed.json` conflict) is the one case a human must resolve on the
   branch; the owner does that by temporarily adding themselves to the ruleset's bypass list and
   removing themselves after — recorded in `docs/OPERATIONS.md` §6.
+  **Superseded premise (2026-12-17):** Josh turned strict mode on
+  (`strict_required_status_checks_policy: true`), so a rolling PR that is merely behind no longer
+  merges. A console press does not bring a rolling PR that holds signatures up to date (it
+  fast-forwards only a branch that carries nothing of its own), so after anything else merges those
+  signatures would sit in the PR. The hourly sweep does it: when `attest/pending` is behind `main`
+  it asks GitHub to merge `main` into the branch, from the exact head it looked at (`bringUpToDate`
+  in `faculty-console/rolling-pr-sweep.mjs`), with the App's token once there is one. A conflict is
+  refused and stays the one case a human resolves.
 - `attest/evidence-review` (faculty evidence dispositions) is written by the same handler with the
   same token; the ruleset should cover both branches.
 - The private key is a single secret, rotated in App settings (generate, paste, delete the old);

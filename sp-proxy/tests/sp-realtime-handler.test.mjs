@@ -1190,8 +1190,7 @@ test('supervised Dana pilot requires the distinct supervisor code and explicit p
     SP_ROTATION_ID: ROTATION, SP_REALTIME_MAX_SESSION_MINUTES: '5', SP_REALTIME_ROTATION_CAP_USD: '3',
     SP_REALTIME_STARTS_PER_DAY: '2', SP_REALTIME_STARTS_PER_HALF_HOUR: '2',
     OPENAI_API_KEY: API_KEY, SP_SPEECH_TICKET_SECRET: RECEIPT_SECRET,
-    // Closed window allows checking the production HTTP wiring without external dependencies.
-    SP_REALTIME_PILOT_ENDS_AT: '2020-01-01T00:00:00.000Z',
+    SP_REALTIME_PILOT_ENDS_AT: new Date(Date.now() + 60 * MINUTE).toISOString(),
   };
   const handlerFor = (changes = {}) => {
     const env = { ...settings, ...changes };
@@ -1201,6 +1200,8 @@ test('supervised Dana pilot requires the distinct supervisor code and explicit p
   assert.equal((await handler(learnerRequest())).status, 401);
   assert.equal((await handler(jsonRequest('start', startBody()))).status, 401);
   assert.deepEqual(await (await handler(learnerRequest('', { studentKey: pilotKey }))).json(), DISABLED_HEALTH);
+  const admittedPilot = await handler(jsonRequest('start', startBody(), { studentKey: pilotKey }));
+  assert.equal((await errorBody(admittedPilot)).code, 'realtime_disabled');
   for (const overrides of [
     { SP_REALTIME_PILOT_PASSCODE: undefined }, { SP_REALTIME_PILOT_PASSCODE: STUDENT_KEY },
     { SP_REALTIME_PILOT_PASSCODE: OPERATIONS_KEY }, { SP_REALTIME_PILOT_ENDS_AT: undefined },
@@ -1212,6 +1213,9 @@ test('supervised Dana pilot requires the distinct supervisor code and explicit p
   ]) {
     assert.deepEqual(await (await handlerFor(overrides)(learnerRequest())).json(), DISABLED_HEALTH);
   }
+  const broad = handlerFor({ SP_REALTIME_ENABLED: 'true', SP_REALTIME_PILOT_PASSCODE: undefined });
+  assert.deepEqual(await (await broad(learnerRequest())).json(), DISABLED_HEALTH);
+  assert.equal((await errorBody(await broad(jsonRequest('start', startBody())))).code, 'realtime_disabled');
 });
 
 test('pilot offers only Dana admission, closes at the window deadline, and can still hang up', async () => {

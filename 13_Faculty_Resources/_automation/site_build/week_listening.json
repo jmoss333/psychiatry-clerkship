@@ -1,0 +1,12 @@
+{
+  "_note": "Papers a week page can play. Key: the paper's name as that page's \"Suggested reading\" line writes it. Value: the recording, by the path it ships at. week_listening.py does the rest: which week a paper belongs to and in what order come from the page's own line, and the reading that follows comes from that week's path in curriculum.json. Add a paper only after its recording has been compared with the paper itself. Checked on 2026-12-26 and left out because the recording does not match its paper: Brown 1962. The other papers a week page names are narrated instead, one row each in 12_Media/narration/paper_manifest.json.",
+  "version": 1,
+  "papers": {
+    "Engel 1977": "audio_oe/OE-34_The_Engel_Biopsychosocial_Model_Foundations_of_Modern_Psychiatry__Engel_s_Biopsychosocial_Model_for_Modern_Psychiatry.m4a",
+    "Rosenhan 1973": "audio_oe/OE-45_The_Rosenhan_Study_Diagnostic_Validity_and_Institutional_Bias__Why_Doctors_Couldn_t_Spot_Sane_Patients.m4a",
+    "CATIE": "audio_oe/OE-28_The_CATIE_Trial_Rethinking_Antipsychotic_Efficacy_and_Selection__Side_Effects_Drive_Antipsychotic_Selection.m4a",
+    "STAR*D": "audio_oe/OE-46_The_STAR_D_Trial_Benchmarking_Depression_Treatment_Outcomes__The_STARD_Trial_Remission_Reality_Check.m4a",
+    "Franklin 2017": "audio/35_LM_35_Franklin_2017_Risk_Factors_1_38.m4a",
+    "Volkow 2016": "audio/47_LM_46_Volkow_2016_Addiction_1_53.m4a"
+  }
+}

@@ -69,6 +69,36 @@ const renderMeta = new Function('item', 'CAT_LABELS', 'esc', 'diffDots',
 
 const metaOf = (item) => renderMeta(item, {}, (s) => s, () => '');
 
+test('both option tiers use literal text and preserve scoring keys and accessible names', () => {
+  const document = {
+    createElement(tagName) {
+      return {
+        tagName,
+        attributes: {},
+        children: [],
+        setAttribute(name, value) { this.attributes[name] = String(value); },
+        append(...children) { this.children.push(...children); },
+      };
+    },
+    createTextNode(text) { return { textContent: String(text) }; },
+  };
+  const appendOptions = new Function('document', `${slice('function appendOptionButtons(', 'function showTier2(')}
+    return appendOptionButtons;`)(document);
+  const option = { key: 'C', t: 'Choose "listen" <first> & pause' };
+  for (const [attribute, label] of [['data-key', 'Option'], ['data-tier2key', 'Rationale']]) {
+    const list = document.createElement('div');
+    appendOptions(list, [option], attribute, label);
+    assert.equal(list.children.length, 1);
+    const [button] = list.children;
+    assert.equal(button.tagName, 'button');
+    assert.equal(button.type, 'button');
+    assert.deepEqual(button.attributes, { [attribute]: 'C', 'aria-label': `${label} A: ${option.t}` });
+    assert.deepEqual(button.children.map(child => child.textContent), ['A.', option.t]);
+  }
+  assert.match(source, /appendOptionButtons\(root\.querySelector\('#optsList'\), SESSION\.displayOrder, 'data-key', 'Option'\)/);
+  assert.match(source, /appendOptionButtons\(card\.querySelector\('#tier2Opts'\), SESSION\.tier2DisplayOrder, 'data-tier2key', 'Rationale'\)/);
+});
+
 // renderSetup is the pool preview a learner sees before starting; it needs the pool
 // block (activeItems + focus presets), srsLoad for the due-count button, and CAT_LABELS.
 // localStorage is an explicit parameter (not the global) so tests can seed cw_qb_v1 and

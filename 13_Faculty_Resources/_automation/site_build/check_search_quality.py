@@ -35,6 +35,9 @@ STOP = set("a an and are as at be by for from has in is it of on or that the to 
 # assert against a ranking nobody sees. tests/search-scorer-parity.test.mjs pins them.
 LEN_NORM_B = 0.5
 
+# Mirror of the SPA's COTW_SCORE_FACTOR (spa_index.html): a Case of the Week keeps 90% of
+# its score so it ranks under the page that teaches the topic. Must stay the same number.
+COTW_SCORE_FACTOR = 0.9
 REQUIRED_SYNONYMS = {
     "ss": {"serotonin", "syndrome"},
     "td": {"tardive", "dyskinesia"},
@@ -115,6 +118,20 @@ def validate_synonyms(index: dict) -> list[str]:
     return errors
 
 
+def singular_words(text: str) -> str:
+    """Mirror of the SPA's singularWords — see spa_index.html. The title bonus is
+    plural-insensitive on whole words: `psychotherapy` earns it on "Psychotherapies at a
+    Glance". Must stay identical in behaviour to the SPA's, like len_norm below."""
+    out = []
+    for word in re.findall(r"[a-z0-9]+", str(text).lower()):
+        if len(word) > 4 and word.endswith("ies"):
+            word = word[:-3] + "y"
+        elif len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
+            word = word[:-1]
+        out.append(word)
+    return " ".join(out)
+
+
 def run_search(index: dict, query: str) -> list[dict]:
     postings = index.get("postings", {})
     synonyms = index.get("synonyms", {})
@@ -162,12 +179,16 @@ def run_search(index: dict, query: str) -> list[dict]:
             cover[doc_id] = cover.get(doc_id, 0) + 1
 
     ql = query.lower()
+    qs = " " + singular_words(ql) + " "
     results = []
     for doc_id, raw_score in score.items():
         doc = docs[doc_id]
         final_score = raw_score * (1 + 0.6 * ((cover.get(doc_id) or 1) - 1))
-        if ql in doc.get("t", "").lower():
+        title = doc.get("t", "").lower()
+        if ql in title or (len(qs) > 2 and qs in " " + singular_words(title) + " "):
             final_score += 25
+        if str(doc.get("f") or "").startswith("cotw_"):
+            final_score *= COTW_SCORE_FACTOR
         results.append({"score": final_score, **doc})
     return sorted(results, key=lambda item: item["score"], reverse=True)
 

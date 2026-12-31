@@ -6,18 +6,35 @@ name: Approved-head guard
 # head, including a re-sync from main, removes the label, returns the PR to draft, comments
 # "head changed after approval — re-approval needed" and fails.
 #
-# pull_request_target runs the copy of this workflow and script that is on main, so a PR
-# cannot edit its own judge. PR objects are fetched for diffing only — no PR code is checked
-# out or executed. NOT a required check: making it one is a separate decision for Josh.
+# Trigger. Until 2026-12-02 this ran on `pull_request_target`. GitHub now blocks that event on
+# public repositories by default, and every run from 2026-12-03 failed at startup. The PR events
+# now arrive through approved-head-guard-relay.yml (`pull_request`, no permissions), and this
+# workflow runs on that relay's completion. `workflow_run` always runs the copy of this workflow
+# and script that is on main, so a PR cannot edit its own judge. PR objects are fetched for
+# diffing only — no PR code is checked out or executed. NOT a required check: making it one is a
+# separate decision for Josh.
+#
+# Sweep. The relay runs from the PR's merge ref, so a PR that edits, renames or deletes it can
+# keep the event path from starting. The schedule starts from main whatever a PR does, and checks
+# every open PR that carries `josh-approved`; a moved head is tripped within one slot. When the
+# guard cannot decide it posts an `error` `approved-head-guard` status, because runs started by
+# `workflow_run` or `schedule` are not listed among a PR's checks.
 on:
-  pull_request_target:
-    types: [opened, synchronize, labeled, reopened, ready_for_review]
+  workflow_run:
+    workflows: ["Approved-head guard — relay"]
+    types: [completed]
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
 
 permissions: {}
 
+# Keyed on the event and the head's repository + branch: two forks' `patch-1` never share a
+# group. No cancel-in-progress: every run re-reads the PR's live head, so a queued run judges the
+# newest push, and a cancel between the comment and the unlabel would repeat the comment.
 concurrency:
-  group: approved-head-guard-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: approved-head-guard-${{ github.event_name }}-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
 
 jobs:
   guard:
@@ -36,5 +53,11 @@ jobs:
       - name: Compare the PR's diff with its approval receipt
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: python3 bin/approved_head_guard.py check --pr "$PR_NUMBER" --apply --status
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_run" ]; then
+            target=--from-workflow-run
+          else
+            target=--all-labelled
+          fi
+          python3 bin/approved_head_guard.py check "$target" --apply --status

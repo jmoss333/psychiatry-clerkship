@@ -8,7 +8,7 @@
 // Interview Room sat on the branch with no PR, and both learner sites went on showing the
 // room as "pending faculty review" on the first day of a rotation until someone noticed.
 //
-// This module is the backstop. Scheduled every 15 minutes (faculty-console/netlify.toml),
+// This module is the backstop. Scheduled every hour (faculty-console/netlify.toml),
 // it asks one question -- does `attest/pending` carry signatures `main` does not? -- and if
 // so makes sure the rolling PR exists, reopening it under the console's own title if it was
 // closed, and arms GitHub's auto-merge (merge commit, never squash: L4 reads the console's
@@ -17,10 +17,16 @@
 // the same outcome auto-merge would have reached. A PR whose checks FAIL is left alone:
 // that is a real defect for a person, and the daily delivery check names it.
 //
+// Since 2026-12-17 `main` merges only a branch that contains its newest commit (strict mode), so
+// one other merge would leave the waiting signatures where they are, and the medication page
+// would take no more. When `main` has moved on, the sweep asks GitHub to merge it into the branch.
+//
 // It never writes a file, never touches `reviewed.json`, and never creates a signature; it
 // only moves signatures the owner already made toward the learners.
-// ATTEST_ROLLING_PR_AUTOMERGE=off keeps the PR open for a person to merge.
+// ATTEST_ROLLING_PR_AUTOMERGE=off keeps the PR open, and its branch as it is, for a person.
 // Tests: tests/rolling-pr-sweep.test.mjs.
+
+import { appAuthConfigured, withGithubIdentity } from './github-app-auth.mjs';
 
 export const GITHUB_API = 'https://api.github.com';
 export const DEFAULT_REPO = 'jmoss333/psychiatry-clerkship';
@@ -126,6 +132,24 @@ async function armAutoMerge(call, settings, pr) {
 }
 
 /**
+ * Merge `main` into the rolling branch when it has moved on without it. GitHub does it only if the
+ * branch still has the head this tick saw: a signature landing at that moment comes first, and the
+ * next tick tries again. A conflict is refused the same way and is for a person.
+ *
+ * This is a push to the console's branch, so the console's own identity makes it once there is one
+ * (github-app-auth.mjs). It is a merge commit, which L4 skips: it claims no review.
+ */
+async function bringUpToDate(settings, { env, fetchImpl }, pr, behindBy, autoMerge) {
+  if (autoMerge === 'off' || autoMerge === 'merged') return autoMerge;
+  if (!(behindBy > 0)) return 'current';
+  const identity = await withGithubIdentity({ ...settings, appAuth: appAuthConfigured(env) }, env,
+    fetchImpl, error => new SweepError(error.code));
+  await client({ token: identity.token, fetchImpl })('PUT',
+    `/repos/${settings.repo}/pulls/${pr.number}/update-branch`, { expected_head_sha: pr.head?.sha });
+  return 'updating';
+}
+
+/**
  * One tick. Returns a content-free report; never throws (the scheduled function logs it).
  * `action` is one of: skipped | nothing-waiting | pr-open | pr-opened | error.
  */
@@ -174,11 +198,20 @@ export async function runRollingPrSweep({ env = process.env, fetchImpl = globalT
     } catch (error) {
       autoMerge = `failed:${error?.code || 'error'}`;
     }
+    const behindBy = comparison.behind_by;
+    let branch;
+    try {
+      branch = await bringUpToDate(settings, { env, fetchImpl }, pr, behindBy, autoMerge);
+    } catch (error) {
+      branch = `failed:${error?.code || 'error'}`;
+    }
     return {
       action,
       aheadBy,
+      behindBy,
       pullRequest: typeof pr?.html_url === 'string' ? pr.html_url : null,
       autoMerge,
+      branch,
     };
   } catch (error) {
     return { action: 'error', error: error?.code || 'error' };

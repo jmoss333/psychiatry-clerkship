@@ -4,6 +4,8 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { slimJs } from './slim_shell.mjs';
+
 /* Track-specific pages withheld from one site's search (C2, 2026-10-17), recomputed here from the
  * canonical curriculum -- NOT read back from the builder's own `searchTrackExclude` -- so the gate
  * can disagree with the build. Same rule as frontdoor_catalog.build_frontdoor_payload: another
@@ -103,7 +105,9 @@ export function checkBuiltSearch(siteDir, buildDir) {
     const site = audience === 'resident' ? 'res' : audience;
     const snippets = ['fd_data.js','fd_search.js'].map(name => {
       const source = readFileSync(join(buildDir,'frontdoor',name),'utf8');
-      if (!html.includes(source)) throw new Error(`built search differs from ${name}`);
+      // The published shell carries the module without its comments (slim_shell.mjs).
+      if (!html.includes(source) && !html.includes(slimJs(source).trim()))
+        throw new Error(`built search differs from ${name}`);
       return source;
     }).join('\n');
     const f = new Function('governanceBadge', snippets+'\nreturn {fdBuildIndex,fdSearchResults};')(() => '');

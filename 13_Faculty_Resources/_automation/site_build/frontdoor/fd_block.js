@@ -216,7 +216,7 @@ function fdBlockCard(plan, minutes, block, doneMap, opts){
     var m=FD_BLOCK_MINUTES[i];
     h+='<button type="button" class="fd-block__chip'+(m===budget?' is-sel':'')+'" data-block-minutes="'+m+'" aria-pressed="'+(m===budget?'true':'false')+'">'+m+' min</button>';
   }
-  h+='</div><span class="fd-block__hint">Between rounds? Today packs the window from what is due and what is next.</span></div>';
+  h+='</div><span class="fd-block__hint">Between rounds? This week packs the window from what is due and what is next.</span></div>';
   if(!p.steps.length){
     /* The fresh-set control is an ordinary routed open, not a block action, so it lives in the
        controller's data-fd-* namespace on purpose; the block's own clicks stay data-block-*. */

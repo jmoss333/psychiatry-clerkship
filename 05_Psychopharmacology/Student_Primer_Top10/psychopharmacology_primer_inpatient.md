@@ -98,7 +98,7 @@ SSRIs and SNRIs are common options for unipolar depression and several anxiety d
 
 Most familiar antipsychotics block dopamine D2 receptors; aripiprazole and cariprazine are partial agonists. Receptor actions help explain effects but do not by themselves rank benefit. Compare prior response, indication, metabolic and movement risks, prolactin, QT effects, sedation, and patient priorities.
 
-**What CATIE actually teaches:** Choose antipsychotics by side-effect profile (CATIE), not by recency — 74% stopped their drug within 18 months. That endpoint combined lack of benefit, adverse effects, and other reasons; it did not establish equal symptom efficacy. Olanzapine had longer treatment persistence than some comparators but greater metabolic burden[^lieberman-2005-catie]. In a later network meta-analysis of acute, multi-episode schizophrenia, symptom-reduction estimates favored antipsychotics over placebo, but six drugs did not reach statistical significance; these findings should not be generalized to every clinical setting[^huhn-2019-antipsychotics].
+**What CATIE actually teaches:** 74% discontinued their assigned drug before 18 months, for inefficacy, intolerability or other reasons — so weigh prior response and side-effect profile together. That combined endpoint did not establish equal symptom efficacy. Olanzapine had longer treatment persistence than some comparators but greater metabolic burden[^lieberman-2005-catie]. In a later network meta-analysis of acute, multi-episode schizophrenia, symptom-reduction estimates favored antipsychotics over placebo, but six drugs did not reach statistical significance; these findings should not be generalized to every clinical setting[^huhn-2019-antipsychotics].
 
 | Familiar options | Tradeoff to recognize | Practical observation |
 | --- | --- | --- |
@@ -216,7 +216,7 @@ Most familiar antipsychotics block dopamine D2 receptors; aripiprazole and carip
     </fieldset>
   </template>
   <template data-mg-template="question-contact">
-    <p class="case-kicker">Morgan · discharge planning</p><blockquote>“Call my mobile the first evening. If I miss it, leave me a message to call the clinic back.”</blockquote>
+    <p class="case-kicker">Morgan · discharge planning</p><blockquote>“Call my cell the first evening. If I miss it, leave me a message to call the clinic back.”</blockquote>
   </template>
   <template data-mg-template="question-support">
     <p class="case-kicker">Morgan · discharge planning</p><blockquote>“My sister usually sees me after work. I’d like her to know who to call.”</blockquote>
@@ -237,7 +237,7 @@ Most familiar antipsychotics block dopamine D2 receptors; aripiprazole and carip
     <p data-copy="note-patch">Morgan reports using a nicotine patch on the unit.</p>
     <p data-copy="why-patch">Asking about the patch identifies a nicotine source. It leaves cigarette use open.</p>
     <p data-copy="why-future">Asking about Morgan’s intentions gives the receiving team a change to look for.</p>
-    <p data-copy="note-contact">Morgan prefers a call to their mobile the first evening.</p>
+    <p data-copy="note-contact">Morgan prefers a call to their cell phone the first evening.</p>
     <p data-copy="why-contact">Asking how to reach Morgan makes it possible to verify what actually happens.</p>
     <p data-copy="note-support">Morgan wants their sister to know who to call about new sleepiness.</p>
     <p data-copy="why-support">Asking who might notice a change identifies someone Morgan wants included.</p>
@@ -420,5 +420,6 @@ Read by clinical question rather than a universal ranking of “most important�
 8. Brunner E, et al. Joint Clinical Practice Guideline on Benzodiazepine Tapering: Considerations When Risks Outweigh Benefits. *J Gen Intern Med*. 2025;40:2814–2859. [PMID: 40526204](https://pubmed.ncbi.nlm.nih.gov/40526204/). DOI: 10.1007/s11606-025-09499-2. **Question:** when should risks prompt a supervised taper?
 9. Rogers JP, et al. Evidence-based consensus guidelines for the management of catatonia: Recommendations from the British Association for Psychopharmacology. *J Psychopharmacol*. 2023;37:327–369. [PMID: 37039129](https://pubmed.ncbi.nlm.nih.gov/37039129/). DOI: 10.1177/02698811231158232. **Question:** why can targeted scheduled benzodiazepines be appropriate?
 10. McPheeters M, et al. Pharmacotherapy for Alcohol Use Disorder: A Systematic Review and Meta-Analysis. *JAMA*. 2023;330:1653–1665. [PMID: 37934220](https://pubmed.ncbi.nlm.nih.gov/37934220/). DOI: 10.1001/jama.2023.19761. **Question:** what should follow alcohol-withdrawal treatment?
+11. Cipriani A, et al. Lithium in the prevention of suicide in mood disorders: updated systematic review and meta-analysis. *BMJ*. 2013;346:f3646. [PMID: 23814104](https://pubmed.ncbi.nlm.nih.gov/23814104/). DOI: 10.1136/bmj.f3646. **Question:** how large, and how certain, is the reduction in suicides compared with placebo?
 
 Continue to [Landmark Trials — Listen & Test](?page=landmark_trials.md) for appraisal practice and the [Resident Library](https://mmc-psychiatry-residents-sanford.netlify.app/) for advanced psychopharmacology and deeper sequencing discussions.

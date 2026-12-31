@@ -1,5 +1,5 @@
 {
-  "_note": "DRAFT for curricular review (Dr. Moss). While status is \"draft\" the build validates every key and renders nothing (site_build/media_index.py); only Dr. Moss sets \"approved\". Maps each week's anchor reading (from pairings.json) to optional podcast episodes and books from the two existing libraries. Titles, authors and descriptions are resolved at build time from 12_Media/psychiatry_psychotherapy_podcast_library.md and 07_Evidence_and_Reading/Book_Summaries/ms3_book_library.md; this file stores only keys. Only episodes marked '▶ YouTube' (exact verified link) are eligible; '▶ search channel' items are excluded. Books are keyed by ISBN. 'family' picks render under 'For the family' with the book library's own offer line and safety line; an empty list means the side is omitted, not filled. Optional, not required; never counted toward the week.",
+  "_note": "DRAFT for curricular review (Dr. Moss). While status is \"draft\" the build validates every key and renders nothing (site_build/media_index.py); only Dr. Moss sets \"approved\". Maps each week's anchor reading (from pairings.json) to optional podcast episodes and books from the two existing libraries. Titles, authors and descriptions are resolved at build time from 12_Media/psychiatry_psychotherapy_podcast_library.md and 07_Evidence_and_Reading/Book_Summaries/ms3_book_library.md; this file stores only keys. Only episodes marked '▶ YouTube' (exact verified link) are eligible; '▶ search channel' items are excluded. Books are keyed by ISBN. 'family' picks render under 'For the family' with the book library's own offer line and safety line; an empty list means the side is omitted, not filled. Optional, not required; never counted toward the week. 'topics' entries use the same shape on a topic page (no week number), so a topic page can point straight at the episodes that fit it; same draft gate, same limits, and an anchor appears once across weeks and topics.",
   "status": "draft",
   "draftedAt": "2026-10-04",
   "weeks": [
@@ -157,6 +157,128 @@
       ],
       "family": [],
       "gap": "Exam preparation is learner-facing; no family pick."
+    }
+  ],
+  "topics": [
+    {
+      "anchor": "t_perinatal.md",
+      "podcastCategory": "Psychosis & schizophrenia",
+      "listen": [
+        {
+          "episode": 280,
+          "why": "Postpartum psychosis from presentation to lithium prophylaxis; the page's highest-stakes perinatal emergency"
+        },
+        {
+          "episode": 278,
+          "why": "Separates common intrusive infant-harm thoughts and postpartum OCD from psychosis; a screening distinction learners must make"
+        }
+      ],
+      "family": [],
+      "gap": "Topic-page listening only; no family pick chosen."
+    },
+    {
+      "anchor": "t_anxiety.md",
+      "podcastCategory": "Anxiety, OCD & stress",
+      "listen": [
+        {
+          "episode": 278,
+          "why": "Ego-dystonic intrusive thoughts versus psychosis, with exposure-based OCD treatment; perinatal setting but the OCD distinction is general"
+        }
+      ],
+      "family": [],
+      "gap": "Topic-page listening only; no family pick chosen."
+    },
+    {
+      "anchor": "t_dissociative.md",
+      "podcastCategory": "Trauma & PTSD",
+      "listen": [
+        {
+          "episode": 262,
+          "why": "Dissociative identity disorder overview: trauma model, neuroscience and the diagnostic controversy"
+        }
+      ],
+      "family": [],
+      "gap": "Topic-page listening only; no family pick chosen."
+    },
+    {
+      "anchor": "t_personality.md",
+      "podcastCategory": "Personality",
+      "listen": [
+        {
+          "episode": 274,
+          "why": "Mentalization-based therapy for borderline personality disorder in practical, usable terms"
+        },
+        {
+          "episode": 256,
+          "why": "Schizoid dynamics and fear of engulfment, taught through Kafka's writing"
+        }
+      ],
+      "family": [],
+      "gap": "Topic-page listening only; no family pick chosen."
+    },
+    {
+      "anchor": "violence.md",
+      "podcastCategory": "Psychosis & schizophrenia",
+      "listen": [
+        {
+          "episode": 261,
+          "why": "Which delusions carry violence risk and how to assess and treat them, from forensic psychiatry"
+        }
+      ],
+      "family": [],
+      "gap": "Topic-page listening only; no family pick chosen."
+    },
+    {
+      "anchor": "t_sud.md",
+      "podcastCategory": "Substance use & addiction",
+      "listen": [
+        {
+          "episode": 284,
+          "why": "Wernicke's encephalopathy: why it is missed, the Caine criteria and thiamine dosing; direct inpatient relevance for alcohol use disorder"
+        }
+      ],
+      "family": [],
+      "gap": "Topic-page listening only; no family pick chosen."
+    },
+    {
+      "anchor": "therapy_on_the_unit.md",
+      "podcastCategory": "Psychotherapy process — transference & dynamics",
+      "listen": [
+        {
+          "episode": 265,
+          "why": "Primitive defenses (splitting, projective identification, acting out) as they show up on an inpatient unit"
+        },
+        {
+          "episode": 270,
+          "why": "Recognising countertransference disengagement before it becomes an enactment"
+        }
+      ],
+      "family": [],
+      "gap": "Topic-page listening only; no family pick chosen."
+    },
+    {
+      "anchor": "brief_psychotherapy.md",
+      "podcastCategory": "Psychotherapy process — transference & dynamics",
+      "listen": [
+        {
+          "episode": 264,
+          "why": "Problem-focused psychodynamic psychotherapy: a focused, symptom-targeted model"
+        }
+      ],
+      "family": [],
+      "gap": "Topic-page listening only; no family pick chosen."
+    },
+    {
+      "anchor": "supervision_teaching.md",
+      "podcastCategory": "Clinician wellbeing & professional growth",
+      "listen": [
+        {
+          "episode": 267,
+          "why": "Group consultation as a way to turn countertransference into clinical insight; fits supervision and teaching"
+        }
+      ],
+      "family": [],
+      "gap": "Topic-page listening only; no family pick chosen."
     }
   ],
   "excluded": {

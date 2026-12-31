@@ -61,6 +61,10 @@ function fdGuideSearchTarget(matches,query,sentence){
 function fdGuideMount(body,options){
   var o=options||{}, reader=body&&body.closest('.fd-reader');
   if(!reader||reader.classList.contains('fd-reader--tool'))return null;
+  /* Place the same disclosure beneath the title on both plain readings and field guides. */
+  var article=body.closest('.fd-article'), title=article.querySelector(':scope > .fd-article__h1');
+  var panel=body.querySelector(':scope > .practice-panel');
+  if(panel&&title)title.insertAdjacentElement('afterend',panel);
   /* Embedded components may contain their own headings (the orientation Compass does).
      Only the reader's top-level teaching sections opt into this layout. */
   var leads=[];
@@ -131,7 +135,7 @@ function fdGuideMount(body,options){
   }
   function expose(target){
     var node=target;
-    while(node&&node!==body){
+    while(node&&node!==reader){
       if(node.tagName==='DETAILS')node.open=true;
       if(node.classList&&node.classList.contains('sec-c')){
         node.classList.add('open');
@@ -145,7 +149,7 @@ function fdGuideMount(body,options){
   function go(target,highlight){
     if(!target)return;
     expose(target);
-    each(body.querySelectorAll('.fd-guide-match'),function(n){n.classList.remove('fd-guide-match');});
+    each(reader.querySelectorAll('.fd-guide-match'),function(n){n.classList.remove('fd-guide-match');});
     if(highlight)target.classList.add('fd-guide-match');
     if(!desktop())contents.open=false;
     target.tabIndex=-1;
@@ -171,20 +175,25 @@ function fdGuideMount(body,options){
   form.appendChild(label);form.appendChild(input);form.appendChild(submit);margin.appendChild(form);
   var status=el('p');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
   var results=el('div','fd-guide-results');results.hidden=true;results.appendChild(status);margin.appendChild(results);
-  var print=button('Print guide','fd-btn fd-btn--ghost');print.addEventListener('click',function(){win.print();});margin.appendChild(print);
-  var practice=reader.querySelector('.fd-trynow[data-fd-open]');
+  var print=button('Print guide','fd-guide-print fd-btn fd-btn--ghost');print.addEventListener('click',function(){win.print();});margin.appendChild(print);
+  var practice=reader.querySelector('.fd-trynow[data-fd-open]'), shortcut=null;
   if(practice){
-    var shortcut=button('Practice: '+((practice.querySelector('.fd-trynow__title')||practice).textContent.trim().replace(/^Open tool · /,'')),'fd-guide-practice fd-btn fd-btn--ghost');
+    shortcut=button('Practice: '+((practice.querySelector('.fd-trynow__title')||practice).textContent.trim().replace(/^Open tool · /,'')),'fd-guide-practice fd-btn fd-btn--ghost');
     shortcut.setAttribute('data-fd-open',practice.getAttribute('data-fd-open'));
     margin.insertBefore(shortcut,contents);
   }
-  var columns=reader.querySelector('.fd-reader__cols'), article=reader.querySelector('.fd-article');
+  /* Desktop's sticky column leads with the practice shortcut. Below it, "On this page" leads a
+     two-button row, so opening it widens the control in place instead of moving it. The node moves
+     with the breakpoint because CSS here never reverses keyboard order. */
+  function placeShortcut(){
+    if(shortcut)margin.insertBefore(shortcut,wide?contents:contents.nextSibling);
+  }
+  var columns=reader.querySelector('.fd-reader__cols');
   var guideHeader=el('header','fd-guide-header');
   var bedsideCase=body.querySelector(':scope > .fd-bedside-case');
   each([].slice.call(article.children),function(node){
-    if(node.matches('.fd-article__head,.fd-article__h1,.fd-article__lead')||
-        (bedsideCase&&node.classList.contains('governance-notice')))guideHeader.appendChild(node);
-    if(bedsideCase&&node.classList.contains('fd-article__h1'))guideHeader.appendChild(bedsideCase);
+    if(node.matches('.governance-notice,.fd-article__head,.fd-article__h1,.fd-article__lead')||node===panel)guideHeader.appendChild(node);
+    if(bedsideCase&&node===(panel||title))guideHeader.appendChild(bedsideCase);
   });
   columns.insertBefore(guideHeader,article);columns.insertBefore(margin,article);
   if(bedsideCase)fdMountCaseRounds(reader,function(source){return printOpened.indexOf(source)!==-1;});
@@ -235,7 +244,9 @@ function fdGuideMount(body,options){
     });
   });
 
-  var candidates=[].slice.call(body.querySelectorAll('p,li,tr,h3')).filter(function(node){
+  var passages='p,li,tr,h3';
+  var panelPassages=panel?[].slice.call(panel.querySelectorAll(passages)):[];
+  var candidates=panelPassages.concat([].slice.call(body.querySelectorAll(passages))).filter(function(node){
     return !node.closest('.fd-guide-table-rows,.governance-notice,.pgfb,.tpl')&&
       !(node.tagName==='P'&&node.closest('li'))&&node.textContent.trim().length>2;
   });
@@ -301,7 +312,7 @@ function fdGuideMount(body,options){
   }
   function find(query,autoFocus,selection){
     query=String(query||'').trim().slice(0,160);input.value=query;
-    each(body.querySelectorAll('.fd-guide-match'),function(node){node.classList.remove('fd-guide-match');});
+    each(reader.querySelectorAll('.fd-guide-match'),function(node){node.classList.remove('fd-guide-match');});
     if(cue){cue.remove();cue=null;}
     var words=fdGuideNormalize(query).split(/\s+/).filter(Boolean), matches=[];
     if(words.length)candidates.forEach(function(node){
@@ -354,7 +365,7 @@ function fdGuideMount(body,options){
   function onScroll(){if(!frame)frame=win.requestAnimationFrame(function(){frame=0;updateCurrent();});}
   function onResize(){
     var nextWide=desktop();
-    if(nextWide!==wide){wide=nextWide;contents.open=wide;}
+    if(nextWide!==wide){wide=nextWide;contents.open=wide;placeShortcut();}
     updateCurrent();
   }
   function beforePrint(){
@@ -364,7 +375,7 @@ function fdGuideMount(body,options){
     each(reader.querySelectorAll('.visual-practice details[name]'),function(d){
       printGroups.push([d,d.getAttribute('name')]);d.removeAttribute('name');
     });
-    each(reader.querySelectorAll('.fd-article__body details:not([open]),.fd-bedside-case details:not([open])'),function(d){printOpened.push(d);d.open=true;});
+    each(reader.querySelectorAll('.fd-article__body details:not([open]),.fd-bedside-case details:not([open]),.practice-panel:not([open]),.practice-panel details:not([open])'),function(d){printOpened.push(d);d.open=true;});
   }
   function afterPrint(){
     printOpened.forEach(function(d){d.open=false;});printOpened=[];
@@ -374,6 +385,8 @@ function fdGuideMount(body,options){
   win.addEventListener('beforeprint',beforePrint);win.addEventListener('afterprint',afterPrint);
   /* Index only stable resource controls, after table generation. No durable learner state. */
   invokers=[].slice.call(reader.querySelectorAll('a[href],[data-fd-open],[data-tool],[data-f]'));
+  /* After the index, whose order must not depend on the width the learner left or returned at. */
+  placeShortcut();
   function capturePractice(event){
     var control=event.target.closest&&event.target.closest('a[href],[data-fd-open],[data-tool],[data-f]');
     if(!control||!reader.contains(control)||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;

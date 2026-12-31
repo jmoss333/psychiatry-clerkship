@@ -4,7 +4,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const workflowPath = fileURLToPath(
-  new URL('../.github/workflows/refresh-baselines.yml', import.meta.url),
+  new URL('../.github/workflows/collect-visual-baselines.yml', import.meta.url),
 );
 const packagePath = fileURLToPath(new URL('./smoke/package.json', import.meta.url));
 

@@ -532,7 +532,7 @@ const REAL_PAIRINGS = readJson('../pairings.json');
 const REAL_SHIPPED = readJson('../13_Faculty_Resources/_automation/site_build/shipped_pages.json');
 const REAL_IDX = F.fdBuildIndex(REAL_CUR, REAL_META, REAL_TOOLS, REAL_MAN);
 
-test('the canonical curriculum places 89 pages across five columns and Everything renders each once', () => {
+test('the canonical curriculum places 97 pages across five columns and Everything renders each once', () => {
   const expected = (REAL_CUR.libraryColumns || []).reduce((n, c) => n + c.refs.length, 0);
   // 83 = 81 + the two 2026-08-21 therapy-curriculum pages (therapy_on_the_unit.md,
   // therapy_reading_room.md). 84 = 83 + pharmacy.html (2026-09-30, Interactive tools).
@@ -540,12 +540,19 @@ test('the canonical curriculum places 89 pages across five columns and Everythin
   // 87 = 86 + family-meeting-sim.html (2026-10-27).
   // 88 = 87 + scale-chooser.html (2026-11-05).
   // 89 = 88 + how-we-know.html (2026-11-10).
-  assert.equal(expected, 89, 'curriculum.json is expected to place 89 pages across the five columns');
+  // 91 = 89 + family-listening-lab.html + three-chairs.html.
+  // 92 = 91 + safety_events.md (2026-12-25).
+  // 93 = 92 + restraint_case.md (2026-12-25).
+  // 94 = 93 + deescalation-rehearsal.html (2026-12-25).
+  // 95 = 94 + t_gad.md (2026-11-26, Core topics).
+  // 96 = 95 + family-turn-map.html.
+  // 97 = 96 + pacing-case.html (2026-12-29).
+  assert.equal(expected, 97, 'curriculum.json is expected to place 97 pages across the five columns');
   const html = F.fdLibrary(REAL_IDX);
   const refs = everythingRefs(html);
   assert.equal(refs.length, expected);
-  assert.equal(new Set(refs).size, 89);
-  assert.equal(status(html), 'Showing all 89 pages.');
+  assert.equal(new Set(refs).size, 97);
+  assert.equal(status(html), 'Showing all 97 pages.');
   // The canonical file keys essentials by audience ({ms3, resident}); only a projected payload
   // resolves them, so the canonical render has no Essentials and withholds the segmented control.
   assert.doesNotMatch(html, /data-fd-library-view=/);
@@ -662,7 +669,19 @@ print(json.dumps(out))
 // +2 full and +2 shipped on both sites (2026-10-27): maine_law.md and maine-law-navigator.html;
 // +1 full and +1 shipped on both sites (2026-10-27): family-meeting-sim.html.
 // +1 shipped per site (2026-11-09): the lithium CotW week (search-only, so full is unchanged).
-const SITES = { ms3: { kit: 31, full: 90, shipped: 116 }, res: { kit: 35, full: 95, shipped: 125 } };
+// +1 shipped per site (2026-11-23): the borderline personality disorder CotW week (search-only, so full is unchanged).
+// +1 shipped per site (2026-11-16): the panic CotW week (search-only, so full is unchanged).
+// +1 shipped per site (2026-11-30): the catatonia CotW week (search-only, so full is unchanged).
+// +1 full and +1 shipped on both sites (2026-12-25): safety_events.md.
+// +1 full and +1 shipped on both sites (2026-12-25): restraint_case.md.
+// +1 full and +1 shipped on both sites (2026-12-25): deescalation-rehearsal.html.
+// +2 shipped per site (2026-12-25): the Jan 4 and Jan 11 CotW weeks (search-only, so full is unchanged).
+// +1 full and +1 shipped on MS3 only (2026-11-19): ms3_book_catalog.md, the MS3-only OUR Place catalog.
+// +1 shipped per site (2026-11-02): the opioid use disorder CotW week (search-only, so full is unchanged).
+// +1 full and +1 shipped on both sites (2026-11-26): t_gad.md.
+// +1 full and +1 shipped on both sites: family-turn-map.html.
+// +1 full and +1 shipped on both sites (2026-12-29): pacing-case.html.
+const SITES = { ms3: { kit: 31, full: 99, shipped: 131 }, res: { kit: 35, full: 103, shipped: 139 } };
 
 for (const site of ['ms3', 'res']) {
   const payload = projected[site];

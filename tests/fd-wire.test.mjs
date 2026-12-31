@@ -950,6 +950,8 @@ test('ordinary Front Door navigation clears a transient review lane without losi
   const back = F.fdDispatch({ 'data-fd-back': '' }, { search: laneSearch }, roleContext);
   assert.equal(new URLSearchParams(back.route).has('lane'), false);
   assert.equal(new URLSearchParams(back.route).has('focus'), false);
+  const papers = F.fdDispatch({ 'data-fd-back': '' }, { search: '?tool=review.html&lane=landmark&deck=AR-24,AR-06' }, roleContext);
+  assert.equal(new URLSearchParams(papers.route).has('deck'), false, 'a paper\'s questions are asked once, not on the next visit');
 
   const explicit = F.fdDispatch({ 'data-fd-open': 'review.html' },
     { search: '?tool=review.html&block=1&limit=3&lane=all', blockNavigation: true }, roleContext);
@@ -969,6 +971,11 @@ test('explicit Review links carry lane and companion focus into the routed tool'
   const ordinary = F.fdDispatch({ 'data-fd-open': 'review.html' },
     { search: '?tool=review.html&lane=landmark&focus=AR-24%235' }, roleContext);
   assert.equal(ordinary.route, '?tool=review.html');
+  const paper = (search, reviewNavigation) => new URLSearchParams(F.fdDispatch({ 'data-fd-open': 'review.html' },
+    { search, reviewNavigation }, roleContext).route).get('deck');
+  assert.equal(paper('?tool=review.html&lane=landmark&deck=AR-24,AR-06', true), 'AR-24,AR-06', 'the questions on the papers just heard');
+  assert.equal(paper('?tool=review.html&lane=landmark&deck=AR-24,AR-06', false), null);
+  assert.equal(paper('?tool=review.html&lane=clerkship&deck=AR-24', true), null, 'papers have questions in the landmark lane only');
 });
 
 test('an unrelated reader and a sheet toggle do not enter the saved block', () => {
@@ -2177,7 +2184,7 @@ test('runtime keyboard wiring covers arrows, digits, slash, command-K, and Escap
   const target = { tagName: 'BUTTON', isContentEditable: false };
   h.windowHandlers.keydown({ key: 'ArrowRight', target, preventDefault() {} });
   assert.deepEqual(opened, ['b.md']);
-  h.windowHandlers.keydown({ key: '2', target, preventDefault() {} });
+  h.windowHandlers.keydown({ key: '3', target, preventDefault() {} });
   assert.equal(h.controller.getState().tab, 'path');
   assert.equal(h.controller.getState().openId, null);
   h.windowHandlers.keydown({ key: '/', target, preventDefault() {} });
@@ -4968,7 +4975,7 @@ test('Essentials horizontal controls reveal both clipped edges without route, st
   h.fakeWindow.getComputedStyle=node=>node===strip ? {paddingLeft:'6px',paddingRight:'6px'} : {outlineWidth:'2px',outlineOffset:'2px'};
   const strip={scrollLeft:0,clientLeft:0,clientWidth:362,getBoundingClientRect:()=>({left:14,right:376})};
   let bounds={left:308,right:588};
-  const target={closest:selector=>selector==='.fd-kit__tool-tabs [data-fd-kit-tool],.fd-kit__index-track [data-fd-kit-section],.fd-quicktools--pills [data-fd-open]'?target:strip,getBoundingClientRect:()=>bounds};
+  const target={closest:selector=>selector==='.fd-kit__tool-tabs [data-fd-kit-tool],.fd-library__filters [data-fd-kit-section],.fd-library__filters [data-fd-library-task],.fd-quicktools--pills [data-fd-open]'?target:strip,getBoundingClientRect:()=>bounds};
   const state=JSON.stringify(h.controller.getState()), saved=storage.dump(); routes.length=0;
   assert.equal(typeof h.rootHandlers.focusin,'function');
   h.rootHandlers.focusin({target}); assert.equal(strip.scrollLeft,218);
@@ -5156,6 +5163,11 @@ test('Library task actions accept only exact choices in the active Library list'
     assert.deepEqual(F.fdDispatch({ 'data-fd-library-task': value }, {}, initial), {
       patch: { libraryTask: value }, route: null, effect: null,
     });
+  }
+  for (const value of ['interview', 'rounds']) {
+    assert.deepEqual(F.fdDispatch({ 'data-fd-library-task': value }, {}, { ...initial, libraryTask: value }), {
+      patch: { libraryTask: 'all' }, route: null, effect: null,
+    }, `a second tap releases ${value}; the phone row shows no separate All chip`);
   }
   for (const value of ['', 'Interview', 'unknown', null, undefined, ['rounds'], { toString: () => 'rounds' }]) {
     assert.deepEqual(F.fdDispatch({ 'data-fd-library-task': value }, {}, initial),
@@ -5495,7 +5507,7 @@ test('landing: Home opens Library -> Essentials (was: Today), as the Library tab
   assert.equal(busy.route, '?tab=library');
   // The accessible action description follows the constant too.
   assert.equal(E.fdActionSemantic('data-fd-home'), 'return to Library Essentials');
-  assert.equal(T.fdActionSemantic('data-fd-home'), 'return to Today');
+  assert.equal(T.fdActionSemantic('data-fd-home'), 'return to This week');
 });
 
 test('landing: deep links reach their target, including through a role choice', () => {
@@ -5711,4 +5723,26 @@ test('collateral task choices open the workflow or the scoped communication case
   assert.ok(!workflow.has('guideFind') && !workflow.has('case'));
   const normal = F.fdDispatch({ 'data-fd-open': 'communication-practice.html' }, {}, search);
   assert.equal(new URLSearchParams(normal.route).has('case'), false);
+});
+
+test('the rounds search shortcut launches a generic rehearsal and scopes it to this opening', () => {
+  const routes = new Function(wire + ';return {resource:fdResourceRequest,tab:fdRouteForTab};')();
+  const state = { ...roleContext, tab: 'library', libraryView: 'full', searchOpen: true, query: '60-second update' };
+  const origin = { search: '?tool=mse.html&msecase=old&msepicks=1&format=collateral&view=guided' };
+  const open = (attrs, context) => F.fdDispatch(attrs, context, state).route;
+  const shortcut = open({ 'data-fd-open': 'oral.html', 'data-fd-search-task': 'rounds' }, origin);
+  const route = new URLSearchParams(shortcut);
+  assert.equal(route.get('tool'), 'oral.html');
+  assert.equal(route.get('library'), 'full');
+  assert.deepEqual(route.getAll('rehearsal'), ['rounds']);
+  for (const key of ['msecase', 'msepicks', 'format', 'view']) assert.equal(route.has(key), false, key);
+  const frame = (ref, url) => new URLSearchParams(routes.resource(ref, url).frameSuffix);
+  assert.equal(frame('oral.html', shortcut).get('rehearsal'), 'rounds');
+  assert.equal(frame('mse.html', shortcut).has('rehearsal'), false);
+  for (const url of [shortcut + '&rehearsal=rounds', '?tool=oral.html&rehearsal=other']) {
+    assert.equal(frame('oral.html', url).has('rehearsal'), false);
+  }
+  assert.equal(new URLSearchParams(routes.tab('library', shortcut)).has('rehearsal'), false);
+  const ordinary = open({ 'data-fd-open': 'oral.html' }, { search: shortcut });
+  assert.equal(new URLSearchParams(ordinary).has('rehearsal'), false);
 });

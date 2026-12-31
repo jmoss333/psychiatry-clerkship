@@ -12,6 +12,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import yaml
 
@@ -24,6 +25,7 @@ scrub_inherited_git_env()
 
 SCRIPT = ROOT / "bin" / "approved_head_guard.py"
 WORKFLOW = ROOT / ".github" / "workflows" / "approved-head-guard.yml"
+RELAY = ROOT / ".github" / "workflows" / "approved-head-guard-relay.yml"
 
 _spec = importlib.util.spec_from_file_location("approved_head_guard", SCRIPT)
 guard = importlib.util.module_from_spec(_spec)
@@ -304,6 +306,81 @@ class NoLabel(Scenario):
         self.assertEqual(gh.verbs(), ["draft"])
 
 
+
+class DraftRefused(Scenario):
+    """GitHub refuses convertPullRequestToDraft to GITHUB_TOKEN (PR #1400, 2026-12-17).
+
+    The refusal must not turn a trip into "could not check" (exit 2, an `error` status): the
+    trip stands, the status is `failure`, and the PR is told it was not returned to draft.
+    """
+
+    REFUSAL = ("gh pr ready failed: API call failed: GraphQL: Resource not accessible by "
+               "integration (convertPullRequestToDraft)")
+
+    def refusing(self, gh):
+        inner = gh.run
+
+        def run(args, stdin):
+            if list(args[:2]) == ["pr", "ready"]:
+                gh.calls.append((tuple(args), stdin))
+                raise guard.GuardError(self.REFUSAL)
+            return inner(args, stdin)
+
+        gh.run = run
+        return gh
+
+    def statuses(self, gh):
+        return [json.loads(stdin) for args, stdin in gh.calls
+                if any("/statuses/" in a for a in args)]
+
+    def test_a_refused_draft_still_trips_with_a_failure_status(self):
+        self.repo.write("a.txt", lines(30).replace("line 6\n", "line 6 — changed\n"))
+        head = self.repo.commit("post-approval content")
+        gh = self.refusing(self.approved_gh(head))
+        self.assertEqual(self.check(gh, "--apply", "--status"), 1)
+        self.assertEqual(gh.verbs(), ["comment", "unlabel", "draft", "comment", "status:failure"])
+        bodies = gh.posted_bodies()
+        self.assertIn(guard.TRIP_MARKER, bodies[0])
+        self.assertIn(guard.DRAFT_REFUSED_MARKER, bodies[1])
+        self.assertNotIn(guard.TRIP_MARKER, bodies[1], "the note is not a second revocation")
+        self.assertIn("not returned to draft", self.statuses(gh)[-1]["description"])
+
+    def test_label_without_receipt_and_a_refused_draft_is_a_trip_not_an_error(self):
+        gh = self.refusing(FakeGitHub(pull(self.approved_head, labels=[guard.LABEL]), []))
+        self.assertEqual(self.check(gh, "--apply", "--status"), 1)
+        self.assertEqual(self.statuses(gh)[-1]["state"], "failure")
+
+    def test_repeat_revocation_with_a_refused_draft_adds_no_comment(self):
+        receipt = receipt_comment(self.approved_head, self.approved_base, self.approved_fp)
+        decision = guard.Decision(False, "the approved head changed", ["comment", "unlabel", "draft"])
+        revocation = {"id": 2, "user": {"login": "github-actions[bot]"},
+                      "body": guard.trip_comment(decision, None, self.approved_head, self.approved_fp)}
+        gh = self.refusing(FakeGitHub(pull(self.approved_head, draft=False), [receipt, revocation]))
+        self.assertEqual(self.check(gh, "--apply", "--status"), 1)
+        self.assertEqual(gh.verbs(), ["draft", "status:failure"])
+
+    def test_the_refusal_note_does_not_revoke_a_later_receipt(self):
+        note = {"id": 2, "user": {"login": "github-actions[bot]"},
+                "body": guard.draft_refused_comment()}
+        receipt = receipt_comment(self.approved_head, self.approved_base, self.approved_fp)
+        state = guard.latest_approval_state([note, receipt], ["jmoss333"])
+        self.assertFalse(state.revoked)
+        self.assertIsNotNone(state.receipt)
+
+    def test_other_gh_failures_are_still_could_not_check(self):
+        gh = FakeGitHub(pull(self.approved_head, labels=[guard.LABEL]), [])
+        inner = gh.run
+
+        def run(args, stdin):
+            if "DELETE" in args:
+                raise guard.GuardError("gh api failed: HTTP 500")
+            return inner(args, stdin)
+
+        gh.run = run
+        with self.assertRaises(guard.GuardError):
+            self.check(gh, "--apply", "--status")
+
+
 class Receipts(Scenario):
     def test_label_without_receipt_trips(self):
         gh = FakeGitHub(pull(self.approved_head, labels=[guard.LABEL]), [])
@@ -388,6 +465,219 @@ class Receipts(Scenario):
         self.assertEqual(gh.verbs(), [])
 
 
+def relay_event(pull_requests=(), head_sha="a" * 40, event="pull_request",
+                path=".github/workflows/approved-head-guard-relay.yml"):
+    return {"workflow_run": {"event": event, "path": path, "head_sha": head_sha,
+                             "head_branch": "pr",
+                             "pull_requests": [{"number": n} for n in pull_requests]}}
+
+
+class LookupGitHub(FakeGitHub):
+    """FakeGitHub that also answers commits/<sha>/pulls."""
+
+    def __init__(self, pull, comments=(), commit_pulls=()):
+        super().__init__(pull, comments)
+        self._commit_pulls = list(commit_pulls)
+
+    def _run(self, args, stdin):
+        if args[0] == "api" and "/commits/" in args[1] and args[1].endswith("/pulls"):
+            self.calls.append((tuple(args), stdin))
+            return json.dumps(self._commit_pulls)
+        return super()._run(args, stdin)
+
+
+class WorkflowRunEvent(Scenario):
+    """The guard learns which PR to check from the relay's workflow_run event."""
+
+    def run_event(self, gh, event, *extra):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+            json.dump(event, fh)
+        self.addCleanup(os.unlink, fh.name)
+        args = guard.build_parser().parse_args(
+            ["--repo-dir", self.repo.path, "check", "--repo", "owner/repo",
+             "--from-workflow-run", "--event-path", fh.name,
+             "--local-refs", "main", "pr", *extra])
+        return guard.cmd_check_workflow_run(args, gh)
+
+    def test_pr_number_from_the_event_passes_the_approved_head(self):
+        gh = self.approved_gh(self.approved_head)
+        self.assertEqual(self.run_event(gh, relay_event([7]), "--status"), 0)
+        self.assertEqual(gh.verbs(), ["status:success"])
+
+    def test_pr_number_from_the_event_trips_a_moved_head(self):
+        self.repo.write("pr.md", "# new page, edited after approval\n")
+        moved = self.repo.commit("post-approval edit")
+        gh = self.approved_gh(moved)
+        self.assertEqual(self.run_event(gh, relay_event([7]), "--apply", "--status"), 1)
+        self.assertEqual(gh.verbs(), ["comment", "unlabel", "draft", "status:failure"])
+
+    def test_empty_pull_requests_falls_back_to_the_commit_lookup(self):
+        gh = LookupGitHub(pull(self.approved_head, labels=[guard.LABEL]),
+                          [receipt_comment(self.approved_head, self.approved_base,
+                                           self.approved_fp)],
+                          commit_pulls=[{"number": 7, "state": "open",
+                                         "head": {"sha": self.approved_head}}])
+        self.assertEqual(self.run_event(gh, relay_event([], head_sha=self.approved_head),
+                                        "--status"), 0)
+        self.assertIn("status:success", gh.verbs())
+
+    def test_no_open_pr_for_the_head_is_nothing_to_guard(self):
+        gh = LookupGitHub(pull(self.approved_head), commit_pulls=[
+            {"number": 7, "state": "closed", "head": {"sha": self.approved_head}}])
+        self.assertEqual(self.run_event(gh, relay_event([], head_sha=self.approved_head),
+                                        "--apply", "--status"), 0)
+        self.assertEqual(gh.verbs(), [])
+
+    def test_a_run_from_another_event_or_workflow_cannot_check(self):
+        gh = self.approved_gh(self.approved_head)
+        for event in (relay_event([7], event="push"),
+                      relay_event([7], path=".github/workflows/ci.yml")):
+            with self.assertRaises(guard.GuardError):
+                self.run_event(gh, event)
+        self.assertEqual(gh.verbs(), [])
+
+    def test_main_reports_could_not_check_without_an_event(self):
+        env = {k: v for k, v in os.environ.items() if k != "GITHUB_EVENT_PATH"}
+        proc = subprocess.run(
+            [sys.executable, str(SCRIPT), "check", "--repo", "owner/repo", "--from-workflow-run"],
+            env=env, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 2, proc.stderr)
+        self.assertIn("could not check", proc.stderr)
+
+    def test_pr_and_event_modes_are_exclusive(self):
+        with self.assertRaises(SystemExit):
+            guard.build_parser().parse_args(
+                ["check", "--repo", "owner/repo", "--pr", "7", "--from-workflow-run"])
+        with self.assertRaises(SystemExit):
+            guard.build_parser().parse_args(
+                ["check", "--repo", "owner/repo", "--all-labelled", "--from-workflow-run"])
+
+    def test_a_foreign_run_posts_an_error_status_on_its_head(self):
+        # Runs started by workflow_run are not listed among a PR's checks, so "could not check"
+        # must show where the PR shows it: an `error` status on the head the run was about.
+        gh = self.approved_gh(self.approved_head)
+        with self.assertRaises(guard.GuardError):
+            self.run_event(gh, relay_event([7], path=".github/workflows/renamed.yml",
+                                           head_sha=self.approved_head), "--status")
+        self.assertEqual(gh.verbs(), ["status:error"])
+        args, _stdin = gh.calls[-1]
+        self.assertIn(f"repos/owner/repo/statuses/{self.approved_head}", args)
+
+    def test_a_relay_path_pinned_to_a_ref_is_the_relay(self):
+        gh = self.approved_gh(self.approved_head)
+        event = relay_event([7], path=guard.RELAY_WORKFLOW_PATH + "@refs/pull/7/merge")
+        self.assertEqual(self.run_event(gh, event, "--status"), 0)
+        self.assertEqual(gh.verbs(), ["status:success"])
+
+    def test_malformed_pull_request_entries_are_ignored(self):
+        gh = self.approved_gh(self.approved_head)
+        event = relay_event([7])
+        event["workflow_run"]["pull_requests"] = ["7", {"number": True}, {"number": "8"},
+                                                  {"number": 7}]
+        self.assertEqual(guard.prs_from_workflow_run(event, gh), [7])
+        event["workflow_run"]["pull_requests"] = {"number": 7}
+        with self.assertRaises(guard.GuardError):
+            guard.prs_from_workflow_run(event, gh)
+
+    def test_one_pr_that_cannot_be_checked_fails_the_run_and_shows_on_its_head(self):
+        # PR 7 passes; PR 8's fetched head does not match the API's head. The worst result (2)
+        # wins, and PR 8's head gets the error status.
+        other = "b" * 40
+        prs = {7: pull(self.approved_head, labels=[guard.LABEL]),
+               8: pull(other, labels=[guard.LABEL])}
+
+        class TwoPRs(FakeGitHub):
+            def _run(inner, args, stdin):
+                for number, body in prs.items():
+                    if args[:2] == ["api", f"repos/owner/repo/pulls/{number}"]:
+                        inner.calls.append((tuple(args), stdin))
+                        return json.dumps(body)
+                return FakeGitHub._run(inner, args, stdin)
+
+        gh = TwoPRs(prs[7], [receipt_comment(self.approved_head, self.approved_base,
+                                              self.approved_fp)])
+        self.assertEqual(self.run_event(gh, relay_event([7, 8]), "--apply", "--status"), 2)
+        self.assertEqual(gh.verbs(), ["status:success", "status:error"])
+        args, _stdin = [c for c in gh.calls if any("/statuses/" in a for a in c[0])][-1]
+        self.assertIn(f"repos/owner/repo/statuses/{other}", args)
+
+    def test_main_routes_an_event_to_the_workflow_run_check(self):
+        gh = self.approved_gh(self.approved_head)
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+            json.dump(relay_event([7]), fh)
+        self.addCleanup(os.unlink, fh.name)
+        with mock.patch.object(guard, "GitHub", lambda repo: gh):
+            code = guard.main(["--repo-dir", self.repo.path, "check", "--repo", "owner/repo",
+                               "--from-workflow-run", "--event-path", fh.name,
+                               "--local-refs", "main", "pr", "--status"])
+        self.assertEqual(code, 0)
+        self.assertEqual(gh.verbs(), ["status:success"])
+
+
+class SweepGitHub(FakeGitHub):
+    """FakeGitHub that also answers the labelled-issues listing."""
+
+    def __init__(self, pull, comments=(), issues=()):
+        super().__init__(pull, comments)
+        self._issues = list(issues)
+
+    def _run(self, args, stdin):
+        if args[0] == "api" and any(a.startswith("repos/owner/repo/issues?") for a in args):
+            self.calls.append((tuple(args), stdin))
+            return json.dumps([self._issues])
+        return super()._run(args, stdin)
+
+
+class Sweep(Scenario):
+    """The scheduled sweep checks every open labelled PR, whatever a PR did to the relay."""
+
+    def sweep(self, gh, *extra):
+        args = guard.build_parser().parse_args(
+            ["--repo-dir", self.repo.path, "check", "--repo", "owner/repo", "--all-labelled",
+             "--local-refs", "main", "pr", *extra])
+        return guard.cmd_check_all_labelled(args, gh)
+
+    def gh(self, head, issues):
+        return SweepGitHub(pull(head, labels=[guard.LABEL]),
+                           [receipt_comment(self.approved_head, self.approved_base,
+                                            self.approved_fp)], issues)
+
+    def test_lists_only_open_labelled_prs(self):
+        gh = self.gh(self.approved_head, [])
+        self.assertEqual(self.sweep(gh, "--apply", "--status"), 0)
+        args, _stdin = gh.calls[0]
+        listing = [a for a in args if a.startswith("repos/owner/repo/issues?")][0]
+        self.assertIn("state=open", listing)
+        self.assertIn(f"labels={guard.LABEL}", listing)
+        self.assertEqual(gh.verbs(), [])
+
+    def test_an_approved_head_passes(self):
+        gh = self.gh(self.approved_head, [{"number": 7, "pull_request": {}}])
+        self.assertEqual(self.sweep(gh, "--apply", "--status"), 0)
+        self.assertEqual(gh.verbs(), ["status:success"])
+
+    def test_a_moved_head_is_tripped_without_any_pr_event(self):
+        self.repo.write("pr.md", "# edited, and the relay was removed in the same push\n")
+        moved = self.repo.commit("post-approval edit")
+        gh = self.gh(moved, [{"number": 7, "pull_request": {}}])
+        self.assertEqual(self.sweep(gh, "--apply", "--status"), 1)
+        self.assertEqual(gh.verbs(), ["comment", "unlabel", "draft", "status:failure"])
+
+    def test_issues_that_are_not_prs_are_ignored(self):
+        gh = self.gh(self.approved_head, [{"number": 7}, {"number": True, "pull_request": {}},
+                                          "junk"])
+        self.assertEqual(self.sweep(gh, "--apply", "--status"), 0)
+        self.assertEqual(gh.verbs(), [])
+
+    def test_main_routes_the_sweep(self):
+        gh = self.gh(self.approved_head, [{"number": 7, "pull_request": {}}])
+        with mock.patch.object(guard, "GitHub", lambda repo: gh):
+            code = guard.main(["--repo-dir", self.repo.path, "check", "--repo", "owner/repo",
+                               "--all-labelled", "--local-refs", "main", "pr", "--status"])
+        self.assertEqual(code, 0)
+        self.assertEqual(gh.verbs(), ["status:success"])
+
+
 class DecideTable(unittest.TestCase):
     R = guard.Receipt("a" * 40, "b" * 40, "c" * 64)
 
@@ -406,10 +696,63 @@ class WorkflowContract(unittest.TestCase):
         self.on = self.doc.get("on") or self.doc.get(True)
 
     def test_runs_trusted_base_code_on_every_push(self):
-        self.assertEqual(set(self.on), {"pull_request_target"})
-        self.assertIn("opened", self.on["pull_request_target"]["types"])
-        self.assertIn("synchronize", self.on["pull_request_target"]["types"])
-        self.assertIn("ready_for_review", self.on["pull_request_target"]["types"])
+        # GitHub blocks pull_request_target on public repos by default (2026-12-02); every run
+        # from 2026-12-03 failed at startup. workflow_run runs main's copy, as the old trigger did.
+        # The schedule is the sweep a PR cannot switch off by editing the relay.
+        self.assertEqual(set(self.on), {"workflow_run", "schedule", "workflow_dispatch"})
+        self.assertEqual(self.on["workflow_run"]["types"], ["completed"])
+        relay = yaml.safe_load(RELAY.read_text(encoding="utf-8"))
+        self.assertEqual(self.on["workflow_run"]["workflows"], [relay["name"]])
+
+    def test_the_sweep_is_scheduled_and_watched_by_the_heartbeat(self):
+        sys.path.insert(0, str(ROOT / "13_Faculty_Resources" / "_automation"))
+        from maintenance import workflow_heartbeat
+        crons = [entry["cron"] for entry in self.on["schedule"]]
+        self.assertEqual(crons, [workflow_heartbeat.EXPECTED_CRONS[WORKFLOW.name]])
+        self.assertIn(WORKFLOW.name, workflow_heartbeat.EXPECTATIONS)
+        steps = self.doc["jobs"]["guard"]["steps"]
+        run = [s["run"] for s in steps if "run" in s][0]
+        self.assertIn("--all-labelled", run)
+        self.assertIn('"$EVENT_NAME" = "workflow_run"', run)
+
+    def test_concurrency_never_cancels_and_never_crosses_forks(self):
+        concurrency = self.doc["concurrency"]
+        self.assertIs(concurrency["cancel-in-progress"], False)
+        for part in ("github.event_name", "workflow_run.head_repository.full_name",
+                     "workflow_run.head_branch"):
+            self.assertIn(part, concurrency["group"])
+
+    def test_never_uses_pull_request_target(self):
+        for path in (WORKFLOW, RELAY):
+            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+            self.assertNotIn("pull_request_target", doc.get("on") or doc.get(True), path.name)
+
+    def test_relay_listens_to_every_guarded_pr_event(self):
+        relay = yaml.safe_load(RELAY.read_text(encoding="utf-8"))
+        on = relay.get("on") or relay.get(True)
+        self.assertEqual(set(on), {"pull_request"})
+        for kind in ("opened", "synchronize", "labeled", "reopened", "ready_for_review"):
+            self.assertIn(kind, on["pull_request"]["types"])
+
+    def test_relay_has_no_permissions_and_runs_nothing_from_the_pr(self):
+        relay = yaml.safe_load(RELAY.read_text(encoding="utf-8"))
+        self.assertEqual(relay["permissions"], {})
+        for job in relay["jobs"].values():
+            self.assertEqual(job["permissions"], {})
+            self.assertEqual(job["runs-on"], "ubuntu-latest")
+            for s in job["steps"]:
+                self.assertNotIn("uses", s, "the relay checks nothing out")
+                self.assertNotIn("${{", s.get("run", ""))
+        self.assertEqual(guard.RELAY_WORKFLOW_PATH,
+                         str(RELAY.relative_to(ROOT)).replace(os.sep, "/"))
+
+    def test_guard_reads_its_pr_from_the_event_not_an_expression(self):
+        steps = self.doc["jobs"]["guard"]["steps"]
+        run = [s["run"] for s in steps if "run" in s]
+        self.assertEqual(len(run), 1)
+        self.assertIn("--from-workflow-run", run[0])
+        self.assertIn("--apply", run[0])
+        self.assertIn("--status", run[0])
 
     def test_least_privilege(self):
         self.assertEqual(self.doc["permissions"], {})

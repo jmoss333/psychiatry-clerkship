@@ -14,6 +14,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from datetime import datetime, timezone
@@ -22,6 +23,9 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import Request
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from attestation_hash import AttestationHashError, cotw_registry_hash_for_slug, digest, sources_for_slug
 
 try:
     from . import production_canary
@@ -51,6 +55,8 @@ EXPECTED_JOURNEY_TITLES = (
 )
 VALID_STATUSES = {"PASS", "FAIL", "UNKNOWN"}
 EXIT_BY_STATUS = {"PASS": 0, "FAIL": 1, "UNKNOWN": 2}
+FACULTY_PILOT_ITEMS = ("week1.md", "reflection.html")
+REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
 class ReceiptError(RuntimeError):
@@ -351,6 +357,43 @@ def summarize_playwright(report):
     }
 
 
+def faculty_release_pilot(release_sha, root=REPO_ROOT):
+    """Compare the source digest at an exact release to the existing faculty record."""
+    validate_sha(release_sha)
+    def read(path):
+        return subprocess.run(
+            ["git", "show", f"{release_sha}:{path}"], cwd=root, check=True,
+            capture_output=True, timeout=10,
+        ).stdout
+
+    try:
+        ledger = json.loads(read("13_Faculty_Resources/reviewed.json"))
+        shipped = json.loads(read("13_Faculty_Resources/_automation/site_build/shipped_pages.json"))
+        topic_meta = json.loads(read("topic_meta.json"))
+        if not all(isinstance(document, dict) for document in (ledger, shipped, topic_meta)):
+            raise ValueError("expected release documents to be objects")
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return {"state": "unavailable", "items": []}
+
+    items = []
+    for slug in FACULTY_PILOT_ITEMS:
+        try:
+            paths = sources_for_slug(shipped, slug)
+            content_hash = digest(
+                slug, {path: read(path) for path in paths}, topic_meta.get(slug),
+                cotw_registry_hash_for_slug(shipped, slug),
+            )
+        except (AttestationHashError, OSError, ValueError, subprocess.SubprocessError):
+            items.append({"slug": slug, "state": "unavailable"})
+            continue
+        row = ledger.get(slug)
+        reviewed = row.get("contentHash") if isinstance(row, dict) and row.get("status") == "reviewed" else None
+        reviewed = reviewed if isinstance(reviewed, str) and SHA_RE.fullmatch(reviewed) else None
+        state = "exact_match" if content_hash == reviewed else "different_bytes" if reviewed else "no_exact_signature"
+        items.append({"slug": slug, "state": state, "sourceDigest": content_hash, "attestedDigest": reviewed})
+    return {"state": "collected", "items": items}
+
+
 def build_receipt(core, journeys, *, trigger, generated_at=None, dialog_focus=None):
     if not isinstance(core, dict):
         raise ReceiptError("core evidence must be an object")
@@ -375,6 +418,8 @@ def build_receipt(core, journeys, *, trigger, generated_at=None, dialog_focus=No
         },
     }
     status = _group_status(item.get("status") for item in evidence.values() if isinstance(item, dict))
+    if isinstance(core.get("facultyReleasePilot"), dict):
+        evidence["facultyReleasePilot"] = core["facultyReleasePilot"]
     evidence_bytes = json.dumps(
         evidence, sort_keys=True, separators=(",", ":"), ensure_ascii=True
     ).encode("utf-8")
@@ -457,6 +502,24 @@ def render_markdown(receipt):
         lines.extend(["", dialog_focus_report.render_markdown(evidence["dialogFocus"])])
     if receipt.get("medicationSearchRanking"):
         lines.extend(["", medication_search_ranking.render_markdown(receipt["medicationSearchRanking"])])
+    if isinstance(evidence.get("facultyReleasePilot"), dict):
+        pilot = evidence["facultyReleasePilot"]
+        lines.extend([
+            "", "## Faculty release receipt pilot", "",
+            "The source digests below refer to the release SHA above. The CI run and Netlify deploys "
+            "above report their own verification status. A source match compares the exact signed "
+            "digest. Clinical equivalence and historical preview evidence are separate.",
+            "", "| Item | Exact source binding | Release digest | Attested digest |",
+            "|---|---|---|---|",
+        ])
+        for item in pilot.get("items", []):
+            lines.append(
+                f"| `{item['slug']}` | {item['state'].replace('_', ' ')} | "
+                f"`{item.get('sourceDigest') or 'unavailable'}` | "
+                f"`{item.get('attestedDigest') or 'unavailable'}` |"
+            )
+        if pilot.get("state") == "unavailable":
+            lines.append("| Pilot | release source unavailable | | |")
     lines.append("")
     return "\n".join(lines)
 
@@ -795,6 +858,7 @@ def _command_collect(args):
         wait_seconds=args.wait_seconds,
         poll_seconds=args.poll_seconds,
     )
+    core["facultyReleasePilot"] = faculty_release_pilot(args.release_sha)
     _write_json(args.out, core)
     status = _group_status(
         core[name].get("status") for name in ("ci", "deployments", "servedRevision", "staticCanary")

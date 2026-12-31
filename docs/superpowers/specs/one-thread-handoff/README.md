@@ -60,6 +60,12 @@ Where the concept and an existing class conflict, keep the class and change its 
 - **Removed from the desktop header:** the week pill. Week changes from Today ("Change week"), Path and Settings (D4, approved).
 - **Tab row** (`.fd-tabs`):
   - `padding:6px 40px 0; gap:4px`. Tabs: Today · Path · Library · Patient care resources.
+  - **Deviation (owner, decision D53 option B, 2026-12-14):** library-first order. Tabs: Library ·
+    This week · Path · Patient care resources (APP: Library · On shift · Patient care resources).
+    "This week" is the Today surface renamed in navigation only: its tab id stays `today`, so
+    `?tab=today` links, stored state and the page itself are unchanged. The order lives in one
+    function, `fdTabOrder` (`frontdoor/fd_shell.js`), which the tab row, the phone dock and the
+    1-4 keys all read.
   - Tab: padding 10×16, 14px `--fd-text-mid`, `border-bottom:3px solid transparent`.
   - Active tab: 700, `--fd-teal-deep`, border `--fd-teal`, `aria-current="page"`.
 
@@ -74,6 +80,7 @@ Where the concept and an existing class conflict, keep the class and change its 
 ### Phone bottom bar — `.fd-dock`
 - **Container:** fixed to the bottom; height 66px plus `env(safe-area-inset-bottom)`; `display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; padding:6px 6px 8px`; background `--fd-surface-warm`; `border-top:1px solid --fd-line`; `box-shadow:0 -4px 16px rgba(59,51,44,.08)`.
 - **Items (fixed meanings):** Today · Path · Library · Care · "＋ Ask".
+  Since D53 option B (2026-12-14): Library · This week · Path · Care · "＋ Ask", the tab row's order.
   - Item: 13px/600 `--fd-text-mid`, radius 10.
   - Active: background `--fd-teal-wash`, `--fd-teal-deep`, 700, `aria-current="page"`.
 - **Remove:** `.fd-dock__item--context` (the centre slot that mirrored the primary action), `.fd-dock__browse` (the Library menu duplicating Essentials/Everything/Search) and the floating `.fd-capture-launch--global`.

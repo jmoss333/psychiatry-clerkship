@@ -42,8 +42,9 @@ cd tests/smoke && npm ci && npx playwright test
 
 ### What CI runs on every PR — [gate: .github/workflows/ci.yml]
 - CI (`.github/workflows/ci.yml`) runs on every PR: path-lint → governance/policy separation →
-  citation attribution → media/topic_meta/longitudinal validators → build+QA gate (ms3 & res) →
-  smoke tests. It mirrors Netlify, so breakage turns a PR red instead of only failing at deploy.
+  citation attribution → media/topic_meta/longitudinal validators → question-bank drafts,
+  answer-length cue ratchet and canonical claims → build+QA gate (ms3 & res) → smoke tests.
+  It mirrors Netlify, so breakage turns a PR red instead of only failing at deploy.
 - **A PR's range in CI is measured from the merge-base of `origin/<base branch>` and the
   checkout, never from `github.event.pull_request.base.sha` alone.** GitHub refreshes that pointer
   only when the merge-base moves, so on a PR held open while `main` advances it is stale and a
@@ -111,8 +112,8 @@ cd tests/smoke && npm ci && npx playwright test
   `bin/tmp_leak_report.sh`, pinned by `tests/verify-tmp-sandbox.test.mjs`.
 
 ### Visual baselines are generated on Ubuntu/Chromium — [judgment]
-- **Visual baselines must be generated on Ubuntu/Chromium** (the CI runner), not a macOS laptop —
-  regenerate via the "Refresh visual baselines" workflow_dispatch, not locally.
+- **Visual baselines must be generated on Ubuntu/Chromium**. Use **Collect visual baselines**
+  from protected `main` and the PR smoke-test comparison images for pre-merge review.
 
 ### No hard-coded machine paths in tracked `.py` — [gate: .github/workflows/ci.yml; .claude/hooks/pre_edit_guard.py]
 - **No hard-coded `/Users` or `/sessions` paths in tracked `.py`** — CI lints for this; derive from `__file__`.
@@ -159,3 +160,16 @@ cd tests/smoke && npm ci && npx playwright test
   equal to `check_governance_separation.ATTEST_BRANCH`. Note `bin/` and `tests/maintenance/`
   are themselves governance under the Gate B bullet above, so a CI edit may not ride in a
   content PR.
+
+### API keys and secrets live only in the server functions — [gate: bin/check_secrets.py; .github/workflows/secret-scan.yml]
+- **No API key or secret-shaped string may sit outside a `netlify/functions/` folder.** The
+  repository is public, and so are its CI logs. `bin/check_secrets.py` scans every tracked file
+  and, on a pull request, every line added since the merge-base, for vendor-prefixed keys
+  (Anthropic, OpenAI, AWS, GitHub, Google, Slack, Stripe live, ElevenLabs, Netlify, Firecrawl),
+  a PEM private key with its body, and a key-like name assigned a quoted 24+ character value that
+  is not a placeholder. Server functions read keys from the environment; everything else — the
+  static sites, tests, docs, prototypes — never holds one. A test that needs a key-shaped value
+  builds it from pieces (the checker's own fixtures are the pattern) or names it `synthetic-…`.
+  It runs as its own workflow, not a `ci.yml` step, so it trips none of the step-inventory
+  contracts above. If it fires on a real key, **rotate the key first**: deleting it from the tree
+  does not take it back out of public history.

@@ -3,7 +3,7 @@
    only. Spec: docs/superpowers/specs/2026-09-26-mobile-attestation-console-design.md */
 import {
   buildExternalReviewUrl, buildPreviewRequest, createReviewToken, deriveReviewCounts,
-  matchesPreviewStatus, parseDeepLink, twinOf,
+  matchesPreviewStatus, parseDeepLink, readyContentPreview, twinOf,
 } from '../review-model.mjs';
 import {
   applyRows, contentEligibility, diffLines, groupQueue, nextAfterSign, phoneQueue,
@@ -91,7 +91,11 @@ async function api(path, init = {}) {
   if (response.status === 401) { clearKey(); throw new Unauthorized('Key not accepted. Check the shared faculty key and try again.'); }
   if (response.status >= 500) throw new Error('Could not reach the repository.');
   const payload = await json(response);
-  if (!response.ok) throw new Error(errorText(payload, `The server answered ${response.status}.`));
+  if (!response.ok) {
+    const error = new Error(errorText(payload, `The server answered ${response.status}.`));
+    error.code = typeof payload?.error?.code === 'string' ? payload.error.code : '';
+    throw error;
+  }
   return payload;
 }
 
@@ -313,7 +317,11 @@ function beginPreview() {
   const item = selectedItem();
   if (!item) return;
   const attempt = (state.preview?.attempt || 0) + 1;
-  const request = buildPreviewRequest({ studentBase: state.server.student, residentBase: residentBase(), item, reviewToken: createReviewToken(window.crypto) });
+  const request = buildPreviewRequest({
+    studentBase: state.server.student, residentBase: residentBase(), item,
+    contentPreviewSites: state.server.contentPreviewSites,
+    reviewToken: createReviewToken(window.crypto),
+  });
   state.preview = { request, status: 'loading', frameLoaded: false, frameWindow: null, timerId: null, attempt };
   state.preview.timerId = window.setTimeout(() => {
     const preview = state.preview;
@@ -327,7 +335,26 @@ function cancelPreview() {
   if (state.preview?.timerId) window.clearTimeout(state.preview.timerId);
   state.preview = state.preview ? { ...state.preview, timerId: null } : null;
 }
-function retryPreview() { resetAcks('loading'); state.ui.retryAttempted = true; beginPreview(); renderItem(); }
+async function retryPreview() {
+  const item = selectedItem();
+  if (!item || state.pending) return;
+  if (item.type !== 'question' && state.server?.contentPreviewSites !== undefined) {
+    try {
+      const sites = await api(`${API}?view=content-preview-sites`);
+      if (!state.server || selectedItem()?.key !== item.key || state.pending) return;
+      state.server.contentPreviewSites = sites;
+    } catch (error) {
+      if (error instanceof Unauthorized) { renderGate(error.message); return; }
+      state.message = 'Unable to verify the published preview. Try again.';
+      renderItem();
+      return;
+    }
+  }
+  resetAcks('loading');
+  state.ui.retryAttempted = true;
+  beginPreview();
+  renderItem();
+}
 
 function handlePreviewStatus(event) {
   const preview = state.preview;
@@ -490,12 +517,19 @@ function questionWarnings(item) {
 function refreshItem(item) {
   const preview = state.preview;
   const twin = item.type === 'page' ? twinOf(item, state.items) : null;
-  const external = item.type === 'question' ? null : buildExternalReviewUrl({ studentBase: state.server.student, residentBase: residentBase(), item });
+  const external = item.type === 'question' ? null : buildExternalReviewUrl({
+    studentBase: state.server.student, residentBase: residentBase(), item,
+    contentPreviewSites: state.server.contentPreviewSites,
+  });
   const wait = preview.status === 'not_found' && state.publishWait?.key === item.key ? state.publishWait.value : null;
+  const proof = readyContentPreview(item, preview);
+  const needsProof = item.type !== 'question' && state.server.contentPreviewSites !== undefined
+    && !proof && preview.status !== 'loading';
   document.getElementById('item-status').replaceChildren(
     h('span', { class: `pill ${preview.status === 'ready' ? 'ok' : ''}`, text: wait ? 'Not published yet' : STATUS_LABEL[preview.status] || preview.status }),
     h('span', { text: `${siteLabel(item)} · ${reviewReason(item)}` }),
-    ...(previewFailed() ? [h('button', { type: 'button', class: 'pill', text: 'Retry', onClick: retryPreview })] : []),
+    ...(proof ? [h('span', { text: `Published revision ${proof.revision.slice(0, 12)}` })] : []),
+    ...(previewFailed() || needsProof ? [h('button', { type: 'button', class: 'pill', text: 'Retry', onClick: retryPreview })] : []),
     ...(wait ? [h('p', { class: 'summary publish-wait', text: publishWaitText(wait) })] : []),
   );
   document.getElementById('item-twin').replaceChildren(...(twin ? [h('p', { class: 'summary' }, [
@@ -555,6 +589,8 @@ function uiWithPreview() {
   return {
     ...state.ui,
     previewStatus: state.preview?.status || 'loading',
+    contentPreviewVerified: state.server?.contentPreviewSites === undefined
+      ? undefined : Boolean(readyContentPreview(selectedItem(), state.preview)),
     separateTabReviewed: state.ui.separateTabReviewed === true && state.ui.externalOpened === true,
   };
 }
@@ -584,10 +620,12 @@ function sheetConfirm(item) {
   const failed = previewFailed();
   const ready = state.preview?.status === 'ready';
   const eligibility = contentEligibility(item, uiWithPreview());
+  const needsProof = eligibility.blockers.includes('review.immutable_content_preview_required');
   return h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': `Sign ${item.title}` }, [
     h('h2', { text: `Sign ${item.title}` }),
-    h('p', { text: `As ${state.server.attester}. This signs the text as it is on main right now; if the page changes later it shows as pending again until re-signed.` }),
-    failed && !(state.ui.retryAttempted && state.ui.externalOpened) ? h('p', { class: 'field-error', text: 'The learner page did not report ready. Press Retry once; if it still fails, review it with Open in site and acknowledge that below.' }) : null,
+    h('p', { text: `As ${state.server.attester}. This signs the version shown in the published preview. Changes can reopen the review.` }),
+    needsProof ? h('p', { class: 'field-error', text: 'Open a verified published preview before signing.' }) : null,
+    !needsProof && failed && !(state.ui.retryAttempted && state.ui.externalOpened) ? h('p', { class: 'field-error', text: 'The learner page did not report ready. Press Retry once; if it still fails, review it with Open in site and acknowledge that below.' }) : null,
     ready
       ? ack('ack-complete', 'I reviewed the complete item on this screen', state.ui.completeItemReviewed, v => setUi({ completeItemReviewed: v }))
       : ack('ack-separate', 'I reviewed it in the learner site tab', state.ui.separateTabReviewed, v => setUi({ separateTabReviewed: v }),
@@ -652,7 +690,11 @@ async function signContent(item) {
   if (state.pending) return;                       // idempotent while a POST is in flight
   if (!contentEligibility(item, uiWithPreview()).eligible) { state.message = 'Complete the acknowledgements before signing.'; renderItem(); return; }
   state.pending = true; state.message = ''; renderItem();
-  const body = { target: 'content', changes: { [item.identity]: true }, reasons: {} };
+  const proof = readyContentPreview(item, state.preview);
+  const body = {
+    target: 'content', changes: { [item.identity]: true }, reasons: {},
+    ...(proof ? { contentPreviews: { [item.identity]: proof } } : {}),
+  };
   try {
     const payload = await api(API, { method: 'POST', body: JSON.stringify(body) });
     // ok with nothing written: the row was already signed and bound — this queue is out of date.
@@ -667,6 +709,12 @@ async function signContent(item) {
     state.pending = false;
     if (error instanceof Unauthorized) { state.reauth = () => { state.sheet = 'confirm'; return signContent(item); }; renderGate(error.message); return; }
     if (/github_conflict/.test(error.message)) { refreshStale('The queue was out of date'); return; }
+    if (['content.preview_changed', 'content.review_changed'].includes(error.code)
+        && state.preview?.request.key === item.key) {
+      state.preview.status = 'frame_failure';
+      resetAcks(state.preview.status);
+      state.sheet = null;
+    }
     state.message = error.message;
     renderItem();
   }

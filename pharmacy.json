@@ -889,7 +889,7 @@
       ],
       "rxcui": "61381",
       "dailymedSetId": "b418946a-1ab4-4d89-a012-d94fc361a3c4",
-      "labelVersionDate": "2026-02-11",
+      "labelVersionDate": "2026-10-06",
       "mechanism": {
         "t1": "D2 and 5-HT2A antagonist with prominent H1 and muscarinic antagonism."
       },
@@ -902,7 +902,7 @@
       ],
       "boxedWarning": {
         "present": true,
-        "summary": "Increased mortality in elderly patients with dementia-related psychosis; the long-acting injection adds post-injection delirium/sedation syndrome."
+        "summary": "Increased mortality in elderly patients with dementia-related psychosis; olanzapine is not approved for that use. The long-acting injection (Zyprexa Relprevv) also carries a boxed warning for post-injection delirium/sedation syndrome: every injection requires observation by a healthcare professional for at least 3 hours in a certified healthcare setting, and the product is available only through a REMS program. When combined with fluoxetine, the Symbyax boxed warning also applies, including suicidal thoughts and behaviors."
       },
       "inpatientUses": [
         {
@@ -921,7 +921,7 @@
         }
       ],
       "dosing": {
-        "titration": "Tablet, orally disintegrating, and short-acting IM forms; a monthly LAI requires post-injection observation. Confirm dose and route with pharmacy.",
+        "titration": "Tablet, orally disintegrating, and short-acting IM forms; the LAI (Zyprexa Relprevv) is given every 2 weeks or every 4 weeks and requires post-injection observation. Confirm dose and route with pharmacy.",
         "forms": [
           "PO",
           "ODT",
@@ -993,7 +993,7 @@
       },
       "pearls": {
         "t1": [
-          "Choose antipsychotics by side-effect profile, not recency \u2014 olanzapine sits at the heavy end for weight and glucose.",
+          "Weigh prior response and side-effect profile together \u2014 olanzapine sits at the heavy end for weight and glucose.",
           "Baseline and ongoing metabolic monitoring is part of prescribing an antipsychotic, not optional."
         ],
         "t2": [
@@ -1021,11 +1021,7 @@
       ],
       "safetyLevel": "high",
       "facultyReview": {
-        "status": "reviewed",
-        "reviewer": "Joshua Moss, MD",
-        "lastReviewed": "2026-09-29",
-        "reviewedFieldsHash": "0f92354539aeef447360808f50e16cf062b77ad5921cbf3c7057f8d7e550abfd",
-        "retrievalHash": "de789a72b6fbe7f9b1db10675bc905fc065d762626a43cbccfdee808f2c8356b"
+        "status": "pending"
       },
       "provenance": {
         "fieldClasses": {
@@ -1061,7 +1057,7 @@
         ],
         "sourceRevision": "dab9787035e46b1ee15f94e274dd328f50a1103e",
         "sourceSha256": "614545dd1488b3b55e9f45426be0d42715687ec92faf5348e9446fa763236074",
-        "labelVerifiedOn": "2026-09-29",
+        "labelVerifiedOn": "2026-12-29",
         "labelReceipt": "olanzapine",
         "carried": {
           "drug_class": "Atypical Antipsychotic",
@@ -1088,7 +1084,7 @@
           "pearls": [
             {
               "page": "05_Psychopharmacology/Student_Primer_Top10/psychopharmacology_primer_inpatient.md",
-              "quote": "Choose antipsychotics by side-effect profile (CATIE), not by recency \u2014 74% stopped their drug within 18 months"
+              "quote": "74% discontinued their assigned drug before 18 months, for inefficacy, intolerability or other reasons \u2014 so weigh prior response and side-effect profile together"
             },
             {
               "page": "05_Psychopharmacology/Monitoring_and_Labs/medication_monitoring_inpatient_teaching.md",
@@ -3885,7 +3881,7 @@
       "pearls": {
         "t1": [
           "Confusion on valproate: send an ammonia, even if the LFTs are normal.",
-          "Match the mood stabilizer to the polarity \u2014 lithium and quetiapine prevent both poles; lamotrigine prevents depression; valproate and carbamazepine are better for mania."
+          "Match the mood stabilizer to the polarity \u2014 lithium and quetiapine prevent both poles; lamotrigine mainly prevents depression; valproate and carbamazepine are better for mania."
         ],
         "t2": [
           "The BALANCE trial showed lithium monotherapy and lithium + valproate were both superior to valproate monotherapy for relapse prevention."
@@ -3989,7 +3985,7 @@
             },
             {
               "page": "07_Evidence_and_Reading/Rounds_Questions/rounds_questions.md",
-              "quote": "- **Pearl:** Match the mood stabilizer to the **polarity** \u2014 lithium and quetiapine prevent both poles; lamotrigine prevents depression; valproate and carbamazepine are better for mania."
+              "quote": "- **Pearl:** Match the mood stabilizer to the **polarity** \u2014 lithium and quetiapine prevent both poles; lamotrigine mainly prevents depression; valproate and carbamazepine are better for mania."
             },
             {
               "page": "07_Evidence_and_Reading/Rounds_Questions/rounds_questions.md",
@@ -4256,7 +4252,7 @@
           "inpatientUses": [
             {
               "page": "07_Evidence_and_Reading/Rounds_Questions/rounds_questions.md",
-              "quote": "- **Pearl:** Match the mood stabilizer to the **polarity** \u2014 lithium and quetiapine prevent both poles; lamotrigine prevents depression; valproate and carbamazepine are better for mania."
+              "quote": "- **Pearl:** Match the mood stabilizer to the **polarity** \u2014 lithium and quetiapine prevent both poles; lamotrigine mainly prevents depression; valproate and carbamazepine are better for mania."
             }
           ],
           "monitoring": [
@@ -4387,7 +4383,7 @@
       ],
       "boxedWarning": {
         "present": true,
-        "summary": "Serious skin rashes, including Stevens-Johnson syndrome; risk rises with rapid titration and with valproate."
+        "summary": "Serious skin rashes, including Stevens-Johnson syndrome; risk rises with rapid titration and with valproate. HLA-B*1502 is a labeled risk factor for serious rash; the label does not require testing."
       },
       "inpatientUses": [
         {
@@ -4456,7 +4452,7 @@
           "Lamotrigine's benefit lives on the depressive pole and is bought with a slow titration; rushing it buys rash."
         ],
         "t2": [
-          "Lamotrigine is effective for preventing depressive episodes but not mania."
+          "Lamotrigine mainly prevents depressive episodes and protects less against mania than lithium does."
         ]
       },
       "attendingAsks": [
@@ -4576,7 +4572,7 @@
             },
             {
               "page": "07_Evidence_and_Reading/Rounds_Questions/rounds_questions.md",
-              "quote": "Lamotrigine is effective for preventing depressive episodes but not mania."
+              "quote": "Lamotrigine mainly prevents depressive episodes and protects less against mania than lithium does."
             }
           ],
           "familyExplainer.text": [
@@ -8042,7 +8038,7 @@
           "adverseEffects.dangerous": [
             {
               "page": "03_Core_Topics/SUD_Withdrawal/substance_use_inpatient_teaching.md",
-              "quote": "- Alcohol and benzodiazepine withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal \u2014 match your urgency accordingly."
+              "quote": "- Alcohol and benzodiazepine withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal"
             }
           ],
           "adverseEffects.common": [
@@ -8307,7 +8303,7 @@
           "adverseEffects.dangerous": [
             {
               "page": "03_Core_Topics/SUD_Withdrawal/substance_use_inpatient_teaching.md",
-              "quote": "- Alcohol and benzodiazepine withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal \u2014 match your urgency accordingly."
+              "quote": "- Alcohol and benzodiazepine withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal"
             }
           ],
           "adverseEffects.common": [
@@ -8404,19 +8400,20 @@
       ],
       "rxcui": "3322",
       "dailymedSetId": "260e2041-2bb3-482f-850e-b5d47a7bdbe6",
-      "labelVersionDate": "2026-08-11",
+      "labelVersionDate": "2026-12-15",
       "mechanism": {
         "t1": "Positive allosteric modulator of the GABA-A receptor; long-lived active metabolites."
       },
       "fdaIndications": [
         "Anxiety disorders",
+        "Short-term treatment of anxiety symptoms",
         "Acute alcohol withdrawal",
         "Adjunct for skeletal muscle spasm",
-        "Adjunct in convulsive disorders"
+        "Adjunct in seizure disorders (not recommended as maintenance monotherapy)"
       ],
       "boxedWarning": {
         "present": true,
-        "summary": "Concomitant opioids can cause profound sedation, respiratory depression, coma, and death; abuse, misuse, and addiction; dependence and withdrawal reactions."
+        "summary": "Use with opioids can cause profound sedation, respiratory depression, coma, and death. Abuse, misuse, and addiction can lead to overdose or death. Continued use can cause physical dependence, and stopping abruptly or reducing the dose too fast can cause life-threatening withdrawal; use a gradual taper."
       },
       "inpatientUses": [
         {
@@ -8443,36 +8440,45 @@
         "ekgRequired": "No"
       },
       "pk": {
-        "halfLifeHours": "100",
+        "halfLifeHours": "up to 48 (active metabolite up to 100)",
         "timeToEffect": "15-45 minutes"
       },
       "monitoring": {
         "baseline": [
           "LFTs",
-          "Respiratory status"
+          "Respiratory status",
+          "Assess depression, suicide risk and glaucoma history"
         ],
         "ongoing": [
           "Sedation",
-          "Withdrawal scores"
+          "Withdrawal scores",
+          "New or worsening depression or suicidality"
         ]
       },
       "adverseEffects": {
         "common": [
           "Sedation",
+          "Fatigue",
+          "Muscle weakness",
           "Ataxia",
           "Confusion",
           "Memory Impairment"
         ],
         "dangerous": [
           {
-            "name": "Respiratory depression with opioids or alcohol",
-            "recognize": "Oversedation, slow breathing.",
+            "name": "Respiratory depression, alone or with opioids, alcohol or other sedatives",
+            "recognize": "Oversedation, slow breathing. Use caution if respiratory function is impaired.",
             "firstMove": "Check the MAR for opioids; escalate."
           },
           {
             "name": "Withdrawal seizures after abrupt stop",
             "recognize": "Alcohol and benzodiazepine withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal \u2014 match your urgency accordingly.",
             "firstMove": "Taper; never stop abruptly after regular use."
+          },
+          {
+            "name": "Paradoxical reaction",
+            "recognize": "Agitation, aggression, anger, hallucinations, anxiety or nightmares; more likely in children and older adults.",
+            "firstMove": "Tell the team; the label says to discontinue gradually."
           }
         ]
       },
@@ -8485,11 +8491,13 @@
         },
         "keyTraps": [
           "Opioids, alcohol, and other sedatives",
-          "In hepatic impairment, reach for a LOT drug (Lorazepam, Oxazepam, Temazepam) \u2014 glucuronidation is preserved in cirrhosis; the oxidative CYP450 pathway (chlordiazepoxide, diazepam) is not."
+          "In hepatic impairment, reach for a LOT drug (Lorazepam, Oxazepam, Temazepam) \u2014 glucuronidation is preserved in cirrhosis; the oxidative CYP450 pathway (chlordiazepoxide, diazepam) is not.",
+          "Contraindicated in known hypersensitivity to diazepam or any ingredient, and in acute narrow-angle glaucoma; in open-angle glaucoma, use only with appropriate glaucoma therapy.",
+          "CYP3A4 or CYP2C19 inhibitors raise diazepam levels and can prolong sedation; inducers can lower them."
         ]
       },
       "populations": {
-        "hepatic": "Oxidative CYP metabolism with long-lived metabolites that accumulate in cirrhosis \u2014 prefer a LOT drug."
+        "hepatic": "Reduce the dose in mild or moderate hepatic impairment; the label does not recommend it in severe hepatic impairment. Oxidative CYP metabolism with long-lived metabolites that accumulate in cirrhosis \u2014 prefer a LOT drug."
       },
       "pearls": {
         "t1": [
@@ -8505,7 +8513,7 @@
         "What is lethal about withdrawal?"
       ],
       "familyExplainer": {
-        "text": "Diazepam treats alcohol withdrawal and anxiety. It lasts a long time in the body. It causes sleepiness and is dangerous with alcohol or opioid pain pills.",
+        "text": "Diazepam treats alcohol withdrawal and anxiety. It lasts a long time in the body. It causes sleepiness and is dangerous with alcohol or opioid pain pills. Do not stop it all at once after daily use.",
         "handoutRef": "FH-MED05"
       },
       "evidenceIds": [
@@ -8547,7 +8555,7 @@
           "familyExplainer.text": "J",
           "familyExplainer.handoutRef": "R"
         },
-        "labelVerifiedOn": "2026-09-29",
+        "labelVerifiedOn": "2026-12-29",
         "labelReceipt": "diazepam",
         "reconnectRecords": [
           "medications[name=Diazepam]"
@@ -8585,7 +8593,7 @@
           "adverseEffects.dangerous": [
             {
               "page": "03_Core_Topics/SUD_Withdrawal/substance_use_inpatient_teaching.md",
-              "quote": "- Alcohol and benzodiazepine withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal \u2014 match your urgency accordingly."
+              "quote": "- Alcohol and benzodiazepine withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal"
             }
           ],
           "adverseEffects.common": [
@@ -8630,17 +8638,26 @@
           ]
         },
         "authoredFields": [
+          "adverseEffects.common[1]",
+          "adverseEffects.common[2]",
           "adverseEffects.dangerous[0].firstMove",
+          "adverseEffects.dangerous[0].name",
           "adverseEffects.dangerous[0].recognize",
           "adverseEffects.dangerous[1].firstMove",
+          "adverseEffects.dangerous[2].firstMove",
+          "adverseEffects.dangerous[2].name",
+          "adverseEffects.dangerous[2].recognize",
           "attendingAsks",
           "dosing.forms",
           "dosing.titration",
           "familyExplainer.text",
           "interactions.cyp",
           "interactions.keyTraps[0]",
+          "interactions.keyTraps[2]",
+          "interactions.keyTraps[3]",
           "mechanism.t1",
-          "monitoring"
+          "monitoring",
+          "populations.hepatic"
         ],
         "upstreamDiscrepancies": [
           {
@@ -8648,6 +8665,18 @@
             "upstreamValue": "Benzodiazepine",
             "usedValue": "benzodiazepine (long-acting)",
             "basis": "Card uses a more specific class term \u2014 reviewer to confirm."
+          },
+          {
+            "field": "half_life_hours",
+            "upstreamValue": "100",
+            "usedValue": "up to 48 (active metabolite up to 100)",
+            "basis": "Valium label (2026-12-15) 12.3: diazepam up to 48 hours; N-desmethyldiazepam up to 100 hours \u2014 reviewer to confirm."
+          },
+          {
+            "field": "common_side_effects",
+            "upstreamValue": "Sedation; Ataxia; Confusion; Memory Impairment",
+            "usedValue": "Sedation; Fatigue; Muscle weakness; Ataxia; Confusion; Memory Impairment",
+            "basis": "Valium label (2026-12-15) 6: most common are drowsiness, fatigue, muscle weakness and ataxia \u2014 reviewer to confirm."
           }
         ]
       },
@@ -8819,7 +8848,7 @@
           "adverseEffects.dangerous": [
             {
               "page": "03_Core_Topics/SUD_Withdrawal/substance_use_inpatient_teaching.md",
-              "quote": "- Alcohol and benzodiazepine withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal \u2014 match your urgency accordingly."
+              "quote": "- Alcohol and benzodiazepine withdrawal can be lethal; opioid and stimulant withdrawal are miserable but rarely fatal"
             }
           ],
           "interactions.keyTraps": [

@@ -40,7 +40,7 @@ PINNED_ACTIONS = {
     "actions/download-artifact": "9000827ccba6bdab643e8b6fd33ac0654aef8333",
     "actions/cache": "55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
     "lycheeverse/lychee-action": "e7477775783ea5526144ba13e8db5eec57747ce8",
-    "actions/create-github-app-token": "64ab729a6294000f5aa4a4bc0b73d1f32bc45510",
+    "actions/create-github-app-token": "f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
 }
 PIN_TAGS = {
     "actions/checkout": "v7",
@@ -50,7 +50,7 @@ PIN_TAGS = {
     "actions/download-artifact": "v8.0.2",
     "actions/cache": "v6",
     "lycheeverse/lychee-action": "v2",
-    "actions/create-github-app-token": "v3.3.0",
+    "actions/create-github-app-token": "v3.4.0",
 }
 MAINTENANCE_FILES = {
     name for name in EXPECTED_CRONS if name.startswith("maintenance-")
@@ -248,6 +248,8 @@ EXPECTED_STEP_INVENTORIES = {
             ("name", "Unit — metrics collector"),
             ("name", "Unit — faculty console modules and pending-visibility invariant"),
             ("name", "Validate — question-bank drafts are attestable from the phone"),
+            ("name", "Validate — question-bank answer-length cue ratchet"),
+            ("name", "Validate — canonical clinical claims"),
             ("name", "Install — managed SP proxy dependencies"),
             ("name", "Test — SP Interview and managed proxy"),
             ("name", "Install — hosted Dana preview dependencies"),
@@ -465,7 +467,7 @@ EXPECTED_WORKFLOW_CONTRACT_DIGESTS = {
     ESCALATION_FILE: (
         "c6db98eac6546a8002dfc81e0285ec07f7e430c17555fecb0adac5354c136996"
     ),
-    "ci.yml": "4534f5e42ce94afcebb11f2d2e159532617cf55957f4dafac63921ee27447f69",
+    "ci.yml": "ab7bc4e49da430ab3cd8e251c0d205886d975a9397b89e0e5a5d5111c736901d",
     "maintenance-governance-digest.yml": (
         "fa69401d6a2ddbbf4d1b1fba20760ead231e953acf5d9e60d7ae1269e8dc853b"
     ),
@@ -716,6 +718,21 @@ CRITICAL_STEPS = {
                 "Validate — question-bank drafts are attestable from the phone",
                 "node bin/check-qbank-drafts.mjs --self-test\n"
                 "node bin/check-qbank-drafts.mjs",
+                None,
+                "required CI gate",
+            ),
+            # Self-test and live check pinned together, for the same reason as the step above.
+            (
+                "Validate — question-bank answer-length cue ratchet",
+                "python3 bin/check_qbank_length_cue.py --self-test\n"
+                "python3 bin/check_qbank_length_cue.py",
+                None,
+                "required CI gate",
+            ),
+            (
+                "Validate — canonical clinical claims",
+                "python3 bin/validate_canonical_claims.py --self-test\n"
+                "python3 bin/validate_canonical_claims.py",
                 None,
                 "required CI gate",
             ),

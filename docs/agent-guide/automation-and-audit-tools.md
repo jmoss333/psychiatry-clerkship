@@ -50,7 +50,12 @@ Every rule below is tagged with what enforces it: `[gate: …]` names the check 
   ONLY what `governance.correctionStatus` / `supersededBy` do not already record; P0 is a
   retraction of a source that licenses a claim; run it from a machine with real egress, a
   datacenter runner is bot-blocked by some hosts; it never edits the registry — recording a
-  correction is faculty's), `check_review_cadence.py` (NAMES the sources `lastReviewed` +
+  correction is faculty's. **Since 2026-12-29 it also asks about every other paper cited by DOI or
+  PMID on a shipped page** — 435 of the 633 such papers were outside the registry, so a
+  retraction would have gone unreported; a cited retraction, expression of concern or unknown PMID
+  is filed by itself with the pages that cite it, corrections and newer versions are one digest line; each run
+  must also see one known retraction from each service or it is exit 2; a PubMed Central link
+  counts as its paper's PMID, and a paper cited with none of the three cannot be watched), `check_review_cadence.py` (NAMES the sources `lastReviewed` +
   `reviewCadence` make due, overdue or due within 30/90 days — `monthly_review.py` only counts
   them; same month-end clamping, pinned by the self-test. **Policy 2026-09-19: a green
   guideline-surveillance examination counts as a surveilled source's review** — credit is
@@ -134,3 +139,35 @@ Every rule below is tagged with what enforces it: `[gate: …]` names the check 
   through Bash. Read `_automation/AUTONOMOUS_QUEUE_RUNNER.md` before changing any of it; the
   workflow is enrolled in `validate_scheduled_workflows.py`, so editing it means recomputing its
   contract digest.
+
+### Second-opinion PR review — [report: bin/second_opinion_review.py; .github/workflows/second-opinion-review.yml]
+- **An advisory review from a second model provider, one comment per PR, never a gate.**
+  `.github/workflows/second-opinion-review.yml` runs when a PR is opened, reopened or marked
+  ready, and when the `second-opinion` label is added (the re-run; the label is removed again).
+  `bin/second_opinion_review.py` sends the title, branch names and the patches of changed
+  files to the OpenAI Responses API with the repo secret `OPENAI_REVIEW_KEY`, and edits one
+  marked comment in place on each re-run. It is **not** a Codex review, not one of the two
+  independent reviews, and never a Clinical Review Queue approval; a clinical PR still needs its
+  queue row Approved at the final head. Read its findings like any reviewer's: fix what is
+  right, say why when it is wrong.
+- **What it never sends:** anything under a `NN_Category/` directory or the two intake folders
+  (curriculum text goes through the Clinical Review Queue, not this tool), binaries, lockfiles,
+  the PR body and comments. Every line it does send is scrubbed of secret-shaped strings
+  (`bin/check_secrets.py`'s rules) and PHI-shaped ones (emails, phone numbers, SSNs, MRNs, dates
+  of birth) first. That scrub is a second line behind invariant 7, not a licence to commit
+  patient material.
+- **Why it can never block:** the job is `continue-on-error`, the script exits 0 on every
+  runtime failure (no key, API error, timeout), and the check is not required. Without the
+  secret it posts nothing and logs a notice.
+- **Why a PR cannot reach the key:** the trigger is `pull_request_target`, so the workflow and
+  the script run from the base branch; the checkout takes no `ref:` and nothing runs the PR's
+  code, which is read only as data through the API. (Under `pull_request` a same-repo PR could
+  edit the script that holds the key.) So a change to the reviewer works only once it is on
+  `main`. Fork PRs are skipped. A rename counts as curriculum if either path does, a left-out
+  file is sent as a count and never by name, and a run whose head moves mid-read posts nothing.
+  `tests/maintenance/test_second_opinion_review.py` pins all three.
+- **Spend and model:** the OpenAI project that issued the key is the cap, and only with its
+  "Enforce a hard limit" toggle on; without it the limit only alerts.
+  Per run, input is held to about 30k tokens and output to 4k, and the comment records the
+  token counts. The model is the repo variable `OPENAI_REVIEW_MODEL`, with a default in the
+  workflow. Label a PR `no-second-opinion` to skip it.

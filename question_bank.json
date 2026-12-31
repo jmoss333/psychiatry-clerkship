@@ -547,14 +547,14 @@
         "label": "Withdrawal recognition card (COWS)",
         "href": "tools/withdrawal.html"
       },
-      "stem": "A 52-year-old man with a history of heavy daily alcohol use is admitted in early withdrawal — tremulous and tachycardic. A nurse is about to start an IV dextrose infusion for a fingerstick glucose in the low-normal range. The most important step before administering the glucose is which of the following?",
+      "stem": "A 52-year-old man with heavy daily alcohol use is admitted in early withdrawal with tremor and tachycardia. He has documented hypoglycemia, and the nurse is treating it with IV dextrose. Which additional treatment should be given promptly?",
       "options": [
         {
           "key": "A",
           "t": "Obtain a CIWA-Ar score to guide benzodiazepine dosing before starting any IV fluids",
           "trap": {
             "name": "Sequence error",
-            "note": "CIWA-Ar scoring is essential for withdrawal management but does not address the thiamine question — both are needed, and thiamine is the specific safety step that accompanies glucose administration."
+            "note": "The withdrawal assessment guides treatment of withdrawal. Thiamine addresses the separate risk of Wernicke encephalopathy."
           }
         },
         {
@@ -562,12 +562,12 @@
           "t": "Confirm his blood alcohol level has cleared to zero before giving glucose-containing fluids",
           "trap": {
             "name": "It's just withdrawal",
-            "note": "Waiting for alcohol clearance before glucose misses the danger — the risk is Wernicke encephalopathy from carbohydrate loading in a thiamine-depleted brain, not from residual alcohol."
+            "note": "Documented hypoglycemia needs immediate treatment regardless of the blood alcohol level. This patient also needs prompt thiamine."
           }
         },
         {
           "key": "C",
-          "t": "Administer thiamine before or with the glucose to prevent Wernicke encephalopathy",
+          "t": "Give thiamine promptly to reduce the risk of Wernicke encephalopathy",
           "c": true
         },
         {
@@ -579,9 +579,9 @@
           }
         }
       ],
-      "why": "Sequence error and It's just withdrawal are the traps. Administering carbohydrate to a thiamine-depleted patient can precipitate Wernicke encephalopathy — a preventable neurologic emergency. Thiamine goes before or with the glucose, and it does not require a prior history of encephalopathy. The rule governs planned and maintenance carbohydrate, as here: it is not a licence to withhold emergency dextrose from a hypoglycemic patient while thiamine is located.",
-      "pearl": "Thiamine before or with glucose in a thiamine-depleted patient — carbohydrate loading can precipitate Wernicke encephalopathy. Never delay emergency dextrose for documented hypoglycemia — give the sugar immediately and the thiamine alongside it.",
-      "evidence": "t_sud.md 'Acute inpatient management' — Give thiamine before or with glucose; administering carbohydrate to a thiamine-depleted patient can precipitate Wernicke encephalopathy. The sequencing governs maintenance and repletion fluids and never justifies delaying dextrose in documented hypoglycemia."
+      "why": "Thiamine reduces the risk of Wernicke encephalopathy in a patient with heavy alcohol use. Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together.",
+      "pearl": "Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together.",
+      "evidence": "t_sud.md 'Acute inpatient management' — Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together."
     },
     {
       "id": "qb_cog_002",
@@ -846,7 +846,7 @@
         },
         {
           "key": "B",
-          "t": "Return to the nursing station and request a PRN intramuscular medication order before approaching",
+          "t": "Return to the nursing station, review his medication record, and request a PRN intramuscular antipsychotic order before approaching, so that if he refuses oral medication or escalates, the dose is already drawn up and staff are not left waiting on an order while he becomes more agitated in the hallway",
           "trap": {
             "name": "Agitation = antipsychotic",
             "note": "Medication is not the default first step when verbal de-escalation has not been attempted — the framework starts with presence and listening, not a syringe."
@@ -854,7 +854,7 @@
         },
         {
           "key": "C",
-          "t": "Call for additional staff and prepare for restraint in case the patient escalates",
+          "t": "Call for additional staff and ask them to gather in the hallway with the restraint equipment ready, so that a coordinated team is already in place and can move in quickly and safely if he escalates, before anyone tries to talk with him one-on-one",
           "trap": {
             "name": "Restraint first",
             "note": "Restraint is the last resort of the least-restrictive principle — preemptive preparation for restraint before de-escalation has been tried violates that principle."
@@ -862,7 +862,7 @@
         },
         {
           "key": "D",
-          "t": "Instruct him firmly to return to his room or staff will have to intervene",
+          "t": "Tell him clearly and firmly that he needs to return to his room now and that staff will have to intervene if he does not, since a short, unambiguous limit leaves no room for negotiation and is the quickest way to bring the hallway back under control",
           "trap": {
             "name": "Commands over choices",
             "note": "Issuing a command rather than offering a choice removes the patient's sense of control — the opposite of what the de-escalation framework centers."
@@ -890,7 +890,7 @@
         "label": "Open the Personality Disorders page",
         "href": "?page=t_personality.md"
       },
-      "stem": "A 26-year-old woman with borderline personality disorder tells her student doctor that she trusts only her and that the other staff 'just don't care.' Night nurses describe her as cooperative and warm; day nurses report she screams at them. How is this pattern best understood?",
+      "stem": "A 26-year-old man with years of intense, stormy relationships and sudden mood shifts tells his student doctor that he trusts only her and that the other staff 'just don't care.' Night nurses describe him as cooperative and warm; day nurses report he screams at them. How is this pattern best understood?",
       "options": [
         {
           "key": "A",
@@ -902,7 +902,7 @@
         },
         {
           "key": "B",
-          "t": "Splitting — a feature of BPD in which people are experienced as entirely good or bad, requiring team consistency as the antidote",
+          "t": "Splitting — people are experienced as entirely good or bad, requiring team consistency as the antidote",
           "c": true
         },
         {
@@ -950,7 +950,7 @@
           "t": "Prescribe lorazepam PRN — addressing the anxiety will help her engage with skills",
           "trap": {
             "name": "The reflexive benzodiazepine",
-            "note": "Benzodiazepines in BPD are associated with the highest risk of suicide attempt or suicide death of any psychotropic class studied and worsen disinhibition — they are contraindicated in this context."
+            "note": "Benzodiazepine treatment was associated with the highest risk of suicide attempt or suicide death of any psychotropic class studied in BPD, and it can worsen disinhibition. The page says not to start one for BPD crisis or distress."
           }
         },
         {
@@ -958,7 +958,7 @@
           "t": "Add a nightly benzodiazepine for sleep — insomnia is fueling the crisis cycle",
           "trap": {
             "name": "The reflexive benzodiazepine",
-            "note": "Scheduled benzodiazepines compound the dependence and suicide risk seen with this class in BPD — sleep disturbance in crisis is treated with the crisis, not with hypnotics."
+            "note": "A nightly benzodiazepine is still a benzodiazepine started for BPD distress, with the same suicide-risk association — sleep disturbance in crisis is treated with the crisis, not with hypnotics."
           }
         },
         {
@@ -966,7 +966,7 @@
           "t": "Add an SSRI — anxiety in a BPD patient with good DBT engagement suggests an undertreated mood component requiring pharmacological augmentation.",
           "trap": {
             "name": "Polypharmacy first",
-            "note": "Adding a second antidepressant without evidence of benefit in BPD, when DBT skill use is documented, substitutes medication for the more effective behavioral approach."
+            "note": "Adding an antidepressant without evidence of benefit in BPD, when DBT skill use is documented, substitutes medication for the more effective behavioral approach."
           }
         },
         {
@@ -975,9 +975,9 @@
           "c": true
         }
       ],
-      "why": "The reflexive benzodiazepine in two forms (PRN and scheduled) and Polypharmacy first are the traps. No medication treats BPD itself; the evidence base supports skills over pills, and benzodiazepines in BPD are associated with the highest risk of suicide attempt or suicide death of any psychotropic class studied (HR 1.61, Lieslehto 2023, registry data). The NICE-aligned approach is a single, low-risk agent at the minimum dose for ≤1 week — NICE names a sedative antihistamine (low side-effect burden, low misuse potential, relatively safe in overdose) rather than a benzodiazepine.",
+      "why": "The reflexive benzodiazepine in two forms (PRN and scheduled) and Polypharmacy first are the traps. No medication treats BPD itself; the evidence base supports skills over pills, and benzodiazepines in BPD are associated with the highest risk of suicide attempt or suicide death of any psychotropic class studied (HR 1.61, Lieslehto 2023, registry data). The NICE-aligned approach is a single, low-risk agent at the minimum dose for ≤1 week — NICE names a sedative antihistamine (low side-effect burden, low misuse potential, relatively safe in overdose) rather than a benzodiazepine. The rule covers BPD crisis or distress. It does not apply to catatonia or to protocolized alcohol/sedative withdrawal, and established benzodiazepines are tapered, not stopped abruptly.",
       "pearl": "Benzodiazepines in BPD are associated with the highest risk of suicide attempt or suicide death of any class studied (registry data) — reach for skills, not pills.",
-      "evidence": "t_personality.md — do not start or escalate benzodiazepines — they carry the highest risk of attempted or completed suicide of any psychotropic class studied in BPD (HR 1.61, Lieslehto 2023) and worsen disinhibition. If a crisis genuinely needs pharmacology, follow the NICE rule: a single agent at the minimum effective dose for ≤1 week (NICE names a sedative antihistamine — low side-effect burden, low misuse potential, relatively safe in overdose — rather than a benzodiazepine)."
+      "evidence": "t_personality.md 'Acute inpatient management' — do not start or escalate benzodiazepines for BPD crisis or distress; this does not apply to catatonia or to protocolized alcohol/sedative withdrawal management, and established benzodiazepines should be tapered, not stopped abruptly. If a crisis genuinely needs pharmacology, follow the NICE rule: a single agent at the minimum effective dose for ≤1 week (NICE names a sedative antihistamine — low side-effect burden, low misuse potential, relatively safe in overdose — rather than a benzodiazepine), then stop."
     },
     {
       "id": "qb_chd_001",
@@ -1192,7 +1192,7 @@
     },
     {
       "id": "qb_eth_001",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "ethics",
       "competency": [
@@ -1207,11 +1207,11 @@
         "label": "Open the Ethics & Law page",
         "href": "?page=ethics_legal.md"
       },
-      "stem": "A 45-year-old man with schizophrenia is voluntarily admitted and refuses his prescribed antipsychotic. When asked, he explains what the medication is for, articulates specific concerns about its side effects, understands the risks of not taking it, and asks whether alternatives exist. Best next step?",
+      "stem": "A 45-year-old woman with schizophrenia is voluntarily admitted and refuses her prescribed antipsychotic. When asked, she explains what the medication is for, articulates specific concerns about its side effects, understands the risks of not taking it, and asks whether alternatives exist. Best next step?",
       "options": [
         {
           "key": "A",
-          "t": "Conduct a formal capacity assessment; if he has capacity, his refusal must be respected, documented, and an alternative offered",
+          "t": "Conduct a formal capacity assessment; if she has capacity, her refusal must be respected, documented, and an alternative offered",
           "c": true
         },
         {
@@ -1227,19 +1227,19 @@
           "t": "Seek an emergency court order — a schizophrenia diagnosis with medication refusal requires judicial review",
           "trap": {
             "name": "Refusal = no capacity",
-            "note": "A psychiatric diagnosis does not equal incapacity — capacity is four specific, assessable abilities; if he has them, a court order for medication requires a non-emergency legal process, not reflexive judicial referral."
+            "note": "A psychiatric diagnosis does not equal incapacity — capacity is four specific, assessable abilities; if she has them, a court order for medication requires a non-emergency legal process, not reflexive judicial referral."
           }
         },
         {
           "key": "D",
-          "t": "Discharge him against medical advice — he is voluntary and refusing treatment",
+          "t": "Discharge her against medical advice — she is voluntary and refusing treatment",
           "trap": {
             "name": "Discharge for refusal",
             "note": "Discharging a patient for refusing a medication without first assessing capacity bypasses the clinical and ethical obligation — the appropriate response is assessment, not expulsion."
           }
         }
       ],
-      "why": "Refusal = no capacity in two forms — assumed from admission type and assumed from diagnosis — is the central error. Capacity is decision-specific and clinical: the four abilities are assessed, not inferred from the admission voluntary/involuntary status or from a psychiatric diagnosis. Discharge for refusal conflates refusal with grounds for discharge. This patient's demonstrated abilities (communicating, understanding, appreciating, reasoning) point toward capacity — in which case his refusal must be honored.",
+      "why": "Refusal = no capacity in two forms — assumed from admission type and assumed from diagnosis — is the central error. Capacity is decision-specific and clinical: the four abilities are assessed, not inferred from the admission voluntary/involuntary status or from a psychiatric diagnosis. Discharge for refusal conflates refusal with grounds for discharge. This patient's demonstrated abilities (communicating, understanding, appreciating, reasoning) point toward capacity — in which case her refusal must be honored.",
       "pearl": "Capacity is decision-specific and clinical — a psychiatric diagnosis and even a refusal do not equal incapacity; assess the four abilities.",
       "evidence": "ethics_legal.md — Capacity is decision-specific and clinical (a physician assesses it). The four abilities: communicate a choice, understand, appreciate, and reason. Competent patients (including many involuntarily hospitalized ones) generally retain the right to refuse medication. Overriding that refusal requires either a true emergency or a separate legal/adjudicated process."
     },
@@ -1322,7 +1322,7 @@
     },
     {
       "id": "qb_rel_002",
-      "status": "attested",
+      "status": "draft",
       "type": "relational",
       "subtype": "family-system",
       "category": "relational",
@@ -1352,7 +1352,7 @@
           "t": "The meeting should be suspended — the mother's distress is dysregulating the patient and the therapeutic goals cannot be met",
           "trap": {
             "name": "Terminate for emotion",
-            "note": "Cutting off the emotional climate phase forfeits the part of the family meeting where outcomes change most — this phase should be protected, not terminated."
+            "note": "Cutting off the emotional-climate phase forfeits the part of the meeting where, in the playbook's experience, expressed emotion becomes workable — protect it rather than end it."
           }
         },
         {
@@ -1369,9 +1369,9 @@
           "c": true
         }
       ],
-      "why": "Criticism as fact accepts EE as objective reporting; Terminate for emotion cuts off the highest-yield phase of the meeting; Correct the narrative redirects to facts before the emotional climate has been heard. Expressed emotion — criticism, hostility, emotional over-involvement — is the measurable family dynamic that predicts relapse. De-shaming and validating the underlying fear or grief, without correcting in the moment, is what the playbook calls the phase that most changes outcomes.",
-      "pearl": "Expressed emotion — criticism, hostility, emotional over-involvement — often masks fear; validate it without correcting it in the moment, because this phase is where outcomes change.",
-      "evidence": "family_playbook.md 'Hear the family and read the emotional climate' — Listen for expressed emotion — criticism, hostility, and emotional over-involvement — without correcting it in the moment. De-shame: frame symptoms and behavior as illness and regulation, not character or fault. This is the phase that most changes outcomes; protect the time for it."
+      "why": "Criticism as fact accepts EE as objective reporting; Terminate for emotion cuts off the phase the playbook says is most often squeezed out; Correct the narrative redirects to facts before the emotional climate has been heard. Expressed emotion — criticism, hostility, emotional over-involvement — is the measurable family dynamic that predicts relapse. The playbook's advice, which it labels as experience: listen without correcting in the moment, de-shame, and protect the time for this phase, where expressed emotion becomes workable.",
+      "pearl": "Expressed emotion — criticism, hostility, emotional over-involvement — often masks fear; validate it without correcting it in the moment, and protect the time for this phase.",
+      "evidence": "family_playbook.md 'Hear the family and read the emotional climate' — Listen for expressed emotion — criticism, hostility, and emotional over-involvement — without correcting it in the moment. De-shame: frame symptoms and behavior as illness and regulation, not character or fault. In our experience this is the phase most often squeezed out, and it is where expressed emotion becomes workable; protect the time for it."
     },
     {
       "id": "qb_cog_003",
@@ -1410,7 +1410,7 @@
           "t": "Start a benzodiazepine PRN — GABAergic agents calm delirium-related agitation while the cause is sought.",
           "trap": {
             "name": "The reflexive benzodiazepine",
-            "note": "Benzodiazepines worsen delirium except when the cause is alcohol or sedative withdrawal, where they are the treatment."
+            "note": "Avoid benzodiazepines for routine delirium management. They can worsen confusion and sedation. The treating team may use them for a specific indication such as alcohol or sedative withdrawal, an active seizure, catatonia, or a specific toxidrome."
           }
         },
         {
@@ -1422,13 +1422,13 @@
           }
         }
       ],
-      "why": "Agitation = antipsychotic is the most dangerous trap — scheduled antipsychotics are not for delirium prevention and carry a mortality warning in older patients with dementia-related psychosis. The reflexive benzodiazepine deepens delirium unless the cause is alcohol or sedative withdrawal. Non-pharmacologic measures — reorientation, sleep-wake cycle protection, early mobilization, sensory aids, deprescribing — are first-line while the cause is found.",
+      "why": "Agitation = antipsychotic is the most dangerous trap — scheduled antipsychotics are not for delirium prevention and carry a mortality warning in older patients with dementia-related psychosis. Avoid benzodiazepines for routine delirium management. They can worsen confusion and sedation. The treating team may use them for a specific indication such as alcohol or sedative withdrawal, an active seizure, catatonia, or a specific toxidrome. Non-pharmacologic measures — reorientation, sleep-wake cycle protection, early mobilization, sensory aids, deprescribing — are first-line while the cause is found.",
       "pearl": "Non-pharmacologic measures (ABCDEF bundle, sensory aids, mobility) are first-line for delirium — antipsychotics are for dangerous agitation only, never for prevention.",
       "evidence": "delirium.md 'Management' — Non-pharmacologic measures come first, not as an afterthought: reorient the patient, protect the sleep–wake cycle, mobilize early, restore sensory aids. Antipsychotics are reserved for dangerous agitation only — not for prevention."
     },
     {
       "id": "qb_cog_004",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "neurocog",
       "competency": [
@@ -1443,14 +1443,14 @@
         "label": "Open the Delirium page",
         "href": "?page=delirium.md"
       },
-      "stem": "A 78-year-old woman with mild Alzheimer disease is admitted from her nursing home after 2 days of worsening confusion. A CAM is positive. She is agitated and picking at her IV. The team asks the student to help select an appropriate PRN medication for dangerous agitation. Which of the following is correct?",
+      "stem": "A 78-year-old woman with mild Alzheimer disease is admitted from her nursing home after 2 days of worsening confusion. A CAM is positive. She is agitated and picking at her IV. The team asks the student to help select an appropriate PRN medication for dangerous agitation. Which of the following is the most appropriate approach to medication?",
       "options": [
         {
           "key": "A",
           "t": "A benzodiazepine is the safest first choice — GABAergic agents are better tolerated than antipsychotics in cognitively impaired older patients.",
           "trap": {
             "name": "The reflexive benzodiazepine",
-            "note": "Benzodiazepines worsen delirium and increase fall risk in older patients; they are appropriate only when the cause is alcohol or sedative withdrawal."
+            "note": "Avoid benzodiazepines for routine delirium management. They can worsen confusion and sedation. The treating team may use them for a specific indication such as alcohol or sedative withdrawal, an active seizure, catatonia, or a specific toxidrome. They can also increase fall risk in older patients."
           }
         },
         {
@@ -1471,13 +1471,13 @@
         },
         {
           "key": "D",
-          "t": "If pharmacotherapy is needed after non-pharmacologic measures fail, use the lowest effective antipsychotic dose time-limited with close monitoring; avoid benzodiazepines unless the cause is alcohol or sedative withdrawal.",
+          "t": "For dangerous agitation after non-pharmacologic measures fail, use the lowest effective antipsychotic dose briefly with close monitoring. Avoid benzodiazepines for routine delirium management. Use them only for a specific indication identified by the treating team.",
           "c": true
         }
       ],
-      "why": "The reflexive benzodiazepine and Agitation = antipsychotic are both active. Benzodiazepines are appropriate only for alcohol and sedative withdrawal — in other delirium they worsen confusion and increase aspiration and fall risk. If pharmacotherapy is needed for dangerous agitation after non-pharmacologic measures, a low-dose antipsychotic time-limited is the choice. Polypharmacy before non-pharmacologic management is never the correct framework.",
-      "pearl": "Benzodiazepines worsen delirium — reserve them for alcohol and sedative withdrawal only; antipsychotics at the lowest effective dose, time-limited, for dangerous agitation.",
-      "evidence": "delirium.md 'Management' — Avoid benzodiazepines, with the single exception of alcohol or sedative withdrawal, where they are the treatment. Antipsychotics are reserved for dangerous agitation only — lowest effective dose, time-limited."
+      "why": "The reflexive benzodiazepine and Agitation = antipsychotic are both active. Avoid benzodiazepines for routine delirium management. They can worsen confusion and sedation. The treating team may use them for a specific indication such as alcohol or sedative withdrawal, an active seizure, catatonia, or a specific toxidrome. They can also increase aspiration and fall risk. If pharmacotherapy is needed for dangerous agitation after non-pharmacologic measures, a low-dose antipsychotic time-limited is the choice. Polypharmacy before non-pharmacologic management is never the correct framework.",
+      "pearl": "Avoid benzodiazepines for routine delirium management. Use them only for a specific indication identified by the treating team. Examples include alcohol or sedative withdrawal, an active seizure, catatonia, or a specific toxidrome. For dangerous agitation, use the lowest effective antipsychotic dose for the shortest time.",
+      "evidence": "delirium.md 'Management' — Avoid benzodiazepines for routine delirium management. They can worsen confusion and sedation. The treating team may use them for a specific indication such as alcohol or sedative withdrawal, an active seizure, catatonia, or a specific toxidrome."
     },
     {
       "id": "qb_cog_005",
@@ -1916,15 +1916,12 @@
       "options": [
         {
           "key": "A",
-          "t": "Diagnose late-onset schizophrenia — paranoid delusions in late life unexplained by a mood disorder represent a primary psychotic illness.",
-          "trap": {
-            "name": "Psychosis = schizophrenia",
-            "note": "First-episode psychosis in a 74-year-old has an extensive organic differential — labeling it late-onset schizophrenia without a medical workup is premature diagnostic closure."
-          }
+          "t": "Conduct a medical workup to exclude organic causes of new-onset psychosis — including delirium, medication effect, CNS lesion, metabolic derangement, and autoimmune encephalitis — before establishing a primary psychiatric diagnosis.",
+          "c": true
         },
         {
           "key": "B",
-          "t": "Start an antipsychotic immediately — the refusal to eat constitutes an acute safety emergency requiring empirical treatment.",
+          "t": "Start an antipsychotic immediately — her refusal to eat constitutes an acute safety emergency requiring empirical treatment, and the medical workup can be completed over the next few days once she is eating again.",
           "trap": {
             "name": "Treat before diagnosis",
             "note": "The safety concern is real but empirical antipsychotic treatment without an organic workup can mask a reversible medical or neurological cause."
@@ -1932,7 +1929,7 @@
         },
         {
           "key": "C",
-          "t": "Reassure the family that paranoid ideation is a normal variant of cognitive aging.",
+          "t": "Reassure the family that paranoid ideation is a normal variant of cognitive aging, and suggest they prepare her meals in front of her so she can see for herself that the food has not been tampered with.",
           "trap": {
             "name": "Face-value reassurance",
             "note": "Paranoid ideation is not a normal aging variant — in an older adult with no prior psychiatric history, it is a medical red flag requiring evaluation."
@@ -1940,8 +1937,11 @@
         },
         {
           "key": "D",
-          "t": "Conduct a medical workup to exclude organic causes of new-onset psychosis — including delirium, medication effect, CNS lesion, metabolic derangement, and autoimmune encephalitis — before establishing a primary psychiatric diagnosis.",
-          "c": true
+          "t": "Diagnose late-onset schizophrenia — fixed paranoid delusions in late life that are unexplained by a mood disorder, with a clear sensorium and intact orientation, represent a primary psychotic illness, and naming it now helps the family understand what is happening.",
+          "trap": {
+            "name": "Psychosis = schizophrenia",
+            "note": "First-episode psychosis in a 74-year-old has an extensive organic differential — labeling it late-onset schizophrenia without a medical workup is premature diagnostic closure."
+          }
         }
       ],
       "why": "Psychosis = schizophrenia, Treat before diagnosis, and Face-value reassurance all skip the foundational step. New-onset psychosis in an older adult without a prior psychiatric history is a medical emergency until proven otherwise. The differential includes delirium, CNS lesion, metabolic cause, autoimmune encephalitis, and medication-induced psychosis — all requiring workup before a primary psychotic diagnosis is made.",
@@ -1950,7 +1950,7 @@
     },
     {
       "id": "qb_cog_013",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "neurocog",
       "competency": [
@@ -1976,7 +1976,7 @@
           "t": "Initiate a clozapine trial — persistent psychiatric symptoms after stopping the antipsychotic indicate a need for a clozapine evaluation.",
           "trap": {
             "name": "Clozapine for catatonia",
-            "note": "Clozapine is not the next step after a positive catatonia screen — first-line treatment is benzodiazepines (lorazepam challenge); ECT is reserved for benzodiazepine-refractory or malignant catatonia."
+            "note": "Clozapine is not the next step after a positive catatonia screen — first-line treatment is a benzodiazepine (starting with the lorazepam challenge) or ECT; ECT is the treatment of choice when catatonia is malignant, benzodiazepine-refractory or needs a rapid response."
           }
         },
         {
@@ -1996,7 +1996,7 @@
           }
         }
       ],
-      "why": "Clozapine for catatonia, Restart antipsychotic, and Restraint before treatment all defer or undermine first-line treatment. The catatonia source states: 'A test dose of lorazepam is both a diagnostic maneuver and the start of treatment — a meaningful, often rapid improvement supports the diagnosis and predicts response.' Benzodiazepines are first-line; ECT is for benzodiazepine-refractory or malignant catatonia.",
+      "why": "Clozapine for catatonia, Restart antipsychotic, and Restraint before treatment all defer or undermine first-line treatment. The catatonia source states: 'A test dose of lorazepam is both a diagnostic maneuver and the start of treatment — a meaningful, often rapid improvement supports the diagnosis and predicts response.' Benzodiazepines and ECT are both first-line; a benzodiazepine is usually tried first, and ECT is the treatment of choice when catatonia is malignant, benzodiazepine-refractory or needs a rapid response.",
       "pearl": "After positive catatonia screen + holding the antipsychotic → lorazepam challenge next: both diagnostic and therapeutic.",
       "evidence": "catatonia.md 'The lorazepam challenge' — A test dose of lorazepam (IV or IM) is both a diagnostic maneuver and the start of treatment; meaningful improvement after the challenge supports the diagnosis and predicts benzodiazepine response. Benzodiazepines are first-line; ECT is for benzodiazepine-refractory or malignant catatonia."
     },
@@ -2148,7 +2148,7 @@
       "options": [
         {
           "key": "A",
-          "t": "Diagnose major neurocognitive disorder — the cognitive test scores confirm a dementia syndrome independent of mood.",
+          "t": "Diagnose major neurocognitive disorder — the impaired delayed recall on formal testing confirms a dementia syndrome independent of mood, and her history of depression does not change how the scores are interpreted.",
           "trap": {
             "name": "Scores = diagnosis",
             "note": "Cognitive test performance in the context of active major depression does not establish dementia — scores may normalize with successful mood treatment in pseudodementia."
@@ -2156,7 +2156,7 @@
         },
         {
           "key": "B",
-          "t": "Start a cholinesterase inhibitor — the episodic memory impairment indicates Alzheimer-spectrum disease requiring pharmacotherapy.",
+          "t": "Start a cholinesterase inhibitor — the episodic memory impairment indicates Alzheimer-spectrum disease requiring pharmacotherapy, and treating early gives her the best chance of slowing decline while the depression is managed separately.",
           "trap": {
             "name": "Treat the number, not the patient",
             "note": "Cholinesterase inhibitors are not indicated until reversible causes, including depression, are excluded — treating the score without treating the depression is the error."
@@ -2164,16 +2164,16 @@
         },
         {
           "key": "C",
-          "t": "Order an amyloid PET scan — direct amyloid visualization definitively distinguishes depression-associated cognitive impairment from Alzheimer disease.",
+          "t": "Prioritize treatment of the depressive episode and reassess cognitive function after remission — the pattern of 'I don't know' responses, effortful disengagement, and a PHQ-9 of 22 is consistent with pseudodementia that may resolve with antidepressant treatment.",
+          "c": true
+        },
+        {
+          "key": "D",
+          "t": "Order an amyloid PET scan — direct amyloid visualization definitively distinguishes depression-associated cognitive impairment from Alzheimer disease, so the result should decide whether her memory or her mood is treated first and spare her a long antidepressant trial.",
           "trap": {
             "name": "Jump to advanced imaging",
             "note": "Amyloid PET is a research and specialist tool, not a first-line workup step — the well-established clinical approach is to treat the depression and reassess cognition."
           }
-        },
-        {
-          "key": "D",
-          "t": "Prioritize treatment of the depressive episode and reassess cognitive function after remission — the pattern of 'I don't know' responses, effortful disengagement, and a PHQ-9 of 22 is consistent with pseudodementia that may resolve with antidepressant treatment.",
-          "c": true
         }
       ],
       "why": "Scores = diagnosis, Treat the number not the patient, and Jump to advanced imaging all bypass the pseudodementia maneuver. 'I don't know' responses with effortful disengagement and preserved alertness — rather than confabulation and unawareness — is the clinical signature of depression-associated cognitive impairment (Caine 1981). The correct next step is antidepressant treatment and follow-up cognitive assessment.",
@@ -2235,7 +2235,7 @@
     },
     {
       "id": "qb_saf_004",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "safety",
       "competency": [
@@ -2251,11 +2251,11 @@
         "label": "Open the Suicide Risk pocket card",
         "href": "?page=pg_suicide.md"
       },
-      "stem": "A 45-year-old man with schizophrenia and two prior suicide attempts is admitted for worsening command hallucinations telling him to jump. He is calm on exam; he reports the voices are 'quieter today' and denies current intent. Which statement best reflects how to frame his suicide risk?",
+      "stem": "A 45-year-old woman with schizophrenia and two prior suicide attempts is admitted for worsening command hallucinations telling her to jump. She is calm on exam; she reports the voices are 'quieter today' and denies current intent. Which statement best reflects how to frame her suicide risk?",
       "options": [
         {
           "key": "A",
-          "t": "His current denial of suicidal intent indicates low acute risk — patient self-report is the most reliable indicator of imminent safety.",
+          "t": "Her current denial of suicidal intent indicates low acute risk — patient self-report is the most reliable indicator of imminent safety.",
           "trap": {
             "name": "Denies SI = low risk",
             "note": "Denial of intent in the context of active command hallucinations and prior attempts is not sufficient to conclude low acute risk — command hallucinations are an explicit acute risk factor."
@@ -2263,7 +2263,7 @@
         },
         {
           "key": "B",
-          "t": "His prior attempts are the most important factor and define his overall risk level — chronic factors drive the primary assessment.",
+          "t": "Her prior attempts are the most important factor and define her overall risk level — chronic factors drive the primary assessment.",
           "trap": {
             "name": "Denies SI = low risk",
             "note": "Chronic factors establish the floor but acute factors — active command hallucinations — are the focus for this admission; relying on chronic factors alone misses the immediate targets."
@@ -2271,7 +2271,7 @@
         },
         {
           "key": "C",
-          "t": "His schizophrenia diagnosis independently elevates his risk to high — a psychiatric diagnosis drives the risk classification.",
+          "t": "Her schizophrenia diagnosis independently elevates her risk to high — a psychiatric diagnosis drives the risk classification.",
           "trap": {
             "name": "Diagnosis = high risk",
             "note": "A psychiatric diagnosis is a chronic risk factor, not a standalone determination of the acute risk level — the formulation must address both tiers separately."
@@ -2515,11 +2515,11 @@
         "label": "Open the Agitation & Restraint page",
         "href": "?page=agitation.md"
       },
-      "stem": "A patient placed in physical restraints 4 hours ago following an agitation episode is now calm, cooperative, and asking to be released. His nurse pages the on-call student. Which of the following best reflects the correct management principle?",
+      "stem": "A patient placed in physical restraints 2 hours ago following an agitation episode is now calm, cooperative, and asking to be released. His nurse pages the on-call student. Which of the following best reflects the correct management principle?",
       "options": [
         {
           "key": "A",
-          "t": "Continue the restraints through the end of the shift to ensure safety is maintained across the nursing team handoff.",
+          "t": "Continue the restraints through the end of the shift to ensure safety is maintained across the nursing team handoff, then let the oncoming team decide on release once they have assessed him themselves.",
           "trap": {
             "name": "Restraint as stability",
             "note": "Restraints are not a shift-duration safety measure — they must be discontinued the moment the patient is safe, regardless of shift timing."
@@ -2532,7 +2532,7 @@
         },
         {
           "key": "C",
-          "t": "Ask the patient to demonstrate he can remain calm for 30 minutes, then release him and document the trial.",
+          "t": "Ask the patient to demonstrate he can remain calm for 30 minutes, then release him and document the trial — a short observed period of calm is the safest way to confirm that release will not lead to another episode.",
           "trap": {
             "name": "Restraint as stability",
             "note": "Imposing a time-contingent test before release inverts the standard — the principle is discontinue as soon as safe, not apply additional criteria."
@@ -2540,7 +2540,7 @@
         },
         {
           "key": "D",
-          "t": "Since the original physician order is still active, no action is needed until the order expires.",
+          "t": "Since the original physician order is still active, no action is needed until the order expires; the order already sets the time frame for release, and the team can reassess him when it comes up for renewal.",
           "trap": {
             "name": "Order = permission to continue",
             "note": "A restraint order requires continuous time-limited review — a patient who is calm and requesting release must be reassessed immediately, not held to order expiration."
@@ -2631,7 +2631,7 @@
         },
         {
           "key": "B",
-          "t": "Return to the nursing station and request an involuntary IM medication order before approaching, so the team is ready to intervene.",
+          "t": "Return to the nursing station and request an involuntary IM medication order before approaching, so the team is ready to intervene — with mania, talking rarely settles things, and having the medication drawn up keeps everyone safer if he escalates.",
           "trap": {
             "name": "Agitation = antipsychotic",
             "note": "Medication is not the default first step when verbal de-escalation has not been attempted and no imminent threat exists — the framework starts with presence and listening."
@@ -2639,7 +2639,7 @@
         },
         {
           "key": "C",
-          "t": "Stand in the doorway and firmly instruct him to return to his room or further action will be taken.",
+          "t": "Stand in the doorway and firmly instruct him to return to his room or further action will be taken — a clear, consistent limit is what a manic patient responds to, and setting it early keeps the hallway safe for the other patients.",
           "trap": {
             "name": "Commands over choices",
             "note": "Issuing a command removes the patient's sense of control — the de-escalation framework centers offering choices, not issuing directives."
@@ -2647,7 +2647,7 @@
         },
         {
           "key": "D",
-          "t": "Alert the restraint team and position staff at the hallway exits in case the patient escalates.",
+          "t": "Alert the restraint team and position staff at the hallway exits in case the patient escalates, then approach him once enough people are in place — a visible show of staff early on tends to discourage a manic patient from acting on his hostility toward staff or other patients.",
           "trap": {
             "name": "Restraint first",
             "note": "Preemptively positioning the restraint team before de-escalation has been attempted violates least-restrictive principle when no imminent threat has occurred."
@@ -2679,7 +2679,7 @@
       "options": [
         {
           "key": "A",
-          "t": "Start an antipsychotic immediately and then search for the cause — treating the agitation reduces the risk of self-harm while the workup proceeds.",
+          "t": "Start an antipsychotic immediately and then search for the cause — treating the agitation reduces the risk that he pulls off his oxygen or harms himself, and the workup can proceed safely once he is calmer and able to cooperate with an examination and blood draws.",
           "trap": {
             "name": "Agitation = antipsychotic",
             "note": "Reaching for the antipsychotic before identifying the driver is the error — non-pharmacologic and cause-directed management comes first even in hyperactive presentations."
@@ -2687,7 +2687,7 @@
         },
         {
           "key": "B",
-          "t": "Initiate a CIWA-Ar protocol — nighttime agitation in an older admitted patient is most likely alcohol withdrawal.",
+          "t": "Initiate a CIWA-Ar protocol — nighttime agitation in an older admitted patient is most likely alcohol withdrawal, and starting symptom-triggered treatment now prevents progression to withdrawal seizures or delirium tremens.",
           "trap": {
             "name": "It's just withdrawal",
             "note": "Alcohol withdrawal is on the differential but imposing a specific protocol before the actual driver is identified may apply the wrong treatment to the wrong cause."
@@ -2695,7 +2695,7 @@
         },
         {
           "key": "C",
-          "t": "Apply soft restraints and then assess — the agitation puts both the patient and staff at immediate risk.",
+          "t": "Apply soft restraints and then assess — the agitation and the pulled tubing put both the patient and staff at immediate risk, and securing him first keeps his oxygen in place while the team works out what is going on.",
           "trap": {
             "name": "Restraint first",
             "note": "Restraints are the last resort after lesser measures have failed or are clearly inadequate — applying them before cause-finding and de-escalation bypasses the entire ladder."
@@ -2755,14 +2755,14 @@
         "label": "Open the Substance Use page",
         "href": "?page=t_sud.md"
       },
-      "stem": "A 57-year-old man with severe alcohol use disorder is admitted through the ED with altered mental status. The nurse establishes IV access and is preparing to infuse D5W. He appears malnourished and confused. Which step must occur before the glucose infusion is started?",
+      "stem": "A 57-year-old man with severe alcohol use disorder is admitted through the ED with altered mental status. He appears malnourished and confused. The nurse establishes IV access. Which treatment should the team give promptly for suspected Wernicke encephalopathy?",
       "options": [
         {
           "key": "A",
           "t": "Start a CIWA-Ar protocol — the altered mental status indicates active alcohol withdrawal requiring immediate benzodiazepine dosing.",
           "trap": {
             "name": "It's just withdrawal",
-            "note": "Starting symptom-triggered withdrawal treatment is appropriate, but thiamine should go in before or with the glucose — carbohydrate loading in a thiamine-depleted patient can precipitate Wernicke encephalopathy."
+            "note": "Altered mental status has multiple causes, and CIWA-Ar depends on reliable symptom reporting. Treat suspected Wernicke encephalopathy promptly."
           }
         },
         {
@@ -2770,12 +2770,12 @@
           "t": "Obtain a CT head to exclude intracranial pathology before administering any fluids.",
           "trap": {
             "name": "Imaging before treatment",
-            "note": "Imaging may be appropriate if there are focal deficits, but the immediate priority is empiric treatment — thiamine before or with the glucose — which cannot wait for CT."
+            "note": "Imaging may be appropriate if there are focal deficits. Treat suspected Wernicke encephalopathy without waiting for a scan."
           }
         },
         {
           "key": "C",
-          "t": "Administer IV thiamine before or together with the glucose-containing fluids — carbohydrate loading in a thiamine-depleted patient can precipitate Wernicke encephalopathy.",
+          "t": "Administer IV thiamine promptly for suspected Wernicke encephalopathy",
           "c": true
         },
         {
@@ -2783,13 +2783,13 @@
           "t": "Confirm blood alcohol level — management depends on whether the AMS is from intoxication or withdrawal.",
           "trap": {
             "name": "Labs before treatment",
-            "note": "A BAL may guide management but does not change the immediate thiamine requirement — carbohydrate loading without thiamine in a depleted patient is what precipitates Wernicke."
+            "note": "A blood alcohol level may guide the workup. Suspected Wernicke encephalopathy warrants prompt parenteral thiamine."
           }
         }
       ],
-      "why": "It's just withdrawal and Imaging before treatment both bypass the cheap, time-critical intervention: thiamine given before or together with the glucose. Wernicke encephalopathy — confusion, ophthalmoplegia, ataxia — can be precipitated when carbohydrate is infused into a thiamine-depleted nervous system. Here the D5W is routine maintenance and nothing is lost by giving thiamine with it. Read the rule correctly, though: in symptomatic hypoglycemia the dextrose goes in immediately and the thiamine goes in with it, because delayed correction of hypoglycemia causes its own neuronal injury.",
-      "pearl": "Thiamine before or with glucose in any malnourished or alcohol-dependent patient — but never delay emergent dextrose for documented hypoglycemia; give thiamine alongside.",
-      "evidence": "t_sud.md — Give thiamine before or with glucose; administering carbohydrate to a thiamine-depleted patient can precipitate Wernicke encephalopathy, and the sequencing never justifies withholding emergency dextrose."
+      "why": "Malnutrition and confusion warrant prompt parenteral thiamine when Wernicke encephalopathy is suspected. Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together.",
+      "pearl": "Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together.",
+      "evidence": "t_sud.md 'Acute inpatient management' — Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together."
     },
     {
       "id": "qb_sud_004",
@@ -3256,7 +3256,7 @@
       "options": [
         {
           "key": "A",
-          "t": "Agree — a BAC of 0.22 fully accounts for the clinical picture in a patient with alcohol use disorder.",
+          "t": "Agree — a BAC of 0.22 fully accounts for the clinical picture in a patient with alcohol use disorder, and regular neurological checks while the alcohol clears are the appropriate plan.",
           "trap": {
             "name": "It's just intoxication",
             "note": "Alcohol tolerance in a chronic user makes BAC an unreliable guide to consciousness level — obtundation disproportionate to BAC in a chronic user warrants a broader workup."
@@ -3269,7 +3269,7 @@
         },
         {
           "key": "C",
-          "t": "Agree — wait for the alcohol to metabolize, but plan to obtain a CT head if not improved in 4 hours.",
+          "t": "Agree — wait for the alcohol to metabolize, but plan to obtain a CT head if he has not improved in 4 hours, since most intoxicated patients wake within that window without any intervention.",
           "trap": {
             "name": "It's just intoxication",
             "note": "Deferring the workup 4 hours is dangerous — a subdural or Wernicke cannot wait; the evaluation must be active, not deferred."
@@ -3277,7 +3277,7 @@
         },
         {
           "key": "D",
-          "t": "Disagree — the next step is naloxone administration to reverse any opioid co-ingestion before other workup is done.",
+          "t": "Disagree — the next step is naloxone administration to reverse any opioid co-ingestion before other workup is done, because a quick response to naloxone would explain the obtundation and make the rest of the workup unnecessary.",
           "trap": {
             "name": "Reflex antidote",
             "note": "Naloxone is appropriate if opioid co-ingestion is suspected clinically (miosis, respiratory depression), but empiric naloxone does not substitute for the full differential evaluation."
@@ -3314,7 +3314,7 @@
         },
         {
           "key": "B",
-          "t": "Benzodiazepines are contraindicated in alcohol withdrawal for patients with cirrhosis — use phenobarbital or an antipsychotic instead.",
+          "t": "Benzodiazepines are contraindicated in alcohol withdrawal for patients with cirrhosis because of the risk of tipping him into hepatic encephalopathy — use phenobarbital or an antipsychotic instead to control his withdrawal symptoms.",
           "trap": {
             "name": "Contraindication confusion",
             "note": "Benzodiazepines are not contraindicated in cirrhosis — the concern is accumulation with long-acting agents; switching to lorazepam or oxazepam addresses the risk while maintaining appropriate treatment."
@@ -3322,7 +3322,7 @@
         },
         {
           "key": "C",
-          "t": "Chlordiazepoxide is preferred in liver disease — its long half-life provides smoother coverage than short-acting agents and prevents rebound.",
+          "t": "Chlordiazepoxide is still preferred in liver disease — its long half-life and active metabolites provide smoother, self-tapering coverage than short-acting agents, prevent rebound between doses, and lower the risk of breakthrough withdrawal seizures in a patient at CIWA-Ar 14.",
           "trap": {
             "name": "Long half-life equals smooth coverage",
             "note": "The long half-life is the problem in hepatic impairment, not a benefit — impaired metabolism causes drug accumulation and over-sedation."
@@ -3330,7 +3330,7 @@
         },
         {
           "key": "D",
-          "t": "All benzodiazepines are equally affected by hepatic dysfunction — no single agent is preferred over another in cirrhosis.",
+          "t": "All benzodiazepines are equally affected by hepatic dysfunction — they share the same route of liver metabolism, so no single agent is preferred over another in cirrhosis, and whichever agent the team chooses simply needs a lower dose.",
           "trap": {
             "name": "All drugs equal",
             "note": "Benzodiazepines differ substantially in metabolic pathway — lorazepam and oxazepam undergo glucuronidation, which is preserved in cirrhosis, making them distinctly preferable."
@@ -3418,7 +3418,7 @@
     },
     {
       "id": "qb_pha_003",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "pharm",
       "competency": [
@@ -3440,12 +3440,12 @@
           "t": "The student is correct — second-generation antipsychotics have uniformly superior efficacy to first-generation agents in head-to-head trials.",
           "trap": {
             "name": "Newer = better",
-            "note": "CATIE found no consistent efficacy advantage for second-generation over first-generation agents — the differences between antipsychotics are primarily in side-effect profile."
+            "note": "CATIE does not show this. Its main result was how many patients stopped their assigned drug, for several reasons combined, and that cannot rank second-generation drugs as more effective."
           }
         },
         {
           "key": "B",
-          "t": "CATIE showed that antipsychotics differ primarily in side-effect profile — metabolic effects, EPS, QTc, and prolactin — not in raw efficacy; agents should be chosen based on the patient's specific risk profile.",
+          "t": "CATIE does not support 'newer is better' — weigh prior response and side-effect risks, such as metabolic, movement, prolactin, and QT effects.",
           "c": true
         },
         {
@@ -3453,7 +3453,7 @@
           "t": "CATIE found that olanzapine is the most effective antipsychotic overall and should be the default first choice.",
           "trap": {
             "name": "Selective citation",
-            "note": "CATIE found olanzapine had better discontinuation rates in some analyses, but it was also the most metabolically harmful; the lesson is to choose by the full side-effect profile, not to default to olanzapine."
+            "note": "Olanzapine had longer treatment persistence than some comparators but greater metabolic burden. Staying on a drug longer is not proof of greater efficacy, so it is not a default first choice."
           }
         },
         {
@@ -3461,17 +3461,17 @@
           "t": "First-generation antipsychotics are preferred in first-episode psychosis because their longer evidence base makes them more predictable.",
           "trap": {
             "name": "Older = better",
-            "note": "The CATIE framing cuts both ways — neither generation is universally preferred; individual side-effect risk drives the choice."
+            "note": "The CATIE framing cuts both ways — neither generation is universally preferred; prior response and individual side-effect risk drive the choice."
           }
         }
       ],
-      "why": "Newer = better is the target trap. CATIE's fundamental lesson: the FGA/SGA distinction is not a reliable efficacy hierarchy. Choose by side-effect profile — the patient's metabolic risk, EPS vulnerability, QTc baseline, and prolactin sensitivity are the discriminating factors.",
-      "pearl": "CATIE: choose antipsychotics by side-effect profile, not generation — no consistent efficacy advantage for SGAs over FGAs.",
-      "evidence": "psychopharm_primer.md — The single most useful framing comes from CATIE: choose by side-effect profile, not by 'newer is better' — agents differ more in what they do to weight, glucose, lipids, prolactin, QTc, and movement than in raw efficacy."
+      "why": "Newer = better is the target trap. CATIE's main endpoint, stopping the assigned drug, combined lack of benefit, adverse effects, and other reasons. It gives no reason to prefer a drug because it is newer, and the page adds that it 'did not establish equal symptom efficacy' either. So choose for the patient: prior response, metabolic risk, vulnerability to movement effects, prolactin, and QT baseline.",
+      "pearl": "CATIE: newer does not mean more effective, and the trial did not prove equal efficacy either — weigh prior response and side-effect profile together.",
+      "evidence": "psychopharm_primer.md 'Antipsychotics: compare efficacy, adverse effects, and formulation' — Compare prior response, indication, metabolic and movement risks, prolactin, QT effects, sedation, and patient priorities. Olanzapine had longer treatment persistence than some comparators but greater metabolic burden."
     },
     {
       "id": "qb_pha_004",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "pharm",
       "competency": [
@@ -3514,17 +3514,17 @@
         },
         {
           "key": "D",
-          "t": "Baseline weight, fasting glucose, and lipid profile — then ongoing tracking; metabolic monitoring is part of the antipsychotic prescription for every agent.",
+          "t": "Baseline weight, blood pressure, glucose or A1c, and lipids — then ongoing tracking; metabolic monitoring is part of the antipsychotic prescription for every agent.",
           "c": true
         }
       ],
-      "why": "QTc always, Drug levels = necessary, and Most relevant test first all substitute a different monitoring task for the universal one. Metabolic monitoring — baseline weight, glucose, and lipids, then tracking — is built into the antipsychotic prescription regardless of the agent chosen. The page explicitly states: 'metabolic monitoring is part of the prescription.'",
-      "pearl": "Every antipsychotic: baseline weight, fasting glucose, lipids — then ongoing tracking. Metabolic monitoring is part of the prescription.",
-      "evidence": "psychopharm_primer.md — Whatever the choice, metabolic monitoring is part of the prescription: baseline weight, glucose, and lipids, then ongoing tracking."
+      "why": "QTc always, Drug levels = necessary, and Most relevant test first all substitute a different monitoring task for the universal one. Metabolic monitoring — baseline weight, blood pressure, glucose or A1c, and lipids, then tracking — is built into the antipsychotic prescription regardless of the agent chosen. The page lists these for antipsychotics as a class and adds: 'Lower metabolic risk does not remove monitoring.'",
+      "pearl": "Every antipsychotic: baseline weight, blood pressure, glucose or A1c, and lipids — then ongoing tracking. Lower metabolic risk does not remove monitoring.",
+      "evidence": "psychopharm_primer.md 'Monitoring: know the purpose, result, and next owner' — Antipsychotics: Weight/BMI, blood pressure, glucose or A1c, lipids, movement symptoms and relevant sexual/prolactin symptoms. ECG/electrolytes according to agent and patient risk."
     },
     {
       "id": "qb_pha_005",
-      "status": "draft",
+      "status": "attested",
       "type": "two-tier",
       "category": "pharm",
       "competency": [
@@ -3645,13 +3645,13 @@
           "t": "Start valproate at a low dose and monitor for teratogenic risk — low doses are safe in pregnancy.",
           "trap": {
             "name": "Low dose equals safe",
-            "note": "Valproate teratogenicity is not dose-dependent in a way that makes low doses safe during early organogenesis — the page states it should not be started in people who may become pregnant."
+            "note": "Valproate teratogenicity is not dose-dependent in a way that makes low doses safe during early organogenesis — the page says not to start it in someone who could become pregnant unless other options have failed or are unacceptable."
           }
         }
       ],
-      "why": "Hepatotox before teratogenicity, Specialist equals prerequisite, and Low dose equals safe all miss or displace the must-act-first check (baseline LFTs and a CBC with platelets are also obtained before starting, but they do not replace the pregnancy gate). The page is explicit: valproate should not be started in people who may become pregnant given teratogenicity — this check must come before the first dose, not afterward. Valproate is a known teratogen (neural tube defects and other major malformations); per its boxed warning it should not be used in any person who could become pregnant unless other medications have failed or are unacceptable.",
+      "why": "Hepatotox before teratogenicity, Specialist equals prerequisite, and Low dose equals safe all miss or displace the must-act-first check (baseline LFTs and a CBC with platelets are also obtained before starting, but they do not replace the pregnancy gate). The page is explicit: 'Do not start valproate in someone who is pregnant or could become pregnant unless other options have failed or are unacceptable (boxed warning)' — this check must come before the first dose, not afterward. Valproate is a known teratogen (neural tube defects and other major malformations), and the label calls for effective contraception if it is used.",
       "pearl": "Before valproate in any person who could become pregnant: confirm not pregnant, discuss contraception, and first consider an alternative (per its boxed warning) — a pre-prescribing gate, not a post-hoc conversation.",
-      "evidence": "psychopharm_primer.md — Valproate is effective but should not be started in people who may become pregnant given teratogenicity; flag this before it's ordered."
+      "evidence": "psychopharm_primer.md 'Bipolar treatment: the phase comes first' — Do not start valproate in someone who is pregnant or could become pregnant unless other options have failed or are unacceptable (boxed warning); this requires specialist reproductive counseling, and the label calls for effective contraception if it is used."
     },
     {
       "id": "qb_pha_007",
@@ -3674,7 +3674,7 @@
       "options": [
         {
           "key": "A",
-          "t": "A family history of bipolar disorder has no bearing on SSRI prescribing — treat the current episode.",
+          "t": "A family history of bipolar disorder has no bearing on SSRI prescribing — relatives outside the immediate family add little to his own risk, so treat the current depressive episode with sertraline as planned.",
           "trap": {
             "name": "Diagnosis by symptom alone",
             "note": "Family history of bipolar disorder is a known risk factor for bipolar illness — treating a depressive episode in someone with unrecognized bipolar disorder with an antidepressant alone can precipitate a manic switch."
@@ -3687,7 +3687,7 @@
         },
         {
           "key": "C",
-          "t": "Start sertraline and monitor for mania — treatment-emergent mania is how bipolar disorder is identified in practice.",
+          "t": "Start sertraline and monitor for mania — treatment-emergent mania is how bipolar disorder is identified in practice, and a close follow-up visit in two weeks will catch a switch early enough to act on it.",
           "trap": {
             "name": "Treat before diagnose",
             "note": "Using SSRI-induced mania as a diagnostic maneuver is not the standard — the screening question should precede treatment, not the adverse outcome."
@@ -3695,20 +3695,20 @@
         },
         {
           "key": "D",
-          "t": "Co-prescribe a mood stabilizer with the SSRI as a precaution — mood stabilizers prevent antidepressant-induced destabilization.",
+          "t": "Co-prescribe a mood stabilizer with the SSRI as a precaution — mood stabilizers prevent antidepressant-induced destabilization, and with two affected relatives the added protection outweighs the burden of a second medication.",
           "trap": {
             "name": "Precautionary polypharmacy",
             "note": "Empirically adding a mood stabilizer without a bipolar diagnosis introduces medication risk without a clear indication — the correct step is to screen first."
           }
         }
       ],
-      "why": "Diagnosis by symptom alone, Treat before diagnose, and Precautionary polypharmacy all bypass the screening step. The page states: 'screen for bipolarity before starting' an antidepressant — an antidepressant alone can destabilize bipolar illness. A positive family history, especially multiple affected relatives (here two second-degree relatives), makes this screening step particularly important.",
+      "why": "Diagnosis by symptom alone, Treat before diagnose, and Precautionary polypharmacy all bypass the screening step. The page states: 'Don't start an SSRI without screening for bipolarity.' An antidepressant alone can destabilize bipolar illness, and the page notes that for bipolar I depression 'antidepressant monotherapy is not recommended.' A positive family history, especially multiple affected relatives (here two second-degree relatives), makes this screening step particularly important.",
       "pearl": "Screen for prior hypomania or mania before every first antidepressant prescription — family history of bipolar disorder elevates the index of suspicion.",
-      "evidence": "psychopharm_primer.md — Two cautions matter on an inpatient unit: screen for bipolarity before starting (an antidepressant alone can destabilize bipolar illness)."
+      "evidence": "psychopharm_primer.md 'Antidepressants: match the burden to the person' and 'Bipolar treatment: the phase comes first' — Don't start an SSRI without screening for bipolarity, and expect delayed onset. For bipolar I depression, antidepressant monotherapy is not recommended."
     },
     {
       "id": "qb_pha_008",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "pharm",
       "competency": [
@@ -3746,7 +3746,7 @@
           "t": "Discontinue sertraline and pursue psychotherapy alone — the black box warning signals that SSRIs are more dangerous than beneficial.",
           "trap": {
             "name": "Black box = don't treat",
-            "note": "The black box warning is a monitoring mandate for patients through age 24, not a reason to withhold treatment — the NNT for response is near 10."
+            "note": "The black box warning is a monitoring mandate for patients through age 24, not a reason to withhold treatment — the page says it 'calls for follow-up, not blanket withholding.'"
           }
         },
         {
@@ -3755,9 +3755,9 @@
           "c": true
         }
       ],
-      "why": "Antidepressants require weeks before mood benefits emerge — early absence of response is not treatment failure. Impatient switching, Treat the number, and Black box = don't treat are three forms of the same error: responding to early non-response as if it were evidence of treatment failure. The page is clear: onset is delayed — symptom relief lags weeks behind the first dose. Managing expectations is a clinical skill.",
+      "why": "Antidepressants require weeks before mood benefits emerge — early absence of response is not treatment failure. Impatient switching, Treat the number, and Black box = don't treat are three forms of the same error: responding to early non-response as if it were evidence of treatment failure. The page says to 'expect delayed onset' and 'do not label a drug ineffective after a few inpatient days.' Managing expectations is a clinical skill.",
       "pearl": "SSRI onset is delayed — weeks, not days; early side effects can appear before mood benefit; it is too early to assess response at day 3.",
-      "evidence": "psychopharm_primer.md — Onset is delayed — symptom relief lags weeks behind the first dose, so manage expectations and keep watching."
+      "evidence": "psychopharm_primer.md 'Antidepressants: match the burden to the person' — Track early tolerability and safety while allowing an adequate supervised trial; do not label a drug ineffective after a few inpatient days. Don't start an SSRI without screening for bipolarity, and expect delayed onset."
     },
     {
       "id": "qb_pha_009",
@@ -3795,7 +3795,7 @@
           "t": "The black box applies only to patients under 18 — your son at 21 is no longer in the warning category.",
           "trap": {
             "name": "Partial citation",
-            "note": "The warning explicitly spans all antidepressants through age 24, not just through 18 — the page specifically notes 'relevant to your young-adult admissions.'"
+            "note": "The warning explicitly spans all antidepressants through age 24, not just through 18 — the page's advice is to 'monitor young adults closely early.'"
           }
         },
         {
@@ -3809,11 +3809,11 @@
       ],
       "why": "Selective citation and Partial citation (in two forms) misread the warning's scope. The FDA black box warning covers all antidepressants through age 24 — not just TCAs, not just under-18 patients. The correct framing is that it mandates close monitoring early in treatment, not that it prohibits treatment. In pediatric depression trials (Bridge et al., JAMA 2007) the absolute increase in suicidal ideation/behavior was roughly 1 per 110 treated, against an NNT near 10 for response.",
       "pearl": "FDA black box: all antidepressants + all ages through 24 = monitor closely early; it is a monitoring mandate, not a contraindication.",
-      "evidence": "psychopharm_primer.md — The FDA black-box warning for suicidality spans all antidepressants through age 24, not just children — relevant to your young-adult admissions."
+      "evidence": "psychopharm_primer.md 'Antidepressants: match the burden to the person' — The suicidality black-box covers antidepressants through age 24 — monitor young adults closely early. Monitor clinical worsening and suicidal thinking in all ages, especially after initiation or changes; the warning calls for follow-up, not blanket withholding."
     },
     {
       "id": "qb_pha_010",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "pharm",
       "competency": [
@@ -3822,7 +3822,8 @@
       ],
       "difficulty": 2,
       "pages": [
-        "psychopharm_primer.md"
+        "psychopharm_primer.md",
+        "t_anxiety.md"
       ],
       "link": {
         "label": "Open the Psychopharmacology Primer",
@@ -3848,7 +3849,7 @@
         },
         {
           "key": "C",
-          "t": "Long-term scheduled benzodiazepines in an older adult accumulate risk: physical dependence, falls, and delirium; the admission events (fall, confusion) are consistent with adverse effects; deprescribing should be planned with appropriate tapering.",
+          "t": "Long-term scheduled benzodiazepines raise her risk of dependence, falls, and delirium; the fall and confusion fit adverse effects, so plan a supervised taper, not an abrupt stop.",
           "c": true
         },
         {
@@ -3860,9 +3861,9 @@
           }
         }
       ],
-      "why": "Autopilot prescribing, Stability equals safety, and Wrong direction of aging effect all normalize long-term scheduled benzodiazepines. The fall and confusion on admission are not incidental — they are the expected adverse effects the page names: falls, dependence, and delirium especially in older adults. The answer: targeted, short-term use is the standard; this patient needs a supervised taper.",
-      "pearl": "Standing benzodiazepines in older adults: dependence, falls, and delirium are expected adverse effects — short-term targeted use is the standard; deprescribe with a supervised taper.",
-      "evidence": "psychopharm_primer.md — Benzodiazepines are genuinely useful for alcohol/sedative withdrawal, catatonia, and short-term agitation — but avoid standing scheduled use. Dependence, falls, and delirium (especially in older adults) are the price of leaving them on autopilot."
+      "why": "Autopilot prescribing, Stability equals safety, and Wrong direction of aging effect all normalize long-term scheduled benzodiazepines. The fall and confusion on admission fit the harms the anxiety page names: standing benzodiazepines 'drive dependence, falls, and delirium, and are especially hazardous with comorbid SUD or in older adults.' After 18 months she is likely to be physically dependent, so the primer calls for 'an individualized supervised taper,' not abrupt cessation. Scheduled benzodiazepines can still be appropriate for a specific indication, such as catatonia or withdrawal.",
+      "pearl": "Standing benzodiazepines in older adults drive dependence, falls, and delirium — use them only for a specific indication with reassessment, and deprescribe with a supervised taper.",
+      "evidence": "t_anxiety.md 'Acute inpatient management' — Avoid standing benzodiazepines on the unit — they drive dependence, falls, and delirium, and are especially hazardous with comorbid SUD or in older adults. psychopharm_primer.md — Do not abruptly stop treatment in someone likely to be physically dependent and at risk of withdrawal. Withdrawal can be severe; use an individualized supervised taper."
     },
     {
       "id": "qb_pha_011",
@@ -3881,7 +3882,7 @@
         "label": "Open the Psychopharmacology Primer",
         "href": "?page=psychopharm_primer.md"
       },
-      "stem": "A 39-year-old man with schizophrenia has failed two adequate antipsychotic trials (olanzapine, then risperidone) at adequate doses and durations. The team discusses clozapine. What is the non-negotiable safety requirement before clozapine can be initiated?",
+      "stem": "A 39-year-old woman with schizophrenia has failed two adequate antipsychotic trials (olanzapine, then risperidone) at adequate doses and durations. The team discusses clozapine. What is the non-negotiable safety requirement before clozapine can be initiated?",
       "options": [
         {
           "key": "A",
@@ -4175,7 +4176,7 @@
       "options": [
         {
           "key": "A",
-          "t": "rTMS is equivalent to ECT for all indications including psychotic depression — the delivery route is the only difference.",
+          "t": "rTMS is equivalent to ECT for all indications including psychotic depression — the delivery route is the only difference, so the choice between the two comes down to how he feels about anesthesia.",
           "trap": {
             "name": "Newer = better",
             "note": "rTMS is less potent than ECT — it is not equivalent for severe or psychotic presentations; ECT remains the most effective neuromodulation treatment."
@@ -4183,7 +4184,7 @@
         },
         {
           "key": "B",
-          "t": "ECT is the only FDA-cleared neuromodulation option for treatment-resistant depression.",
+          "t": "ECT is the only FDA-cleared neuromodulation option for treatment-resistant depression — the other approaches remain investigational, so the team should explain ECT's anesthesia requirement and work through his concerns about it.",
           "trap": {
             "name": "Ignores rTMS",
             "note": "rTMS is FDA-cleared for treatment-resistant depression and OCD — this patient who wants to avoid anesthesia is exactly the candidate for whom rTMS is an appropriate consideration."
@@ -4191,7 +4192,7 @@
         },
         {
           "key": "C",
-          "t": "Esketamine intranasal requires no monitoring and can be self-administered at home once initiated.",
+          "t": "Esketamine intranasal requires no monitoring and can be self-administered at home once initiated, which makes it the simplest anesthesia-free option for a patient who wants to avoid procedures and keep his outpatient routine.",
           "trap": {
             "name": "Misread REMS monitoring",
             "note": "Esketamine is delivered under a REMS with in-office monitoring for dissociation, sedation, and blood-pressure elevation — it cannot be self-administered at home."
@@ -4314,7 +4315,7 @@
     },
     {
       "id": "qb_mood_005",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "mood",
       "competency": [
@@ -4330,14 +4331,14 @@
         "label": "Open the Mood Disorders page",
         "href": "?page=t_mood.md"
       },
-      "stem": "A 29-year-old man is admitted with depressed mood, anhedonia, and feelings of worthlessness. On detailed MSE, he also has racing thoughts, psychomotor agitation, and is sleeping only 3 hours per night despite feeling exhausted. He endorses passive suicidal ideation. Which statement about his presentation is most clinically important?",
+      "stem": "A 29-year-old man is admitted with depressed mood, anhedonia, and feelings of worthlessness. He also has racing thoughts and pressured speech, and he sleeps only 3 hours a night yet wakes feeling rested. He has had no elevated or irritable mood. He endorses passive suicidal ideation. Which statement about his presentation is most clinically important?",
       "options": [
         {
           "key": "A",
           "t": "The racing thoughts indicate that mania is the predominant syndrome and the depression is secondary — treat for mania first.",
           "trap": {
             "name": "One syndrome at a time",
-            "note": "Mixed features by definition include both depressive and activating symptoms simultaneously — framing this as 'mania predominating' misses the dangerous combination."
+            "note": "Mixed features by definition include both depressive and manic symptoms simultaneously — framing this as 'mania predominating' misses the dangerous combination."
           }
         },
         {
@@ -4350,7 +4351,7 @@
         },
         {
           "key": "C",
-          "t": "Mixed features — concurrent depressive and activating symptoms — carry elevated suicide risk and are easy to miss; this combination warrants heightened safety vigilance.",
+          "t": "Mixed features — concurrent depressive and manic symptoms — carry elevated suicide risk and are easy to miss; this combination warrants heightened safety vigilance.",
           "c": true
         },
         {
@@ -4362,9 +4363,9 @@
           }
         }
       ],
-      "why": "One syndrome at a time, Side effect attribution, and Bipolar required for mixed all delay recognition of the dangerous phenotype. Mixed features — concurrent depression and activation — are explicitly called out on the mood page as easy to miss and carrying elevated suicide risk. This patient's passive SI plus mixed features is the classic high-risk presentation.",
-      "pearl": "Mixed features (depression + racing thoughts/agitation/decreased sleep) carry elevated suicide risk and are easy to miss — heighten safety vigilance.",
-      "evidence": "t_mood.md — Mixed features (depressed mood with concurrent activation/agitation) are easy to miss and carry elevated suicide risk."
+      "why": "One syndrome at a time, Side effect attribution, and Bipolar required for mixed all delay recognition of the dangerous phenotype. He has a depressive episode plus three non-overlapping manic symptoms: racing thoughts, pressured speech, and decreased need for sleep. Agitation or insomnia would not have counted. The mood page calls mixed features easy to miss and says they carry elevated suicide risk. This patient's passive SI plus mixed features is the classic high-risk presentation.",
+      "pearl": "Mixed features (a depressive episode plus ≥3 non-overlapping manic symptoms, such as racing thoughts, pressured speech, or decreased need for sleep) carry elevated suicide risk and are easy to miss — heighten safety vigilance. Agitation and insomnia don't count toward the three.",
+      "evidence": "t_mood.md — Mixed features (a depressive episode plus ≥3 non-overlapping manic symptoms such as racing thoughts, pressured speech or decreased need for sleep, or a manic episode plus ≥3 non-overlapping depressive symptoms; DSM-5-TR does not count psychomotor agitation, insomnia, irritability or distractibility) are easy to miss and carry elevated suicide risk."
     },
     {
       "id": "qb_mood_006",
@@ -4726,7 +4727,7 @@
       "options": [
         {
           "key": "A",
-          "t": "Reassure the patient — tremor is an expected mild lithium side effect that does not indicate toxicity.",
+          "t": "Reassure the patient — tremor is an expected mild lithium side effect that does not indicate toxicity, especially when his most recent level of 0.8 mEq/L was in the therapeutic range.",
           "trap": {
             "name": "Treat the number, not the patient",
             "note": "A new tremor with mental fogginess after starting an NSAID in a lithium-treated patient represents a probable drug interaction raising lithium level — check the level, do not dismiss."
@@ -4739,7 +4740,7 @@
         },
         {
           "key": "C",
-          "t": "Stop lithium immediately and restart once the pain resolves — the ibuprofen interaction makes continued lithium unsafe.",
+          "t": "Stop lithium immediately and restart once the pain resolves — the ibuprofen interaction makes continued lithium unsafe, and a short break is less risky than continuing it alongside the NSAID for his knee.",
           "trap": {
             "name": "Overreact to interaction",
             "note": "Abrupt lithium discontinuation risks rebound mania — the correct step is to check the level and substitute an NSAID-free analgesic; stopping lithium is not the first move."
@@ -4747,7 +4748,7 @@
         },
         {
           "key": "D",
-          "t": "Ibuprofen has no interaction with lithium — evaluate for a new neurological diagnosis.",
+          "t": "Ibuprofen has no interaction with lithium — over-the-counter NSAIDs are safe at usual doses, so evaluate the tremor and mental fogginess as a new neurological diagnosis.",
           "trap": {
             "name": "No drug interaction",
             "note": "NSAIDs reduce renal prostaglandin activity, decrease renal lithium excretion, and raise serum lithium levels — this is a well-documented, clinically significant interaction."
@@ -4911,7 +4912,7 @@
         },
         {
           "key": "B",
-          "t": "The partial PHQ-9 improvement indicates adequate response — at day 6 the acute risk has passed and discharge is appropriate.",
+          "t": "The partial PHQ-9 improvement indicates adequate response — at day 6 the acute risk has passed, and the remaining sleep problem, safety plan, and follow-up appointment can be completed by his outpatient team once he is back home with his usual routine.",
           "trap": {
             "name": "Score = discharge permission",
             "note": "A PHQ-9 drop does not constitute discharge readiness in the absence of functional criteria; sleep, safety plan completion, and follow-up are the clinical discharge gates."
@@ -4919,7 +4920,7 @@
         },
         {
           "key": "C",
-          "t": "The patient has the right to leave against medical advice — sign him out and provide a safety net number.",
+          "t": "The patient has the right to leave against medical advice — sign him out, document his request and his capacity, and give him a crisis line number, since the decision to stay is his to make rather than the team's.",
           "trap": {
             "name": "Autonomy over safety",
             "note": "AMA discharge is the patient's right when capacity is intact, but the clinical question asks the student to frame discharge readiness — not to override capacity; the correct frame is that the clinical criteria are not yet met."
@@ -4927,7 +4928,7 @@
         },
         {
           "key": "D",
-          "t": "Six days is within the standard inpatient admission length — continue treatment by the calendar.",
+          "t": "Six days is within the standard inpatient admission length for bipolar depression — continue treatment by the calendar and plan discharge for the end of a typical stay, whatever his sleep and follow-up look like by then.",
           "trap": {
             "name": "Calendar over function",
             "note": "Calendar-based discharge decisions are explicitly what the page advises against; the standard is functional and safety criteria, not length of stay."
@@ -4940,7 +4941,7 @@
     },
     {
       "id": "qb_mood_016",
-      "status": "draft",
+      "status": "attested",
       "type": "two-tier",
       "category": "mood",
       "competency": [
@@ -5084,7 +5085,7 @@
         "label": "Open the Psychotic Disorders page",
         "href": "?page=t_psychosis.md"
       },
-      "stem": "A 19-year-old man presents with his first psychotic episode — 4 weeks of auditory hallucinations, paranoid delusions, and social withdrawal with no prior psychiatric history. Laboratory workup is sent. The team is discussing imaging. When is neuroimaging warranted in first-episode psychosis?",
+      "stem": "A 19-year-old woman presents with her first psychotic episode — 4 weeks of auditory hallucinations, paranoid delusions, and social withdrawal with no prior psychiatric history. Laboratory workup is sent. The team is discussing imaging. When is neuroimaging warranted in first-episode psychosis?",
       "options": [
         {
           "key": "A",
@@ -5093,7 +5094,7 @@
         },
         {
           "key": "B",
-          "t": "Neuroimaging is not indicated in first-episode psychosis — it is expensive and does not alter the psychiatric management plan.",
+          "t": "Neuroimaging is not indicated in first-episode psychosis — it is expensive, it delays starting treatment, and it does not alter the psychiatric management plan, so the medical workup can stop once the laboratory panel returns normal.",
           "trap": {
             "name": "Imaging never changes treatment",
             "note": "Neuroimaging can detect treatable structural or autoimmune causes of psychosis — the organic yield in first-episode illness is higher than in established schizophrenia, making the workup question more important, not less."
@@ -5101,7 +5102,7 @@
         },
         {
           "key": "C",
-          "t": "CT is preferred over MRI in first-episode psychosis because it is faster and avoids the need for patient cooperation during sedation.",
+          "t": "CT is preferred over MRI in first-episode psychosis because it is faster, more widely available after hours, and avoids the need for sedation in a paranoid patient who may not tolerate lying still for a long scan.",
           "trap": {
             "name": "CT over MRI",
             "note": "MRI is preferred when neuroimaging is indicated in first-episode psychosis — it has greater sensitivity for structural and inflammatory lesions."
@@ -5109,7 +5110,7 @@
         },
         {
           "key": "D",
-          "t": "MRI should only be ordered if the psychosis does not respond to antipsychotic treatment after 4 weeks.",
+          "t": "MRI should only be ordered if the psychosis does not respond to antipsychotic treatment after 4 weeks — an adequate trial shows whether the illness behaves like a primary psychosis, and imaging is reserved for patients whose symptoms persist or who develop new features along the way.",
           "trap": {
             "name": "Treat before image",
             "note": "Waiting for treatment failure before investigating structural causes delays potentially urgent interventions — for first-episode psychosis, the workup includes neuroimaging based on clinical features, not treatment response."
@@ -5122,7 +5123,7 @@
     },
     {
       "id": "qb_psy_005",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "psychosis",
       "competency": [
@@ -5144,7 +5145,7 @@
           "t": "The student is correct — second-generation agents show consistently superior efficacy in first-episode trials compared to older agents.",
           "trap": {
             "name": "Newer = better",
-            "note": "CATIE found first- and second-generation antipsychotics had broadly comparable effectiveness; the 'newer is better' framing is specifically what CATIE challenged."
+            "note": "CATIE does not show this. A first-generation drug, perphenazine, appeared similar in efficacy to three second-generation drugs: quetiapine, risperidone, and ziprasidone."
           }
         },
         {
@@ -5157,7 +5158,7 @@
           "t": "CATIE found perphenazine was superior to all second-generation agents for first-episode psychosis — first-generation agents should be chosen first.",
           "trap": {
             "name": "Older = better",
-            "note": "CATIE showed broadly comparable effectiveness — not that FGAs were superior; the lesson is that side-effect profile, not generation, drives the choice."
+            "note": "CATIE found perphenazine similar in efficacy to three second-generation drugs, not superior to them, and its patients had chronic schizophrenia."
           }
         },
         {
@@ -5169,13 +5170,13 @@
           }
         }
       ],
-      "why": "Newer = better, Older = better, and CATIE exception for first episode all invert or misapply the CATIE lesson. The conclusion of CATIE: effectiveness is broadly comparable across FGAs and SGAs; the clinically actionable difference is in the side-effect profile matched to the patient's individual vulnerability.",
-      "pearl": "CATIE: antipsychotic choice should be driven by the patient's metabolic, EPS, QTc, and sedation risk — not by generation or recency.",
-      "evidence": "t_psychosis.md — Choose the antipsychotic by side-effect profile, not by 'newer is better': CATIE showed first- and second-generation agents had broadly comparable effectiveness, with differences driven by tolerability."
+      "why": "Newer = better, Older = better, and CATIE exception for first episode all misread CATIE. A first-generation drug, perphenazine, appeared similar in efficacy to three second-generation drugs, while harms differed: olanzapine brought more weight gain and metabolic change, and perphenazine more stopping for extrapyramidal effects. So match the drug to prior response and to the patient's own side-effect risks.",
+      "pearl": "After CATIE, newer is not automatically better: weigh prior response and the patient's metabolic, EPS, QTc, and sedation risk, not generation or recency.",
+      "evidence": "t_psychosis.md — Choose the antipsychotic by prior response and side-effect profile together, not by 'newer is better': in CATIE, perphenazine, a first-generation drug, appeared similar in efficacy to quetiapine, risperidone, and ziprasidone, and patients stayed on olanzapine longer than on quetiapine or risperidone but with greater weight gain and metabolic change."
     },
     {
       "id": "qb_psy_006",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "psychosis",
       "competency": [
@@ -5189,11 +5190,11 @@
         "label": "Open the Psychotic Disorders page",
         "href": "?page=t_psychosis.md"
       },
-      "stem": "A 24-year-old man with schizophrenia is brought to the inpatient unit by his parents. He insists there is nothing wrong with him and refuses to engage with the treatment plan. His parents ask: 'Why won't he just accept that he's sick?' Which response best reflects the clinical approach?",
+      "stem": "A 24-year-old woman with schizophrenia is brought to the inpatient unit by her parents. She insists there is nothing wrong with her and refuses to engage with the treatment plan. Her parents ask: 'Why won't she just accept that she's sick?' Which response best reflects the clinical approach?",
       "options": [
         {
           "key": "A",
-          "t": "Confronting the patient with the evidence that he is ill — the psychoeducation-first approach — produces the fastest improvement in insight.",
+          "t": "Confronting the patient with the evidence that she is ill — the psychoeducation-first approach — produces the fastest improvement in insight.",
           "trap": {
             "name": "The righting reflex",
             "note": "Arguing about whether someone is ill damages the alliance and does not produce insight in anosognosia — it produces defensiveness and treatment refusal."
@@ -5409,7 +5410,7 @@
     },
     {
       "id": "qb_psy_010",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "psychosis",
       "competency": [
@@ -5424,7 +5425,7 @@
         "label": "Open the Psychotic Disorders page",
         "href": "?page=t_psychosis.md"
       },
-      "stem": "A 20-year-old man is diagnosed with first-episode schizophrenia. His family asks, 'What kind of treatment should we expect — just medication?' Which response best reflects the evidence-based approach for first-episode psychosis?",
+      "stem": "A 20-year-old woman is diagnosed with first-episode schizophrenia. Her family asks, 'What kind of treatment should we expect — just medication?' Which response best reflects the evidence-based approach for first-episode psychosis?",
       "options": [
         {
           "key": "A",
@@ -5641,7 +5642,7 @@
     },
     {
       "id": "qb_psy_014",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "psychosis",
       "competency": [
@@ -5655,7 +5656,7 @@
         "label": "Open the Psychotic Disorders page",
         "href": "?page=t_psychosis.md"
       },
-      "stem": "A 33-year-old man with schizophrenia has had a modest response to risperidone 4 mg/day for 6 weeks. His attending considers this a non-response and wants to proceed to clozapine. The student questions whether the treatment resistance threshold has been met. What must be true before clozapine is indicated for treatment-resistant schizophrenia?",
+      "stem": "A 33-year-old woman with schizophrenia has had a modest response to risperidone 4 mg/day for 6 weeks. Her attending considers this a non-response and wants to proceed to clozapine. The student questions whether the treatment resistance threshold has been met. What must be true before clozapine is indicated for treatment-resistant schizophrenia?",
       "options": [
         {
           "key": "A",
@@ -5693,7 +5694,7 @@
     },
     {
       "id": "qb_anx_003",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "anxiety",
       "competency": [
@@ -5765,7 +5766,7 @@
       "options": [
         {
           "key": "A",
-          "t": "Obtain a psychiatric consultation — his elevated heart rate may indicate a panic attack requiring specialist evaluation.",
+          "t": "Obtain a psychiatric consultation — his elevated heart rate may indicate a panic attack requiring specialist evaluation, and a psychiatrist should weigh in before anything else is ordered.",
           "trap": {
             "name": "Specialist before differential",
             "note": "Obtaining consultation does not replace completing the medical differential; the vital signs and diaphoresis suggest a medical or withdrawal etiology that precedes the psychiatric assessment."
@@ -5778,7 +5779,7 @@
         },
         {
           "key": "C",
-          "t": "Increase the sertraline — the anxiety disorder history provides the most parsimonious explanation.",
+          "t": "Increase the sertraline — the long-standing anxiety disorder history provides the most parsimonious explanation, and treating the known diagnosis avoids an unnecessary workup.",
           "trap": {
             "name": "Anchoring to prior diagnosis",
             "note": "A prior anxiety diagnosis does not preclude new medical or withdrawal causes; acting on a prior label without investigating new-admission vital sign abnormalities is anchoring bias."
@@ -5786,7 +5787,7 @@
         },
         {
           "key": "D",
-          "t": "Obtain an ECG and troponin immediately — the anxiety symptoms likely represent cardiac ischemia.",
+          "t": "Obtain an ECG and troponin immediately — the diaphoresis, tremor, and tachycardia in a 52-year-old man likely represent cardiac ischemia, and an acute coronary syndrome has to be addressed before any other cause is considered.",
           "trap": {
             "name": "Single diagnosis before differential",
             "note": "Cardiac workup may be part of the evaluation, but the correct move is to work the full differential, not jump to one specific etiology before establishing what the presentation represents."
@@ -5819,7 +5820,7 @@
       "options": [
         {
           "key": "A",
-          "t": "Start lorazepam 0.5 mg twice daily and titrate to response — benzodiazepines are first-line for inpatient anxiety.",
+          "t": "Start lorazepam 0.5 mg twice daily and titrate to response — benzodiazepines are first-line for inpatient anxiety, and the unit setting allows close monitoring for any misuse.",
           "trap": {
             "name": "Benzos for anxiety disorder",
             "note": "Benzodiazepines are not first-line maintenance treatment for anxiety disorders, especially on an inpatient unit with comorbid SUD — they drive dependence, worsen delirium risk, and are specifically contraindicated in this context."
@@ -5827,7 +5828,7 @@
         },
         {
           "key": "B",
-          "t": "Give a single dose of lorazepam now and plan to stop it in 24 hours — brief PRN use avoids dependence.",
+          "t": "Give a single dose of lorazepam now and plan to stop it in 24 hours — brief PRN use avoids dependence and lets her settle enough to engage in the admission assessment and treatment planning.",
           "trap": {
             "name": "One dose is safe",
             "note": "Even single doses establish a pattern in SUD recovery, and the plan to stop in 24 hours frequently escalates; the standard is to avoid benzodiazepines as an anxiety strategy and use alternative approaches."
@@ -5840,7 +5841,7 @@
         },
         {
           "key": "D",
-          "t": "Benzodiazepines are acceptable for a few days in any patient — dependence only develops with chronic outpatient use.",
+          "t": "Benzodiazepines are acceptable for a few days in any patient — dependence only develops with chronic outpatient use, and a short supervised course on the unit is unlikely to affect her recovery from alcohol.",
           "trap": {
             "name": "Inpatient benzos are safe short-term",
             "note": "Dependence and withdrawal risk are not confined to outpatient chronic use; on the inpatient unit, standing benzodiazepines also impair cognition, raise fall risk, and — in this patient — risk activating craving and relapse behavior."
@@ -5853,7 +5854,7 @@
     },
     {
       "id": "qb_anx_006",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "anxiety",
       "competency": [
@@ -5867,7 +5868,7 @@
         "label": "Open the Anxiety, OCD & Trauma page",
         "href": "?page=t_anxiety.md"
       },
-      "stem": "A 32-year-old man with OCD spends 4–6 hours daily performing handwashing and checking rituals that he recognizes as excessive. He asks what the most effective treatment for his OCD is. Which response is most accurate?",
+      "stem": "A 32-year-old man with OCD spends 4–6 hours daily performing handwashing and checking rituals that he recognizes as excessive. He asks which type of psychotherapy is first-line for OCD. Which response is most accurate?",
       "options": [
         {
           "key": "A",
@@ -5890,7 +5891,7 @@
           "t": "Mindfulness-based stress reduction — cultivating non-judgmental awareness of obsessional thoughts reduces their power over the patient's behavior.",
           "trap": {
             "name": "Mindfulness over ERP",
-            "note": "Mindfulness may be a helpful adjunct, but ERP has the strongest evidence for OCD; mindfulness alone does not address the exposure-response chain that maintains OCD."
+            "note": "Mindfulness may be a helpful adjunct, but ERP is the first-line behavioral treatment for OCD; mindfulness alone does not address the exposure-response chain that maintains OCD."
           }
         },
         {
@@ -5899,9 +5900,9 @@
           "c": true
         }
       ],
-      "why": "Cognitive restructuring over ERP, ERP confused with PE, and Mindfulness over ERP all substitute adjacent techniques for the specific evidence-based intervention. The page states: 'Definitive treatment is behavioral — ERP for OCD.' The mechanism of ERP (exposure + ritual prevention breaks the anxiety-reduction cycle) is what distinguishes it from general cognitive or mindfulness work.",
+      "why": "Cognitive restructuring over ERP, ERP confused with PE, and Mindfulness over ERP all substitute adjacent techniques for the specific evidence-based intervention. The page states: 'OCD is treated first-line with ERP and an SSRI.' ERP is the psychotherapy half of that answer. The mechanism of ERP (exposure + ritual prevention breaks the anxiety-reduction cycle) is what distinguishes it from general cognitive or mindfulness work.",
       "pearl": "First-line behavioral treatment for OCD is ERP (exposure and response prevention) — not PE (which is PTSD), not generic CBT, not mindfulness alone.",
-      "evidence": "t_anxiety.md — Pair pharmacology with disorder-specific behavioral work: exposure and response prevention (ERP) for OCD."
+      "evidence": "t_anxiety.md 'Acute inpatient management' and 'Exam treatment anchors' — Plan disorder-specific behavioral care: exposure and response prevention (ERP) for OCD. OCD is treated first-line with ERP and an SSRI, often at higher doses than depression."
     },
     {
       "id": "qb_anx_007",
@@ -6105,7 +6106,7 @@
       "options": [
         {
           "key": "A",
-          "t": "The patient is likely psychotic — the refusal to engage with an examiner is a negative symptom or paranoia.",
+          "t": "The patient is likely psychotic — abruptly refusing to engage with an examiner is a negative symptom or a sign of paranoia, and his withdrawal from the interview should prompt the team to consider starting an antipsychotic.",
           "trap": {
             "name": "Avoidance = psychosis",
             "note": "Avoidance and refusal to engage in a specific context are PTSD hyperarousal and avoidance symptoms, not negative symptoms or paranoia; psychosis would require positive symptoms (delusions, hallucinations) that are absent here."
@@ -6113,7 +6114,7 @@
         },
         {
           "key": "B",
-          "t": "The patient is non-adherent and should be counseled on the importance of clinical cooperation.",
+          "t": "The patient is non-adherent and should be counseled on the importance of clinical cooperation — completing the admission interview is part of his treatment, and setting clear expectations early prevents a pattern of refusal on the unit.",
           "trap": {
             "name": "Avoidance = non-compliance",
             "note": "Framing trauma-driven avoidance as non-compliance places responsibility on the patient and misses the clinical diagnosis; the appropriate response is accommodating the trauma context, not counseling compliance."
@@ -6121,7 +6122,7 @@
         },
         {
           "key": "C",
-          "t": "This may represent a personality disorder — emotional dysregulation and interview termination suggest borderline features.",
+          "t": "This may represent a personality disorder — emotional dysregulation and abrupt interview termination suggest borderline features, which should be explored with a structured personality assessment once he is calmer.",
           "trap": {
             "name": "Avoidance = personality disorder",
             "note": "A veteran with nightmares, hypervigilance, startle response, and context-specific interview termination fits a PTSD pattern, not a personality disorder; personality pathology requires a pervasive pattern across contexts."
@@ -6139,7 +6140,7 @@
     },
     {
       "id": "qb_anx_011",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "anxiety",
       "competency": [
@@ -6153,27 +6154,27 @@
         "label": "Open the Anxiety, OCD & Trauma page",
         "href": "?page=t_anxiety.md"
       },
-      "stem": "A 39-year-old woman with PTSD is ready for discharge after a brief inpatient stay. She was started on sertraline. The resident says, 'She's on an SSRI — she's set.' The attending asks the student to identify what is missing from this discharge plan.",
+      "stem": "A 39-year-old woman with PTSD is ready for discharge after a brief inpatient stay. She was started on sertraline. The resident says, 'She's on an SSRI — she's set.' What is missing from this discharge plan?",
       "options": [
         {
           "key": "A",
           "t": "She should also have a benzodiazepine prescription for acute anxiety management in the first few weeks after discharge.",
           "trap": {
             "name": "Discharge benzo for anxiety",
-            "note": "The page explicitly advises against leaving patients on standing benzodiazepines without an explicit time-limited rationale — adding a new benzodiazepine at discharge for PTSD is not the answer."
+            "note": "The page says benzodiazepines are not recommended for PTSD, and that no patient should leave on a new standing benzodiazepine without an explicit, time-limited rationale and taper."
           }
         },
         {
           "key": "B",
           "t": "The discharge plan is complete — SSRIs are the evidence-based treatment for PTSD, and outpatient titration will complete the course.",
           "trap": {
-            "name": "Medication alone is sufficient",
-            "note": "SSRIs are first-line pharmacotherapy for PTSD, but the page emphasizes that 'medication rarely finishes the job alone' — definitive treatment requires behavioral therapy (PE or CPT) delivered by a qualified outpatient clinician."
+            "name": "SSRI = plan complete",
+            "note": "Sertraline is a recommended medication for PTSD, but individual trauma-focused psychotherapy (CPT, PE, or EMDR) is preferred over medication. A plan that never raises it with her is not complete."
           }
         },
         {
           "key": "C",
-          "t": "She needs a referral to outpatient therapy that can deliver prolonged exposure (PE) or cognitive processing therapy (CPT) — medication alone does not finish the job; the behavioral component is the definitive treatment for PTSD.",
+          "t": "A plan for outpatient trauma-focused psychotherapy (CPT, PE, or EMDR) that fits her preferences and access — for PTSD it is preferred over medication, and starting an SSRI does not replace it.",
           "c": true
         },
         {
@@ -6181,17 +6182,17 @@
           "t": "The sertraline dose should be maximized before discharge — achieving therapeutic dosing during inpatient stay makes outpatient follow-up less urgent.",
           "trap": {
             "name": "Maximize dose before discharge",
-            "note": "Maximizing the dose before discharge is not the standard; the missing component is the behavioral therapy referral — the discharge checklist requires confirming outpatient follow-up that can deliver evidence-based PTSD therapy, not just dose adjustment."
+            "note": "Maximizing the dose before discharge is not the standard; the page asks for a tolerated dose, a clear titration plan, and a feasible plan for the evidence-based PTSD treatment she chooses."
           }
         }
       ],
-      "why": "Discharge benzo for anxiety, Medication alone is sufficient, and Maximize dose before discharge all miss the key gap. The page states: 'Confirm the SSRI/SNRI is at a tolerated dose with a clear titration plan, and verify outpatient follow-up that can deliver ERP, PE, or CPT — the medication rarely finishes the job alone.' PE or CPT referral is the explicit discharge requirement.",
-      "pearl": "Medication alone rarely finishes the PTSD treatment job — discharge requires a referral to outpatient PE or CPT; confirming the behavioral therapy access is a discharge criterion.",
-      "evidence": "t_anxiety.md — Confirm the SSRI/SNRI is at a tolerated dose with a clear titration plan, and verify outpatient follow-up that can deliver ERP, PE, or CPT — the medication rarely finishes the job alone."
+      "why": "Discharge benzo for anxiety, SSRI = plan complete, and Maximize dose before discharge all miss the key gap: this plan never addresses trauma-focused psychotherapy, the preferred treatment for PTSD. The page asks for 'a feasible plan for the patient's chosen evidence-based PTSD treatment, such as CPT, PE, or EMDR.' Not every patient with PTSD must receive both medication and psychotherapy, but she should be offered the choice before she leaves.",
+      "pearl": "For PTSD, individual trauma-focused psychotherapy (CPT, PE, or EMDR) is preferred over medication — before discharge, discuss preference and access and set up a feasible plan for the treatment the patient chooses.",
+      "evidence": "t_anxiety.md 'Disposition & discharge essentials' — If medication is prescribed, confirm a tolerated dose and a clear titration plan. Arrange disorder-specific follow-up, including access to ERP for OCD and a feasible plan for the patient's chosen evidence-based PTSD treatment, such as CPT, PE, or EMDR. Discuss preference and access without implying that every patient with PTSD must receive both medication and psychotherapy."
     },
     {
       "id": "qb_anx_012",
-      "status": "attested",
+      "status": "draft",
       "type": "two-tier",
       "category": "anxiety",
       "competency": [
@@ -6237,9 +6238,9 @@
           }
         }
       ],
-      "why": "PE = CPT and Behavioral vs cognitive = entirely separate flatten the distinction. The page names both PE and CPT as first-line behavioral treatments for PTSD. Knowing that PE works through fear extinction via exposure and CPT works through cognitive restructuring of stuck points is the key clinical distinction for recommending or describing the referral.",
-      "pearl": "PE = repeated exposure to trauma memory and avoided triggers; CPT = cognitive stuck points about safety/trust/esteem altered by trauma — both are first-line for PTSD, mechanisms differ.",
-      "evidence": "t_anxiety.md — Definitive treatment is behavioral — ERP for OCD, PE/CPT for PTSD, interoceptive exposure for panic.",
+      "why": "PE = CPT and Behavioral vs cognitive = entirely separate flatten the distinction. The page prioritizes individual trauma-focused psychotherapy for PTSD and names CPT, PE, and EMDR. Knowing that PE works through fear extinction via exposure and CPT works through cognitive restructuring of stuck points is the key clinical distinction for recommending or describing the referral.",
+      "pearl": "PE = repeated exposure to trauma memory and avoided triggers; CPT = cognitive stuck points about safety/trust/esteem altered by trauma — both are prioritized for PTSD, mechanisms differ.",
+      "evidence": "t_anxiety.md 'Acute inpatient management' — For PTSD, prioritize individual trauma-focused psychotherapy with cognitive processing therapy (CPT), prolonged exposure (PE), or eye movement desensitization and reprocessing (EMDR).",
       "tier2": {
         "q": "A patient with PTSD has significant disability from maladaptive beliefs — she believes she is permanently damaged, that the world is entirely unsafe, and that she was responsible for the assault. Which therapy would most directly target these specific cognitions?",
         "options": [
@@ -6266,7 +6267,7 @@
     },
     {
       "id": "qb_eth_007",
-      "status": "draft",
+      "status": "attested",
       "type": "sba",
       "category": "ethics",
       "competency": [
@@ -6602,7 +6603,7 @@
       "options": [
         {
           "key": "A",
-          "t": "Benzodiazepines should not be started for BPD symptoms or crisis distress — of the classes studied, they had the highest suicide risk.",
+          "t": "Benzodiazepines should not be started for BPD crisis or distress — of the classes studied, they were associated with the highest suicide risk.",
           "c": true
         },
         {
@@ -6610,7 +6611,7 @@
           "t": "A short 5-day lorazepam course is safe — the risk only applies to chronic outpatient benzodiazepine use, not brief inpatient administration.",
           "trap": {
             "name": "Inpatient benzos safe short-term",
-            "note": "The evidence does not exempt brief inpatient use; the Lieslehto 2023 data on benzodiazepines in BPD does not restrict the signal to outpatient or chronic use."
+            "note": "The page makes no exception for a brief inpatient course. Even when a crisis needs medication for a week or less, NICE names a sedative antihistamine rather than a benzodiazepine."
           }
         },
         {
@@ -6618,7 +6619,7 @@
           "t": "Benzodiazepines are acceptable in BPD when prescribed at the lowest effective dose — the risk-benefit ratio favors treatment for acute distress.",
           "trap": {
             "name": "Low dose = safe",
-            "note": "The page gives no dose-based exception — the recommendation is to avoid starting or escalating benzodiazepines for BPD symptoms or crisis distress; the risk-benefit calculation in this population does not favor initiation."
+            "note": "The page gives no dose-based exception — the recommendation is to avoid starting or escalating benzodiazepines for BPD crisis or distress; the risk-benefit calculation in this population does not favor initiation."
           }
         },
         {
@@ -6626,17 +6627,17 @@
           "t": "Lorazepam is first-line for BPD crisis management — emotional lability is its primary pharmacological target.",
           "trap": {
             "name": "Benzo for BPD emotional dysregulation",
-            "note": "No medication treats BPD itself; benzodiazepines are specifically contraindicated in this context, and emotional dysregulation is targeted through skills and DBT-informed approaches, not standing benzodiazepines."
+            "note": "No medication treats BPD itself; the page says not to start benzodiazepines for BPD crisis or distress, and emotional dysregulation is targeted through skills and DBT-informed approaches, not standing benzodiazepines."
           }
         }
       ],
-      "why": "Inpatient benzos safe short-term, Low dose = safe, and Benzo for BPD emotional dysregulation all lead to starting a drug class to avoid for this indication. The rule, scoped as the key scopes it: never start or escalate benzodiazepines for BPD symptoms or crisis distress — highest risk of suicide attempt or suicide death of any class (Lieslehto 2023); reach for skills, not pills. Withdrawal and catatonia remain benzodiazepine indications. In that Swedish registry cohort benzodiazepine use was associated with suicide attempt or death at HR 1.61 (95% CI 1.45–1.78), the highest of the classes studied — an association, not proof of cause — and benzodiazepines also worsen disinhibition.",
-      "pearl": "Never start or escalate benzodiazepines for BPD symptoms or crisis distress — they are associated with the highest suicide risk of any psychotropic class studied in this population; use skills, not pills.",
-      "evidence": "t_personality.md — Minimize polypharmacy; no medication treats BPD itself, and accumulating agents adds risk without benefit. In particular, do not start or escalate benzodiazepines — they carry the highest risk of attempted or completed suicide of any psychotropic class studied in BPD (HR 1.61, 95% CI 1.45–1.78; Lieslehto 2023) and worsen disinhibition."
+      "why": "Inpatient benzos safe short-term, Low dose = safe, and Benzo for BPD emotional dysregulation all lead to starting a drug class to avoid for this indication. The page's rule: 'do not start or escalate benzodiazepines for BPD crisis or distress.' It does not apply to catatonia or to protocolized alcohol/sedative withdrawal, and established benzodiazepines should be tapered, not stopped abruptly. In a Swedish registry study, benzodiazepine treatment was associated with suicide attempt or suicide death at HR 1.61 (95% CI 1.45–1.78; Lieslehto 2023), the highest of any class studied — an association, not proof of cause — and benzodiazepines can worsen disinhibition. Reach for skills, not pills.",
+      "pearl": "Do not start or escalate benzodiazepines for BPD crisis or distress — they were associated with the highest suicide risk of any psychotropic class studied in this population; use skills, not pills.",
+      "evidence": "t_personality.md 'Acute inpatient management' — do not start or escalate benzodiazepines for BPD crisis or distress; this does not apply to catatonia or to protocolized alcohol/sedative withdrawal management, and established benzodiazepines should be tapered, not stopped abruptly. In a Swedish registry study, benzodiazepine treatment was associated with the highest risk of attempted or completed suicide of any psychotropic class studied in BPD (HR 1.61, 95% CI 1.45–1.78; Lieslehto 2023), and benzodiazepines can worsen disinhibition."
     },
     {
       "id": "qb_per_006",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "personality",
       "competency": [
@@ -6651,11 +6652,11 @@
         "label": "Open the Personality Disorders page",
         "href": "?page=t_personality.md"
       },
-      "stem": "A patient with borderline personality disorder has been admitted for one week. Day-shift nurses describe her as 'demanding and exhausting,' while night-shift nurses call her 'our most engaged patient.' The team recognizes this as splitting. Which response most directly addresses the splitting dynamic?",
+      "stem": "A man with borderline personality disorder has been admitted for one week. Day-shift nurses describe him as 'demanding and exhausting,' while night-shift nurses call him 'our most engaged patient.' The team recognizes this as splitting. Which response most directly addresses the splitting dynamic?",
       "options": [
         {
           "key": "A",
-          "t": "Have the primary clinician confront the patient with both accounts of her behavior — addressing the pattern directly will reduce the manipulative splitting.",
+          "t": "Have the primary clinician confront the patient with both accounts of his behavior — addressing the pattern directly will reduce the manipulative splitting.",
           "trap": {
             "name": "Confront the patient",
             "note": "Confronting the patient about splitting as a conscious behavior misframes it as deliberate manipulation; splitting is a feature of the illness, not a character flaw, and confrontation damages the therapeutic alliance."
@@ -6663,16 +6664,16 @@
         },
         {
           "key": "B",
-          "t": "Bring the divergent staff perceptions to the next team meeting; establish a unified care plan with consistent limits, shared documentation, and identical responses from all staff.",
-          "c": true
-        },
-        {
-          "key": "C",
           "t": "Rotate staff assignments so different nurses interact with the patient each shift, preventing any single staff member from becoming the 'good' or 'bad' object.",
           "trap": {
             "name": "Rotation reduces splitting",
             "note": "Staff rotation removes the consistency that is the antidote to splitting — the evidence-based approach is a unified team response with consistent limits; rotation prevents the team from communicating a coherent message."
           }
+        },
+        {
+          "key": "C",
+          "t": "Bring the divergent staff perceptions to the next team meeting; establish a unified care plan with consistent limits, shared documentation, and identical responses from all staff.",
+          "c": true
         },
         {
           "key": "D",
@@ -6689,7 +6690,7 @@
     },
     {
       "id": "qb_per_003",
-      "status": "attested",
+      "status": "draft",
       "type": "sba",
       "category": "personality",
       "competency": [
@@ -6703,11 +6704,11 @@
         "label": "Open the Personality Disorders page",
         "href": "?page=t_personality.md"
       },
-      "stem": "A 24-year-old woman with borderline personality disorder has had 6 psychiatric admissions in the past 2 years, each following an episode of suicidal ideation and non-suicidal self-injury after an interpersonal rupture. She describes ongoing passive suicidal ideation at baseline. Tonight she is calm, the relationship dispute that triggered this admission has somewhat resolved, and her self-harm behaviors have decreased. How should the team conceptualize the discharge planning?",
+      "stem": "A 24-year-old man with borderline personality disorder has had 6 psychiatric admissions in the past 2 years, each following an episode of suicidal ideation and non-suicidal self-injury after an interpersonal rupture. He describes ongoing passive suicidal ideation at baseline. Tonight he is calm, the relationship dispute that triggered this admission has somewhat resolved, and his self-harm behaviors have decreased. How should the team conceptualize the discharge planning?",
       "options": [
         {
           "key": "A",
-          "t": "She should be admitted as long as suicidal ideation is present — admission ends only when suicidal ideation resolves completely.",
+          "t": "He should be admitted as long as suicidal ideation is present — admission ends only when suicidal ideation resolves completely.",
           "trap": {
             "name": "Admission until SI resolves",
             "note": "Chronic baseline suicidality in BPD does not resolve between episodes — waiting for complete resolution would mean indefinite hospitalization; the clinical task is to distinguish the acute crisis from the chronic baseline."
@@ -6715,7 +6716,7 @@
         },
         {
           "key": "B",
-          "t": "Discharge should be planned now that the acute crisis has resolved — her chronic suicidality is managed primarily through collaborative safety planning and outpatient therapy, not serial acute admissions.",
+          "t": "Discharge should be planned now that the acute crisis has resolved — his chronic suicidality is managed primarily through collaborative safety planning and outpatient therapy, not serial acute admissions.",
           "c": true
         },
         {
@@ -6762,7 +6763,7 @@
           "t": "BPD should not be diagnosed in women under 35 — the patient's age makes the diagnosis questionable.",
           "trap": {
             "name": "Age-based BPD exclusion",
-            "note": "There is no age restriction on BPD diagnosis below 35; DSM-5 allows the diagnosis from age 18 onward, and the clinical question here is about diagnostic overshadowing, not diagnostic validity."
+            "note": "There is no such age cutoff: the page describes a pattern that 'begins by adolescence or early adulthood,' and she is 31. The error here is diagnostic overshadowing, not an invalid diagnosis."
           }
         },
         {
@@ -6783,11 +6784,11 @@
         },
         {
           "key": "D",
-          "t": "The student is using diagnostic overshadowing — attributing the depressive symptoms to the BPD diagnosis and under-investigating a potentially treatable mood episode; a BPD diagnosis does not protect a patient from also having major depression.",
+          "t": "The student is using diagnostic overshadowing: attributing the depressive symptoms to BPD and under-investigating a treatable mood episode that can coexist with it.",
           "c": true
         }
       ],
-      "why": "Age-based BPD exclusion and Sequence error miss the core error. Option C is the error itself in clinical clothing — its accurate opening (BPD mood lability is transient and reactive) is used to license the false conclusion that sustained anhedonia and neurovegetative symptoms need no evaluation for superimposed major depression; key D names that error and its mechanism. The page calls this 'the cardinal error: diagnostic overshadowing — letting a personality label cause you to under-treat a real, acute, treatable illness.'",
+      "why": "Age-based BPD exclusion and Sequence error miss the core error. Option C is the error itself in clinical clothing — its accurate opening (BPD mood lability is transient and reactive) is used to license the false conclusion that sustained anhedonia and neurovegetative symptoms need no evaluation for superimposed major depression; key D names that error and its mechanism. The page states: 'The cardinal error is diagnostic overshadowing: letting a personality label cause you to under-treat a real, acute, treatable illness.'",
       "pearl": "Diagnostic overshadowing in BPD: never let a personality diagnosis suppress investigation of a treatable comorbid mood, psychotic, or substance disorder.",
       "evidence": "t_personality.md — The cardinal error is diagnostic overshadowing: letting a personality label cause you to under-treat a real, acute, treatable illness. A BPD diagnosis does not protect a patient from also having a serious mood, psychotic, or medical condition."
     },
@@ -6813,7 +6814,7 @@
       "options": [
         {
           "key": "A",
-          "t": "Agree — behavioral escalation is expected in ASD and does not require further workup.",
+          "t": "Agree — aggression after a change in routine is a well-recognized feature of autism with intellectual disability, so the priority is to restore his usual schedule and observe him on the unit rather than order labs or imaging that are unlikely to change what the team does next, since the trigger is already known.",
           "trap": {
             "name": "Baseline dismissal",
             "note": "Attributing new behavioral escalation to the baseline diagnosis without investigation is the cardinal error of diagnostic overshadowing; new or worsening behaviors always earn a workup for pain, medical causes, and psychiatric comorbidity."
@@ -6826,7 +6827,7 @@
         },
         {
           "key": "C",
-          "t": "Start risperidone immediately — it is FDA-approved for autism and will treat the behavioral dyscontrol.",
+          "t": "Start risperidone now — it is FDA-approved for irritability associated with autism and will bring the behavioral dyscontrol under control quickly; once he is calm enough to examine safely, the team can look for any other contributing causes.",
           "trap": {
             "name": "Medication before assessment",
             "note": "Initiating an antipsychotic before identifying the cause of the behavioral change is poor clinical practice; if pain or a medical cause is driving the behavior, medicating without treating the cause harms the patient."
@@ -6834,7 +6835,7 @@
         },
         {
           "key": "D",
-          "t": "Contact the group home about the routine change — environmental causes are the only plausible explanation for behavioral escalation in ASD.",
+          "t": "Contact the group home about the routine change and build a structured transition plan with their staff — the timing points to the schedule disruption as the cause, so an environmental and behavioral plan should come before any medical testing.",
           "trap": {
             "name": "Environmental cause only",
             "note": "The routine change may be a precipitant, but medical workup must come first — pain, constipation, dental problems, and infection are nonverbal communication channels in ASD and frequently underlie behavioral escalation."
@@ -6917,7 +6918,7 @@
       "options": [
         {
           "key": "A",
-          "t": "This is undertreated ADHD — intensifying stimulant therapy will address the behavioral escalation.",
+          "t": "This is undertreated ADHD that has worsened with the demands of adolescence — intensifying stimulant therapy and adding structure at home and school will address the behavioral escalation, so a separate mood diagnosis is not needed.",
           "trap": {
             "name": "ADHD intensification for episodic change",
             "note": "Intensifying stimulants during a probable manic episode is contraindicated — stimulants are not started during acute mania or psychosis; the cross-situational childhood ADHD baseline is distinct from this episodic presentation."
@@ -6925,7 +6926,7 @@
         },
         {
           "key": "B",
-          "t": "The childhood ADHD diagnosis rules out bipolar disorder — the two cannot co-occur.",
+          "t": "The childhood ADHD diagnosis rules out bipolar disorder — the two cannot co-occur, so the decreased sleep, grandiosity, and pressured speech should be read as the hyperactive and impulsive features documented across home and school on his Vanderbilt, now intensified by adolescence and school stress.",
           "trap": {
             "name": "ADHD excludes bipolar",
             "note": "ADHD and bipolar disorder can co-occur; the ADHD diagnosis does not protect against a first manic episode. The key discriminator is that ADHD is chronic and cross-situational from childhood, while mania is episodic with mood elevation, decreased sleep, and grandiosity."
@@ -6933,7 +6934,7 @@
         },
         {
           "key": "C",
-          "t": "The decreased sleep, grandiosity, and pressured speech are likely stimulant side effects from his ADHD medications — reduce the dose and reassess before considering a mood diagnosis.",
+          "t": "The decreased sleep, grandiosity, and pressured speech are likely stimulant side effects from his ADHD medications — reduce the dose, watch his sleep and behavior on the unit for a week, and reassess before considering a mood diagnosis.",
           "trap": {
             "name": "Stimulant side effect attribution",
             "note": "Stimulants can cause insomnia or irritability, but the combination of markedly decreased sleep, grandiosity, and pressured speech over several days is a manic syndrome, not a medication side-effect profile; stimulants do not produce grandiosity or manic-quality thought acceleration."
@@ -7080,7 +7081,7 @@
           "t": "Family involvement is primarily a courtesy — it improves patient satisfaction but has no measurable impact on relapse rates.",
           "trap": {
             "name": "Family work = courtesy",
-            "note": "Family psychoeducation has among the strongest inpatient evidence in all of psychiatry — it is not a courtesy; it directly reduces relapse rates with an NNT of 7."
+            "note": "Family psychoeducation lowers 12-month relapse odds versus treatment as usual (OR 0.18; Rodolico 2022) — it is treatment, not a courtesy."
           }
         },
         {
@@ -7088,12 +7089,12 @@
           "t": "Families frequently refuse structured family meetings, so the effort should be reserved for families who specifically request it.",
           "trap": {
             "name": "Patient/family refusal as barrier",
-            "note": "The research shows the main barrier to family work is clinician avoidance, not family refusal — underdelivering family work is primarily a clinician behavior problem."
+            "note": "Some patients decline family involvement, but reviews report organizational barriers most often (Ince 2016), and family work already reaches only a minority of families; waiting for a request widens that gap."
           }
         },
         {
           "key": "C",
-          "t": "Family psychoeducation is the highest-evidence family intervention — it led 11 models for 12-month relapse prevention (Rodolico et al., Lancet Psychiatry 2022; 90 RCTs) with an NNT of 7 (Pharoah, Cochrane 2010; 53 RCTs); dose matters: ≤2 sessions is ineffective, with NICE recommending ≥10 sessions over ≥3 months.",
+          "t": "Multi-session family psychoeducation lowers 12-month relapse odds in schizophrenia (OR 0.18 versus treatment as usual).",
           "c": true
         },
         {
@@ -7101,13 +7102,13 @@
           "t": "Family involvement should wait until the patient is stable — in the acute phase, it increases stimulation and worsens psychosis.",
           "trap": {
             "name": "Stability first",
-            "note": "While the inpatient approach to family work is brief, psychoeducational, and low-stimulation (with acutely psychotic patients: brief, concrete, limited interpretation), family engagement should begin in the hospital, not wait for full stabilization — family involvement nearly triples 7-day follow-up odds."
+            "note": "With an acutely psychotic patient the inpatient approach stays brief, concrete and low-stimulation — but it starts in hospital. Any family–staff involvement during admission was associated with higher odds of a 7-day outpatient visit (Haselden 2019)."
           }
         }
       ],
-      "why": "Family work = courtesy, Patient/family refusal as barrier, and Stability first all undermine the evidence-based standard. Family psychoeducation has NNT 7 for 12-month relapse prevention — one of the strongest NNTs in inpatient psychiatry. The dose requirement (≥10 sessions over ≥3 months) means starting the work during the admission and securing the outpatient continuation.",
-      "pearl": "Family psychoeducation for schizophrenia: NNT 7 for 12-month relapse prevention; ≥10 sessions over ≥3 months; dose matters — start during admission.",
-      "evidence": "family_modalities.md — NNT 7 — treat seven families to prevent one relapse (Pharoah, Cochrane 2010; 53 RCTs). Dose matters: ≤2 sessions is ineffective; NICE recommends ≥10 sessions over ≥3 months."
+      "why": "Family work = courtesy, Patient/family refusal as barrier, and Stability first each undercut a well-supported default. Versus treatment as usual, family psychoeducation alone had a 12-month relapse odds ratio of 0.18 (Rodolico 2022; 90 RCTs); the review's confidence in its estimates ranged from moderate to very low across comparisons. Programs of two sessions or fewer did not significantly reduce relapse, and trials in which all patients were acutely ill were excluded — so the admission starts the work and the outpatient handoff continues it.",
+      "pearl": "Family psychoeducation lowers 12-month relapse odds in schizophrenia (OR 0.18; the review's confidence ranged from moderate to very low across comparisons); it is multi-session work — start it in hospital and secure the outpatient continuation.",
+      "evidence": "family_modalities.md — OR 0.18 (95% CI 0.12–0.27) — versus treatment as usual at 12 months, every one of 11 family-intervention models except crisis-oriented interventions and family psychoeducation of two sessions or fewer significantly reduced relapse, with odds ratios from 0.18 for family psychoeducation alone to 0.63 for community-based interventions involving family members; the review's confidence in its estimates ranged from moderate to very low across comparisons, and trials in which all patients were acutely ill were excluded (Rodolico et al., Lancet Psychiatry 2022; 90 RCTs)."
     },
     {
       "id": "qb_rel_005",
@@ -7187,7 +7188,7 @@
           "t": "Agree — expressed emotion is a fixed family trait that does not respond to clinical intervention.",
           "trap": {
             "name": "EE is fixed",
-            "note": "Expressed emotion is modifiable — behavioral family therapy and family psychoeducation specifically reduce EE; treating it as fixed is both incorrect and missed opportunity."
+            "note": "Family-based interventions may shift more family members from high to low expressed emotion (low-certainty evidence; Chien 2024) — treating EE as fixed forecloses that."
           }
         },
         {
@@ -7203,18 +7204,18 @@
           "t": "High EE is a family problem but not a clinical problem — it is outside the scope of inpatient psychiatric intervention.",
           "trap": {
             "name": "EE = out of scope",
-            "note": "Family climate is explicitly clinical data; the page calls it modifiable and quantifies its impact on relapse risk — addressing EE is within the scope of inpatient psychiatry through family meetings."
+            "note": "Family climate is clinical data: the page quantifies its link to relapse, and family-based interventions may shift families from high to low expressed emotion — it is within the scope of inpatient work."
           }
         },
         {
           "key": "D",
-          "t": "Expressed emotion (EE) substantially raises relapse odds — roughly doubling to quintupling across studies (Butzlaff & Hooley 1998) — while family warmth is protective, but EE is modifiable through behavioral family therapy and family psychoeducation, making the family climate a tractable clinical target.",
+          "t": "High EE predicts relapse and warmth protects; family work may move families toward low EE — worth addressing.",
           "c": true
         }
       ],
-      "why": "EE is fixed, EE = schizophrenia only, and EE = out of scope all represent clinical fatalism about a modifiable variable. The page states EE 'roughly doubles to quintuples relapse odds depending on the study (Butzlaff & Hooley 1998 meta-analysis), while family warmth is protective — and family climate is modifiable, which is why meetings help lower it.'",
-      "pearl": "Expressed emotion (EE) substantially raises relapse odds (roughly doubling to quintupling across studies; Butzlaff & Hooley 1998) and is MODIFIABLE — behavioral family therapy and psychoeducation specifically target and reduce it; EE is a tractable clinical problem.",
-      "evidence": "family_modalities.md — Expressed emotion: high-EE roughly doubles to quintuples relapse odds depending on the study (Butzlaff & Hooley 1998 meta-analysis), while family warmth is protective. Family climate is modifiable — meetings help lower it."
+      "why": "EE is fixed, EE = schizophrenia only, and EE = out of scope all treat the family climate as untouchable. In a 2021 meta-analysis, high EE roughly quintupled the odds of relapse within 12 months (OR ~4.87) while warmth was protective (OR ~0.35) (Ma 2021); an earlier meta-analysis of 27 studies found EE a significant and robust predictor of relapse (Butzlaff & Hooley 1998); and family-based interventions may shift family members from high to low EE (low-certainty evidence; Chien 2024).",
+      "pearl": "High expressed emotion predicts relapse (OR ~4.87 within 12 months; Ma 2021) and warmth protects; family-based interventions may shift families toward low EE (low-certainty evidence).",
+      "evidence": "family_modalities.md — Expressed emotion: high-EE roughly quintuples the odds of relapse within 12 months (OR ~4.87; ~2-fold for later relapse, OR 2.13), while family warmth is protective (OR ~0.35) (Ma et al. 2021, 33 cohorts); an earlier meta-analysis of 27 studies found expressed emotion a significant and robust predictor of relapse in schizophrenia (Butzlaff & Hooley, Arch Gen Psychiatry 1998). Family-based interventions, mostly weekly or biweekly over five weeks to two years, may shift more family members from high to low expressed emotion (RR 3.90, 95% CI 1.11–13.71; 2 RCTs, 72 participants; low-certainty evidence; Chien et al., Cochrane 2024)."
     },
     {
       "id": "qb_rel_007",
@@ -7393,41 +7394,41 @@
         "label": "Open the Family Therapy Modalities page",
         "href": "?page=family_modalities.md"
       },
-      "stem": "The treatment team reviews its data and finds that structured family meetings occurred in only 8% of admissions over the past year, despite family members being available and willing in most cases. The team discusses why. Which explanation is most consistent with the literature?",
+      "stem": "The treatment team reviews its data and finds that structured family meetings occurred in only 8% of admissions over the past year, despite family members being available and willing in most cases. The team discusses why. Which barrier to delivering family intervention is most commonly reported in systematic reviews?",
       "options": [
         {
           "key": "A",
-          "t": "Families of inpatient psychiatric patients predominantly refuse to participate in structured family meetings when offered.",
+          "t": "Families refusing to take part when structured family meetings are offered.",
           "trap": {
             "name": "Family refusal",
-            "note": "The research specifically identifies clinician avoidance — not family refusal — as the dominant barrier to delivering family work; this is a clinician behavior finding, not a family behavior finding."
+            "note": "Some patients do decline family involvement for privacy reasons, but reviews report organizational barriers most often (Ince 2016); refusal is one barrier among several, not the leading one."
           }
         },
         {
           "key": "B",
-          "t": "Structured family work requires >90 minutes per family — the time investment is prohibitive in an acute inpatient setting.",
+          "t": "Insurance denials for separately billed family sessions in most health systems.",
           "trap": {
-            "name": "Time as primary barrier",
-            "note": "While time is a real constraint, the research identifies clinician avoidance as the main barrier, not time alone — and some high-yield modalities (solution-focused, single-session work) can be effective in one meeting."
+            "name": "Billing as dominant barrier",
+            "note": "The reviews behind the page report organizational barriers most often, followed by staff and service-user barriers (Ince 2016); billing is not the barrier they rank first."
           }
         },
         {
           "key": "C",
-          "t": "The main barrier to family psychoeducation being delivered is clinician avoidance — structured family work is available to the minority of families who receive it largely because of clinician behavior, not family behavior.",
+          "t": "Organizational barriers, such as service culture and no practice guidelines.",
           "c": true
         },
         {
           "key": "D",
-          "t": "Insurance authorization is the dominant barrier — family meetings require separate billing codes that are denied in most health systems.",
+          "t": "Lack of evidence that family intervention improves outcomes in schizophrenia.",
           "trap": {
-            "name": "Billing as dominant barrier",
-            "note": "Billing complexity may be a factor, but the research (Dixon 1999; Eassom 2014) specifically identifies clinician avoidance as the dominant explanation for the historically low delivery of structured family work."
+            "name": "No evidence of benefit",
+            "note": "Family psychoeducation lowers 12-month relapse odds versus treatment as usual (OR 0.18; Rodolico 2022). The gap is in delivery, not in the evidence."
           }
         }
       ],
-      "why": "Family refusal, Time as primary barrier, and Billing as dominant barrier all attribute the gap to external factors. The literature finding is counterintuitive and important: 'Reaches a minority of families — structured family work is delivered in only ~0–53% of cases (historically <10%), and the main barrier is clinician avoidance, not patient refusal (Dixon 1999; Eassom 2014).' This is a clinician self-awareness finding.",
-      "pearl": "The main barrier to family psychoeducation in inpatient psychiatry is clinician avoidance, not patient or family refusal — the gap is a clinician behavior problem.",
-      "evidence": "family_modalities.md — Reaches a minority of families — structured family work is delivered in only ~0–53% of cases (historically <10%), and the main barrier is clinician avoidance, not patient refusal (Dixon 1999; Eassom 2014)."
+      "why": "Family refusal, Billing as dominant barrier, and No evidence of benefit each misplace the gap. UK implementation rates for family intervention range from 0% to 53%, and organizational barriers are reported most often, followed by staff and service-user barriers (Ince 2016). Reviews also describe uncertainty about confidentiality policies and some patients declining for privacy reasons (Tham & Solomon 2024) — real barriers, but not the ones reported most often.",
+      "pearl": "Family intervention reaches a minority of families; reviews report organizational barriers most often, then staff and service-user barriers.",
+      "evidence": "family_modalities.md — Reaches a minority of families — UK studies report implementation rates for family intervention from 0% to 53% (Ince 2016). Organizational barriers are reported most often, followed by staff and service-user barriers (Ince 2016); reviews also describe uncertainty about confidentiality policies and some patients declining family involvement for privacy reasons (Tham & Solomon 2024)."
     },
     {
       "id": "qb_rel_011",
@@ -7538,9 +7539,8 @@
     },
     {
       "id": "qb_rel_013",
-      "status": "draft",
-      "type": "relational",
-      "subtype": "family-system",
+      "status": "attested",
+      "type": "sba",
       "category": "relational",
       "competency": [
         "management"
@@ -7553,19 +7553,19 @@
         "label": "Open the Brief Psychotherapy page",
         "href": "?page=brief_psychotherapy.md"
       },
-      "stem": "A quality-improvement team wants to identify the single inpatient psychological intervention with the strongest readmission-prevention evidence. Which intervention has the hardest numbers?",
+      "stem": "A quality-improvement team on an adult inpatient unit wants to add one brief psychological intervention, with fewer readmissions as its stated goal. The team asks which option has evidence measured on readmission itself. Which intervention's evidence speaks most directly to readmission?",
       "options": [
         {
           "key": "A",
           "t": "Safety planning (Stanley-Brown) — about 45% fewer suicidal behaviors.",
           "trap": {
-            "name": "Safety planning hardest numbers",
-            "note": "Safety planning has supportive evidence (about 45% fewer suicidal behaviors in a cohort comparison), but the question asks about readmission prevention specifically — psychoeducation has the hardest readmission-specific numbers."
+            "name": "Wrong outcome: suicidal behavior",
+            "note": "Safety planning has supportive evidence (about 45% fewer suicidal behaviors in a cohort comparison), but that outcome is suicidal behavior, not readmission."
           }
         },
         {
           "key": "B",
-          "t": "Psychoeducation — the hardest inpatient numbers for readmission prevention: readmission NNT 5 (Xia, Cochrane 2011) and relapse NNT 9; and it costs nothing except time.",
+          "t": "Psychoeducation — readmission NNT 5 (Xia 2011), from small studies of limited quality.",
           "c": true
         },
         {
@@ -7573,21 +7573,21 @@
           "t": "Behavioral activation — the most evidence-based inpatient psychological intervention for any condition.",
           "trap": {
             "name": "BA = strongest overall",
-            "note": "BA has the strongest evidence for acute depression (SMD −0.78) and is the best-fit inpatient technique, but readmission NNT 5 for psychoeducation specifically addresses the readmission-prevention question."
+            "note": "BA has the strongest evidence for acute depression (SMD −0.78) and is the best-fit inpatient technique, but its evidence is about depression, not readmission."
           }
         },
         {
           "key": "D",
           "t": "Problem-solving therapy (PST) — NNT 12 for repeat self-harm re-presentation.",
           "trap": {
-            "name": "PST hardest numbers",
-            "note": "PST has an NNT of 12 for self-harm re-presentation — meaningful evidence, but psychoeducation's readmission NNT of 5 is the strongest number on the brief psychotherapy page."
+            "name": "Wrong outcome: self-harm re-presentation",
+            "note": "PST has an NNT of 12 for self-harm re-presentation — meaningful evidence, but for a different outcome than readmission."
           }
         }
       ],
-      "why": "Safety planning hardest numbers, BA = strongest overall, and PST hardest numbers each reference real evidence for different outcomes. For readmission prevention specifically, psychoeducation's NNT 5 is the standout: 'Psychoeducation has the hardest inpatient numbers (readmission NNT 5) — and it's free.' This is the quality-improvement answer.",
-      "pearl": "Psychoeducation has the hardest inpatient readmission numbers: NNT 5 (Xia, Cochrane 2011) — the highest-evidence, lowest-cost psychological intervention for preventing readmission.",
-      "evidence": "brief_psychotherapy.md — Psychoeducation has the hardest inpatient numbers (readmission NNT 5) — and it's free."
+      "why": "Wrong outcome: suicidal behavior, BA = strongest overall, and Wrong outcome: self-harm re-presentation each cite real evidence for a different outcome. Psychoeducation is the option whose Cochrane review measured readmission: NNT 5 (Xia 2011). That figure rests on 206 participants in hospital-based studies of limited quality, and the reviewers expect the true effect to be smaller — use it, but do not quote the number as though it were precise.",
+      "pearl": "Psychoeducation has direct readmission evidence (NNT 5; Xia, Cochrane 2011), but from 206 participants in limited-quality studies — the true effect is probably smaller.",
+      "evidence": "brief_psychotherapy.md — Among the best-supported inpatient psychological interventions: relapse NNT 9, readmission NNT 5 — the latter on only 206 participants, in studies the reviewers called limited quality (Xia, Cochrane 2011)."
     },
     {
       "id": "qb_otherdx_001",
@@ -7740,7 +7740,7 @@
       "options": [
         {
           "key": "A",
-          "t": "Baby blues — mild postpartum mood changes are expected in the first 2 weeks and are self-limited.",
+          "t": "Baby blues — mild postpartum mood changes such as tearfulness and alternating laughing and crying are expected in the first 2 weeks, and the fact that she seemed fine yesterday supports a self-limited course.",
           "trap": {
             "name": "Baby blues by default",
             "note": "Baby blues involves mild mood lability without functional impairment and certainly without psychotic features or confusion; the presentation here — new perceptual disturbance, delusions, and confusion — is not baby blues."
@@ -7748,7 +7748,7 @@
         },
         {
           "key": "B",
-          "t": "Postpartum depression — the mood lability and behavioral change represent a perinatal major depressive episode.",
+          "t": "Postpartum depression — the mood lability and behavioral change represent a perinatal major depressive episode, and the religious content reflects the guilt and worthlessness that commonly accompany depression after delivery.",
           "trap": {
             "name": "Postpartum depression default",
             "note": "Postpartum depression does not include psychotic features, delusions, or confusion in its non-psychotic form; the abrupt-onset psychosis with waxing-and-waning course within days of delivery is postpartum psychosis — a different and urgent entity."
@@ -7761,7 +7761,7 @@
         },
         {
           "key": "D",
-          "t": "Medical emergency — new psychosis postpartum indicates eclampsia or infection until proven otherwise.",
+          "t": "Medical emergency — new psychosis postpartum indicates eclampsia or infection until proven otherwise, so the workup and treatment belong with obstetrics, and psychiatric assessment can wait until a medical cause has been excluded.",
           "trap": {
             "name": "Medical cause only",
             "note": "Medical causes must be excluded (thyroid, infection, eclampsia) but the waxing-and-waning course with psychotic features centered on the infant in the first week postpartum is the postpartum psychosis picture — the clinical priority is both psychiatric emergency evaluation AND medical workup simultaneously."
@@ -7815,7 +7815,7 @@
       "options": [
         {
           "key": "A",
-          "t": "Somatic symptom disorder requires that the symptoms have no identifiable organic cause — the diagnosis is made only after medical explanation is definitively excluded.",
+          "t": "Somatic symptom disorder requires that the symptoms have no identifiable organic cause — the diagnosis is made only after medical explanation is definitively excluded, so her negative workup is what allows the diagnosis to be considered here.",
           "trap": {
             "name": "SSD = medically unexplained",
             "note": "This is the pre-DSM-5 framing — DSM-5-TR shifted the definition of SSD away from 'medically unexplained' to focus on the excessive psychological response; the symptom may or may not be medically explained."
@@ -7823,7 +7823,7 @@
         },
         {
           "key": "B",
-          "t": "Somatic symptom disorder requires at least 3 distinct somatic complaints across different organ systems.",
+          "t": "Somatic symptom disorder requires at least 3 distinct somatic complaints across different organ systems — with chest pain and fatigue alone she falls short, however much time she spends on her symptoms, until a third complaint appears.",
           "trap": {
             "name": "Multiple organ systems required",
             "note": "The DSM-5-TR criterion is ≥1 distressing somatic symptom plus excessive thoughts/feelings/behaviors — not a minimum number of symptoms or organ systems; one symptom with excessive response qualifies."
@@ -7831,7 +7831,7 @@
         },
         {
           "key": "C",
-          "t": "These complaints are best diagnosed as illness anxiety disorder because the patient's main symptom is health preoccupation rather than multiple somatic symptoms.",
+          "t": "These complaints are best diagnosed as illness anxiety disorder because the patient's main symptom is health preoccupation rather than multiple somatic symptoms — the hours she spends each day researching health threats are the core feature that defines that diagnosis rather than somatic symptom disorder.",
           "trap": {
             "name": "Preoccupation = IAD not SSD",
             "note": "Illness anxiety disorder (IAD) features preoccupation with having a disease with minimal somatic symptoms — this patient has distressing somatic symptoms (chest pain, fatigue) plus the excessive cognitive response; this fits SSD, not IAD."
@@ -8017,15 +8017,12 @@
       "options": [
         {
           "key": "A",
-          "t": "This is a panic disorder episode — the hyperventilation and trembling meet the physiological criteria for a panic attack.",
-          "trap": {
-            "name": "Symptoms match panic",
-            "note": "While the symptoms overlap with panic, applying a Western diagnostic label before exploring cultural context risks misdiagnosis; the episodic, stress-triggered, interpersonally mediated presentation with full recovery is classic for ataque de nervios, a culturally recognized pattern."
-          }
+          "t": "This may be ataque de nervios — a Latino cultural concept of distress characterized by trembling, shouting, hyperventilation, and sometimes falling, typically precipitated by family stress; cultural inquiry is essential before applying a Western diagnostic label.",
+          "c": true
         },
         {
           "key": "B",
-          "t": "This is a functional neurological disorder — the shouting and falling indicate a non-epileptic seizure.",
+          "t": "This is a functional neurological disorder — the shouting and falling with normal vital signs and a quick recovery indicate a non-epileptic seizure, and video EEG monitoring should be arranged before anything else is explored.",
           "trap": {
             "name": "Motor symptoms = functional seizure",
             "note": "Functional neurological disorder requires positive examination signs and an individual assessment; without those, attributing a culturally patterned episode to conversion is premature and bypasses cultural context."
@@ -8033,12 +8030,15 @@
         },
         {
           "key": "C",
-          "t": "This may be ataque de nervios — a Latino cultural concept of distress characterized by trembling, shouting, hyperventilation, and sometimes falling, typically precipitated by family stress; cultural inquiry is essential before applying a Western diagnostic label.",
-          "c": true
+          "t": "This is a panic disorder episode — the hyperventilation and trembling meet the physiological criteria for a panic attack, and full recovery within 30 minutes fits that time course, so an SSRI and breathing retraining are the next steps.",
+          "trap": {
+            "name": "Symptoms match panic",
+            "note": "While the symptoms overlap with panic, applying a Western diagnostic label before exploring cultural context risks misdiagnosis; the episodic, stress-triggered, interpersonally mediated presentation with full recovery is classic for ataque de nervios, a culturally recognized pattern."
+          }
         },
         {
           "key": "D",
-          "t": "This is malingering — the rapid recovery and interpersonal context suggest the episode served a social function.",
+          "t": "This is malingering — the rapid recovery, the normal vital signs, and the way the episodes follow family arguments suggest the episode served a social function, so the team should avoid reinforcing it with extra attention, medication, or an admission, and discharge her once she is calm.",
           "trap": {
             "name": "Socially embedded = malingering",
             "note": "Cultural idioms of distress may serve interpersonal functions within their cultural context without constituting malingering — applying malingering to a culturally recognized pattern without adequate assessment is both inaccurate and harmful."
@@ -8145,7 +8145,7 @@
       "options": [
         {
           "key": "A",
-          "t": "The EPDS is not validated for postpartum use — use the PHQ-9 instead.",
+          "t": "The EPDS is not validated for use in the postpartum period, so a score of 14 cannot be interpreted — repeat the screen with the PHQ-9, which is the appropriate instrument for postpartum mothers, before deciding on treatment.",
           "trap": {
             "name": "EPDS not validated postpartum",
             "note": "The EPDS is specifically designed and validated for postpartum screening; this is factually incorrect."
@@ -8153,20 +8153,20 @@
         },
         {
           "key": "B",
-          "t": "A score of 14 on the EPDS requires hospitalization — outpatient sertraline is below the level of care indicated.",
+          "t": "The EPDS screens for depression and anxiety but does NOT detect psychotic or manic symptoms — explicitly ask about hallucinations, delusions, and manic symptoms before assuming postpartum depression rather than psychosis or bipolar relapse.",
+          "c": true
+        },
+        {
+          "key": "C",
+          "t": "A score of 14 on the EPDS is above the threshold that calls for inpatient care — outpatient sertraline is below the level of care indicated, so she should be admitted for monitoring and have her treatment started on the unit rather than in clinic.",
           "trap": {
             "name": "EPDS score mandates hospitalization",
             "note": "EPDS scores guide clinical decisions but do not directly mandate a specific level of care; the clinical picture (function, safety, psychotic features) determines disposition."
           }
         },
         {
-          "key": "C",
-          "t": "The EPDS screens for depression and anxiety but does NOT detect psychotic or manic symptoms — explicitly ask about hallucinations, delusions, and manic symptoms before assuming postpartum depression rather than psychosis or bipolar relapse.",
-          "c": true
-        },
-        {
           "key": "D",
-          "t": "Sertraline is contraindicated in the first 4 weeks postpartum — the student should recommend a different SSRI.",
+          "t": "Sertraline is contraindicated in the first 4 weeks postpartum — the student should recommend a different SSRI and hold off on starting it until she is past that early window, then reassess her symptoms with a repeat EPDS.",
           "trap": {
             "name": "Sertraline contraindicated postpartum",
             "note": "Sertraline and escitalopram are specifically mentioned in the page as usual first-line SSRIs for perinatal depression; there is no 4-week postpartum contraindication."
@@ -9528,14 +9528,14 @@
         "label": "Open the Family Therapy Modalities page",
         "href": "?page=family_modalities.md"
       },
-      "stem": "A young man with schizophrenia is being discharged to his parents. Which family intervention has the best evidence for reducing his relapse risk?",
+      "stem": "A young woman with schizophrenia is being discharged to her parents. Which family intervention has the best evidence for reducing her relapse risk?",
       "options": [
         {
           "key": "A",
           "t": "Keeping illness discussion out of the discharge plan",
           "trap": {
             "name": "Avoidance trap",
-            "note": "Silence does not lower expressed emotion or relapse; structured psychoeducation does."
+            "note": "Avoiding the illness conversation is not an intervention; structured family psychoeducation is the approach with relapse evidence."
           }
         },
         {
@@ -9560,9 +9560,9 @@
           }
         }
       ],
-      "why": "Family psychoeducation and multifamily group approaches reduce relapse in schizophrenia, largely by lowering expressed emotion and improving problem-solving and support.",
+      "why": "Avoidance trap, Isolation trap, and Wrong-target trap each leave the family out. Family psychoeducation, including multifamily groups, is the default highest-evidence family approach: psychoeducation alone had a 12-month relapse odds ratio of 0.18 versus treatment as usual (Rodolico 2022). How it works is not established — lowering expressed emotion and improving problem-solving are proposed mechanisms, not demonstrated ones.",
       "pearl": "Family psychoeducation reduces schizophrenia relapse — the evidence-based family intervention.",
-      "evidence": "family_modalities.md — Family psychoeducation and relapse prevention."
+      "evidence": "family_modalities.md — OR 0.18 (95% CI 0.12–0.27) — versus treatment as usual at 12 months, every one of 11 family-intervention models except crisis-oriented interventions and family psychoeducation of two sessions or fewer significantly reduced relapse, with odds ratios from 0.18 for family psychoeducation alone to 0.63 for community-based interventions involving family members; the review's confidence in its estimates ranged from moderate to very low across comparisons"
     },
     {
       "id": "qb_rel_015",
@@ -10719,6 +10719,112 @@
       "why": "Two or more distinct personality states plus recurrent amnesia beyond ordinary forgetting, strongly associated with severe early trauma, defines dissociative identity disorder — commonly confused with (but distinct from) schizophrenia.",
       "pearl": "DID = ≥2 distinct identity states + amnesia, linked to severe early trauma; not schizophrenia.",
       "evidence": "t_dissociative.md — Dissociative identity disorder."
+    },
+    {
+      "id": "qb_saf_017",
+      "status": "attested",
+      "type": "sba",
+      "category": "safety",
+      "competency": [
+        "next-step",
+        "safety"
+      ],
+      "difficulty": 1,
+      "pages": [
+        "safety_events.md"
+      ],
+      "link": {
+        "label": "Open the Safety Events page",
+        "href": "?page=safety_events.md"
+      },
+      "stem": "During the evening medication round on an inpatient psychiatric unit, a 44-year-old man looks into the cup he was handed and says, \"That isn't my pill.\" The nurse finds the cup was poured for the patient in the next room. He has swallowed nothing and feels well. The nurse thanks him, gives him the right cup and moves on. A medical student is the only other witness. What is the student's best next step?",
+      "options": [
+        {
+          "key": "A",
+          "t": "Take no further action, because the error was caught and he was not harmed",
+          "trap": {
+            "name": "No harm, no report",
+            "note": "A near miss shows the same weak spot as an injury; only chance made the difference."
+          }
+        },
+        {
+          "key": "B",
+          "t": "Tell the supervising resident now and ask who is filing a safety report",
+          "c": true
+        },
+        {
+          "key": "C",
+          "t": "Write a note in his chart stating that the nurse made a medication error",
+          "trap": {
+            "name": "Chart as blame record",
+            "note": "The chart holds facts about his care, as the supervisor directs; it does not assign fault."
+          }
+        },
+        {
+          "key": "D",
+          "t": "Mention it to the clerkship director at the end-of-rotation evaluation",
+          "trap": {
+            "name": "Report later",
+            "note": "Telling someone and reporting both happen the same day, while the facts are fresh."
+          }
+        }
+      ],
+      "why": "\"No harm, no report\" misses that this is a near miss: it could have hurt someone, and only chance prevented it. \"Chart as blame record\" confuses the medical record with the safety report. \"Report later\" loses the facts and leaves the next patient exposed. The student tells the supervisor now and makes sure someone is putting in the report.",
+      "pearl": "A near miss is a free lesson. Report it.",
+      "evidence": "safety_events.md 'In 30 seconds' — Report near misses too. The cup was wrong, and only luck stopped the harm. The next patient may not look."
+    },
+    {
+      "id": "qb_saf_018",
+      "status": "draft",
+      "type": "sba",
+      "category": "safety",
+      "competency": [
+        "safety",
+        "psychosocial"
+      ],
+      "difficulty": 2,
+      "pages": [
+        "safety_events.md"
+      ],
+      "link": {
+        "label": "Open the Safety Events page",
+        "href": "?page=safety_events.md"
+      },
+      "stem": "A 63-year-old woman on an inpatient psychiatric unit is found sitting on a wet bathroom floor at 02:10. She has no injury. At the morning debrief, the team learns that the floor had been mopped and the warning sign was locked in a closet overnight. The attending asks the medical student to suggest one improvement. Which suggestion is best?",
+      "options": [
+        {
+          "key": "A",
+          "t": "Remind the night staff to watch patients more carefully after midnight",
+          "trap": {
+            "name": "Be more careful",
+            "note": "A reminder leaves the wet floor and the locked closet exactly as they were."
+          }
+        },
+        {
+          "key": "B",
+          "t": "Ask the person who mopped the floor to explain the lapse to the group",
+          "trap": {
+            "name": "Find the culprit",
+            "note": "Blaming one person hides the condition anyone on that shift could have met."
+          }
+        },
+        {
+          "key": "C",
+          "t": "Keep a warning sign where night staff can reach it when floors are mopped",
+          "c": true
+        },
+        {
+          "key": "D",
+          "t": "Close the review, because she was not injured and falls are common here",
+          "trap": {
+            "name": "No harm, no report",
+            "note": "A low-harm event still shows where the next injury could happen."
+          }
+        }
+      ],
+      "why": "\"Be more careful\" is not a system fix. \"Find the culprit\" assigns blame and teaches the team to stay quiet. \"No harm, no report\" wastes the lesson. The best suggestion changes the setup: it answers the condition that contributed, a warning sign nobody could reach.",
+      "pearl": "\"Be more careful\" is not a system fix. Change the setup.",
+      "evidence": "safety_events.md 'Remember' — \"Be more careful\" is not a system fix. Change the setup."
     }
   ]
 }

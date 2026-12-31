@@ -58,7 +58,7 @@ test('route renders announce the page and move focus to #content', () => {
 });
 
 test('Today, Path, Library, and Patient care resources are navigation tabs with one current page', () => {
-  assert.match(fdShell, /\{id:'today',label:'Today'\}/);
+  assert.match(fdShell, /\{id:'today',label:'This week'\}/);
   assert.match(fdShell, /\{id:'path',label:'Path'\}/);
   assert.match(fdShell, /\{id:'library',label:'Library'\}/);
   assert.match(fdShell, /\{id:'care',label:'Patient care resources',short:'Care'\}/);

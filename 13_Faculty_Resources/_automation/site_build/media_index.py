@@ -72,8 +72,26 @@ MEDICATION_SOURCE_PREFIX = "05_Psychopharmacology/"
 MAX_PER_SIDE = 2
 INDEX_VERSION = 1
 APPROVED = "approved"
-MAP_KEYS = {"_note", "status", "draftedAt", "weeks", "excluded", "unverified"}
+MAP_KEYS = {"_note", "status", "draftedAt", "weeks", "topics", "excluded", "unverified"}
 WEEK_KEYS = {"week", "anchor", "pairing", "podcastCategory", "listen", "family", "gap", "sites"}
+# "topics" (optional): the same entry shape as a week, anchored on a topic page rather than a
+# week's anchor reading, so a topic page (t_perinatal.md, violence.md, ...) can point straight at
+# the episodes that fit it. Validated, gated by the same map "status", capped by the same
+# MAX_PER_SIDE, signature-bound the same way; an anchor may appear once across weeks AND topics.
+TOPIC_KEYS = {"anchor", "podcastCategory", "listen", "family", "gap", "sites"}
+SECTIONS = (("weeks", WEEK_KEYS), ("topics", TOPIC_KEYS))
+
+
+def _map_entries(media_map):
+    """[(label, entry_keys, entry)] over weeks then topics, in file order; non-lists skipped
+    (validate() reports them)."""
+    out = []
+    for section, keys in SECTIONS:
+        items = media_map.get(section) if isinstance(media_map, dict) else None
+        if isinstance(items, list):
+            for index, entry in enumerate(items):
+                out.append(("%s[%d]" % (section, index), keys, entry))
+    return out
 # Signature-bound activation. One generated file per approved anchor page holds the COMPLETE
 # resolved recommendation that page renders (picks, titles, authors, descriptions, links and the
 # guidance lines), and shipped_pages.py lists it as that page's extraSource, so it is hashed into
@@ -245,6 +263,8 @@ def validate(media_map, episodes, books, shipped):
     weeks = media_map.get("weeks")
     if not isinstance(weeks, list):
         return errors + ["media_map.json: weeks must be a list"]
+    if "topics" in media_map and not isinstance(media_map["topics"], list):
+        return errors + ["media_map.json: topics must be a list"]
     pages = {page["slug"]: page for page in shipped["pages"]}
     # Items a curator or verifier WITHHELD (media_map.json "unverified"): a real-looking key that
     # failed verification end to end. Listing one there makes it unpickable until the entry is
@@ -264,12 +284,12 @@ def validate(media_map, episodes, books, shipped):
             else:
                 errors.append("media_map.json: unverified item %r names no isbn or episode" % (item,))
     seen_anchors = {}
-    for index, week in enumerate(weeks):
-        where = "media_map.json weeks[%d]" % index
+    for label, allowed, week in _map_entries(media_map):
+        where = "media_map.json %s" % label
         if not isinstance(week, dict):
             errors.append("%s: must be an object" % where)
             continue
-        for key in sorted(set(week) - WEEK_KEYS):
+        for key in sorted(set(week) - allowed):
             errors.append("%s: unknown key %r" % (where, key))
         anchor = week.get("anchor")
         where = "%s (anchor %s)" % (where, anchor)
@@ -277,8 +297,8 @@ def validate(media_map, episodes, books, shipped):
             errors.append("%s: anchor is not a shipped page" % where)
         else:
             if anchor in seen_anchors:
-                errors.append("%s: anchor already mapped by weeks[%d]" % (where, seen_anchors[anchor]))
-            seen_anchors[anchor] = index
+                errors.append("%s: anchor already mapped by %s" % (where, seen_anchors[anchor]))
+            seen_anchors[anchor] = label
             source = str(pages[anchor].get("source") or "")
             if source.startswith(MEDICATION_SOURCE_PREFIX):
                 errors.append("%s: anchor is a medication-workstream page" % where)
@@ -377,7 +397,7 @@ def resolved_records(media_map, episodes, books, topic_meta, shipped):
     related = (book_meta or {}).get("relatedTools") or []
     practice_page = pages.get(PRACTICE_TOOL)
     out = {}
-    for week in media_map["weeks"]:
+    for _label, _keys, week in _map_entries(media_map):
         if not _renders(week):
             continue
         anchor = week["anchor"]
@@ -436,7 +456,7 @@ def bound_sources(lib_root):
     if not isinstance(media_map, dict) or media_map.get("status") != APPROVED:
         return {}
     out = {}
-    for week in media_map.get("weeks") or []:
+    for _label, _keys, week in _map_entries(media_map):
         if isinstance(week, dict) and isinstance(week.get("anchor"), str) and _renders(week):
             out[week["anchor"]] = resolved_path(week["anchor"])
     return out

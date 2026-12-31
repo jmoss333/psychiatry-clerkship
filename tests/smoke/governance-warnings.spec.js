@@ -271,9 +271,12 @@ test.describe('risk-aware review status (shared shell)', () => {
 
     await page.locator('.fd-header .fd-searchbtn[data-fd-search]').click();
     await page.locator('.fd-searchpanel__input').fill(target.f);
-    const exactResults = page.locator('.fd-result[data-fd-open]');
-    await expect(exactResults).toHaveCount(1);
-    await expect(exactResults).toHaveAttribute('data-fd-open', target.f);
+    // The target's own row, not "the only row". Which page heads the pending queue is the
+    // faculty's state, and a file-name query may list a sibling beside it: maine_law.md also
+    // lists the Maine Law Navigator tool, so "exactly one result" went red the first time the
+    // Maine Law page was the target (#1335) while both rows carried the correct badge.
+    const targetResult = page.locator(`.fd-result[data-fd-open="${target.f}"]`);
+    await expect(targetResult).toHaveCount(1);
     const resultBadge = page.locator(
       `.fd-result[data-fd-open="${target.f}"] .governance-badge`,
     );

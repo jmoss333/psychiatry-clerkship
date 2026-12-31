@@ -55,9 +55,14 @@ common.apply_preview_headers(OUT, label="res")
 # ---- MS3-only tools (site_extras.MS3_EXTRA_TOOLS) ride along via the MS3 copytree above;
 # strip them so the resident site serves only its own prototypes (below). Declared once in
 # site_extras.py, so this strip cannot drift from the copy. Empty since 2026-09-25.
-from site_extras import MS3_EXTRA_TOOLS
+from site_extras import MS3_EXTRA_TOOLS, MS3_ONLY_PAGES
 for _src,_f,_t in MS3_EXTRA_TOOLS:
     _p=os.path.join(OUT,"tools",_f)
+    if os.path.exists(_p): os.remove(_p)
+
+# Manifest-registered MS3-only pages must not leak through the copytree.
+for _f in MS3_ONLY_PAGES:
+    _p=os.path.join(OUT,"content",_f)
     if os.path.exists(_p): os.remove(_p)
 
 # ---- Case of the Week: the MS3 case pages ride along via the MS3 copytree above; strip them so
@@ -85,6 +90,13 @@ RES_EXTRA=[
 # Fail closed (2026-08-01 audit): the copytree base means a missing resident-only
 # source would silently ship the inherited MS3 file under the resident nav title.
 common.copy_required_sources(RES_EXTRA, LIB, OUT+"/content", label="resident content")
+common.copy_required_sources(
+    [("14_Tracks/Resident/illustrations/evening-med-pass.webp", "evening-med-pass.webp")],
+    LIB, OUT+"/illustrations", label="resident MAR exercise")
+common.copy_required_sources(
+    [("14_Tracks/Resident/illustrations/fern-calendar.webp", "fern-calendar.webp")],
+    LIB, OUT+"/illustrations", label="resident illustrations",
+)
 
 # ---- CRISIS-CONTACT BLOCK on resident-only markdown ----------------------------------
 # The pages inherited via the MS3 copytree already carry the RENDERED block, because
@@ -112,7 +124,8 @@ _crisis_res_done=set()
 # strip/contrast passes so a resident-rendered block gets the same treatment its MS3
 # counterpart did.
 import pairings_block as _pairings
-_pair_res_data=_pairings.resolve(_pairings.load(LIB), LIB)
+import week_listening as _week_listening
+_pair_res_data=_pairings.resolve(_pairings.load(LIB), LIB, _week_listening.narrations(LIB,"res"))
 _pair_res_done=set()
 
 # ---- TOPIC HUB BLOCK on the resident side ------------------------------------------
@@ -187,8 +200,8 @@ if _crisis_res_gap:
 print("crisis block injected (resident-only pass):",len(_crisis_res_done),"content page(s)")
 
 # Resident-only markdown is written fresh above (not inherited via the copytree), so it
-# needs the same banner-strip + contrast fix every MS3 content page already received.
-common.strip_review_banners(OUT)
+# needs the same passes every MS3 content page already received: the claim anchors and the
+# contrast fix here, and the words about its own review once the tools below are in place too.
 # RES_EXTRA pages are copied from source AFTER the MS3 strip, so they need their own.
 _evidence_ids=[s.get("id") for s in json.load(open(OUT+"/evidence_registry.json",encoding="utf-8")).get("sources",[])]
 common.strip_claim_anchors(OUT, _evidence_ids)
@@ -210,6 +223,8 @@ for src,dst,_title in PROTO_TOOLS:
     pack_src=p[:-len(".html")]+".pack.json"
     if os.path.exists(pack_src):
         shutil.copyfile(pack_src, OUT+"/tools/"+dst[:-len(".html")]+".pack.json")
+common.strip_review_banners(OUT)
+common.label_facilitator_notes(OUT)
 
 # Apply the full shared page pass over the resident build. Idempotent, so the pages
 # inherited from the MS3 copytree are untouched and only the newly-written rp-* tools
@@ -291,6 +306,21 @@ if ix.count(_media_ms3_inline)!=1:
 ix=ix.replace(_media_ms3_inline,"var FD_MEDIA=%s;"%frontdoor_catalog._inline_json(_media_res))
 open(OUT+"/media_index.json","w",encoding="utf-8").write(_media_index.serialize(_media_res))
 print("media index (res): status=%s, %d page(s) render"%(_media_res["status"],len(_media_res["pages"])))
+# The Reader's "Listen" player (12_Media/narration/README.md): the copied index.html carries the MS3
+# narration index. Page names are shared but page text is not (welcome.md differs per site), so
+# swap in the resident index by matching the exact MS3 value, as FD_MEDIA does above. No files to
+# swap: the audio is served from the clerkship-listen bucket, not from the build.
+import narration_index as _narration_index
+_narr_edited=_narration_index.edited_since(LIB)
+_narr_ms3_inline="var FD_NARRATION=%s;"%frontdoor_catalog._inline_json(
+    _narration_index.inline(_narration_index.build_or_abort(LIB,"ms3"),edited=_narr_edited))
+_narr_res=_narration_index.build_or_abort(LIB,"res")
+if ix.count(_narr_ms3_inline)!=1:
+    print("BUILD ABORTED — the MS3 FD_NARRATION value is missing or duplicated in the copied index.html")
+    raise SystemExit(1)
+ix=ix.replace(_narr_ms3_inline,"var FD_NARRATION=%s;"%frontdoor_catalog._inline_json(
+    _narration_index.inline(_narr_res,edited=_narr_edited)))
+print("narration index (res): %d page(s) have a Listen player"%len(_narr_res["pages"]))
 # Today's "new this week" case row: the copied index.html carries the MS3 edition (build_deploy.py,
 # FD_COTW_NEWEST). Swap in the resident edition by matching that exact inlined value, so a drifted
 # needle aborts the build rather than announcing an MS3 page to residents.
@@ -299,6 +329,35 @@ if ix.count(_cotw_ms3_inline)!=1:
     print("BUILD ABORTED — the MS3 FD_COTW_NEWEST value is missing or duplicated in the copied index.html")
     raise SystemExit(1)
 ix=ix.replace(_cotw_ms3_inline,"var FD_COTW_NEWEST=%s;"%frontdoor_catalog._inline_json(_archive.newest(_archive_res_data,"res")))
+# Today's "Updated since you read it" rows: the copied index.html carries the MS3 list
+# (build_deploy.py, content_updates.py over MS3's built pages). Swap in the list derived from THIS
+# tree by matching that exact inlined value, so a resident never sees an MS3-only page announced
+# and a resident-only correction is not missed.
+import content_updates as _content_updates
+_updates_ms3_inline=_content_updates.inline(MS3+"/content")
+if ix.count(_updates_ms3_inline)!=1:
+    print("BUILD ABORTED — the MS3 FD_CONTENT_UPDATES value is missing or duplicated in the copied index.html")
+    raise SystemExit(1)
+ix=ix.replace(_updates_ms3_inline,_content_updates.inline(OUT+"/content"))
+print("content updates (res): %d marked page(s)"%len(_content_updates.derive(OUT+"/content")))
+# "Check yourself" questions ship to both sites from the copied index.html and JSON file. A resident
+# edition of a page may be worded differently, so prove its heading is there too.
+import reading_questions as _reading_questions
+try:
+    _reading_questions.check_headings(_reading_questions.load_placements(),OUT+"/content")
+except ValueError as _rq_err:
+    print("BUILD ABORTED (res) —",_rq_err)
+    raise SystemExit(1)
+# "This week's listening" (week_listening.py): the copied index.html carries the MS3 path's lists.
+# Swap in the ones for the resident path, derived from THIS tree, by matching that exact inlined
+# value.
+_wl_ms3_inline="var FD_WEEK_LISTENING=%s;"%frontdoor_catalog._inline_json(_week_listening.build_or_abort(LIB,MS3,"ms3")[0])
+_wl_index,_wl_left=_week_listening.build_or_abort(LIB,OUT,"res")
+if ix.count(_wl_ms3_inline)!=1:
+    print("BUILD ABORTED — the MS3 FD_WEEK_LISTENING value is missing or duplicated in the copied index.html")
+    raise SystemExit(1)
+ix=ix.replace(_wl_ms3_inline,"var FD_WEEK_LISTENING=%s;"%frontdoor_catalog._inline_json(_wl_index))
+print("week listening (res): %d week(s)%s"%(len(_wl_index),"; left out, not on this site: "+", ".join(_wl_left) if _wl_left else ""))
 # "Presenting tomorrow" (F4): the copied index.html carries the MS3 payload; swap in the resident
 # one by matching that exact inlined value, so a drifted needle aborts rather than offering MS3's
 # syndrome list (and its case titles) to residents.
@@ -371,13 +430,13 @@ nav=[
    {"t":"Core Reading List","f":"core_readings.md","k":"md"},
    {"t":"Supervision, EPAs & Teaching","f":"supervision_teaching.md","k":"md"}]},
  {"section":"Start the Encounter","items":[{"t":"Interview & MSE","f":"pg_interview.md","k":"md"},{"t":"Mental Status Exam","f":"mse.html","k":"tool"},{"t":"The Interview Circle","f":"interview-circle.html","k":"tool"},{"t":"The Interview Room — AI Standardized Patient","f":"sp-interview.html","k":"tool"},{"t":"Screeners: PHQ-9 & GAD-7","f":"screeners.html","k":"tool"},{"t":"Which Scale?","f":"scale-chooser.html","k":"tool"}]},
- {"section":"Understand the Problem","items":[{"t":"Differential Dx Scaffolds","f":"ddx.md","k":"md"},{"t":"Diagnostic Reasoning Workbench","f":"diagnostic-reasoning.html","k":"tool"},{"t":"Formulation & DDx","f":"pg_formulation.md","k":"md"},{"t":"Case Formulation","f":"case_formulation.md","k":"md"},{"t":"Medical Workup & Mimics","f":"medical_workup.md","k":"md"},{"t":"Mood","f":"t_mood.md","k":"md"},{"t":"Psychosis","f":"t_psychosis.md","k":"md"},{"t":"Anxiety/Trauma/OCD","f":"t_anxiety.md","k":"md"},{"t":"Personality","f":"t_personality.md","k":"md"},{"t":"Substance Use","f":"t_sud.md","k":"md"},{"t":"Geriatric","f":"t_geri.md","k":"md"},{"t":"Perinatal","f":"t_perinatal.md","k":"md"},{"t":"Neurodevelopmental Disorders","f":"t_neurodev.md","k":"md"},{"t":"Eating Disorders","f":"t_eating.md","k":"md"}]},
- {"section":"Assess Safety and Acuity","pinned":True,"items":[{"t":"Suicide Risk & Safety","f":"pg_suicide.md","k":"md"},{"t":"Suicide Risk & Safety Planning","f":"suicide.md","k":"md"},{"t":"Columbia C-SSRS — Official Form & Training","f":"cssrs.html","k":"tool"},{"t":"Violence Risk","f":"violence.md","k":"md"},{"t":"Violence Risk (FRST)","f":"violence.html","k":"tool"},{"t":"Agitation & Restraint","f":"agitation.md","k":"md"},{"t":"Agitation Ladder — PRN Trainer","f":"rp-agitation.html","k":"tool"},{"t":"Catatonia","f":"catatonia.md","k":"md"},{"t":"Bush-Francis Catatonia Scale (BFCRS) — Official Form & Training","f":"bfcrs.html","k":"tool"},{"t":"Hyperthermia & Toxidromes","f":"toxidromes.md","k":"md"},{"t":"Delirium","f":"delirium.md","k":"md"},{"t":"Withdrawal: COWS Tool · CIWA-Ar Official Form & Training","f":"withdrawal.html","k":"tool"},{"t":"Decisional Capacity","f":"capacity.html","k":"tool"},{"t":"Consult Questions: Capacity, Delirium, Catatonia, Withdrawal","f":"exp_consult.md","k":"md"},{"t":"C-L: Emergencies, Tox & Capacity (Numbers)","f":"cl_reference.md","k":"md"},{"t":"Inpatient Systems & Med-Legal","f":"systems_medlegal.md","k":"md"},{"t":"Maine Law & Capacity: Statute Navigator","f":"maine_law.md","k":"md"},{"t":"Maine Law Navigator","f":"maine-law-navigator.html","k":"tool"}]},
+ {"section":"Understand the Problem","items":[{"t":"Differential Dx Scaffolds","f":"ddx.md","k":"md"},{"t":"Diagnostic Reasoning Workbench","f":"diagnostic-reasoning.html","k":"tool"},{"t":"Formulation & DDx","f":"pg_formulation.md","k":"md"},{"t":"Case Formulation","f":"case_formulation.md","k":"md"},{"t":"Medical Workup & Mimics","f":"medical_workup.md","k":"md"},{"t":"Mood","f":"t_mood.md","k":"md"},{"t":"Psychosis","f":"t_psychosis.md","k":"md"},{"t":"Anxiety/Trauma/OCD","f":"t_anxiety.md","k":"md"},{"t":"Anxiety in Clinic: GAD & Phobias","f":"t_gad.md","k":"md"},{"t":"Personality","f":"t_personality.md","k":"md"},{"t":"Substance Use","f":"t_sud.md","k":"md"},{"t":"Geriatric","f":"t_geri.md","k":"md"},{"t":"Perinatal","f":"t_perinatal.md","k":"md"},{"t":"Neurodevelopmental Disorders","f":"t_neurodev.md","k":"md"},{"t":"Eating Disorders","f":"t_eating.md","k":"md"}]},
+ {"section":"Assess Safety and Acuity","pinned":True,"items":[{"t":"Suicide Risk & Safety","f":"pg_suicide.md","k":"md"},{"t":"Suicide Risk & Safety Planning","f":"suicide.md","k":"md"},{"t":"Columbia C-SSRS — Official Form & Training","f":"cssrs.html","k":"tool"},{"t":"Violence Risk","f":"violence.md","k":"md"},{"t":"Safety Events: What to Report and How","f":"safety_events.md","k":"md"},{"t":"Violence Risk (FRST)","f":"violence.html","k":"tool"},{"t":"Agitation & Restraint","f":"agitation.md","k":"md"},{"t":"Restraint & Seclusion: Practice Case","f":"restraint_case.md","k":"md"},{"t":"Agitation Ladder — PRN Trainer","f":"rp-agitation.html","k":"tool"},{"t":"Catatonia","f":"catatonia.md","k":"md"},{"t":"Bush-Francis Catatonia Scale (BFCRS) — Official Form & Training","f":"bfcrs.html","k":"tool"},{"t":"Hyperthermia & Toxidromes","f":"toxidromes.md","k":"md"},{"t":"Delirium","f":"delirium.md","k":"md"},{"t":"Withdrawal: COWS Tool · CIWA-Ar Official Form & Training","f":"withdrawal.html","k":"tool"},{"t":"Decisional Capacity","f":"capacity.html","k":"tool"},{"t":"Consult Questions: Capacity, Delirium, Catatonia, Withdrawal","f":"exp_consult.md","k":"md"},{"t":"C-L: Emergencies, Tox & Capacity (Numbers)","f":"cl_reference.md","k":"md"},{"t":"Inpatient Systems & Med-Legal","f":"systems_medlegal.md","k":"md"},{"t":"Maine Law & Capacity: Statute Navigator","f":"maine_law.md","k":"md"},{"t":"Maine Law Navigator","f":"maine-law-navigator.html","k":"tool"}]},
  {"section":"Make a Plan","items":[{"t":"Psychopharmacology Primer","f":"psychopharm_primer.md","k":"md"},{"t":"Advanced Psychopharmacology","f":"adv_psychopharm.md","k":"md"},{"t":"Medication Monitoring & Labs","f":"med_monitoring.md","k":"md"},{"t":"Protocol Library","f":"protocol_library.md","k":"md"},{"t":"Algorithms & Decision Aids","f":"decision-aids.html","k":"tool"},{"t":"Interaction Cards — One Action","f":"interaction-cards.html","k":"tool"},{"t":"Psychiatric Pharmacy","f":"pharmacy.html","k":"tool"},{"t":"Nutrition & Metabolic Health","f":"nutrition_metabolic.md","k":"md"}]},
  {"section":"Communicate with Patients","items":[{"t":"What Do You Say Next?","f":"communication-practice.html","k":"tool"},{"t":"Psychotherapies at a Glance","f":"psychotherapy.md","k":"md"},{"t":"Motivational Interviewing","f":"motivational_interviewing.md","k":"md"},{"t":"Brief Psychotherapy on the Unit","f":"brief_psychotherapy.md","k":"md"},{"t":"Therapy on the Unit","f":"therapy_on_the_unit.md","k":"md"},{"t":"Five Good Minutes — Brief Psych Coach","f":"rp-brief-psych.html","k":"tool"},{"t":"Reflection & Identity","f":"reflection.html","k":"tool"}]},
- {"section":"Work with Family and Systems","items":[{"t":"Family Systems Practice","f":"family-systems.html","k":"tool"},{"t":"Family Conversation Simulator","f":"family-meeting-sim.html","k":"tool"},{"t":"I Need Collateral: 10-Minute Workflow","f":"collateral_workflow.md","k":"md"},{"t":"Family & Discharge","f":"exp_family.md","k":"md"},{"t":"Family Meeting Playbook (90-min)","f":"family_playbook.md","k":"md"},{"t":"Family Therapy Modalities","f":"family_modalities.md","k":"md"}]},
+ {"section":"Work with Family and Systems","items":[{"t":"Family Systems Practice","f":"family-systems.html","k":"tool"},{"t":"Family Conversation Simulator","f":"family-meeting-sim.html","k":"tool"},{"t":"The Next Sentence: Family Listening Lab","f":"family-listening-lab.html","k":"tool"},{"t":"Family Turn Map: Give Maya Her Turn Back","f":"family-turn-map.html","k":"tool"},{"t":"Three Chairs","f":"three-chairs.html","k":"tool"},{"t":"De-escalation Rehearsal","f":"deescalation-rehearsal.html","k":"tool"},{"t":"I Need Collateral: 10-Minute Workflow","f":"collateral_workflow.md","k":"md"},{"t":"Family & Discharge","f":"exp_family.md","k":"md"},{"t":"Family Meeting Playbook (90-min)","f":"family_playbook.md","k":"md"},{"t":"Family Therapy Modalities","f":"family_modalities.md","k":"md"}]},
  {"section":"Present and Work with the Team","items":[{"t":"Documentation & Oral Presentation","f":"doc_oral.md","k":"md"},{"t":"Treatment Team Rounding Prep","f":"oral.html","k":"tool"},{"t":"High-Yield Rounds Questions","f":"rounds_questions.md","k":"md"},{"t":"Post-Event Learning Huddle (2 min)","f":"rp-post-event-huddle.html","k":"tool"}]},
- {"section":"Practice and Exam Prep","items":[{"t":"Practice Questions — Question Bank","f":"question-bank-practice.html","k":"tool"},{"t":"Case Journeys","f":"one-patient-six-weeks.html","k":"tool"},{"t":"Daily Review (Spaced Repetition)","f":"review.html","k":"tool"},{"t":"Board-Style Question Bank","f":"shelf-mode.html","k":"tool","hidden":True},{"t":"Canon Quiz — 200-Paper Spine","f":"rp-canon-quiz.html","k":"tool"},{"t":"Rapid Review — Buzzwords","f":"rapid_review.md","k":"md"},{"t":"Landmark Trials — Listen & Test","f":"landmark_trials.md","k":"md"},{"t":"Anki Flashcard Decks","f":"anki.md","k":"md"}]},
+ {"section":"Practice and Exam Prep","items":[{"t":"Practice Questions — Question Bank","f":"question-bank-practice.html","k":"tool"},{"t":"Case Journeys","f":"one-patient-six-weeks.html","k":"tool"},{"t":"What’s Behind the Pacing?","f":"pacing-case.html","k":"tool"},{"t":"Daily Review (Spaced Repetition)","f":"review.html","k":"tool"},{"t":"Board-Style Question Bank","f":"shelf-mode.html","k":"tool","hidden":True},{"t":"Canon Quiz — 200-Paper Spine","f":"rp-canon-quiz.html","k":"tool"},{"t":"Rapid Review — Buzzwords","f":"rapid_review.md","k":"md"},{"t":"Landmark Trials — Listen & Test","f":"landmark_trials.md","k":"md"},{"t":"Anki Flashcard Decks","f":"anki.md","k":"md"}]},
  {"section":"Case of the Week","items":[{"t":"Index — All Cases","f":"cotw_index.md","k":"md"}]+[{"t":w["label"],"f":_cotw_slug(w,"res"),"k":"md"} for w in _cotw_weeks]},
  {"section":"Evidence and Reference","items":[{"t":"Evidence-Based Inpatient Psychiatry","f":"evidence_inpatient.md","k":"md"},{"t":"How We Know","f":"how-we-know.html","k":"tool"},{"t":"The Therapy Reading Room","f":"therapy_reading_room.md","k":"md"},{"t":"The Psychiatry Canon (200)","f":"canon_200.md","k":"md"},{"t":"Book Library","f":"book_library.md","k":"md"},{"t":"Podcast Library (Psychiatry & Psychotherapy)","f":"podcast_library.md","k":"md"}]+_HIDDEN_INHERITED},
  {"section":"Feedback","items":[{"t":"Improve this library — send feedback","f":"feedback.html","k":"tool"},{"t":"Faculty: Curate a rotation edition","f":"rotation-curator.html","k":"tool","hidden":True}]},
@@ -668,6 +727,9 @@ common.inject_review_qb_inventory(
     review_companions.feed_bytes(Path(LIB), "res")
 )
 common.inject_review_source_digests(Path(OUT))
+
+# ---------- SLIM SHELL ----------
+common.slim_shell(OUT)
 
 # ---------- SERVICE WORKER ----------
 # Very end of the artifact steps: the resident build starts as a copytree of

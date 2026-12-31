@@ -1,4 +1,6 @@
+import contextlib
 import importlib.util
+import io
 import json
 import shutil
 import subprocess
@@ -6,6 +8,7 @@ import sys
 import tempfile
 import tomllib
 import unittest
+import urllib.error
 from pathlib import Path
 from unittest import mock
 
@@ -1393,6 +1396,185 @@ class SurveillanceMaintenanceTests(unittest.TestCase):
                 self.assertIn("--issues-json", commands)
                 self.assertIn("report_branch.py publish", commands)
                 self.assertNotIn("git push", commands)
+
+
+class OpenAlexFallbackTests(unittest.TestCase):
+    """An exact OpenAlex match stands in for doi.org / NCBI only when they cannot be reached.
+
+    doi.org is the authority on whether a DOI resolves. When it answers "not found" the link a
+    learner clicks is dead, whatever an index says, so OpenAlex is never asked to overrule it.
+    """
+
+    DOI = "10.1000/example"
+    UNREACHABLE = (False, "broken-link", None, None, "doi.org unreachable after retries: timed out")
+
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
+        page = self.root / "07_Evidence_and_Reading" / "evidence.md"
+        page.parent.mkdir(parents=True)
+        self.page = page
+
+    def check(self, text, primary, openalex):
+        """Run check_citations with the primary route stubbed and OpenAlex's reply scripted.
+
+        `openalex` is the JSON body OpenAlex returns, raw bytes, or an exception to raise.
+        Returns (findings, checked, printed, urls OpenAlex was asked for).
+        """
+        self.page.write_text(text, encoding="utf-8")
+        asked, checked, printed = [], [], io.StringIO()
+
+        def urlopen(request, timeout=None):
+            asked.append(request.full_url)
+            if isinstance(openalex, Exception):
+                raise openalex
+            body = openalex if isinstance(openalex, bytes) else json.dumps(openalex).encode()
+            return io.BytesIO(body)
+
+        with (
+            mock.patch.object(run_citation_check, "classify_doi", return_value=primary),
+            mock.patch.object(run_citation_check, "classify", return_value=primary),
+            mock.patch.object(run_citation_check.urllib.request, "urlopen", urlopen),
+            mock.patch.object(run_citation_check.time, "sleep"),
+            contextlib.redirect_stdout(printed),
+        ):
+            findings = run_citation_check.check_citations(self.root, checked)
+        return findings, checked, printed.getvalue(), asked
+
+    def test_exact_doi_match_counts_when_doi_org_is_unreachable(self):
+        findings, checked, printed, asked = self.check(
+            "Evidence DOI 10.1000/Example.",
+            self.UNREACHABLE,
+            {"id": "https://openalex.org/W1", "doi": "https://doi.org/10.1000/example",
+             "is_retracted": False},
+        )
+        self.assertEqual(findings, [])
+        self.assertEqual(checked, ["doi:10.1000/Example"])
+        self.assertEqual(len(asked), 1)
+        self.assertTrue(asked[0].startswith("https://api.openalex.org/works/doi:10.1000/Example"))
+        self.assertIn("doi:10.1000/Example", printed)
+        self.assertIn("OpenAlex", printed)
+
+    def test_exact_pmid_match_counts_when_ncbi_is_unreachable(self):
+        findings, checked, _printed, asked = self.check(
+            "PMID: 14992971",
+            (False, "broken-link", 502, None, "http 502"),
+            {"id": "https://openalex.org/W2", "doi": None, "is_retracted": False,
+             "ids": {"pmid": "https://pubmed.ncbi.nlm.nih.gov/14992971"}},
+        )
+        self.assertEqual(findings, [])
+        self.assertEqual(checked, ["pmid:14992971"])
+        self.assertTrue(asked[0].startswith("https://api.openalex.org/works/pmid:14992971"))
+
+    def test_openalex_cannot_overrule_a_doi_that_doi_org_says_does_not_exist(self):
+        findings, _checked, _printed, asked = self.check(
+            "Evidence DOI 10.1000/example.",
+            (False, "broken-link", 404, None, "doi.org http 404"),
+            {"id": "https://openalex.org/W1", "doi": "https://doi.org/10.1000/example",
+             "is_retracted": False},
+        )
+        self.assertEqual([f["source_id"] for f in findings], ["doi:10.1000/example"])
+        self.assertEqual(asked, [])
+
+    def test_a_different_work_is_not_a_match(self):
+        findings, _checked, _printed, _asked = self.check(
+            "Evidence DOI 10.1000/example.",
+            self.UNREACHABLE,
+            {"id": "https://openalex.org/W1", "doi": "https://doi.org/10.1000/example.2",
+             "is_retracted": False},
+        )
+        self.assertEqual([f["change_type"] for f in findings], ["broken-link"])
+
+    def test_a_retracted_match_is_reported_not_accepted(self):
+        findings, _checked, _printed, _asked = self.check(
+            "Evidence DOI 10.1000/example.",
+            self.UNREACHABLE,
+            {"id": "https://openalex.org/W1", "doi": "https://doi.org/10.1000/example",
+             "is_retracted": True},
+        )
+        self.assertEqual([f["change_type"] for f in findings], ["retracted"])
+        self.assertIn("OpenAlex marks this work retracted", findings[0]["recommended_action"])
+
+    def test_no_usable_openalex_answer_leaves_the_finding_standing(self):
+        for name, reply in {
+            "unreachable": urllib.error.URLError("blocked"),
+            "not found": urllib.error.HTTPError("u", 404, "Not Found", {}, None),
+            "not json": b"<html>busy</html>",
+            "no identifier": {"id": "https://openalex.org/W1"},
+        }.items():
+            with self.subTest(name):
+                findings, _checked, _printed, asked = self.check(
+                    "Evidence DOI 10.1000/example.", self.UNREACHABLE, reply)
+                self.assertEqual([f["change_type"] for f in findings], ["broken-link"])
+                self.assertEqual(len(asked), 1)
+
+
+class CitationScanTests(unittest.TestCase):
+    def test_a_colon_after_a_bracketed_doi_is_not_part_of_the_doi(self):
+        # "(doi:10.1002/14651858.CD000088.pub3):" filed #1511 and #1512 against live papers.
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / "12_Media" / "narration" / "x.listen.md"
+            page.parent.mkdir(parents=True)
+            page.write_text("Pharoah (doi:10.1002/14651858.CD000088.pub3): said", encoding="utf-8")
+            found = [ident for _k, ident, _u, _p in
+                     run_citation_check.scan_curriculum_citations(tmp)]
+        self.assertEqual(found, ["10.1002/14651858.CD000088.pub3"])
+
+
+class SourceIntegrityWiringTests(unittest.TestCase):
+    """The weekly job asks about registry sources and about every other cited paper. Each half
+    files what it found whatever happens to the other, and the receipt the monthly review ages
+    is written only when both looked."""
+
+    ROW = {"pmid": "5", "doi": "", "licensesClaims": False, "recordedCorrectionStatus": "none-known",
+           "supersededBy": [], "worst": "P1",
+           "findings": [{"kind": "retracted", "severity": "P1",
+                         "signal": {"via": "pubmed", "refSource": "J. 2020"}}]}
+    COUNTS = {"sourcesDeclared": 1, "sourcesIdentified": 1, "pubmedExamined": 1, "crossrefExamined": 0,
+              "unverifiableById": [], "doiNotInCrossref": [], "sourcesWithFindings": 1,
+              "findingCounts": {"P0": 0, "P1": 1, "P2": 0}}
+
+    def run_job(self, registry_error=None, cited_error=None):
+        module = run_citation_check._integrity_module()
+        registry = {**self.COUNTS, "rows": [{**self.ROW, "id": "in-registry"}]}
+        cited = {**self.COUNTS, "filesRead": 2, "identifiersFound": 9, "identifiersInRegistry": 8,
+                 "pmcNotInPubmed": [],
+                 "rows": [{**self.ROW, "id": "pmid:5", "citedIn": ["03_Core_Topics/a.md"]}]}
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            mock.patch.object(module, "examine", side_effect=registry_error, return_value=registry),
+            mock.patch.object(module, "examine_cited", side_effect=cited_error, return_value=cited) as asked,
+            mock.patch.object(run_citation_check, "_integrity_module", return_value=module),
+            contextlib.redirect_stdout(io.StringIO()),
+            contextlib.redirect_stderr(io.StringIO()),
+        ):
+            path = Path(tmp) / "receipt.json"
+            findings = run_citation_check.check_source_integrity(receipt_path=str(path))
+            receipt = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+        # The cited half subtracts what the registry covers, so it must be handed all of it.
+        self.assertEqual(asked.call_args.args[0], module.load_registry())
+        return [(f["source_id"], f["change_type"]) for f in findings], findings, receipt
+
+    def test_both_halves_file_and_the_receipt_counts_both(self):
+        filed, findings, receipt = self.run_job()
+        self.assertEqual(filed, [("in-registry", "retracted"), ("pmid:5", "retracted")])
+        self.assertEqual(findings[1]["affects"], ["03_Core_Topics/a.md"])
+        self.assertEqual(receipt["sourcesDeclared"], 1)
+        self.assertEqual(receipt["citedPapers"]["identifiersFound"], 9)
+
+    def test_a_failed_cited_half_keeps_the_registry_findings_and_writes_no_receipt(self):
+        for error in (run_citation_check._integrity_module().IntegrityError("HTTP 429"), KeyError("bug")):
+            filed, findings, receipt = self.run_job(cited_error=error)
+            self.assertEqual(filed, [("in-registry", "retracted"), ("source-integrity", "check-unavailable")])
+            self.assertIn("cited papers", findings[1]["summary"])
+            self.assertIsNone(receipt)
+
+    def test_a_failed_registry_half_keeps_the_cited_findings_and_writes_no_receipt(self):
+        module = run_citation_check._integrity_module()
+        with mock.patch.object(run_citation_check, "_integrity_module", return_value=module):
+            filed, _findings, receipt = self.run_job(registry_error=module.IntegrityError("HTTP 429"))
+        self.assertEqual(filed, [("source-integrity", "check-unavailable"), ("pmid:5", "retracted")])
+        self.assertIsNone(receipt)
 
 
 class SuppressionSemanticsTests(unittest.TestCase):
