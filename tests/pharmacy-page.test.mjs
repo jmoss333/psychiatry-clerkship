@@ -124,16 +124,16 @@ test('rule-out drill: every case holds against the cards as written', () => {
 test('rule-out drill: a case that no longer holds is left out, never guessed at', () => {
   const drops = (why, change) => {
     const feed = allSigned(); change(feed);
-    assert.ok(!P.rxRuleOutCases(feed).some((c) => c.id === 'pimozide-depression'), why);
-    assert.ok(P.rxRuleOutCases(feed).some((c) => c.id === 'cirrhosis-mania'), `${why}: the others stay`);
+    assert.ok(!P.rxRuleOutCases(feed).some((c) => c.id === 'marrow-bipolar'), why);
+    assert.ok(P.rxRuleOutCases(feed).some((c) => c.id === 'asthma-performance'), `${why}: the others stay`);
   };
-  drops('the answer card is not signed', (f) => { delete agent(f, 'citalopram').review; });
-  drops('another option is not signed', (f) => { delete agent(f, 'venlafaxine').review; });
-  drops('an option is not in the feed', (f) => { f.agents = f.agents.filter((a) => a.id !== 'mirtazapine'); });
+  drops('the answer card is not signed', (f) => { delete agent(f, 'carbamazepine').review; });
+  drops('another option is not signed', (f) => { delete agent(f, 'lithium').review; });
+  drops('an option is not in the feed', (f) => { f.agents = f.agents.filter((a) => a.id !== 'olanzapine'); });
   drops('an option has no list', (f) => { agent(f, 'lamotrigine').contraindications = []; });
-  drops('the line left the answer card', (f) => { const a = agent(f, 'citalopram'); a.contraindications = a.contraindications.filter((x) => !/pimozide/.test(x)); });
-  drops('a second option gained the fact', (f) => { agent(f, 'venlafaxine').contraindications.push('With pimozide'); });
-  drops('the line is there twice', (f) => { agent(f, 'citalopram').contraindications.push('With pimozide or thioridazine'); });
+  drops('the line left the answer card', (f) => { const a = agent(f, 'carbamazepine'); a.contraindications = a.contraindications.filter((x) => !/marrow/.test(x)); });
+  drops('a second option gained the fact', (f) => { agent(f, 'lithium').contraindications.push('Past bone marrow depression'); });
+  drops('the line is there twice', (f) => { agent(f, 'carbamazepine').contraindications.push('Past bone marrow depression, any cause'); });
   assert.deepEqual(P.rxRuleOutCases({ agents: [] }), []);
   assert.deepEqual(P.rxRuleOutCases(null), []);
 });

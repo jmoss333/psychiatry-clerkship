@@ -376,7 +376,9 @@ function rxScenarioAgents(data,scenario,group){
 }
 /* "Who can't have this?": an invented patient and four drugs, exactly one of which its own label
    rules out. `line` is how the answer card's "Do not use" line starts; the learner is shown that
-   card's whole line, never text from here. `fact` is the word that decides the case. The patients
+   card's whole line, never text from here. `fact` is the word that decides the case. When a
+   patient already takes a medicine, read that medicine's label too: it must not rule out an option
+   the drill calls allowed (a test cannot see this). The patients
    are part of this page, so the page's faculty sign-off covers them. */
 var RX_RULE_OUT=[
   {id:'parkinson-agitation',patient:'A 71-year-old man with Parkinson\'s disease, treated with carbidopa-levodopa alone, is up all night and seeing people who are not there.',
@@ -401,8 +403,8 @@ var RX_RULE_OUT=[
    options:['buprenorphine','clonidine','trazodone','methadone'],answer:'methadone',line:'Known or suspected bowel obstruction',fact:'bowel obstruction'},
   {id:'carbamazepine-psychosis',patient:'A man whose seizures are controlled on carbamazepine needs an antipsychotic. The carbamazepine is staying.',
    options:['olanzapine','lurasidone','aripiprazole','haloperidol'],answer:'lurasidone',line:'With strong CYP3A4 inducers',fact:'carbamazepine'},
-  {id:'pimozide-depression',patient:'A 40-year-old man who takes pimozide for Tourette syndrome becomes depressed.',
-   options:['mirtazapine','venlafaxine','citalopram','lamotrigine'],answer:'citalopram',line:'With pimozide',fact:'pimozide'},
+  {id:'marrow-bipolar',patient:'A woman with bipolar disorder had bone marrow depression some years ago. Her team is choosing a long-term medicine.',
+   options:['lamotrigine','lithium','carbamazepine','olanzapine'],answer:'carbamazepine',line:'Past bone marrow depression',fact:'bone marrow depression'},
   {id:'asthma-performance',patient:'A musician with asthma asks for something to steady her before performances.',
    options:['buspirone','propranolol','sertraline','escitalopram'],answer:'propranolol',line:'Asthma',fact:'asthma'},
   {id:'glaucoma-agitation',patient:'A man brought in with acute narrow-angle glaucoma is anxious and cannot sit still.',
