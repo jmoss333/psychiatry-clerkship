@@ -1018,13 +1018,13 @@
      "key": "A"
     },
     {
-     "t": "Leucht et al. · 2012 · Lancet",
-     "sourceId": "leucht-2012-antipsychotic-relapse-prevention",
+     "t": "Geddes et al. · 2010 · Lancet",
+     "sourceId": "geddes-2010-balance",
      "key": "B"
     },
     {
-     "t": "Lin et al. · 2023 · Ageing Res Rev",
-     "sourceId": "lin-2023-delirium-tools-older-adults",
+     "t": "Keramatian et al. · 2023 · Focus (Am Psychiatr Publ)",
+     "sourceId": "keramatian-2023-canmat-bipolar",
      "key": "C"
     },
     {
@@ -1057,13 +1057,13 @@
      "key": "A"
     },
     {
-     "t": "McKnight et al. · 2019 · Cochrane Database Syst Rev",
-     "sourceId": "mcknight-2019-lithium-acute-mania-cochrane",
+     "t": "National Institute for Health and Care Excellence · 2023",
+     "sourceId": "nice-delirium-cg103",
      "key": "B"
     },
     {
-     "t": "Qin et al. · 2005 · Arch Gen Psychiatry",
-     "sourceId": "qin-nordentoft-2005-suicide-hospitalization",
+     "t": "Selten et al. · 2020 · Psychol Med",
+     "sourceId": "selten-2020-migration-psychosis",
      "key": "C"
     },
     {
@@ -1092,24 +1092,24 @@
    "stem": "This claim on safety_events.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Geddes et al. · 2010 · Lancet",
-     "sourceId": "geddes-2010-balance",
+     "t": "Baldwin et al. · 2007 · J Consult Clin Psychol",
+     "sourceId": "baldwin-2007-therapist-patient-alliance",
      "key": "A"
     },
     {
-     "t": "Hauser et al. · 2017 · Am J Psychiatry",
-     "sourceId": "hauser-2017-kinect-3",
+     "t": "Larochelle et al. · 2018 · Ann Intern Med",
+     "sourceId": "larochelle-2018-moud-mortality",
      "key": "B"
+    },
+    {
+     "t": "Leichsenring et al. · 2023 · JAMA",
+     "sourceId": "leichsenring-2023",
+     "key": "C"
     },
     {
      "t": "Marcus et al. · 2018 · Psychiatr Serv",
      "c": true,
      "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
-     "key": "C"
-    },
-    {
-     "t": "Saitz et al. · 1994 · JAMA",
-     "sourceId": "saitz-1994-symptom-triggered-withdrawal",
      "key": "D"
     }
    ],
@@ -1977,8 +1977,8 @@
      "key": "A"
     },
     {
-     "t": "Leaune et al. · 2019 · Harv Rev Psychiatry",
-     "sourceId": "leaune-2019-patient-suicide-trainees",
+     "t": "Semkovska et al. · 2010 · Biol Psychiatry",
+     "sourceId": "semkovska-2010-ect-cognition",
      "key": "B"
     },
     {
@@ -2012,13 +2012,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Cuijpers et al. · 2007 · Clin Psychol Rev",
-     "sourceId": "cuijpers-2007",
+     "t": "Barlow et al. · 2000 · JAMA",
+     "sourceId": "barlow-2000-cbt-imipramine-panic",
      "key": "A"
     },
     {
-     "t": "Fayyad et al. · 2017 · Atten Defic Hyperact Disord",
-     "sourceId": "fayyad-2017-adult-adhd-world-mental-health",
+     "t": "D'Onofrio et al. · 2026 · JAMA",
+     "sourceId": "donofrio-2026-ed-bup",
      "key": "B"
     },
     {
