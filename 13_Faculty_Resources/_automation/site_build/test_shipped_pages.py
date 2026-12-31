@@ -473,6 +473,34 @@ class QuestionBankDependencyTests(unittest.TestCase):
         with self.assertRaisesRegex(teaching_dependencies.DependencyError, "projection audit failed"):
             teaching_dependencies.discover(self.root, self.page, self.manifest, "ms3", out)
 
+    def test_reading_replay_binds_the_placement_and_bank_and_rejects_changed_links(self):
+        transfer = self.canonical["items"][1]
+        transfer["status"] = "attested"
+        self.public["items"].append(transfer)
+        self.bank.write_text(json.dumps(self.canonical))
+        self.source.write_text('<script>fetch("../reading_questions.json")</script>')
+        registry = "13_Faculty_Resources/_automation/site_build/reading_questions.json"
+        placement = self.root / registry
+        placement.parent.mkdir(parents=True, exist_ok=True)
+        placement.write_text(json.dumps({"version": 1, "placements": [{
+            "page": "topic.md", "question": transfer["id"], "after": "First",
+            "replayFrom": "qb_anx_001",
+        }]}))
+        out = self.build(self.public)
+        feed = out / "reading_questions.json"
+        document = {"schemaVersion": 1, "questions": {transfer["id"]: {
+            key: transfer[key] for key in ("pages", "category", "stem", "options", "why", "pearl")
+        }}, "replays": {"qb_anx_001": {
+            "page": "topic.md", "section": "first", "title": "First", "question": transfer["id"],
+        }}}
+        feed.write_text(json.dumps(document))
+        self.assertEqual(teaching_dependencies.discover(
+            self.root, self.page, self.manifest, "ms3", out), {registry, "question_bank.json"})
+        document["replays"]["qb_anx_001"]["section"] = "changed"
+        feed.write_text(json.dumps(document))
+        with self.assertRaisesRegex(teaching_dependencies.DependencyError, "reading_questions.json differs from"):
+            teaching_dependencies.discover(self.root, self.page, self.manifest, "ms3", out)
+
 
 class ModeTests(unittest.TestCase):
     def test_build_rejects_missing_wrong_and_untracked_teaching_content(self):

@@ -1182,6 +1182,7 @@ SNIPPET_MARKERS = {
     "/*__FD_BEDSIDE_CASES__*/": "frontdoor/fd_bedside_cases.js",
     "/*__FD_REF_EVIDENCE__*/": "frontdoor/fd_ref_evidence.js",
     "/*__FD_READING_QUESTION__*/": "frontdoor/fd_reading_question.js",
+    "/*__READING_REPLAY__*/": "reading_replay.js",
     "/*__FD_PAGE_CHANGED__*/": "frontdoor/fd_page_changed.js",
     "/*__FD_CASE_ROUNDS__*/": "frontdoor/fd_case_rounds.js",
     "/*__FD_GUIDE__*/": "frontdoor/fd_guide.js",
@@ -1612,6 +1613,7 @@ def inject_review_source_digests(out_dir):
         "communication": "communication_cases.json",
         "reasoning": "reasoning_cases.json",
         "pharmacy": "pharmacy_public.json",
+        "replay": "reading_questions.json",
     }
     digests = {}
     for key, relative in source_files.items():
