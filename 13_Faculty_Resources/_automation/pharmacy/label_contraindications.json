@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "The contraindications statements of the exact label each medication card is pinned to, in the label's words. check_contraindications.py holds each card's \"Do not use\" list to them. `otherLabels` records what other current labels of the same drug add, with where it was read; the check does not verify that part.",
+  "description": "The contraindications statements of the exact label each medication card is pinned to, in the label's words. check_contraindications.py holds each card's \"Do not use\" list to them. `otherLabels` records what other current labels of the same drug add, with where it was read; the check does not verify that part. `otherSections` records a card line that comes from another section of the same label.",
   "agents": {
     "acamprosate": {
       "sections": {
@@ -83,7 +83,8 @@
         "Seizure disorder",
         "Current or past bulimia or anorexia nervosa",
         "Abrupt stopping of alcohol, benzodiazepines, barbiturates or antiepileptic drugs",
-        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one"
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping bupropion"
       ],
       "statements": [
         {
@@ -107,8 +108,8 @@
         {
           "quote": "The use of MAOIs (intended to treat psychiatric disorders) concomitantly with Wellbutrin XL or within 14 days of discontinuing treatment with Wellbutrin XL is contraindicated.",
           "card": [
-            "MAOI",
-            "14 days"
+            "With an MAOI",
+            "Starting an MAOI within 14 days of stopping bupropion"
           ]
         },
         {
@@ -144,7 +145,8 @@
         "CONTRAINDICATIONS SECTION": "536c21d6882cc1a2"
       },
       "lines": [
-        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one"
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping buspirone"
       ],
       "statements": [
         {
@@ -154,8 +156,8 @@
         {
           "quote": "The use of monoamine oxidase inhibitors (MAOIs) intended to treat depression with buspirone or within 14 days of stopping treatment with buspirone is contraindicated because of an increased risk of serotonin syndrome and/or elevated blood pressure.",
           "card": [
-            "MAOI",
-            "14 days"
+            "With an MAOI",
+            "Starting an MAOI within 14 days of stopping buspirone"
           ]
         },
         {
@@ -273,6 +275,7 @@
       },
       "lines": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping citalopram",
         "With pimozide"
       ],
       "statements": [
@@ -299,6 +302,13 @@
           "quote": "Reactions have included angioedema and anaphylaxis.",
           "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
         }
+      ],
+      "otherSections": [
+        {
+          "section": "Dosage and Administration: switching to or from an MAOI",
+          "quote": "at least 14 days must elapse after stopping CELEXA before starting an MAOI antidepressant",
+          "line": "Starting an MAOI within 14 days of stopping citalopram"
+        }
       ]
     },
     "clomipramine": {
@@ -307,6 +317,7 @@
       },
       "lines": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping clomipramine",
         "Recovery from a recent heart attack",
         "Past hypersensitivity to a tricyclic antidepressant"
       ],
@@ -320,8 +331,8 @@
         {
           "quote": "Monoamine Oxidase Inhibitors (MAOIs) The use of MAOIs intended to treat psychiatric disorders with Anafranil or within 14 days of stopping treatment with Anafranil is contraindicated because of an increased risk of serotonin syndrome.",
           "card": [
-            "MAOI",
-            "14 days"
+            "With an MAOI",
+            "Starting an MAOI within 14 days of stopping clomipramine"
           ]
         },
         {
@@ -352,14 +363,16 @@
       },
       "lines": [
         "Significant liver disease",
-        "Acute narrow-angle glaucoma"
+        "Acute narrow-angle glaucoma",
+        "Past sensitivity to any benzodiazepine"
       ],
       "statements": [
         {
           "quote": "Klonopin is contraindicated in patients with the following conditions: History of sensitivity to benzodiazepines Clinical or biochemical evidence of significant liver disease Acute narrow angle glaucoma (it may be used in patients with open angle glaucoma who are receiving appropriate therapy).",
           "card": [
             "significant liver disease",
-            "acute narrow-angle glaucoma"
+            "acute narrow-angle glaucoma",
+            "sensitivity to any benzodiazepine"
           ]
         }
       ]
@@ -523,6 +536,7 @@
       },
       "lines": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping escitalopram",
         "With pimozide",
         "Past hypersensitivity to escitalopram or citalopram"
       ],
@@ -530,8 +544,8 @@
         {
           "quote": "Lexapro is contraindicated in patients: taking MAOIs with Lexapro or within 14 days of stopping treatment with Lexapro because of an increased risk of serotonin syndrome.",
           "card": [
-            "MAOI",
-            "14 days"
+            "With an MAOI",
+            "Starting an MAOI within 14 days of stopping escitalopram"
           ]
         },
         {
@@ -623,7 +637,8 @@
         "Suspected or established subcortical brain damage",
         "Blood dyscrasia",
         "Liver damage",
-        "With large doses of hypnotics"
+        "With large doses of hypnotics",
+        "Past hypersensitivity to fluphenazine; other phenothiazines may cross-react"
       ],
       "statements": [
         {
@@ -644,7 +659,10 @@
         },
         {
           "quote": "Fluphenazine hydrochloride is contraindicated in patients who have shown hypersensitivity to fluphenazine; cross-sensitivity to phenothiazine derivatives may occur.",
-          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+          "card": [
+            "hypersensitivity to fluphenazine",
+            "other phenothiazines may cross-react"
+          ]
         }
       ]
     },
@@ -655,7 +673,8 @@
       },
       "lines": [
         "With thioridazine, tizanidine, pimozide, alosetron or ramelteon",
-        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one"
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping fluvoxamine"
       ],
       "statements": [
         {
@@ -667,8 +686,8 @@
         {
           "quote": "The use of MAOIs intended to treat psychiatric disorders with fluvoxamine maleate extended-release capsules or within 14 days of stopping treatment with fluvoxamine maleate extended-release capsules are contraindicated because of an increased risk of serotonin syndrome.",
           "card": [
-            "MAOI",
-            "14 days"
+            "With an MAOI",
+            "Starting an MAOI within 14 days of stopping fluvoxamine"
           ]
         },
         {
@@ -780,12 +799,15 @@
         "CONTRAINDICATIONS SECTION": "427c0b8677cf91ac"
       },
       "lines": [
-        "Acute narrow-angle glaucoma. The injection labels add sleep apnea, severe respiratory insufficiency unless ventilated, premature infants, and injection into an artery"
+        "Acute narrow-angle glaucoma. The injection labels add sleep apnea, severe respiratory insufficiency unless ventilated, premature infants, and injection into an artery",
+        "Past hypersensitivity to any benzodiazepine"
       ],
       "statements": [
         {
           "quote": "Ativan (lorazepam) is contraindicated in patients with: hypersensitivity to benzodiazepines or to any components of the formulation",
-          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+          "card": [
+            "hypersensitivity to any benzodiazepine"
+          ]
         },
         {
           "quote": "acute narrow-angle glaucoma.",
@@ -890,6 +912,7 @@
       },
       "lines": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping mirtazapine",
         "Known hypersensitivity, including severe skin reactions such as DRESS or Stevens-Johnson syndrome"
       ],
       "statements": [
@@ -915,6 +938,13 @@
             "DRESS",
             "Stevens-Johnson syndrome"
           ]
+        }
+      ],
+      "otherSections": [
+        {
+          "section": "Dosage and Administration: switching to or from an MAOI",
+          "quote": "at least 14 days must elapse after stopping REMERON/REMERONSolTab before starting an MAOI antidepressant",
+          "line": "Starting an MAOI within 14 days of stopping mirtazapine"
         }
       ]
     },
@@ -979,15 +1009,16 @@
       },
       "lines": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping nortriptyline",
         "Recovery from a recent heart attack",
-        "Past hypersensitivity to a tricyclic antidepressant"
+        "Past hypersensitivity to a tricyclic antidepressant; other dibenzazepines may cross-react"
       ],
       "statements": [
         {
           "quote": "Monoamine Oxidase Inhibitors (MAOIs) The use of MAOIs intended to treat psychiatric disorders with Pamelor or within 14 days of stopping treatment with Pamelor is contraindicated because of an increased risk of serotonin syndrome.",
           "card": [
-            "MAOI",
-            "14 days"
+            "With an MAOI",
+            "Starting an MAOI within 14 days of stopping nortriptyline"
           ]
         },
         {
@@ -1007,7 +1038,8 @@
         {
           "quote": "Hypersensitivity to Tricyclic Antidepressants Cross-sensitivity between Pamelor and other dibenzazepines is a possibility.",
           "card": [
-            "tricyclic antidepressant"
+            "tricyclic antidepressant",
+            "other dibenzazepines may cross-react"
           ]
         },
         {
@@ -1076,6 +1108,7 @@
       },
       "lines": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping paroxetine",
         "With pimozide or thioridazine"
       ],
       "statements": [
@@ -1104,6 +1137,13 @@
           "quote": "With known hypersensitivity (e.g., anaphylaxis, angioedema, Stevens-Johnson syndrome) to paroxetine or any of the inactive ingredients in paroxetine tablets.",
           "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
         }
+      ],
+      "otherSections": [
+        {
+          "section": "Dosage and Administration: switching to or from an MAOI",
+          "quote": "at least 14 days must elapse after stopping paroxetine before starting an MAOI antidepressant",
+          "line": "Starting an MAOI within 14 days of stopping paroxetine"
+        }
       ]
     },
     "phenelzine": {
@@ -1114,10 +1154,12 @@
         "Pheochromocytoma",
         "Heart failure",
         "Past or current liver disease, or abnormal liver tests",
-        "Severe renal impairment",
-        "With serotonergic drugs, including SSRIs, SNRIs and tryptophan, or before the washout is over",
+        "Severe renal impairment or kidney disease",
+        "With serotonergic drugs, including SSRIs, SNRIs and tryptophan",
+        "Starting it within 5 weeks of stopping fluoxetine, within 14 days of stopping another MAOI, or before other serotonergic drugs have cleared",
+        "Starting another antidepressant or buspirone within 14 days of stopping phenelzine",
         "With meperidine, dextromethorphan, bupropion, buspirone or another MAOI",
-        "With sympathomimetics, including stimulants and cocaine, or with levodopa, methyldopa or guanethidine",
+        "With sympathomimetics, including stimulants, cocaine and local anesthetics that contain a vasoconstrictor, or with levodopa, methyldopa or guanethidine",
         "With high-tyramine food or drink, or large amounts of caffeine or chocolate",
         "With CNS depressants, such as alcohol and certain opioids",
         "Elective surgery under general anesthesia; stop it at least 10 days before"
@@ -1130,7 +1172,8 @@
             "heart failure",
             "renal impairment",
             "liver disease",
-            "abnormal liver tests"
+            "abnormal liver tests",
+            "kidney disease"
           ]
         },
         {
@@ -1211,42 +1254,43 @@
           "quote": "At least 14 days should elapse between the discontinuation of NARDIL and the institution of another antidepressant or buspirone HCl, or the discontinuation of another MAO inhibitor and the institution of NARDIL.",
           "card": [
             "serotonergic drugs",
-            "washout"
+            "another antidepressant or buspirone within 14 days of stopping phenelzine",
+            "within 14 days of stopping another MAOI"
           ]
         },
         {
           "quote": "There have been reports of serious reactions (including hyperthermia, rigidity, myoclonic movements and death) when serotoninergic drugs (e.g., dexfenfluramine, fluoxetine, fluvoxamine, paroxetine, sertraline, citalopram, venlafaxine) have been combined with an MAO inhibitor.",
           "card": [
-            "serotonergic drugs",
-            "washout"
+            "serotonergic drugs"
           ]
         },
         {
           "quote": "Therefore, the concomitant use of NARDIL with serotoninergic agents is contraindicated.",
           "card": [
-            "serotonergic drugs",
-            "washout"
+            "serotonergic drugs"
           ]
         },
         {
           "quote": "At least 14 days should elapse between the discontinuation of an MAO inhibitor and the start of a serotonin re-uptake inhibitor or vice-versa, with the exception of fluoxetine.",
           "card": [
             "serotonergic drugs",
-            "washout"
+            "within 14 days of stopping another MAOI",
+            "within 14 days of stopping phenelzine"
           ]
         },
         {
           "quote": "Allow at least five weeks between discontinuation of fluoxetine and initiation of NARDIL and at least 14 days between discontinuation of NARDIL and initiation of fluoxetine, or other serotoninergic agents.",
           "card": [
             "serotonergic drugs",
-            "washout"
+            "within 5 weeks of stopping fluoxetine",
+            "within 14 days of stopping phenelzine"
           ]
         },
         {
           "quote": "Before initiating NARDIL after using other serotoninergic agents, a sufficient amount of time must be allowed for clearance of the serotoninergic agent and its active metabolites.",
           "card": [
             "serotonergic drugs",
-            "washout"
+            "before other serotonergic drugs have cleared"
           ]
         },
         {
@@ -1277,8 +1321,7 @@
         {
           "quote": "Also, they should not be given cocaine or local anesthesia containing sympathomimetic vasoconstrictors.",
           "card": [
-            "general anesthesia",
-            "at least 10 days"
+            "cocaine and local anesthetics that contain a vasoconstrictor"
           ]
         },
         {
@@ -1385,6 +1428,7 @@
       },
       "lines": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping sertraline",
         "With pimozide",
         "Oral solution: with disulfiram"
       ],
@@ -1420,6 +1464,13 @@
             "disulfiram"
           ]
         }
+      ],
+      "otherSections": [
+        {
+          "section": "Dosage and Administration: switching to or from an MAOI",
+          "quote": "at least 14 days must elapse after stopping ZOLOFT before starting an MAOI antidepressant",
+          "line": "Starting an MAOI within 14 days of stopping sertraline"
+        }
       ]
     },
     "trazodone": {
@@ -1427,7 +1478,8 @@
         "4": "45a5e11d123e1c14"
       },
       "lines": [
-        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one"
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping trazodone"
       ],
       "statements": [
         {
@@ -1438,6 +1490,13 @@
             "linezolid",
             "methylene blue"
           ]
+        }
+      ],
+      "otherSections": [
+        {
+          "section": "Dosage and Administration: switching to or from an MAOI",
+          "quote": "at least 14 days must elapse after stopping trazodone hydrochloride tablets before starting an MAOI antidepressant",
+          "line": "Starting an MAOI within 14 days of stopping trazodone"
         }
       ]
     },
@@ -1527,6 +1586,7 @@
       },
       "lines": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 7 days of stopping venlafaxine",
         "Past hypersensitivity to venlafaxine or desvenlafaxine"
       ],
       "statements": [
@@ -1544,6 +1604,13 @@
             "linezolid",
             "methylene blue"
           ]
+        }
+      ],
+      "otherSections": [
+        {
+          "section": "Dosage and Administration: switching to or from an MAOI",
+          "quote": "at least 7 days must elapse after stopping Effexor XR before starting an MAOI antidepressant",
+          "line": "Starting an MAOI within 7 days of stopping venlafaxine"
         }
       ]
     },
@@ -1605,7 +1672,7 @@
         "Known QT prolongation, including congenital long QT syndrome",
         "Recent acute heart attack",
         "Uncompensated heart failure",
-        "With dofetilide, sotalol, quinidine, other class Ia or III antiarrhythmics, or other drugs that prolong the QT interval. About half of current labels add an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one"
+        "With dofetilide, sotalol, quinidine, other class Ia or III antiarrhythmics, chlorpromazine, thioridazine, pimozide, droperidol, or other drugs that prolong the QT interval. About half of current labels add an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one"
       ],
       "statements": [
         {
@@ -1625,7 +1692,8 @@
           "quote": "Therefore, ziprasidone should not be given with: dofetilide, sotalol, quinidine, other Class Ia and III anti-arrhythmics, mesoridazine, thioridazine, chlorpromazine, droperidol, pimozide, sparfloxacin, gatifloxacin, moxifloxacin, halofantrine, mefloquine, pentamidine, arsenic trioxide, levomethadyl acetate, dolasetron mesylate, probucol or tacrolimus.",
           "card": [
             "dofetilide, sotalol, quinidine",
-            "class Ia or III"
+            "class Ia or III",
+            "chlorpromazine, thioridazine, pimozide, droperidol"
           ]
         },
         {

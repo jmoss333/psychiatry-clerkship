@@ -349,7 +349,8 @@
         "Suspected or established subcortical brain damage",
         "Blood dyscrasia",
         "Liver damage",
-        "With large doses of hypnotics"
+        "With large doses of hypnotics",
+        "Past hypersensitivity to fluphenazine; other phenothiazines may cross-react"
       ],
       "boxedWarning": {
         "present": true,
@@ -2357,7 +2358,7 @@
         "Known QT prolongation, including congenital long QT syndrome",
         "Recent acute heart attack",
         "Uncompensated heart failure",
-        "With dofetilide, sotalol, quinidine, other class Ia or III antiarrhythmics, or other drugs that prolong the QT interval. About half of current labels add an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one"
+        "With dofetilide, sotalol, quinidine, other class Ia or III antiarrhythmics, chlorpromazine, thioridazine, pimozide, droperidol, or other drugs that prolong the QT interval. About half of current labels add an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one"
       ],
       "boxedWarning": {
         "present": true,
@@ -4975,6 +4976,7 @@
       ],
       "contraindications": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping sertraline",
         "With pimozide",
         "Oral solution: with disulfiram"
       ],
@@ -5565,6 +5567,7 @@
       ],
       "contraindications": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping escitalopram",
         "With pimozide",
         "Past hypersensitivity to escitalopram or citalopram"
       ],
@@ -5826,6 +5829,7 @@
       ],
       "contraindications": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping citalopram",
         "With pimozide"
       ],
       "boxedWarning": {
@@ -6101,6 +6105,7 @@
       ],
       "contraindications": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping paroxetine",
         "With pimozide or thioridazine"
       ],
       "boxedWarning": {
@@ -6396,6 +6401,7 @@
       ],
       "contraindications": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 7 days of stopping venlafaxine",
         "Past hypersensitivity to venlafaxine or desvenlafaxine"
       ],
       "boxedWarning": {
@@ -6954,7 +6960,8 @@
         "Seizure disorder",
         "Current or past bulimia or anorexia nervosa",
         "Abrupt stopping of alcohol, benzodiazepines, barbiturates or antiepileptic drugs",
-        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one"
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping bupropion"
       ],
       "boxedWarning": {
         "present": true,
@@ -7212,6 +7219,7 @@
       ],
       "contraindications": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping mirtazapine",
         "Known hypersensitivity, including severe skin reactions such as DRESS or Stevens-Johnson syndrome"
       ],
       "boxedWarning": {
@@ -7482,7 +7490,8 @@
         "Major depressive disorder (adults)"
       ],
       "contraindications": [
-        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one"
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping trazodone"
       ],
       "boxedWarning": {
         "present": true,
@@ -7734,8 +7743,9 @@
       ],
       "contraindications": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping nortriptyline",
         "Recovery from a recent heart attack",
-        "Past hypersensitivity to a tricyclic antidepressant"
+        "Past hypersensitivity to a tricyclic antidepressant; other dibenzazepines may cross-react"
       ],
       "boxedWarning": {
         "present": true,
@@ -7995,10 +8005,12 @@
         "Pheochromocytoma",
         "Heart failure",
         "Past or current liver disease, or abnormal liver tests",
-        "Severe renal impairment",
-        "With serotonergic drugs, including SSRIs, SNRIs and tryptophan, or before the washout is over",
+        "Severe renal impairment or kidney disease",
+        "With serotonergic drugs, including SSRIs, SNRIs and tryptophan",
+        "Starting it within 5 weeks of stopping fluoxetine, within 14 days of stopping another MAOI, or before other serotonergic drugs have cleared",
+        "Starting another antidepressant or buspirone within 14 days of stopping phenelzine",
         "With meperidine, dextromethorphan, bupropion, buspirone or another MAOI",
-        "With sympathomimetics, including stimulants and cocaine, or with levodopa, methyldopa or guanethidine",
+        "With sympathomimetics, including stimulants, cocaine and local anesthetics that contain a vasoconstrictor, or with levodopa, methyldopa or guanethidine",
         "With high-tyramine food or drink, or large amounts of caffeine or chocolate",
         "With CNS depressants, such as alcohol and certain opioids",
         "Elective surgery under general anesthesia; stop it at least 10 days before"
@@ -8270,7 +8282,8 @@
         "Anxiety disorders and short-term relief of anxiety"
       ],
       "contraindications": [
-        "Acute narrow-angle glaucoma. The injection labels add sleep apnea, severe respiratory insufficiency unless ventilated, premature infants, and injection into an artery"
+        "Acute narrow-angle glaucoma. The injection labels add sleep apnea, severe respiratory insufficiency unless ventilated, premature infants, and injection into an artery",
+        "Past hypersensitivity to any benzodiazepine"
       ],
       "boxedWarning": {
         "present": true,
@@ -8561,7 +8574,8 @@
       ],
       "contraindications": [
         "Significant liver disease",
-        "Acute narrow-angle glaucoma"
+        "Acute narrow-angle glaucoma",
+        "Past sensitivity to any benzodiazepine"
       ],
       "boxedWarning": {
         "present": true,
@@ -12637,7 +12651,8 @@
         "Management of anxiety disorders or short-term relief of symptoms of anxiety"
       ],
       "contraindications": [
-        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one"
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping buspirone"
       ],
       "boxedWarning": {
         "present": false
@@ -12790,7 +12805,8 @@
       ],
       "contraindications": [
         "With thioridazine, tizanidine, pimozide, alosetron or ramelteon",
-        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one"
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping fluvoxamine"
       ],
       "boxedWarning": {
         "present": true,
@@ -12954,6 +12970,7 @@
       ],
       "contraindications": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping clomipramine",
         "Recovery from a recent heart attack",
         "Past hypersensitivity to a tricyclic antidepressant"
       ],
