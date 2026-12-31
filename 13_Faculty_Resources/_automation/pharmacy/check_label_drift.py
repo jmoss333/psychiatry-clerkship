@@ -97,7 +97,7 @@ SECTION_FIELDS = {
     "1": ("fdaIndications", "inpatientUses"),
     "2": ("dosing",),
     "3": ("dosing",),
-    "4": ("flags",),
+    "4": ("contraindications", "flags"),
     "5": ("flags", "monitoring", "adverseEffects"),
     "6": ("adverseEffects",),
     "7": ("interactions",),

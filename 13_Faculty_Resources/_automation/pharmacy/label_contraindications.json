@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "description": "The contraindications statements of the exact label each medication card is pinned to, in the label's words. check_contraindications.py holds each card's \"Do not use\" list to them. Empty until the cards carry the list.",
+  "agents": {}
+}
