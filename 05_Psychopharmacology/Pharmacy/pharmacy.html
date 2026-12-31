@@ -238,7 +238,7 @@ function rxSearchIndex(a){
     {kind:'flag',w:35,terms:rxFlagTerms(a).map(function(f){return f.t;}),grades:rxFlagTerms(a).map(function(f){return f.g;})},
     {kind:'indication',w:30,terms:rxList(a.fdaIndications).concat(uses)},
     {kind:'adverse',w:25,terms:dangers.concat(rxList(ae.common))},
-    {kind:'trap',w:20,terms:rxList(ix.keyTraps)},
+    {kind:'trap',w:20,terms:rxList(ix.keyTraps).concat(rxList(a.contraindications))},
     {kind:'monitoring',w:15,terms:rxList(mon.baseline).concat(rxList(mon.ongoing))},
     {kind:'ask',w:10,terms:rxList(a.attendingAsks)}
   ];
@@ -371,7 +371,7 @@ function rxBeforeRounds(a){
 /* One stamped drug as ordered sections of plain text, each tagged t1 (student, the default
    view) or t2 (resident depth). Nothing is rendered that is not in the drug's reviewed fields.
    Each item: {text} or {label,text} or {danger:{name,recognize,firstMove}}. */
-var RX_T1={uses:1,before:1,dangerous:1,traps:1,ms3:1,asks:1,family:1};
+var RX_T1={uses:1,donotuse:1,before:1,dangerous:1,traps:1,ms3:1,asks:1,family:1};
 function rxSections(a){
   if(!rxReviewStamped(a))return [];
   function list(v){return rxList(v);}
@@ -381,6 +381,7 @@ function rxSections(a){
       pop=a.populations||{},fl=a.flags||{},pk=a.pk||{},dz=a.dosing||{},cyp=ix.cyp||{};
   var uses=[];list(a.inpatientUses).forEach(function(u){if(u&&u.use)uses.push({text:u.use+(u.offLabel?' (off-label)':'')});});
   s.push({key:'uses',title:'What it is used for',items:items(a.fdaIndications).map(function(x){x.label='FDA';return x;}).concat(uses)});
+  s.push({key:'donotuse',title:'Do not use',items:items(a.contraindications)});
   s.push({key:'mechanism',title:'How it works',items:labelled([['',a.mechanism&&a.mechanism.t1]])});
   s.push({key:'before',title:'Before the first dose',items:items(mon.baseline)});
   s.push({key:'ongoing',title:'Once it is started',items:items(mon.ongoing)});
@@ -425,6 +426,7 @@ function rxCompareRows(agents){
     return o.length?o:['—'];}
   var rows=[
     {label:'Boxed warning',values:cols.map(function(a){return a.boxedWarning&&a.boxedWarning.present?'Yes':'No';})},
+    {label:'Do not use',values:cols.map(function(a){return arr(a.contraindications);})},
     {label:'QTc risk',values:cols.map(function(a){return str((a.flags||{}).qtcRisk);})},
     {label:'Weight',values:cols.map(function(a){return str((a.flags||{}).weightImpact);})},
     {label:'Blood monitoring',values:cols.map(function(a){return str((a.flags||{}).bloodMonitoring);})},
@@ -637,7 +639,9 @@ function rxLabelHref(a){
         }
         ul.appendChild(li);
       });
-      s.appendChild(ul);box.appendChild(s);
+      s.appendChild(ul);
+      if(sec.key==='donotuse')s.appendChild(el('p','practice','From the label. Also never use a drug after a hypersensitivity reaction to it or its ingredients.'));
+      box.appendChild(s);
     });
     if(state.tier==='t1')box.appendChild(el('p','practice','Student view. Turn on resident depth for mechanism, ongoing monitoring, common adverse effects, CYP, special populations, titration, and resident pearls.'));
     var links=el('p');
