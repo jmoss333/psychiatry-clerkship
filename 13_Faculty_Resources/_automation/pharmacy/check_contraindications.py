@@ -19,7 +19,9 @@ names either the phrases that carry it onto the card (`card`) or why it is left 
     C5  every line on the card carries at least one statement's phrase, so the card claims
         nothing its label does not say. A card whose label lists only hypersensitivity
         carries the one line NONE_LISTED;
-    C6  the list is a judgment field (class J), so the faculty signature covers it.
+    C6  the list is a label fact (class L), like the boxed warning summary: this gate holds it
+        to the label, so adding it does not reopen a signed card. A new wording still needs
+        Josh's approval of the pull request that carries it.
 
     python3 13_Faculty_Resources/_automation/pharmacy/check_contraindications.py
     python3 13_Faculty_Resources/_automation/pharmacy/check_contraindications.py --live [--only ID ...]
@@ -78,8 +80,8 @@ def check(pharmacy, pins, statements):
 
     for rid in carrying:
         record, entry = records[rid], agents.get(rid)
-        if record.get("provenance", {}).get("fieldClasses", {}).get(FIELD) != "J":
-            findings.append("C6 %s: %s is not a judgment field, so no signature covers it" % (rid, FIELD))
+        if record.get("provenance", {}).get("fieldClasses", {}).get(FIELD) != "L":
+            findings.append("C6 %s: %s is not recorded as a label fact" % (rid, FIELD))
         if entry is None:
             findings.append("C1 %s: no label statements recorded" % rid)
             continue
@@ -125,8 +127,14 @@ _REFERENCE = re.compile(r"\s*\[\s*see[^\]]*\]|\(\s*see[^)]*\)", re.I)
 
 def plain(text):
     """Label prose without its cross-references, bullets or spacing quirks, doses masked."""
-    text = _REFERENCE.sub("", drift.quote_form(text).replace("\u2022", " "))
+    text = drift.quote_form(_REFERENCE.sub("", text).replace("\u2022", " "))
     return re.sub(r"\s+([.,;:)])", r"\1", fold(text))
+
+
+def body(section):
+    """A section's text without its own heading."""
+    text, title = drift.norm(section["text"]), drift.norm(section["title"])
+    return text[len(title):].strip() if title and text.startswith(title) else text
 
 
 def uncovered(section_text, quotes):
@@ -149,7 +157,7 @@ def check_live(pharmacy, pins, statements, only=(), fetch=drift.fetch):
         if xml is None:
             raise drift.CouldNotCheck("%s: DailyMed has no file for %s" % (rid, pin["setId"]))
         label = drift.parse_spl(xml)
-        texts = [label["sections"][key]["text"] for key in section_hashes(pin) if key in label["sections"]]
+        texts = [body(label["sections"][key]) for key in section_hashes(pin) if key in label["sections"]]
         whole = plain(" ".join(texts))
         quotes = [s["quote"] for s in entry.get("statements", [])]
         for quote in quotes:

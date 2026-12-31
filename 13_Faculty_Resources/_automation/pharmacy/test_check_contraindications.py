@@ -20,11 +20,11 @@ XML = """<document xmlns="urn:hl7-org:v3"><setId root="s-1"/><versionNumber valu
 def world():
     pharmacy = {"records": [
         {"id": "examplol", "contraindications": ["Use with pimozide."],
-         "provenance": {"labelReceipt": "examplol", "fieldClasses": {"contraindications": "J"}}},
+         "provenance": {"labelReceipt": "examplol", "fieldClasses": {"contraindications": "L"}}},
         {"id": "plainol", "contraindications": [cc.NONE_LISTED],
-         "provenance": {"labelReceipt": "plainol", "fieldClasses": {"contraindications": "J"}}},
+         "provenance": {"labelReceipt": "plainol", "fieldClasses": {"contraindications": "L"}}},
         {"id": "otcol", "contraindications": [cc.NO_SECTION],
-         "provenance": {"labelReceipt": "otcol", "fieldClasses": {"contraindications": "J"}}}]}
+         "provenance": {"labelReceipt": "otcol", "fieldClasses": {"contraindications": "L"}}}]}
     pins = {"agents": {
         "examplol": {"setId": "s-1", "sections": {"4": "aa", "5": "bb"}, "codes": {}},
         "plainol": {"setId": "s-2", "sections": {"CONTRAINDICATIONS SECTION": "cc"},
@@ -92,7 +92,7 @@ def case_card_claims_more_than_the_label():
     assert found(lambda p, i, s: p["records"][1].update(contraindications=["Red hair."])) == ["C5"]
 
 
-def case_unsigned_field():
+def case_not_a_label_fact():
     assert found(lambda p, i, s: p["records"][0]["provenance"]["fieldClasses"].clear()) == ["C6"]
 
 
