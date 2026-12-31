@@ -114,6 +114,7 @@
           ]
         },
         "keyTraps": [
+          "Contraindicated in Parkinson's disease, and in coma or severe CNS depression.",
           "Other QT-prolonging agents (methadone is often already on board)",
           "Stacking anticholinergics to treat EPS"
         ]
@@ -154,11 +155,9 @@
       ],
       "safetyLevel": "high",
       "facultyReview": {
-        "status": "reviewed",
+        "status": "needs-review",
         "reviewer": "Joshua Moss, MD",
-        "lastReviewed": "2026-09-29",
-        "reviewedFieldsHash": "b4a7591536f41be05e4d6a7d870f3b441da47eb7cbf7552135ecc989a7013d34",
-        "retrievalHash": "ff5a23cc707f15005b22197aab6d2164ac9a824a792f4d02b963af5f25904b04"
+        "lastReviewed": "2026-09-29"
       },
       "provenance": {
         "fieldClasses": {
@@ -286,7 +285,8 @@
           "adverseEffects.dangerous[*].firstMove",
           "dosing.titration",
           "inpatientUses[0]",
-          "familyExplainer.text"
+          "familyExplainer.text",
+          "interactions.keyTraps[0]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -303,7 +303,7 @@
           "askIndex": 0,
           "revealFrom": [
             "monitoring.baseline",
-            "interactions.keyTraps[0]"
+            "interactions.keyTraps[1]"
           ]
         },
         {
@@ -411,6 +411,7 @@
           ]
         },
         "keyTraps": [
+          "Contraindicated in coma or a severely depressed level of consciousness, suspected or established subcortical brain damage, blood dyscrasia, liver damage, and with large doses of hypnotics.",
           "Other QT-prolonging agents",
           "Anticholinergic stacking to treat EPS"
         ]
@@ -560,10 +561,11 @@
           "dosing.titration",
           "familyExplainer.text",
           "interactions.cyp",
-          "interactions.keyTraps[0]",
           "interactions.keyTraps[1]",
+          "interactions.keyTraps[2]",
           "mechanism.t1",
-          "pearls.t1[0]"
+          "pearls.t1[0]",
+          "interactions.keyTraps[0]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -647,7 +649,7 @@
       },
       "pk": {
         "halfLifeHours": "30",
-        "timeToEffect": "0 (agitation), 2-4 (psychosis)"
+        "timeToEffect": "Hours for agitation; 2-4 weeks for psychosis"
       },
       "monitoring": {
         "baseline": [
@@ -683,7 +685,7 @@
           },
           {
             "name": "Anticholinergic toxicity",
-            "recognize": "| Anticholinergic toxicity | Anticholinergics (diphenhydramine, TCAs, benztropine, antihistamines) | Hours | Normal reflexes, no clonus | Dry, flushed skin; mydriasis; urinary retention; absent bowel sounds |",
+            "recognize": "Dry, flushed skin, wide pupils, urinary retention and absent bowel sounds, with normal reflexes and no clonus.",
             "firstMove": "Stop stacking anticholinergics; escalate if delirious."
           }
         ]
@@ -696,6 +698,7 @@
           ]
         },
         "keyTraps": [
+          "Do not use in coma or with large amounts of CNS depressants, such as alcohol, barbiturates or opioids.",
           "Other anticholinergic or sedating agents",
           "Other QT-prolonging agents"
         ]
@@ -705,7 +708,7 @@
           "Low-potency first-generation agent: sedation, orthostasis, and anticholinergic effects rather than EPS."
         ],
         "t2": [
-          "(1988): 30% response to clozapine vs. 4% chlorpromazine in TRS."
+          "In the 1988 trial in treatment-resistant schizophrenia, 30% responded to clozapine and 4% to chlorpromazine."
         ]
       },
       "attendingAsks": [
@@ -836,10 +839,13 @@
           "familyExplainer.text",
           "inpatientUses[0]",
           "interactions.cyp",
-          "interactions.keyTraps[0]",
           "interactions.keyTraps[1]",
+          "interactions.keyTraps[2]",
           "mechanism.t1",
-          "pearls.t1[0]"
+          "pearls.t1[0]",
+          "interactions.keyTraps[0]",
+          "pearls.t2[0]",
+          "adverseEffects.dangerous[2].recognize"
         ],
         "upstreamDiscrepancies": [
           {
@@ -847,6 +853,12 @@
             "upstreamValue": "Typical Antipsychotic",
             "usedValue": "first-generation antipsychotic (low potency)",
             "basis": "Card uses a more specific class term \u2014 reviewer to confirm."
+          },
+          {
+            "field": "time_to_effect",
+            "upstreamValue": "0 (agitation), 2-4 (psychosis)",
+            "usedValue": "Hours for agitation; 2-4 weeks for psychosis",
+            "basis": "The carried value had no units \u2014 reviewer to confirm."
           }
         ]
       },
@@ -1491,7 +1503,7 @@
         "labelLink": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b8e5b26-b9e4-4704-921b-3c3c0d159916"
       },
       "flags": {
-        "qtcRisk": "Low",
+        "qtcRisk": "Low (the label says to avoid other QT-prolonging drugs)",
         "weightImpact": "Moderate Gain",
         "bloodMonitoring": "No",
         "ekgRequired": "No"
@@ -1532,7 +1544,7 @@
           },
           {
             "name": "Accumulation in renal impairment",
-            "recognize": "Renal impairment: dose-reduce lithium, gabapentin/pregabalin, risperidone/paliperidone, amisulpride \u2014 lithium is not recommended at CrCl <30 and paliperidone palmitate LAI at CrCl <50; paliperidone is heavily renally cleared.",
+            "recognize": "Paliperidone is heavily renally cleared. The palmitate LAI is not recommended at CrCl below 50 mL/min.",
             "firstMove": "Check creatinine clearance before starting or choosing the LAI."
           }
         ]
@@ -1540,6 +1552,7 @@
       "interactions": {
         "cyp": {},
         "keyTraps": [
+          "Avoid with other drugs that prolong the QT interval.",
           "Renal impairment (renally cleared; minimal CYP metabolism)"
         ]
       },
@@ -1693,9 +1706,11 @@
           "dosing.titration",
           "familyExplainer.text",
           "interactions.cyp",
-          "interactions.keyTraps[0]",
+          "interactions.keyTraps[1]",
           "mechanism.t1",
-          "pearls.t1[0]"
+          "pearls.t1[0]",
+          "interactions.keyTraps[0]",
+          "adverseEffects.dangerous[1].recognize"
         ],
         "upstreamDiscrepancies": [
           {
@@ -1703,6 +1718,12 @@
             "upstreamValue": "Atypical Antipsychotic",
             "usedValue": "second-generation antipsychotic",
             "basis": "Card uses a more specific class term \u2014 reviewer to confirm."
+          },
+          {
+            "field": "QTc Risk",
+            "upstreamValue": "Low",
+            "usedValue": "Low (the label says to avoid other QT-prolonging drugs)",
+            "basis": "Invega label 5.4: modest QTc increase; avoid with other QT-prolonging drugs \u2014 reviewer to confirm."
           }
         ]
       },
@@ -1776,7 +1797,7 @@
         "labelLink": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8ae62aaf-f8c5-417f-baac-0098369ca322"
       },
       "flags": {
-        "qtcRisk": "Low",
+        "qtcRisk": "Low (the label says to avoid other QT-prolonging drugs)",
         "weightImpact": "Moderate Gain",
         "bloodMonitoring": "No",
         "ekgRequired": "No"
@@ -1832,7 +1853,8 @@
         },
         "keyTraps": [
           "Strong CYP3A4 inhibitors and inducers require label-specific adjustment; reassess when they start or stop.",
-          "Other sedating drugs increase falls and impairment. Review QT-prolonging drugs and electrolyte abnormalities."
+          "Other sedating drugs increase falls and impairment.",
+          "Avoid with other QT-prolonging drugs, a history of arrhythmia, low potassium or magnesium, or congenital long QT."
         ]
       },
       "pearls": {
@@ -1959,7 +1981,8 @@
           "pearls",
           "pearls.t2[0]",
           "populations",
-          "populations.hepatic"
+          "populations.hepatic",
+          "interactions.keyTraps[2]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -1967,6 +1990,12 @@
             "upstreamValue": "Atypical Antipsychotic",
             "usedValue": "second-generation antipsychotic",
             "basis": "Card uses a more specific class term \u2014 reviewer to confirm."
+          },
+          {
+            "field": "QTc Risk",
+            "upstreamValue": "Low",
+            "usedValue": "Low (the label says to avoid other QT-prolonging drugs)",
+            "basis": "Seroquel label 5.12: avoid with other QT-prolonging drugs and in listed high-risk circumstances \u2014 reviewer to confirm."
           }
         ]
       },
@@ -2362,6 +2391,7 @@
           ]
         },
         "keyTraps": [
+          "Contraindicated with a known history of QT prolongation (including congenital long QT syndrome), a recent heart attack, uncompensated heart failure, or other drugs that prolong the QT interval.",
           "Other QT-prolonging agents (methadone is often already on board)"
         ]
       },
@@ -2520,9 +2550,10 @@
           "dosing.titration",
           "familyExplainer.text",
           "interactions.cyp",
-          "interactions.keyTraps[0]",
+          "interactions.keyTraps[1]",
           "mechanism.t1",
-          "pearls.t1[0]"
+          "pearls.t1[0]",
+          "interactions.keyTraps[0]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -2881,7 +2912,7 @@
         "ekgRequired": "No"
       },
       "pk": {
-        "halfLifeHours": "336",
+        "halfLifeHours": "48-96 (active metabolite: about 1-3 weeks)",
         "timeToEffect": "1-2 weeks (very long half-life)"
       },
       "monitoring": {
@@ -2934,7 +2965,7 @@
           "Weeks-long half-life: side effects can appear or persist long after a dose change."
         ],
         "t2": [
-          "Lower: aripiprazole, ziprasidone, lurasidone, cariprazine. (metabolic risk)"
+          "Lower metabolic risk, in the same group as aripiprazole, ziprasidone and lurasidone."
         ]
       },
       "attendingAsks": [
@@ -3069,7 +3100,9 @@
           "interactions.cyp",
           "interactions.keyTraps[0]",
           "mechanism.t1",
-          "pearls.t1[0]"
+          "pearls.t1[0]",
+          "populations",
+          "pearls.t2[0]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -3077,6 +3110,12 @@
             "upstreamValue": "Atypical Antipsychotic",
             "usedValue": "second-generation antipsychotic (D3-preferring D2/D3 partial agonist)",
             "basis": "Card uses a more specific class term \u2014 reviewer to confirm."
+          },
+          {
+            "field": "half_life_hours",
+            "upstreamValue": "336",
+            "usedValue": "48-96 (active metabolite: about 1-3 weeks)",
+            "basis": "Vraylar label 12.3: 2 to 4 days for cariprazine, about 1 to 3 weeks for the metabolite DDCAR \u2014 reviewer to confirm."
           }
         ]
       },
@@ -3103,7 +3142,11 @@
             "interactions.keyTraps"
           ]
         }
-      ]
+      ],
+      "populations": {
+        "renal": "Not recommended in severe renal impairment (CrCl below 30 mL/min).",
+        "hepatic": "Not recommended in severe hepatic impairment."
+      }
     },
     {
       "id": "clozapine",
@@ -4353,6 +4396,7 @@
           ]
         },
         "keyTraps": [
+          "Contraindicated with past bone marrow depression, sensitivity to tricyclic antidepressants, and nefazodone. Stop MAOIs at least 14 days before starting it.",
           "Potent inducer: lowers hormonal contraceptives and many psychotropics",
           "Strong 3A4 inhibitors raise carbamazepine to toxicity"
         ]
@@ -4512,10 +4556,11 @@
           "dosing.titration",
           "familyExplainer.text",
           "interactions.cyp",
-          "interactions.keyTraps[0]",
           "interactions.keyTraps[1]",
+          "interactions.keyTraps[2]",
           "mechanism.t1",
-          "pearls.t1[0]"
+          "pearls.t1[0]",
+          "interactions.keyTraps[0]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -4546,7 +4591,7 @@
           "id": "ask2",
           "askIndex": 2,
           "revealFrom": [
-            "interactions.keyTraps[0]"
+            "interactions.keyTraps[1]"
           ]
         }
       ]
@@ -4631,6 +4676,7 @@
       "interactions": {
         "cyp": {},
         "keyTraps": [
+          "Heart failure, conduction disease, ventricular arrhythmia, a channelopathy such as Brugada syndrome, or important ischemic, valvular or congenital heart disease: the label warns lamotrigine could cause serious arrhythmia. Other sodium channel blockers may add to the risk.",
           "Valproate raises lamotrigine levels \u2014 slower titration",
           "Estrogen-containing contraceptives lower levels",
           "Enzyme inducers (carbamazepine) lower levels"
@@ -4781,11 +4827,12 @@
           "dosing.titration",
           "familyExplainer.text",
           "interactions.cyp",
-          "interactions.keyTraps[0]",
           "interactions.keyTraps[1]",
           "interactions.keyTraps[2]",
+          "interactions.keyTraps[3]",
           "mechanism.t1",
-          "monitoring"
+          "monitoring",
+          "interactions.keyTraps[0]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -4921,6 +4968,7 @@
           ]
         },
         "keyTraps": [
+          "Contraindicated with MAOIs (including linezolid and IV methylene blue) and pimozide. The oral solution contains alcohol, so it is also contraindicated with disulfiram.",
           "MAOIs: allow \u22652 weeks after stopping sertraline before an MAOI, and \u22652 weeks after an MAOI before sertraline",
           "Serotonergic stacking",
           "NSAIDs or anticoagulants (bleeding)"
@@ -4957,11 +5005,9 @@
       ],
       "safetyLevel": "high",
       "facultyReview": {
-        "status": "reviewed",
+        "status": "needs-review",
         "reviewer": "Joshua Moss, MD",
-        "lastReviewed": "2026-09-29",
-        "reviewedFieldsHash": "1ba5994d1def7316aa49d80c94184cea60aed065d7e2bd6a5b6dcef3ac9c969d",
-        "retrievalHash": "8bb2617a91c9d46c71f8db610680d7a873709c18aaae9ed15cb5e9425113f282"
+        "lastReviewed": "2026-09-29"
       },
       "provenance": {
         "fieldClasses": {
@@ -5068,10 +5114,11 @@
           "attendingAsks",
           "pearls.t2[1]",
           "adverseEffects.dangerous[*].firstMove",
-          "interactions.keyTraps[2]",
+          "interactions.keyTraps[3]",
           "dosing.titration",
           "familyExplainer.text",
-          "inpatientUses"
+          "inpatientUses",
+          "interactions.keyTraps[0]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -5109,7 +5156,7 @@
           "askIndex": 2,
           "revealFrom": [
             "adverseEffects.dangerous[0]",
-            "interactions.keyTraps[0]"
+            "interactions.keyTraps[1]"
           ]
         }
       ]
@@ -5159,7 +5206,7 @@
         "labelLink": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c88f33ed-6dfb-4c5e-bc01-d8e36dd97299"
       },
       "flags": {
-        "qtcRisk": "Minimal",
+        "qtcRisk": "Low (the label carries a QT prolongation warning)",
         "weightImpact": "Loss",
         "bloodMonitoring": "No",
         "ekgRequired": "No"
@@ -5209,8 +5256,9 @@
           ]
         },
         "keyTraps": [
+          "Contraindicated with MAOIs (including linezolid and IV methylene blue), pimozide and thioridazine.",
           "Fluoxetine and paroxetine are potent CYP2D6 inhibitors; fluvoxamine is a potent CYP1A2 and CYP2C19 inhibitor.",
-          "allow \u22652 weeks after stopping most SSRIs (\u22655 weeks after fluoxetine, due to its long half-life) before starting an MAOI, and \u22652 weeks after stopping an MAOI before starting a serotonergic agent"
+          "Allow \u22652 weeks after stopping most SSRIs (\u22655 weeks after fluoxetine, due to its long half-life) before starting an MAOI, and \u22652 weeks after stopping an MAOI before starting a serotonergic agent"
         ]
       },
       "pearls": {
@@ -5367,7 +5415,16 @@
           "familyExplainer.text",
           "inpatientUses[0]",
           "interactions.cyp",
-          "mechanism.t1"
+          "mechanism.t1",
+          "interactions.keyTraps[0]"
+        ],
+        "upstreamDiscrepancies": [
+          {
+            "field": "QTc Risk",
+            "upstreamValue": "Minimal",
+            "usedValue": "Low (the label carries a QT prolongation warning)",
+            "basis": "Prozac label 5.11 warns of QT prolongation and ventricular arrhythmia, so \"Minimal\" understates it \u2014 reviewer to confirm."
+          }
         ]
       },
       "retrieval": [
@@ -5375,7 +5432,7 @@
           "id": "ask0",
           "askIndex": 0,
           "revealFrom": [
-            "interactions.keyTraps[1]"
+            "interactions.keyTraps[2]"
           ]
         },
         {
@@ -5389,7 +5446,7 @@
           "id": "ask2",
           "askIndex": 2,
           "revealFrom": [
-            "interactions.keyTraps[0]"
+            "interactions.keyTraps[1]"
           ]
         }
       ]
@@ -5743,6 +5800,7 @@
           ]
         },
         "keyTraps": [
+          "Contraindicated with MAOIs (including linezolid and IV methylene blue) and pimozide.",
           "Other QT-prolonging agents",
           "Citalopram, escitalopram, and sertraline have the fewest drug interactions."
         ]
@@ -5752,7 +5810,7 @@
           "Citalopram's QTc effect is dose-dependent \u2014 respect the ceiling."
         ],
         "t2": [
-          "respect citalopram dose ceilings; check what the patient is already taking before adding a second QT-prolonging agent"
+          "Respect citalopram dose ceilings; check what the patient is already taking before adding a second QT-prolonging agent."
         ]
       },
       "attendingAsks": [
@@ -5887,9 +5945,11 @@
           "familyExplainer.text",
           "inpatientUses[0]",
           "interactions.cyp",
-          "interactions.keyTraps[0]",
+          "interactions.keyTraps[1]",
           "mechanism.t1",
-          "pearls.t1[0]"
+          "pearls.t1[0]",
+          "interactions.keyTraps[0]",
+          "pearls.t2[0]"
         ]
       },
       "retrieval": [
@@ -6011,13 +6071,14 @@
           ]
         },
         "keyTraps": [
+          "Contraindicated with MAOIs (including linezolid and IV methylene blue), pimozide and thioridazine. It may make tamoxifen less effective.",
           "Fluoxetine and paroxetine are potent CYP2D6 inhibitors; fluvoxamine is a potent CYP1A2 and CYP2C19 inhibitor.",
           "Anticholinergic stacking in older adults"
         ]
       },
       "pearls": {
         "t1": [
-          "Highest risk with paroxetine and venlafaxine (short half-lives); lowest with fluoxetine. (discontinuation syndrome)"
+          "Discontinuation syndrome: highest risk with paroxetine and venlafaxine (short half-lives), lowest with fluoxetine."
         ],
         "t2": [
           "The most anticholinergic SSRI and a potent 2D6 inhibitor \u2014 usually a poor choice in older or polymedicated patients."
@@ -6162,9 +6223,12 @@
           "dosing.titration",
           "familyExplainer.text",
           "interactions.cyp",
-          "interactions.keyTraps[1]",
+          "interactions.keyTraps[2]",
           "mechanism.t1",
-          "pearls.t2[0]"
+          "pearls.t2[0]",
+          "interactions.keyTraps[0]",
+          "populations",
+          "pearls.t1[0]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -6187,7 +6251,7 @@
           "id": "ask1",
           "askIndex": 1,
           "revealFrom": [
-            "interactions.keyTraps[0]"
+            "interactions.keyTraps[1]"
           ]
         },
         {
@@ -6197,7 +6261,10 @@
             "pearls.t2[0]"
           ]
         }
-      ]
+      ],
+      "populations": {
+        "pregnancy": "First-trimester exposure is linked to a higher rate of heart malformations (less than twofold). Consider other options first in early pregnancy or when pregnancy is planned."
+      }
     },
     {
       "id": "venlafaxine",
@@ -6227,8 +6294,13 @@
       },
       "inpatientUses": [
         {
-          "use": "Depression and anxiety disorders; guideline option in PTSD (off-label)",
+          "use": "Depression and anxiety disorders",
           "offLabel": false,
+          "evidenceIds": []
+        },
+        {
+          "use": "PTSD, as a guideline option",
+          "offLabel": true,
           "evidenceIds": []
         }
       ],
@@ -6294,12 +6366,12 @@
         },
         "keyTraps": [
           "Serotonergic stacking",
-          "allow \u22652 weeks after stopping most SSRIs (\u22655 weeks after fluoxetine, due to its long half-life) before starting an MAOI, and \u22652 weeks after stopping an MAOI before starting a serotonergic agent"
+          "Allow \u22652 weeks after stopping most SSRIs (\u22655 weeks after fluoxetine, due to its long half-life) before starting an MAOI, and \u22652 weeks after stopping an MAOI before starting a serotonergic agent"
         ]
       },
       "pearls": {
         "t1": [
-          "Highest risk with paroxetine and venlafaxine (short half-lives); lowest with fluoxetine. (discontinuation syndrome)"
+          "Discontinuation syndrome: highest risk with paroxetine and venlafaxine (short half-lives), lowest with fluoxetine."
         ],
         "t2": [
           "Dose-related blood pressure elevation from the noradrenergic effect."
@@ -6446,7 +6518,9 @@
           "interactions.cyp",
           "interactions.keyTraps[0]",
           "mechanism.t1",
-          "pearls.t2[0]"
+          "pearls.t2[0]",
+          "inpatientUses",
+          "pearls.t1[0]"
         ]
       },
       "retrieval": [
@@ -6469,7 +6543,8 @@
           "id": "ask2",
           "askIndex": 2,
           "revealFrom": [
-            "inpatientUses[0].use"
+            "inpatientUses[0].use",
+            "inpatientUses[1].use"
           ]
         }
       ]
@@ -6571,23 +6646,25 @@
           ]
         },
         "keyTraps": [
+          "Contraindicated with MAOIs (including linezolid and IV methylene blue).",
           "Heavy alcohol use or liver disease",
           "Strong CYP1A2 inhibitors (fluvoxamine)"
         ]
       },
       "populations": {
-        "hepatic": "Contraindicated in chronic liver disease."
+        "hepatic": "Avoid in chronic liver disease or cirrhosis.",
+        "renal": "Avoid in severe renal impairment (GFR below 30 mL/min)."
       },
       "pearls": {
         "t1": [
-          "Duloxetine is contraindicated in chronic liver disease."
+          "Avoid duloxetine in chronic liver disease, cirrhosis or heavy alcohol use: it can injure the liver."
         ],
         "t2": [
           "A reasonable choice when depression travels with neuropathic or musculoskeletal pain."
         ]
       },
       "attendingAsks": [
-        "In which patients is duloxetine contraindicated?",
+        "Which patients should avoid duloxetine?",
         "When would its pain indications tip your choice?",
         "What goes on the monitoring list?"
       ],
@@ -6687,18 +6764,6 @@
               "quote": "2D6 inhibitor (moderate); 1A2 substrate"
             }
           ],
-          "populations": [
-            {
-              "page": "14_Tracks/Resident/cl_reference.md",
-              "quote": "**Duloxetine is contraindicated in chronic liver disease.**"
-            }
-          ],
-          "pearls": [
-            {
-              "page": "14_Tracks/Resident/cl_reference.md",
-              "quote": "**Duloxetine is contraindicated in chronic liver disease.**"
-            }
-          ],
           "familyExplainer.text": [
             {
               "page": "reconnect:counseling",
@@ -6716,10 +6781,14 @@
           "familyExplainer.text",
           "inpatientUses[0]",
           "interactions.cyp",
-          "interactions.keyTraps[0]",
           "interactions.keyTraps[1]",
+          "interactions.keyTraps[2]",
           "mechanism.t1",
-          "pearls.t2[0]"
+          "pearls.t2[0]",
+          "interactions.keyTraps[0]",
+          "populations",
+          "pearls.t1[0]",
+          "pearls"
         ]
       },
       "retrieval": [
@@ -6727,7 +6796,8 @@
           "id": "ask0",
           "askIndex": 0,
           "revealFrom": [
-            "pearls.t1[0]"
+            "pearls.t1[0]",
+            "populations.renal"
           ]
         },
         {
@@ -7304,7 +7374,7 @@
         "labelLink": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fa7afa93-b98c-4dc7-bbb8-ab6a058427b9"
       },
       "flags": {
-        "qtcRisk": "Low",
+        "qtcRisk": "Low (the label warns of QT prolongation and arrhythmia)",
         "weightImpact": "Neutral",
         "bloodMonitoring": "No",
         "ekgRequired": "No"
@@ -7348,6 +7418,8 @@
           ]
         },
         "keyTraps": [
+          "Contraindicated with MAOIs (including linezolid and IV methylene blue).",
+          "Avoid with known QT prolongation, a history of arrhythmia, or other drugs that prolong the QT interval or inhibit CYP3A4.",
           "Other sedating or antihypertensive agents",
           "Serotonergic stacking"
         ]
@@ -7466,11 +7538,13 @@
           "dosing.titration",
           "familyExplainer.text",
           "interactions.cyp",
-          "interactions.keyTraps[0]",
-          "interactions.keyTraps[1]",
+          "interactions.keyTraps[2]",
+          "interactions.keyTraps[3]",
           "mechanism.t1",
           "monitoring",
-          "pearls.t2[0]"
+          "pearls.t2[0]",
+          "interactions.keyTraps[0]",
+          "interactions.keyTraps[1]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -7478,6 +7552,12 @@
             "upstreamValue": "Other",
             "usedValue": "SARI (serotonin antagonist and reuptake inhibitor)",
             "basis": "Card uses a more specific class term \u2014 reviewer to confirm."
+          },
+          {
+            "field": "QTc Risk",
+            "upstreamValue": "Low",
+            "usedValue": "Low (the label warns of QT prolongation and arrhythmia)",
+            "basis": "Trazodone label 5.3 warns of QT prolongation and arrhythmia \u2014 reviewer to confirm."
           }
         ]
       },
@@ -7578,7 +7658,7 @@
           },
           {
             "name": "Anticholinergic toxicity",
-            "recognize": "| Anticholinergic toxicity | Anticholinergics (diphenhydramine, TCAs, benztropine, antihistamines) | Hours | Normal reflexes, no clonus | Dry, flushed skin; mydriasis; urinary retention; absent bowel sounds |",
+            "recognize": "Dry, flushed skin, wide pupils, urinary retention and absent bowel sounds, with normal reflexes and no clonus.",
             "firstMove": "Stop stacking anticholinergics."
           }
         ]
@@ -7590,6 +7670,7 @@
           ]
         },
         "keyTraps": [
+          "Contraindicated with MAOIs (including linezolid and IV methylene blue) and during recovery from a recent heart attack.",
           "2D6 inhibitors (fluoxetine, paroxetine, bupropion) raise levels toward toxicity",
           "Other QT or anticholinergic agents"
         ]
@@ -7716,13 +7797,15 @@
           "dosing.titration",
           "familyExplainer.text",
           "interactions.cyp",
-          "interactions.keyTraps[0]",
           "interactions.keyTraps[1]",
+          "interactions.keyTraps[2]",
           "mechanism.t1",
           "monitoring",
           "pearls",
           "pearls.t1[0]",
-          "pearls.t2[0]"
+          "pearls.t2[0]",
+          "interactions.keyTraps[0]",
+          "adverseEffects.dangerous[1].recognize"
         ],
         "upstreamDiscrepancies": [
           {
@@ -7745,7 +7828,7 @@
           "id": "ask1",
           "askIndex": 1,
           "revealFrom": [
-            "interactions.keyTraps[0]"
+            "interactions.keyTraps[1]"
           ]
         },
         {
@@ -7836,8 +7919,9 @@
       "interactions": {
         "cyp": {},
         "keyTraps": [
+          "Contraindicated in pheochromocytoma, heart failure, liver disease or abnormal liver tests, and severe renal impairment.",
           "Treat the combination of MAOI plus serotonergic or sympathomimetic agents (including many OTC cold remedies and meperidine) as contraindicated.",
-          "allow \u22652 weeks after stopping most SSRIs (\u22655 weeks after fluoxetine, due to its long half-life) before starting an MAOI, and \u22652 weeks after stopping an MAOI before starting a serotonergic agent"
+          "Allow \u22652 weeks after stopping most SSRIs (\u22655 weeks after fluoxetine, due to its long half-life) before starting an MAOI, and \u22652 weeks after stopping an MAOI before starting a serotonergic agent"
         ]
       },
       "pearls": {
@@ -7987,7 +8071,8 @@
           "familyExplainer.text",
           "interactions.cyp",
           "mechanism.t1",
-          "monitoring"
+          "monitoring",
+          "interactions.keyTraps[0]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -8003,7 +8088,7 @@
           "id": "ask0",
           "askIndex": 0,
           "revealFrom": [
-            "interactions.keyTraps[1]"
+            "interactions.keyTraps[2]"
           ]
         },
         {
@@ -8017,7 +8102,7 @@
           "id": "ask2",
           "askIndex": 2,
           "revealFrom": [
-            "interactions.keyTraps[0]"
+            "interactions.keyTraps[1]"
           ]
         }
       ]
@@ -8121,6 +8206,7 @@
       "interactions": {
         "cyp": {},
         "keyTraps": [
+          "Contraindicated in acute narrow-angle glaucoma.",
           "Opioids, alcohol and other sedatives increase respiratory-depression risk.",
           "Valproate and probenecid reduce lorazepam clearance; pharmacy must assess adjustment and monitoring.",
           "Glucuronidation does not remove hepatic encephalopathy or severe hepatic insufficiency precautions."
@@ -8263,7 +8349,7 @@
           "inpatientUses[2]",
           "interactions.cyp",
           "interactions.keyTraps",
-          "interactions.keyTraps[0]",
+          "interactions.keyTraps[1]",
           "mechanism.t1",
           "monitoring",
           "monitoring.baseline",
@@ -8272,7 +8358,8 @@
           "pearls.t2",
           "pk",
           "populations",
-          "populations.hepatic"
+          "populations.hepatic",
+          "interactions.keyTraps[0]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -8399,6 +8486,7 @@
           ]
         },
         "keyTraps": [
+          "Contraindicated in significant liver disease and in acute narrow-angle glaucoma.",
           "Opioids, alcohol, and other sedatives",
           "In hepatic impairment, reach for a LOT drug (Lorazepam, Oxazepam, Temazepam) \u2014 glucuronidation is preserved in cirrhosis; the oxidative CYP450 pathway (chlordiazepoxide, diazepam) is not."
         ]
@@ -8543,9 +8631,10 @@
           "familyExplainer.text",
           "inpatientUses[0]",
           "interactions.cyp",
-          "interactions.keyTraps[0]",
+          "interactions.keyTraps[1]",
           "mechanism.t1",
-          "monitoring"
+          "monitoring",
+          "interactions.keyTraps[0]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -9171,7 +9260,7 @@
         "dangerous": [
           {
             "name": "Anticholinergic toxicity and delirium",
-            "recognize": "| Anticholinergic toxicity | Anticholinergics (diphenhydramine, TCAs, benztropine, antihistamines) | Hours | Normal reflexes, no clonus | Dry, flushed skin; mydriasis; urinary retention; absent bowel sounds |",
+            "recognize": "Dry, flushed skin, wide pupils, urinary retention and absent bowel sounds, with normal reflexes and no clonus.",
             "firstMove": "Stop stacking anticholinergics; avoid in older adults."
           },
           {
@@ -9184,6 +9273,7 @@
       "interactions": {
         "cyp": {},
         "keyTraps": [
+          "Contraindicated with a prolonged QT interval and in early pregnancy.",
           "Other anticholinergics",
           "Other QT-prolonging agents"
         ]
@@ -9303,13 +9393,15 @@
           "familyExplainer.text",
           "inpatientUses[0]",
           "interactions.cyp",
-          "interactions.keyTraps[0]",
           "interactions.keyTraps[1]",
+          "interactions.keyTraps[2]",
           "mechanism.t1",
           "monitoring",
           "pearls",
           "pearls.t1[0]",
-          "pearls.t2[0]"
+          "pearls.t2[0]",
+          "interactions.keyTraps[0]",
+          "adverseEffects.dangerous[0].recognize"
         ],
         "upstreamDiscrepancies": [
           {
@@ -9363,7 +9455,7 @@
       "fdaIndications": [
         "Occasional sleeplessness (OTC)",
         "Allergy symptoms (OTC)",
-        "Parenteral: drug-induced parkinsonism and dystonia"
+        "Injection: allergic reactions, motion sickness and parkinsonism when the oral form will not do"
       ],
       "boxedWarning": {
         "present": false
@@ -9371,12 +9463,12 @@
       "inpatientUses": [
         {
           "use": "Acute dystonic reaction (IM or IV)",
-          "offLabel": false,
+          "offLabel": true,
           "evidenceIds": []
         }
       ],
       "dosing": {
-        "titration": "Confirm dose and route with pharmacy; avoid routine use in older adults.",
+        "titration": "The linked label is an over-the-counter sleep aid; the injection has its own label. Confirm dose and route with pharmacy; avoid routine use in older adults.",
         "forms": [
           "PO",
           "IM",
@@ -9404,7 +9496,7 @@
         "dangerous": [
           {
             "name": "Anticholinergic toxicity",
-            "recognize": "| Anticholinergic toxicity | Anticholinergics (diphenhydramine, TCAs, benztropine, antihistamines) | Hours | Normal reflexes, no clonus | Dry, flushed skin; mydriasis; urinary retention; absent bowel sounds |",
+            "recognize": "Dry, flushed skin, wide pupils, urinary retention and absent bowel sounds, with normal reflexes and no clonus.",
             "firstMove": "Stop it; escalate if delirious."
           },
           {
@@ -9522,7 +9614,9 @@
           "interactions.keyTraps[0]",
           "mechanism.t1",
           "monitoring",
-          "pearls.t2[0]"
+          "pearls.t2[0]",
+          "inpatientUses[0].offLabel",
+          "adverseEffects.dangerous[0].recognize"
         ]
       },
       "retrieval": [
@@ -9579,7 +9673,7 @@
         }
       ],
       "dosing": {
-        "titration": "Use for a defined period and reassess; avoid reflexive standing orders. Confirm dose with pharmacy.",
+        "titration": "The linked label covers the tablets; the injection has its own label. Use for a defined period and reassess; avoid reflexive standing orders. Confirm dose with pharmacy.",
         "forms": [
           "PO",
           "IM",
@@ -9607,7 +9701,7 @@
         "dangerous": [
           {
             "name": "Anticholinergic toxicity",
-            "recognize": "| Anticholinergic toxicity | Anticholinergics (diphenhydramine, TCAs, benztropine, antihistamines) | Hours | Normal reflexes, no clonus | Dry, flushed skin; mydriasis; urinary retention; absent bowel sounds |",
+            "recognize": "Dry, flushed skin, wide pupils, urinary retention and absent bowel sounds, with normal reflexes and no clonus.",
             "firstMove": "Stop stacking anticholinergics."
           }
         ]
@@ -9705,7 +9799,8 @@
           "interactions.cyp",
           "interactions.keyTraps[0]",
           "mechanism.t1",
-          "monitoring"
+          "monitoring",
+          "adverseEffects.dangerous[0].recognize"
         ]
       },
       "retrieval": [
@@ -9751,9 +9846,9 @@
       "fdaIndications": [
         "Hypertension",
         "Angina",
-        "Atrial fibrillation rate control",
         "Migraine prophylaxis",
-        "Essential tremor"
+        "Hypertrophic subaortic stenosis",
+        "Immediate-release tablets also: atrial fibrillation rate control, essential tremor, and after myocardial infarction"
       ],
       "boxedWarning": {
         "present": false
@@ -9792,8 +9887,8 @@
         "ekgRequired": "No"
       },
       "pk": {
-        "halfLifeHours": "4",
-        "timeToEffect": "0 (anxiety), 2-4 (migraine)"
+        "halfLifeHours": "3-6 (immediate release); about 10 (extended release)",
+        "timeToEffect": "Same day for performance anxiety; weeks for migraine prevention"
       },
       "monitoring": {
         "baseline": [
@@ -9815,7 +9910,7 @@
           {
             "name": "Bronchospasm",
             "recognize": "Wheeze in asthma or reactive airway disease.",
-            "firstMove": "Avoid in reactive airway disease; escalate."
+            "firstMove": "Contraindicated in asthma. Stop it and escalate."
           },
           {
             "name": "Bradycardia and hypotension",
@@ -9832,6 +9927,7 @@
           ]
         },
         "keyTraps": [
+          "Contraindicated in asthma, sinus bradycardia, heart block greater than first degree, and cardiogenic shock.",
           "2D6 inhibitors (fluoxetine, paroxetine, bupropion) raise levels",
           "Masks hypoglycemia symptoms in diabetes"
         ]
@@ -9971,11 +10067,12 @@
           "familyExplainer.text",
           "inpatientUses[2]",
           "interactions.cyp",
-          "interactions.keyTraps[0]",
           "interactions.keyTraps[1]",
+          "interactions.keyTraps[2]",
           "mechanism.t1",
           "monitoring",
-          "pearls.t2[0]"
+          "pearls.t2[0]",
+          "interactions.keyTraps[0]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -9989,6 +10086,18 @@
             "upstreamValue": "Yes",
             "usedValue": "No",
             "basis": "Reference label (receipt) does not carry a boxed warning."
+          },
+          {
+            "field": "half_life_hours",
+            "upstreamValue": "4",
+            "usedValue": "3-6 (immediate release); about 10 (extended release)",
+            "basis": "Propranolol tablet label: 3 to 6 hours. Extended-release capsule label (the one linked): about 10 hours \u2014 reviewer to confirm."
+          },
+          {
+            "field": "time_to_effect",
+            "upstreamValue": "0 (anxiety), 2-4 (migraine)",
+            "usedValue": "Same day for performance anxiety; weeks for migraine prevention",
+            "basis": "The carried value had no units \u2014 reviewer to confirm."
           }
         ]
       },
@@ -10004,6 +10113,7 @@
           "id": "ask1",
           "askIndex": 1,
           "revealFrom": [
+            "interactions.keyTraps[0]",
             "adverseEffects.dangerous[0]"
           ]
         },
@@ -10322,7 +10432,7 @@
       ],
       "boxedWarning": {
         "present": true,
-        "summary": "Life-threatening respiratory depression and QT prolongation, accidental ingestion, abuse potential, and CYP interactions; OUD treatment only through certified programs."
+        "summary": "Life-threatening respiratory depression and QT prolongation; respiratory depression and death with benzodiazepines or other CNS depressants; accidental ingestion; abuse potential; CYP interactions. OUD treatment only through certified programs."
       },
       "inpatientUses": [
         {
@@ -10378,7 +10488,7 @@
           },
           {
             "name": "QTc prolongation",
-            "recognize": "and the one a psychiatry consult resident meets most often, methadone, whose effect is dose-dependent and is usually why the QTc is already long before anyone adds an antipsychotic, so get a baseline ECG before you layer one on top;",
+            "recognize": "Dose-dependent, and often the reason the QTc is already long before anyone adds an antipsychotic.",
             "firstMove": "Baseline ECG before layering another QT agent."
           }
         ]
@@ -10391,6 +10501,8 @@
           ]
         },
         "keyTraps": [
+          "Contraindicated in significant respiratory depression, in acute or severe asthma without monitoring or resuscitation equipment, and in known or suspected bowel obstruction, including paralytic ileus.",
+          "Benzodiazepines, alcohol and other CNS depressants add to the risk of respiratory depression and death. Manage the risk; the label says not to deny methadone treatment on that basis alone.",
           "Other QT-prolonging agents, including antipsychotics",
           "CYP inducers (carbamazepine) precipitate withdrawal; inhibitors raise levels"
         ]
@@ -10546,9 +10658,12 @@
           "dosing.titration",
           "familyExplainer.text",
           "interactions.cyp",
+          "interactions.keyTraps[2]",
+          "interactions.keyTraps[3]",
+          "mechanism.t1",
           "interactions.keyTraps[0]",
           "interactions.keyTraps[1]",
-          "mechanism.t1"
+          "adverseEffects.dangerous[1].recognize"
         ],
         "upstreamDiscrepancies": [
           {
@@ -10909,7 +11024,7 @@
         "dangerous": [
           {
             "name": "Accumulation in renal impairment",
-            "recognize": "Acamprosate is safe in liver disease but contraindicated in severe renal impairment.",
+            "recognize": "The kidneys clear it, so levels rise as kidney function falls. It is contraindicated in severe renal impairment.",
             "firstMove": "Check creatinine clearance first."
           }
         ]
@@ -10922,14 +11037,14 @@
       },
       "populations": {
         "renal": "Renally cleared; adjust or avoid in renal impairment.",
-        "hepatic": "Safe in liver disease."
+        "hepatic": "Not metabolized by the liver; no dose change in mild to moderate impairment. The label gives no advice for severe impairment."
       },
       "pearls": {
         "t1": [
           "Acamprosate supports abstinence, is renally cleared, and is the cleaner first-line choice when the question asks you to avoid hepatic metabolism; adjust or avoid it in renal impairment."
         ],
         "t2": [
-          "The definitive AUD pharmacotherapy trial (N=1,383) establishing naltrexone's efficacy and, surprisingly, acamprosate's lack of efficacy in a US population."
+          "COMBINE (JAMA 2006, N=1,383): naltrexone with medical management improved drinking outcomes; acamprosate did no better than placebo."
         ]
       },
       "attendingAsks": [
@@ -10938,7 +11053,7 @@
         "What did the US COMBINE trial show?"
       ],
       "familyExplainer": {
-        "text": "Acamprosate helps people stay away from alcohol after they have stopped drinking. It is taken several times a day. It is safe for the liver but needs healthy kidneys."
+        "text": "Acamprosate helps people stay away from alcohol after they have stopped drinking. It is taken several times a day. The liver does not break it down, but it needs healthy kidneys."
       },
       "evidenceIds": [],
       "qbankIds": [
@@ -11057,7 +11172,11 @@
           "interactions.cyp",
           "interactions.keyTraps[0]",
           "mechanism.t1",
-          "monitoring"
+          "monitoring",
+          "populations.hepatic",
+          "populations",
+          "adverseEffects.dangerous[0].recognize",
+          "pearls.t2[0]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -11124,7 +11243,7 @@
         }
       ],
       "dosing": {
-        "titration": "Patch strength matched to cigarettes per day, plus a short-acting form (gum, lozenge, inhaler) for breakthrough craving. Confirm with pharmacy.",
+        "titration": "The linked label covers the patch; gum, lozenge and inhaler have their own labels. Match patch strength to cigarettes per day, plus a short-acting form (gum, lozenge, inhaler) for breakthrough craving. Confirm with pharmacy.",
         "forms": [
           "transdermal",
           "other"
@@ -11170,7 +11289,8 @@
       "interactions": {
         "cyp": {},
         "keyTraps": [
-          "Stopping smoking (not NRT) raises clozapine and olanzapine levels"
+          "Stopping smoking (not NRT) raises clozapine and olanzapine levels",
+          "Heart disease, a recent heart attack, an irregular heartbeat, or uncontrolled high blood pressure: the patch label says to ask a doctor first."
         ]
       },
       "pearls": {
@@ -11178,7 +11298,7 @@
           "Combination NRT (patch plus a short-acting form) beats a single form."
         ],
         "t2": [
-          "181. Anthenelli et al., \"Neuropsychiatric Safety and Efficacy of Varenicline, Bupropion, and NRT (EAGLES),\" Lancet 2016 \u2014 Varenicline > bupropion > NRT > placebo; no excess NP AEs"
+          "EAGLES (Lancet 2016): varenicline beat bupropion, the nicotine patch and placebo; bupropion and the patch each beat placebo. Neither drug significantly raised neuropsychiatric adverse events."
         ]
       },
       "attendingAsks": [
@@ -11296,7 +11416,9 @@
           "interactions.keyTraps[0]",
           "mechanism.t1",
           "monitoring",
-          "pearls.t1[0]"
+          "pearls.t1[0]",
+          "pearls.t2[0]",
+          "interactions.keyTraps[1]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -11397,7 +11519,7 @@
         "dangerous": [
           {
             "name": "Neuropsychiatric symptoms",
-            "recognize": "Mood change, agitation, or suicidal thinking \u2014 historically feared; EAGLES found no excess.",
+            "recognize": "Mood change, agitation, or suicidal thinking. Historically feared; EAGLES found no significant increase.",
             "firstMove": "Monitor as for any patient; report changes."
           }
         ]
@@ -11405,12 +11527,14 @@
       "interactions": {
         "cyp": {},
         "keyTraps": [
-          "Renal impairment"
+          "Renal impairment",
+          "Seizure history or a lowered seizure threshold: weigh the risk. Seizures have been reported, most often in the first month.",
+          "Alcohol: its effects may be stronger. Advise drinking less until the person knows how varenicline affects them."
         ]
       },
       "pearls": {
         "t1": [
-          "181. Anthenelli et al., \"Neuropsychiatric Safety and Efficacy of Varenicline, Bupropion, and NRT (EAGLES),\" Lancet 2016 \u2014 Varenicline > bupropion > NRT > placebo; no excess NP AEs"
+          "EAGLES (Lancet 2016): varenicline beat bupropion, the nicotine patch and placebo; bupropion and the patch each beat placebo. Neither drug significantly raised neuropsychiatric adverse events."
         ],
         "t2": [
           "The old boxed warning for neuropsychiatric events was removed after EAGLES."
@@ -11531,7 +11655,10 @@
           "interactions.keyTraps[0]",
           "mechanism.t1",
           "monitoring",
-          "pearls.t2[0]"
+          "pearls.t2[0]",
+          "pearls.t1[0]",
+          "interactions.keyTraps[1]",
+          "interactions.keyTraps[2]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -11647,7 +11774,7 @@
           "Prazosin (alpha-1 adrenergic antagonist) is suggested for trauma-related nightmares."
         ],
         "t2": [
-          "116. Raskind et al., \"Trial of Prazosin for PTSD in Military Veterans (PACT),\" NEJM 2018 \u2014 Pivotal negative trial: prazosin no benefit over placebo"
+          "PACT (NEJM 2018): in 304 veterans with chronic PTSD and frequent nightmares, prazosin did no better than placebo for distressing dreams or sleep quality."
         ]
       },
       "attendingAsks": [
@@ -11767,7 +11894,8 @@
           "interactions.cyp",
           "interactions.keyTraps[0]",
           "mechanism.t1",
-          "monitoring"
+          "monitoring",
+          "pearls.t2[0]"
         ],
         "upstreamDiscrepancies": [
           {
