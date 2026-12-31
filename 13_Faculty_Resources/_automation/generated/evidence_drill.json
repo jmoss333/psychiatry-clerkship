@@ -3,6 +3,286 @@
  "version": 1,
  "items": [
   {
+   "id": "ed_after_patient_suicide_daly-2024-postvention-scoping",
+   "status": "draft",
+   "review": null,
+   "page": "after_patient_suicide.md",
+   "sourceId": "daly-2024-postvention-scoping",
+   "claim": "It called for a controlled trial to test whether its proposed model works.",
+   "stem": "This claim on after_patient_suicide.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
+   "options": [
+    {
+     "t": "Daly et al. · 2024 · Mil Med",
+     "c": true,
+     "sourceId": "daly-2024-postvention-scoping",
+     "key": "A"
+    },
+    {
+     "t": "Jupina et al. · 2024 · Psychiatr Serv",
+     "sourceId": "jupina-2024-patient-suicide-hcp",
+     "key": "B"
+    },
+    {
+     "t": "Leaune et al. · 2019 · Harv Rev Psychiatry",
+     "sourceId": "leaune-2019-patient-suicide-trainees",
+     "key": "C"
+    },
+    {
+     "t": "Ruskin et al. · 2004 · Acad Psychiatry",
+     "sourceId": "ruskin-2004-patient-suicide-trainees",
+     "key": "D"
+    }
+   ],
+   "why": "Scoping review of support for mental health clinicians after a patient's suicide (122 studies). Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+   "pearl": "Check what a source concludes, not what it is remembered for.",
+   "citation": {
+    "title": "Scoping Review of Postvention for Mental Health Providers Following Patient Suicide",
+    "doi": "10.1093/milmed/usac433",
+    "pmid": "36661225",
+    "url": "https://doi.org/10.1093/milmed/usac433"
+   }
+  },
+  {
+   "id": "ed_after_patient_suicide_greenberg-2014-patient-suicide",
+   "status": "draft",
+   "review": null,
+   "page": "after_patient_suicide.md",
+   "sourceId": "greenberg-2014-patient-suicide",
+   "claim": "Most families want contact with the psychiatrist after a suicide, and one review calls that meeting part of care.",
+   "stem": "This claim on after_patient_suicide.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
+   "options": [
+    {
+     "t": "Greenberg et al. · 2014 · Isr J Psychiatry Relat Sci",
+     "c": true,
+     "sourceId": "greenberg-2014-patient-suicide",
+     "key": "A"
+    },
+    {
+     "t": "Jupina et al. · 2024 · Psychiatr Serv",
+     "sourceId": "jupina-2024-patient-suicide-hcp",
+     "key": "B"
+    },
+    {
+     "t": "Leaune et al. · 2019 · Harv Rev Psychiatry",
+     "sourceId": "leaune-2019-patient-suicide-trainees",
+     "key": "C"
+    },
+    {
+     "t": "Ruskin et al. · 2004 · Acad Psychiatry",
+     "sourceId": "ruskin-2004-patient-suicide-trainees",
+     "key": "D"
+    }
+   ],
+   "why": "Narrative review of patient suicide and psychiatrists. It has no DOI. Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+   "pearl": "Check what a source concludes, not what it is remembered for.",
+   "citation": {
+    "title": "Patient suicide",
+    "doi": "",
+    "pmid": "25618283",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25618283/"
+   }
+  },
+  {
+   "id": "ed_after_patient_suicide_henry-2020-postvention-trainees",
+   "status": "draft",
+   "review": null,
+   "page": "after_patient_suicide.md",
+   "sourceId": "henry-2020-postvention-trainees",
+   "claim": "Published guidance for psychiatry trainees and their supervisors uses the same three periods: the first 24 hours, the first one to two weeks, and the following months.",
+   "stem": "This claim on after_patient_suicide.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
+   "options": [
+    {
+     "t": "Henry et al. · 2020 · Australas Psychiatry",
+     "c": true,
+     "sourceId": "henry-2020-postvention-trainees",
+     "key": "A"
+    },
+    {
+     "t": "Jupina et al. · 2024 · Psychiatr Serv",
+     "sourceId": "jupina-2024-patient-suicide-hcp",
+     "key": "B"
+    },
+    {
+     "t": "Leaune et al. · 2019 · Harv Rev Psychiatry",
+     "sourceId": "leaune-2019-patient-suicide-trainees",
+     "key": "C"
+    },
+    {
+     "t": "Ruskin et al. · 2004 · Acad Psychiatry",
+     "sourceId": "ruskin-2004-patient-suicide-trainees",
+     "key": "D"
+    }
+   ],
+   "why": "Describes a checklist for psychiatry trainees, supervisors and training directors after a patient's suicide in New Zealand. Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+   "pearl": "Check what a source concludes, not what it is remembered for.",
+   "citation": {
+    "title": "The development of patient suicide post-vention guidelines for psychiatry trainees and supervisors",
+    "doi": "10.1177/1039856220930687",
+    "pmid": "32510980",
+    "url": "https://doi.org/10.1177/1039856220930687"
+   }
+  },
+  {
+   "id": "ed_after_patient_suicide_jupina-2024-patient-suicide-hcp",
+   "status": "draft",
+   "review": null,
+   "page": "after_patient_suicide.md",
+   "sourceId": "jupina-2024-patient-suicide-hcp",
+   "claim": "It is common. In a review of 66 studies, about half of health professionals had lost a patient to suicide.",
+   "stem": "This claim on after_patient_suicide.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
+   "options": [
+    {
+     "t": "Henry et al. · 2020 · Australas Psychiatry",
+     "sourceId": "henry-2020-postvention-trainees",
+     "key": "A"
+    },
+    {
+     "t": "Jupina et al. · 2024 · Psychiatr Serv",
+     "c": true,
+     "sourceId": "jupina-2024-patient-suicide-hcp",
+     "key": "B"
+    },
+    {
+     "t": "Leaune et al. · 2019 · Harv Rev Psychiatry",
+     "sourceId": "leaune-2019-patient-suicide-trainees",
+     "key": "C"
+    },
+    {
+     "t": "Ruskin et al. · 2004 · Acad Psychiatry",
+     "sourceId": "ruskin-2004-patient-suicide-trainees",
+     "key": "D"
+    }
+   ],
+   "why": "Systematic review of 66 articles on patient suicide and health professionals. Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+   "pearl": "Check what a source concludes, not what it is remembered for.",
+   "citation": {
+    "title": "Prevalence of Patient Suicide and Its Impact on Health Care Professionals: A Systematic Review",
+    "doi": "10.1176/appi.ps.20230351",
+    "pmid": "39350634",
+    "url": "https://doi.org/10.1176/appi.ps.20230351"
+   }
+  },
+  {
+   "id": "ed_after_patient_suicide_leaune-2019-patient-suicide-trainees",
+   "status": "draft",
+   "review": null,
+   "page": "after_patient_suicide.md",
+   "sourceId": "leaune-2019-patient-suicide-trainees",
+   "claim": "In a review of studies of psychiatry trainees, 46% had, before finishing training.",
+   "stem": "This claim on after_patient_suicide.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
+   "options": [
+    {
+     "t": "Henry et al. · 2020 · Australas Psychiatry",
+     "sourceId": "henry-2020-postvention-trainees",
+     "key": "A"
+    },
+    {
+     "t": "Jupina et al. · 2024 · Psychiatr Serv",
+     "sourceId": "jupina-2024-patient-suicide-hcp",
+     "key": "B"
+    },
+    {
+     "t": "Leaune et al. · 2019 · Harv Rev Psychiatry",
+     "c": true,
+     "sourceId": "leaune-2019-patient-suicide-trainees",
+     "key": "C"
+    },
+    {
+     "t": "Ruskin et al. · 2004 · Acad Psychiatry",
+     "sourceId": "ruskin-2004-patient-suicide-trainees",
+     "key": "D"
+    }
+   ],
+   "why": "Systematic review of 22 studies of patient suicide during psychiatric training. The authors rated study quality as moderate. Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+   "pearl": "Check what a source concludes, not what it is remembered for.",
+   "citation": {
+    "title": "Encountering Patient Suicide During Psychiatric Training: An Integrative, Systematic Review",
+    "doi": "10.1097/HRP.0000000000000208",
+    "pmid": "31082992",
+    "url": "https://doi.org/10.1097/HRP.0000000000000208"
+   }
+  },
+  {
+   "id": "ed_after_patient_suicide_rose-2002-psychological-debriefing",
+   "status": "draft",
+   "review": null,
+   "page": "after_patient_suicide.md",
+   "sourceId": "rose-2002-psychological-debriefing",
+   "claim": "Talking should be offered, never forced. In trials, one session of individual debriefing soon after a trauma did not prevent post-traumatic stress disorder, and the reviewers advised against making it compulsory.",
+   "stem": "This claim on after_patient_suicide.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
+   "options": [
+    {
+     "t": "Jupina et al. · 2024 · Psychiatr Serv",
+     "sourceId": "jupina-2024-patient-suicide-hcp",
+     "key": "A"
+    },
+    {
+     "t": "Leaune et al. · 2019 · Harv Rev Psychiatry",
+     "sourceId": "leaune-2019-patient-suicide-trainees",
+     "key": "B"
+    },
+    {
+     "t": "Rose et al. · 2002 · Cochrane Database Syst Rev",
+     "c": true,
+     "sourceId": "rose-2002-psychological-debriefing",
+     "key": "C"
+    },
+    {
+     "t": "Ruskin et al. · 2004 · Acad Psychiatry",
+     "sourceId": "ruskin-2004-patient-suicide-trainees",
+     "key": "D"
+    }
+   ],
+   "why": "Cochrane review of single-session psychological debriefing after trauma (11 trials, generally of poor quality). Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+   "pearl": "Check what a source concludes, not what it is remembered for.",
+   "citation": {
+    "title": "Psychological debriefing for preventing post traumatic stress disorder (PTSD)",
+    "doi": "10.1002/14651858.CD000560",
+    "pmid": "12076399",
+    "url": "https://doi.org/10.1002/14651858.CD000560"
+   }
+  },
+  {
+   "id": "ed_after_patient_suicide_ruskin-2004-patient-suicide-trainees",
+   "status": "draft",
+   "review": null,
+   "page": "after_patient_suicide.md",
+   "sourceId": "ruskin-2004-patient-suicide-trainees",
+   "claim": "The impact was lower in people who felt connected to their colleagues.",
+   "stem": "This claim on after_patient_suicide.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
+   "options": [
+    {
+     "t": "Henry et al. · 2020 · Australas Psychiatry",
+     "sourceId": "henry-2020-postvention-trainees",
+     "key": "A"
+    },
+    {
+     "t": "Jupina et al. · 2024 · Psychiatr Serv",
+     "sourceId": "jupina-2024-patient-suicide-hcp",
+     "key": "B"
+    },
+    {
+     "t": "Leaune et al. · 2019 · Harv Rev Psychiatry",
+     "sourceId": "leaune-2019-patient-suicide-trainees",
+     "key": "C"
+    },
+    {
+     "t": "Ruskin et al. · 2004 · Acad Psychiatry",
+     "c": true,
+     "sourceId": "ruskin-2004-patient-suicide-trainees",
+     "key": "D"
+    }
+   ],
+   "why": "Survey of University of Toronto psychiatry graduates and trainees; 239 of 495 responded (48%). Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+   "pearl": "Check what a source concludes, not what it is remembered for.",
+   "citation": {
+    "title": "Impact of patient suicide on psychiatrists and psychiatric trainees",
+    "doi": "10.1176/appi.ap.28.2.104",
+    "pmid": "15298861",
+    "url": "https://doi.org/10.1176/appi.ap.28.2.104"
+   }
+  },
+  {
    "id": "ed_med_monitoring_canmat-isbd-bipolar-2018",
    "status": "draft",
    "review": null,
@@ -738,13 +1018,13 @@
      "key": "A"
     },
     {
-     "t": "Engel · 1977 · Science",
-     "sourceId": "engel-1977-biopsychosocial-model",
+     "t": "Leucht et al. · 2012 · Lancet",
+     "sourceId": "leucht-2012-antipsychotic-relapse-prevention",
      "key": "B"
     },
     {
-     "t": "Spitzer et al. · 2006 · Arch Intern Med",
-     "sourceId": "spitzer-2006-gad7",
+     "t": "Lin et al. · 2023 · Ageing Res Rev",
+     "sourceId": "lin-2023-delirium-tools-older-adults",
      "key": "C"
     },
     {
@@ -777,19 +1057,19 @@
      "key": "A"
     },
     {
-     "t": "Välimäki et al. · 2025 · Cochrane Database Syst Rev",
-     "c": true,
-     "sourceId": "valimaki-2025-post-incident-debriefing-cochrane",
+     "t": "McKnight et al. · 2019 · Cochrane Database Syst Rev",
+     "sourceId": "mcknight-2019-lithium-acute-mania-cochrane",
      "key": "B"
     },
     {
-     "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
-     "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
+     "t": "Qin et al. · 2005 · Arch Gen Psychiatry",
+     "sourceId": "qin-nordentoft-2005-suicide-hospitalization",
      "key": "C"
     },
     {
-     "t": "Vigen et al. · 2011 · Am J Psychiatry",
-     "sourceId": "vigen-2011-catie-ad-cognition",
+     "t": "Välimäki et al. · 2025 · Cochrane Database Syst Rev",
+     "c": true,
+     "sourceId": "valimaki-2025-post-incident-debriefing-cochrane",
      "key": "D"
     }
    ],
@@ -812,24 +1092,24 @@
    "stem": "This claim on safety_events.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Camacho-Gomez et al. · 2020 · Schizophr Bull",
-     "sourceId": "camacho-gomez-2020",
+     "t": "Geddes et al. · 2010 · Lancet",
+     "sourceId": "geddes-2010-balance",
      "key": "A"
     },
     {
-     "t": "Ferguson et al. · 2026 · Crisis",
-     "sourceId": "ferguson-2026",
+     "t": "Hauser et al. · 2017 · Am J Psychiatry",
+     "sourceId": "hauser-2017-kinect-3",
      "key": "B"
-    },
-    {
-     "t": "Jonas et al. · 2014 · JAMA",
-     "sourceId": "jonas-2014-aud-pharmacotherapy",
-     "key": "C"
     },
     {
      "t": "Marcus et al. · 2018 · Psychiatr Serv",
      "c": true,
      "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
+     "key": "C"
+    },
+    {
+     "t": "Saitz et al. · 1994 · JAMA",
+     "sourceId": "saitz-1994-symptom-triggered-withdrawal",
      "key": "D"
     }
    ],
@@ -1692,13 +1972,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "U.S. Food and Drug Administration · 2026",
-     "sourceId": "fda-prozac-label-maoi-switching",
+     "t": "Bastos et al. · 2025 · J Dual Diagn",
+     "sourceId": "bastos-maia-2025",
      "key": "A"
     },
     {
-     "t": "Schünemann et al. · 2025 · Clin Psychol Eur",
-     "sourceId": "schunemann-2025",
+     "t": "Leaune et al. · 2019 · Harv Rev Psychiatry",
+     "sourceId": "leaune-2019-patient-suicide-trainees",
      "key": "B"
     },
     {
@@ -1732,13 +2012,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Batelaan et al. · 2017 · BMJ",
-     "sourceId": "batelaan-2017-antidepressant-discontinuation-anxiety",
+     "t": "Cuijpers et al. · 2007 · Clin Psychol Rev",
+     "sourceId": "cuijpers-2007",
      "key": "A"
     },
     {
-     "t": "Reinares et al. · 2008 · Bipolar Disord",
-     "sourceId": "reinares-2008-caregiver-psychoeducation-bipolar",
+     "t": "Fayyad et al. · 2017 · Atten Defic Hyperact Disord",
+     "sourceId": "fayyad-2017-adult-adhd-world-mental-health",
      "key": "B"
     },
     {

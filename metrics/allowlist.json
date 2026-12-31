@@ -1,6 +1,7 @@
 {
   "keys": {
     "ms3": [
+      "page:after_patient_suicide.md",
       "page:agitation.md",
       "page:anki.md",
       "page:bfcrs.html",
@@ -153,6 +154,7 @@
     ],
     "res": [
       "page:adv_psychopharm.md",
+      "page:after_patient_suicide.md",
       "page:agitation.md",
       "page:anki.md",
       "page:bfcrs.html",

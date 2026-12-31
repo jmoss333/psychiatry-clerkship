@@ -360,6 +360,13 @@
         "ZIPRASIDONE HYDROCHLORIDE"
       ],
       "referenceBrand": "GEODON"
+    },
+    "xanomeline-trospium": {
+      "rxnormName": "xanomeline",
+      "openfdaGenericNames": [
+        "XANOMELINE AND TROSPIUM CHLORIDE"
+      ],
+      "referenceBrand": "COBENFY"
     }
   }
 }

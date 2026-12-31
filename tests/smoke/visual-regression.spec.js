@@ -217,7 +217,7 @@ for (const site of ['ms3', 'res']) {
           await expect(page.locator('.governance-badge, .fd-kit__pending')).toHaveCount(0);
           if (view !== 'today') await expect(
             view === 'full' ? page.locator('.fd-collink') : essentialsResources(page),
-          ).toHaveCount(view === 'full' ? (site === 'ms3' ? 99 : 103) : (site === 'ms3' ? 31 : 35)); // Three Chairs, Safety Events, Restraint and Seclusion, De-escalation Rehearsal, Anxiety in Clinic, and the Family Turn Map each add one Everything tile per edition; MS3 full +1: ms3_book_catalog.md (2026-11-19).
+          ).toHaveCount(view === 'full' ? (site === 'ms3' ? 100 : 104) : (site === 'ms3' ? 31 : 35)); // Three Chairs, Safety Events, Restraint and Seclusion, De-escalation Rehearsal, Anxiety in Clinic, and the Family Turn Map each add one Everything tile per edition; MS3 full +1: ms3_book_catalog.md (2026-11-19).
           await expect(page).toHaveScreenshot(`essentials-${site}-${view}-${viewport.label}.png`);
         });
       }
