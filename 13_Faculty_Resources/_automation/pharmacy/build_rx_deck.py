@@ -39,6 +39,7 @@ DECK = HERE / "rx_deck.json"
 # card's own attested text. Ids are stable once shipped.
 DEFAULT_PROMPTS = (
     ("boxed", "What does the boxed warning cover?", ["boxedWarning.summary"]),
+    ("contra", "Who should not get this drug?", ["contraindications"]),
     ("baseline", "Name the baseline workup before the first dose.", ["monitoring.baseline"]),
     ("ongoing", "What gets monitored once it is running?", ["monitoring.ongoing"]),
     ("danger", "Name the dangerous adverse effects, and how you would recognize each.",
@@ -48,6 +49,7 @@ DEFAULT_PROMPTS = (
 
 LABELS = {
     "boxedWarning.summary": "Boxed warning",
+    "contraindications": "Do not use",
     "monitoring.baseline": "Baseline",
     "monitoring.ongoing": "Ongoing monitoring",
     "adverseEffects.dangerous": "Dangerous adverse effects",
