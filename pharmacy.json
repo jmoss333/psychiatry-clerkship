@@ -3435,6 +3435,198 @@
       ]
     },
     {
+      "id": "xanomeline-trospium",
+      "generic": "xanomeline and trospium chloride",
+      "brands": [
+        "COBENFY"
+      ],
+      "group": "antipsychotic",
+      "class": [
+        "muscarinic agonist with a peripheral antimuscarinic"
+      ],
+      "rxcui": "2694828",
+      "dailymedSetId": "8f0e73bf-6025-44f6-ab64-0983322de0df",
+      "labelVersionDate": "2026-11-25",
+      "mechanism": {
+        "t1": "Xanomeline is thought to work by activating M1 and M4 muscarinic receptors in the brain. Trospium blocks muscarinic receptors mainly outside the brain. The exact mechanism in schizophrenia is unclear."
+      },
+      "fdaIndications": [
+        "Schizophrenia in adults"
+      ],
+      "boxedWarning": {
+        "present": false
+      },
+      "inpatientUses": [
+        {
+          "use": "Schizophrenia in adults, as the only antipsychotic, when weight gain or movement side effects limit other choices",
+          "offLabel": false,
+          "evidenceIds": [
+            "fabiano-2025-xanomeline-trospium-meta"
+          ]
+        }
+      ],
+      "dosing": {
+        "titration": "Raise in steps over at least the first week, by tolerability. Older adults have a lower maximum. Give on an empty stomach: at least one hour before or two hours after a meal. Do not open the capsules. Confirm each step against the label with pharmacy.",
+        "forms": [
+          "PO"
+        ],
+        "labelLink": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f0e73bf-6025-44f6-ab64-0983322de0df"
+      },
+      "monitoring": {
+        "baseline": [
+          "Liver enzymes and bilirubin",
+          "Heart rate",
+          "Kidney function",
+          "Ask about trouble passing urine, constipation, gallstones and narrow-angle glaucoma"
+        ],
+        "ongoing": [
+          "Urinary hesitancy, weak stream or incomplete emptying",
+          "Heart rate and blood pressure",
+          "Vomiting, dyspepsia or upper abdominal pain, which should prompt a check for gallbladder, biliary or pancreatic disease",
+          "Confusion, hallucinations or sleepiness, especially after starting or raising the dose"
+        ],
+        "sourcePage": "med_monitoring.md"
+      },
+      "adverseEffects": {
+        "common": [
+          "Nausea",
+          "Dyspepsia",
+          "Constipation",
+          "Vomiting",
+          "Hypertension"
+        ],
+        "dangerous": [
+          {
+            "name": "Urinary retention",
+            "recognize": "Hesitancy, weak stream, incomplete emptying or painful urination; more likely in older adults and men with an enlarged prostate.",
+            "firstMove": "Tell the team today; reduce, stop or refer to urology as they decide."
+          },
+          {
+            "name": "Liver or biliary injury",
+            "recognize": "Jaundice, itching, or upper abdominal pain with rising liver enzymes.",
+            "firstMove": "Tell the senior now; stop the drug if there are signs of substantial liver injury."
+          },
+          {
+            "name": "Angioedema",
+            "recognize": "Swelling of the face, lips, tongue or throat; it can follow the first dose.",
+            "firstMove": "Call for emergency help, protect the airway and stop the drug."
+          }
+        ]
+      },
+      "interactions": {
+        "cyp": {
+          "substrateOf": [
+            "2D6"
+          ],
+          "inhibits": []
+        },
+        "keyTraps": [
+          "Strong CYP2D6 inhibitors, such as fluoxetine, paroxetine and bupropion, may raise xanomeline levels.",
+          "Other antimuscarinic drugs, such as benztropine and diphenhydramine, may add to retention, constipation and confusion."
+        ],
+        "interactionCardIds": []
+      },
+      "populations": {
+        "pregnancy": "No data in pregnant women; a pregnancy registry exists.",
+        "geriatric": "Higher risk of urinary retention; the maximum dose is lower.",
+        "renal": "Not recommended in moderate or severe renal impairment.",
+        "hepatic": "Contraindicated in moderate or severe hepatic impairment; not recommended in mild impairment."
+      },
+      "pearls": {
+        "t1": [
+          "Contraindicated in urinary retention, gastric retention, untreated narrow-angle glaucoma, and moderate or severe hepatic impairment.",
+          "It has no direct D2 blockade, so ask about the stomach and the bladder before stiffness."
+        ],
+        "t2": [
+          "In three 5-week trials in acute exacerbation, it beat placebo on overall symptoms, with less weight gain.",
+          "Adding it to another antipsychotic is not well supported: preliminary results of the add-on trial were not statistically significant.",
+          "In 20 state hospital inpatients with treatment-resistant schizophrenia, nearly all also on a dopamine blocker, 14 stopped it."
+        ]
+      },
+      "attendingAsks": [
+        "Which conditions rule this medicine out?",
+        "Which of this patient's other medicines could make side effects worse?",
+        "What will you ask about each day?"
+      ],
+      "familyExplainer": {
+        "text": "This medicine treats schizophrenia in a different way from older ones. Upset stomach is common at first. Take it on an empty stomach. Tell the team right away about trouble passing urine, yellow skin or eyes, or swelling of the face or lips."
+      },
+      "evidenceIds": [
+        "fabiano-2025-xanomeline-trospium-meta",
+        "ehret-2025-xanomeline-trospium-review",
+        "vadiei-2025-xanomeline-trospium-state-hospital"
+      ],
+      "qbankIds": [],
+      "safetyLevel": "high",
+      "facultyReview": {
+        "status": "pending"
+      },
+      "provenance": {
+        "fieldClasses": {
+          "generic": "L",
+          "brands": "L",
+          "rxcui": "L",
+          "dailymedSetId": "L",
+          "labelVersionDate": "L",
+          "fdaIndications": "L",
+          "boxedWarning.present": "L",
+          "dosing.labelLink": "L",
+          "class": "J",
+          "mechanism.t1": "J",
+          "inpatientUses": "J",
+          "dosing.titration": "J",
+          "dosing.forms": "J",
+          "monitoring": "J",
+          "adverseEffects": "J",
+          "interactions": "J",
+          "populations": "J",
+          "pearls": "J",
+          "attendingAsks": "J",
+          "familyExplainer.text": "J"
+        },
+        "labelVerifiedOn": "2026-12-31",
+        "labelReceipt": "xanomeline-trospium",
+        "authoredFields": [
+          "class",
+          "mechanism.t1",
+          "inpatientUses",
+          "dosing.titration",
+          "dosing.forms",
+          "monitoring",
+          "adverseEffects",
+          "interactions",
+          "populations",
+          "pearls",
+          "attendingAsks",
+          "familyExplainer.text"
+        ],
+        "jSources": {}
+      },
+      "retrieval": [
+        {
+          "id": "ask0",
+          "askIndex": 0,
+          "revealFrom": [
+            "pearls.t1"
+          ]
+        },
+        {
+          "id": "ask1",
+          "askIndex": 1,
+          "revealFrom": [
+            "interactions.keyTraps"
+          ]
+        },
+        {
+          "id": "ask2",
+          "askIndex": 2,
+          "revealFrom": [
+            "monitoring.ongoing"
+          ]
+        }
+      ]
+    },
+    {
       "id": "lithium",
       "generic": "lithium carbonate",
       "brands": [

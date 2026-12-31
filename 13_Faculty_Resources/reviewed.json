@@ -1849,5 +1849,15 @@
     "by": "Joshua Moss, MD",
     "contentHash": "9a91911d988b1bb26ae12c80cbb0e09bc16c265b",
     "clinicalHash": "f07c3c351674d6816ab5d2d257385d59747b8663"
+  },
+  "after_patient_suicide.md": {
+    "status": "pending",
+    "risk": {
+      "kind": "clinical",
+      "level": "moderate"
+    },
+    "reason": "New page on what to do after a patient dies by suicide; pending faculty review.",
+    "at": "2026-12-31",
+    "by": "Pending faculty review"
   }
 }
