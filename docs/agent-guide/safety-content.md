@@ -75,8 +75,9 @@ Every rule below is tagged with what enforces it: `[gate: …]` names the check 
 - **Every medication card carries a "Do not use" list, held to the label the card is pinned to.**
   `label_contraindications.json` stores each statement of that label's contraindications section
   in the label's words, with the phrase that carries it onto the card or the reason it is left
-  off. The gate fails when the card drops one, when the card claims something no statement backs,
-  or when the pinned section text changes. It is all or nothing: once one card has the list,
+  off, and the card's exact lines beside them. The gate fails when the card drops one, when a
+  line has no statement behind it or differs from its recorded wording, or when the pinned
+  section text changes. It is all or nothing: once one card has the list,
   every card needs it. The list is a label fact (class L), like the boxed warning summary, so
   the gate holds it rather than the signature. On 2026-12-31 a read of the 51 cards found 21 that left out or misstated
   a label contraindication or key warning, two of them visible to learners;
