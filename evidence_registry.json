@@ -24411,6 +24411,333 @@
           }
         ]
       }
+    },
+    {
+      "id": "anthenelli-2016-eagles",
+      "type": "primary-study",
+      "citation": {
+        "title": "Neuropsychiatric safety and efficacy of varenicline, bupropion, and nicotine patch in smokers with and without psychiatric disorders (EAGLES): a double-blind, randomised, placebo-controlled clinical trial",
+        "authors": [
+          {
+            "family": "Anthenelli",
+            "given": "RM"
+          },
+          {
+            "family": "Benowitz",
+            "given": "NL"
+          },
+          {
+            "family": "West",
+            "given": "R"
+          },
+          {
+            "family": "St Aubin",
+            "given": "L"
+          },
+          {
+            "family": "McRae",
+            "given": "T"
+          },
+          {
+            "family": "Lawrence",
+            "given": "D"
+          },
+          {
+            "family": "Ascher",
+            "given": "J"
+          },
+          {
+            "family": "Russ",
+            "given": "C"
+          },
+          {
+            "family": "Krishen",
+            "given": "A"
+          },
+          {
+            "family": "Evins",
+            "given": "AE"
+          }
+        ],
+        "organization": "",
+        "year": 2016,
+        "journal": "Lancet",
+        "volume": "387",
+        "pages": "2507-2520",
+        "doi": "10.1016/S0140-6736(16)30272-0",
+        "pmid": "27116918",
+        "url": "https://doi.org/10.1016/S0140-6736(16)30272-0"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 27116918: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "EAGLES: 8,144 smokers with and without psychiatric disorders, varenicline, bupropion, nicotine patch or placebo for 12 weeks. Registered for the medication cards. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "smoking cessation",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "Varenicline was the most effective of the three for quitting; neither it nor bupropion significantly raised neuropsychiatric adverse events.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "EAGLES: 8,144 smokers with and without psychiatric disorders, varenicline, bupropion, nicotine patch or placebo for 12 weeks. Registered for the medication cards. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the medication card label fixes. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "anton-2006-combine",
+      "type": "primary-study",
+      "citation": {
+        "title": "Combined pharmacotherapies and behavioral interventions for alcohol dependence: the COMBINE study: a randomized controlled trial",
+        "authors": [
+          {
+            "family": "Anton",
+            "given": "RF"
+          },
+          {
+            "family": "O'Malley",
+            "given": "SS"
+          },
+          {
+            "family": "Ciraulo",
+            "given": "DA"
+          },
+          {
+            "family": "Cisler",
+            "given": "RA"
+          },
+          {
+            "family": "Couper",
+            "given": "D"
+          },
+          {
+            "family": "Donovan",
+            "given": "DM"
+          },
+          {
+            "family": "Gastfriend",
+            "given": "DR"
+          },
+          {
+            "family": "Hosking",
+            "given": "JD"
+          },
+          {
+            "family": "Johnson",
+            "given": "BA"
+          },
+          {
+            "family": "LoCastro",
+            "given": "JS"
+          },
+          {
+            "family": "Longabaugh",
+            "given": "R"
+          },
+          {
+            "family": "Mason",
+            "given": "BJ"
+          },
+          {
+            "family": "Mattson",
+            "given": "ME"
+          },
+          {
+            "family": "Miller",
+            "given": "WR"
+          },
+          {
+            "family": "Pettinati",
+            "given": "HM"
+          },
+          {
+            "family": "Randall",
+            "given": "CL"
+          },
+          {
+            "family": "Swift",
+            "given": "R"
+          },
+          {
+            "family": "Weiss",
+            "given": "RD"
+          },
+          {
+            "family": "Williams",
+            "given": "LD"
+          },
+          {
+            "family": "Zweben",
+            "given": "A"
+          }
+        ],
+        "organization": "",
+        "year": 2006,
+        "journal": "JAMA",
+        "volume": "295",
+        "pages": "2003-2017",
+        "doi": "10.1001/jama.295.17.2003",
+        "pmid": "16670409",
+        "url": "https://doi.org/10.1001/jama.295.17.2003"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 16670409: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "COMBINE: 1,383 recently abstinent adults with alcohol dependence at 11 US sites, eight medication and behavioral combinations. Registered for the medication cards. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "alcohol use disorder",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "Naltrexone with medical management improved drinking outcomes; acamprosate did not beat placebo.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "COMBINE: 1,383 recently abstinent adults with alcohol dependence at 11 US sites, eight medication and behavioral combinations. Registered for the medication cards. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the medication card label fixes. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "raskind-2018-prazosin-pact",
+      "type": "primary-study",
+      "citation": {
+        "title": "Trial of Prazosin for Post-Traumatic Stress Disorder in Military Veterans",
+        "authors": [
+          {
+            "family": "Raskind",
+            "given": "MA"
+          },
+          {
+            "family": "Peskind",
+            "given": "ER"
+          },
+          {
+            "family": "Chow",
+            "given": "B"
+          },
+          {
+            "family": "Harris",
+            "given": "C"
+          },
+          {
+            "family": "Davis-Karim",
+            "given": "A"
+          },
+          {
+            "family": "Holmes",
+            "given": "HA"
+          },
+          {
+            "family": "Hart",
+            "given": "KL"
+          },
+          {
+            "family": "McFall",
+            "given": "M"
+          },
+          {
+            "family": "Mellman",
+            "given": "TA"
+          },
+          {
+            "family": "Reist",
+            "given": "C"
+          },
+          {
+            "family": "Romesser",
+            "given": "J"
+          },
+          {
+            "family": "Rosenheck",
+            "given": "R"
+          },
+          {
+            "family": "Shih",
+            "given": "MC"
+          },
+          {
+            "family": "Stein",
+            "given": "MB"
+          },
+          {
+            "family": "Swift",
+            "given": "R"
+          },
+          {
+            "family": "Gleason",
+            "given": "T"
+          },
+          {
+            "family": "Lu",
+            "given": "Y"
+          },
+          {
+            "family": "Huang",
+            "given": "GD"
+          }
+        ],
+        "organization": "",
+        "year": 2018,
+        "journal": "N Engl J Med",
+        "volume": "378",
+        "pages": "507-517",
+        "doi": "10.1056/NEJMoa1507598",
+        "pmid": "29414272",
+        "url": "https://doi.org/10.1056/NEJMoa1507598"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 29414272: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "PACT: 304 veterans with chronic PTSD and frequent nightmares, prazosin or placebo for 26 weeks. Registered for the medication cards. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "ptsd",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "Prazosin did not improve distressing dreams or sleep quality in this trial; the 2023 VA/DoD guideline still suggests it, weakly, for nightmares.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "PACT: 304 veterans with chronic PTSD and frequent nightmares, prazosin or placebo for 26 weeks. Registered for the medication cards. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the medication card label fixes. Registration, not faculty review."
+          }
+        ]
+      }
     }
   ]
 }

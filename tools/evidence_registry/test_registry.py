@@ -600,6 +600,12 @@ ALL_SOURCE_IDS |= {
     "ehret-2025-xanomeline-trospium-review",
     "vadiei-2025-xanomeline-trospium-state-hospital",
 }
+# The trials behind reworded sentences on the medication cards (label fixes, 2026-12-31).
+ALL_SOURCE_IDS |= {
+    "anthenelli-2016-eagles",
+    "anton-2006-combine",
+    "raskind-2018-prazosin-pact",
+}
 # Published corrections are described in each identity note; these sources remain
 # pending faculty review. None changes the general claim used by the primer.
 PSYCHOPHARM_PRIMER_CORRECTED_IDS = {
