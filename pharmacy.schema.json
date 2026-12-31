@@ -169,6 +169,15 @@
               }
             }
           },
+          "contraindications": {
+            "type": "array",
+            "description": "\"Do not use\": who must not get this drug, from the contraindications section of the label the card is pinned to. Held to that label by check_contraindications.py.",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
           "boxedWarning": {
             "type": "object",
             "additionalProperties": false,
