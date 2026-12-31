@@ -542,6 +542,26 @@ STUDY_FINDINGS_2026_12_IDS = {
 ALL_SOURCE_IDS |= STUDY_FINDINGS_2026_12_IDS
 # The inpatient advance-directive trial added to the January 4, 2027 de-escalation case (evidence audit, 2026-12-28).
 ALL_SOURCE_IDS |= {"papageorgiou-2002-advance-directives"}
+# The two papers behind the figures in rounds question 10, whose key paper contains neither (reference audit, 2026-12-29).
+ALL_SOURCE_IDS |= {"carbon-2018-td-risk-fga-sga", "hauser-2017-kinect-3"}
+# The papers behind corrected or newly sourced figures in the Rounds Questions (number check, 2026-12-29).
+ALL_SOURCE_IDS |= {
+    "correll-schooler-2020-negative-symptoms",
+    "yildirim-2023-schizoaffective-course",
+    "hasin-2018-mdd-epidemiology",
+    "park-zarate-2019-depression-primary-care",
+    "hernandez-diaz-2025-asm-malformations",
+    "tomson-2018-eurap-malformations",
+    "qin-nordentoft-2005-suicide-hospitalization",
+    "saitz-1994-symptom-triggered-withdrawal",
+    "amato-2010-benzodiazepines-withdrawal-cochrane",
+    "tompkins-2009-cows-validation",
+    "black-2015-aspd-natural-history",
+    "cortese-2018-adhd-medications-nma",
+    "lord-2018-autism-spectrum-disorder",
+    "maenner-2023-addm-autism-prevalence",
+    "udo-2019-suicide-attempts-eating-disorders",
+}
 # Published corrections are described in each identity note; these sources remain
 # pending faculty review. None changes the general claim used by the primer.
 PSYCHOPHARM_PRIMER_CORRECTED_IDS = {

@@ -732,19 +732,19 @@
    "stem": "This claim on restraint_case.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Bot et al. · 2026 · Acta Psychiatr Scand",
-     "sourceId": "bot-2026-benzodiazepines-catatonia",
-     "key": "A"
-    },
-    {
      "t": "Chieze et al. · 2019 · Front Psychiatry",
      "c": true,
      "sourceId": "chieze-2019-seclusion-restraint-effects",
+     "key": "A"
+    },
+    {
+     "t": "Haselden et al. · 2019 · Psychiatr Serv",
+     "sourceId": "haselden-2019-family-involvement-followup",
      "key": "B"
     },
     {
-     "t": "Hukkanen et al. · 2011 · Br J Clin Pharmacol",
-     "sourceId": "hukkanen-2011-nicotine-cyp1a2",
+     "t": "Lam et al. · 2024 · Can J Psychiatry",
+     "sourceId": "lam-2024-canmat-mdd",
      "key": "C"
     },
     {
@@ -777,19 +777,19 @@
      "key": "A"
     },
     {
-     "t": "Meyer · 2001 · J Clin Psychopharmacol",
-     "sourceId": "meyer-2001-clozapine-smoking-cessation",
+     "t": "Simmonds-Buckley et al. · 2019 · Behav Ther",
+     "sourceId": "simmonds-buckley-2019",
      "key": "B"
-    },
-    {
-     "t": "Steinberg et al. · 2024 · Suicide Life Threat Behav",
-     "sourceId": "steinberg-2024",
-     "key": "C"
     },
     {
      "t": "Välimäki et al. · 2025 · Cochrane Database Syst Rev",
      "c": true,
      "sourceId": "valimaki-2025-post-incident-debriefing-cochrane",
+     "key": "C"
+    },
+    {
+     "t": "Vigen et al. · 2011 · Am J Psychiatry",
+     "sourceId": "vigen-2011-catie-ad-cognition",
      "key": "D"
     }
    ],
@@ -812,24 +812,24 @@
    "stem": "This claim on safety_events.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Bourque et al. · 2011 · Psychol Med",
-     "sourceId": "bourque-2011-migration-psychosis",
+     "t": "Elkin et al. · 1989 · Arch Gen Psychiatry",
+     "sourceId": "elkin-1989-tdcrp",
      "key": "A"
+    },
+    {
+     "t": "Goldstein et al. · 2024 · Perm J",
+     "sourceId": "goldstein-2024",
+     "key": "B"
     },
     {
      "t": "Marcus et al. · 2018 · Psychiatr Serv",
      "c": true,
      "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
-     "key": "B"
-    },
-    {
-     "t": "Sackeim et al. · 2001 · JAMA",
-     "sourceId": "sackeim-2001-post-ect-continuation",
      "key": "C"
     },
     {
-     "t": "Wolitzky-Taylor et al. · 2008 · Clin Psychol Rev",
-     "sourceId": "wolitzky-taylor-2008-specific-phobia",
+     "t": "Penzenik et al. · 2026 · J Rural Health",
+     "sourceId": "penzenik-2026",
      "key": "D"
     }
    ],
@@ -1692,13 +1692,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Dollar et al. · 2020 · Psychol Serv",
-     "sourceId": "dollar-2020-mbc-implementation",
+     "t": "Hamann et al. · 2005 · Am J Psychiatry",
+     "sourceId": "hamann-2005-shared-decisions-schizophrenia",
      "key": "A"
     },
     {
-     "t": "Kleiman et al. · 2026 · JAMA Psychiatry",
-     "sourceId": "kleiman-2026",
+     "t": "Lieberman et al. · 2005 · The New England Journal of Medicine",
+     "sourceId": "lieberman-2005-catie",
      "key": "B"
     },
     {
@@ -1732,18 +1732,18 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Haselden et al. · 2019 · Psychiatr Serv",
-     "sourceId": "haselden-2019-family-involvement-followup",
+     "t": "Sullivan et al. · 2020 · Am J Emerg Med",
+     "sourceId": "sullivan-2020-ketamine-agitation-meta",
      "key": "A"
-    },
-    {
-     "t": "Siry et al. · 2021 · General hospital psychiatry",
-     "sourceId": "siry-2021-lethal-means-clinician-views",
-     "key": "B"
     },
     {
      "t": "VanderKruik et al. · 2017 · BMC Psychiatry",
      "sourceId": "vanderkruik-2017-postpartum-psychosis-prevalence",
+     "key": "B"
+    },
+    {
+     "t": "Varese et al. · 2025 · Health Technol Assess",
+     "sourceId": "varese-2025",
      "key": "C"
     },
     {

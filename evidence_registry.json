@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "owner": "Joshua Moss, MD",
   "usageNotice": "Educational metadata only; faculty review remains required for clinical recommendations.",
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "surveillance": {
     "version": 1,
     "updated": "2026-07-08",
@@ -20582,6 +20582,1303 @@
             "date": "2026-12-28",
             "note": "Randomized trial in two psychiatric services in inner London. It supports one line in each version of the January 4, 2027 de-escalation case: an advance directive completed around discharge from compulsory inpatient care made no difference to compulsory readmission within a year. Only the abstract was read. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
             "reason": "The evidence audit of the January 4 case (2026-12-28) found that neither version mentioned the nearest inpatient trial, which found no benefit. Registered so the added sentence carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "carbon-2018-td-risk-fga-sga",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Tardive dyskinesia risk with first- and second-generation antipsychotics in comparative randomized controlled trials: a meta-analysis",
+        "authors": [
+          {
+            "family": "Carbon",
+            "given": "M"
+          },
+          {
+            "family": "Kane",
+            "given": "JM"
+          },
+          {
+            "family": "Leucht",
+            "given": "S"
+          },
+          {
+            "family": "Correll",
+            "given": "CU"
+          }
+        ],
+        "organization": "",
+        "year": 2018,
+        "journal": "World Psychiatry",
+        "volume": "17",
+        "pages": "330-340",
+        "doi": "10.1002/wps.20579",
+        "pmid": "30192088",
+        "url": "https://doi.org/10.1002/wps.20579"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 30192088 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-29",
+        "note": "Meta-analysis of 57 head-to-head randomized trials lasting at least 3 months. It supports the tardive dyskinesia question on the rounds page, which had given 3.9% and 5.5% a year; those come from an earlier review of 12 studies (Correll and Schenk 2008, PMID 18332662). Most trials lasted about a year, and prior exposure to first-generation antipsychotics was poorly reported. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "meta-analysis of randomized controlled trials",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-29",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "antipsychotics",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "Tardive dyskinesia develops less often on second-generation than on first-generation antipsychotics (2.6% vs 6.5% a year), but it still develops.",
+        "noteHistory": [
+          {
+            "date": "2026-12-29",
+            "note": "Meta-analysis of 57 head-to-head randomized trials lasting at least 3 months. It supports the tardive dyskinesia question on the rounds page, which had given 3.9% and 5.5% a year; those come from an earlier review of 12 studies (Correll and Schenk 2008, PMID 18332662). Most trials lasted about a year, and prior exposure to first-generation antipsychotics was poorly reported. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The reference audit of 2026-12-29 found that rounds question 10 gave figures that its key paper does not contain. Registered so each figure carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hauser-2017-kinect-3",
+      "type": "primary-study",
+      "citation": {
+        "title": "KINECT 3: A Phase 3 Randomized, Double-Blind, Placebo-Controlled Trial of Valbenazine for Tardive Dyskinesia",
+        "authors": [
+          {
+            "family": "Hauser",
+            "given": "RA"
+          },
+          {
+            "family": "Factor",
+            "given": "SA"
+          },
+          {
+            "family": "Marder",
+            "given": "SR"
+          },
+          {
+            "family": "Knesevich",
+            "given": "MA"
+          },
+          {
+            "family": "Ramirez",
+            "given": "PM"
+          },
+          {
+            "family": "Jimenez",
+            "given": "R"
+          },
+          {
+            "family": "Burke",
+            "given": "J"
+          },
+          {
+            "family": "Liang",
+            "given": "GS"
+          },
+          {
+            "family": "O'Brien",
+            "given": "CF"
+          }
+        ],
+        "organization": "",
+        "year": 2017,
+        "journal": "Am J Psychiatry",
+        "volume": "174",
+        "pages": "476-484",
+        "doi": "10.1176/appi.ajp.2017.16091037",
+        "pmid": "28320223",
+        "url": "https://doi.org/10.1176/appi.ajp.2017.16091037"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 28320223 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-29",
+        "note": "Six-week phase 3 trial of valbenazine in 225 adults with moderate or severe tardive dyskinesia. It supports the tardive dyskinesia question on the rounds page. Some authors work for the manufacturer, Neurocrine Biosciences. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-29",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "antipsychotics",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "KINECT 3: over 6 weeks, valbenazine 80 mg a day lowered AIMS dyskinesia scores by about 3 points more than placebo.",
+        "noteHistory": [
+          {
+            "date": "2026-12-29",
+            "note": "Six-week phase 3 trial of valbenazine in 225 adults with moderate or severe tardive dyskinesia. It supports the tardive dyskinesia question on the rounds page. Some authors work for the manufacturer, Neurocrine Biosciences. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The reference audit of 2026-12-29 found that rounds question 10 gave figures that its key paper does not contain. Registered so each figure carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "correll-schooler-2020-negative-symptoms",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "Negative Symptoms in Schizophrenia: A Review and Clinical Guide for Recognition, Assessment, and Treatment",
+        "authors": [
+          {
+            "family": "Correll",
+            "given": "CU"
+          },
+          {
+            "family": "Schooler",
+            "given": "NR"
+          }
+        ],
+        "organization": "",
+        "year": 2020,
+        "journal": "Neuropsychiatr Dis Treat",
+        "volume": "16",
+        "pages": "519-534",
+        "doi": "10.2147/NDT.S225643",
+        "pmid": "32110026",
+        "url": "https://doi.org/10.2147/NDT.S225643"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 32110026 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-30",
+        "note": "Clinical review of negative symptoms in schizophrenia. It supports the prevalence figure in rounds question 3, whose key paper is a review of the dopamine hypothesis. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "Narrative clinical review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-30",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "schizophrenia",
+          "psychosis"
+        ],
+        "clerkshipRelevance": "Up to 60% of patients with schizophrenia may have prominent negative symptoms that need treatment.",
+        "noteHistory": [
+          {
+            "date": "2026-12-30",
+            "note": "Clinical review of negative symptoms in schizophrenia. It supports the prevalence figure in rounds question 3, whose key paper is a review of the dopamine hypothesis. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The number check of 2026-12-29 compared every figure in the Rounds Questions with its cited paper and found that question 3 did not name the source of its 60% figure. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "yildirim-2023-schizoaffective-course",
+      "type": "primary-study",
+      "citation": {
+        "title": "The Course Patterns and Diagnostic Shifts of Patients With Schizoaffective Disorder: A Retrospective Cohort Study",
+        "authors": [
+          {
+            "family": "Yıldırım",
+            "given": "YE"
+          },
+          {
+            "family": "Çetinay Aydın",
+            "given": "P"
+          },
+          {
+            "family": "Gümüşay Uğur",
+            "given": "M"
+          }
+        ],
+        "organization": "",
+        "year": 2023,
+        "journal": "J Nerv Ment Dis",
+        "volume": "211",
+        "pages": "759-763",
+        "doi": "10.1097/NMD.0000000000001694",
+        "pmid": "37782519",
+        "url": "https://doi.org/10.1097/NMD.0000000000001694"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 37782519 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-30",
+        "note": "Retrospective study of 62 inpatients with DSM-5 schizoaffective disorder. It supports the time-to-diagnosis figure in rounds question 12, which had been stated as a general fact. The spread was wide (standard deviation 7.3 years). Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "retrospective cohort study",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-30",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "psychosis",
+          "diagnosis"
+        ],
+        "clerkshipRelevance": "Schizoaffective disorder is often diagnosed years after first psychiatric contact (mean 9.5 years in one inpatient sample).",
+        "noteHistory": [
+          {
+            "date": "2026-12-30",
+            "note": "Retrospective study of 62 inpatients with DSM-5 schizoaffective disorder. It supports the time-to-diagnosis figure in rounds question 12, which had been stated as a general fact. The spread was wide (standard deviation 7.3 years). Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The number check of 2026-12-29 compared every figure in the Rounds Questions with its cited paper and found that question 12 stated one small study's figure as a general fact. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hasin-2018-mdd-epidemiology",
+      "type": "primary-study",
+      "citation": {
+        "title": "Epidemiology of Adult DSM-5 Major Depressive Disorder and Its Specifiers in the United States",
+        "authors": [
+          {
+            "family": "Hasin",
+            "given": "DS"
+          },
+          {
+            "family": "Sarvet",
+            "given": "AL"
+          },
+          {
+            "family": "Meyers",
+            "given": "JL"
+          },
+          {
+            "family": "Saha",
+            "given": "TD"
+          },
+          {
+            "family": "Ruan",
+            "given": "WJ"
+          },
+          {
+            "family": "Stohl",
+            "given": "M"
+          },
+          {
+            "family": "Grant",
+            "given": "BF"
+          }
+        ],
+        "organization": "",
+        "year": 2018,
+        "journal": "JAMA Psychiatry",
+        "volume": "75",
+        "pages": "336-346",
+        "doi": "10.1001/jamapsychiatry.2017.4602",
+        "pmid": "29450462",
+        "url": "https://doi.org/10.1001/jamapsychiatry.2017.4602"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 29450462 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-30",
+        "note": "US national survey (NESARC-III) of 36,309 adults interviewed in 2012-2013. It supports the prevalence figure in rounds question 16. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "nationally representative survey",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-30",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "depression",
+          "epidemiology"
+        ],
+        "clerkshipRelevance": "About one in five US adults meets criteria for major depressive disorder in their lifetime (20.6%).",
+        "noteHistory": [
+          {
+            "date": "2026-12-30",
+            "note": "US national survey (NESARC-III) of 36,309 adults interviewed in 2012-2013. It supports the prevalence figure in rounds question 16. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The number check of 2026-12-29 compared every figure in the Rounds Questions with its cited paper and found that question 16 gave a prevalence its key paper does not. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "park-zarate-2019-depression-primary-care",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "Depression in the Primary Care Setting",
+        "authors": [
+          {
+            "family": "Park",
+            "given": "LT"
+          },
+          {
+            "family": "Zarate",
+            "given": "CA"
+          }
+        ],
+        "organization": "",
+        "year": 2019,
+        "journal": "N Engl J Med",
+        "volume": "380",
+        "pages": "559-568",
+        "doi": "10.1056/NEJMcp1712493",
+        "pmid": "30726688",
+        "url": "https://doi.org/10.1056/NEJMcp1712493"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 30726688 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-30",
+        "note": "Clinical Practice review of depression in primary care. It is the key paper of rounds questions 16 and 77. Question 16 had called depression the leading cause of disability worldwide; this paper says third. The paper puts US lifetime risk near 30%, higher than the 20.6% prevalence found in the national survey the page now cites (Hasin 2018). Annotation is AI-drafted from the full text in PubMed Central and awaits faculty signature."
+      },
+      "requiredAccess": "fulltext",
+      "governance": {
+        "evidenceLevel": "Narrative clinical review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-30",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "depression",
+          "primary-care"
+        ],
+        "clerkshipRelevance": "Depressive disorders were estimated to be the third leading cause of disability worldwide in 2015.",
+        "noteHistory": [
+          {
+            "date": "2026-12-30",
+            "note": "Clinical Practice review of depression in primary care. It is the key paper of rounds questions 16 and 77. Question 16 had called depression the leading cause of disability worldwide; this paper says third. The paper puts US lifetime risk near 30%, higher than the 20.6% prevalence found in the national survey the page now cites (Hasin 2018). Annotation is AI-drafted from the full text in PubMed Central and awaits faculty signature.",
+            "reason": "The number check of 2026-12-29 compared every figure in the Rounds Questions with its cited paper and found that question 16 called depression the leading cause of disability worldwide, where its key paper says third. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hernandez-diaz-2025-asm-malformations",
+      "type": "primary-study",
+      "citation": {
+        "title": "Use of Antiseizure Medications Early in Pregnancy and the Risk of Major Malformations in the Newborn",
+        "authors": [
+          {
+            "family": "Hernandez-Diaz",
+            "given": "S"
+          },
+          {
+            "family": "Quinn",
+            "given": "M"
+          },
+          {
+            "family": "Conant",
+            "given": "S"
+          },
+          {
+            "family": "Lyons",
+            "given": "A"
+          },
+          {
+            "family": "Paik",
+            "given": "H"
+          },
+          {
+            "family": "Ward",
+            "given": "J"
+          },
+          {
+            "family": "Bui",
+            "given": "E"
+          },
+          {
+            "family": "Hauser",
+            "given": "WA"
+          },
+          {
+            "family": "Yerby",
+            "given": "M"
+          },
+          {
+            "family": "Voinescu",
+            "given": "PE"
+          },
+          {
+            "family": "Hirtz",
+            "given": "DG"
+          },
+          {
+            "family": "High",
+            "given": "FA"
+          },
+          {
+            "family": "Holmes",
+            "given": "LB"
+          }
+        ],
+        "organization": "",
+        "year": 2025,
+        "journal": "Neurology",
+        "volume": "105",
+        "pages": "e213786",
+        "doi": "10.1212/WNL.0000000000213786",
+        "pmid": "40669027",
+        "url": "https://doi.org/10.1212/WNL.0000000000213786"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 40669027 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-30",
+        "note": "North American Antiepileptic Drug Pregnancy Registry, 7,311 first-trimester monotherapy exposures, 1997-2023. It is the key paper of rounds question 26, which had given carbamazepine a 3-6% risk; this registry found 2.8%. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "prospective pregnancy registry cohort",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-30",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bipolar disorder",
+          "pharmacology",
+          "safety"
+        ],
+        "clerkshipRelevance": "Major malformations by drug: valproate 9.2%, carbamazepine 2.8%, lamotrigine 2.1%.",
+        "noteHistory": [
+          {
+            "date": "2026-12-30",
+            "note": "North American Antiepileptic Drug Pregnancy Registry, 7,311 first-trimester monotherapy exposures, 1997-2023. It is the key paper of rounds question 26, which had given carbamazepine a 3-6% risk; this registry found 2.8%. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The number check of 2026-12-29 compared every figure in the Rounds Questions with its cited paper and found that question 26 gave a carbamazepine range that its key paper does not support. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tomson-2018-eurap-malformations",
+      "type": "primary-study",
+      "citation": {
+        "title": "Comparative risk of major congenital malformations with eight different antiepileptic drugs: a prospective cohort study of the EURAP registry",
+        "authors": [
+          {
+            "family": "Tomson",
+            "given": "T"
+          },
+          {
+            "family": "Battino",
+            "given": "D"
+          },
+          {
+            "family": "Bonizzoni",
+            "given": "E"
+          },
+          {
+            "family": "Craig",
+            "given": "J"
+          },
+          {
+            "family": "Lindhout",
+            "given": "D"
+          },
+          {
+            "family": "Perucca",
+            "given": "E"
+          },
+          {
+            "family": "Sabers",
+            "given": "A"
+          },
+          {
+            "family": "Thomas",
+            "given": "SV"
+          },
+          {
+            "family": "Vajda",
+            "given": "F"
+          },
+          {
+            "family": "EURAP Study Group",
+            "given": ""
+          }
+        ],
+        "organization": "",
+        "year": 2018,
+        "journal": "Lancet Neurol",
+        "volume": "17",
+        "pages": "530-538",
+        "doi": "10.1016/S1474-4422(18)30107-8",
+        "pmid": "29680205",
+        "url": "https://doi.org/10.1016/S1474-4422(18)30107-8"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 29680205 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-30",
+        "note": "EURAP international registry, 7,355 monotherapy pregnancies in 42 countries, 1999-2016. It supports the upper carbamazepine figure in rounds question 26. Outcomes were assessed at 1 year after birth, longer than in the North American registry. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "prospective pregnancy registry cohort",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-30",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "bipolar disorder",
+          "pharmacology",
+          "safety"
+        ],
+        "clerkshipRelevance": "Major malformations with carbamazepine were 5.5% in EURAP and rose with dose.",
+        "noteHistory": [
+          {
+            "date": "2026-12-30",
+            "note": "EURAP international registry, 7,355 monotherapy pregnancies in 42 countries, 1999-2016. It supports the upper carbamazepine figure in rounds question 26. Outcomes were assessed at 1 year after birth, longer than in the North American registry. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The number check of 2026-12-29 compared every figure in the Rounds Questions with its cited paper and found that question 26 gave a carbamazepine range that its key paper does not support. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "qin-nordentoft-2005-suicide-hospitalization",
+      "type": "primary-study",
+      "citation": {
+        "title": "Suicide risk in relation to psychiatric hospitalization: evidence based on longitudinal registers",
+        "authors": [
+          {
+            "family": "Qin",
+            "given": "P"
+          },
+          {
+            "family": "Nordentoft",
+            "given": "M"
+          }
+        ],
+        "organization": "",
+        "year": 2005,
+        "journal": "Arch Gen Psychiatry",
+        "volume": "62",
+        "pages": "427-432",
+        "doi": "10.1001/archpsyc.62.4.427",
+        "pmid": "15809410",
+        "url": "https://doi.org/10.1001/archpsyc.62.4.427"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 15809410 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-30",
+        "note": "Danish register study of all 21,169 suicides in 1981-1997 with matched controls. It supports the timing statement in rounds question 30, whose key paper does not discuss the first week after discharge. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "nested case-control study (national registers)",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-30",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "suicide",
+          "discharge",
+          "post-discharge"
+        ],
+        "clerkshipRelevance": "Suicide risk peaks twice around a psychiatric stay: in the first week after admission and in the first week after discharge.",
+        "noteHistory": [
+          {
+            "date": "2026-12-30",
+            "note": "Danish register study of all 21,169 suicides in 1981-1997 with matched controls. It supports the timing statement in rounds question 30, whose key paper does not discuss the first week after discharge. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The number check of 2026-12-29 compared every figure in the Rounds Questions with its cited paper and found that question 30 did not name the source of its first-week statement, and left out the matching peak after admission. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "saitz-1994-symptom-triggered-withdrawal",
+      "type": "primary-study",
+      "citation": {
+        "title": "Individualized treatment for alcohol withdrawal. A randomized double-blind controlled trial",
+        "authors": [
+          {
+            "family": "Saitz",
+            "given": "R"
+          },
+          {
+            "family": "Mayo-Smith",
+            "given": "MF"
+          },
+          {
+            "family": "Roberts",
+            "given": "MS"
+          },
+          {
+            "family": "Redmond",
+            "given": "HA"
+          },
+          {
+            "family": "Bernard",
+            "given": "DR"
+          },
+          {
+            "family": "Calkins",
+            "given": "DR"
+          }
+        ],
+        "organization": "",
+        "year": 1994,
+        "journal": "JAMA",
+        "volume": "272",
+        "pages": "519-523",
+        "doi": "",
+        "pmid": "8046805",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/8046805/"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 8046805: title, first author, year, volume and pages. PubMed lists no DOI for this article; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-30",
+        "note": "Double-blind trial of symptom-triggered vs. fixed-schedule chlordiazepoxide in 101 patients at a Veterans Affairs detoxification unit; patients with a history of seizures were excluded. It is the trial behind the 9 vs. 68 hours in rounds question 46. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "randomized controlled trial",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-30",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "alcohol-use-disorder",
+          "withdrawal",
+          "benzodiazepines",
+          "ciwa"
+        ],
+        "clerkshipRelevance": "Symptom-triggered dosing shortened benzodiazepine treatment for alcohol withdrawal from a median of 68 hours to 9.",
+        "noteHistory": [
+          {
+            "date": "2026-12-30",
+            "note": "Double-blind trial of symptom-triggered vs. fixed-schedule chlordiazepoxide in 101 patients at a Veterans Affairs detoxification unit; patients with a history of seizures were excluded. It is the trial behind the 9 vs. 68 hours in rounds question 46. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The number check of 2026-12-29 compared every figure in the Rounds Questions with its cited paper and found that question 46 quoted this trial without naming it. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "amato-2010-benzodiazepines-withdrawal-cochrane",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Benzodiazepines for alcohol withdrawal",
+        "authors": [
+          {
+            "family": "Amato",
+            "given": "L"
+          },
+          {
+            "family": "Minozzi",
+            "given": "S"
+          },
+          {
+            "family": "Vecchi",
+            "given": "S"
+          },
+          {
+            "family": "Davoli",
+            "given": "M"
+          }
+        ],
+        "organization": "",
+        "year": 2010,
+        "journal": "Cochrane Database Syst Rev",
+        "volume": "2010",
+        "pages": "CD005063",
+        "doi": "10.1002/14651858.CD005063.pub3",
+        "pmid": "20238336",
+        "url": "https://doi.org/10.1002/14651858.CD005063.pub3"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 20238336 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-30",
+        "note": "Cochrane review of benzodiazepines for alcohol withdrawal (64 studies). It supports the seizure figure in rounds question 47. That figure rests on 3 studies with 324 participants, and the authors drew no definite conclusions overall because the trials varied. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "Cochrane systematic review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-30",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "alcohol-use-disorder",
+          "withdrawal",
+          "benzodiazepines",
+          "cochrane"
+        ],
+        "clerkshipRelevance": "Against placebo, benzodiazepines reduced alcohol withdrawal seizures (RR 0.16, 3 studies).",
+        "noteHistory": [
+          {
+            "date": "2026-12-30",
+            "note": "Cochrane review of benzodiazepines for alcohol withdrawal (64 studies). It supports the seizure figure in rounds question 47. That figure rests on 3 studies with 324 participants, and the authors drew no definite conclusions overall because the trials varied. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The number check of 2026-12-29 compared every figure in the Rounds Questions with its cited paper and found that question 47 did not name the source of its seizure figure. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tompkins-2009-cows-validation",
+      "type": "primary-study",
+      "citation": {
+        "title": "Concurrent validation of the Clinical Opiate Withdrawal Scale (COWS) and single-item indices against the Clinical Institute Narcotic Assessment (CINA) opioid withdrawal instrument",
+        "authors": [
+          {
+            "family": "Tompkins",
+            "given": "DA"
+          },
+          {
+            "family": "Bigelow",
+            "given": "GE"
+          },
+          {
+            "family": "Harrison",
+            "given": "JA"
+          },
+          {
+            "family": "Johnson",
+            "given": "RE"
+          },
+          {
+            "family": "Fudala",
+            "given": "PJ"
+          },
+          {
+            "family": "Strain",
+            "given": "EC"
+          }
+        ],
+        "organization": "",
+        "year": 2009,
+        "journal": "Drug Alcohol Depend",
+        "volume": "105",
+        "pages": "154-159",
+        "doi": "10.1016/j.drugalcdep.2009.07.001",
+        "pmid": "19647958",
+        "url": "https://doi.org/10.1016/j.drugalcdep.2009.07.001"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 19647958 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-30",
+        "note": "Validation of the COWS against the CINA scale in 46 opioid-dependent volunteers given naloxone and placebo. It is the source of the correlation in rounds question 50, whose key paper came six years earlier. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "validation study within a randomized challenge",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-30",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "cows",
+          "opioid use disorder",
+          "withdrawal"
+        ],
+        "clerkshipRelevance": "Peak COWS and CINA scores correlated closely during naloxone-precipitated withdrawal (r = 0.85).",
+        "noteHistory": [
+          {
+            "date": "2026-12-30",
+            "note": "Validation of the COWS against the CINA scale in 46 opioid-dependent volunteers given naloxone and placebo. It is the source of the correlation in rounds question 50, whose key paper came six years earlier. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The number check of 2026-12-29 compared every figure in the Rounds Questions with its cited paper and found that question 50 did not name the source of its correlation. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "black-2015-aspd-natural-history",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "The Natural History of Antisocial Personality Disorder",
+        "authors": [
+          {
+            "family": "Black",
+            "given": "DW"
+          }
+        ],
+        "organization": "",
+        "year": 2015,
+        "journal": "Can J Psychiatry",
+        "volume": "60",
+        "pages": "309-314",
+        "doi": "10.1177/070674371506000703",
+        "pmid": "26175389",
+        "url": "https://doi.org/10.1177/070674371506000703"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 26175389 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-30",
+        "note": "Review of the course of antisocial personality disorder. It is the key paper of rounds question 73, which had given the prevalence in men as if it applied to everyone. Annotation is AI-drafted from the full text in PubMed Central and awaits faculty signature."
+      },
+      "requiredAccess": "fulltext",
+      "governance": {
+        "evidenceLevel": "Narrative review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-30",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "diagnosis",
+          "epidemiology"
+        ],
+        "clerkshipRelevance": "Antisocial personality disorder: lifetime prevalence 2% to 4% in men and 0.5% to 1% in women; it tends to improve with age.",
+        "noteHistory": [
+          {
+            "date": "2026-12-30",
+            "note": "Review of the course of antisocial personality disorder. It is the key paper of rounds question 73, which had given the prevalence in men as if it applied to everyone. Annotation is AI-drafted from the full text in PubMed Central and awaits faculty signature.",
+            "reason": "The number check of 2026-12-29 compared every figure in the Rounds Questions with its cited paper and found that question 73 gave the prevalence in men as if it applied to everyone. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cortese-2018-adhd-medications-nma",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Comparative efficacy and tolerability of medications for attention-deficit hyperactivity disorder in children, adolescents, and adults: a systematic review and network meta-analysis",
+        "authors": [
+          {
+            "family": "Cortese",
+            "given": "S"
+          },
+          {
+            "family": "Adamo",
+            "given": "N"
+          },
+          {
+            "family": "Del Giovane",
+            "given": "C"
+          },
+          {
+            "family": "Mohr-Jensen",
+            "given": "C"
+          },
+          {
+            "family": "Hayes",
+            "given": "AJ"
+          },
+          {
+            "family": "Carucci",
+            "given": "S"
+          },
+          {
+            "family": "Atkinson",
+            "given": "LZ"
+          },
+          {
+            "family": "Tessari",
+            "given": "L"
+          },
+          {
+            "family": "Banaschewski",
+            "given": "T"
+          },
+          {
+            "family": "Coghill",
+            "given": "D"
+          },
+          {
+            "family": "Hollis",
+            "given": "C"
+          },
+          {
+            "family": "Simonoff",
+            "given": "E"
+          },
+          {
+            "family": "Zuddas",
+            "given": "A"
+          },
+          {
+            "family": "Barbui",
+            "given": "C"
+          },
+          {
+            "family": "Purgato",
+            "given": "M"
+          },
+          {
+            "family": "Steinhausen",
+            "given": "HC"
+          },
+          {
+            "family": "Shokraneh",
+            "given": "F"
+          },
+          {
+            "family": "Xia",
+            "given": "J"
+          },
+          {
+            "family": "Cipriani",
+            "given": "A"
+          }
+        ],
+        "organization": "",
+        "year": 2018,
+        "journal": "Lancet Psychiatry",
+        "volume": "5",
+        "pages": "727-738",
+        "doi": "10.1016/S2215-0366(18)30269-4",
+        "pmid": "30097390",
+        "url": "https://doi.org/10.1016/S2215-0366(18)30269-4"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 30097390 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-30",
+        "note": "Network meta-analysis of 133 double-blind trials of ADHD medications. It is the source of the effect sizes in rounds question 82, whose key paper (Cortese 2020) is a later review by the same first author. Question 82 had given one figure, about 1.0, for every stimulant at every age. Teachers' ratings gave a different picture, and confidence in the estimates ranged from high to very low. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "network meta-analysis of randomized controlled trials",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-30",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "adhd",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "Clinician-rated effect sizes near 12 weeks: amphetamines 1.02 in children and 0.79 in adults; methylphenidate 0.78 and 0.49.",
+        "noteHistory": [
+          {
+            "date": "2026-12-30",
+            "note": "Network meta-analysis of 133 double-blind trials of ADHD medications. It is the source of the effect sizes in rounds question 82, whose key paper (Cortese 2020) is a later review by the same first author. Question 82 had given one figure, about 1.0, for every stimulant at every age. Teachers' ratings gave a different picture, and confidence in the estimates ranged from high to very low. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The number check of 2026-12-29 compared every figure in the Rounds Questions with its cited paper and found that question 82 gave one effect size for all stimulants and ages. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lord-2018-autism-spectrum-disorder",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "Autism spectrum disorder",
+        "authors": [
+          {
+            "family": "Lord",
+            "given": "C"
+          },
+          {
+            "family": "Elsabbagh",
+            "given": "M"
+          },
+          {
+            "family": "Baird",
+            "given": "G"
+          },
+          {
+            "family": "Veenstra-Vanderweele",
+            "given": "J"
+          }
+        ],
+        "organization": "",
+        "year": 2018,
+        "journal": "Lancet",
+        "volume": "392",
+        "pages": "508-520",
+        "doi": "10.1016/S0140-6736(18)31129-2",
+        "pmid": "30078460",
+        "url": "https://doi.org/10.1016/S0140-6736(18)31129-2"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 30078460 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-30",
+        "note": "Lancet Seminar on autism spectrum disorder. It is the key paper of rounds question 87, which had given about 30% for co-occurring intellectual disability; this paper gives a range of 11% to 65% in school-age children and stresses how much samples differ. Annotation is AI-drafted from the full text in PubMed Central and awaits faculty signature."
+      },
+      "requiredAccess": "fulltext",
+      "governance": {
+        "evidenceLevel": "Narrative clinical review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-30",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "diagnosis",
+          "epidemiology"
+        ],
+        "clerkshipRelevance": "Reported rates of intellectual disability in school-age children with autism range from 11% to 65%.",
+        "noteHistory": [
+          {
+            "date": "2026-12-30",
+            "note": "Lancet Seminar on autism spectrum disorder. It is the key paper of rounds question 87, which had given about 30% for co-occurring intellectual disability; this paper gives a range of 11% to 65% in school-age children and stresses how much samples differ. Annotation is AI-drafted from the full text in PubMed Central and awaits faculty signature.",
+            "reason": "The number check of 2026-12-29 compared every figure in the Rounds Questions with its cited paper and found that question 87 gave a single figure where its key paper gives a wide range. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "maenner-2023-addm-autism-prevalence",
+      "type": "primary-study",
+      "citation": {
+        "title": "Prevalence and Characteristics of Autism Spectrum Disorder Among Children Aged 8 Years - Autism and Developmental Disabilities Monitoring Network, 11 Sites, United States, 2020",
+        "authors": [
+          {
+            "family": "Maenner",
+            "given": "MJ"
+          },
+          {
+            "family": "Warren",
+            "given": "Z"
+          },
+          {
+            "family": "Williams",
+            "given": "AR"
+          },
+          {
+            "family": "Amoakohene",
+            "given": "E"
+          },
+          {
+            "family": "Bakian",
+            "given": "AV"
+          },
+          {
+            "family": "Bilder",
+            "given": "DA"
+          },
+          {
+            "family": "Durkin",
+            "given": "MS"
+          },
+          {
+            "family": "Fitzgerald",
+            "given": "RT"
+          },
+          {
+            "family": "Furnier",
+            "given": "SM"
+          },
+          {
+            "family": "Hughes",
+            "given": "MM"
+          },
+          {
+            "family": "Ladd-Acosta",
+            "given": "CM"
+          },
+          {
+            "family": "McArthur",
+            "given": "D"
+          },
+          {
+            "family": "Pas",
+            "given": "ET"
+          },
+          {
+            "family": "Salinas",
+            "given": "A"
+          },
+          {
+            "family": "Vehorn",
+            "given": "A"
+          },
+          {
+            "family": "Williams",
+            "given": "S"
+          },
+          {
+            "family": "Esler",
+            "given": "A"
+          },
+          {
+            "family": "Grzybowski",
+            "given": "A"
+          },
+          {
+            "family": "Hall-Lande",
+            "given": "J"
+          },
+          {
+            "family": "Nguyen",
+            "given": "RHN"
+          },
+          {
+            "family": "Pierce",
+            "given": "K"
+          },
+          {
+            "family": "Zahorodny",
+            "given": "W"
+          },
+          {
+            "family": "Hudson",
+            "given": "A"
+          },
+          {
+            "family": "Hallas",
+            "given": "L"
+          },
+          {
+            "family": "Mancilla",
+            "given": "KC"
+          },
+          {
+            "family": "Patrick",
+            "given": "M"
+          },
+          {
+            "family": "Shenouda",
+            "given": "J"
+          },
+          {
+            "family": "Sidwell",
+            "given": "K"
+          },
+          {
+            "family": "DiRienzo",
+            "given": "M"
+          },
+          {
+            "family": "Gutierrez",
+            "given": "J"
+          },
+          {
+            "family": "Spivey",
+            "given": "MH"
+          },
+          {
+            "family": "Lopez",
+            "given": "M"
+          },
+          {
+            "family": "Pettygrove",
+            "given": "S"
+          },
+          {
+            "family": "Schwenk",
+            "given": "YD"
+          },
+          {
+            "family": "Washington",
+            "given": "A"
+          },
+          {
+            "family": "Shaw",
+            "given": "KA"
+          }
+        ],
+        "organization": "",
+        "year": 2023,
+        "journal": "MMWR Surveill Summ",
+        "volume": "72",
+        "pages": "1-14",
+        "doi": "10.15585/mmwr.ss7202a1",
+        "pmid": "36952288",
+        "url": "https://doi.org/10.15585/mmwr.ss7202a1"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 36952288 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-30",
+        "note": "CDC surveillance of 8-year-olds at 11 US sites in 2020. It supports the current US figure in rounds question 87. Cognitive data were available for two-thirds of the children with autism. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "population-based surveillance",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-30",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "diagnosis",
+          "epidemiology"
+        ],
+        "clerkshipRelevance": "In 2020 US surveillance, 37.9% of 8-year-olds with autism and cognitive data had an intellectual disability.",
+        "noteHistory": [
+          {
+            "date": "2026-12-30",
+            "note": "CDC surveillance of 8-year-olds at 11 US sites in 2020. It supports the current US figure in rounds question 87. Cognitive data were available for two-thirds of the children with autism. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The number check of 2026-12-29 compared every figure in the Rounds Questions with its cited paper and found that question 87 gave a single figure where its key paper gives a wide range. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "udo-2019-suicide-attempts-eating-disorders",
+      "type": "primary-study",
+      "citation": {
+        "title": "Suicide attempts in US adults with lifetime DSM-5 eating disorders",
+        "authors": [
+          {
+            "family": "Udo",
+            "given": "T"
+          },
+          {
+            "family": "Bitley",
+            "given": "S"
+          },
+          {
+            "family": "Grilo",
+            "given": "CM"
+          }
+        ],
+        "organization": "",
+        "year": 2019,
+        "journal": "BMC Med",
+        "volume": "17",
+        "pages": "120",
+        "doi": "10.1186/s12916-019-1352-3",
+        "pmid": "31234891",
+        "url": "https://doi.org/10.1186/s12916-019-1352-3"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 31234891 and Crossref record for the DOI: title, first author, year, volume and first page match; no correction or retraction notice in either.",
+        "verifiedAt": "2026-12-30",
+        "note": "US national survey (NESARC-III) of 36,171 adults. It supports the suicide-attempt figure in rounds question 92, which had described survey respondents as patients. The figure is lifetime prevalence. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "nationally representative survey",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-30",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "eating disorders",
+          "suicide"
+        ],
+        "clerkshipRelevance": "Among US adults with lifetime bulimia nervosa, 31.4% had attempted suicide.",
+        "noteHistory": [
+          {
+            "date": "2026-12-30",
+            "note": "US national survey (NESARC-III) of 36,171 adults. It supports the suicide-attempt figure in rounds question 92, which had described survey respondents as patients. The figure is lifetime prevalence. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "The number check of 2026-12-29 compared every figure in the Rounds Questions with its cited paper and found that question 92 did not name the source of its suicide-attempt figure. Registered so the corrected line carries its source's own words. Registration, not faculty review."
           }
         ]
       }
