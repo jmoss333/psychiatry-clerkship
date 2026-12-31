@@ -77,7 +77,8 @@ Every rule below is tagged with what enforces it: `[gate: …]` names the check 
   in the label's words, with the phrase that carries it onto the card or the reason it is left
   off. The gate fails when the card drops one, when the card claims something no statement backs,
   or when the pinned section text changes. It is all or nothing: once one card has the list,
-  every card needs it. On 2026-12-31 a read of the 51 cards found 21 that left out or misstated
+  every card needs it. The list is a label fact (class L), like the boxed warning summary, so
+  the gate holds it rather than the signature. On 2026-12-31 a read of the 51 cards found 21 that left out or misstated
   a label contraindication or key warning, two of them visible to learners;
   `check_label_drift.py` only sees a label change, never a card that was incomplete from the start.
 - **After re-pinning a label or editing a statement, run
