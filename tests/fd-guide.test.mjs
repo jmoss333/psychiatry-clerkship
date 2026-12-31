@@ -8,7 +8,7 @@ import test from 'node:test';
 const guide = readFileSync(new URL('../13_Faculty_Resources/_automation/site_build/frontdoor/fd_guide.js',
   import.meta.url), 'utf8');
 // eslint-disable-next-line no-new-func
-const G = new Function(`${guide}\nreturn { fdGuideSearchTarget, fdGuideLeadLabel, fdGuideLeads, FD_GUIDE_LEAD_MIN, FD_GUIDE_LEAD_MIN_WORDS };`)();
+const G = new Function(`${guide}\nreturn { fdGuideSearchTarget, fdGuideReadable, fdGuideOtherName, fdGuideClosest, fdGuideLeadLabel, fdGuideLeads, FD_GUIDE_LEAD_MIN, FD_GUIDE_LEAD_MIN_WORDS };`)();
 
 // Minimal DOM: element children, text nodes, sibling links, textContent, and matches /
 // querySelector over selector lists of bare tags and single classes (all the detector uses).
@@ -107,6 +107,49 @@ test('a search landing belongs to a unique rendered excerpt or, before hydration
   assert.equal(find('A sentence that changed.'), null);
   assert.equal(find('A later sentence.', [...candidates, duplicate]), null);
   assert.equal(G.fdGuideSearchTarget(candidates, 'grief vs dep', ''), null);
+});
+
+// A guide with no passage for every typed word looks again (2026-12-31). `inside` names what
+// closest() would find: a closed disclosure, a reference list, or hidden markup.
+const passages = (...texts) => texts.map((value) => {
+  const [content, inside] = [].concat(value);
+  const node = p(content);
+  node.closest = (selector) => (inside && selector.includes(inside) ? node : null);
+  return node;
+});
+
+test('a second look never opens a closed answer and never stops at a reference', () => {
+  const nodes = passages('Haloperidol is on the page.', ['The answer is haloperidol.', 'details:not([open])'],
+    ['Haloperidol, a journal title.', '.fd-guide-references'], ['Hidden haloperidol.', '[hidden]']);
+  assert.deepEqual(G.fdGuideReadable(nodes).map((r) => r.node), [nodes[0]]);
+});
+
+test('another name for the same thing finds its passages, by whole words, under the name the page uses most', () => {
+  const nodes = passages('QTc is checked at baseline.', 'Repeat the QTc after a dose change.', 'A long QT needs a call.', 'Swim timing is not relevant.');
+  const readable = G.fdGuideReadable(nodes);
+  const found = G.fdGuideOtherName(readable, ['long qt', 'qtc']);
+  assert.equal(found.name, 'qtc');
+  assert.deepEqual(found.nodes, nodes.slice(0, 2));
+  assert.deepEqual(G.fdGuideOtherName(readable, ['haloperidol im']).nodes, []);
+  assert.deepEqual(G.fdGuideOtherName(passages('Haloperidol comes up sometimes.').map((node) => ({ node, text: ' haloperidol comes up sometimes ' })), ['haloperidol im']).nodes, [],
+    'a short word is not found inside a longer one');
+  assert.deepEqual(G.fdGuideOtherName(readable, []).nodes, []);
+});
+
+test('the closest passage needs two of the words that matter and half of them, or one named thing', () => {
+  const nodes = passages('Restlessness has many causes.', 'The patient cannot sit still and describes an urge to move.',
+    'Aripiprazole can cause this.', 'Sit with the patient.');
+  const at = (words, sentence = '') => G.fdGuideClosest(G.fdGuideReadable(nodes), { words, sentence });
+  assert.equal(at([['sit'], ['still'], ['abilify', 'aripiprazole']]), nodes[1], 'two ordinary words beat the medicine alone');
+  assert.equal(at([['legs'], ['moving'], ['abilify', 'aripiprazole']]), nodes[2], 'a medicine is enough on its own');
+  assert.equal(at([['sit'], ['chair'], ['window']]), null, 'one ordinary word is only a mention');
+  assert.equal(at([['sit'], ['still'], ['chair'], ['window'], ['door']]), null, 'two of five is not the question');
+  assert.equal(at([]), null, 'a page found by its name opens at its top');
+  assert.equal(G.fdGuideClosest(G.fdGuideReadable(nodes), null), null, 'the finder in a guide and a copied link carry no tap');
+  const twins = passages('Clozapine and a missed dose.', 'After a missed dose of clozapine, ask how long.');
+  const pick = (sentence) => G.fdGuideClosest(G.fdGuideReadable(twins), { words: [['missed'], ['clozapine', 'clozaril']], sentence });
+  assert.equal(pick(''), twins[0], 'page order settles an even score');
+  assert.equal(pick('After a missed dose of clozapine, ask how long.'), twins[1], 'unless the learner tapped the later sentence');
 });
 
 test('reading names keep the longest literal formulation and original spelling', () => {
