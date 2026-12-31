@@ -171,6 +171,7 @@ def asset_sources(root, manifest, site):
                  "family_systems_scenarios.json", "longitudinal_case.json",
                  "question_bank.json"):
         add(name, name)
+    add("13_Faculty_Resources/_automation/site_build/reading_questions.json", "reading_questions.json")
     if site == "res":
         assets["reasoning_cases.json"] = "reasoning_cases_resident.json"
         for source, slug, _title in site_extras.RESIDENT_PROTO_TOOLS:
@@ -313,20 +314,31 @@ def discover(root, page, manifest, site, out_dir=None):
             if not (Path(root) / source).is_file():
                 raise DependencyError("missing teaching source %s for %s" % (source, page["slug"]))
             found.add(source)
+            if url == "reading_questions.json":
+                # Both the placement map and the question bank drive this generated feed.
+                if not (Path(root) / "question_bank.json").is_file():
+                    raise DependencyError("missing teaching source question_bank.json for " + page["slug"])
+                found.add("question_bank.json")
             if out_dir is not None:
                 built = Path(out_dir) / url
                 if not built.is_file():
                     raise DependencyError("%s loads teaching asset not built: %s" % (page["slug"], url))
-                if url == "question_bank.json":
+                if url in {"question_bank.json", "reading_questions.json"}:
                     from qbank_public import project_question_bank
                     try:
-                        expected = project_question_bank(json.loads((Path(root) / source).read_text(encoding="utf-8")))
+                        bank = json.loads((Path(root) / "question_bank.json").read_text(encoding="utf-8"))
+                        expected = project_question_bank(bank)
+                        if url == "reading_questions.json":
+                            import reading_questions
+                            rows = reading_questions.load_placements(Path(root) / source)
+                            reading_questions.check_placements(rows, bank)
+                            expected, _, _ = reading_questions.derive(rows, expected)
                         # Audit the published document as-is: projecting it would
                         # silently discard leaked drafts or editorial fields.
                         actual = json.loads(built.read_text(encoding="utf-8"))
                         differs = json.dumps(actual, sort_keys=True) != json.dumps(expected, sort_keys=True)
                     except (OSError, ValueError, TypeError) as error:
-                        raise DependencyError("question_bank.json projection audit failed: " + str(error)) from error
+                        raise DependencyError(url + " projection audit failed: " + str(error)) from error
                 else:
                     differs = _teaching_bytes(built, url) != _teaching_bytes(Path(root) / source, url)
                 if differs:

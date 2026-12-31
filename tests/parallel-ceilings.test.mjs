@@ -28,7 +28,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // +1 (2026-11-25): "updated since you last opened it" notice on read pages (fd_page_changed.js).
 // +1 (2026-12-25): one attested question inside a reading (fd_reading_question.js).
 // +1 (2026-12-26): the listening bar that keeps playing between pages (fd_player.js).
-const EXPECTED_MARKER_COUNT = 57; // +1 2026-10-09: /*__FD_ICONS__*/ (C1 icon helper); +1 2026-10-16: /*__OUTCOME_TALLY__*/ (draft outcome counters, nested in calib_log.js); +1 2026-10-17: /*__FD_TOOL_PINS__*/ (local learner tool refs); +1: live care profile approval // +1 2026-10-10: /*__FD_TREE__*/ (safety decision trees); +1 2026-10-12: /*__FD_CARE_SEARCH__*/; +1 2026-10-12: /*__FD_CARE_PACKET__*/; +1 2026-10-12: /*__FD_CARE_PACKET_SHEET__*/ (the packet's payload is a verified needle, not a marker)
+// +1: shared delayed replay storage for Check yourself and Daily Review (reading_replay.js).
+const EXPECTED_MARKER_COUNT = 58; // +1 2026-10-09: /*__FD_ICONS__*/ (C1 icon helper); +1 2026-10-16: /*__OUTCOME_TALLY__*/ (draft outcome counters, nested in calib_log.js); +1 2026-10-17: /*__FD_TOOL_PINS__*/ (local learner tool refs); +1: live care profile approval // +1 2026-10-10: /*__FD_TREE__*/ (safety decision trees); +1 2026-10-12: /*__FD_CARE_SEARCH__*/; +1 2026-10-12: /*__FD_CARE_PACKET__*/; +1 2026-10-12: /*__FD_CARE_PACKET_SHEET__*/ (the packet's payload is a verified needle, not a marker)
 
 test('SNIPPET_MARKERS entry count matches the pinned constant', () => {
   const src = fs.readFileSync(
