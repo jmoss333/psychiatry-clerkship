@@ -18,8 +18,10 @@ names either the phrases that carry it onto the card (`card`) or why it is left 
     C4  every statement has `card` phrases or a `notOnCard` reason, never neither or both;
     C5  every line on the card carries at least one statement's phrase, and the card's lines are
         exactly the `lines` recorded beside the statements. A phrase cannot vouch for words
-        added next to it, so any new wording has to be put beside the label's own text. A card
-        whose label lists only hypersensitivity carries the one line NONE_LISTED;
+        added next to it, so any new wording has to be put beside the label's own text. Only a
+        card whose every label statement is about hypersensitivity carries the one line
+        NONE_LISTED; a label that lists more must have at least one statement carried over;
+    C7  a statement left off as hypersensitivity is about hypersensitivity in the label's words;
     C6  the list is a label fact (class L), like the boxed warning summary: this gate holds it
         to the label, so adding it does not reopen a signed card. A new wording still needs
         Josh's approval of the pull request that carries it.
@@ -49,6 +51,8 @@ import validate_pharmacy as vp  # noqa: E402
 STATEMENTS = HERE / "label_contraindications.json"
 CONTRAINDICATIONS_CODE = "34070-3"
 NONE_LISTED = "The label lists none beyond hypersensitivity."
+HYPERSENSITIVITY = "Hypersensitivity to the drug itself. The page says this once for every card."
+_ALLERGIC = re.compile(r"sensitiv|allerg|anaphyla|angioedema|urticaria", re.I)
 NO_SECTION = "The linked label has no contraindications section."
 FIELD = "contraindications"
 
@@ -105,12 +109,18 @@ def check(pharmacy, pins, statements):
             if bool(has) == bool(why):
                 findings.append("C4 %s statement %d: needs `card` phrases or a `notOnCard` reason, not both"
                                 % (rid, index + 1))
+            if why == HYPERSENSITIVITY and not _ALLERGIC.search(item.get("quote", "")):
+                findings.append("C7 %s statement %d: left off as hypersensitivity, but the label's words "
+                                "are not about it: %r" % (rid, index + 1, item.get("quote", "")[:90]))
             for phrase in has:
                 phrases.append(fold(phrase))
                 if fold(phrase) not in card:
                     findings.append("C3 %s: the label says %r; the card does not" % (rid, phrase))
         fixed = NONE_LISTED if want else NO_SECTION
         if not phrases:
+            if any(item.get("notOnCard") != HYPERSENSITIVITY for item in listed):
+                findings.append("C5 %s: the label lists more than hypersensitivity and the card carries "
+                                "none of it" % rid)
             if lines != [fixed]:
                 findings.append("C5 %s: nothing to carry over, so the list must read only %r" % (rid, fixed))
             continue
