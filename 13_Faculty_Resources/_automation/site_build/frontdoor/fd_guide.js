@@ -58,6 +58,49 @@ function fdGuideSearchTarget(matches,query,sentence){
   });
   return hits.length===1?hits[0]:null;
 }
+/* What a learner types is rarely a page's exact words: "haldol" where the page says haloperidol, or
+   a whole question. When no passage has every typed word, these two look again. Neither may open a
+   closed disclosure, which can hold an answer nobody has asked to see, or stop at a reference. */
+function fdGuideReadable(candidates){
+  return candidates.filter(function(node){
+    return !node.closest('[hidden],[aria-hidden="true"],template,details:not([open]),.fd-guide-references');
+  }).map(function(node){return {node:node,text:' '+fdGuideNormalize(node.textContent)+' '};});
+}
+/* Whole words, or the start of one from five letters on ("rigid" finds rigidity): the rule the
+   quoted sentence already follows (fd_search.js). */
+function fdGuideHas(text,term){
+  return text.indexOf(' '+term+(term.length>=5?'':' '))!==-1;
+}
+/* First, another name for the same thing (fdSearchAlternatives: whole questions, one name swapped
+   in each). Keep the name most passages use. */
+function fdGuideOtherName(readable,questions){
+  var best={name:'',nodes:[]};
+  questions.forEach(function(question){
+    var words=question.split(' '), nodes=readable.filter(function(passage){
+      return words.every(function(word){return fdGuideHas(passage.text,word);});
+    }).map(function(passage){return passage.node;});
+    if(nodes.length>best.nodes.length)best={name:question,nodes:nodes};
+  });
+  return best;
+}
+/* Then, for a guide opened from Search, the passage with the most of the words that matter
+   (fdSearchPlaceWords). Two ordinary words are enough when they are at least half of them. One is
+   enough when the synonym list knows it by another name, because that is a medicine, a syndrome or
+   a test, not a turn of phrase. The sentence quoted on the tapped row breaks a tie, then page order. */
+function fdGuideClosest(readable,selection){
+  var words=(selection&&selection.words)||[], best=null, most=0;
+  var quote=fdGuideNormalize(selection&&selection.sentence);
+  readable.forEach(function(passage){
+    var found=words.filter(function(names){
+      return names.some(function(term){return fdGuideHas(passage.text,term);});
+    });
+    var named=found.filter(function(names){return names.length>1;}).length;
+    if(!named&&(found.length<2||found.length*2<words.length))return;
+    var score=found.length+named/2+(quote&&passage.text.indexOf(' '+quote+' ')!==-1?0.25:0);
+    if(score>most){most=score;best=passage.node;}
+  });
+  return best;
+}
 function fdGuideMount(body,options){
   var o=options||{}, reader=body&&body.closest('.fd-reader');
   if(!reader||reader.classList.contains('fd-reader--tool'))return null;
@@ -251,10 +294,10 @@ function fdGuideMount(body,options){
       !(node.tagName==='P'&&node.closest('li'))&&node.textContent.trim().length>2;
   });
   var cue=null;
-  function arrival(text,target){
+  function arrival(text,target,label){
     if(cue)cue.remove();
     cue=el('div','fd-guide-arrival');cue.appendChild(el('p','',text));
-    if(target){var jump=button('Go to matching passage');jump.onclick=function(){go(target,true);};cue.appendChild(jump);}
+    if(target){var jump=button(label||'Go to matching passage');jump.onclick=function(){go(target,true);};cue.appendChild(jump);}
     var notice=body.querySelector('.governance-notice');
     if(notice&&notice.parentNode===body)notice.insertAdjacentElement('afterend',cue);
     else body.insertBefore(cue,body.firstChild);
@@ -327,9 +370,14 @@ function fdGuideMount(body,options){
       var bb=fdGuideNormalize(b.textContent).indexOf(phrase)===0?1:0;
       return bb-aa||candidates.indexOf(a)-candidates.indexOf(b);
     });
+    var readable=matches.length||!words.length?[]:fdGuideReadable(candidates);
+    var other=readable.length?fdGuideOtherName(readable,o.otherNames?o.otherNames(query):[]):null;
+    if(other)matches=other.nodes;
+    var closest=matches.length?null:fdGuideClosest(readable,selection);
+    if(closest)matches=[closest];
     /* A partial excerpt can explain why Search offered a resource. It can reorder a
        guide's genuine matches, but cannot create one for a resource alias or title. */
-    var selected=selection&&fdGuideSearchTarget(matches,query,selection.sentence);
+    var selected=closest||(selection&&fdGuideSearchTarget(matches,query,selection.sentence));
     if(selected){
       matches.splice(matches.indexOf(selected),1);
       matches.unshift(selected);
@@ -337,7 +385,9 @@ function fdGuideMount(body,options){
     while(results.children.length>1)results.removeChild(results.lastChild);
     results.hidden=false;
     status.textContent=!words.length?'Enter a word or phrase.':
-      (matches.length?matches.length+' matching passage'+(matches.length===1?'':'s')+' in this guide.':'No matching passage in this guide.');
+      closest?'No passage here has every word you typed. This is the closest.':
+      (matches.length?matches.length+' matching passage'+(matches.length===1?'':'s')+' in this guide'+
+        (other?' for “'+other.name+'”, another name for the same thing.':'.'):'No matching passage in this guide.');
     matches.slice(0,20).forEach(function(node){
       var excerpt=node.textContent.replace(/\s+/g,' ').trim();
       var section=node.closest('.fd-guide-section,.sec-c'), h=section&&section.querySelector('h2,.fd-guide-lead');
@@ -345,7 +395,7 @@ function fdGuideMount(body,options){
       b.onclick=function(){go(node,true);};results.appendChild(b);
     });
     if(matches.length>20)results.appendChild(el('p','','Showing the first 20. Refine your phrase for fewer results.'));
-    if(words.length)arrival(status.textContent+' Search: “'+query+'”.',matches[0]);
+    if(words.length)arrival(status.textContent+' Search: “'+query+'”.',matches[0],closest?'Go to the closest passage':'');
     var notice=selected&&reader.querySelector('.governance-notice.pending-high,.governance-notice.unavailable');
     if(notice)openSearchPassage(selected,notice);
     else if(autoFocus&&matches.length)go(matches[0],true);

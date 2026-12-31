@@ -193,3 +193,24 @@ for (const site of ['ms3','res']) {
     for(const query of names) for(const row of results(query)) assert.ok(allowed.has(row.item.ref),row.item.ref);
   });
 }
+
+// A page found by a medicine's name has to be able to show that medicine. Until 2026-12-31 the
+// primer was found by 22 brand names it never uses, and opened at its top saying so.
+test('every medicine name that finds a reading is on that page, or its other name is', () => {
+  const pages = json('13_Faculty_Resources/_automation/site_build/shipped_pages.json').pages;
+  const groups = json('13_Faculty_Resources/_automation/site_build/data/search-synonyms.v1.json').groups;
+  // Listed for the primer, but the primer does not mention them. That is a content decision.
+  const notOnThePage = new Set(['clonazepam', 'klonopin', 'suboxone']);
+  let byOtherName = 0;
+  for (const [ref, terms] of Object.entries(curriculum.medicationTerms)) {
+    const page = pages.find((p) => p.slug === ref);
+    const text = ` ${readFileSync(new URL(page.source, ROOT), 'utf8').toLowerCase().replace(/[^a-z0-9]+/g, ' ')} `;
+    for (const term of terms) {
+      if (text.includes(` ${term}`) || notOnThePage.has(term)) continue;
+      const names = groups.find((g) => g.terms.includes(term))?.terms || [];
+      assert.ok(names.some((name) => text.includes(` ${name}`)), `${term} finds ${ref}, which says neither it nor another name for it`);
+      byOtherName += 1;
+    }
+  }
+  assert.ok(byOtherName >= 20, `only ${byOtherName} names needed the list; is it still read?`);
+});

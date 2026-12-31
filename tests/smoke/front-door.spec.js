@@ -192,6 +192,51 @@ test.describe('matching search excerpts on a touch phone', () => {
     });
   }
 
+  for (const { query, words, notice, button } of [
+    // No passage in this guide has all of these words, so until 2026-12-31 the tap landed at the
+    // top of a very long page.
+    { query: 'cant sit still since abilify', words: /cannot sit still/i, button: 'Go to the closest passage',
+      notice: 'No passage here has every word you typed. This is the closest.' },
+    // The guide says haloperidol, never Haldol. A brand name has to find it.
+    { query: 'haldol', words: /haloperidol/i, button: 'Go to matching passage',
+      notice: '“haloperidol”, another name for the same thing' },
+  ]) {
+    test('a guide opens at the passage a ward search is about and says how it was found · ' + query, async ({ page }, testInfo) => {
+      const ref = 'psychopharm_primer.md';
+      await page.setViewportSize(PHONE);
+      await seedApp(page, testInfo);
+      await pinGovernance(page, ref, { status: 'reviewed', riskLevel: 'low' });
+      await page.goto('/?tab=library');
+      await page.evaluate(() => window.cwSearchIndexPromise);
+      await openHeaderSearch(page);
+      const search = page.getByRole('dialog', { name: 'Search', exact: true });
+      await search.getByRole('textbox', { name: 'Search resources', exact: true }).fill(query);
+      const row = search.locator(`.fd-result[data-fd-open="${ref}"]`);
+      await row.tap();
+
+      const passage = page.locator(`.fd-article[data-ref="${ref}"] .fd-guide-match`);
+      await expect(passage).toHaveCount(1);
+      await expect(passage).toContainText(words);
+      await expect(passage).toBeFocused();
+      await expect(passage).toBeInViewport();
+      const arrival = page.locator('.fd-guide-arrival');
+      await expect(arrival).toContainText(notice);
+      await expect(arrival.getByRole('button')).toHaveText(button);
+      await page.getByRole('button', { name: 'Back to search results', exact: true }).tap();
+      await expect(row).toBeFocused();
+      await expectHealthy(page);
+    });
+  }
+
+  test('a copied link to a ward question carries no tap, so the guide opens at its top and says so', async ({ page }, testInfo) => {
+    await page.setViewportSize(PHONE);
+    await seedApp(page, testInfo);
+    await page.goto('/?page=psychopharm_primer.md&guideFind=cant%20sit%20still%20since%20abilify');
+    await expect(page.locator('.fd-guide-arrival')).toContainText('No matching passage in this guide.');
+    await expect(page.locator('.fd-guide-match')).toHaveCount(0);
+    await expectHealthy(page);
+  });
+
   test('landscape keeps the focused review warning beside the passage until both leave view', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 844, height: 390 });
     await seedApp(page, testInfo);
