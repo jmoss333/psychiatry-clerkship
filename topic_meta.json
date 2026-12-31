@@ -1341,7 +1341,14 @@
       "asam-oud-2020",
       "asam-hpso-bup-2023",
       "samhsa-tip63-2021",
-      "donofrio-2026-ed-bup"
+      "donofrio-2026-ed-bup",
+      "heywood-2027-7oh-potency",
+      "michienzi-2022-emerging-agents",
+      "walker-2027-kratom-clinical",
+      "hendler-2026-7oh-case",
+      "fenske-2026-7oh-buprenorphine",
+      "sharma-2025-7oh-withdrawal-case",
+      "calicdan-2026-kratom-liver"
     ],
     "relatedTools": [
       "withdrawal.html",
@@ -6811,6 +6818,86 @@
     "cta": {
       "label": "Open curated rotation picks",
       "href": "?page=book_library.md"
+    }
+  },
+  "after_patient_suicide.md": {
+    "read": 6,
+    "tldr": "Stay with your team and tell someone how you are. Your attending leads the chart and the family. Keep asking your other patients about suicide.",
+    "points": [
+      "Nearly half of psychiatry trainees lose a patient to suicide during training. Most cope, and some need more help.",
+      "Leave the chart and contact with the family to your attending and the hospital.",
+      "Talking should be offered, never forced: one session of individual debriefing did not prevent post-traumatic stress disorder in trials."
+    ],
+    "cant": "Don't handle it alone, don't contact the family yourself, and don't stop asking other patients about suicide.",
+    "quiz": {
+      "q": "The day after a patient died by suicide, his sister calls the unit and reaches the student. What should the student do?",
+      "o": [
+        {
+          "t": "Explain what the team thinks went wrong"
+        },
+        {
+          "t": "Say sorry for her loss and get the attending to speak with her now",
+          "c": true
+        },
+        {
+          "t": "Say that privacy rules prevent anyone from speaking with her"
+        },
+        {
+          "t": "Take a message and raise it at next week's team meeting"
+        }
+      ],
+      "why": "Most families want contact with the psychiatrist, and the attending leads that conversation. The student offers condolences, connects the caller promptly, and does not guess at reasons."
+    },
+    "cta": {
+      "label": "Review Suicide Risk & Safety Planning",
+      "href": "?page=suicide.md"
+    },
+    "workflowStages": [
+      "safety",
+      "communication",
+      "team"
+    ],
+    "workflowModes": [
+      "ward",
+      "safety",
+      "5min"
+    ],
+    "clinicalWorkflow": {
+      "ask": "How are you, and who are you talking to today? Who else on the unit knew him?",
+      "safety": "Ask the other patients about suicidal thoughts as directly as before, and tell the nurse about anyone who has changed.",
+      "say": "I'm so sorry. Dr. Lee wants to talk with you herself. May I get her now?",
+      "rounds": "Name who has been told, which patients are most affected, and who is checking on each person on the team.",
+      "exam": "After a patient's suicide, clinicians tend to practice more defensively; supervision helps with the next risk decisions.",
+      "actions": [
+        {
+          "label": "Review Suicide Risk & Safety Planning",
+          "href": "?page=suicide.md"
+        },
+        {
+          "label": "Review Safety Events",
+          "href": "?page=safety_events.md"
+        }
+      ]
+    },
+    "shelfBlueprint": [
+      "safety"
+    ],
+    "epa": [
+      "EPA9",
+      "EPA13"
+    ],
+    "safetyLevel": "moderate",
+    "evidenceIds": [
+      "jupina-2024-patient-suicide-hcp",
+      "leaune-2019-patient-suicide-trainees",
+      "ruskin-2004-patient-suicide-trainees",
+      "henry-2020-postvention-trainees",
+      "rose-2002-psychological-debriefing",
+      "greenberg-2014-patient-suicide",
+      "daly-2024-postvention-scoping"
+    ],
+    "facultyReview": {
+      "status": "pending"
     }
   }
 }

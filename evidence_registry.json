@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "owner": "Joshua Moss, MD",
   "usageNotice": "Educational metadata only; faculty review remains required for clinical recommendations.",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "surveillance": {
     "version": 1,
     "updated": "2026-07-08",
@@ -21879,6 +21879,1068 @@
             "date": "2026-12-30",
             "note": "US national survey (NESARC-III) of 36,171 adults. It supports the suicide-attempt figure in rounds question 92, which had described survey respondents as patients. The figure is lifetime prevalence. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
             "reason": "The number check of 2026-12-29 compared every figure in the Rounds Questions with its cited paper and found that question 92 did not name the source of its suicide-attempt figure. Registered so the corrected line carries its source's own words. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "jupina-2024-patient-suicide-hcp",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Prevalence of Patient Suicide and Its Impact on Health Care Professionals: A Systematic Review",
+        "authors": [
+          {
+            "family": "Jupina",
+            "given": "M"
+          },
+          {
+            "family": "Mercer",
+            "given": "M"
+          },
+          {
+            "family": "Weleff",
+            "given": "J"
+          },
+          {
+            "family": "Hackett",
+            "given": "L"
+          },
+          {
+            "family": "Nunes",
+            "given": "JC"
+          },
+          {
+            "family": "Sebastian",
+            "given": "D"
+          },
+          {
+            "family": "Anand",
+            "given": "A"
+          }
+        ],
+        "organization": "",
+        "year": 2024,
+        "journal": "Psychiatr Serv",
+        "volume": "75",
+        "pages": "999-1008",
+        "doi": "10.1176/appi.ps.20230351",
+        "pmid": "39350634",
+        "url": "https://doi.org/10.1176/appi.ps.20230351"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 39350634: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Systematic review of 66 articles on patient suicide and health professionals. Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "suicide",
+          "postvention",
+          "professional-wellbeing"
+        ],
+        "clerkshipRelevance": "About half of health professionals had lost a patient to suicide; many wanted more formal support.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Systematic review of 66 articles on patient suicide and health professionals. Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the drafts for three topics the library did not cover. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "leaune-2019-patient-suicide-trainees",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Encountering Patient Suicide During Psychiatric Training: An Integrative, Systematic Review",
+        "authors": [
+          {
+            "family": "Leaune",
+            "given": "E"
+          },
+          {
+            "family": "Ravella",
+            "given": "N"
+          },
+          {
+            "family": "Vieux",
+            "given": "M"
+          },
+          {
+            "family": "Poulet",
+            "given": "E"
+          },
+          {
+            "family": "Chauliac",
+            "given": "N"
+          },
+          {
+            "family": "Terra",
+            "given": "JL"
+          }
+        ],
+        "organization": "",
+        "year": 2019,
+        "journal": "Harv Rev Psychiatry",
+        "volume": "27",
+        "pages": "141-149",
+        "doi": "10.1097/HRP.0000000000000208",
+        "pmid": "31082992",
+        "url": "https://doi.org/10.1097/HRP.0000000000000208"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 31082992: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Systematic review of 22 studies of patient suicide during psychiatric training. The authors rated study quality as moderate. Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "integrative systematic review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "suicide",
+          "postvention",
+          "trainees"
+        ],
+        "clerkshipRelevance": "Nearly half of psychiatry trainees lost a patient to suicide during training; peers and family helped most.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Systematic review of 22 studies of patient suicide during psychiatric training. The authors rated study quality as moderate. Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the drafts for three topics the library did not cover. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ruskin-2004-patient-suicide-trainees",
+      "type": "primary-study",
+      "citation": {
+        "title": "Impact of patient suicide on psychiatrists and psychiatric trainees",
+        "authors": [
+          {
+            "family": "Ruskin",
+            "given": "R"
+          },
+          {
+            "family": "Sakinofsky",
+            "given": "I"
+          },
+          {
+            "family": "Bagby",
+            "given": "RM"
+          },
+          {
+            "family": "Dickens",
+            "given": "S"
+          },
+          {
+            "family": "Sousa",
+            "given": "G"
+          }
+        ],
+        "organization": "",
+        "year": 2004,
+        "journal": "Acad Psychiatry",
+        "volume": "28",
+        "pages": "104-110",
+        "doi": "10.1176/appi.ap.28.2.104",
+        "pmid": "15298861",
+        "url": "https://doi.org/10.1176/appi.ap.28.2.104"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 15298861: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Survey of University of Toronto psychiatry graduates and trainees; 239 of 495 responded (48%). Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "retrospective survey",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "suicide",
+          "postvention",
+          "trainees"
+        ],
+        "clerkshipRelevance": "Most cope after a patient's suicide, but about one in four had much higher distress scores.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Survey of University of Toronto psychiatry graduates and trainees; 239 of 495 responded (48%). Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the drafts for three topics the library did not cover. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "henry-2020-postvention-trainees",
+      "type": "primary-study",
+      "citation": {
+        "title": "The development of patient suicide post-vention guidelines for psychiatry trainees and supervisors",
+        "authors": [
+          {
+            "family": "Henry",
+            "given": "J"
+          },
+          {
+            "family": "Ramages",
+            "given": "M"
+          },
+          {
+            "family": "Cheung",
+            "given": "G"
+          }
+        ],
+        "organization": "",
+        "year": 2020,
+        "journal": "Australas Psychiatry",
+        "volume": "28",
+        "pages": "589-594",
+        "doi": "10.1177/1039856220930687",
+        "pmid": "32510980",
+        "url": "https://doi.org/10.1177/1039856220930687"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 32510980: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Describes a checklist for psychiatry trainees, supervisors and training directors after a patient's suicide in New Zealand. Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "description of guideline development",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "suicide",
+          "postvention",
+          "trainees"
+        ],
+        "clerkshipRelevance": "A published checklist for trainees and supervisors covers the first 24 hours, the first 1-2 weeks and the following months.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Describes a checklist for psychiatry trainees, supervisors and training directors after a patient's suicide in New Zealand. Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the drafts for three topics the library did not cover. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "rose-2002-psychological-debriefing",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Psychological debriefing for preventing post traumatic stress disorder (PTSD)",
+        "authors": [
+          {
+            "family": "Rose",
+            "given": "S"
+          },
+          {
+            "family": "Bisson",
+            "given": "J"
+          },
+          {
+            "family": "Churchill",
+            "given": "R"
+          },
+          {
+            "family": "Wessely",
+            "given": "S"
+          }
+        ],
+        "organization": "",
+        "year": 2002,
+        "journal": "Cochrane Database Syst Rev",
+        "volume": "",
+        "pages": "CD000560",
+        "doi": "10.1002/14651858.CD000560",
+        "pmid": "12076399",
+        "url": "https://doi.org/10.1002/14651858.CD000560"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 12076399: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Cochrane review of single-session psychological debriefing after trauma (11 trials, generally of poor quality). Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "Cochrane systematic review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "trauma",
+          "debriefing",
+          "cochrane"
+        ],
+        "clerkshipRelevance": "One session of individual debriefing did not prevent PTSD and should not be compulsory.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Cochrane review of single-session psychological debriefing after trauma (11 trials, generally of poor quality). Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the drafts for three topics the library did not cover. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "greenberg-2014-patient-suicide",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "Patient suicide",
+        "authors": [
+          {
+            "family": "Greenberg",
+            "given": "D"
+          },
+          {
+            "family": "Shefler",
+            "given": "G"
+          }
+        ],
+        "organization": "",
+        "year": 2014,
+        "journal": "Isr J Psychiatry Relat Sci",
+        "volume": "51",
+        "pages": "193-198",
+        "doi": "",
+        "pmid": "25618283",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25618283/"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 25618283: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Narrative review of patient suicide and psychiatrists. It has no DOI. Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "narrative review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "suicide",
+          "postvention",
+          "family"
+        ],
+        "clerkshipRelevance": "After a patient's suicide, psychiatrists practice more defensively, and most families want contact with the psychiatrist.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Narrative review of patient suicide and psychiatrists. It has no DOI. Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the drafts for three topics the library did not cover. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "daly-2024-postvention-scoping",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Scoping Review of Postvention for Mental Health Providers Following Patient Suicide",
+        "authors": [
+          {
+            "family": "Daly",
+            "given": "KA"
+          },
+          {
+            "family": "Segura",
+            "given": "A"
+          },
+          {
+            "family": "Heyman",
+            "given": "RE"
+          },
+          {
+            "family": "Aladia",
+            "given": "S"
+          },
+          {
+            "family": "Slep",
+            "given": "AMS"
+          }
+        ],
+        "organization": "",
+        "year": 2024,
+        "journal": "Mil Med",
+        "volume": "189",
+        "pages": "e90-e100",
+        "doi": "10.1093/milmed/usac433",
+        "pmid": "36661225",
+        "url": "https://doi.org/10.1093/milmed/usac433"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 36661225: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Scoping review of support for mental health clinicians after a patient's suicide (122 studies). Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "scoping review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "suicide",
+          "postvention"
+        ],
+        "clerkshipRelevance": "Reviews agree on formal protocols, training and support for clinicians, but the model has not been tested in a controlled trial.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Scoping review of support for mental health clinicians after a patient's suicide (122 studies). Registered for the page After a Patient Dies by Suicide. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the drafts for three topics the library did not cover. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "heywood-2027-7oh-potency",
+      "type": "primary-study",
+      "citation": {
+        "title": "Beyond kratom: Concentrated 7-hydroxymitragynine and mitragynine pseudoindoxyl products, an MME potency assessment",
+        "authors": [
+          {
+            "family": "Heywood",
+            "given": "J"
+          },
+          {
+            "family": "Farnham",
+            "given": "H"
+          },
+          {
+            "family": "Jackson",
+            "given": "E"
+          },
+          {
+            "family": "Steimel",
+            "given": "K"
+          },
+          {
+            "family": "Brown",
+            "given": "S"
+          },
+          {
+            "family": "Riordan",
+            "given": "A"
+          }
+        ],
+        "organization": "",
+        "year": 2027,
+        "journal": "Regul Toxicol Pharmacol",
+        "volume": "173",
+        "pages": "106272",
+        "doi": "10.1016/j.yrtph.2026.106272",
+        "pmid": "42838255",
+        "url": "https://doi.org/10.1016/j.yrtph.2026.106272"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 42838255: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Estimates morphine-equivalent potency from 13 laboratory and animal studies. These are not human dosing data. Registered for the kratom and 7-OH section of the substance use page. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "potency assessment from preclinical data",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "kratom",
+          "opioids",
+          "substance-use"
+        ],
+        "clerkshipRelevance": "Mitragynine is estimated to be weaker than morphine at the mu-opioid receptor, and 7-OH stronger.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Estimates morphine-equivalent potency from 13 laboratory and animal studies. These are not human dosing data. Registered for the kratom and 7-OH section of the substance use page. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the drafts for three topics the library did not cover. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "michienzi-2022-emerging-agents",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "Emerging Agents of Substance Use/Misuse",
+        "authors": [
+          {
+            "family": "Michienzi",
+            "given": "AE"
+          },
+          {
+            "family": "Borek",
+            "given": "HA"
+          }
+        ],
+        "organization": "",
+        "year": 2022,
+        "journal": "Emerg Med Clin North Am",
+        "volume": "40",
+        "pages": "265-281",
+        "doi": "10.1016/j.emc.2022.01.001",
+        "pmid": "35461623",
+        "url": "https://doi.org/10.1016/j.emc.2022.01.001"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 35461623: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Review of emerging psychoactive substances, including kratom. Registered for the kratom and 7-OH section of the substance use page. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "narrative review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "kratom",
+          "toxicology",
+          "substance-use"
+        ],
+        "clerkshipRelevance": "Routine urine drug screens do not detect kratom.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Review of emerging psychoactive substances, including kratom. Registered for the kratom and 7-OH section of the substance use page. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the drafts for three topics the library did not cover. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "walker-2027-kratom-clinical",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "Kratom (Mitragyna speciosa): Clinical considerations for PAs",
+        "authors": [
+          {
+            "family": "Walker",
+            "given": "CW"
+          },
+          {
+            "family": "Burbach",
+            "given": "T"
+          },
+          {
+            "family": "Hoffart",
+            "given": "C"
+          }
+        ],
+        "organization": "",
+        "year": 2027,
+        "journal": "JAAPA",
+        "volume": "40",
+        "pages": "e3-e7",
+        "doi": "10.1097/01.JAA.0000000000000451",
+        "pmid": "43224654",
+        "url": "https://doi.org/10.1097/01.JAA.0000000000000451"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 43224654: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Clinical review of kratom, 2010 to 2026. Registered for the kratom and 7-OH section of the substance use page. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "narrative review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "kratom",
+          "opioids",
+          "substance-use"
+        ],
+        "clerkshipRelevance": "Opioid-like kratom toxicity is treated with naloxone; benefits lack randomized evidence.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Clinical review of kratom, 2010 to 2026. Registered for the kratom and 7-OH section of the substance use page. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the drafts for three topics the library did not cover. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hendler-2026-7oh-case",
+      "type": "primary-study",
+      "citation": {
+        "title": "A Case of 7-Hydroxymitragynine Use Disorder Treated With Buprenorphine",
+        "authors": [
+          {
+            "family": "Hendler",
+            "given": "R"
+          },
+          {
+            "family": "Karavolis",
+            "given": "Z"
+          },
+          {
+            "family": "Kim",
+            "given": "J"
+          },
+          {
+            "family": "Gonzalez",
+            "given": "G"
+          }
+        ],
+        "organization": "",
+        "year": 2026,
+        "journal": "J Addict Med",
+        "volume": "20",
+        "pages": "e249-e252",
+        "doi": "10.1097/ADM.0000000000001685",
+        "pmid": "41875249",
+        "url": "https://doi.org/10.1097/ADM.0000000000001685"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 41875249: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Case report of a man in his 30s hospitalized for 7-hydroxymitragynine use disorder. Registered for the kratom and 7-OH section of the substance use page. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "case report",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "kratom",
+          "opioids",
+          "withdrawal"
+        ],
+        "clerkshipRelevance": "Withdrawal from concentrated 7-OH can begin within 8 hours and look like opioid withdrawal.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Case report of a man in his 30s hospitalized for 7-hydroxymitragynine use disorder. Registered for the kratom and 7-OH section of the substance use page. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the drafts for three topics the library did not cover. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fenske-2026-7oh-buprenorphine",
+      "type": "primary-study",
+      "citation": {
+        "title": "Buprenorphine for the Management of 7-Hydroxymitragynine (7-OH) Use: A Retrospective Case Series",
+        "authors": [
+          {
+            "family": "Fenske",
+            "given": "E"
+          },
+          {
+            "family": "Williams",
+            "given": "B"
+          },
+          {
+            "family": "Hallock-Koppelman",
+            "given": "L"
+          },
+          {
+            "family": "Buchheit",
+            "given": "BM"
+          }
+        ],
+        "organization": "",
+        "year": 2026,
+        "journal": "J Addict Med",
+        "volume": "20",
+        "pages": "e242-e248",
+        "doi": "10.1097/ADM.0000000000001723",
+        "pmid": "42225057",
+        "url": "https://doi.org/10.1097/ADM.0000000000001723"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 42225057: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Case series of nine people treated by telehealth for purified 7-OH use. There was no comparison group. Registered for the kratom and 7-OH section of the substance use page. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "retrospective case series",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "kratom",
+          "buprenorphine",
+          "withdrawal"
+        ],
+        "clerkshipRelevance": "In nine people using 7-OH, eight started buprenorphine successfully, with no precipitated withdrawal.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Case series of nine people treated by telehealth for purified 7-OH use. There was no comparison group. Registered for the kratom and 7-OH section of the substance use page. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the drafts for three topics the library did not cover. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sharma-2025-7oh-withdrawal-case",
+      "type": "primary-study",
+      "citation": {
+        "title": "7-Hydroxymitragynine and Nicotine Pouch Withdrawal Syndrome: A Case Report",
+        "authors": [
+          {
+            "family": "Sharma",
+            "given": "A"
+          },
+          {
+            "family": "Nair",
+            "given": "BS"
+          },
+          {
+            "family": "Pemminati",
+            "given": "S"
+          }
+        ],
+        "organization": "",
+        "year": 2025,
+        "journal": "Cureus",
+        "volume": "17",
+        "pages": "e98386",
+        "doi": "10.7759/cureus.98386",
+        "pmid": "41487756",
+        "url": "https://doi.org/10.7759/cureus.98386"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 41487756: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Case report of severe withdrawal from concentrated 7-OH and high-dose nicotine pouches in one person. Registered for the kratom and 7-OH section of the substance use page. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "case report",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "kratom",
+          "buprenorphine",
+          "withdrawal"
+        ],
+        "clerkshipRelevance": "One case report describes precipitated withdrawal after buprenorphine in a person using 7-OH.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Case report of severe withdrawal from concentrated 7-OH and high-dose nicotine pouches in one person. Registered for the kratom and 7-OH section of the substance use page. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the drafts for three topics the library did not cover. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "calicdan-2026-kratom-liver",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Liver Injury Associated With Kratom ( Mitragyna speciosa ): A Systematic Review",
+        "authors": [
+          {
+            "family": "Calicdan",
+            "given": "XA"
+          },
+          {
+            "family": "Kopczynski",
+            "given": "A"
+          },
+          {
+            "family": "Medina",
+            "given": "E"
+          },
+          {
+            "family": "Singh",
+            "given": "S"
+          },
+          {
+            "family": "Sotelo",
+            "given": "D"
+          },
+          {
+            "family": "Wu",
+            "given": "AC"
+          },
+          {
+            "family": "Suzuki",
+            "given": "J"
+          }
+        ],
+        "organization": "",
+        "year": 2026,
+        "journal": "J Addict Med",
+        "volume": "20",
+        "pages": "e230-e238",
+        "doi": "10.1097/ADM.0000000000001663",
+        "pmid": "41803068",
+        "url": "https://doi.org/10.1097/ADM.0000000000001663"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 41803068: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Systematic review of 32 reported cases of liver injury with kratom. Causality was inconsistently assessed. Registered for the kratom and 7-OH section of the substance use page. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review of case reports",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "kratom",
+          "hepatotoxicity"
+        ],
+        "clerkshipRelevance": "Reported kratom liver injury is mostly cholestatic and usually improves after stopping.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Systematic review of 32 reported cases of liver injury with kratom. Causality was inconsistently assessed. Registered for the kratom and 7-OH section of the substance use page. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the drafts for three topics the library did not cover. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fabiano-2025-xanomeline-trospium-meta",
+      "type": "systematic-review",
+      "citation": {
+        "title": "Efficacy, tolerability, and safety of xanomeline-trospium chloride for schizophrenia: A systematic review and meta-analysis",
+        "authors": [
+          {
+            "family": "Fabiano",
+            "given": "N"
+          },
+          {
+            "family": "Wong",
+            "given": "S"
+          },
+          {
+            "family": "Zhou",
+            "given": "C"
+          },
+          {
+            "family": "Correll",
+            "given": "CU"
+          },
+          {
+            "family": "Højlund",
+            "given": "M"
+          },
+          {
+            "family": "Solmi",
+            "given": "M"
+          }
+        ],
+        "organization": "",
+        "year": 2025,
+        "journal": "Eur Neuropsychopharmacol",
+        "volume": "92",
+        "pages": "62-73",
+        "doi": "10.1016/j.euroneuro.2024.11.013",
+        "pmid": "39724748",
+        "url": "https://doi.org/10.1016/j.euroneuro.2024.11.013"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 39724748: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Meta-analysis of three 5-week placebo-controlled trials (N = 690) in acute exacerbation of schizophrenia. Registered for the xanomeline-trospium card. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "systematic review and meta-analysis",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "schizophrenia",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "In three 5-week trials, xanomeline-trospium beat placebo on overall symptoms, with more stomach side effects and less weight gain.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Meta-analysis of three 5-week placebo-controlled trials (N = 690) in acute exacerbation of schizophrenia. Registered for the xanomeline-trospium card. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the drafts for three topics the library did not cover. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ehret-2025-xanomeline-trospium-review",
+      "type": "other-authoritative",
+      "citation": {
+        "title": "Xanomeline-Trospium for the Treatment of Schizophrenia",
+        "authors": [
+          {
+            "family": "Ehret",
+            "given": "MJ"
+          },
+          {
+            "family": "Meyer",
+            "given": "JM"
+          }
+        ],
+        "organization": "",
+        "year": 2025,
+        "journal": "Focus (Am Psychiatr Publ)",
+        "volume": "23",
+        "pages": "389-398",
+        "doi": "10.1176/appi.focus.20250022",
+        "pmid": "41613741",
+        "url": "https://doi.org/10.1176/appi.focus.20250022"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 41613741: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Narrative review of xanomeline-trospium that includes the preliminary add-on trial results. Registered for the xanomeline-trospium card. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "narrative review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "schizophrenia",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "Adding xanomeline-trospium to another antipsychotic did not reach significance in the preliminary trial results.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Narrative review of xanomeline-trospium that includes the preliminary add-on trial results. Registered for the xanomeline-trospium card. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the drafts for three topics the library did not cover. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "vadiei-2025-xanomeline-trospium-state-hospital",
+      "type": "primary-study",
+      "citation": {
+        "title": "Real-world effectiveness and safety of xanomeline and trospium for treatment-resistant schizophrenia in a state hospital system",
+        "authors": [
+          {
+            "family": "Vadiei",
+            "given": "N"
+          },
+          {
+            "family": "Crismon",
+            "given": "ML"
+          }
+        ],
+        "organization": "",
+        "year": 2025,
+        "journal": "Front Psychiatry",
+        "volume": "16",
+        "pages": "1736922",
+        "doi": "10.3389/fpsyt.2025.1736922",
+        "pmid": "41694131",
+        "url": "https://doi.org/10.3389/fpsyt.2025.1736922"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "PubMed record for PMID 41694131: title, first author, year, volume, pages and DOI; no correction or retraction notice in PubMed.",
+        "verifiedAt": "2026-12-31",
+        "note": "Chart review of 20 inpatients with treatment-resistant schizophrenia in Texas state hospitals. There was no comparison group. Registered for the xanomeline-trospium card. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature."
+      },
+      "requiredAccess": "abstract",
+      "governance": {
+        "evidenceLevel": "retrospective chart review",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2026-12-31",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "schizophrenia",
+          "pharmacology",
+          "treatment-resistance"
+        ],
+        "clerkshipRelevance": "In 20 state hospital inpatients with treatment-resistant schizophrenia, 70% stopped xanomeline-trospium.",
+        "noteHistory": [
+          {
+            "date": "2026-12-31",
+            "note": "Chart review of 20 inpatients with treatment-resistant schizophrenia in Texas state hospitals. There was no comparison group. Registered for the xanomeline-trospium card. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
+            "reason": "First registration, with the drafts for three topics the library did not cover. Registration, not faculty review."
           }
         ]
       }
