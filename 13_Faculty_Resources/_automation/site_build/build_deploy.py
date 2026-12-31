@@ -611,7 +611,7 @@ _copy_required(FRONTDOOR_CSS, OUT+"/frontdoor.css", _missing_req)
 # Reading illustrations ship at the same relative URL in both editions.
 illustrations = os.path.join(LIB, "02_Clinical_Skills", "Case_Formulation", "illustrations")
 os.makedirs(os.path.join(OUT, "illustrations"), exist_ok=True)
-for scene in ("formulation-insurance.webp", "formulation-pharmacy.webp", "formulation-admission.webp"):
+for scene in ("formulation-insurance.webp", "formulation-pharmacy.webp", "formulation-pharmacy-no-medication.webp", "formulation-admission.webp"):
     _copy_required(os.path.join(illustrations, scene), os.path.join(OUT, "illustrations", scene), _missing_req)
 _copy_required(os.path.join(LIB, "03_Core_Topics", "Ethics_Legal", "illustrations", "celia-and-sister.webp"),
                os.path.join(OUT, "illustrations", "celia-and-sister.webp"), _missing_req)
