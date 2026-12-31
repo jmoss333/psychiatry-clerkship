@@ -480,8 +480,14 @@ function spawnZombieGroup(t, { withLiveMember = false } = {}) {
   return new Promise((resolve, reject) => {
     holder.once('error', reject);
     holder.stdout.setEncoding('utf8');
-    holder.stdout.once('data', (chunk) => {
-      const [pgid, livePid] = chunk.trim().split(/\s+/).map(Number);
+    // Wait for the whole line. With PYTHONUNBUFFERED set, print() writes "group", " " and "live"
+    // separately, so on a busy machine the first chunk can hold the group id alone (2026-12-31:
+    // this failed a site build whose content was fine).
+    let line = '';
+    holder.stdout.on('data', (chunk) => {
+      line += chunk;
+      if (!line.includes('\n')) return;
+      const [pgid, livePid] = line.trim().split(/\s+/).map(Number);
       resolve({ pgid, livePid: livePid || null });
     });
   });
