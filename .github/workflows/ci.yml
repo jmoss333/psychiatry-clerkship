@@ -236,6 +236,12 @@ jobs:
       - name: Validate — pharmacy label pins agree with the receipt
         run: python3 13_Faculty_Resources/_automation/pharmacy/check_label_drift.py --offline
 
+      - name: Test — medication card contraindications checker
+        run: python3 13_Faculty_Resources/_automation/pharmacy/test_check_contraindications.py
+
+      - name: Validate — each medication card says what its label contraindicates
+        run: python3 13_Faculty_Resources/_automation/pharmacy/check_contraindications.py
+
       - name: Unit — surface governance
         run: python3 13_Faculty_Resources/_automation/test_surface_governance.py
 
