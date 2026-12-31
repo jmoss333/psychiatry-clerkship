@@ -5811,7 +5811,8 @@
           ],
           "direction": "positive",
           "usedBy": [
-            "AR-13"
+            "AR-13",
+            "pharmacy:chlorpromazine"
           ]
         }
       ]
@@ -8752,6 +8753,85 @@
           "direction": "negative",
           "usedBy": [
             "pharmacy.html"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "anthenelli-2016-eagles",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=27116918&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "27116918",
+        "doi": "10.1016/S0140-6736(16)30272-0",
+        "sourceSpan": "The study did not show a significant increase in neuropsychiatric adverse events attributable to varenicline or bupropion relative to nicotine patch or placebo. Varenicline was more effective than placebo, nicotine patch, and bupropion in helping smokers achieve abstinence, whereas bupropion and nicotine patch were more effective than placebo."
+      },
+      "claims": [
+        {
+          "claimId": "eagles-abstinence",
+          "claimText": "Varenicline was more effective than placebo, the nicotine patch and bupropion for abstinence; bupropion and the nicotine patch were each more effective than placebo. The trial did not show a significant increase in neuropsychiatric adverse events with varenicline or bupropion.",
+          "claimTerms": [
+            "Varenicline was more effective than placebo, nicotine patch, and bupropion",
+            "bupropion and nicotine patch were more effective than placebo",
+            "did not show a significant increase in neuropsychiatric adverse events"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "pharmacy:varenicline",
+            "pharmacy:nicotine-replacement"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "anton-2006-combine",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=16670409&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "16670409",
+        "doi": "10.1001/jama.295.17.2003",
+        "sourceSpan": "Randomized controlled trial conducted January 2001-January 2004 among 1383 recently alcohol-abstinent volunteers (median age, 44 years) from 11 US academic sites with Diagnostic and Statistical Manual of Mental Disorders, Fourth Edition, diagnoses of primary alcohol dependence. Acamprosate showed no significant effect on drinking vs placebo, either by itself or with any combination of naltrexone, CBI, or both. Patients receiving medical management with naltrexone, CBI, or both fared better on drinking outcomes, whereas acamprosate showed no evidence of efficacy, with or without CBI."
+      },
+      "claims": [
+        {
+          "claimId": "combine-naltrexone-acamprosate",
+          "claimText": "Among 1383 recently abstinent volunteers, those receiving medical management with naltrexone fared better on drinking outcomes, whereas acamprosate showed no significant effect on drinking vs placebo.",
+          "claimTerms": [
+            "1383 recently alcohol-abstinent volunteers",
+            "medical management with naltrexone, CBI, or both fared better on drinking outcomes",
+            "Acamprosate showed no significant effect on drinking vs placebo"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "pharmacy:acamprosate"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "raskind-2018-prazosin-pact",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=29414272&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "29414272",
+        "doi": "10.1056/NEJMoa1507598",
+        "sourceSpan": "We recruited veterans from 13 Department of Veterans Affairs medical centers who had chronic PTSD and reported frequent nightmares. A total of 304 participants underwent randomization; 152 were assigned to prazosin, and 152 to placebo. In this trial involving military veterans who had chronic PTSD, prazosin did not alleviate distressing dreams or improve sleep quality."
+      },
+      "claims": [
+        {
+          "claimId": "pact-prazosin-null",
+          "claimText": "In 304 veterans with chronic PTSD and frequent nightmares, prazosin did not alleviate distressing dreams or improve sleep quality compared with placebo.",
+          "claimTerms": [
+            "A total of 304 participants underwent randomization",
+            "prazosin did not alleviate distressing dreams or improve sleep quality",
+            "frequent nightmares"
+          ],
+          "direction": "negative",
+          "usedBy": [
+            "pharmacy:prazosin"
           ]
         }
       ]

@@ -721,7 +721,8 @@
         "handoutRef": "FH-MED03"
       },
       "evidenceIds": [
-        "strawn-2007-neuroleptic-malignant-syndrome"
+        "strawn-2007-neuroleptic-malignant-syndrome",
+        "kane-1988-clozapine-treatment-resistant"
       ],
       "qbankIds": [],
       "safetyLevel": "high",
@@ -11055,7 +11056,9 @@
       "familyExplainer": {
         "text": "Acamprosate helps people stay away from alcohol after they have stopped drinking. It is taken several times a day. The liver does not break it down, but it needs healthy kidneys."
       },
-      "evidenceIds": [],
+      "evidenceIds": [
+        "anton-2006-combine"
+      ],
       "qbankIds": [
         "qb_sud_009"
       ],
@@ -11309,7 +11312,9 @@
       "familyExplainer": {
         "text": "Nicotine patches and gum ease cravings while someone cannot smoke. Using a patch plus gum or lozenges works best. The patch can irritate the skin; move it to a new spot each day."
       },
-      "evidenceIds": [],
+      "evidenceIds": [
+        "anthenelli-2016-eagles"
+      ],
       "qbankIds": [],
       "safetyLevel": "high",
       "facultyReview": {
@@ -11548,7 +11553,9 @@
       "familyExplainer": {
         "text": "Varenicline helps people quit smoking and works better than patches alone. Nausea is common; taking it with food helps. Tell the team about any change in mood."
       },
-      "evidenceIds": [],
+      "evidenceIds": [
+        "anthenelli-2016-eagles"
+      ],
       "qbankIds": [],
       "safetyLevel": "high",
       "facultyReview": {
@@ -11786,7 +11793,8 @@
         "text": "Prazosin is a blood pressure drug. It is sometimes used for nightmares after trauma. It can cause dizziness or fainting when standing, mostly at first. Take it at bedtime and get up slowly."
       },
       "evidenceIds": [
-        "vadod-2023-ptsd-cpg"
+        "vadod-2023-ptsd-cpg",
+        "raskind-2018-prazosin-pact"
       ],
       "qbankIds": [],
       "safetyLevel": "high",
