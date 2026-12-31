@@ -17,6 +17,10 @@ XML = """<document xmlns="urn:hl7-org:v3"><setId root="s-1"/><versionNumber valu
 <text>%s</text></section></component></structuredBody></component></document>"""
 
 
+def section_hash(text):
+    return drift.digest(drift.parse_spl((XML % text).encode())["sections"]["4"]["text"])
+
+
 def world():
     pharmacy = {"records": [
         {"id": "examplol", "contraindications": ["Use with pimozide."],
@@ -26,13 +30,13 @@ def world():
         {"id": "otcol", "contraindications": [cc.NO_SECTION],
          "provenance": {"labelReceipt": "otcol", "fieldClasses": {"contraindications": "L"}}}]}
     pins = {"agents": {
-        "examplol": {"setId": "s-1", "sections": {"4": "aa", "5": "bb"}, "codes": {}},
+        "examplol": {"setId": "s-1", "sections": {"4": section_hash(LABEL), "5": "bb"}, "codes": {}},
         "plainol": {"setId": "s-2", "sections": {"CONTRAINDICATIONS SECTION": "cc"},
                     "codes": {"CONTRAINDICATIONS SECTION": "34070-3"}},
         "otcol": {"setId": "s-3", "sections": {"WARNINGS SECTION": "dd"},
                   "codes": {"WARNINGS SECTION": "34071-1"}}}}
     statements = {"agents": {
-        "examplol": {"sections": {"4": "aa"}, "statements": [
+        "examplol": {"sections": {"4": section_hash(LABEL)}, "statements": [
             {"quote": "Examplol is contraindicated in patients: taking pimozide", "card": ["pimozide"]},
             {"quote": "with known hypersensitivity to examplol", "notOnCard": "hypersensitivity"}]},
         "plainol": {"sections": {"CONTRAINDICATIONS SECTION": "cc"}, "statements": [
@@ -113,6 +117,22 @@ def case_live_reads_every_sentence():
         pass
     else:
         raise AssertionError("a label that cannot be read must not pass")
+
+
+def case_live_never_reads_another_revision():
+    # Every statement is still in the new text, so only the hash can tell the two apart.
+    pharmacy, pins, statements = world()
+    fetch = lambda url: (XML % (LABEL + " Pregnancy.")).encode()  # noqa: E731
+    assert [f[:2] for f in cc.check_live(pharmacy, pins, statements, ("examplol",), fetch)] == ["L3"]
+
+
+def case_live_short_statements_count():
+    pharmacy, pins, statements = world()
+    text = LABEL + " Pregnancy. Coma."
+    pins["agents"]["examplol"]["sections"]["4"] = section_hash(text)
+    fetch = lambda url: (XML % text).encode()  # noqa: E731
+    lines = cc.check_live(pharmacy, pins, statements, ("examplol",), fetch)
+    assert [f[:2] for f in lines] == ["L2", "L2"] and "pregnancy" in lines[0] and "coma" in lines[1]
 
 
 if __name__ == "__main__":
