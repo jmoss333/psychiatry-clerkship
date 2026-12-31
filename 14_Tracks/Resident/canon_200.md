@@ -470,7 +470,7 @@ In a cohort comparison at nine VA emergency departments, the Safety Planning Int
 
 **180.** Trivedi et al., "Bupropion and Naltrexone in Methamphetamine Use Disorder (ADAPT-2)," NEJM 2021 — Extended-release naltrexone plus bupropion beat placebo, though response was low: 13.6% vs. 2.5%
 
-**181.** Anthenelli et al., "Neuropsychiatric Safety and Efficacy of Varenicline, Bupropion, and NRT (EAGLES)," Lancet 2016 — Varenicline > bupropion > NRT > placebo; no excess NP AEs
+**181.** Anthenelli et al., "Neuropsychiatric Safety and Efficacy of Varenicline, Bupropion, and NRT (EAGLES)," Lancet 2016 — Varenicline beat bupropion, nicotine patch and placebo; bupropion and patch each beat placebo; no significant increase in neuropsychiatric adverse events
 
 **182.** Garbutt et al., "Long-Acting Injectable Naltrexone for Alcohol Dependence," JAMA 2005 — XR-NTX 380 mg: 25% decrease in heavy drinking days
 
