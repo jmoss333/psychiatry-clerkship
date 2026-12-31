@@ -532,7 +532,7 @@ const REAL_PAIRINGS = readJson('../pairings.json');
 const REAL_SHIPPED = readJson('../13_Faculty_Resources/_automation/site_build/shipped_pages.json');
 const REAL_IDX = F.fdBuildIndex(REAL_CUR, REAL_META, REAL_TOOLS, REAL_MAN);
 
-test('the canonical curriculum places 97 pages across five columns and Everything renders each once', () => {
+test('the canonical curriculum places 98 pages across five columns and Everything renders each once', () => {
   const expected = (REAL_CUR.libraryColumns || []).reduce((n, c) => n + c.refs.length, 0);
   // 83 = 81 + the two 2026-08-21 therapy-curriculum pages (therapy_on_the_unit.md,
   // therapy_reading_room.md). 84 = 83 + pharmacy.html (2026-09-30, Interactive tools).
@@ -547,12 +547,13 @@ test('the canonical curriculum places 97 pages across five columns and Everythin
   // 95 = 94 + t_gad.md (2026-11-26, Core topics).
   // 96 = 95 + family-turn-map.html.
   // 97 = 96 + pacing-case.html (2026-12-29).
-  assert.equal(expected, 97, 'curriculum.json is expected to place 97 pages across the five columns');
+  // 98 = 97 + after_patient_suicide.md (2026-12-31).
+  assert.equal(expected, 98, 'curriculum.json is expected to place 98 pages across the five columns');
   const html = F.fdLibrary(REAL_IDX);
   const refs = everythingRefs(html);
   assert.equal(refs.length, expected);
-  assert.equal(new Set(refs).size, 97);
-  assert.equal(status(html), 'Showing all 97 pages.');
+  assert.equal(new Set(refs).size, 98);
+  assert.equal(status(html), 'Showing all 98 pages.');
   // The canonical file keys essentials by audience ({ms3, resident}); only a projected payload
   // resolves them, so the canonical render has no Essentials and withholds the segmented control.
   assert.doesNotMatch(html, /data-fd-library-view=/);
@@ -681,7 +682,8 @@ print(json.dumps(out))
 // +1 full and +1 shipped on both sites (2026-11-26): t_gad.md.
 // +1 full and +1 shipped on both sites: family-turn-map.html.
 // +1 full and +1 shipped on both sites (2026-12-29): pacing-case.html.
-const SITES = { ms3: { kit: 31, full: 99, shipped: 131 }, res: { kit: 35, full: 103, shipped: 139 } };
+// +1 full and +1 shipped on both sites (2026-12-31): after_patient_suicide.md.
+const SITES = { ms3: { kit: 31, full: 100, shipped: 132 }, res: { kit: 35, full: 104, shipped: 140 } };
 
 for (const site of ['ms3', 'res']) {
   const payload = projected[site];

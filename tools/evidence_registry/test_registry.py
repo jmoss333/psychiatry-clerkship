@@ -580,6 +580,26 @@ ALL_SOURCE_IDS |= {
     "acep-2024-severe-agitation-policy",
     "ncish-annual-report-2026",
 }
+# Three topics the library did not cover: after a patient's suicide, kratom and 7-OH, xanomeline-trospium (2026-12-31).
+ALL_SOURCE_IDS |= {
+    "jupina-2024-patient-suicide-hcp",
+    "leaune-2019-patient-suicide-trainees",
+    "ruskin-2004-patient-suicide-trainees",
+    "henry-2020-postvention-trainees",
+    "rose-2002-psychological-debriefing",
+    "greenberg-2014-patient-suicide",
+    "daly-2024-postvention-scoping",
+    "heywood-2027-7oh-potency",
+    "michienzi-2022-emerging-agents",
+    "walker-2027-kratom-clinical",
+    "hendler-2026-7oh-case",
+    "fenske-2026-7oh-buprenorphine",
+    "sharma-2025-7oh-withdrawal-case",
+    "calicdan-2026-kratom-liver",
+    "fabiano-2025-xanomeline-trospium-meta",
+    "ehret-2025-xanomeline-trospium-review",
+    "vadiei-2025-xanomeline-trospium-state-hospital",
+}
 # Published corrections are described in each identity note; these sources remain
 # pending faculty review. None changes the general claim used by the primer.
 PSYCHOPHARM_PRIMER_CORRECTED_IDS = {

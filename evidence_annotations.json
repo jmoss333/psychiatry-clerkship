@@ -8310,6 +8310,451 @@
           ]
         }
       ]
+    },
+    {
+      "sourceId": "jupina-2024-patient-suicide-hcp",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=39350634&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "39350634",
+        "doi": "10.1176/appi.ps.20230351",
+        "sourceSpan": "Sixty-six relevant articles were identified. Across studies, the mean±SD percentage of HCPs who experienced a patient suicide was 51%±<1%. HCPs wanted formal support, including referral to counseling (12%-82%), more suicide prevention or postvention training (4%-70%), debriefing or supervision (41%-75%), formal case review (18%-20%), time off (12%), and legal assistance (4%)."
+      },
+      "claims": [
+        {
+          "claimId": "patient-suicide-half-of-professionals",
+          "claimText": "Across the reviewed articles, about half (51%) of health care professionals had experienced a patient suicide.",
+          "claimTerms": [
+            "Sixty-six relevant articles",
+            "was 51%±<1%"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "after_patient_suicide.md"
+          ]
+        },
+        {
+          "claimId": "patient-suicide-support-wanted",
+          "claimText": "Health care professionals wanted debriefing or supervision (41%-75%), referral to counseling (12%-82%), formal case review (18%-20%) and time off (12%).",
+          "claimTerms": [
+            "referral to counseling (12%-82%)",
+            "debriefing or supervision (41%-75%)",
+            "formal case review (18%-20%)",
+            "time off (12%)"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "after_patient_suicide.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "leaune-2019-patient-suicide-trainees",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=31082992&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "31082992",
+        "doi": "10.1097/HRP.0000000000000208",
+        "sourceSpan": "During their training, 46.4% of psychiatric trainees encountered at least one patient suicide. The traumatic impact was significantly more intense in trainees compared to senior physicians. A negative impact on their professional practice was reported by 17% to 39% of trainees. Formal institutional support for the affected trainees was described as having major shortcomings, and informal support from peers and families was reported as the most helpful response."
+      },
+      "claims": [
+        {
+          "claimId": "trainee-patient-suicide-frequency-and-support",
+          "claimText": "During training, 46.4% of psychiatric trainees encountered at least one patient suicide. The impact was more intense in trainees than in senior physicians, and informal support from peers and families was reported as the most helpful.",
+          "claimTerms": [
+            "46.4% of psychiatric trainees encountered at least one patient suicide",
+            "significantly more intense in trainees compared to senior physicians",
+            "informal support from peers and families was reported as the most helpful response"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "after_patient_suicide.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "ruskin-2004-patient-suicide-trainees",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=15298861&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "15298861",
+        "doi": "10.1176/appi.ap.28.2.104",
+        "sourceSpan": "An important minority (one-quarter) among those who experienced patient suicide had substantially higher (morbid) scores than the overall group. They also scored higher on an acute stress disorder and a posttraumatic stress disorder symptom checklist. The impact was more severe when the patient suicide occurred during training than after graduation and was inversely correlated with clinicians' perceived social integration into their relational professional network. The majority of trainees and clinicians are able to cope normally with the trauma, but in an important minority the emotional impact approaches morbid levels."
+      },
+      "claims": [
+        {
+          "claimId": "quarter-with-high-distress",
+          "claimText": "About one-quarter of those who had experienced a patient suicide had substantially higher scores than the overall group, and the impact was inversely correlated with perceived social integration into the professional network. The majority were able to cope normally.",
+          "claimTerms": [
+            "An important minority (one-quarter)",
+            "inversely correlated with clinicians' perceived social integration",
+            "The majority of trainees and clinicians are able to cope normally"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "after_patient_suicide.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "henry-2020-postvention-trainees",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=32510980&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "32510980",
+        "doi": "10.1177/1039856220930687",
+        "sourceSpan": "The second part included a checklist for trainee, supervisor, local training facilitator and director of training according to the following time frame: first 24 hours, first 1-2 weeks and following months."
+      },
+      "claims": [
+        {
+          "claimId": "postvention-checklist-periods",
+          "claimText": "Guidelines for psychiatry trainees and supervisors include a checklist by time frame: the first 24 hours, the first 1-2 weeks and the following months.",
+          "claimTerms": [
+            "first 24 hours, first 1-2 weeks and following months"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "after_patient_suicide.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "rose-2002-psychological-debriefing",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=12076399&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "12076399",
+        "doi": "10.1002/14651858.CD000560",
+        "sourceSpan": "11 trials fulfilled the inclusion criteria. Quality was generally poor. Single session individual debriefing did not reduce psychological distress nor prevent the onset of post traumatic stress disorder (PTSD). There is no current evidence that psychological debriefing is a useful treatment for the prevention of post traumatic stress disorder after traumatic incidents. Compulsory debriefing of victims of trauma should cease."
+      },
+      "claims": [
+        {
+          "claimId": "single-session-debriefing-did-not-prevent-ptsd",
+          "claimText": "In a review of 11 trials, single-session individual debriefing did not reduce psychological distress or prevent post-traumatic stress disorder, and the reviewers concluded that compulsory debriefing should cease.",
+          "claimTerms": [
+            "did not reduce psychological distress nor prevent the onset of post traumatic stress disorder",
+            "Compulsory debriefing of victims of trauma should cease"
+          ],
+          "direction": "negative",
+          "usedBy": [
+            "after_patient_suicide.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "greenberg-2014-patient-suicide",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=25618283&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "25618283",
+        "sourceSpan": "Patient suicide usually results in psychiatrists becoming more defensive in their practice: extra careful to ask about suicidal ideation, more likely to suggest hospitalization and compulsory care, and seek colleagues' consultation. Most families of suicide patients would wish to have contact with the psychiatrist after the event. While distress and fear of litigation may influence the psychiatrist's actions, meeting with the family should be seen as part of care, and the psychiatrist should receive guidance and support in this process."
+      },
+      "claims": [
+        {
+          "claimId": "defensive-practice-and-family-contact",
+          "claimText": "Patient suicide usually leads psychiatrists to practice more defensively, including suggesting hospitalization and compulsory care more readily. Most families would wish to have contact with the psychiatrist, and meeting with the family should be seen as part of care.",
+          "claimTerms": [
+            "more likely to suggest hospitalization and compulsory care",
+            "would wish to have contact with the psychiatrist after the event",
+            "meeting with the family should be seen as part of care"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "after_patient_suicide.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "daly-2024-postvention-scoping",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=36661225&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "36661225",
+        "doi": "10.1093/milmed/usac433",
+        "sourceSpan": "Our initial search of academic databases generated 2,374 studies, of which 122 were included in our final review. The literature converges on the need for formal postvention protocols that prioritize (1) training and education and (2) emotional and instrumental support for the clinician. Based on the scoped literature, we propose a simple postvention model for military mental health clinicians and recommend a controlled trial testing of its effectiveness."
+      },
+      "claims": [
+        {
+          "claimId": "postvention-agreement-and-untested-model",
+          "claimText": "A scoping review of 122 studies found that the literature converges on formal postvention protocols, training and education, and emotional and instrumental support, and recommended a controlled trial of its proposed model.",
+          "claimTerms": [
+            "of which 122 were included",
+            "converges on the need for formal postvention protocols",
+            "recommend a controlled trial testing of its effectiveness"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "after_patient_suicide.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "heywood-2027-7oh-potency",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=42838255&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "42838255",
+        "doi": "10.1016/j.yrtph.2026.106272",
+        "sourceSpan": "Traditional kratom (Mitragyna speciosa) products consist of botanical leaf derivatives dominated by mitragynine, with minimal 7-hydroxymitragynine (7-OH) or mitragynine pseudoindoxyl content. Kratom-branded products containing concentrated 7-OH and mitragynine pseudoindoxyl have proliferated since 2024 and are pharmacologically distinct from and more potent than mitragynine at the μ-opioid receptor (MOR). Morphine milligram equivalent (MME) values for mitragynine, 7-OH, and mitragynine pseudoindoxyl were estimated. Functional in vitro and in vivo data from 13 studies informed alkaloid-specific MME estimates, which were applied to alkaloid concentrations in commercial products to derive per-serving and per-day MME totals. Relative to morphine, MOR-referenced potency was lower for mitragynine (geomean MME 0.13) and higher for 7-OH and mitragynine pseudoindoxyl (geomean MME 4.3 and 4.8, respectively)."
+      },
+      "claims": [
+        {
+          "claimId": "7oh-stronger-than-morphine-preclinical",
+          "claimText": "In estimates from laboratory and animal studies, mitragynine was less potent than morphine at the mu-opioid receptor, while 7-hydroxymitragynine and mitragynine pseudoindoxyl were more potent. Traditional leaf products contain minimal 7-hydroxymitragynine.",
+          "claimTerms": [
+            "dominated by mitragynine, with minimal 7-hydroxymitragynine",
+            "potency was lower for mitragynine",
+            "higher for 7-OH and mitragynine pseudoindoxyl"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "t_sud.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "michienzi-2022-emerging-agents",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=35461623&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "35461623",
+        "doi": "10.1016/j.emc.2022.01.001",
+        "sourceSpan": "Examples include synthetic cannabinoids, synthetic cathinones, kratom, phenibut, designer opioids, and benzodiazepines. These substances have a wide variety of effects due to the varied potency with which they bind their targeted receptors. Routine immunoassay urine drug screens do not detect these substances and it is, therefore, important for clinicians to be aware of these substances to make accurate clinical diagnoses."
+      },
+      "claims": [
+        {
+          "claimId": "routine-screens-miss-kratom",
+          "claimText": "Routine immunoassay urine drug screens do not detect emerging substances such as kratom.",
+          "claimTerms": [
+            "kratom",
+            "Routine immunoassay urine drug screens do not detect these substances"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "t_sud.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "walker-2027-kratom-clinical",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=43224654&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "43224654",
+        "doi": "10.1097/01.JAA.0000000000000451",
+        "sourceSpan": "Although users report benefits, these claims lack randomized trial support, whereas documented risks include acute toxicity with neurologic and cardiovascular manifestations, hepatotoxicity, neonatal abstinence syndrome, and dependence among a substantial proportion of regular users. Acute management involves naloxone for opioid-like toxidromes, and withdrawal and use disorder have been shown to respond to buprenorphine-based maintenance therapy in some case reports."
+      },
+      "claims": [
+        {
+          "claimId": "kratom-naloxone-and-evidence-limits",
+          "claimText": "Reported benefits of kratom lack randomized trial support. Acute management involves naloxone for opioid-like toxidromes, and buprenorphine has helped withdrawal and use disorder in some case reports.",
+          "claimTerms": [
+            "lack randomized trial support",
+            "Acute management involves naloxone for opioid-like toxidromes",
+            "in some case reports"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "t_sud.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "hendler-2026-7oh-case",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=41875249&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "41875249",
+        "doi": "10.1097/ADM.0000000000001685",
+        "sourceSpan": "Increasingly, concentrated 7-HMG is being marketed at gas stations, smoke shops, and online, exposing people to this higher potency opioid in larger quantities. Opioid withdrawal symptoms emerged within 8 hours and were stabilized with methadone 50 mg over 36 hours."
+      },
+      "claims": [
+        {
+          "claimId": "7oh-withdrawal-within-8-hours",
+          "claimText": "Concentrated 7-hydroxymitragynine is marketed at gas stations, smoke shops and online. In one hospitalized man, opioid withdrawal symptoms emerged within 8 hours.",
+          "claimTerms": [
+            "gas stations, smoke shops, and online",
+            "Opioid withdrawal symptoms emerged within 8 hours"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "t_sud.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "fenske-2026-7oh-buprenorphine",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=42225057&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "42225057",
+        "doi": "10.1097/ADM.0000000000001723",
+        "sourceSpan": "Nine patients with purified 7-OH product use (as opposed to kratom use) met the inclusion criteria. Successful initiation and stabilization occurred in 88.9%, with no precipitated withdrawal or adverse events."
+      },
+      "claims": [
+        {
+          "claimId": "7oh-buprenorphine-case-series",
+          "claimText": "In a series of nine patients using purified 7-hydroxymitragynine, buprenorphine was started successfully in 88.9%, with no precipitated withdrawal.",
+          "claimTerms": [
+            "Nine patients with purified 7-OH product use",
+            "occurred in 88.9%, with no precipitated withdrawal"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "t_sud.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "sharma-2025-7oh-withdrawal-case",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=41487756&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "41487756",
+        "doi": "10.7759/cureus.98386",
+        "sourceSpan": "The clinical course was further complicated by failed outpatient management, precipitated withdrawal after initiation of buprenorphine, and eventual discharge against medical advice (AMA)."
+      },
+      "claims": [
+        {
+          "claimId": "7oh-precipitated-withdrawal-case",
+          "claimText": "One case report describes precipitated withdrawal after buprenorphine was started for withdrawal from a concentrated kratom alkaloid.",
+          "claimTerms": [
+            "precipitated withdrawal after initiation of buprenorphine"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "t_sud.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "calicdan-2026-kratom-liver",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=41803068&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "41803068",
+        "doi": "10.1097/ADM.0000000000001663",
+        "sourceSpan": "Thirty-one studies were included, comprising 32 cases of kratom-associated liver injury. The patterns of injury were predominantly cholestatic. In most cases, liver enzymes and function improved after cessation of kratom use. In 4 cases, the patient's liver function did not improve and progressed to liver transplantation."
+      },
+      "claims": [
+        {
+          "claimId": "kratom-liver-injury-cases",
+          "claimText": "Among 32 reported cases of kratom-associated liver injury, the pattern was predominantly cholestatic, most improved after stopping, and 4 progressed to liver transplantation.",
+          "claimTerms": [
+            "32 cases of kratom-associated liver injury",
+            "predominantly cholestatic",
+            "In 4 cases"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "t_sud.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "fabiano-2025-xanomeline-trospium-meta",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=39724748&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "39724748",
+        "doi": "10.1016/j.euroneuro.2024.11.013",
+        "sourceSpan": "Xanomeline-trospium (k = 3, schizophrenia acute exacerbation, RoB=low, baseline N = 690, males=75.5 %, age=44.3 + 11.0, duration=5 weeks) outperformed placebo on PANSS total (SMD=-0.56, 95 % confidence interval/CI=-0.72/-0.40), positive (SMD=-0.59, 95 %CI=-0.75/-0.43), negative (SMD=-0.33, 95 %CI=-0.49/-0.17), and Marder Factor negative symptom score (SMD=-0.36, 95 %CI=-0.60/-0.13), Clinical Global Impression-Severity (SMD=-0.54, 95 %CI=-0.71/-0.37) (GRADE=moderate), and response (≥30 % reduction from baseline: RR=2.13, 95 %CI=1.66-2.75). Risk of ≥7 % weight gain (RR=0.46, 95 %CI=0.25-0.87, NNT=19), low-density lipoprotein-cholesterol and high-density lipoprotein-cholesterol levels were reduced, while risk was increased for vomiting, hypertension, nausea, dry mouth, dyspepsia, constipation (RR=7.60, 95 %CI=1.50-38.57 to RR=2.72, 95 %CI=1.63-4.55), any adverse event (RR=1.33, 95 %CI=1.18-1.51, NNT=6), triglyceride levels and supine heart rate (GRADE=moderate to high)."
+      },
+      "claims": [
+        {
+          "claimId": "xanomeline-trospium-short-term-efficacy",
+          "claimText": "In three 5-week trials in acute exacerbation of schizophrenia (N = 690), xanomeline-trospium outperformed placebo on PANSS total (SMD -0.56). Risk of weight gain of 7% or more was lower, and risk of vomiting, hypertension, nausea, dyspepsia and constipation was higher.",
+          "claimTerms": [
+            "outperformed placebo on PANSS total",
+            "weight gain (RR=0.46",
+            "risk was increased for vomiting, hypertension, nausea"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "pharmacy.html"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "ehret-2025-xanomeline-trospium-review",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=41613741&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "41613741",
+        "doi": "10.1176/appi.focus.20250022",
+        "sourceSpan": "Preliminary results of the adjunctive trial for adults with schizophrenia who are partial responders to other antipsychotics were not statistically significant"
+      },
+      "claims": [
+        {
+          "claimId": "xanomeline-trospium-add-on-not-significant",
+          "claimText": "Preliminary results of the adjunctive trial in adults with schizophrenia who were partial responders to other antipsychotics were not statistically significant.",
+          "claimTerms": [
+            "adjunctive trial for adults with schizophrenia who are partial responders",
+            "were not statistically significant"
+          ],
+          "direction": "negative",
+          "usedBy": [
+            "pharmacy.html"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "vadiei-2025-xanomeline-trospium-state-hospital",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=41694131&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "41694131",
+        "doi": "10.3389/fpsyt.2025.1736922",
+        "sourceSpan": "All patients (N = 20) had treatment-resistant schizophrenia and were classified as markedly or severely ill prior to XT initiation. All patients except one were prescribed ≥ 1 dopamine receptor blocking agents (DRBA)s while taking XT, with olanzapine (n=9; 45%) and clozapine (n=6; 30%) being most common. Fourteen patients (70%) discontinued XT during the study time frame due to intolerability (n=9; 45%) and/or lack of effectiveness (n=12; 60%). The average global improvement CGI score was 4 (no change)."
+      },
+      "claims": [
+        {
+          "claimId": "xanomeline-trospium-state-hospital-discontinuation",
+          "claimText": "In 20 inpatients with treatment-resistant schizophrenia, nearly all also taking a dopamine blocker, 70% discontinued xanomeline-trospium, and the average global improvement score was no change.",
+          "claimTerms": [
+            "All patients (N = 20) had treatment-resistant schizophrenia",
+            "Fourteen patients (70%) discontinued XT",
+            "(no change)"
+          ],
+          "direction": "negative",
+          "usedBy": [
+            "pharmacy.html"
+          ]
+        }
+      ]
     }
   ]
 }
