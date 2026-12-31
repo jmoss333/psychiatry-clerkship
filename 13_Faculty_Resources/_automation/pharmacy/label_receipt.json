@@ -1741,6 +1741,36 @@
       },
       "problems": [],
       "verifiedOn": "2026-10-02"
+    },
+    "xanomeline-trospium": {
+      "rxnorm": {
+        "name": "xanomeline",
+        "rxcui": "2694828",
+        "tty": "IN"
+      },
+      "openfda": {
+        "genericNames": [
+          "XANOMELINE AND TROSPIUM CHLORIDE"
+        ],
+        "labelsMatched": 1,
+        "labelsWithBoxedWarning": 0
+      },
+      "reference": {
+        "setId": "8f0e73bf-6025-44f6-ab64-0983322de0df",
+        "effectiveDate": "2026-11-25",
+        "brand": "Cobenfy",
+        "manufacturer": "E.R. Squibb & Sons, L.L.C.",
+        "chosenBy": "referenceBrand",
+        "boxedWarningPresent": false,
+        "boxedWarningLead": "",
+        "indicationsLead": "1 INDICATIONS AND USAGE COBENFY is indicated for the treatment of schizophrenia in adults. COBENFY is a combination of xanomeline, a muscarinic agonist, and trospium chloride, a muscarinic antagonist, indicated for the treatment of schizophrenia in adults. ( 1 )",
+        "brandsSeen": [
+          "Cobenfy"
+        ],
+        "dailymedResolves": true
+      },
+      "problems": [],
+      "verifiedOn": "2026-12-31"
     }
   }
 }

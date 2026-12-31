@@ -82,6 +82,20 @@
 
 <a class="tl-chip" href="?tool=withdrawal.html" data-tool="withdrawal.html" data-icon="withdrawal">Withdrawal recognition card (COWS)</a>
 
+**Kratom and 7-OH: ask by name** — People buy these at gas stations, smoke shops and online ([Hendler 2026](https://doi.org/10.1097/ADM.0000000000001685)), and may not think of them as drugs. Ask everyone: *"Do you use kratom, 7-OH, or anything else from a smoke shop or gas station?"* Then ask which product, how much, how often, and when they last took it.
+
+| | Kratom leaf products | Concentrated 7-OH products |
+|---|---|---|
+| Main compound | Mitragynine, with very little 7-OH | 7-hydroxymitragynine (7-OH), sometimes mitragynine pseudoindoxyl |
+| Opioid strength, estimated from laboratory and animal studies | Weaker than morphine | Stronger than morphine ([Heywood 2027](https://doi.org/10.1016/j.yrtph.2026.106272)) |
+
+- **A negative drug screen doesn't rule it out.** Routine urine immunoassays don't detect kratom ([Michienzi 2022](https://doi.org/10.1016/j.emc.2022.01.001)). Ask the lab whether it can send a specific test.
+- **Overdose:** treat slow breathing with sedation as an opioid overdose. Call for help, support breathing and give naloxone ([Walker 2027](https://doi.org/10.1097/01.JAA.0000000000000451)).
+- **Withdrawal** looks like opioid withdrawal. In one hospitalized man taking concentrated 7-OH, it began within 8 hours (Hendler 2026).
+- **Buprenorphine** has been used, but the evidence is case reports and small series. In nine people taking 7-OH, eight started it successfully, with no precipitated withdrawal ([Fenske 2026](https://doi.org/10.1097/ADM.0000000000001723)). Another case report describes precipitated withdrawal ([Sharma 2025](https://doi.org/10.7759/cureus.98386)). Plan the start with your attending.
+- **Check the liver.** In 32 reported cases of liver injury, most were cholestatic and most improved after stopping, but 4 went on to a liver transplant ([Calicdan 2026](https://doi.org/10.1097/ADM.0000000000001663)).
+- **Federal law changed on December 9, 2026.** A temporary order placed 7-OH and mitragynine pseudoindoxyl above a set threshold in Schedule I until December 9, 2028. It names those compounds, not the kratom plant ([Federal Register, 91 FR 80567](https://www.federalregister.gov/documents/2026/12/09/2026-24914/schedules-of-controlled-substances-temporary-placement-of-7-hydroxymitragynine-and-mitragynine)). Someone who took 7-OH every day may have stopped suddenly or switched to another opioid, so ask what they are taking now.
+
 **What the student does**
 - Perform and document serial **CIWA-Ar** or **COWS** scores at the bedside and flag trends to the team.
 - Lay hands on the patient: vitals, hydration status, pupils, gait, asterixis — and report concerning changes early.
@@ -110,4 +124,4 @@ External listings can change. Confirm current details with the organization, and
 
 **Pair with** — the **Withdrawal scales CIWA-Ar / COWS card** (the Withdrawal (CIWA-Ar/COWS) card), the **Benzodiazepine taper protocol** (the protocol library (benzo taper, clozapine)), and the **Differential Diagnosis scaffolds**.
 
-*Joshua Moss, MD | Psychiatrist · Educational; fictional composites only, no PHI.*
+*Joshua Moss, MD | Psychiatrist · Educational; fictional composites only, no PHI.* · **Pending re-attestation:** Kratom and 7-OH section added 2026-12-31, drafted with AI assistance

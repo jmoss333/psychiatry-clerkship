@@ -222,10 +222,10 @@
         "pg_suicide.md", "suicide.md", "cssrs.html", "agitation.md",
         "delirium.md", "catatonia.md", "bfcrs.html", "violence.md", "restraint_case.md",
         "exp_consult.md", "toxidromes.md", "medical_workup.md",
-        "protocol_library.md", "safety_events.md"
+        "protocol_library.md", "safety_events.md", "after_patient_suicide.md"
       ],
       "groups": [
-        { "name": "Suicide risk", "refs": ["pg_suicide.md", "suicide.md", "cssrs.html"] },
+        { "name": "Suicide risk", "refs": ["pg_suicide.md", "suicide.md", "cssrs.html", "after_patient_suicide.md"] },
         { "name": "Agitation, delirium & catatonia", "refs": ["agitation.md", "delirium.md", "catatonia.md", "bfcrs.html", "violence.md", "restraint_case.md"] },
         { "name": "Medical, toxic & consult", "refs": ["exp_consult.md", "toxidromes.md", "medical_workup.md", "protocol_library.md", "safety_events.md"] }
       ]
@@ -726,6 +726,7 @@
     "pharm": "drug primer pharmacology"
   } ,
   "searchAliases": {
+    "after_patient_suicide.md": ["patient suicide", "lost a patient", "postvention", "debriefing"],
     "safety_events.md": ["incident report", "near miss", "medication error", "adverse event report"],
     "restraint_case.md": ["one hour evaluation", "restraint order", "restraint debrief"],
     "maine_law.md": ["blue paper", "blue papers", "3863", "involuntary", "commitment", "duty to warn", "tarasoff", "minor consent", "maine law"],
