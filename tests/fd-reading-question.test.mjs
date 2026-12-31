@@ -13,6 +13,7 @@ import test from 'node:test';
 
 const SITE = new URL('../13_Faculty_Resources/_automation/site_build/', import.meta.url);
 const source = readFileSync(new URL('frontdoor/fd_reading_question.js', SITE), 'utf8');
+const replaySource = readFileSync(new URL('reading_replay.js', SITE), 'utf8');
 // eslint-disable-next-line no-new-func
 const F = new Function(`${source}
 return {fdReadingQuestionHostHtml,fdReadingQuestionHtml,fdReadingQuestionResult,fdReadingQuestionTag,fdReadingQuestionRecord};`)();
@@ -27,6 +28,18 @@ const ITEM = {
   ],
 };
 const NOON = Date.UTC(2026, 11, 25, 12);
+
+function replayHarness(){
+  const records = new Map();
+  const storage = {
+    getItem: (key) => records.get(key) ?? null,
+    setItem: (key, value) => records.set(key, value),
+  };
+  const replay = new Function('localStorage', `${replaySource}\n${source}
+    return { cwReadingReplaySchedule, cwReadingReplayDue, cwReadingReplayComplete,
+      cwReadingReplayQuestion, fdReadingQuestionReplaySave };`)(storage);
+  return { ...replay, storage, records };
+}
 
 // ---------- the card ----------
 
@@ -121,6 +134,9 @@ test('a placement the bank does not support stops the build', () => {
     [[row({ question: 'qb_saf_999' })], /not in the question bank/],
     [[row({ question: 'qb_saf_003' })], /does not list example\.md/],
     [[row({ question: 'qb_saf_002' })], /type two-tier/],
+    [[row({ replayFrom: 'qb_saf_001' })], /distinct bank item/],
+    [[row({ replayFrom: 'qb_saf_003' })], /distinct bank item for example\.md/],
+    [[row({ replayFrom: 'qb_saf_999' })], /distinct bank item/],
     [[row(), row({ after: 'Third' })], /placed twice/],
     [[row({ after: ' ' })], /exactly page, question and after/],
     [[{ ...row(), stem: 'copied text' }], /exactly page, question and after/],
@@ -143,6 +159,11 @@ test('the section must be on the built page exactly once', () => {
     assert.equal(check('# T\n\n## First\n\nx\n\n## Second\n\ny\n').status, 0);
     assert.match(check('# T\n\n## First\n\n### Second\n').stdout, /0 times/);
     assert.match(check('## Second\n\n## Second\n').stdout, /2 times/);
+    writeFileSync(join(dir, 'content', 'example.md'), '## Second\n\n## Second!\n');
+    const collision = python('rq.check_headings(data["rows"], data["dir"])', {
+      rows: [row({ replayFrom: 'qb_saf_002' })], dir: join(dir, 'content'),
+    });
+    assert.match(collision.stdout, /ambiguous replay section anchor/);
     const missing = python('rq.check_headings(data["rows"], data["dir"])', { rows: [row({ page: 'gone.md' })], dir: join(dir, 'content') });
     assert.match(missing.stdout, /not a built page/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
@@ -186,6 +207,72 @@ test('a question outside the released bank is left off the page and reported, wi
   assert.deepEqual(index, { 'example.md': [{ id: 'qb_saf_001', after: 'Second' }] });
   assert.deepEqual(Object.keys(document.questions), ['qb_saf_001']);
   assert.deepEqual(Object.keys(document.questions.qb_saf_001).sort(), ['category', 'options', 'pages', 'pearl', 'stem', 'why']);
+});
+
+test('replay uses the guide anchor and requires both distinct items in the public projection', () => {
+  const after = "Differential & can't-miss mimics";
+  const rows = [row({ after, replayFrom: 'qb_saf_002' })];
+  const source = { ...ITEM, id: 'qb_saf_002', status: 'attested' };
+  const transfer = { ...ITEM, id: 'qb_saf_001', status: 'attested' };
+  function projection(items) {
+    const run = python('print(json.dumps(rq.derive(data["rows"], data["bank"])))', {
+      rows, bank: { items },
+    });
+    assert.equal(run.status, 0, run.stderr);
+    return JSON.parse(run.stdout);
+  }
+  const guide = readFileSync(new URL('frontdoor/fd_guide.js', SITE), 'utf8');
+  const guideSlug = new Function(`${guide}\nreturn fdGuideSlug;`)();
+  const [feed, index] = projection([source, transfer]);
+  assert.deepEqual(feed.replays, {
+    qb_saf_002: { page: 'example.md', section: guideSlug(after), title: after, question: 'qb_saf_001' },
+  });
+  assert.deepEqual(index, { 'example.md': [{ id: 'qb_saf_001', after, replayFrom: 'qb_saf_002' }] });
+  const [transferOnly, transferIndex] = projection([transfer]);
+  assert.deepEqual(transferOnly.replays, {});
+  assert.deepEqual(transferIndex, { 'example.md': [{ id: 'qb_saf_001', after }] });
+  const [sourceOnly, sourceIndex] = projection([source]);
+  assert.deepEqual(sourceOnly.replays, {});
+  assert.deepEqual(sourceIndex, {});
+});
+
+test('the follow-up is due after three days and a repeated attempt cannot postpone or rearm it', () => {
+  const r = replayHarness();
+  const dueAt = NOON + 3 * 24 * 60 * 60 * 1000, from = 'qb_saf_002', id = 'qb_saf_001';
+  assert.equal(r.cwReadingReplaySchedule(from, id, NOON), 'scheduled');
+  assert.equal(r.cwReadingReplaySchedule(from, id, NOON + 1000), 'pending');
+  assert.equal(r.cwReadingReplayDue(dueAt - 1), null);
+  const entry = r.cwReadingReplayDue(dueAt);
+  assert.deepEqual(entry, { v: 1, source: from, question: id, dueAt, done: false });
+  assert.equal(r.cwReadingReplayComplete({ ...entry, question: from }, dueAt), false);
+  assert.equal(r.cwReadingReplayComplete(entry, dueAt), true);
+  assert.equal(r.cwReadingReplayComplete(entry, dueAt), false);
+  assert.equal(r.cwReadingReplaySchedule(from, id, dueAt + 1000), 'complete');
+  assert.equal(r.cwReadingReplayDue(dueAt + 1000), null);
+  assert.deepEqual([...r.records.keys()], ['cw_reading_replay_v1']);
+});
+
+test('only the matching replay entry can schedule, and unavailable storage is reported', () => {
+  const r = replayHarness();
+  const save = () => {};
+  assert.equal(r.fdReadingQuestionReplaySave(null, 'qb_saf_002', 'qb_saf_002'), null);
+  assert.equal(r.fdReadingQuestionReplaySave(save, 'qb_saf_002', null), save);
+  assert.equal(r.fdReadingQuestionReplaySave(save, 'qb_saf_002', 'qb_saf_003'), save);
+  assert.notEqual(r.fdReadingQuestionReplaySave(save, 'qb_saf_002', 'qb_saf_002'), save);
+  r.storage.setItem = () => { throw new Error('Blocked'); };
+  assert.equal(r.cwReadingReplaySchedule('qb_saf_002', 'qb_saf_001', NOON), 'unavailable');
+});
+
+test('a saved reminder only resolves to the same follow-up in the current released pair', () => {
+  const r = replayHarness();
+  const entry = { source: 'qb_saf_002', question: 'qb_saf_001' };
+  const feed = { schemaVersion: 1, questions: { qb_saf_001: ITEM }, replays: {
+    qb_saf_002: { question: 'qb_saf_001' },
+  } };
+  assert.equal(r.cwReadingReplayQuestion(feed, entry), ITEM);
+  assert.equal(r.cwReadingReplayQuestion({ ...feed, replays: {} }, entry), null);
+  assert.equal(r.cwReadingReplayQuestion({ ...feed, questions: {} }, entry), null);
+  assert.equal(r.cwReadingReplayQuestion(feed, { ...entry, question: 'qb_saf_003' }), null);
 });
 
 test('the placements in the repo agree with the question bank', () => {
