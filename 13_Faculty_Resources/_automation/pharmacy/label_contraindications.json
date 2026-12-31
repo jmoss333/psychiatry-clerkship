@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "The contraindications statements of the exact label each medication card is pinned to, in the label's words. check_contraindications.py holds each card's \"Do not use\" list to them.",
+  "description": "The contraindications statements of the exact label each medication card is pinned to, in the label's words. check_contraindications.py holds each card's \"Do not use\" list to them. `otherLabels` records what other current labels of the same drug add, with where it was read; the check does not verify that part.",
   "agents": {
     "acamprosate": {
       "sections": {
@@ -450,7 +450,7 @@
         "4": "34b1377ebb1cb549"
       },
       "lines": [
-        "Acute narrow-angle glaucoma"
+        "Acute narrow-angle glaucoma. Most oral labels add myasthenia gravis, sleep apnea, severe respiratory or hepatic insufficiency, and infants under 6 months"
       ],
       "statements": [
         {
@@ -459,11 +459,32 @@
             "acute narrow-angle glaucoma"
           ]
         }
-      ]
+      ],
+      "otherLabels": {
+        "found": "58 of 62 oral labels on openFDA",
+        "checkedOn": "2026-12-31",
+        "setId": "554baee5-b171-4452-a50a-41a0946f956c",
+        "effective": "20261120",
+        "labeler": "Roche Laboratories Inc.",
+        "quotes": [
+          "because of lack of sufficient clinical experience, in pediatric patients under 6 months of age. Valium is also contraindicated in patients with myasthenia gravis, severe respiratory insufficiency, severe hepatic insufficiency, and sleep apnea syndrome."
+        ]
+      }
     },
     "diphenhydramine": {
       "sections": {},
-      "statements": []
+      "statements": [],
+      "otherLabels": {
+        "found": "31 of 31 injection labels on openFDA",
+        "checkedOn": "2026-12-31",
+        "setId": "af972e71-62ab-40c6-925a-cbcb4d6720a4",
+        "effective": "20261028",
+        "labeler": "Henry Schein, Inc.",
+        "quotes": [
+          "This drug should not be used in neonates or premature infants. USE IN NURSING MOTHERS Because of the higher risk of antihistamines for infants generally, and for neonates and prematures in particular, antihistamine therapy is contraindicated in nursing mothers.",
+          "Because of the risk of local necrosis, this drug should not be used as a local anesthetic."
+        ]
+      }
     },
     "duloxetine": {
       "sections": {
@@ -671,7 +692,7 @@
         "CONTRAINDICATIONS SECTION": "6b1ac23249a6f056"
       },
       "lines": [
-        "Parkinson's disease",
+        "Parkinson's disease. The injection labels add dementia with Lewy bodies",
         "Coma or severe CNS depression from any cause"
       ],
       "statements": [
@@ -683,7 +704,17 @@
             "CNS depression"
           ]
         }
-      ]
+      ],
+      "otherLabels": {
+        "found": "29 of 30 injection labels on openFDA",
+        "checkedOn": "2026-12-31",
+        "setId": "e702b2f0-d464-41c3-977a-d37bb22c0ab0",
+        "effective": "20261208",
+        "labeler": "REMEDYREPACK INC.",
+        "quotes": [
+          "Dementia with Lewy bodies (see WARNINGS, Neurological Adverse Reactions in Patients with Parkinson's Disease or Dementia with Lewy Bodies )."
+        ]
+      }
     },
     "hydroxyzine": {
       "sections": {
@@ -749,7 +780,7 @@
         "CONTRAINDICATIONS SECTION": "427c0b8677cf91ac"
       },
       "lines": [
-        "Acute narrow-angle glaucoma"
+        "Acute narrow-angle glaucoma. The injection labels add sleep apnea, severe respiratory insufficiency unless ventilated, premature infants, and injection into an artery"
       ],
       "statements": [
         {
@@ -762,7 +793,19 @@
             "acute narrow-angle glaucoma"
           ]
         }
-      ]
+      ],
+      "otherLabels": {
+        "found": "9 of 9 injection labels on openFDA",
+        "checkedOn": "2026-12-31",
+        "setId": "5140798d-8571-41fb-84a4-e182aac3f64c",
+        "effective": "20261109",
+        "labeler": "Civica, Inc.",
+        "quotes": [
+          "or in patients with sleep apnea syndrome. It is also contraindicated in patients with severe respiratory insufficiency, except in those patients requiring relief of anxiety and/or diminished recall of events while being mechanically ventilated.",
+          "The use of Lorazepam Injection intra-arterially is contraindicated because, as with other injectable benzodiazepines, inadvertent intra-arterial injection may produce arteriospasm resulting in gangrene which may require amputation",
+          "Lorazepam Injection is contraindicated for use in premature infants because the formulation contains benzyl alcohol"
+        ]
+      }
     },
     "lurasidone": {
       "sections": {
@@ -1562,7 +1605,7 @@
         "Known QT prolongation, including congenital long QT syndrome",
         "Recent acute heart attack",
         "Uncompensated heart failure",
-        "With dofetilide, sotalol, quinidine, other class Ia or III antiarrhythmics, or other drugs that prolong the QT interval"
+        "With dofetilide, sotalol, quinidine, other class Ia or III antiarrhythmics, or other drugs that prolong the QT interval. About half of current labels add an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one"
       ],
       "statements": [
         {
@@ -1595,7 +1638,17 @@
           "quote": "Ziprasidone is contraindicated in individuals with a known hypersensitivity to the product.",
           "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
         }
-      ]
+      ],
+      "otherLabels": {
+        "found": "21 of 43 labels on openFDA",
+        "checkedOn": "2026-12-31",
+        "setId": "22329423-73e9-4617-949b-93a949e86183",
+        "effective": "20260923",
+        "labeler": "REMEDYREPACK INC.",
+        "quotes": [
+          "Concomitant use of monoamine oxidase inhibitors (MAOIs), or use within 14 days of stopping MAOIs."
+        ]
+      }
     }
   }
 }

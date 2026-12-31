@@ -33,7 +33,7 @@
         "Short-term treatment of hyperactive children (after other measures)"
       ],
       "contraindications": [
-        "Parkinson's disease",
+        "Parkinson's disease. The injection labels add dementia with Lewy bodies",
         "Coma or severe CNS depression from any cause"
       ],
       "boxedWarning": {
@@ -2357,7 +2357,7 @@
         "Known QT prolongation, including congenital long QT syndrome",
         "Recent acute heart attack",
         "Uncompensated heart failure",
-        "With dofetilide, sotalol, quinidine, other class Ia or III antiarrhythmics, or other drugs that prolong the QT interval"
+        "With dofetilide, sotalol, quinidine, other class Ia or III antiarrhythmics, or other drugs that prolong the QT interval. About half of current labels add an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one"
       ],
       "boxedWarning": {
         "present": true,
@@ -8270,7 +8270,7 @@
         "Anxiety disorders and short-term relief of anxiety"
       ],
       "contraindications": [
-        "Acute narrow-angle glaucoma"
+        "Acute narrow-angle glaucoma. The injection labels add sleep apnea, severe respiratory insufficiency unless ventilated, premature infants, and injection into an artery"
       ],
       "boxedWarning": {
         "present": true,
@@ -8841,7 +8841,7 @@
         "Adjunct in seizure disorders (not recommended as maintenance monotherapy)"
       ],
       "contraindications": [
-        "Acute narrow-angle glaucoma"
+        "Acute narrow-angle glaucoma. Most oral labels add myasthenia gravis, sleep apnea, severe respiratory or hepatic insufficiency, and infants under 6 months"
       ],
       "boxedWarning": {
         "present": true,
@@ -9676,7 +9676,8 @@
           ]
         },
         "keyTraps": [
-          "Other anticholinergics (benztropine, TCAs, antihistamines)"
+          "Other anticholinergics (benztropine, TCAs, antihistamines)",
+          "The injection labels contraindicate it in newborns, premature infants and breastfeeding, and say not to use it as a local anesthetic."
         ]
       },
       "populations": {
