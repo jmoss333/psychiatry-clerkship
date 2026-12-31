@@ -8243,13 +8243,24 @@
       "sourceId": "apa-2025-delirium-guideline",
       "verifiedAgainst": {
         "spanType": "guideline-statement",
-        "sourceEndpoint": "psychiatry.org APA-Delirium-Practice-Guideline-Under-Copyrighting.pdf, Guideline Statement Summary, statements 9 and 13",
+        "sourceEndpoint": "psychiatry.org APA-Delirium-Practice-Guideline-Under-Copyrighting.pdf, Guideline Statement Summary, statements 9 and 13; statement 7 from the APA announcement listing all 15 statements, psychiatry.org/news-room/news-releases/apa-published-updated-guideline-for-delirium",
         "retrievedAt": "2026-12-31",
         "pmid": "40887950",
         "doi": "10.1176/appi.ajp.25182013",
-        "sourceSpan": "APA recommends (1C) that antipsychotic agents not be used to prevent delirium or hasten its resolution. APA suggests (2C) that melatonin and ramelteon not be used to prevent or treat delirium."
+        "sourceSpan": "APA recommends (1B) that patients with delirium or who are at risk for delirium receive multicomponent nonpharmacological interventions to manage and prevent delirium. APA recommends (1C) that antipsychotic agents not be used to prevent delirium or hasten its resolution. APA suggests (2C) that melatonin and ramelteon not be used to prevent or treat delirium."
       },
       "claims": [
+        {
+          "claimId": "apa-2025-multicomponent-nonpharmacological",
+          "claimText": "The APA recommends multicomponent nonpharmacological interventions to manage and prevent delirium in patients who have it or are at risk (1B).",
+          "claimTerms": [
+            "multicomponent nonpharmacological interventions to manage and prevent delirium"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        },
         {
           "claimId": "apa-2025-antipsychotics-melatonin",
           "claimText": "The APA recommends that antipsychotic agents not be used to prevent delirium or hasten its resolution (1C), and suggests that melatonin and ramelteon not be used to prevent or treat delirium (2C).",
