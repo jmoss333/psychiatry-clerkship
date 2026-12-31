@@ -234,6 +234,8 @@ EXPECTED_STEP_INVENTORIES = {
             ("name", "Test — pharmacy page never ships an invalid review"),
             ("name", "Test — pharmacy label drift checker"),
             ("name", "Validate — pharmacy label pins agree with the receipt"),
+            ("name", "Test — medication card contraindications checker"),
+            ("name", "Validate — each medication card says what its label contraindicates"),
             ("name", "Unit — surface governance"),
             ("name", "Unit — tool governance"),
             ("name", "Validate — tool governance"),
@@ -467,7 +469,7 @@ EXPECTED_WORKFLOW_CONTRACT_DIGESTS = {
     ESCALATION_FILE: (
         "c6db98eac6546a8002dfc81e0285ec07f7e430c17555fecb0adac5354c136996"
     ),
-    "ci.yml": "ab7bc4e49da430ab3cd8e251c0d205886d975a9397b89e0e5a5d5111c736901d",
+    "ci.yml": "c4c094d61d30411d49c0d333f4784ec2b6601a40d4c99fc640b004f40dc143e8",
     "maintenance-governance-digest.yml": (
         "fa69401d6a2ddbbf4d1b1fba20760ead231e953acf5d9e60d7ae1269e8dc853b"
     ),

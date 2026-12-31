@@ -70,3 +70,17 @@ Every rule below is tagged with what enforces it: `[gate: …]` names the check 
   pinned page drops it or points at a copy hosted here. `bin/check_instrument_links.py` re-checks
   the far end by hand; it is not a gate.
   Audit and current disposition: `docs/superpowers/plans/2026-08-20-instrument-reproduction-audit.md`.
+
+### A medication card says what its own label contraindicates — [gate: 13_Faculty_Resources/_automation/pharmacy/check_contraindications.py]
+- **Every medication card carries a "Do not use" list, held to the label the card is pinned to.**
+  `label_contraindications.json` stores each statement of that label's contraindications section
+  in the label's words, with the phrase that carries it onto the card or the reason it is left
+  off. The gate fails when the card drops one, when the card claims something no statement backs,
+  or when the pinned section text changes. It is all or nothing: once one card has the list,
+  every card needs it. On 2026-12-31 a read of the 51 cards found 21 that left out or misstated
+  a label contraindication or key warning, two of them visible to learners;
+  `check_label_drift.py` only sees a label change, never a card that was incomplete from the start.
+- **After re-pinning a label or editing a statement, run
+  `python3 13_Faculty_Resources/_automation/pharmacy/check_contraindications.py --live --only <id>`.**
+  It reads the label from DailyMed and fails on a statement that is not word for word, or on
+  label text that no statement covers. — [judgment]
