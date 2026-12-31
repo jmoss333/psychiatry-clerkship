@@ -846,7 +846,8 @@
         "4": "5be2c0385cbb9c39"
       },
       "lines": [
-        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one"
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Known hypersensitivity, including severe skin reactions such as DRESS or Stevens-Johnson syndrome"
       ],
       "statements": [
         {
@@ -860,11 +861,17 @@
         },
         {
           "quote": "With a known hypersensitivity to mirtazapine or to any of the excipients in REMERON/REMERONSolTab.",
-          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+          "card": [
+            "known hypersensitivity"
+          ]
         },
         {
           "quote": "Severe skin reactions, including drug reaction with eosinophilia and systemic symptoms (DRESS), Stevens-Johnson syndrome, bullous dermatitis, erythema multiforme and toxic epidermal necrolysis have been reported following the use of REMERON/REMERONSolTab.",
-          "notOnCard": "Explains the statement above."
+          "card": [
+            "severe skin reactions",
+            "DRESS",
+            "Stevens-Johnson syndrome"
+          ]
         }
       ]
     },

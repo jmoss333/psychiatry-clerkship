@@ -7211,7 +7211,8 @@
         "Major depressive disorder (adults)"
       ],
       "contraindications": [
-        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one"
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Known hypersensitivity, including severe skin reactions such as DRESS or Stevens-Johnson syndrome"
       ],
       "boxedWarning": {
         "present": true,
