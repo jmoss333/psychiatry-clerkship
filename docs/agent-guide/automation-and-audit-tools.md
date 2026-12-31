@@ -159,11 +159,15 @@ Every rule below is tagged with what enforces it: `[gate: …]` names the check 
 - **Why it can never block:** the job is `continue-on-error`, the script exits 0 on every
   runtime failure (no key, API error, timeout), and the check is not required. Without the
   secret it posts nothing and logs a notice.
-- **Why a PR cannot reach the key:** the trigger is `pull_request_target`, so the workflow and
-  the script run from the base branch; the checkout takes no `ref:` and nothing runs the PR's
-  code, which is read only as data through the API. (Under `pull_request` a same-repo PR could
-  edit the script that holds the key.) So a change to the reviewer works only once it is on
-  `main`. Fork PRs are skipped. A rename counts as curriculum if either path does, a left-out
+- **Why a PR cannot reach the key:** the PR events land on
+  `.github/workflows/second-opinion-review-relay.yml` (`pull_request`, no permissions, no
+  secrets, no checkout), and the review runs on that relay's `workflow_run` completion, so the
+  workflow and the script always run from `main`; the checkout takes no `ref:` and nothing runs
+  the PR's code, which is read only as data through the API. (Under `pull_request` a same-repo
+  PR could edit the script that holds the key.) So a change to the reviewer works only once it
+  is on `main`. Never put it back on `pull_request_target`: GitHub blocks that event on this
+  public repository, and from its merge on 2026-12-18 until 2026-12-31 every run failed at
+  startup with "No jobs were run" (the approved-head guard hit the same block, #1421). Fork PRs are skipped. A rename counts as curriculum if either path does, a left-out
   file is sent as a count and never by name, and a run whose head moves mid-read posts nothing.
   `tests/maintenance/test_second_opinion_review.py` pins all three.
 - **Spend and model:** the OpenAI project that issued the key is the cap, and only with its

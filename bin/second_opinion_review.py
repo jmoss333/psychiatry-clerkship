@@ -34,9 +34,14 @@ spend near the plan's $20-40 through Jan 8, 2027. Skipped: fork PRs (no secret r
 `attest/pending`, and any PR labelled `no-second-opinion`. A run whose PR head moves while its
 files are read posts nothing, so a comment never credits a head it did not review.
 
-WHERE IT RUNS. The workflow is `pull_request_target`, so the workflow file and this script come
-from the base branch, never the PR: a PR cannot edit the code that holds the key. The PR is
-read only as data, through the API. Nothing here may check out or execute the PR's code.
+WHERE IT RUNS. GitHub blocks `pull_request_target` on public repositories (since 2026-12-02),
+so the PR events arrive through .github/workflows/second-opinion-review-relay.yml, which runs on
+`pull_request` with no permissions and only finishes, and the review runs on that relay's
+`workflow_run` completion. `workflow_run` always runs the workflow file and this script from
+`main`, never the PR: a PR cannot edit the code that holds the key. From the event only the PR
+number, the head SHA and the relay's run title (the event action and label) are taken, each
+checked against a strict pattern; the PR itself is re-read through the API, as data. Nothing
+here may check out or execute the PR's code.
 
 SPEND. The OpenAI project behind OPENAI_REVIEW_KEY carries the hard limit; that is the real cap.
 Here, input is bounded by MAX_PATCH_CHARS and output by MAX_OUTPUT_TOKENS, and the comment
@@ -68,6 +73,11 @@ MARKER = "<!-- second-opinion-review -->"
 RERUN_LABEL = "second-opinion"
 OPT_OUT_LABEL = "no-second-opinion"
 SKIP_HEAD_BRANCHES = frozenset({"attest/pending"})
+RELAY_WORKFLOW_PATH = ".github/workflows/second-opinion-review-relay.yml"
+SAFE_SHA = re.compile(r"[0-9a-f]{40}")
+# The relay's run-name, "second-opinion relay: <action> [<label>]". Anything else reads as an
+# unknown label, which should_skip refuses: an unreadable title spends nothing.
+RELAY_TITLE = re.compile(r"second-opinion relay: (opened|reopened|ready_for_review|labeled)(?: (.{1,100}))?")
 
 MAX_PATCH_CHARS = 120_000      # about 30k input tokens
 MAX_FILE_PATCH_CHARS = 30_000  # one huge file cannot crowd out the rest
@@ -261,6 +271,30 @@ def should_skip(pr: dict, event_action: str, event_label: str) -> str | None:
     return None
 
 
+def from_workflow_run(event: dict) -> tuple[list[int], str, str, str]:
+    """PR numbers, head SHA, event action and label from the relay's `workflow_run` event.
+
+    Raises ValueError when the event did not come from the relay on a `pull_request` run.
+    """
+    run = event.get("workflow_run") if isinstance(event, dict) else None
+    if not isinstance(run, dict) or run.get("event") != "pull_request":
+        raise ValueError("workflow_run did not come from a pull_request run")
+    path = str(run.get("path") or "")
+    if path != RELAY_WORKFLOW_PATH and not path.startswith(RELAY_WORKFLOW_PATH + "@"):
+        raise ValueError("workflow_run did not come from the relay")
+    sha = str(run.get("head_sha") or "")
+    if not SAFE_SHA.fullmatch(sha):
+        raise ValueError("workflow_run head SHA is missing or malformed")
+    numbers = []
+    for pr in run.get("pull_requests") or []:
+        n = pr.get("number") if isinstance(pr, dict) else None
+        if isinstance(n, int) and not isinstance(n, bool) and 0 < n < 10**7 and n not in numbers:
+            numbers.append(n)
+    m = RELAY_TITLE.fullmatch(str(run.get("display_title") or ""))
+    action, label = (m.group(1), m.group(2) or "") if m else ("labeled", "")
+    return numbers, sha, action, label
+
+
 # ---------------------------------------------------------------- network
 
 def _request(url: str, method: str = "GET", token: str | None = None, body: dict | None = None,
@@ -310,6 +344,17 @@ class GitHub:
                 break
         return out
 
+    def pulls_for_commit(self, sha: str) -> list[int]:
+        if not SAFE_SHA.fullmatch(sha):
+            return []
+        out = []
+        for pr in self.call(f"/commits/{sha}/pulls") or []:
+            if (isinstance(pr, dict) and pr.get("state") == "open"
+                    and (pr.get("head") or {}).get("sha") == sha
+                    and isinstance(pr.get("number"), int)):
+                out.append(pr["number"])
+        return out
+
     def upsert_comment(self, number: int, body: str) -> str:
         for page in range(1, 21):
             batch = self.call(f"/issues/{number}/comments?per_page=100&page={page}") or []
@@ -354,11 +399,28 @@ def run(dry_run: bool) -> int:
     number = os.environ.get("PR_NUMBER", "").strip()
     action = os.environ.get("EVENT_ACTION", "")
     event_label = os.environ.get("EVENT_LABEL", "")
+    event_sha = ""
 
-    if not (repo and gh_token and number.isdigit()):
-        print("::warning::second-opinion review: missing repository, token or PR number; skipped")
+    if not (repo and gh_token):
+        print("::warning::second-opinion review: missing repository or token; skipped")
         return 0
     gh = GitHub(repo, gh_token)
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_run":
+        try:
+            event = json.loads(Path(os.environ.get("GITHUB_EVENT_PATH", "")).read_text())
+            numbers, event_sha, action, event_label = from_workflow_run(event)
+            numbers = numbers or gh.pulls_for_commit(event_sha)
+        except Exception as exc:  # advisory: never fail the run
+            print(f"::warning::second-opinion review: unreadable relay event; skipped ({exc})")
+            return 0
+        if len(numbers) != 1:
+            print(f"::notice::second-opinion review skipped: the relay run maps to "
+                  f"{len(numbers)} open pull requests, not one")
+            return 0
+        number = str(numbers[0])
+    if not number.isdigit():
+        print("::warning::second-opinion review: no PR number; skipped")
+        return 0
     n = int(number)
     try:
         if not model:
@@ -370,6 +432,8 @@ def run(dry_run: bool) -> int:
             return 0
         pr = gh.pr(n)
         reason = should_skip(pr, action, event_label)
+        if not reason and event_sha and pr["head"]["sha"] != event_sha:
+            reason = "the PR head moved after the event; the next trigger reviews the new head"
         if reason:
             print(f"::notice::second-opinion review skipped: {reason}")
             return 0
@@ -449,6 +513,29 @@ def self_test() -> int:
     check("skip other label", should_skip(pr, "labeled", "bug") is not None)
     check("run rerun label", should_skip(pr, "labeled", RERUN_LABEL) is None)
     check("run opened", should_skip(pr, "opened", "") is None)
+
+    def wr(**over):
+        run = {"event": "pull_request", "path": RELAY_WORKFLOW_PATH, "head_sha": "a" * 40,
+               "pull_requests": [{"number": 12}], "display_title": "second-opinion relay: opened"}
+        run.update(over)
+        return {"workflow_run": run}
+
+    check("relay opened", from_workflow_run(wr()) == ([12], "a" * 40, "opened", ""))
+    check("relay rerun label", from_workflow_run(wr(display_title="second-opinion relay: labeled second-opinion"))[2:]
+          == ("labeled", RERUN_LABEL))
+    check("relay odd title spends nothing", should_skip(pr, *from_workflow_run(wr(display_title="x"))[2:]) is not None)
+    check("relay ref suffix", from_workflow_run(wr(path=RELAY_WORKFLOW_PATH + "@refs/pull/12/merge"))[0] == [12])
+    check("relay empty prs", from_workflow_run(wr(pull_requests=[]))[0] == [])
+    for name, bad in (("not relay", wr(path=".github/workflows/ci.yml")),
+                      ("not pull_request", wr(event="push")),
+                      ("bad sha", wr(head_sha="HEAD")),
+                      ("no run", {})):
+        try:
+            from_workflow_run(bad)
+            check(f"relay refuses {name}", False)
+        except ValueError:
+            pass
+    check("relay drops bad numbers", from_workflow_run(wr(pull_requests=[{"number": "1"}, {"number": True}, 7]))[0] == [])
 
     s = sanitize_model_text(f"ping @jmoss333 {MARKER} <!-- x --> ok")
     check("no mention", "@jmoss333" not in s)
