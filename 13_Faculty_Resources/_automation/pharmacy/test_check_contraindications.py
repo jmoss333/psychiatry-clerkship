@@ -38,9 +38,9 @@ def world():
     statements = {"agents": {
         "examplol": {"sections": {"4": section_hash(LABEL)}, "lines": ["Use with pimozide."], "statements": [
             {"quote": "Examplol is contraindicated in patients: taking pimozide", "card": ["pimozide"]},
-            {"quote": "with known hypersensitivity to examplol", "notOnCard": "hypersensitivity"}]},
+            {"quote": "with known hypersensitivity to examplol", "notOnCard": cc.HYPERSENSITIVITY}]},
         "plainol": {"sections": {"CONTRAINDICATIONS SECTION": "cc"}, "statements": [
-            {"quote": "hypersensitivity", "notOnCard": "hypersensitivity"}]},
+            {"quote": "hypersensitivity", "notOnCard": cc.HYPERSENSITIVITY}]},
         "otcol": {"sections": {}, "statements": []}}}
     return pharmacy, pins, statements
 
@@ -101,6 +101,18 @@ def case_a_phrase_cannot_vouch_for_words_beside_it():
         p["records"][0]["contraindications"] = ["Use with pimozide or in people with red hair."]
     assert found(add) == ["C5"]
     assert found(lambda p, i, s: s["agents"]["examplol"].pop("lines")) == ["C5"]
+
+
+def case_none_listed_must_be_true():
+    def omit(reason):
+        def change(p, i, s):
+            p["records"][0]["contraindications"] = [cc.NONE_LISTED]
+            first = s["agents"]["examplol"]["statements"][0]
+            del first["card"]
+            first["notOnCard"] = reason
+        return change
+    assert found(omit("Covered in interaction traps.")) == ["C5"]
+    assert found(omit(cc.HYPERSENSITIVITY)) == ["C7"]
 
 
 def case_not_a_label_fact():
