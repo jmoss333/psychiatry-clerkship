@@ -4456,7 +4456,8 @@
           fdGuideSession=fdGuideMount(body,{
             ref:ref,
             isPractice:function(target){return fdIsTool(target)&&!!((FD_INDEX.byRef||{})[target]||(FD_INDEX.known||{})[target]);},
-            onPractice:function(bookmark){fdGuideBookmark=bookmark;fdGuideReturning=false;}
+            onPractice:function(bookmark){fdGuideBookmark=bookmark;fdGuideReturning=false;},
+            otherNames:function(query){return fdSearchAlternatives(query,FD_INDEX.synonymGroups);}
           });
           /* The guide builds its alternate table view before prose gains inline buttons. */
           body.setAttribute('data-pharmacy-reading','');
