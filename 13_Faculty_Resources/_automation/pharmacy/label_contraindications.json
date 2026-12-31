@@ -1156,7 +1156,7 @@
         "Past or current liver disease, or abnormal liver tests",
         "Severe renal impairment or kidney disease",
         "With serotonergic drugs, including SSRIs, SNRIs and tryptophan",
-        "Starting it within 5 weeks of stopping fluoxetine, within 14 days of stopping another MAOI, or before other serotonergic drugs have cleared",
+        "Starting it within 5 weeks of stopping fluoxetine, within 14 days of stopping another SSRI or another MAOI, or before other serotonergic drugs have cleared",
         "Starting another antidepressant or buspirone within 14 days of stopping phenelzine",
         "With meperidine, dextromethorphan, bupropion, buspirone or another MAOI",
         "With sympathomimetics, including stimulants, cocaine and local anesthetics that contain a vasoconstrictor, or with levodopa, methyldopa or guanethidine",
@@ -1255,7 +1255,7 @@
           "card": [
             "serotonergic drugs",
             "another antidepressant or buspirone within 14 days of stopping phenelzine",
-            "within 14 days of stopping another MAOI"
+            "another SSRI or another MAOI"
           ]
         },
         {
@@ -1274,7 +1274,7 @@
           "quote": "At least 14 days should elapse between the discontinuation of an MAO inhibitor and the start of a serotonin re-uptake inhibitor or vice-versa, with the exception of fluoxetine.",
           "card": [
             "serotonergic drugs",
-            "within 14 days of stopping another MAOI",
+            "within 14 days of stopping another SSRI",
             "within 14 days of stopping phenelzine"
           ]
         },
