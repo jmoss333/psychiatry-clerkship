@@ -32,6 +32,10 @@
         "Severe behavior problems in children (after other measures)",
         "Short-term treatment of hyperactive children (after other measures)"
       ],
+      "contraindications": [
+        "Parkinson's disease. The injection labels add dementia with Lewy bodies",
+        "Coma or severe CNS depression from any cause"
+      ],
       "boxedWarning": {
         "present": true,
         "summary": "Increased mortality in elderly patients with dementia-related psychosis."
@@ -186,7 +190,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "reconnectRecords": [
           "medications[name=Haloperidol]"
@@ -339,6 +344,14 @@
       "fdaIndications": [
         "Psychotic disorders"
       ],
+      "contraindications": [
+        "Coma or a severely depressed level of consciousness",
+        "Suspected or established subcortical brain damage",
+        "Blood dyscrasia",
+        "Liver damage",
+        "With large doses of hypnotics",
+        "Past hypersensitivity to fluphenazine; other phenothiazines may cross-react"
+      ],
       "boxedWarning": {
         "present": true,
         "summary": "Increased mortality in elderly patients with dementia-related psychosis."
@@ -411,7 +424,6 @@
           ]
         },
         "keyTraps": [
-          "Contraindicated in coma or a severely depressed level of consciousness, suspected or established subcortical brain damage, blood dyscrasia, liver damage, and with large doses of hypnotics.",
           "Other QT-prolonging agents",
           "Anticholinergic stacking to treat EPS"
         ]
@@ -469,7 +481,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "fluphenazine",
@@ -561,11 +574,10 @@
           "dosing.titration",
           "familyExplainer.text",
           "interactions.cyp",
+          "interactions.keyTraps[0]",
           "interactions.keyTraps[1]",
-          "interactions.keyTraps[2]",
           "mechanism.t1",
-          "pearls.t1[0]",
-          "interactions.keyTraps[0]"
+          "pearls.t1[0]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -621,6 +633,11 @@
         "Manic type of manic-depressive illness",
         "Intractable hiccups",
         "Other label uses (preoperative apprehension, acute intermittent porphyria, tetanus adjunct, severe behavior problems in children)"
+      ],
+      "contraindications": [
+        "Coma",
+        "With large amounts of CNS depressants, such as alcohol, barbiturates or opioids",
+        "Past hypersensitivity to any phenothiazine"
       ],
       "boxedWarning": {
         "present": true,
@@ -698,7 +715,6 @@
           ]
         },
         "keyTraps": [
-          "Do not use in coma or with large amounts of CNS depressants, such as alcohol, barbiturates or opioids.",
           "Other anticholinergic or sedating agents",
           "Other QT-prolonging agents"
         ]
@@ -756,7 +772,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "chlorpromazine",
@@ -840,11 +857,10 @@
           "familyExplainer.text",
           "inpatientUses[0]",
           "interactions.cyp",
+          "interactions.keyTraps[0]",
           "interactions.keyTraps[1]",
-          "interactions.keyTraps[2]",
           "mechanism.t1",
           "pearls.t1[0]",
-          "interactions.keyTraps[0]",
           "pearls.t2[0]",
           "adverseEffects.dangerous[2].recognize"
         ],
@@ -912,6 +928,9 @@
         "Adjunct to lithium or valproate for bipolar I manic or mixed episodes",
         "IM: acute agitation in schizophrenia and bipolar I mania",
         "With fluoxetine: bipolar I depression and treatment-resistant depression"
+      ],
+      "contraindications": [
+        "None for olanzapine alone. With fluoxetine, lithium or valproate, check that drug's own list."
       ],
       "boxedWarning": {
         "present": true,
@@ -1063,7 +1082,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "reconnectRecords": [
           "medications[name=Olanzapine]"
@@ -1188,6 +1208,9 @@
         "Schizophrenia",
         "Bipolar I: acute manic or mixed episodes (monotherapy or with lithium/valproate)",
         "Irritability associated with autistic disorder"
+      ],
+      "contraindications": [
+        "Past hypersensitivity to risperidone or paliperidone"
       ],
       "boxedWarning": {
         "present": true,
@@ -1329,7 +1352,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "risperidone",
@@ -1484,6 +1508,9 @@
         "Schizophrenia",
         "Schizoaffective disorder (monotherapy or adjunct)"
       ],
+      "contraindications": [
+        "Past hypersensitivity to paliperidone or risperidone"
+      ],
       "boxedWarning": {
         "present": true,
         "summary": "Increased mortality in elderly patients with dementia-related psychosis."
@@ -1610,7 +1637,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "paliperidone",
@@ -1774,6 +1802,9 @@
         "Acute depressive episodes associated with bipolar disorder",
         "Bipolar I maintenance adjunct to lithium/divalproex (selected immediate-release product)"
       ],
+      "contraindications": [
+        "The label lists none beyond hypersensitivity."
+      ],
       "boxedWarning": {
         "present": true,
         "summary": "Increased mortality in elderly patients with dementia-related psychosis. Also carries the antidepressant suicidality warning (pediatric and young adult patients)."
@@ -1912,7 +1943,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "quetiapine",
@@ -2050,6 +2082,9 @@
         "Adjunct in major depressive disorder",
         "Irritability associated with autistic disorder",
         "Tourette's disorder"
+      ],
+      "contraindications": [
+        "The label lists none beyond hypersensitivity."
       ],
       "boxedWarning": {
         "present": true,
@@ -2192,7 +2227,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "aripiprazole",
@@ -2318,6 +2354,12 @@
         "Adjunct to lithium or valproate for bipolar maintenance",
         "IM: acute agitation in schizophrenia"
       ],
+      "contraindications": [
+        "Known QT prolongation, including congenital long QT syndrome",
+        "Recent acute heart attack",
+        "Uncompensated heart failure",
+        "With dofetilide, sotalol, quinidine, other class Ia or III antiarrhythmics, chlorpromazine, thioridazine, pimozide, droperidol, or other drugs that prolong the QT interval. About half of current labels add an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one"
+      ],
       "boxedWarning": {
         "present": true,
         "summary": "Increased mortality in elderly patients with dementia-related psychosis."
@@ -2392,7 +2434,6 @@
           ]
         },
         "keyTraps": [
-          "Contraindicated with a known history of QT prolongation (including congenital long QT syndrome), a recent heart attack, uncompensated heart failure, or other drugs that prolong the QT interval.",
           "Other QT-prolonging agents (methadone is often already on board)"
         ]
       },
@@ -2449,7 +2490,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "ziprasidone",
@@ -2551,10 +2593,9 @@
           "dosing.titration",
           "familyExplainer.text",
           "interactions.cyp",
-          "interactions.keyTraps[1]",
+          "interactions.keyTraps[0]",
           "mechanism.t1",
-          "pearls.t1[0]",
-          "interactions.keyTraps[0]"
+          "pearls.t1[0]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -2615,6 +2656,10 @@
         "Schizophrenia (adults and adolescents)",
         "Bipolar I depression (monotherapy)",
         "Bipolar I depression (adjunct to lithium or valproate)"
+      ],
+      "contraindications": [
+        "With strong CYP3A4 inhibitors, such as ketoconazole, clarithromycin or ritonavir",
+        "With strong CYP3A4 inducers, such as rifampin, phenytoin, carbamazepine or St. John's wort"
       ],
       "boxedWarning": {
         "present": true,
@@ -2741,7 +2786,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "lurasidone",
@@ -2888,6 +2934,9 @@
         "Bipolar I depression",
         "Adjunct in major depressive disorder"
       ],
+      "contraindications": [
+        "The label lists none beyond hypersensitivity."
+      ],
       "boxedWarning": {
         "present": true,
         "summary": "Increased mortality in elderly patients with dementia-related psychosis. Also carries the antidepressant suicidality warning (pediatric and young adult patients)."
@@ -3011,7 +3060,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "cariprazine",
@@ -3169,6 +3219,9 @@
       "fdaIndications": [
         "Treatment-resistant schizophrenia",
         "Reducing the risk of recurrent suicidal behavior in schizophrenia or schizoaffective disorder"
+      ],
+      "contraindications": [
+        "The label lists none beyond hypersensitivity."
       ],
       "boxedWarning": {
         "present": true,
@@ -3331,7 +3384,8 @@
           "attendingAsks": "J",
           "familyExplainer.text": "J",
           "familyExplainer.handoutRef": "R",
-          "regulatory": "L"
+          "regulatory": "L",
+          "contraindications": "L"
         },
         "reconnectRecords": [
           "medications[name=Clozapine]"
@@ -3497,6 +3551,13 @@
       "fdaIndications": [
         "Schizophrenia in adults"
       ],
+      "contraindications": [
+        "Urinary retention",
+        "Gastric retention",
+        "Untreated narrow-angle glaucoma",
+        "Moderate or severe hepatic impairment",
+        "Past hypersensitivity to trospium"
+      ],
       "boxedWarning": {
         "present": false
       },
@@ -3626,7 +3687,8 @@
           "populations": "J",
           "pearls": "J",
           "attendingAsks": "J",
-          "familyExplainer.text": "J"
+          "familyExplainer.text": "J",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-12-31",
         "labelReceipt": "xanomeline-trospium",
@@ -3689,6 +3751,9 @@
       "fdaIndications": [
         "Bipolar disorder: treatment of manic episodes",
         "Bipolar disorder: maintenance treatment"
+      ],
+      "contraindications": [
+        "The linked label has no contraindications section."
       ],
       "boxedWarning": {
         "present": true,
@@ -3840,7 +3905,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "reconnectRecords": [
           "medications[name=Lithium]"
@@ -4018,6 +4084,12 @@
         "Epilepsy (complex partial and absence seizures)",
         "Migraine prophylaxis"
       ],
+      "contraindications": [
+        "Liver disease or significant liver dysfunction",
+        "Known mitochondrial disorders from POLG mutations, and children under 2 suspected of one",
+        "Known urea cycle disorders",
+        "For migraine prevention: pregnancy, or no effective contraception in anyone who could become pregnant"
+      ],
       "boxedWarning": {
         "present": true,
         "summary": "Life-threatening hepatotoxicity, fetal risk (major malformations and decreased IQ), and pancreatitis."
@@ -4171,7 +4243,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "valproate",
@@ -4312,6 +4385,12 @@
         "Trigeminal neuralgia",
         "Bipolar I: acute manic and mixed episodes (Equetro extended-release capsules)"
       ],
+      "contraindications": [
+        "Past bone marrow depression",
+        "Sensitivity to any tricyclic antidepressant",
+        "With nefazodone",
+        "With an MAOI, or within 14 days of stopping one"
+      ],
       "boxedWarning": {
         "present": true,
         "summary": "Serious dermatologic reactions (SJS/TEN) strongly associated with HLA-B*1502; aplastic anemia and agranulocytosis."
@@ -4397,7 +4476,6 @@
           ]
         },
         "keyTraps": [
-          "Contraindicated with past bone marrow depression, sensitivity to tricyclic antidepressants, and nefazodone. Stop MAOIs at least 14 days before starting it.",
           "Potent inducer: lowers hormonal contraceptives and many psychotropics",
           "Strong 3A4 inhibitors raise carbamazepine to toxicity"
         ]
@@ -4455,7 +4533,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "carbamazepine",
@@ -4557,11 +4636,10 @@
           "dosing.titration",
           "familyExplainer.text",
           "interactions.cyp",
+          "interactions.keyTraps[0]",
           "interactions.keyTraps[1]",
-          "interactions.keyTraps[2]",
           "mechanism.t1",
-          "pearls.t1[0]",
-          "interactions.keyTraps[0]"
+          "pearls.t1[0]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -4592,7 +4670,7 @@
           "id": "ask2",
           "askIndex": 2,
           "revealFrom": [
-            "interactions.keyTraps[1]"
+            "interactions.keyTraps[0]"
           ]
         }
       ]
@@ -4618,6 +4696,9 @@
       "fdaIndications": [
         "Bipolar I maintenance (delaying mood episodes)",
         "Epilepsy (adjunctive and monotherapy conversion)"
+      ],
+      "contraindications": [
+        "The label lists none beyond hypersensitivity."
       ],
       "boxedWarning": {
         "present": true,
@@ -4738,7 +4819,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "lamotrigine",
@@ -4892,6 +4974,12 @@
         "Social anxiety disorder",
         "Premenstrual dysphoric disorder"
       ],
+      "contraindications": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping sertraline",
+        "With pimozide",
+        "Oral solution: with disulfiram"
+      ],
       "boxedWarning": {
         "present": true,
         "summary": "Suicidal thoughts and behaviors: antidepressants increased the risk in pediatric and young adult patients in short-term studies; monitor closely for worsening and emergent suicidal thoughts."
@@ -5037,7 +5125,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "reconnectRecords": [
           "medications[name=Sertraline]"
@@ -5185,6 +5274,11 @@
         "Panic disorder",
         "With olanzapine: bipolar I depression and treatment-resistant depression"
       ],
+      "contraindications": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 5 weeks of stopping fluoxetine",
+        "With pimozide or thioridazine"
+      ],
       "boxedWarning": {
         "present": true,
         "summary": "Suicidal thoughts and behaviors: antidepressants increased the risk in pediatric and young adult patients in short-term studies; monitor closely for worsening and emergent suicidality."
@@ -5257,7 +5351,6 @@
           ]
         },
         "keyTraps": [
-          "Contraindicated with MAOIs (including linezolid and IV methylene blue), pimozide and thioridazine.",
           "Fluoxetine and paroxetine are potent CYP2D6 inhibitors; fluvoxamine is a potent CYP1A2 and CYP2C19 inhibitor.",
           "Allow \u22652 weeks after stopping most SSRIs (\u22655 weeks after fluoxetine, due to its long half-life) before starting an MAOI, and \u22652 weeks after stopping an MAOI before starting a serotonergic agent"
         ]
@@ -5316,7 +5409,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "fluoxetine",
@@ -5416,8 +5510,7 @@
           "familyExplainer.text",
           "inpatientUses[0]",
           "interactions.cyp",
-          "mechanism.t1",
-          "interactions.keyTraps[0]"
+          "mechanism.t1"
         ],
         "upstreamDiscrepancies": [
           {
@@ -5433,7 +5526,7 @@
           "id": "ask0",
           "askIndex": 0,
           "revealFrom": [
-            "interactions.keyTraps[2]"
+            "interactions.keyTraps[1]"
           ]
         },
         {
@@ -5447,7 +5540,7 @@
           "id": "ask2",
           "askIndex": 2,
           "revealFrom": [
-            "interactions.keyTraps[1]"
+            "interactions.keyTraps[0]"
           ]
         }
       ]
@@ -5471,6 +5564,12 @@
       "fdaIndications": [
         "Major depressive disorder (adults and adolescents 12+)",
         "Generalized anxiety disorder (adults and children 7+)"
+      ],
+      "contraindications": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping escitalopram",
+        "With pimozide",
+        "Past hypersensitivity to escitalopram or citalopram"
       ],
       "boxedWarning": {
         "present": true,
@@ -5606,7 +5705,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "escitalopram",
@@ -5727,6 +5827,11 @@
       "fdaIndications": [
         "Major depressive disorder (adults)"
       ],
+      "contraindications": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping citalopram",
+        "With pimozide"
+      ],
       "boxedWarning": {
         "present": true,
         "summary": "Suicidal thoughts and behaviors: antidepressants increased the risk in pediatric and young adult patients in short-term studies; monitor closely for worsening and emergent suicidality."
@@ -5801,7 +5906,6 @@
           ]
         },
         "keyTraps": [
-          "Contraindicated with MAOIs (including linezolid and IV methylene blue) and pimozide.",
           "Other QT-prolonging agents",
           "Citalopram, escitalopram, and sertraline have the fewest drug interactions."
         ]
@@ -5857,7 +5961,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "citalopram",
@@ -5946,10 +6051,9 @@
           "familyExplainer.text",
           "inpatientUses[0]",
           "interactions.cyp",
-          "interactions.keyTraps[1]",
+          "interactions.keyTraps[0]",
           "mechanism.t1",
           "pearls.t1[0]",
-          "interactions.keyTraps[0]",
           "pearls.t2[0]"
         ]
       },
@@ -5998,6 +6102,11 @@
         "Social anxiety disorder",
         "Generalized anxiety disorder",
         "Posttraumatic stress disorder"
+      ],
+      "contraindications": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping paroxetine",
+        "With pimozide or thioridazine"
       ],
       "boxedWarning": {
         "present": true,
@@ -6072,7 +6181,7 @@
           ]
         },
         "keyTraps": [
-          "Contraindicated with MAOIs (including linezolid and IV methylene blue), pimozide and thioridazine. It may make tamoxifen less effective.",
+          "May make tamoxifen less effective.",
           "Fluoxetine and paroxetine are potent CYP2D6 inhibitors; fluvoxamine is a potent CYP1A2 and CYP2C19 inhibitor.",
           "Anticholinergic stacking in older adults"
         ]
@@ -6131,7 +6240,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "paroxetine",
@@ -6289,6 +6399,11 @@
         "Social anxiety disorder",
         "Panic disorder"
       ],
+      "contraindications": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 7 days of stopping venlafaxine",
+        "Past hypersensitivity to venlafaxine or desvenlafaxine"
+      ],
       "boxedWarning": {
         "present": true,
         "summary": "Suicidal thoughts and behaviors: antidepressants increased the risk in pediatric and young adult patients in short-term studies; monitor closely for worsening and emergent suicidality."
@@ -6424,7 +6539,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "venlafaxine",
@@ -6573,6 +6689,10 @@
         "Fibromyalgia",
         "Chronic musculoskeletal pain"
       ],
+      "contraindications": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 5 days of stopping duloxetine"
+      ],
       "boxedWarning": {
         "present": true,
         "summary": "Suicidal thoughts and behaviors: antidepressants increased the risk in pediatric and young adult patients in short-term studies; monitor closely for worsening and emergent suicidality."
@@ -6647,7 +6767,6 @@
           ]
         },
         "keyTraps": [
-          "Contraindicated with MAOIs (including linezolid and IV methylene blue).",
           "Heavy alcohol use or liver disease",
           "Strong CYP1A2 inhibitors (fluvoxamine)"
         ]
@@ -6706,7 +6825,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "duloxetine",
@@ -6782,11 +6902,10 @@
           "familyExplainer.text",
           "inpatientUses[0]",
           "interactions.cyp",
+          "interactions.keyTraps[0]",
           "interactions.keyTraps[1]",
-          "interactions.keyTraps[2]",
           "mechanism.t1",
           "pearls.t2[0]",
-          "interactions.keyTraps[0]",
           "populations",
           "pearls.t1[0]",
           "pearls"
@@ -6836,6 +6955,13 @@
       "fdaIndications": [
         "Major depressive disorder",
         "Prevention of seasonal affective disorder"
+      ],
+      "contraindications": [
+        "Seizure disorder",
+        "Current or past bulimia or anorexia nervosa",
+        "Abrupt stopping of alcohol, benzodiazepines, barbiturates or antiepileptic drugs",
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping bupropion"
       ],
       "boxedWarning": {
         "present": true,
@@ -6962,7 +7088,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "bupropion",
@@ -7089,6 +7216,11 @@
       },
       "fdaIndications": [
         "Major depressive disorder (adults)"
+      ],
+      "contraindications": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping mirtazapine",
+        "Known hypersensitivity, including severe skin reactions such as DRESS or Stevens-Johnson syndrome"
       ],
       "boxedWarning": {
         "present": true,
@@ -7226,7 +7358,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "mirtazapine",
@@ -7356,6 +7489,10 @@
       "fdaIndications": [
         "Major depressive disorder (adults)"
       ],
+      "contraindications": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping trazodone"
+      ],
       "boxedWarning": {
         "present": true,
         "summary": "Suicidal thoughts and behaviors: antidepressants increased the risk in pediatric and young adult patients in short-term studies; monitor closely for worsening and emergent suicidality."
@@ -7419,7 +7556,6 @@
           ]
         },
         "keyTraps": [
-          "Contraindicated with MAOIs (including linezolid and IV methylene blue).",
           "Avoid with known QT prolongation, a history of arrhythmia, or other drugs that prolong the QT interval or inhibit CYP3A4.",
           "Other sedating or antihypertensive agents",
           "Serotonergic stacking"
@@ -7474,7 +7610,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "trazodone",
@@ -7539,13 +7676,12 @@
           "dosing.titration",
           "familyExplainer.text",
           "interactions.cyp",
+          "interactions.keyTraps[1]",
           "interactions.keyTraps[2]",
-          "interactions.keyTraps[3]",
           "mechanism.t1",
           "monitoring",
           "pearls.t2[0]",
-          "interactions.keyTraps[0]",
-          "interactions.keyTraps[1]"
+          "interactions.keyTraps[0]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -7604,6 +7740,12 @@
       },
       "fdaIndications": [
         "Symptoms of depression"
+      ],
+      "contraindications": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping nortriptyline",
+        "Recovery from a recent heart attack",
+        "Past hypersensitivity to a tricyclic antidepressant; other dibenzazepines may cross-react"
       ],
       "boxedWarning": {
         "present": true,
@@ -7671,7 +7813,6 @@
           ]
         },
         "keyTraps": [
-          "Contraindicated with MAOIs (including linezolid and IV methylene blue) and during recovery from a recent heart attack.",
           "2D6 inhibitors (fluoxetine, paroxetine, bupropion) raise levels toward toxicity",
           "Other QT or anticholinergic agents"
         ]
@@ -7725,7 +7866,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "nortriptyline",
@@ -7798,14 +7940,13 @@
           "dosing.titration",
           "familyExplainer.text",
           "interactions.cyp",
+          "interactions.keyTraps[0]",
           "interactions.keyTraps[1]",
-          "interactions.keyTraps[2]",
           "mechanism.t1",
           "monitoring",
           "pearls",
           "pearls.t1[0]",
           "pearls.t2[0]",
-          "interactions.keyTraps[0]",
           "adverseEffects.dangerous[1].recognize"
         ],
         "upstreamDiscrepancies": [
@@ -7829,7 +7970,7 @@
           "id": "ask1",
           "askIndex": 1,
           "revealFrom": [
-            "interactions.keyTraps[1]"
+            "interactions.keyTraps[0]"
           ]
         },
         {
@@ -7859,6 +8000,20 @@
       },
       "fdaIndications": [
         "Depression, especially atypical features, after other antidepressants have failed"
+      ],
+      "contraindications": [
+        "Pheochromocytoma",
+        "Heart failure",
+        "Past or current liver disease, or abnormal liver tests",
+        "Severe renal impairment or kidney disease",
+        "With serotonergic drugs, including SSRIs, SNRIs and tryptophan",
+        "Starting it within 5 weeks of stopping fluoxetine, within 14 days of stopping another SSRI or another MAOI, or before other serotonergic drugs have cleared",
+        "Starting another antidepressant or buspirone within 14 days of stopping phenelzine",
+        "With meperidine, dextromethorphan, bupropion, buspirone or another MAOI",
+        "With sympathomimetics, including stimulants, cocaine and local anesthetics that contain a vasoconstrictor, or with levodopa, methyldopa or guanethidine",
+        "With high-tyramine food or drink, or large amounts of caffeine or chocolate",
+        "With CNS depressants, such as alcohol and certain opioids",
+        "Elective surgery under general anesthesia; stop it at least 10 days before"
       ],
       "boxedWarning": {
         "present": true,
@@ -7920,7 +8075,6 @@
       "interactions": {
         "cyp": {},
         "keyTraps": [
-          "Contraindicated in pheochromocytoma, heart failure, liver disease or abnormal liver tests, and severe renal impairment.",
           "Treat the combination of MAOI plus serotonergic or sympathomimetic agents (including many OTC cold remedies and meperidine) as contraindicated.",
           "Allow \u22652 weeks after stopping most SSRIs (\u22655 weeks after fluoxetine, due to its long half-life) before starting an MAOI, and \u22652 weeks after stopping an MAOI before starting a serotonergic agent"
         ]
@@ -7977,7 +8131,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "phenelzine",
@@ -8072,8 +8227,7 @@
           "familyExplainer.text",
           "interactions.cyp",
           "mechanism.t1",
-          "monitoring",
-          "interactions.keyTraps[0]"
+          "monitoring"
         ],
         "upstreamDiscrepancies": [
           {
@@ -8089,7 +8243,7 @@
           "id": "ask0",
           "askIndex": 0,
           "revealFrom": [
-            "interactions.keyTraps[2]"
+            "interactions.keyTraps[1]"
           ]
         },
         {
@@ -8103,7 +8257,7 @@
           "id": "ask2",
           "askIndex": 2,
           "revealFrom": [
-            "interactions.keyTraps[1]"
+            "interactions.keyTraps[0]"
           ]
         }
       ]
@@ -8126,6 +8280,10 @@
       },
       "fdaIndications": [
         "Anxiety disorders and short-term relief of anxiety"
+      ],
+      "contraindications": [
+        "Acute narrow-angle glaucoma. The injection labels add sleep apnea, severe respiratory insufficiency unless ventilated, premature infants, and injection into an artery",
+        "Past hypersensitivity to any benzodiazepine"
       ],
       "boxedWarning": {
         "present": true,
@@ -8207,7 +8365,6 @@
       "interactions": {
         "cyp": {},
         "keyTraps": [
-          "Contraindicated in acute narrow-angle glaucoma.",
           "Opioids, alcohol and other sedatives increase respiratory-depression risk.",
           "Valproate and probenecid reduce lorazepam clearance; pharmacy must assess adjustment and monitoring.",
           "Glucuronidation does not remove hepatic encephalopathy or severe hepatic insufficiency precautions."
@@ -8273,7 +8430,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "lorazepam",
@@ -8350,7 +8508,7 @@
           "inpatientUses[2]",
           "interactions.cyp",
           "interactions.keyTraps",
-          "interactions.keyTraps[1]",
+          "interactions.keyTraps[0]",
           "mechanism.t1",
           "monitoring",
           "monitoring.baseline",
@@ -8359,8 +8517,7 @@
           "pearls.t2",
           "pk",
           "populations",
-          "populations.hepatic",
-          "interactions.keyTraps[0]"
+          "populations.hepatic"
         ],
         "upstreamDiscrepancies": [
           {
@@ -8414,6 +8571,11 @@
       "fdaIndications": [
         "Panic disorder",
         "Seizure disorders (Lennox-Gastaut, akinetic, myoclonic, absence)"
+      ],
+      "contraindications": [
+        "Significant liver disease",
+        "Acute narrow-angle glaucoma",
+        "Past sensitivity to any benzodiazepine"
       ],
       "boxedWarning": {
         "present": true,
@@ -8487,7 +8649,6 @@
           ]
         },
         "keyTraps": [
-          "Contraindicated in significant liver disease and in acute narrow-angle glaucoma.",
           "Opioids, alcohol, and other sedatives",
           "In hepatic impairment, reach for a LOT drug (Lorazepam, Oxazepam, Temazepam) \u2014 glucuronidation is preserved in cirrhosis; the oxidative CYP450 pathway (chlordiazepoxide, diazepam) is not."
         ]
@@ -8544,7 +8705,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "clonazepam",
@@ -8632,10 +8794,9 @@
           "familyExplainer.text",
           "inpatientUses[0]",
           "interactions.cyp",
-          "interactions.keyTraps[1]",
+          "interactions.keyTraps[0]",
           "mechanism.t1",
-          "monitoring",
-          "interactions.keyTraps[0]"
+          "monitoring"
         ],
         "upstreamDiscrepancies": [
           {
@@ -8692,6 +8853,9 @@
         "Acute alcohol withdrawal",
         "Adjunct for skeletal muscle spasm",
         "Adjunct in seizure disorders (not recommended as maintenance monotherapy)"
+      ],
+      "contraindications": [
+        "Acute narrow-angle glaucoma. Most oral labels add myasthenia gravis, sleep apnea, severe respiratory or hepatic insufficiency, and infants under 6 months"
       ],
       "boxedWarning": {
         "present": true,
@@ -8835,7 +8999,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-12-29",
         "labelReceipt": "diazepam",
@@ -9005,6 +9170,9 @@
         "Withdrawal symptoms of acute alcoholism",
         "Preoperative apprehension and anxiety"
       ],
+      "contraindications": [
+        "The label lists none beyond hypersensitivity."
+      ],
       "boxedWarning": {
         "present": true,
         "summary": "Concomitant opioids can cause profound sedation, respiratory depression, coma, and death; abuse, misuse, and addiction; dependence and withdrawal reactions."
@@ -9116,7 +9284,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "class": "J"
+          "class": "J",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "chlordiazepoxide",
@@ -9215,6 +9384,11 @@
         "Pruritus",
         "Sedation before and after anesthesia"
       ],
+      "contraindications": [
+        "Prolonged QT interval",
+        "Early pregnancy",
+        "Past hypersensitivity to hydroxyzine, cetirizine or levocetirizine"
+      ],
       "boxedWarning": {
         "present": false
       },
@@ -9274,7 +9448,6 @@
       "interactions": {
         "cyp": {},
         "keyTraps": [
-          "Contraindicated with a prolonged QT interval and in early pregnancy.",
           "Other anticholinergics",
           "Other QT-prolonging agents"
         ]
@@ -9328,7 +9501,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "hydroxyzine",
@@ -9394,14 +9568,13 @@
           "familyExplainer.text",
           "inpatientUses[0]",
           "interactions.cyp",
+          "interactions.keyTraps[0]",
           "interactions.keyTraps[1]",
-          "interactions.keyTraps[2]",
           "mechanism.t1",
           "monitoring",
           "pearls",
           "pearls.t1[0]",
           "pearls.t2[0]",
-          "interactions.keyTraps[0]",
           "adverseEffects.dangerous[0].recognize"
         ],
         "upstreamDiscrepancies": [
@@ -9457,6 +9630,9 @@
         "Occasional sleeplessness (OTC)",
         "Allergy symptoms (OTC)",
         "Injection: allergic reactions, motion sickness and parkinsonism when the oral form will not do"
+      ],
+      "contraindications": [
+        "The linked label has no contraindications section."
       ],
       "boxedWarning": {
         "present": false
@@ -9514,7 +9690,8 @@
           ]
         },
         "keyTraps": [
-          "Other anticholinergics (benztropine, TCAs, antihistamines)"
+          "Other anticholinergics (benztropine, TCAs, antihistamines)",
+          "The injection labels contraindicate it in newborns, premature infants and breastfeeding, and say not to use it as a local anesthetic."
         ]
       },
       "populations": {
@@ -9567,7 +9744,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "class": "J"
+          "class": "J",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "diphenhydramine",
@@ -9662,6 +9840,9 @@
       "fdaIndications": [
         "Adjunct in parkinsonism",
         "Drug-induced extrapyramidal disorders (not tardive dyskinesia)"
+      ],
+      "contraindications": [
+        "Children under 3 years"
       ],
       "boxedWarning": {
         "present": false
@@ -9760,7 +9941,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "class": "J"
+          "class": "J",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "benztropine",
@@ -9851,6 +10033,11 @@
         "Hypertrophic subaortic stenosis",
         "Immediate-release tablets also: atrial fibrillation rate control, essential tremor, and after myocardial infarction"
       ],
+      "contraindications": [
+        "Asthma",
+        "Sinus bradycardia, or heart block greater than first degree",
+        "Cardiogenic shock"
+      ],
       "boxedWarning": {
         "present": false
       },
@@ -9928,7 +10115,6 @@
           ]
         },
         "keyTraps": [
-          "Contraindicated in asthma, sinus bradycardia, heart block greater than first degree, and cardiogenic shock.",
           "2D6 inhibitors (fluoxetine, paroxetine, bupropion) raise levels",
           "Masks hypoglycemia symptoms in diabetes"
         ]
@@ -9986,7 +10172,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "propranolol",
@@ -10068,12 +10255,11 @@
           "familyExplainer.text",
           "inpatientUses[2]",
           "interactions.cyp",
+          "interactions.keyTraps[0]",
           "interactions.keyTraps[1]",
-          "interactions.keyTraps[2]",
           "mechanism.t1",
           "monitoring",
-          "pearls.t2[0]",
-          "interactions.keyTraps[0]"
+          "pearls.t2[0]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -10114,7 +10300,7 @@
           "id": "ask1",
           "askIndex": 1,
           "revealFrom": [
-            "interactions.keyTraps[0]",
+            "contraindications",
             "adverseEffects.dangerous[0]"
           ]
         },
@@ -10145,6 +10331,9 @@
       },
       "fdaIndications": [
         "Opioid dependence (sublingual buprenorphine/naloxone)"
+      ],
+      "contraindications": [
+        "Past hypersensitivity to buprenorphine or naloxone"
       ],
       "boxedWarning": {
         "present": false
@@ -10281,7 +10470,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "buprenorphine",
@@ -10431,6 +10621,11 @@
         "Detoxification and maintenance treatment of opioid addiction (OTP-dispensed)",
         "Severe pain requiring an opioid (tablets)"
       ],
+      "contraindications": [
+        "Significant respiratory depression",
+        "Acute or severe asthma without monitoring or resuscitation equipment",
+        "Known or suspected bowel obstruction, including paralytic ileus"
+      ],
       "boxedWarning": {
         "present": true,
         "summary": "Life-threatening respiratory depression and QT prolongation; respiratory depression and death with benzodiazepines or other CNS depressants; accidental ingestion; abuse potential; CYP interactions. OUD treatment only through certified programs."
@@ -10502,7 +10697,6 @@
           ]
         },
         "keyTraps": [
-          "Contraindicated in significant respiratory depression, in acute or severe asthma without monitoring or resuscitation equipment, and in known or suspected bowel obstruction, including paralytic ileus.",
           "Benzodiazepines, alcohol and other CNS depressants add to the risk of respiratory depression and death. Manage the risk; the label says not to deny methadone treatment on that basis alone.",
           "Other QT-prolonging agents, including antipsychotics",
           "CYP inducers (carbamazepine) precipitate withdrawal; inhibitors raise levels"
@@ -10562,7 +10756,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "methadone",
@@ -10659,11 +10854,10 @@
           "dosing.titration",
           "familyExplainer.text",
           "interactions.cyp",
+          "interactions.keyTraps[1]",
           "interactions.keyTraps[2]",
-          "interactions.keyTraps[3]",
           "mechanism.t1",
           "interactions.keyTraps[0]",
-          "interactions.keyTraps[1]",
           "adverseEffects.dangerous[1].recognize"
         ],
         "upstreamDiscrepancies": [
@@ -10716,6 +10910,12 @@
       "fdaIndications": [
         "Alcohol dependence",
         "Blockade of exogenous opioids (opioid dependence, after detoxification)"
+      ],
+      "contraindications": [
+        "Taking opioid pain medicine",
+        "Current opioid dependence, including methadone or buprenorphine treatment",
+        "Acute opioid withdrawal",
+        "A failed naloxone challenge, or a positive urine screen for opioids"
       ],
       "boxedWarning": {
         "present": false
@@ -10847,7 +11047,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "naltrexone",
@@ -10978,6 +11179,9 @@
       "fdaIndications": [
         "Maintenance of abstinence in alcohol dependence (started once abstinent)"
       ],
+      "contraindications": [
+        "Severe renal impairment (creatinine clearance 30 mL/min or below)"
+      ],
       "boxedWarning": {
         "present": false
       },
@@ -11092,7 +11296,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "acamprosate",
@@ -11235,6 +11440,9 @@
       "fdaIndications": [
         "Reduces withdrawal symptoms, including craving, when quitting smoking (OTC)"
       ],
+      "contraindications": [
+        "The linked label has no contraindications section."
+      ],
       "boxedWarning": {
         "present": false
       },
@@ -11346,7 +11554,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "nicotine-replacement",
@@ -11477,6 +11686,9 @@
       "fdaIndications": [
         "Aid to smoking cessation"
       ],
+      "contraindications": [
+        "Past serious hypersensitivity or skin reaction to varenicline"
+      ],
       "boxedWarning": {
         "present": false
       },
@@ -11587,7 +11799,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "varenicline",
@@ -11717,6 +11930,9 @@
       "fdaIndications": [
         "Hypertension"
       ],
+      "contraindications": [
+        "Past hypersensitivity to prazosin or another quinazoline"
+      ],
       "boxedWarning": {
         "present": false
       },
@@ -11827,7 +12043,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "prazosin",
@@ -11963,6 +12180,9 @@
       "fdaIndications": [
         "Hypertension (immediate-release tablets; extended-release products carry an ADHD indication)"
       ],
+      "contraindications": [
+        "The label lists none beyond hypersensitivity."
+      ],
       "boxedWarning": {
         "present": false
       },
@@ -12069,7 +12289,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "class": "J"
+          "class": "J",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "clonidine",
@@ -12150,6 +12371,9 @@
       "fdaIndications": [
         "ADHD (ages 6 and older and adults)",
         "Narcolepsy"
+      ],
+      "contraindications": [
+        "With an MAOI, or within 14 days of stopping one"
       ],
       "boxedWarning": {
         "present": true,
@@ -12273,7 +12497,8 @@
           "pearls": "J",
           "attendingAsks": "J",
           "familyExplainer.text": "J",
-          "familyExplainer.handoutRef": "R"
+          "familyExplainer.handoutRef": "R",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-09-29",
         "labelReceipt": "methylphenidate",
@@ -12425,6 +12650,10 @@
       "fdaIndications": [
         "Management of anxiety disorders or short-term relief of symptoms of anxiety"
       ],
+      "contraindications": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping buspirone"
+      ],
       "boxedWarning": {
         "present": false
       },
@@ -12514,7 +12743,8 @@
           "adverseEffects": "J",
           "interactions": "J",
           "attendingAsks": "J",
-          "familyExplainer.text": "J"
+          "familyExplainer.text": "J",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-10-02",
         "labelReceipt": "buspirone",
@@ -12572,6 +12802,11 @@
       },
       "fdaIndications": [
         "Obsessive-compulsive disorder (selected extended-release label; adult efficacy established)"
+      ],
+      "contraindications": [
+        "With thioridazine, tizanidine, pimozide, alosetron or ramelteon",
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping fluvoxamine"
       ],
       "boxedWarning": {
         "present": true,
@@ -12671,7 +12906,8 @@
           "adverseEffects": "J",
           "interactions": "J",
           "attendingAsks": "J",
-          "familyExplainer.text": "J"
+          "familyExplainer.text": "J",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-10-02",
         "labelReceipt": "fluvoxamine",
@@ -12731,6 +12967,12 @@
       },
       "fdaIndications": [
         "Obsessions and compulsions in obsessive-compulsive disorder"
+      ],
+      "contraindications": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping clomipramine",
+        "Recovery from a recent heart attack",
+        "Past hypersensitivity to a tricyclic antidepressant"
       ],
       "boxedWarning": {
         "present": true,
@@ -12834,7 +13076,8 @@
           "adverseEffects": "J",
           "interactions": "J",
           "attendingAsks": "J",
-          "familyExplainer.text": "J"
+          "familyExplainer.text": "J",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-10-02",
         "labelReceipt": "clomipramine",
@@ -12894,6 +13137,9 @@
       },
       "fdaIndications": [
         "Emergency treatment of known or suspected opioid overdose (selected nasal product)"
+      ],
+      "contraindications": [
+        "The linked label has no contraindications section."
       ],
       "boxedWarning": {
         "present": false
@@ -12982,7 +13228,8 @@
           "adverseEffects": "J",
           "interactions": "J",
           "attendingAsks": "J",
-          "familyExplainer.text": "J"
+          "familyExplainer.text": "J",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-10-02",
         "labelReceipt": "naloxone",
@@ -13043,6 +13290,9 @@
       "fdaIndications": [
         "Tardive dyskinesia in adults",
         "Chorea associated with Huntington disease in adults"
+      ],
+      "contraindications": [
+        "The label lists none beyond hypersensitivity."
       ],
       "boxedWarning": {
         "present": true,
@@ -13141,7 +13391,8 @@
           "adverseEffects": "J",
           "interactions": "J",
           "attendingAsks": "J",
-          "familyExplainer.text": "J"
+          "familyExplainer.text": "J",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-10-02",
         "labelReceipt": "valbenazine",
@@ -13202,6 +13453,13 @@
       "fdaIndications": [
         "Chorea associated with Huntington disease in adults",
         "Tardive dyskinesia in adults"
+      ],
+      "contraindications": [
+        "Huntington disease with suicidality, or with untreated or undertreated depression",
+        "Hepatic impairment",
+        "With reserpine, or within 20 days of stopping it",
+        "With an MAOI, or within 14 days of stopping one",
+        "With tetrabenazine or valbenazine"
       ],
       "boxedWarning": {
         "present": true,
@@ -13298,7 +13556,8 @@
           "adverseEffects": "J",
           "interactions": "J",
           "attendingAsks": "J",
-          "familyExplainer.text": "J"
+          "familyExplainer.text": "J",
+          "contraindications": "L"
         },
         "labelVerifiedOn": "2026-10-02",
         "labelReceipt": "deutetrabenazine",

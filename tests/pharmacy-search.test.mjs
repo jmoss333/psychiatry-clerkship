@@ -219,6 +219,19 @@ test('tiers: the student view is a subset of the resident view, which is every s
   }
 });
 
+test('"Do not use" sits right after the uses, for students too, and says what the card says', () => {
+  for (const a of FEED.agents) {
+    const student = P.rxTierSections(a, 't1');
+    const at = student.findIndex((s) => s.key === 'donotuse');
+    assert.equal(student[at - 1].key, 'uses', a.id);
+    assert.deepEqual(student[at].items.map((x) => x.text), a.contraindications, a.id);
+  }
+  const grid = P.rxCompareRows([byId('haloperidol'), byId('sertraline')]);
+  assert.deepEqual(grid.rows.find((r) => r.label === 'Do not use').values,
+    [byId('haloperidol').contraindications, byId('sertraline').contraindications]);
+  assert.ok(P.rxFilterAgents(FEED, 'pheochromocytoma', '').some((a) => a.id === 'phenelzine'));
+});
+
 test('the family flip is the reviewed family text and its handout reference, nothing more', () => {
   const li = byId('lithium');
   const f = P.rxFamilyFlip(li);
@@ -244,7 +257,7 @@ test('the compare grid: 2 to 4 stamped drugs, every cell a reviewed field or a d
   assert.deepEqual(row('Dangerous adverse effects')[0], byId('haloperidol').adverseEffects.dangerous.map((d) => d.name));
   assert.deepEqual(row('Before the first dose')[1], byId('olanzapine').monitoring.baseline);
   assert.deepEqual(row('Boxed warning'), ['Yes', 'Yes']);
-  const sparse = P.rxCompareRows([{ ...stamped(byId('lithium')), flags: {}, pk: {}, interactions: {}, adverseEffects: {}, monitoring: {} }, byId('sertraline')]);
+  const sparse = P.rxCompareRows([{ ...stamped(byId('lithium')), contraindications: [], flags: {}, pk: {}, interactions: {}, adverseEffects: {}, monitoring: {} }, byId('sertraline')]);
   for (const r of sparse.rows) {
     const v = r.values[0];
     assert.ok(v === '—' || v === 'Yes' || v === 'No' || (Array.isArray(v) && v[0] === '—'), `${r.label} reads a dash when empty`);

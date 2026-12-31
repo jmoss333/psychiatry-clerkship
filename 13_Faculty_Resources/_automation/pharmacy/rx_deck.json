@@ -23,6 +23,23 @@
       "drug": "clozapine",
       "generic": "clozapine",
       "group": "antipsychotic",
+      "id": "RX#clozapine#contra",
+      "kind": "default",
+      "prompt": "Who should not get this drug?",
+      "reveal": [
+        {
+          "label": "Do not use",
+          "from": "contraindications",
+          "lines": [
+            "The label lists none beyond hypersensitivity."
+          ]
+        }
+      ]
+    },
+    {
+      "drug": "clozapine",
+      "generic": "clozapine",
+      "group": "antipsychotic",
       "id": "RX#clozapine#baseline",
       "kind": "default",
       "prompt": "Name the baseline workup before the first dose.",
@@ -167,6 +184,23 @@
           "from": "boxedWarning.summary",
           "lines": [
             "Lithium toxicity is closely related to serum lithium levels and can occur close to the therapeutic range; prompt serum level measurement must be available."
+          ]
+        }
+      ]
+    },
+    {
+      "drug": "lithium",
+      "generic": "lithium carbonate",
+      "group": "mood-stabilizer",
+      "id": "RX#lithium#contra",
+      "kind": "default",
+      "prompt": "Who should not get this drug?",
+      "reveal": [
+        {
+          "label": "Do not use",
+          "from": "contraindications",
+          "lines": [
+            "The linked label has no contraindications section."
           ]
         }
       ]
