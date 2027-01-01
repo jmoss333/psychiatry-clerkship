@@ -5,7 +5,9 @@
 <title>Five moments on the unit | Learner Visual Studio</title>
 <style>
 :root{color-scheme:light;--ink:#192b31;--muted:#465e64;--canvas:#f6f4ee;--paper:#fffdf8;--line:#becbc7;--accent:#17584e;--tint:#dfede6;--warm:#eee4d0}*{box-sizing:border-box}
-body{margin:0;background:var(--canvas);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}.wrap{max-width:72rem;margin:auto;padding:0 clamp(.9rem,4vw,3.5rem)}header{background:#193e3b;color:white;padding:2.2rem 0 1.9rem;border-bottom:.4rem solid #a5c8ad}h1,h2,h3{font-family:Georgia,serif;line-height:1.13}h1{font-size:clamp(2.5rem,7vw,4.8rem);margin:.25rem 0 .8rem;letter-spacing:-.035em}h2{font-size:clamp(1.7rem,4vw,2.45rem);margin:.28rem 0 .6rem}h3{font-size:1.27rem;margin:0}p{margin:.5rem 0}small,.eyebrow{font-weight:750;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}header p{max-width:67ch}nav{display:flex;gap:.5rem;flex-wrap:wrap;padding:1rem 0}a{color:var(--accent);text-underline-offset:.2em}nav a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .65rem;border:1px solid var(--line);border-radius:99px;background:var(--paper)}article{margin:0 0 1.15rem; padding:clamp(1rem,4vw,2rem);background:var(--paper);border:1px solid var(--line);border-radius:1.1rem;scroll-margin:1rem}article>.eyebrow{color:var(--accent)}.scene{color:var(--muted);max-width:73ch}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;list-style:none;margin:1rem 0;padding:0}.tile{min-height:6.5rem;border:1px solid var(--line);border-radius:.65rem;padding:.85rem;background:var(--canvas);overflow-wrap:anywhere}.tile span{display:block;color:var(--muted);font-size:.87rem;margin-top:.32rem}.tile[data-active="true"]{border:2px solid var(--accent);background:var(--tint);padding:calc(.85rem - 1px)}.tile[data-active="true"]::after{content:"In focus";display:block;font-size:.77rem;font-weight:750;margin-top:.35rem;color:var(--accent)}.timeline .tile{border-top:.33rem solid var(--accent)}.timeline .tile[data-active="true"]{border-top-width:.33rem}.lanes .tile{border-left:.33rem solid var(--accent)}.lanes .tile[data-active="true"]{border-left-width:.33rem}.loop .tile{border-radius:1.4rem}.bridge .tile:first-child,.bridge .tile:last-child{background:var(--warm)}.bridge .tile[data-active="true"]{background:var(--tint)}.choices{display:flex;flex-wrap:wrap;gap:.45rem;margin:.65rem 0}button{font:inherit;cursor:pointer;min-height:44px;background:white;color:var(--ink);border:1px solid #678079;border-radius:.55rem;padding:.48rem .72rem;text-align:left}button[aria-pressed="true"]{background:var(--accent);color:white;border-color:var(--accent)}:focus-visible{outline:3px solid #875629;outline-offset:3px}.feedback{min-height:4.5rem;border-radius:.55rem;background:var(--tint);padding:.75rem;margin:.8rem 0 .55rem}.feedback p{margin:.2rem 0}.compare{margin:.55rem 0}.compare summary{cursor:pointer;min-height:44px;align-content:center;color:var(--accent);font-weight:720}.compare ul{padding-left:1.35rem}.compare li{margin:.5rem 0}.reset{font-size:.9rem;color:var(--accent)}footer{padding:0 0 2rem;color:var(--muted)}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+body{margin:0;background:var(--canvas);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}.wrap{max-width:72rem;margin:auto;padding:0 clamp(.9rem,4vw,3.5rem)}header{background:#193e3b;color:white;padding:2.2rem 0 1.9rem;border-bottom:.4rem solid #a5c8ad}h1,h2,h3{font-family:Georgia,serif;line-height:1.13}h1{font-size:clamp(2.5rem,7vw,4.8rem);margin:.25rem 0 .8rem;letter-spacing:-.035em}h2{font-size:clamp(1.7rem,4vw,2.45rem);margin:.28rem 0 .6rem}h3{font-size:1.27rem;margin:0}p{margin:.5rem 0}small,.eyebrow{font-weight:750;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}header p{max-width:67ch}nav{display:flex;gap:.5rem;flex-wrap:wrap;padding:1rem 0}a{color:var(--accent);text-underline-offset:.2em}nav a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .65rem;border:1px solid var(--line);border-radius:99px;background:var(--paper)}article{margin:0 0 1.15rem; padding:clamp(1rem,4vw,2rem);background:var(--paper);border:1px solid var(--line);border-radius:1.1rem;scroll-margin:1rem}article>.eyebrow{color:var(--accent)}.scene{color:var(--muted);max-width:73ch}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;list-style:none;margin:1rem 0;padding:0}.tile{min-height:6.5rem;border:1px solid var(--line);border-radius:.65rem;padding:.85rem;background:var(--canvas);overflow-wrap:anywhere}.tile span{display:block;color:var(--muted);font-size:.87rem;margin-top:.32rem}.tile[data-active="true"]{border:2px solid var(--accent);background:var(--tint);padding:calc(.85rem - 1px)}.tile[data-active="true"]::after{content:"In focus";display:block;font-size:.77rem;font-weight:750;margin-top:.35rem;color:var(--accent)}.timeline .tile{border-top:.33rem solid var(--accent)}.timeline .tile[data-active="true"]{border-top-width:.33rem}.lanes .tile{border-left:.33rem solid var(--accent)}.lanes .tile[data-active="true"]{border-left-width:.33rem}.loop .tile{border-radius:1.4rem}.bridge .tile:first-child,.bridge .tile:last-child{background:var(--warm)}.bridge .tile[data-active="true"]{background:var(--tint)}.choices{display:flex;flex-wrap:wrap;gap:.45rem;margin:.65rem 0}button{font:inherit;cursor:pointer;min-height:44px;background:white;color:var(--ink);border:1px solid #678079;border-radius:.55rem;padding:.48rem .72rem;text-align:left}button[aria-pressed="true"]{background:var(--accent);color:white;border-color:var(--accent)}:focus-visible{outline:3px solid #875629;outline-offset:3px}.feedback{min-height:4.5rem;border-radius:.55rem;background:var(--tint);padding:.75rem;margin:.8rem 0 .55rem}.feedback p{margin:.2rem 0}.compare{margin:.55rem 0}.compare summary{cursor:pointer;min-height:44px;align-content:center;color:var(--accent);font-weight:720}.compare ul{padding-left:1.35rem}.compare li{margin:.5rem 0}.reset{font-size:.9rem;color:var(--accent)}footer{padding:0 0 2rem;color:var(--muted)}.rail{margin:1rem 0;padding:.6rem .5rem .4rem;border:1px solid var(--line);border-radius:.65rem;background:var(--canvas)}.rail svg{display:block;width:100%;height:auto;color:var(--ink);overflow:visible}.rail text{font:600 11.5px system-ui,sans-serif;fill:currentColor}.rail .rail-title{font-weight:750;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;fill:var(--accent)}.rail .tick{font-weight:500;fill:var(--muted)}.rail .axis{stroke:var(--line);stroke-width:2}.rail .mark{stroke:currentColor;stroke-width:2;fill:var(--paper)}.rail .mark.solid{fill:currentColor}.rail .mark.slot,.rail .mark.unplaced{stroke-dasharray:3 3}.rail .ring{fill:none;stroke:var(--accent);stroke-width:2.5}.rail .join{stroke:currentColor;stroke-width:1.5;stroke-dasharray:5 4;fill:none}.rail .moved{animation:rail-move .3s ease-out backwards;animation-delay:var(--delay,0s)}.rail .join{animation:rail-fade .3s ease-out backwards;animation-delay:var(--delay,0s)}@keyframes rail-move{from{transform:translate(var(--dx),var(--dy))}}@keyframes rail-fade{from{opacity:0}}.rail-key{display:flex;flex-wrap:wrap;gap:.2rem .9rem;list-style:none;margin:.35rem 0 0;padding:0;font-size:.82rem;color:var(--muted)}.rail-key svg{display:inline-block;width:.85rem;height:.85rem;vertical-align:-.08rem;margin-right:.3rem}.look{border-top:1px solid var(--line);padding-top:.35rem}
+@media(prefers-reduced-motion:reduce){.rail .moved,.rail .join{animation:none}}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:38rem){.board{grid-template-columns:1fr}.tile{min-height:auto}.choices{display:grid;grid-template-columns:1fr}.choices button{width:100%}}
 @media print{button,nav{display:none}header{background:white;color:var(--ink)}article{break-inside:avoid}}
 </style>
@@ -24,7 +26,15 @@ const cases = [
  ['Lead with the prior label',0,'“Leo keeps declining groups.”','This turns one documented label into a pattern and drops both new accounts.'],
  ['Lead with a sourced contrast',1,'“Yesterday’s note says Leo declined. Today he says he thought the room had changed. The nurse didn’t see him. I haven’t checked the notice yet.”','A listener can tell who said what and what is still open. The accounts do not have to agree to be handed off accurately.'],
  ['Treat absence as confirmation',2,'“The nurse confirmed he refused to go.”','Not seeing Leo is an observation, not evidence of his reason for missing group.']]},
- {id:'time',type:'timeline',kicker:'03 · Chart review · Timeline',title:'Put the report in time',short:'Timeline',scene:'All three entries appear together in the chart. One gives the time a statement was entered; another gives the time the person says the event happened. Nothing here establishes a cause.',prompt:'Which entry belongs earliest on the event timeline?',nodes:[['7:15 · Reported event','Tess says the call woke her.'],['8:10 · Staff observation','Nurse saw Tess at breakfast.'],['10:20 · Entry time','Student records the earlier call.']],choices:[
+ {id:'time',type:'timeline',kicker:'03 · Chart review · Timeline',title:'Put the report in time',short:'Timeline',scene:'Two entries sit together in the chart, in the order they were written. Each carries two times: when it was entered, and when the thing it describes happened. Nothing here establishes a cause.',prompt:'Which entry belongs earliest on the event timeline?',nodes:[['7:15 · Reported event','Tess says the call woke her.'],['8:10 · Staff observation','Nurse saw Tess at breakfast.'],['10:20 · Entry time','Student records the earlier call.']],
+ rail:{name:'Two-clock timeline for Tess’s chart',compare:'In the chart, A was written first. In time, B’s event came first.',reset:'Exercise reset. Choose a response.',
+  entries:{A:{written:[8,25],event:[8,10],kind:'seen',label:'8:10 · nurse saw'},B:{written:[10,20],event:[7,15],kind:'reported',label:'~7:15 · Tess reports'}},
+  start:'Entry A, written by the nurse at 8:25. Entry B, written by the student at 10:20. Nothing is placed on the event line yet.',
+  states:[
+   {ring:['B'],asWritten:['B'],look:'The 10:20 marker dropped straight down. It is still a square: it marks when the note was written, not when anything happened.',sr:'Entry B placed at 10:20 as an entry time, not an event. Bottom line has no event before it.'},
+   {ring:['B','A'],placed:['B','A'],look:'The lines cross. The chart shows the nurse’s note first, but Tess’s reported event comes first in time.',sr:'Entry B, written at 10:20, moves back to about 7:15, reported by Tess. Entry A, written at 8:25, sits at 8:10, seen by the nurse. In time, B comes before A.'},
+   {ring:['A'],placed:['A'],unplaced:['B'],slot:true,look:'Something still sits unplaced in entry B. Its event time is earlier than 8:10.',sr:'Entry A placed at 8:10, seen by the nurse. Entry B is not yet placed and reports an earlier time.'}]},
+ choices:[
  ['The 10:20 chart entry',2,'The student entered the account at 10:20.','Entry time is useful for documentation, but it is not when Tess reports the call occurred.'],
  ['Tess’s report of the 7:15 call',0,'“Tess reports being woken by a call at about 7:15.”','This states the earliest event time and preserves its source. It does not establish why Tess was tired.'],
  ['The 8:10 observation',1,'“The nurse saw Tess at breakfast at 8:10.”','It is the earliest direct staff observation shown, not the earliest reported event.']]},
@@ -39,13 +49,62 @@ const cases = [
 ];
 const el=(tag,txt,cls)=>{const n=document.createElement(tag); if(txt)n.textContent=txt;if(cls)n.className=cls;return n};
 const nav=document.querySelector('#nav'),main=document.querySelector('#studio');
+// Two-clock rail (exercise 03). Output only: nothing in it takes focus or a tap.
+const SVG='http://www.w3.org/2000/svg';
+const svg=(tag,attrs,txt)=>{const n=document.createElementNS(SVG,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(txt)n.textContent=txt;return n};
+const TOP=46,BOTTOM=128,X0=24,X1=296,H0=7,H1=11;
+const xAt=([h,m])=>Math.round((X0+(h+m/60-H0)*(X1-X0)/(H1-H0))*10)/10;
+function buildRail(spec,id){
+ const fig=el('figure',null,'rail');fig.setAttribute('role','group');fig.setAttribute('aria-label',spec.name);
+ const pic=svg('svg',{viewBox:'0 0 320 198','aria-hidden':'true',focusable:'false'});
+ const fixed=svg('g'),live=svg('g');live.setAttribute('class','rail-live');
+ fixed.append(svg('text',{x:X0,y:13,class:'rail-title'},'When it was written'),svg('text',{x:X0,y:176,class:'rail-title'},'When it happened, and who says so'));
+ for(const y of [TOP,BOTTOM])fixed.append(svg('line',{x1:X0,y1:y,x2:X1,y2:y,class:'axis'}));
+ for(let h=H0;h<=H1;h++){const x=xAt([h,0]);for(const y of [TOP,BOTTOM])fixed.append(svg('line',{x1:x,y1:y-4,x2:x,y2:y+4,class:'axis'}));fixed.append(svg('text',{x,y:194,'text-anchor':'middle',class:'tick'},h+':00'))}
+ pic.append(fixed,live);
+ const words=el('p',null,'visually-hidden rail-words');
+ const key=el('ul',null,'rail-key');
+ for(const [shape,label] of [['square','Written in the chart'],['solid','Seen by staff'],['hollow','Reported by Tess']]){
+  const li=el('li'),mini=svg('svg',{viewBox:'0 0 14 14','aria-hidden':'true',focusable:'false'});
+  mini.append(shape==='square'?svg('rect',{x:2,y:2,width:10,height:10,class:'mark'}):svg('circle',{cx:7,cy:7,r:5,class:shape==='solid'?'mark solid':'mark'}));
+  li.append(mini,label);key.append(li)}
+ fig.append(pic,words,key);
+ const square=(x,y,cls)=>svg('rect',{x:x-6,y:y-6,width:12,height:12,class:cls||'mark'});
+ const draw=state=>{
+  const st=state||{},has=(list,k)=>(list||[]).includes(k);
+  live.replaceChildren();fig.dataset.state=state?String(spec.states.indexOf(state)):'start';
+  const order=st.ring||[];
+  for(const k of ['A','B']){
+   const e=spec.entries[k],wx=xAt(e.written),stamp=e.written[0]+':'+String(e.written[1]).padStart(2,'0');
+   if(has(st.ring,k))live.append(svg('rect',{x:wx-10,y:TOP-10,width:20,height:20,rx:3,class:'ring'}));
+   live.append(square(wx,TOP,has(st.unplaced,k)?'mark unplaced':'mark'));
+   live.append(svg('text',k==='A'?{x:wx,y:TOP-14,'text-anchor':'middle'}:{x:X1,y:TOP-14,'text-anchor':'end'},k+' · '+stamp+(has(st.unplaced,k)?' · not yet placed':'')));
+   const delay=(Math.max(order.indexOf(k),0)*.15)+'s';
+   const move=(node,x)=>{node.setAttribute('class','moved');node.style.setProperty('--dx',(wx-x)+'px');node.style.setProperty('--dy',(TOP-BOTTOM)+'px');node.style.setProperty('--delay',delay);return node};
+   const join=x=>{const j=svg('line',{x1:wx,y1:TOP+7,x2:x,y2:BOTTOM-7,class:'join'});j.style.setProperty('--delay',(parseFloat(delay)+.3)+'s');return j};
+   if(has(st.placed,k)){
+    const x=xAt(e.event),g=move(svg('g'),x);
+    g.append(svg('circle',{cx:x,cy:BOTTOM,r:6,class:e.kind==='seen'?'mark solid':'mark'}));
+    live.append(join(x),g,svg('text',k==='B'?{x:X0,y:BOTTOM+20}:{x:x-13,y:BOTTOM+35},e.label));
+   }
+   if(has(st.asWritten,k)){
+    const g=move(svg('g'),wx);g.append(square(wx,BOTTOM));
+    live.append(join(wx),g,svg('text',{x:X1,y:BOTTOM+20,'text-anchor':'end'},stamp+' · written, not an event'));
+   }
+  }
+  if(st.slot){const x=xAt([7,35]);live.append(svg('circle',{cx:x,cy:BOTTOM,r:6,class:'mark slot'}),svg('text',{x:X0,y:BOTTOM+20},'something earlier?'))}
+  words.textContent=state?st.sr:spec.start;
+ };
+ draw(null);return {fig,draw};
+}
 for(const item of cases){
  const link=el('a',item.short);link.href='#'+item.id;nav.append(link);
  const card=el('article');card.id=item.id;card.setAttribute('aria-labelledby',item.id+'-title');main.append(card);
  const title=el('h2',item.title);title.id=item.id+'-title';
  card.append(el('div',item.kicker,'eyebrow'),title,el('p',item.scene,'scene'));
- const visual=el('ol',null,'board '+item.type);visual.setAttribute('aria-label','Case diagram');
- const tiles=item.nodes.map(([label,detail])=>{const t=el('li',null,'tile');t.append(el('strong',label),el('span',detail));visual.append(t);return t});
+ const rail=item.rail?buildRail(item.rail,item.id):null;let current=-1;
+ const visual=rail?rail.fig:el('ol',null,'board '+item.type);if(!rail)visual.setAttribute('aria-label','Case diagram');
+ const tiles=rail?[]:item.nodes.map(([label,detail])=>{const t=el('li',null,'tile');t.append(el('strong',label),el('span',detail));visual.append(t);return t});
  const prompt=el('h3',item.prompt);prompt.id=item.id+'-prompt';
  const choices=el('div',null,'choices');choices.setAttribute('role','group');choices.setAttribute('aria-labelledby',prompt.id);
  const feedback=el('div',null,'feedback');feedback.id=item.id+'-feedback';feedback.setAttribute('role','status');feedback.setAttribute('aria-atomic','true');
@@ -58,12 +117,18 @@ for(const item of cases){
    btns.forEach((button,j)=>button.setAttribute('aria-pressed',String(j===i)));
    tiles.forEach((tile,j)=>tile.dataset.active=String(j===lane));
    const line=el('p');line.append(el('strong',response));
+   if(rail){
+    // A repeat tap re-announces the feedback but does not replay the motion.
+    const state=item.rail.states[i];if(current!==i)rail.draw(state);current=i;
+    const look=el('p',null,'look');look.append(el('strong','Look: '),state.look);
+    feedback.replaceChildren(line,el('p',debrief),look,el('span',state.sr,'visually-hidden'));return;
+   }
    feedback.replaceChildren(el('span','In focus: '+item.nodes[lane][0], 'visually-hidden'),line,el('p',debrief));
   });
   choices.append(b);return b;
  });
- const clear=()=>{btns.forEach(b=>b.setAttribute('aria-pressed','false'));tiles.forEach(t=>t.removeAttribute('data-active'));feedback.replaceChildren(el('p','Choose a response to see where it takes the conversation.'));compare.open=false};
- compare.append(list);reset.addEventListener('click',()=>{clear();btns[0].focus()});clear();
+ const clear=(note)=>{btns.forEach(b=>b.setAttribute('aria-pressed','false'));tiles.forEach(t=>t.removeAttribute('data-active'));if(rail){rail.draw(null);current=-1}feedback.replaceChildren(el('p',note||'Choose a response to see where it takes the conversation.'));compare.open=false};
+ compare.append(list);if(rail)compare.append(el('p',item.rail.compare,'compare-note'));reset.addEventListener('click',()=>{clear(rail&&item.rail.reset);btns[0].focus()});clear();
  card.append(visual,prompt,choices,feedback,compare,reset);
 }
 </script>
