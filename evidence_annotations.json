@@ -8172,7 +8172,7 @@
         "retrievedAt": "2026-12-31",
         "pmid": "39982143",
         "doi": "10.1097/CCM.0000000000006574",
-        "sourceSpan": "The task force was unable to issue recommendations on the administration of benzodiazepines to treat anxiety, and the use of antipsychotics to treat delirium."
+        "sourceSpan": "In adult patients admitted to the ICU, the task force issued conditional recommendations to use dexmedetomidine over propofol for sedation, provide enhanced mobilization/rehabilitation over usual mobilization/rehabilitation, and administer melatonin. The task force was unable to issue recommendations on the administration of benzodiazepines to treat anxiety, and the use of antipsychotics to treat delirium."
       },
       "claims": [
         {
@@ -8181,6 +8181,19 @@
           "claimTerms": [
             "unable to issue recommendations",
             "the use of antipsychotics to treat delirium"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        },
+        {
+          "claimId": "padis-2025-melatonin-conditional",
+          "claimText": "The 2025 focused update of the critical-care guideline conditionally recommends giving melatonin to adults in the ICU.",
+          "claimTerms": [
+            "In adult patients admitted to the ICU",
+            "conditional recommendations",
+            "administer melatonin"
           ],
           "direction": "descriptive",
           "usedBy": [
@@ -8501,10 +8514,11 @@
       "claims": [
         {
           "claimId": "postvention-agreement-and-untested-model",
-          "claimText": "A scoping review of 122 studies found that the literature converges on formal postvention protocols, training and education, and emotional and instrumental support, and recommended a controlled trial of its proposed model.",
+          "claimText": "A scoping review of 122 studies found that the literature converges on formal postvention protocols, training and education, and emotional and instrumental support, and recommended a controlled trial of its proposed model for military mental health clinicians.",
           "claimTerms": [
             "of which 122 were included",
             "converges on the need for formal postvention protocols",
+            "postvention model for military mental health clinicians",
             "recommend a controlled trial testing of its effectiveness"
           ],
           "direction": "descriptive",
