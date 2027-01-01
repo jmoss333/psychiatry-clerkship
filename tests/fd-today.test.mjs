@@ -816,8 +816,9 @@ const withPharmacy = { ...IDX, byRef: { ...IDX.byRef, 'pharmacy.html': { ref: 'p
 test('patient of the day: one per local calendar day, the same all day, and the list is walked in order', () => {
   const on = (day, h = 9) => F.fdDailyPatient(PATIENTS, new Date(2026, 7, day, h, 30).getTime()).id;
   assert.equal(on(10, 0), on(10, 23), 'the same patient from just after midnight to just before');
-  assert.deepEqual([...new Set([on(10), on(11), on(12)])].sort(), PATIENTS.map((p) => p.id), 'three days, three patients');
-  assert.equal(on(13), on(10), 'then round again');
+  const ids = PATIENTS.map((p) => p.id);
+  const first = ids.indexOf(on(10));
+  assert.deepEqual([10, 11, 12, 13].map((d) => on(d)), [0, 1, 2, 3].map((n) => ids[(first + n) % 3]), 'in list order, then round again');
   const spring = (day) => F.fdDailyPatient(PATIENTS, new Date(2027, 2, day, 12).getTime()).id;
   assert.equal(new Set([13, 14, 15].map(spring)).size, 3, 'a clock change skips and repeats nobody');
 });

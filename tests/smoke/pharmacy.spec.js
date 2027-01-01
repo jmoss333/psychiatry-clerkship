@@ -232,6 +232,23 @@ test('a patient link opens its own drill on that patient, and an unknown one cha
   await expect(page.locator('#rule-start')).toBeVisible();
 });
 
+test('the built home page lists exactly the patients the medication page offers', async ({ page, request, baseURL }) => {
+  // Nothing is pinned here: whatever is signed today, the two pages agree.
+  const shell = await (await request.get(`${baseURL}/`)).text();
+  const found = shell.match(/var FD_DAILY_PATIENTS=(.*);\n/);
+  expect(found, 'the build writes the list into the home page').toBeTruthy();
+  const listed = JSON.parse(found[1]);
+  await page.goto(`${baseURL}/tools/pharmacy.html`, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('button.drug').first()).toBeVisible();
+  const offered = (await page.locator('#ruleout, #checkfirst').allInnerTexts())
+    .reduce((sum, text) => sum + Number((text.match(/(\d+) patients? so far/) || [0, 0])[1]), 0);
+  expect(listed).toHaveLength(offered);
+  for (const { id, patient } of listed) {
+    await page.goto(`${baseURL}/tools/pharmacy.html?patient=${id}`, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('#rulepatient, #firstpatient')).toHaveText(patient);
+  }
+});
+
 test('the home page shows one patient a day, and opens the drill on that patient', async ({ page, request, baseURL }, testInfo) => {
   const data = await feed(request, baseURL);
   await withCards(page, data, ['quetiapine', 'olanzapine', 'lithium', 'valproate']);
