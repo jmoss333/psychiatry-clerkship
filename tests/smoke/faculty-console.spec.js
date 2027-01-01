@@ -3734,7 +3734,7 @@ test.describe('not published yet instead of Not found', () => {
 // All medication writes below terminate in a synthetic route fixture. Never use a
 // faculty credential or let an approval request reach the deployed service.
 test.describe('individual medication review', () => {
-  async function medicationFixture(page, { stale = false, needsSync = false, hostile = false } = {}) {
+  async function medicationFixture(page, { stale = false, needsSync = false, hostile = false, query = '' } = {}) {
     let snapshot = syntheticMedicationSnapshot(); snapshot.needsSync = needsSync;
     if (hostile) snapshot.registry.json.records[0].generic = '<img src=x onerror=alert(1)>';
     const posts = [];
@@ -3748,7 +3748,7 @@ test.describe('individual medication review', () => {
       snapshot = { ...snapshot, head: 'f'.repeat(40), registry: { ...snapshot.registry, json: next.registry } };
       await route.fulfill({ json: { ok: true, updated: 1, id: body.id, commit: `https://github.com/synthetic/repo/commit/${'f'.repeat(40)}` } });
     });
-    await page.goto('/medications.html');
+    await page.goto(`/medications.html${query}`);
     await page.getByLabel('Faculty key', { exact: true }).fill('synthetic-key');
     await page.getByRole('button', { name: 'Open medication reviews' }).click();
     await expect(page.getByRole('combobox', { name: 'Medication', exact: true })).toBeVisible();
@@ -3787,6 +3787,28 @@ test.describe('individual medication review', () => {
       if (process.env.MEDICATION_QA_DIR) await page.screenshot({ path: `${process.env.MEDICATION_QA_DIR}/${width}-${theme}-saved.png`, fullPage: true });
     });
   }
+  test('a link opens the medication it names, and the address follows the menu', async ({ page }) => {
+    const fixture = await medicationFixture(page, { query: '?drug=synthetic-two' });
+    await expect(page.locator('#medication-heading')).toHaveText('Synthetic medication two');
+    await expect(page.locator('#medication-picker')).toHaveValue('synthetic-two');
+    // The link only chooses a card: nothing is ticked, and approval still needs every box.
+    for (const box of await page.locator('[data-confirm]').all()) await expect(box).not.toBeChecked();
+    await expect(page.getByRole('button', { name: 'Approve this medication' })).toBeDisabled();
+    const first = await page.locator('#medication-picker option').first().getAttribute('value');
+    await page.locator('#medication-picker').selectOption(first);
+    await expect(page).toHaveURL(new RegExp(`/medications\\.html\\?drug=${first}$`));
+    await page.reload();
+    await expect(page.locator('#medication-picker')).toHaveValue(first);
+    expect(fixture.posts).toHaveLength(0);
+  });
+  test('a link to a medication that is not on the list says so and never shows its text as markup', async ({ page }) => {
+    await medicationFixture(page, { query: '?drug=%3Cimg%20src%3Dx%3E' });
+    await expect(page.getByRole('status')).toContainText('The medication in this link is not on the review list.');
+    await expect(page.locator('img')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Reload saved medications' }).click();
+    await expect(page.locator('#medication-picker')).toBeVisible();
+    await expect(page.getByRole('status')).toHaveCount(0);
+  });
   test('conflict requires reload and fresh confirmations; no success receipt is shown', async ({ page }) => {
     const fixture = await medicationFixture(page, { stale: true }); await confirmMedication(page);
     await page.getByRole('button', { name: 'Approve this medication' }).click();
