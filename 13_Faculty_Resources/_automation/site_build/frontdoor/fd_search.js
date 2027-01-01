@@ -79,12 +79,15 @@ function fdSearchAliasHit(item, query){
 /* Medication names add ordinary reading matches, never priority aliases or safety
    evidence. Whole names prevent look-alike/substring substitutions. An exact name
    can rank its overview first among ordinary readings; added clinical context
-   keeps the usual title/summary ranking (e.g. Ativan catatonia -> Catatonia). */
+   keeps the usual title/summary ranking (e.g. Ativan catatonia -> Catatonia). A
+   formulation after the name ("Wellbutrin XL") is part of the name, not context. */
+var FD_SEARCH_FORMULATION=/ (?:xl|xr|er|sr|cr|dr|ir|odt)$/;
 function fdSearchMedicationMatch(item, query){
   var q=fdSearchNormalize(query), terms=item.medicationTerms||[], match=0;
+  var name=q.replace(FD_SEARCH_FORMULATION,'');
   for(var i=0;i<terms.length;i++){
     var term=fdSearchNormalize(terms[i]);
-    if(term&&q===term) return 2;
+    if(term&&(q===term||name===term)) return 2;
     if(term&&(' '+q+' ').indexOf(' '+term+' ')!==-1) match=1;
   }
   return match;
