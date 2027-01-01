@@ -787,7 +787,7 @@ test('the Progress signpost text is derived from the key at render time', () => 
 // directly: the empty branch is the copy that pointed a learner at Settings, and it must stop
 // claiming no date is set once one is.
 test('the plan intensity copy is derived from the key, not from the plan snapshot', () => {
-  // Both helpers are single-line in the shell, so they are matched line-wise. A [\s\S]*? body
+  // shelfIntensityHtml is single-line in the shell, so it is matched line-wise. A [\s\S]*? body
   // match runs past the closing brace to the next two-space '}' and swallows half the file.
   const src = (shell.match(/^ {2}function shelfIntensityHtml\(shelf\)\{.*$/m) || [])[0];
   assert.ok(src, 'shelfIntensityHtml must stay extractable');
@@ -800,7 +800,7 @@ test('the plan intensity copy is derived from the key, not from the plan snapsho
   // And the caller must hand it the LIVE key. cw_plan_v1.shelfDate is a snapshot taken when the
   // plan was generated; fdLoadPlan returns a matching plan verbatim, so reading the snapshot means
   // the copy never changes when the learner changes the date -- not on close, not on reopen.
-  const cards = (shell.match(/^ {2}function renderPlanCards\(plan\)\{.*$/m) || [])[0];
+  const cards = (shell.match(/^ {2}function renderPlanCards\([^)]*\)\{[\s\S]*?\n {2}\}$/m) || [])[0];
   assert.ok(cards, 'renderPlanCards must stay extractable');
   assert.match(cards, /shelfIntensityHtml\(LS\('cw_shelf_date'\)\|\|''\)/,
     'the intensity line must read the one home, not plan.shelfDate');

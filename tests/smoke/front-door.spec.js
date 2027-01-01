@@ -2541,8 +2541,8 @@ test('Safety Kit, theme, and Progress remain usable and restore their invokers',
   await expect(safety).toBeFocused();
 
   // Two copies of the link exist (rail and phone column); CSS shows exactly one per width.
-  await expect(page.locator('[data-fd-progress]:visible')).toHaveCount(1);
-  await page.locator('[data-fd-progress]:visible').click();
+  await expect(page.locator('.fd-progresscard[data-fd-progress]:visible')).toHaveCount(1);
+  await page.locator('.fd-progresscard[data-fd-progress]:visible').click();
   await expect(page).toHaveURL(/\?page=__progress__$/);
   await expect(page.locator('#pgRoot')).toBeVisible();
   await page.locator('.fd-reader__back[data-fd-back]').click();
@@ -8566,10 +8566,10 @@ test('One Thing First A2: clear the dues and Continue leads, with the rows below
   await expect(page.locator('.fd-primary')).toHaveCount(0);
   await expect(page.locator('.fd-continue:not(.is-secondary)')).toHaveCount(1);
   await expect(page.locator('.fd-now.fd-now--week .fd-continue')).toHaveCount(1);
-  // Now card · offline receipt · "Also today" · its rows (planner, saved questions) · chooser · week.
+  // Now card · offline receipt · plan card · "Also today" · its rows (planner, saved questions) · chooser · week.
   // (The exam-date nudge, present on the exam path only, sits between the chooser and the week.)
-  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('.fd-today__main > *')].map(el => el.className.split(' ')[0]).filter(c => c !== 'fd-today__exam').slice(0, 6)))
-    .toEqual(['fd-now', 'fd-offline', 'fd-sectionhead', 'fd-alsolist', 'fd-purpose', 'fd-listhead']);
+  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('.fd-today__main > *')].map(el => el.className.split(' ')[0]).filter(c => c !== 'fd-today__exam').slice(0, 7)))
+    .toEqual(['fd-now', 'fd-offline', 'fd-plancard', 'fd-sectionhead', 'fd-alsolist', 'fd-purpose', 'fd-listhead']);
   await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('.fd-alsolist .fd-also__row > *:first-child')].map(el => el.className.split(' ')[0])))
     .toEqual(['fd-study-planner', 'fd-capture']);
   await otfExpectPrimaryIsFirstFocusable(page);
@@ -11462,6 +11462,62 @@ test('formative placement keeps scoring and genuine practice precedence on retak
   await expectHealthy(page);
 });
 
+
+// "Your plan" (2027-01-01): the door on This week, the plan it builds, and Back.
+test('Build my plan goes from This week to a plan that updates with practice, and Back returns',async({page},info)=>{
+  const pool=(await (await requestGetWithRetry(page.request,'/pretest_pool.json')).json()).items;
+  await seedApp(page,info);await page.goto('/');
+  await expect(page.locator('.fd-today')).toBeVisible();
+  const card=page.locator('.fd-plancard');
+  await expect(card).toHaveCount(1);await expect(card).toContainText('Build my plan');
+  await otfExpectOnePrimary(page);
+  await card.click();
+  await expect(page).toHaveURL(/\?page=__progress__$/);
+  await expect(page.locator('#ptRoot')).toBeVisible();
+  for(let i=0;i<pool.length;i++){
+    const option=pool[i].options.find(o=>i===0?!o.c:o.c).key;
+    await page.locator(`.pt-opt[data-qi="${i}"][data-key="${option}"]`).click();
+  }
+  await page.locator('[data-pt="submit"]').click();
+  const results=page.locator('#ptRoot');
+  await expect(results.getByRole('heading',{name:'Your next step',exact:true})).toBeVisible();
+  await expect(results.locator('.fd-plannext .hm-btn')).toHaveCount(1);
+  await expect(results.locator('.fd-planarea.is-start li').first()).toBeVisible();
+  await expect(results.locator('.fd-planweek')).toHaveCount(audience(info).weekCount);
+  await expect(results.locator('.fd-planweek[open]')).toHaveCount(1);
+  expect(await results.innerText()).not.toMatch(/\d%/);
+  for(const width of [1280,320]){
+    await page.setViewportSize({width,height:900});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+  await page.goBack();
+  await expect(card).toContainText('Your focus this week');
+  await otfExpectOnePrimary(page);
+  await card.click();
+  await expect(page.locator('#planRoot')).toBeVisible();
+  await expect(page.locator('#planRoot .fd-planarea.is-start')).toHaveCount(1);
+  const stored=await page.evaluate(()=>localStorage.getItem('cw_plan_v1'));
+  // Back then Forward is ordinary Progress, and the card opens the plan again.
+  await page.goBack();await expect(card).toBeVisible();
+  await page.goForward();await expect(page.locator('#pgRoot')).toBeVisible();
+  await page.goBack();await card.click();await expect(page.locator('#planRoot')).toBeVisible();
+  // Answer the missed question correctly in the real practice tool: nothing stays flagged, no retake.
+  await page.locator('.fd-plannext [data-practice]').click();
+  await expect(page).toHaveURL(/tool=question-bank-practice\.html/);
+  const tool=page.frameLocator('iframe[src*="question-bank-practice"]');
+  await tool.locator('#redoMissesBtn').click();
+  await tool.locator('.conf-btn.likely').click();
+  await tool.locator(`.opt[data-key="${pool[0].options.find(o=>o.c).key}"]`).click();
+  await expect.poll(()=>page.evaluate(id=>JSON.parse(localStorage.getItem('cw_qb_v1'))[id].correct,pool[0].id)).toBe(true);
+  await page.locator('[data-fd-tab="today"]:visible').click();await card.click();
+  await expect(page.locator('#planRoot')).toBeVisible();
+  await expect(page.locator('#planRoot .fd-planarea.is-start')).toHaveCount(0);
+  expect(await page.evaluate(()=>localStorage.getItem('cw_plan_v1'))).toBe(stored);
+  // The ordinary Progress link still opens Progress itself.
+  await page.goBack();await page.locator('.fd-progresscard[data-fd-progress]:visible').click();
+  await expect(page.locator('#pgRoot')).toBeVisible();
+  await expectHealthy(page);
+});
 
 test('formative placement delayed loading cannot erase a newer reopened attempt',async({page},info)=>{
   await seedApp(page,info);
