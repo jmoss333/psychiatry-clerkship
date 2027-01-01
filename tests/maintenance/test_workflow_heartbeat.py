@@ -330,6 +330,7 @@ class WorkflowHeartbeatTests(unittest.TestCase):
                 "maintenance-queue-runner.yml": 30,
                 "maintenance-rotation-readiness.yml": 30,
                 "ci.yml": 8 * 24,
+                "maintenance-expiring-tests.yml": 8 * 24,
                 "maintenance-governance-digest.yml": 8 * 24,
                 "surveillance-link-monitor.yml": 8 * 24,
                 "surveillance-citations.yml": 8 * 24,
