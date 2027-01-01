@@ -1542,9 +1542,12 @@ async function freezeTime(page) {
   await page.clock.setFixedTime(FROZEN_NOW);
 }
 
+// Today's "One patient today" row lists only patients whose drug cards are signed, so whether it
+// shows is up to the faculty's queue. Every test here pins it to none; pharmacy.spec.js tests it.
 async function seedApp(page, testInfo, extra = {}) {
   const site = audience(testInfo);
   await freezeTime(page);
+  await page.addInitScript(() => Object.defineProperty(window, 'FD_DAILY_PATIENTS', { get: () => [], set() {} }));
   await page.addInitScript(({ role, state, storage }) => {
     if (sessionStorage.getItem('__fd_test_preserve_seed') === '1') return;
     localStorage.setItem('cw_rotation_start', '2026-08-17');

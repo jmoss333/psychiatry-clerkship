@@ -197,6 +197,35 @@ test('a patient link opens its own drill on that patient, and an unknown one cha
   await expect(page.locator('#rule-start')).toBeVisible();
 });
 
+test('the home page shows one patient a day, and opens the drill on that patient', async ({ page, request, baseURL }, testInfo) => {
+  const data = await feed(request, baseURL);
+  await withCards(page, data, ['quetiapine', 'olanzapine', 'lithium', 'valproate']);
+  const patients = [
+    { id: 'lithium-tsh', drill: 'What do you check first?', patient: 'First pinned patient.' },
+    { id: 'olanzapine-glucose', drill: 'What do you check first?', patient: 'Second pinned patient.' },
+  ];
+  await page.addInitScript(({ list, role }) => {
+    Object.defineProperty(window, 'FD_DAILY_PATIENTS', { get: () => list, set() {} });
+    localStorage.setItem('cw_rotation_start', '2026-08-17');
+    localStorage.setItem('cw_frontdoor_v1', JSON.stringify({ role, tab: 'today', viewWeek: 1 }));
+  }, { list: patients, role: /res/.test(testInfo.project.name) ? 'pgy1' : 'ms3' });
+  const row = page.locator('.fd-alsolist .fd-newcase--patient');
+  const seen = [];
+  for (const day of [17, 18]) {
+    await page.clock.setFixedTime(new Date(2026, 7, day, 7, 0, 0));
+    await page.goto(`${baseURL}/`, { waitUntil: 'domcontentloaded' });
+    await expect(row).toHaveCount(1);
+    await expect(row.locator('.fd-newcase__kicker')).toHaveText('One patient today · What do you check first?');
+    seen.push(await row.getAttribute('data-fd-patient'));
+  }
+  expect([...seen].sort()).toEqual(['lithium-tsh', 'olanzapine-glucose']);
+  await expect(page.locator('.fd-now .fd-newcase--patient, .fd-primary .fd-newcase--patient')).toHaveCount(0);
+  await row.click();
+  await page.waitForURL((url) => url.searchParams.get('tool') === 'pharmacy.html' && url.searchParams.get('patient') === seen[1]);
+  const drug = seen[1].split('-')[0];
+  await expect(page.frameLocator('iframe').locator('#firstpatient')).toContainText(drug);
+});
+
 test('scenario and comparison controls retain keyboard focus through updates', async ({ page, request, baseURL }) => {
   // The comparison needs three drugs. How many ship is up to faculty review (two on 2026-12-31, when
   // two cards went back for signature), so stand-ins top up whatever is signed today.
