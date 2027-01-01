@@ -48,7 +48,8 @@ async function answer(page, right, correctly) {
 }
 
 test('Start is on the first screen, and five taps later the page says so', async ({ page, baseURL }, info) => {
-  const ids = (await (await page.request.get(`${baseURL}/question_bank.json`)).json()).items.slice(-3).map((q) => q.id);
+  const ids = (await (await page.request.get(`${baseURL}/question_bank.json`)).json()).items
+    .filter((q) => q.status === 'attested' && !q.retired).slice(-3).map((q) => q.id);
   const qbank = { at: NOW.getTime(), expiresAt: NOW.getTime() + DAY, queueIds: ids, idx: 1, responses: [{ id: ids[0], correct: true, confidence: 'likely' }] };
   await today(page, baseURL, info, { cw_sess_v1: { v: 1, sessions: { qbank } } });
   const kept = await stored(page, 'cw_sess_v1');
@@ -84,7 +85,7 @@ test('Start is on the first screen, and five taps later the page says so', async
     expect(bankAnswers[id]).toMatchObject({ confidence: null, correct: id !== asked[0].id });
     expect(srs.cards[`QB#${id}`].reps, `${id} is scheduled to come back`).toBe(1);
   }
-  expect(await stored(page, 'cw_calib_v1'), 'an answer with no stated confidence teaches nothing about it').toBeNull();
+  expect(await page.evaluate(() => Object.keys(localStorage).filter((key) => key.includes('calib'))), 'an answer with no stated confidence teaches nothing about it').toEqual([]);
   expect(await stored(page, 'cw_sess_v1'), 'an interrupted practice set is still there').toEqual(kept);
 
   await frame.getByRole('button', { name: 'Back to This week' }).click();
