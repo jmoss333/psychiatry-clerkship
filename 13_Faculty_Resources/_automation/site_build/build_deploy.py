@@ -620,7 +620,7 @@ for scene in ("catie-patient-a.webp", "catie-patient-b.webp"):
                    os.path.join(OUT, "illustrations", scene), _missing_req)
 _copy_required(os.path.join(LIB, "06_Family_and_Relational", "illustrations", "leah-family-meeting.webp"),
                os.path.join(OUT, "illustrations", "leah-family-meeting.webp"), _missing_req)
-for scene in ("eli-portrait.webp", "leah-portrait.webp", "marisol-portrait.webp"):
+for scene in ("jordan-portrait.webp", "eli-portrait.webp", "leah-portrait.webp", "marisol-portrait.webp"):
     _copy_required(os.path.join(LIB, "08_Cases_and_Simulation", "illustrations", scene),
                    os.path.join(OUT, "illustrations", scene), _missing_req)
 _copy_required(os.path.join(LIB, "06_Family_and_Relational", "illustrations", "nico-portrait.webp"),

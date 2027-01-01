@@ -8,8 +8,9 @@
 
   var slugs = ['jordan', 'eli', 'leah', 'marisol'];
   var accents = {jordan:'clay', eli:'teal', leah:'plum', marisol:'olive'};
-  // Painted portraits, by case. Jordan's file gives no age or look, so Jordan has none yet.
-  var portraits = {eli:'eli-portrait.webp', leah:'leah-portrait.webp', marisol:'marisol-portrait.webp'};
+  // Painted portraits, by case. Jordan's file gives no age or look; the portrait follows the
+  // family-meeting simulation's Jordan (thirty-four, he).
+  var portraits = {jordan:'jordan-portrait.webp', eli:'eli-portrait.webp', leah:'leah-portrait.webp', marisol:'marisol-portrait.webp'};
   var allowedAccents = ['clay', 'teal', 'plum', 'olive'];
 
   function escape(value) {
