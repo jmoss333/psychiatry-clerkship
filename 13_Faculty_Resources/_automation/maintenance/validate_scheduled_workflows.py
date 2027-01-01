@@ -507,7 +507,7 @@ EXPECTED_WORKFLOW_CONTRACT_DIGESTS = {
         "c46228b9f5477c9430a7014b6a2cccc77d8846b875c2e563d45f8183340838a1"
     ),
     "maintenance-expiring-tests.yml": (
-        "8ef4d3c78178f8761b39587f36b4318fbe59794a425f0f124897b1c6b7c04b94"
+        "702808d6f60dc5371adb7d7439297bc6e9ca543bf6514c64ae9ca3eaa2851d63"
     ),
     "maintenance-sp-health-monitor.yml": (
         "17dfbaf3e47f76d16daa54e7cb7f4dc6e0e50c26a4552807bd1099274145a2b1"
