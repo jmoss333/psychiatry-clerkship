@@ -359,7 +359,7 @@ EXPECTED_STEP_INVENTORIES = {
             ("uses", "actions/checkout"),
             ("uses", "actions/setup-python"),
             ("uses", "actions/setup-node"),
-            ("name", "Install — test dependencies and the clock tool"),
+            ("name", "Install — test dependencies"),
             ("name", "Build both sites"),
             ("name", "Start local review servers"),
             ("name", "Run every suite 60 days ahead"),

@@ -31,11 +31,9 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install — test dependencies and the clock tool
+      - name: Install — test dependencies
         run: |
           python3 -m pip install --requirement requirements.txt PyYAML==6.0.2
-          sudo apt-get update
-          sudo apt-get install --yes faketime
           npm --prefix sp-proxy ci
           npm --prefix sp-preview ci
           cd tests/smoke
