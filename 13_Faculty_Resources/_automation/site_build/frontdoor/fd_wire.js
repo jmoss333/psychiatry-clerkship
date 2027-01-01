@@ -33,7 +33,7 @@ var FD_HANDLED_ATTRS=[
   'data-fd-try-now','data-fd-expand-tool','data-fd-library-view',
   'data-fd-kit-section','data-fd-kit-tool','data-fd-library-details','data-fd-library-task',
   'data-fd-tool-pin','data-fd-tool-pins-clear','data-fd-reading-place-remove','data-fd-reading-places-clear','data-fd-continuity-show',
-  'data-fd-library-filter','data-fd-library-filter-clear','data-fd-search-query','data-fd-search-task',
+  'data-fd-library-filter','data-fd-library-filter-clear','data-fd-search-query','data-fd-search-task','data-fd-patient',
   'data-fd-reading-top','data-fd-care-intent','data-fd-care-clear',
   'data-fd-care-pack','data-fd-care-pack-clear',
   'data-fd-care-pack-print','data-fd-care-share','data-fd-care-share-close',
@@ -66,6 +66,7 @@ var FD_ACTION_SEMANTICS={
   'data-fd-library-filter':'filter Library titles and hints',
   'data-fd-library-filter-clear':'clear the Library filter',
   'data-fd-search-task':'open the activity named by a search result',
+  'data-fd-patient':'open the pharmacy drill on one patient',
   'data-fd-search-query':'seed the search dialog with the Library filter query',
   'data-fd-care-intent':'choose a transient Care navigator task',
   'data-fd-care-clear':'clear the transient Care navigator task',
@@ -353,6 +354,9 @@ function fdParamsWithoutRoute(search,frameRef){
   /* A rehearsal entry belongs only to the oral trainer iframe opened by this route. */
   if(frameRef!=='oral.html'||params.get('tool')!==frameRef||
       params.getAll('rehearsal').length!==1||params.get('rehearsal')!=='rounds')params.delete('rehearsal');
+  /* A patient of the day belongs only to the pharmacy iframe opened by this route. */
+  if(frameRef!=='pharmacy.html'||params.get('tool')!==frameRef||
+      !/^[a-z0-9-]{1,60}$/.test(params.getAll('patient').join(' ')))params.delete('patient');
   params.delete('page');
   params.delete('tool');
   params.delete('tab');
@@ -741,6 +745,8 @@ function fdDispatch(attrs, context, state){
       var practiceRoute=new URLSearchParams(resourceRoute);
       practiceRoute.set('case','collateral_questions_001');
       resourceRoute='?'+practiceRoute.toString();
+    }else if(ref==='pharmacy.html'&&/^[a-z0-9-]{1,60}$/.test(String(a['data-fd-patient']||''))){
+      resourceRoute+='&patient='+a['data-fd-patient'];
     }else if(task!=='collateral'&&s.searchOpen&&s.query&&!fdIsTool(ref)){
       resourceRoute+='&guideFind='+encodeURIComponent(String(s.query).trim().slice(0,160));
     }
