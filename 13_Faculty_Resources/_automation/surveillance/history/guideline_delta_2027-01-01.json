@@ -1,0 +1,106 @@
+[
+  {
+    "finding_id": "spravato-rems::removed::a4030c90bee637b5",
+    "fingerprint": "spravato-rems::removed::a4030c90bee637b5",
+    "job": "guideline-surveillance",
+    "source_id": "spravato-rems",
+    "source_name": "Spravato (esketamine) REMS",
+    "source_url": "https://www.spravatorems.com/pdfs/REMSProgramOverview",
+    "source_type": "pdf",
+    "modality": "full_text",
+    "detected_at": "2027-01-01T06:03:32+00:00",
+    "change_type": "removed",
+    "severity": "P1",
+    "summary": "0 characters extracted from Spravato (esketamine) REMS (source down or scraper broken).",
+    "evidence": {
+      "new_hash": "",
+      "prev_hash": "4da8930ca248f41e9b23ad89ef276c285d190f5dac744735befefc7e10950ee9"
+    },
+    "affects": [
+      "03_Core_Topics/Mood/mood_disorders_inpatient_teaching.md",
+      "05_Psychopharmacology/ECT_Neuromodulation/ect_neuromodulation_inpatient_teaching.md",
+      "05_Psychopharmacology/Protocol_Library/protocol_library_inpatient.md",
+      "07_Evidence_and_Reading/Rounds_Questions/rounds_questions.md",
+      "13_Faculty_Resources/Handoffs/MASTER_attestation_ledger_2026-07-01.md",
+      "13_Faculty_Resources/Handoffs/library_review_2026-07-01.md",
+      "14_Tracks/Resident/adv_psychopharmacology.md",
+      "14_Tracks/Resident/canon_200.md"
+    ],
+    "recommended_action": "Review Spravato (esketamine) REMS; if guidance changed, update the affected teaching page(s) and re-stamp reviewed.json.",
+    "status": "issue-open",
+    "github_issue": "https://github.com/jmoss333/psychiatry-clerkship/issues/1557"
+  },
+  {
+    "finding_id": "apa-practice-guidelines::modified::6bfe460f44b7f543",
+    "fingerprint": "apa-practice-guidelines::modified::6bfe460f44b7f543",
+    "job": "guideline-surveillance",
+    "source_id": "apa-practice-guidelines",
+    "source_name": "APA Practice Guidelines (index)",
+    "source_url": "https://www.psychiatry.org/psychiatrists/practice/clinical-practice-guidelines",
+    "source_type": "html+pdf",
+    "modality": "full_text",
+    "detected_at": "2027-01-01T06:04:31+00:00",
+    "change_type": "modified",
+    "severity": "P0",
+    "summary": "Content changed at APA Practice Guidelines (index)",
+    "evidence": {
+      "prev_hash": "6a857e0b53f33d6f334fc9d63e3984622904bb9c10d910ba07687279f95ccac2",
+      "new_hash": "2248c2b8a6b20c983cb81fa284ad66c1d82168c987532eb708930a6d8e2cfce9",
+      "prev_seen_at": "2026-12-01T06:05:43+00:00",
+      "diff_excerpt": "-Other Practice Guidelines* The Committee on Practice Guidelines has specifically reviewed the following practice guidelines and makes them available as additional information for psychiatrists: AASM Chronic Insomnia Disorder in Adults AASM Clinical Practice Guideline on Behavioral and Psychological Treatments for Chronic Insomnia Disorder in Adults - 2026 AASM Clinical Practice Guideline on Combination Treatment for Chronic Insomnia Disorder in Adults - 2026 VA/DoD CBT-i Coach App - 2026 Joint Clinical Practice Guideline on Benzodiazepine Tapering: Considerations When Benzodiazepine Risks Outweigh Benefits - 2025 ASAM/AAAP Clinical Practice Guideline on the Management of Stimulant Disorder - 2024 VA/DoD Clinical Practice Guideline for Management of Posttraumatic Stress Disorder and Acute Stress Disorder - 2023 Although the patient population of interest for this Guideline is defined as \"adults with PTSD or acute stress disorder (ASD) caused by any type of trauma who are eligible for care in VA or DoD health care delivery systems\u201d, the Guideline may be relevant when caring for other adult populations with PTSD or ASD\n+Other Practice Guidelines* The Committee on Practice Guidelines has specifically reviewed the following practice guidelines and makes them available as additional information for psychiatrists: VA/DoD Clinical Practice Guideline for Tobacco Use Treatment - 2026 AASM Chronic Insomnia Disorder in Adults AASM Clinical Practice Guideline on Behavioral and Psychological Treatments for Chronic Insomnia Disorder in Adults - 2026 AASM Clinical Practice Guideline on Combination Treatment for Chronic Insomnia Disorder in Adults - 2026 VA/DoD CBT-i Coach App - 2026 Joint Clinical Practice Guideline on Benzodiazepine Tapering: Considerations When Benzodiazepine Risks Outweigh Benefits - 2025 ASAM/AAAP Clinical Practice Guideline on the Management of Stimulant Disorder - 2024 VA/DoD Clinical Practice Guideline for Management of Posttraumatic Stress Disorder and Acute Stress Disorder - 2023 Although the patient population of interest for this Guideline is defined as \"adults with PTSD or acute stress disorder (ASD) caused by any type of trauma who are eligible for care in VA or DoD health care delivery systems\u201d, the Guideline may be relevant when caring for other adult populations with PTSD or ASD"
+    },
+    "affects": [
+      "02_Clinical_Skills/Interviewing/README.md",
+      "02_Clinical_Skills/Screeners/README.md",
+      "03_Core_Topics/Eating_Disorders/eating_disorders_inpatient_teaching.md",
+      "03_Core_Topics/Geriatric/README.md",
+      "03_Core_Topics/Mood/mood_disorders_inpatient_teaching.md",
+      "03_Core_Topics/Nutrition/README.md",
+      "03_Core_Topics/Perinatal/perinatal_psychiatry_inpatient_teaching.md",
+      "03_Core_Topics/Personality/README.md",
+      "03_Core_Topics/Psychosis/README.md",
+      "03_Core_Topics/Psychosis/psychotic_disorders_inpatient_teaching.md",
+      "03_Core_Topics/SUD_Withdrawal/README.md",
+      "04_Acute_and_Safety/Delirium/README.md",
+      "04_Acute_and_Safety/Suicide_Risk_and_Safety_Planning/columbia-cssrs-screener.html",
+      "07_Evidence_and_Reading/Landmark_Library/Primary_Source_Download_List.md",
+      "13_Faculty_Resources/APA_Downloads_2026-06-29/APA_SURFACE_CARDS.md",
+      "13_Faculty_Resources/APA_Downloads_2026-06-29/catalog.html",
+      "13_Faculty_Resources/APA_membership_resource_scan_2026-06-29.md",
+      "13_Faculty_Resources/README.md",
+      "14_Tracks/MS3/README.md",
+      "14_Tracks/MS3/Student_Ready_Pack/00_index/README.md"
+    ],
+    "recommended_action": "Review APA Practice Guidelines (index); if guidance changed, update the affected teaching page(s) and re-stamp reviewed.json.",
+    "status": "issue-open",
+    "_escalation": "P1->P0 (acute-safety path affected)",
+    "github_issue": "https://github.com/jmoss333/psychiatry-clerkship/issues/1558"
+  },
+  {
+    "finding_id": "samhsa-guidelines::removed::a4030c90bee637b5",
+    "fingerprint": "samhsa-guidelines::removed::a4030c90bee637b5",
+    "job": "guideline-surveillance",
+    "source_id": "samhsa-guidelines",
+    "source_name": "SAMHSA Evidence-Based Practices Resource Center",
+    "source_url": "https://www.samhsa.gov/libraries/evidence-based-practices-resource-center",
+    "source_type": "html+pdf",
+    "modality": "full_text",
+    "detected_at": "2027-01-01T06:07:17+00:00",
+    "change_type": "removed",
+    "severity": "P1",
+    "summary": "0 characters extracted from SAMHSA Evidence-Based Practices Resource Center (source down or scraper broken).",
+    "evidence": {
+      "new_hash": "",
+      "prev_hash": "d5ca2b4c72c410a020b9e262c2cb70345a468ce5652f75a03c87319ed83a7a7a"
+    },
+    "affects": [
+      "03_Core_Topics/Perinatal/perinatal_psychiatry_inpatient_teaching.md",
+      "03_Core_Topics/SUD_Withdrawal/substance_use_inpatient_teaching.md",
+      "13_Faculty_Resources/APA_Downloads_2026-06-29/catalog.html",
+      "14_Tracks/MS3/Student_Ready_Pack/00_index/README.md"
+    ],
+    "recommended_action": "Review SAMHSA Evidence-Based Practices Resource Center; if guidance changed, update the affected teaching page(s) and re-stamp reviewed.json.",
+    "status": "issue-open",
+    "github_issue": "https://github.com/jmoss333/psychiatry-clerkship/issues/1559"
+  }
+]
