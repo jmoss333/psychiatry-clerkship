@@ -91,11 +91,13 @@ test('depth and family toggles preserve the current revealed quiz card and focus
 // "Who can't have this?" is offered only for cards that ship, and how many ship is up to faculty
 // review, so these tests hand the page two cases' worth of stamped cards.
 const RECORDS = JSON.parse(readFileSync(new URL('../../pharmacy.json', import.meta.url), 'utf8')).records;
+// A stand-in carries its own stamp, so these tests hold even when no card is signed.
+const STAMP = { reviewer: 'Faculty reviewer', lastReviewed: '2026-08-01' };
 async function withCards(page, data, ids) {
   for (const id of ids) {
     if (data.agents.some((a) => a.id === id)) continue;
     const r = RECORDS.find((x) => x.id === id);
-    data.agents.push({ ...data.agents[0], id, generic: r.generic, contraindications: r.contraindications });
+    data.agents.push({ ...r, ...data.agents[0], review: STAMP, id, generic: r.generic, contraindications: r.contraindications, monitoring: r.monitoring });
   }
   data.agents = data.agents.filter((a) => ids.includes(a.id));
   data.cards = data.cards.filter((c) => ids.includes(c.drug));
@@ -154,6 +156,80 @@ test('rule-out drill: opens the answer card, and is absent when no case has four
   await page.goto(`${baseURL}/tools/pharmacy.html?again=1`, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('button.drug')).toHaveCount(3);
   await expect(page.locator('#ruleout')).toBeEmpty();
+});
+
+test('check-first drill: one signed card is enough, and it runs beside the other drill', async ({ page, request, baseURL }) => {
+  const data = await feed(request, baseURL);
+  await withCards(page, data, ['quetiapine', 'olanzapine', 'lithium', 'valproate']);
+  await page.goto(`${baseURL}/tools/pharmacy.html`, { waitUntil: 'domcontentloaded' });
+  const drill = page.locator('#checkfirst');
+  await expect(drill).toContainText('3 patients so far');
+  const before = await page.evaluate(() => JSON.stringify(window.localStorage));
+  await page.locator('#first-start').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#firsthead')).toBeFocused();
+  const answers = { lithium: ['Thyroid test (TSH)', 'TSH'], olanzapine: ['Fasting glucose or A1c', 'Fasting glucose or A1c'],
+    valproate: ['Platelet count', 'CBC with platelets'] };
+  for (const n of [1, 2, 3]) {
+    await expect(drill).toContainText(`Patient ${n} of 3`);
+    const patient = await page.locator('#firstpatient').textContent();
+    const [name, line] = answers[Object.keys(answers).find((drug) => patient.includes(drug))];
+    const names = await drill.locator('.rule__opt').allTextContents();
+    await drill.locator('.rule__opt').nth(n === 2 ? names.findIndex((x) => x !== name) : names.indexOf(name)).click();
+    await expect(page.locator('#firstres')).toBeFocused();
+    await expect(page.locator('#firstres')).toContainText(n === 2 ? `Not that one. It is: ${name}.` : 'Yes.');
+    await expect(page.locator('#firstres')).toContainText(line);
+    // The other drill keeps its own place.
+    await expect(page.locator('#rule-start')).toBeVisible();
+    await drill.getByRole('button', { name: n === 3 ? 'Finish' : 'Next patient' }).click();
+  }
+  await expect(drill).toContainText('You found 2 of 3.');
+  expect(await page.evaluate(() => JSON.stringify(window.localStorage))).toBe(before);
+});
+
+test('check-first drill: one signed card alone gives one patient, answered to the end', async ({ page, request, baseURL }) => {
+  await withCards(page, await feed(request, baseURL), ['lithium']);
+  await page.goto(`${baseURL}/tools/pharmacy.html`, { waitUntil: 'domcontentloaded' });
+  const drill = page.locator('#checkfirst');
+  await expect(page.locator('#ruleout')).toBeEmpty();
+  await page.locator('#first-start').click();
+  await expect(drill).toContainText('Patient 1 of 1');
+  await drill.getByRole('button', { name: 'Thyroid test (TSH)' }).click();
+  await drill.getByRole('button', { name: 'Finish' }).click();
+  await expect(drill).toContainText('You found 1 of 1.');
+});
+
+test('the two drills keep their own place while both are open', async ({ page, request, baseURL }) => {
+  const data = await feed(request, baseURL);
+  await withCards(page, data, ['quetiapine', 'olanzapine', 'lithium', 'valproate', 'sertraline', 'mirtazapine', 'escitalopram', 'nortriptyline']);
+  await page.goto(`${baseURL}/tools/pharmacy.html`, { waitUntil: 'domcontentloaded' });
+  const [rule, first] = [page.locator('#ruleout'), page.locator('#checkfirst')];
+  await page.locator('#rule-start').click();
+  await rule.locator('.rule__opt').first().click();
+  await rule.getByRole('button', { name: 'Next patient' }).click();
+  const held = await rule.innerText();
+  expect(held).toContain('Patient 2 of');
+  await page.locator('#first-start').click();
+  await first.locator('.rule__opt').first().click();
+  await first.getByRole('button', { name: 'Next patient' }).click();
+  await expect(first).toContainText('Patient 2 of');
+  expect(await rule.innerText()).toBe(held);
+});
+
+test('a patient link opens its own drill on that patient, and an unknown one changes nothing', async ({ page, request, baseURL }) => {
+  const data = await feed(request, baseURL);
+  await withCards(page, data, ['quetiapine', 'olanzapine', 'lithium', 'valproate']);
+  await page.goto(`${baseURL}/tools/pharmacy.html?patient=olanzapine-glucose`, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#firstpatient')).toContainText('about to start olanzapine');
+  await expect(page.locator('#firsthead')).toBeFocused();
+  await expect(page.locator('#rule-start')).toBeVisible();
+  await page.goto(`${baseURL}/tools/pharmacy.html?patient=cirrhosis-mania`, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#rulepatient')).toContainText('cirrhosis');
+  await expect(page.locator('#rulehead')).toBeFocused();
+  await expect(page.locator('#first-start')).toBeVisible();
+  await page.goto(`${baseURL}/tools/pharmacy.html?patient=no-such-patient`, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#first-start')).toBeVisible();
+  await expect(page.locator('#rule-start')).toBeVisible();
 });
 
 test('scenario and comparison controls retain keyboard focus through updates', async ({ page, request, baseURL }) => {
