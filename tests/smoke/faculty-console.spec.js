@@ -3734,8 +3734,8 @@ test.describe('not published yet instead of Not found', () => {
 // All medication writes below terminate in a synthetic route fixture. Never use a
 // faculty credential or let an approval request reach the deployed service.
 test.describe('individual medication review', () => {
-  async function medicationFixture(page, { stale = false, needsSync = false, hostile = false, query = '' } = {}) {
-    let snapshot = syntheticMedicationSnapshot(); snapshot.needsSync = needsSync;
+  async function medicationFixture(page, { stale = false, needsSync = false, hostile = false, query = '', snapshot = syntheticMedicationSnapshot() } = {}) {
+    snapshot.needsSync = needsSync;
     if (hostile) snapshot.registry.json.records[0].generic = '<img src=x onerror=alert(1)>';
     const posts = [];
     await page.route('**/api/attest**', async route => {
@@ -3800,6 +3800,42 @@ test.describe('individual medication review', () => {
     await page.reload();
     await expect(page.locator('#medication-picker')).toHaveValue(first);
     expect(fixture.posts).toHaveLength(0);
+  });
+  test('after a signature, one tap opens the next card, with nothing ticked and nothing sent', async ({ page }) => {
+    const fixture = await medicationFixture(page), next = page.locator('#next-card');
+    await expect(next).toHaveText('Next to sign: Synthetic medication two');
+    await expect(page.getByText('2 left to sign')).toBeVisible();
+    await confirmMedication(page);
+    await page.getByRole('button', { name: 'Approve this medication' }).click();
+    await expect(page.getByText('1 left to sign')).toBeVisible();
+    await expect(next).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#medication-heading')).toHaveText('Synthetic medication two');
+    await expect(page.locator('#medication-heading')).toBeFocused();
+    await expect(page).toHaveURL(/\?drug=synthetic-two$/);
+    await expect(page.getByRole('link', { name: /Open commit receipt/ })).toHaveCount(0);
+    for (const box of await page.locator('[data-confirm]').all()) await expect(box).not.toBeChecked();
+    await expect(page.getByRole('button', { name: 'Approve this medication' })).toBeDisabled();
+    expect(fixture.posts.map(post => post.id)).toEqual(['synthetic-one']);
+    await confirmMedication(page);
+    await page.getByRole('button', { name: 'Approve this medication' }).click();
+    await expect(page.getByText('Every card that can be signed is signed.')).toBeVisible();
+    await expect(next).toHaveCount(0);
+  });
+  test('the next card follows the signing order, skips one that cannot be signed yet, and comes back to one passed over', async ({ page }) => {
+    const snapshot = syntheticMedicationSnapshot(), [record] = snapshot.registry.json.records;
+    const [pin] = Object.values(snapshot.pins.json.agents), [receipt] = Object.values(snapshot.receipt.json.agents);
+    const ids = ['not-in-the-order', 'lorazepam', 'valproate', 'sertraline', 'haloperidol'];
+    snapshot.registry.json.records = ids.map(id => ({ ...structuredClone(record), id, generic: id }));
+    snapshot.receipt.json.agents = Object.fromEntries(ids.map(id => [id, structuredClone(receipt)]));
+    snapshot.pins.json.agents = Object.fromEntries(ids.filter(id => id !== 'lorazepam').map(id => [id, structuredClone(pin)]));
+    await medicationFixture(page, { snapshot, query: '?drug=haloperidol' });
+    await expect(page.getByText('4 left to sign')).toBeVisible();
+    for (const id of ['sertraline', 'valproate', 'not-in-the-order', 'haloperidol']) {
+      await expect(page.locator('#next-card')).toHaveText(`Next to sign: ${id}`);
+      await page.locator('#next-card').click();
+      await expect(page.locator('#medication-heading')).toHaveText(id);
+    }
   });
   test('a link to a medication that is not on the list says so and never shows its text as markup', async ({ page }) => {
     await medicationFixture(page, { query: '?drug=%3Cimg%20src%3Dx%3E' });
