@@ -738,6 +738,11 @@
      since you read it" rows (fd_today.js fdUpdatedReads). Same verified-needle injection as
      FD_COTW_NEWEST; the resident build swaps in its own list. Null or [] renders nothing. */
   var FD_CONTENT_UPDATES=null;
+  /* The made-up drill patients whose drug cards are all signed (daily_patients.py, read from the
+     pharmacy page itself): [{id, drill, patient}], READ-ONLY, for Today's "One patient today" row
+     (fd_today.js fdDailyPatient). Same verified-needle injection as FD_COTW_NEWEST; both sites share
+     one value. Null or [] renders nothing. */
+  var FD_DAILY_PATIENTS=null;
   /* Which readings carry a "Check yourself" question, and the heading it follows
      (reading_questions.py over the attested bank): {page: [{id, after}]}, READ-ONLY, for
      fd_reading_question.js. Same verified-needle injection as FD_COTW_NEWEST; both sites share one
@@ -3733,6 +3738,7 @@
        registry date whether Today announces it this week. Build data, not a device store, so it
        is shown in a faculty preview too. */
     live.newCase=FD_COTW_NEWEST;
+    live.dailyPatients=FD_DAILY_PATIENTS;
     /* Pages the learner marked read that an author has since marked updated. Device data (the
        progress store and the reader's cw_page_seen_v1), so a faculty preview hands in nothing. */
     live.contentUpdates=facultyPreviewRequest?null:FD_CONTENT_UPDATES;

@@ -44,6 +44,8 @@
      state.statusHtml   a bare status line after the Also rows (the concept-count status, no due row)
      state.listeningHtml the week's listening (fdPlayer.weekHtml), or '' where it has none
      state.caseWeek     fdWeekCaseStep(...) -- this week's step of the longitudinal case, or null
+     state.dailyPatients the build-injected FD_DAILY_PATIENTS ([{id, drill, patient}]), raw;
+                        fdDailyPatient picks the day's one.
      state.newCase      the build-injected FD_COTW_NEWEST ({slug, title, date}), raw; fdNewCase
                         decides from state.nowMs whether Today announces it this week
    -- which is the same contract state.offlineHtml already used. Every field is optional, so a
@@ -570,6 +572,31 @@ function fdNewCaseRow(c, item){
   '</button>';
 }
 
+/* ---- "One patient today": one made-up drill patient a day ---------------------------------------
+   Pure over the build-injected FD_DAILY_PATIENTS ([{id, drill, patient}] from daily_patients.py: the
+   pharmacy page's own patients whose drug cards are all signed) and state.nowMs. The calendar day
+   picks the patient, so everyone on the unit sees the same one and can talk it over before rounds.
+   Nothing is stored, and the row does not know whether it was answered. Opening it starts the drill
+   on that patient. It is never the Now card: it joins Also today after the learner's own rows and
+   before the announcements. An empty or malformed list renders nothing. */
+function fdDailyPatient(patients, nowMs){
+  if(Object.prototype.toString.call(patients)!=='[object Array]'||!patients.length) return null;
+  if(typeof nowMs!=='number'||isNaN(nowMs)) return null;
+  var d=new Date(nowMs), day=Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+  var p=patients[day%patients.length];
+  return p&&/^[a-z0-9-]{1,60}$/.test(p.id)&&p.patient&&p.drill?p:null;
+}
+
+function fdDailyPatientRow(p, item){
+  if(!p||!item) return '';
+  return '<button type="button" class="fd-newcase fd-newcase--patient" data-fd-open="'+fdEsc(item.ref)+'" data-fd-patient="'+fdEsc(p.id)+'">'+
+    '<span class="fd-newcase__kicker">One patient today · '+fdEsc(p.drill)+'</span>'+
+    '<span class="fd-newcase__title">'+fdEsc(p.patient)+'</span>'+
+    governanceBadge(item.governance,{compact:true})+
+    '<span class="fd-newcase__action">Answer →</span>'+
+  '</button>';
+}
+
 /* ---- "Updated since you read it": readings an author corrected after the learner read them -------
    Pure over three inputs the shell hands in: state.contentUpdates, the build-injected
    FD_CONTENT_UPDATES ([{ref, updated}] -- every shipped reading carrying an author's
@@ -714,6 +741,13 @@ function fdToday(index, state){
        row goes before a trailing capture row and after everything else. */
     var last=shellRows.length?shellRows[shellRows.length-1]:null;
     if(last&&last.mark==='plus') rows.splice(rows.length-1,0,weekRow); else rows.push(weekRow);
+  }
+  /* The patient of the day, first among the rows that are not the learner's own. */
+  var patientHtml=fdDailyPatientRow(fdDailyPatient(st.dailyPatients,nowMs),idx.byRef&&idx.byRef['pharmacy.html']);
+  if(patientHtml){
+    var patientRow=fdAlsoRow({mark:'ring',html:patientHtml});
+    var endRow=shellRows.length?shellRows[shellRows.length-1]:null;
+    if(endRow&&endRow.mark==='plus') rows.splice(rows.length-1,0,patientRow); else rows.push(patientRow);
   }
   /* The Case-of-the-Week announcement, only in the week it ships: after the learner's own rows and
      the week row, before saved questions, which still close the list. */

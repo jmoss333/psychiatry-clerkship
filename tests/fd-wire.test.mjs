@@ -5726,6 +5726,24 @@ test('collateral task choices open the workflow or the scoped communication case
   assert.equal(new URLSearchParams(normal.route).has('case'), false);
 });
 
+test('the patient of the day opens the pharmacy drill on that patient, and the id goes nowhere else', () => {
+  const routes = new Function(wire + ';return {resource:fdResourceRequest,tab:fdRouteForTab};')();
+  const open = (attrs, context = {}) => F.fdDispatch(attrs, context, { ...roleContext, tab: 'today' }).route;
+  const patient = open({ 'data-fd-open': 'pharmacy.html', 'data-fd-patient': 'lithium-tsh' });
+  assert.deepEqual(new URLSearchParams(patient).getAll('patient'), ['lithium-tsh']);
+  const frame = (ref, url) => new URLSearchParams(routes.resource(ref, url).frameSuffix);
+  assert.equal(frame('pharmacy.html', patient).get('patient'), 'lithium-tsh');
+  assert.equal(frame('mse.html', patient).has('patient'), false);
+  for (const url of [patient + '&patient=other', '?tool=pharmacy.html&patient=%3Cb%3E', '?tool=pharmacy.html&patient=']) {
+    assert.equal(frame('pharmacy.html', url).has('patient'), false, url);
+  }
+  assert.equal(new URLSearchParams(routes.tab('library', patient)).has('patient'), false);
+  assert.equal(new URLSearchParams(open({ 'data-fd-open': 'pharmacy.html' }, { search: patient })).has('patient'), false);
+  for (const attrs of [{ 'data-fd-open': 'mse.html', 'data-fd-patient': 'lithium-tsh' }, { 'data-fd-open': 'pharmacy.html', 'data-fd-patient': 'a&b=c' }]) {
+    assert.equal(new URLSearchParams(open(attrs)).has('patient'), false, JSON.stringify(attrs));
+  }
+});
+
 test('the rounds search shortcut launches a generic rehearsal and scopes it to this opening', () => {
   const routes = new Function(wire + ';return {resource:fdResourceRequest,tab:fdRouteForTab};')();
   const state = { ...roleContext, tab: 'library', libraryView: 'full', searchOpen: true, query: '60-second update' };
