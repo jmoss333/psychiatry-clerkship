@@ -3801,6 +3801,28 @@ test.describe('individual medication review', () => {
     await expect(page.locator('#medication-picker')).toHaveValue(first);
     expect(fixture.posts).toHaveLength(0);
   });
+  test('the card reads in the order learners see it, with each question beside its answer', async ({ page }) => {
+    const snapshot = syntheticMedicationSnapshot();
+    Object.assign(snapshot.registry.json.records[0], {
+      brands: ['Synthetic brand'], contraindications: ['Synthetic reason not to use it'], fdaIndications: ['Synthetic indication'],
+      boxedWarning: { present: true, summary: 'Synthetic boxed warning.' }, regulatory: { rems: true }, novelField: 'Synthetic value learners never see',
+      adverseEffects: { dangerous: [{ name: 'Synthetic danger', recognize: 'Synthetic sign.', firstMove: 'Synthetic first move.' }] },
+    });
+    await medicationFixture(page, { snapshot });
+    const card = page.locator('.as-read');
+    await expect(card.locator('h3')).toHaveText(['What it is used for', 'Do not use', 'How it works Resident depth', 'Dangerous adverse effects, and your first move',
+      'Starting and titrating Resident depth', 'Review questions, and the answer each one reveals']);
+    await expect(card.locator('.boxed')).toHaveText(['Boxed warning. Synthetic boxed warning.', 'REMS program applies.']);
+    await expect(card.getByText('Synthetic danger')).toBeVisible();
+    await expect(card.getByText('Synthetic first move.')).toBeVisible();
+    await expect(card.locator('ol > li')).toHaveText('Which synthetic field is revealed?Synthetic saved judgment.');
+    await expect(card.getByText(/^Nothing recorded, so learners see nothing for: .*Interaction traps/)).toBeVisible();
+    await expect(page.getByText('Synthetic value learners never see')).toBeHidden();
+    await page.getByText('Saved, but not on the learner card', { exact: true }).click();
+    await expect(page.getByText('Synthetic value learners never see')).toBeVisible();
+    await page.locator('#medication-picker').selectOption('synthetic-two');
+    await expect(card.getByText('No boxed warning on this card.')).toBeVisible();
+  });
   test('after a signature, one tap opens the next card, with nothing ticked and nothing sent', async ({ page }) => {
     const fixture = await medicationFixture(page), next = page.locator('#next-card');
     await expect(next).toHaveText('Next to sign: Synthetic medication two');
