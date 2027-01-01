@@ -185,6 +185,35 @@ test('check-first drill: one signed card is enough, and it runs beside the other
   expect(await page.evaluate(() => JSON.stringify(window.localStorage))).toBe(before);
 });
 
+test('check-first drill: one signed card alone gives one patient, answered to the end', async ({ page, request, baseURL }) => {
+  await withCards(page, await feed(request, baseURL), ['lithium']);
+  await page.goto(`${baseURL}/tools/pharmacy.html`, { waitUntil: 'domcontentloaded' });
+  const drill = page.locator('#checkfirst');
+  await expect(page.locator('#ruleout')).toBeEmpty();
+  await page.locator('#first-start').click();
+  await expect(drill).toContainText('Patient 1 of 1');
+  await drill.getByRole('button', { name: 'Thyroid test (TSH)' }).click();
+  await drill.getByRole('button', { name: 'Finish' }).click();
+  await expect(drill).toContainText('You found 1 of 1.');
+});
+
+test('the two drills keep their own place while both are open', async ({ page, request, baseURL }) => {
+  const data = await feed(request, baseURL);
+  await withCards(page, data, ['quetiapine', 'olanzapine', 'lithium', 'valproate', 'sertraline', 'mirtazapine', 'escitalopram', 'nortriptyline']);
+  await page.goto(`${baseURL}/tools/pharmacy.html`, { waitUntil: 'domcontentloaded' });
+  const [rule, first] = [page.locator('#ruleout'), page.locator('#checkfirst')];
+  await page.locator('#rule-start').click();
+  await rule.locator('.rule__opt').first().click();
+  await rule.getByRole('button', { name: 'Next patient' }).click();
+  const held = await rule.innerText();
+  expect(held).toContain('Patient 2 of');
+  await page.locator('#first-start').click();
+  await first.locator('.rule__opt').first().click();
+  await first.getByRole('button', { name: 'Next patient' }).click();
+  await expect(first).toContainText('Patient 2 of');
+  expect(await rule.innerText()).toBe(held);
+});
+
 test('a patient link opens its own drill on that patient, and an unknown one changes nothing', async ({ page, request, baseURL }) => {
   const data = await feed(request, baseURL);
   await withCards(page, data, ['quetiapine', 'olanzapine', 'lithium', 'valproate']);
