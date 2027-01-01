@@ -63,6 +63,22 @@ for (const site of ['ms3', 'res']) {
     assert.deepEqual(goldenErrors(golden, site, (q) => search(q), (ref) => !!index.byRef[ref]), []);
   });
 
+  // The release check (tests/smoke/production-release.spec.js) searches the live site, page text
+  // included. On 2027-01-01 "Wellbutrin XL" passed every test here and failed there: the brand and
+  // generic pairing let pages that say "bupropion" in a summary outrank the medication overview.
+  test(`${site}: a medicine with its formulation still finds the medication overview`, () => {
+    for (const q of ['Wellbutrin XL', 'wellbutrin sr', 'bupropion XL', 'Effexor XR', 'Seroquel XR', 'Depakote ER',
+      'Lamictal ODT', 'Lamictal XR', 'LAMICTAL?', 'Suboxone', 'Ativan', 'lurasidone', 'Latuda', 'naltrexone']) {
+      const refs = search(q).map((r) => r.item.ref).slice(0, 3);
+      assert.ok(refs.includes('psychopharm_primer.md'), `${q}: ${refs}`);
+    }
+    // Words that are not a formulation are context, and keep the specific page first.
+    for (const [q, ref] of [['Ativan catatonia', 'catatonia.md'], ['lithium level', 'med_monitoring.md']]) {
+      const refs = search(q).map((r) => r.item.ref);
+      assert.ok(refs.indexOf(ref) >= 0 && refs.indexOf(ref) < refs.indexOf('psychopharm_primer.md'), `${q}: ${refs}`);
+    }
+  });
+
   test(`${site}: page text and synonym groups never add, drop or reorder a safety-protocol row`, () => {
     const queries = [...golden.queries.map((r) => r.query), 'suicide', 'kill myself', 'wants to leave',
       'delirium', 'withdrawal', 'combative', 'serotonin syndrome', 'neuroleptic malignant syndrome', 'si'];
