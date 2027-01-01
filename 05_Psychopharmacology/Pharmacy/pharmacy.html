@@ -111,7 +111,7 @@ a{color:var(--accent-dark)}
 .facts li{background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:3px 11px;font-size:.84rem;color:var(--text-mid)}
 .btn{border:none;border-radius:11px;padding:11px 17px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent-dark);color:#fff}
 .btn--ghost{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
-/* who can't have this? */
+/* the two drills */
 .rule{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
 .rule h2{font-family:var(--font-head);font-size:1.15rem;margin:0 0 4px}
 .rule h2:focus,.rule__res:focus{outline:none}
@@ -123,6 +123,8 @@ a{color:var(--accent-dark)}
 .rule__opt:focus-visible{outline:3px solid var(--accent-dark);outline-offset:2px}
 .rule__opt:disabled{cursor:default;color:var(--text-mid)}
 .rule__opt--out:disabled{border-color:var(--danger-dark);background:var(--danger-light);color:var(--text)}
+.rule--first .rule__opt--out:disabled{border-color:var(--accent-dark);background:var(--accent-light)}
+.rule--first .rule__res{border-left-color:var(--accent-dark)}
 .rule__opt small{display:block;font-weight:400;color:var(--text-mid)}
 .rule__res{border-left:4px solid var(--danger-dark);padding:4px 0 4px 11px;margin:0 0 12px}
 .rule__acts{display:flex;flex-wrap:wrap;gap:8px}
@@ -158,6 +160,7 @@ footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--border);font-
     <p class="scen__links" id="scenlinks"></p>
   </div>
   <div id="ruleout"></div>
+  <div id="checkfirst"></div>
   <div id="cmpbar"></div>
   </div>
   <p class="status" id="status" role="status" aria-live="polite">Loading reviewed drug cards…</p>
@@ -191,7 +194,7 @@ footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--border);font-
    every function here re-applies rxReviewStamped anyway, so a drug without a review stamp can
    never reach the screen even if the feed were hand-edited. Nothing below invents
    drug content: every drug fact a learner sees is a reviewed field. The rest is a label, interface
-   text, or an invented patient in RX_RULE_OUT. */
+   text, or an invented patient in RX_RULE_OUT or RX_CHECK_FIRST. */
 var RX_GROUP_LABEL={'antipsychotic':'Antipsychotics','antidepressant':'Antidepressants',
   'mood-stabilizer':'Mood stabilizers','anxiolytic-agitation':'Anxiolytics & agitation',
   'sud':'Substance use','other':'Other'};
@@ -442,8 +445,106 @@ function rxRuleOutCases(data){
       if(x.indexOf(c.line)===0&&x.toLowerCase().indexOf(c.fact)!==-1){hits++;line=x;}
     });
     if(hits!==1)return;
-    out.push({id:c.id,patient:c.patient,answer:c.answer,line:line,
+    out.push({id:c.id,patient:c.patient,answer:c.answer,line:line,card:c.answer,cardName:shown[c.answer].generic,
       options:c.options.map(function(id){return {id:id,name:shown[id].generic};})});
+  });
+  return out;
+}
+/* "What do you check first?": an invented patient about to start one drug, and four checks. Exactly
+   one is on that drug's "Before the first dose" list. `line` is how the card's line starts; the
+   learner is shown the whole line from the card. The words in RX_CHECKS recognize a check in a
+   card's text, so a check the card asks for can never be offered as a wrong answer. */
+var RX_CHECKS={
+  tsh:{name:'Thyroid test (TSH)',words:['tsh','thyroid']},
+  anc:{name:'Neutrophil count (ANC)',words:['anc','neutrophil']},
+  lipids:{name:'Fasting lipids',words:['lipid']},
+  ekg:{name:'EKG',words:['ekg','ecg','qt']},
+  liver:{name:'Liver tests',words:['lft','liver','hepatic']},
+  kidney:{name:'Kidney function',words:['renal','creatinine','kidney']},
+  kmg:{name:'Potassium and magnesium',words:['potassium','magnesium']},
+  calcium:{name:'Calcium',words:['calcium']},
+  platelets:{name:'Platelet count',words:['platelet']},
+  hla:{name:'HLA-B*1502 test',words:['hla-b']},
+  clotting:{name:'Clotting tests',words:['coagulation']},
+  standing:{name:'Standing blood pressure',words:['orthosta']},
+  glucose:{name:'Fasting glucose or A1c',words:['glucose','a1c','metabolic']},
+  seizure:{name:'Seizure or eating-disorder history',words:['seizure','eating-disorder']},
+  lungs:{name:'Asthma or COPD history',words:['asthma','copd']},
+  opioids:{name:'Recent opioid use',words:['opioid']},
+  withdrawal:{name:'How far into withdrawal she is',words:['cows','withdrawal']},
+  lamo:{name:'Valproate or an estrogen contraceptive',words:['valproate','estrogen']},
+  allmeds:{name:'Every other medicine she takes',words:['reconciliation']},
+  smokelevels:{name:'Clozapine or olanzapine on board',words:['clozapine','olanzapine']},
+  heart:{name:'Heart history',words:['cardiac']},
+  mood:{name:'Depression and suicide risk',words:['depress','suicid']}
+};
+var RX_CHECK_FIRST=[
+  {id:'lithium-tsh',patient:'A 28-year-old woman recovering from mania is about to start lithium.',
+   drug:'lithium',answer:'tsh',line:'TSH',options:['liver','tsh','lipids','anc']},
+  {id:'clozapine-anc',patient:'A man whose schizophrenia has not responded to two antipsychotics is about to start clozapine.',
+   drug:'clozapine',answer:'anc',line:'ANC',options:['anc','tsh','clotting','hla']},
+  {id:'lamotrigine-interactions',patient:'A woman with bipolar depression is about to start lamotrigine.',
+   drug:'lamotrigine',answer:'lamo',line:'Current valproate',options:['tsh','calcium','lamo','lipids']},
+  {id:'carbamazepine-hla',patient:'A man whose parents are from Thailand is about to start carbamazepine.',
+   drug:'carbamazepine',answer:'hla',line:'HLA-B*1502',options:['lipids','standing','glucose','hla']},
+  {id:'acamprosate-kidney',patient:'A man who stopped drinking last week is about to start acamprosate.',
+   drug:'acamprosate',answer:'kidney',line:'Creatinine clearance',options:['liver','kidney','ekg','tsh']},
+  {id:'naltrexone-opioids',patient:'A woman with alcohol use disorder is about to start naltrexone. She had dental surgery last week.',
+   drug:'naltrexone',answer:'opioids',line:'Urine toxicology for opioids',options:['opioids','ekg','tsh','calcium']},
+  {id:'methadone-ekg',patient:'A man is about to start methadone for opioid use disorder.',
+   drug:'methadone',answer:'ekg',line:'EKG (QTc)',options:['tsh','lipids','ekg','calcium']},
+  {id:'varenicline-kidney',patient:'A woman with long-standing diabetes is about to start varenicline to stop smoking.',
+   drug:'varenicline',answer:'kidney',line:'Renal function',options:['liver','ekg','tsh','kidney']},
+  {id:'prazosin-standing',patient:'A veteran with trauma nightmares is about to start prazosin.',
+   drug:'prazosin',answer:'standing',line:'Orthostatic vitals',options:['standing','liver','tsh','ekg']},
+  {id:'bupropion-seizure',patient:'A 22-year-old with depression is about to start bupropion.',
+   drug:'bupropion',answer:'seizure',line:'Seizure history',options:['ekg','lipids','seizure','tsh']},
+  {id:'ziprasidone-electrolytes',patient:'A man with schizophrenia who takes a diuretic is about to start ziprasidone.',
+   drug:'ziprasidone',answer:'kmg',line:'Potassium and magnesium',options:['tsh','kmg','platelets','hla']},
+  {id:'olanzapine-glucose',patient:'A 25-year-old with a first episode of psychosis is about to start olanzapine.',
+   drug:'olanzapine',answer:'glucose',line:'Fasting glucose',options:['ekg','tsh','kidney','glucose']},
+  {id:'valproate-platelets',patient:'A man with mania is about to start valproate.',
+   drug:'valproate',answer:'platelets',line:'CBC with platelets',options:['platelets','ekg','tsh','calcium']},
+  {id:'buprenorphine-withdrawal',patient:'A woman who last used heroin this morning is about to start buprenorphine.',
+   drug:'buprenorphine',answer:'withdrawal',line:'COWS',options:['ekg','withdrawal','tsh','lipids']},
+  {id:'propranolol-lungs',patient:'A man whose hands shake on lithium is about to start propranolol.',
+   drug:'propranolol',answer:'lungs',line:'Asthma/COPD history',options:['liver','lipids','calcium','lungs']},
+  {id:'phenelzine-medicines',patient:'A woman whose depression has not responded to several medicines is about to start phenelzine.',
+   drug:'phenelzine',answer:'allmeds',line:'Full medication reconciliation',options:['ekg','lipids','allmeds','tsh']},
+  {id:'patch-levels',patient:'A man who smokes a pack a day is admitted and is about to start a nicotine patch.',
+   drug:'nicotine-replacement',answer:'smokelevels',line:'Clozapine or olanzapine',options:['smokelevels','kidney','liver','tsh']},
+  {id:'lorazepam-alcohol',patient:'A woman with panic attacks and long-standing back pain is about to start lorazepam.',
+   drug:'lorazepam',answer:'opioids',line:'Opioid and alcohol use',options:['ekg','opioids','tsh','lipids']},
+  {id:'methylphenidate-heart',patient:'A 30-year-old with ADHD is about to start methylphenidate.',
+   drug:'methylphenidate',answer:'heart',line:'Cardiac history',options:['liver','lipids','kidney','heart']},
+  {id:'xanomeline-liver',patient:'A man with schizophrenia is about to start xanomeline and trospium.',
+   drug:'xanomeline-trospium',answer:'liver',line:'Liver enzymes',options:['tsh','platelets','liver','ekg']},
+  {id:'valbenazine-mood',patient:'A woman with Huntington disease is about to start valbenazine for chorea.',
+   drug:'valbenazine',answer:'mood',line:'Assess depression',options:['mood','lipids','tsh','calcium']},
+  {id:'nortriptyline-ekg',patient:'A 60-year-old man is about to start nortriptyline for depression.',
+   drug:'nortriptyline',answer:'ekg',line:'EKG (QRS, QTc)',options:['lipids','ekg','kidney','calcium']}
+];
+function rxMentions(lines,check){
+  var text=rxList(lines).join(' | ').toLowerCase();
+  return check.words.some(function(w){return new RegExp('(^|[^a-z])'+w).test(text);});
+}
+/* The cases that hold against the feed in hand: the drug's card is shown, exactly one baseline line
+   carries the answer, and its baseline and ongoing lists mention none of the other three. */
+function rxCheckFirstCases(data){
+  var shown={},out=[];
+  rxList(data&&data.agents).forEach(function(a){if(rxReviewStamped(a))shown[a.id]=a;});
+  RX_CHECK_FIRST.forEach(function(c){
+    var a=shown[c.drug],mon=(a&&a.monitoring)||{},base=rxList(mon.baseline),all=base.concat(rxList(mon.ongoing));
+    var seen={},ok=!!a&&c.options.length===4,hits;
+    c.options.forEach(function(k){
+      if(!RX_CHECKS[k]||seen[k]||(k!==c.answer&&rxMentions(all,RX_CHECKS[k])))ok=false;
+      seen[k]=true;
+    });
+    if(!ok||!seen[c.answer])return;
+    hits=base.filter(function(x){return x.indexOf(c.line)===0&&rxMentions([x],RX_CHECKS[c.answer]);});
+    if(hits.length!==1)return;
+    out.push({id:c.id,patient:c.patient,answer:c.answer,line:hits[0],card:a.id,cardName:a.generic,
+      options:c.options.map(function(k){return {id:k,name:RX_CHECKS[k].name};})});
   });
   return out;
 }
@@ -539,7 +640,7 @@ function rxLabelHref(a){
 /* ---- end pharmacy page model ---- */
 
 (function(){
-  var state={data:null,query:'',group:'',scenario:'',open:null,quiz:null,tier:'t1',family:false,compare:[],grid:false,rule:null};
+  var state={data:null,query:'',group:'',scenario:'',open:null,quiz:null,tier:'t1',family:false,compare:[],grid:false,drill:{}};
   var GRADES=['Again','Hard','Good','Easy'];
   function $(id){return document.getElementById(id);}
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
@@ -750,65 +851,77 @@ function rxLabelHref(a){
     if(links.childNodes.length)box.appendChild(links);
     host.appendChild(box);renderQuiz();
   }
-  /* The rule-out drill. Nothing is graded or stored: the count lasts until the page closes. */
+  /* The two drills. Nothing is graded or stored: the count lasts until the page closes. */
+  var DRILLS={
+    rule:{host:'ruleout',title:'Who can\u2019t have this?',cases:rxRuleOutCases,
+      intro:'A made-up patient and four drugs. Find the one its label rules out.',
+      ask:function(){return 'Which one does its label rule out for this patient?';},
+      mark:'Ruled out by its label',tag:'Do not use',yes:function(n){return 'Yes, '+n+'.';},no:function(n){return 'Not that one. It is '+n+'.';},
+      note:'The other three labels do not list this. That alone does not make them good choices.'},
+    first:{host:'checkfirst',title:'What do you check first?',cases:rxCheckFirstCases,
+      intro:'A made-up patient about to start a drug. Find the check its card asks for before the first dose.',
+      ask:function(c){return 'Before the first dose, which one does the '+c.cardName+' card ask for?';},
+      mark:'On the card',tag:'Before the first dose',yes:function(){return 'Yes.';},no:function(n){return 'Not that one. It is: '+n+'.';},
+      note:'The other three are not on this card. They may still belong in an admission workup.'}
+  };
   function shuffled(list){
     var o=list.slice(),i,j,t;
     for(i=o.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=o[i];o[i]=o[j];o[j]=t;}
     return o;
   }
-  function startRule(){
-    state.rule={cases:shuffled(rxRuleOutCases(state.data)),pos:0,picked:'',right:0};
-    renderRule();$('rulehead').focus();
+  function startDrill(key){
+    state.drill[key]={cases:shuffled(DRILLS[key].cases(state.data)),pos:0,picked:'',right:0};
+    renderDrill(key);$(key+'head').focus();
   }
-  function closeRule(){state.rule=null;renderRule();$('rule-start').focus();}
-  function renderRule(){
-    var host=$('ruleout');host.textContent='';
-    var n=rxRuleOutCases(state.data).length;if(!n)return;
-    var box=el('section','rule');box.setAttribute('aria-labelledby','rulehead');
-    var h=el('h2',null,'Who can\u2019t have this?');h.id='rulehead';h.tabIndex=-1;box.appendChild(h);
-    var z=state.rule;
+  function closeDrill(key){state.drill[key]=null;renderDrill(key);$(key+'-start').focus();}
+  function renderDrill(key){
+    var d=DRILLS[key],host=$(d.host);host.textContent='';
+    var n=d.cases(state.data).length;if(!n)return;
+    var box=el('section','rule rule--'+key);box.setAttribute('aria-labelledby',key+'head');
+    var h=el('h2',null,d.title);h.id=key+'head';h.tabIndex=-1;box.appendChild(h);
+    var z=state.drill[key];
     if(!z){
-      box.appendChild(el('p',null,'A made-up patient and four drugs. Find the one its label rules out. '+n+' patient'+(n===1?'':'s')+' so far.'));
-      var sb=button('btn','Start',startRule);sb.id='rule-start';sb.setAttribute('aria-label','Start: Who can\u2019t have this?');box.appendChild(sb);
+      box.appendChild(el('p',null,d.intro+' '+n+' patient'+(n===1?'':'s')+' so far.'));
+      var sb=button('btn','Start',function(){startDrill(key);});sb.id=key+'-start';sb.setAttribute('aria-label','Start: '+d.title);box.appendChild(sb);
       host.appendChild(box);return;
     }
     var acts=el('div','rule__acts');
     if(z.pos>=z.cases.length){
       box.appendChild(el('p',null,'You found '+z.right+' of '+z.cases.length+'.'));
-      acts.appendChild(button('btn','Go again',startRule));
-      acts.appendChild(button('btn btn--ghost','Close',closeRule));
+      acts.appendChild(button('btn','Go again',function(){startDrill(key);}));
+      acts.appendChild(button('btn btn--ghost','Close',function(){closeDrill(key);}));
       box.appendChild(acts);host.appendChild(box);return;
     }
     var c=z.cases[z.pos],picked=z.picked,name='';
     c.options.forEach(function(o){if(o.id===c.answer)name=o.name;});
     box.appendChild(el('p','quiz__count','Patient '+(z.pos+1)+' of '+z.cases.length));
-    var pt=el('p','quiz__q',c.patient);pt.id='rulepatient';box.appendChild(pt);
-    var ask=el('p',null,'Which one does its label rule out for this patient?');ask.id='ruleask';box.appendChild(ask);
-    var opts=el('div','rule__opts');opts.setAttribute('role','group');opts.setAttribute('aria-labelledby','ruleask');
+    var pt=el('p','quiz__q',c.patient);pt.id=key+'patient';box.appendChild(pt);
+    var ask=el('p',null,d.ask(c));ask.id=key+'ask';box.appendChild(ask);
+    var opts=el('div','rule__opts');opts.setAttribute('role','group');opts.setAttribute('aria-labelledby',key+'ask');
     c.options.forEach(function(o){
       var out=picked&&o.id===c.answer;
       var b=button('rule__opt'+(out?' rule__opt--out':''),o.name,function(){
         z.picked=o.id;if(o.id===c.answer)z.right++;
-        renderRule();$('ruleres').focus();
+        renderDrill(key);$(key+'res').focus();
       });
       if(picked){
         b.disabled=true;
-        var notes=[];if(out)notes.push('Ruled out by its label');if(o.id===picked)notes.push('Your pick');
+        var notes=[];if(out)notes.push(d.mark);if(o.id===picked)notes.push('Your pick');
         if(notes.length)b.appendChild(el('small',null,notes.join(' \u00b7 ')));
       }
       opts.appendChild(b);
     });
     box.appendChild(opts);
     if(picked){
-      var res=el('div','rule__res');res.id='ruleres';res.tabIndex=-1;
-      res.appendChild(el('p',null,picked===c.answer?'Yes, '+name+'.':'Not that one. It is '+name+'.'));
-      var why=el('p');why.appendChild(el('span','tag','Do not use'));why.appendChild(document.createTextNode(c.line));res.appendChild(why);
+      var res=el('div','rule__res');res.id=key+'res';res.tabIndex=-1;
+      res.appendChild(el('p',null,picked===c.answer?d.yes(name):d.no(name)));
+      var why=el('p');why.appendChild(el('span','tag',d.tag));why.appendChild(document.createTextNode(c.line));res.appendChild(why);
       box.appendChild(res);
-      box.appendChild(el('p','practice','The other three labels do not list this. That alone does not make them good choices.'));
-      acts.appendChild(button('btn',z.pos+1<z.cases.length?'Next patient':'Finish',function(){z.pos++;z.picked='';renderRule();$('rulehead').focus();}));
-      acts.appendChild(button('btn btn--ghost','Open the '+name+' card',function(){open(c.answer);}));
+      box.appendChild(el('p','practice',d.note));
+      acts.appendChild(button('btn',z.pos+1<z.cases.length?'Next patient':'Finish',function(){z.pos++;z.picked='';renderDrill(key);$(key+'head').focus();}));
+      acts.appendChild(button('btn btn--ghost','Open the '+c.cardName+' card',function(){open(c.card);}));
     }
-    acts.appendChild(button('btn btn--ghost','Close',closeRule));
+    acts.appendChild(button('btn btn--ghost','Close',function(){closeDrill(key);}));
     box.appendChild(acts);host.appendChild(box);
   }
   /* Quiz: due cards first, then the rest in deck order. Grading writes the shared cw_srs_v1
@@ -855,7 +968,7 @@ function rxLabelHref(a){
   }
   function fail(){
     $('status').textContent='Reviewed drug cards could not be loaded. Nothing is shown rather than something unchecked. Reload to try again.';
-    $('list').textContent='';$('detail').textContent='';$('filters').textContent='';$('scenarios').textContent='';$('scenlinks').textContent='';$('ruleout').textContent='';$('cmpbar').textContent='';$('grid').textContent='';
+    $('list').textContent='';$('detail').textContent='';$('filters').textContent='';$('scenarios').textContent='';$('scenlinks').textContent='';$('ruleout').textContent='';$('checkfirst').textContent='';$('cmpbar').textContent='';$('grid').textContent='';
   }
   function init(){
     var lookup=new URLSearchParams(location.search).get('view')==='card';
@@ -878,7 +991,7 @@ function rxLabelHref(a){
           if(current){state.open=want;renderDetail();}
           return;
         }
-        renderFilters();renderScenarios();renderRule();renderList();
+        renderFilters();renderScenarios();renderDrill('rule');renderDrill('first');renderList();
         if(want&&rxFilterAgents(data,'','').some(function(a){return a.id===want;}))open(want);
       }).catch(fail);
   }

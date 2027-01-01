@@ -95,7 +95,7 @@ async function withCards(page, data, ids) {
   for (const id of ids) {
     if (data.agents.some((a) => a.id === id)) continue;
     const r = RECORDS.find((x) => x.id === id);
-    data.agents.push({ ...data.agents[0], id, generic: r.generic, contraindications: r.contraindications });
+    data.agents.push({ ...data.agents[0], id, generic: r.generic, contraindications: r.contraindications, monitoring: r.monitoring });
   }
   data.agents = data.agents.filter((a) => ids.includes(a.id));
   data.cards = data.cards.filter((c) => ids.includes(c.drug));
@@ -154,6 +154,35 @@ test('rule-out drill: opens the answer card, and is absent when no case has four
   await page.goto(`${baseURL}/tools/pharmacy.html?again=1`, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('button.drug')).toHaveCount(3);
   await expect(page.locator('#ruleout')).toBeEmpty();
+});
+
+test('check-first drill: one signed card is enough, and it runs beside the other drill', async ({ page, request, baseURL }) => {
+  const data = await feed(request, baseURL);
+  await withCards(page, data, ['quetiapine', 'olanzapine', 'lithium', 'valproate']);
+  await page.goto(`${baseURL}/tools/pharmacy.html`, { waitUntil: 'domcontentloaded' });
+  const drill = page.locator('#checkfirst');
+  await expect(drill).toContainText('3 patients so far');
+  const before = await page.evaluate(() => JSON.stringify(window.localStorage));
+  await page.locator('#first-start').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#firsthead')).toBeFocused();
+  const answers = { lithium: ['Thyroid test (TSH)', 'TSH'], olanzapine: ['Fasting glucose or A1c', 'Fasting glucose or A1c'],
+    valproate: ['Platelet count', 'CBC with platelets'] };
+  for (const n of [1, 2, 3]) {
+    await expect(drill).toContainText(`Patient ${n} of 3`);
+    const patient = await page.locator('#firstpatient').textContent();
+    const [name, line] = answers[Object.keys(answers).find((drug) => patient.includes(drug))];
+    const names = await drill.locator('.rule__opt').allTextContents();
+    await drill.locator('.rule__opt').nth(n === 2 ? names.findIndex((x) => x !== name) : names.indexOf(name)).click();
+    await expect(page.locator('#firstres')).toBeFocused();
+    await expect(page.locator('#firstres')).toContainText(n === 2 ? `Not that one. It is: ${name}.` : 'Yes.');
+    await expect(page.locator('#firstres')).toContainText(line);
+    // The other drill keeps its own place.
+    await expect(page.locator('#rule-start')).toBeVisible();
+    await drill.getByRole('button', { name: n === 3 ? 'Finish' : 'Next patient' }).click();
+  }
+  await expect(drill).toContainText('You found 2 of 3.');
+  expect(await page.evaluate(() => JSON.stringify(window.localStorage))).toBe(before);
 });
 
 test('scenario and comparison controls retain keyboard focus through updates', async ({ page, request, baseURL }) => {
