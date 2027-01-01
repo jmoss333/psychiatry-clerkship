@@ -342,6 +342,29 @@ test('the home page shows one patient a day, and opens the drill on that patient
   await expect(page.frameLocator('iframe').locator('#firstpatient')).toContainText(drug);
 });
 
+test('on a phone, the patient of the day opens with the patient on the screen', async ({ page, request, baseURL }) => {
+  // The frame starts one screen tall and grows once the tool has loaded. When the patient opened before
+  // that, growing the frame undid the scroll to the patient and left the page's introduction on screen.
+  // A slow picture holds the tool's load event back, so the patient always opens first here.
+  const data = await feed(request, baseURL);
+  await withCards(page, data, ['lithium', 'valproate']);
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.route('**/tools/pharmacy.html*', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace('</body>', '<img src="/slow.png" alt=""></body>') });
+  });
+  let release;
+  const held = new Promise((resolve) => { release = resolve; });
+  await page.route('**/slow.png', async (route) => { await held; await route.fulfill({ status: 404, body: '' }); });
+  await page.goto(`${baseURL}/?tool=pharmacy.html&patient=lithium-tsh`, { waitUntil: 'domcontentloaded' });
+  const patient = page.frameLocator('iframe.toolframe').locator('#firstpatient');
+  await expect(patient).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('iframe.toolframe.is-content-sized')).toHaveCount(0);
+  release();
+  await expect(page.locator('iframe.toolframe.is-content-sized')).toHaveCount(1);
+  await expect(patient).toBeInViewport({ ratio: 1 });
+});
+
 test('scenario and comparison controls retain keyboard focus through updates', async ({ page, request, baseURL }) => {
   // The comparison needs three drugs. How many ship is up to faculty review (two on 2026-12-31, when
   // two cards went back for signature), so stand-ins top up whatever is signed today.
