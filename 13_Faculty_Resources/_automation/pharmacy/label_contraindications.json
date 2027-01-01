@@ -664,7 +664,17 @@
             "other phenothiazines may cross-react"
           ]
         }
-      ]
+      ],
+      "otherLabels": {
+        "found": "10 of 11 injection labels on openFDA",
+        "checkedOn": "2026-12-31",
+        "setId": "f8ba014e-aea0-49bc-8345-4e0a384b484e",
+        "effective": "20261117",
+        "labeler": "Fresenius Kabi USA, LLC",
+        "quotes": [
+          "Fluphenazine Decanoate Injection is not intended for use in children under 12 years of age."
+        ]
+      }
     },
     "fluvoxamine": {
       "sections": {
@@ -886,7 +896,7 @@
         "4": "dc8c544db8e1c63d"
       },
       "lines": [
-        "With an MAOI, or within 14 days of stopping one"
+        "With an MAOI, or within 14 days of stopping one. Some labels revised in 2026 add pheochromocytoma, now or in the past"
       ],
       "statements": [
         {
@@ -904,7 +914,17 @@
             "14 days"
           ]
         }
-      ]
+      ],
+      "otherLabels": {
+        "found": "6 of 82 labels on openFDA, all revised July to November 2026",
+        "checkedOn": "2026-12-31",
+        "setId": "e45c75dc-d381-475b-b649-a871c8a36e60",
+        "effective": "20261109",
+        "labeler": "Lannett Company",
+        "quotes": [
+          "With pheochromocytoma or a history of pheochromocytoma."
+        ]
+      }
     },
     "mirtazapine": {
       "sections": {
@@ -1109,7 +1129,7 @@
       "lines": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
         "Starting an MAOI within 14 days of stopping paroxetine",
-        "With pimozide or thioridazine"
+        "With pimozide or thioridazine. Some labels revised in 2026 add other QT-prolonging drugs that CYP2D6 clears"
       ],
       "statements": [
         {
@@ -1144,7 +1164,17 @@
           "quote": "at least 14 days must elapse after stopping paroxetine before starting an MAOI antidepressant",
           "line": "Starting an MAOI within 14 days of stopping paroxetine"
         }
-      ]
+      ],
+      "otherLabels": {
+        "found": "8 of 94 labels on openFDA, all revised September to December 2026",
+        "checkedOn": "2026-12-31",
+        "setId": "8e176ff2-ed3a-4909-94e1-6b9a3581a621",
+        "effective": "20261217",
+        "labeler": "REMEDYREPACK INC.",
+        "quotes": [
+          "Who receive drugs that can prolong QTc interval and are also CYP450 2D6 substrates"
+        ]
+      }
     },
     "phenelzine": {
       "sections": {
