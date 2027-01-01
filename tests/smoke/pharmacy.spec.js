@@ -239,7 +239,7 @@ test('the built home page lists exactly the patients the medication page offers'
   expect(found, 'the build writes the list into the home page').toBeTruthy();
   const listed = JSON.parse(found[1]);
   await page.goto(`${baseURL}/tools/pharmacy.html`, { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('button.drug').first()).toBeVisible();
+  await expect(page.locator('#status')).not.toHaveText(/^Loading|could not be loaded/); // holds with no cards too
   const offered = (await page.locator('#ruleout, #checkfirst').allInnerTexts())
     .reduce((sum, text) => sum + Number((text.match(/(\d+) patients? so far/) || [0, 0])[1]), 0);
   expect(listed).toHaveLength(offered);
