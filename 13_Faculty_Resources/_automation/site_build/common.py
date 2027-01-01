@@ -1488,9 +1488,10 @@ SW_EXCLUDE_EXTS = (".mp4", ".vtt", ".m4a", ".mp3", ".wav")
 #   nav, in libraryExclude and searchExclude). Its "offline by contract" (NO_NETWORK_PAGES)
 #   means the page itself makes no network requests. It says nothing about precaching.
 # - og-card.png: the social-preview image. Only the shell's og:image tag names it.
+# patient-of-the-day.ics (January 2027) is the same kind of file: a calendar app fetches it, never a page.
 SW_EXCLUDE_NAMES = {
     "sw.js", "robots.txt", "404.html", "tool-governance.json",
-    "tools/rotation-curator.html", "og-card.png",
+    "tools/rotation-curator.html", "og-card.png", "patient-of-the-day.ics",
 }
 # Netlify control files at the publish root are CONSUMED by Netlify at deploy time and
 # never served: a GET for /_headers or /_redirects returns 404. One unservable PRECACHE

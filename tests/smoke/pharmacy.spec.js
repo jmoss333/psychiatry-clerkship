@@ -364,6 +364,31 @@ test('on a phone, the patient of the day opens with the patient on the screen', 
   await onScreen();
 });
 
+test('a calendar entry opens the patient it names, and Settings offers the calendar only when there is one', async ({ page, request, baseURL }, testInfo) => {
+  // What is signed changes, so nothing is pinned: with no signed patient there is no file and no section.
+  const listed = JSON.parse((await (await request.get(`${baseURL}/`)).text()).match(/var FD_DAILY_PATIENTS=(.*);\n/)[1]);
+  const file = await request.get(`${baseURL}/patient-of-the-day.ics`);
+  expect(file.ok()).toBe(listed.length > 0);
+  const lines = listed.length ? (await file.text()).replace(/\r\n /g, '').split('\r\n') : [];
+  const entries = new Map(lines.filter((line) => line.startsWith('URL:')).map((line, i) => [new URL(line.slice(4)).search,
+    lines.filter((other) => other.startsWith('SUMMARY:'))[i].slice('SUMMARY:Practice patient: '.length).replace(/\\([\\;,])/g, '$1')]));
+  expect(entries.size).toBe(listed.length);
+  for (const [search, patient] of [...entries].slice(0, 3)) {
+    await page.goto(`${baseURL}/${search}`, { waitUntil: 'domcontentloaded' });
+    await expect(page.frameLocator('iframe.toolframe').locator('#rulepatient, #firstpatient')).toHaveText(patient);
+  }
+  await page.addInitScript((role) => {
+    localStorage.setItem('cw_rotation_start', '2026-08-17');
+    localStorage.setItem('cw_frontdoor_v1', JSON.stringify({ role, tab: 'today', viewWeek: 1 }));
+  }, /res/.test(testInfo.project.name) ? 'pgy1' : 'ms3');
+  await page.goto(`${baseURL}/`, { waitUntil: 'domcontentloaded' });
+  await page.locator('[data-fd-settings]:visible').first().click();
+  const section = page.locator('.fd-set', { hasText: 'in your calendar' });
+  await expect(page.locator('.fd-set', { hasText: 'Your data' })).toBeVisible();
+  await expect(section).toHaveCount(listed.length ? 1 : 0);
+  if (listed.length) await expect(section.locator('a').first()).toHaveAttribute('href', `webcal://${new URL(baseURL).host}/patient-of-the-day.ics`);
+});
+
 test('scenario and comparison controls retain keyboard focus through updates', async ({ page, request, baseURL }) => {
   // The comparison needs three drugs. How many ship is up to faculty review (two on 2026-12-31, when
   // two cards went back for signature), so stand-ins top up whatever is signed today.

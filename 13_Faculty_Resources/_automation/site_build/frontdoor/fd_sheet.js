@@ -475,6 +475,29 @@ function fdSettingsData(confirming){
     '</div>';
 }
 
+/* Calendar -- the patient of the day in the learner's own calendar app (patient_calendar.py writes the file).
+
+   Links, not a setting: nothing is stored here, and this page never learns whether the learner added it.
+   webcal:// hands the address to the phone's or the Mac's calendar, which offers to subscribe. Google and
+   Outlook each take the same address in a link of their own; Google's works only in a computer's browser.
+   The plain address is there for every other app. `host` comes from the shell, and is empty on a build with
+   no signed patient, where there is no file either. */
+function fdSettingsCalendar(host){
+  var feed='webcal://'+host+'/patient-of-the-day.ics', address=encodeURIComponent(feed);
+  var rows=[['iPhone, iPad or Mac',feed],
+    ['Google Calendar (on a computer)','https://calendar.google.com/calendar/r?cid='+address],
+    ['Outlook (work or school)','https://outlook.office.com/calendar/0/addfromweb?url='+address+'&name='+
+      encodeURIComponent('Practice patient of the day')]];
+  var out='<p class="fd-set__note">One made-up patient each weekday, with the question and a link. It sits at '+
+    'the top of the day and makes no sound. There is no sign-up.</p>';
+  for(var i=0;i<rows.length;i++){
+    out+='<a class="fd-set__link" href="'+fdEsc(rows[i][1])+'"'+(i?' target="_blank" rel="noopener noreferrer"':'')+'>'+
+      rows[i][0]+(i?' <span aria-hidden="true">↗</span><span class="vh-live"> (opens in a new tab)</span>':'')+'</a>';
+  }
+  return out+'<p class="fd-set__note">Another app? Subscribe to '+
+    '<span class="fd-set__address">https://'+fdEsc(host)+'/patient-of-the-day.ics</span>. To stop, remove the calendar there.</p>';
+}
+
 /* Usage -- the only section in this panel that is usually ABSENT, and the reason it renders from
    state rather than from a global. The usage emitter ships only when CLERKSHIP_ANALYTICS named
    the site at build time, and that flag defaults to off, so on every build shipped today the page
@@ -549,6 +572,7 @@ function fdSheetSettingsBody(state){
   /* And Usage after it, on the builds that have one. A section present on some builds and absent
      on most must not open a gap in the middle of the fixed order, and this one is reversible, so
      placing it after the erase costs the rule above nothing. */
+  if(st.calendarHost) out+=fdSettingsSection('The day’s patient in your calendar', fdSettingsCalendar(st.calendarHost));
   if(st.analytics) out+=fdSettingsSection('Usage', fdSettingsUsage(st.analytics));
   return out;
 }
