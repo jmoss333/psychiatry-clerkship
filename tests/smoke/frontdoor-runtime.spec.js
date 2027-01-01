@@ -2481,7 +2481,7 @@ test('fd-main and Reader rail styles survive Today, Reader, Progress, placement,
   await page.locator('[data-pt="plan"]').click();
   await expect(page.locator('#planRoot')).toBeVisible();
   await expect(page.locator('#planRoot h1')).toHaveText(planInfo.title);
-  await expect(page.locator('.wd-card')).toHaveCount(planInfo.count);
+  await expect(page.locator('.fd-planweek')).toHaveCount(planInfo.count);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('cw_plan_v1')))).toMatchObject({
     pathId: planInfo.id, weekCount: planInfo.count,
   });
@@ -2579,7 +2579,7 @@ test('document title resets for tabs and updates for successful resources and in
   await page.locator('[data-pt="plan"]').click();
   await expect(page).toHaveTitle(new RegExp(`^${planInfo.title} — `));
   await expect(page.locator('#planRoot h1')).toHaveText(planInfo.title);
-  await expect(page.locator('.wd-card')).toHaveCount(planInfo.count);
+  await expect(page.locator('.fd-planweek')).toHaveCount(planInfo.count);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('cw_plan_v1')))).toMatchObject({
     pathId: planInfo.id, weekCount: planInfo.count,
   });

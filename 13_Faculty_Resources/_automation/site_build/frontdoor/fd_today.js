@@ -364,6 +364,32 @@ function fdProgressAccess(){
   '</button>';
 }
 
+/* The plan card (state.plan, resolved by the shell's fdPlanToday): the visible door to the formative
+   placement and, once it is done, to the plan. It follows the Now card and the offline receipt and is
+   outlined, never filled, so One Thing First keeps its one primary. data-fd-progress="plan"
+   is an ordinary Progress open for the controller, which then asks the shell to mount the plan. */
+function fdPlanCard(plan){
+  if(!plan||(plan.status!=='build'&&plan.status!=='ready')) return '';
+  var kicker,title,line,cta,start=plan.start||[],unknown=plan.unknown||[];
+  if(plan.status==='build'){
+    kicker='Optional'; title='Build my plan'; cta='Start →';
+    line='Answer a short set of questions and get a '+plan.weekCount+'-week plan that shows where to start. Not graded; your answers stay on this device.';
+  } else {
+    kicker='Your focus this week'; cta='Open my plan →';
+    title=start.length?start.join(', '):(unknown.length?unknown.join(', '):'Keep going');
+    line=start.length?'You missed a question in '+(start.length===1?'this area':'each of these areas')+', so start here.'
+      :(unknown.length?'You have not answered a question here yet.':'Nothing is flagged in this week’s areas.');
+  }
+  return '<button type="button" class="fd-plancard" data-fd-progress="plan">'+
+    '<span class="fd-plancard__body">'+
+      '<span class="fd-plancard__kicker">'+fdEsc(kicker)+'</span>'+
+      '<span class="fd-plancard__title">'+fdEsc(title)+'</span>'+
+      '<span class="fd-plancard__line">'+fdEsc(line)+'</span>'+
+    '</span>'+
+    '<span class="fd-plancard__go" aria-hidden="true">'+cta+'</span>'+
+  '</button>';
+}
+
 /* Week-relevant tools first, then the rest of the library's tools (sorted by ref for
    determinism, matching fdLibraryOnlyReads' own tie-break) fill out to 5. The prototype pins two
    tools by an id this repo's data does not carry, so this is a re-derivation from the join index
@@ -727,6 +753,7 @@ function fdToday(index, state){
      thing a newcomer sees -- so with no week it moves to the foot of the column, after the
      starters and the chooser. Same markup, same actions; only its place changes. */
   if(hasWeek&&st.offlineHtml)out+=st.offlineHtml;
+  if(hasWeek)out+=fdPlanCard(st.plan);
   if(!hasWeek)out+=fdTodayStarters(idx);
 
   /* 4. Also today: the rows that did not win, in the shell's order, then -- when the lead lost --
