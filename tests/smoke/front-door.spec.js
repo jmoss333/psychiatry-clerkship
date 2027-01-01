@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { requestGetWithRetry, routeFetchWithRetry } from './net-resilience.js';
 import { audienceOf, isResidentProject } from './audience.js';
 import { auditEverything, essentialsResourceRefs, essentialsResources, everythingResourceRefs } from './essentials-inventory.js';
-import { LANDING, TODAY_TAB } from './landing.js';
+import { LANDING, TODAY_TAB, openFold } from './landing.js';
 
 const FROZEN_NOW = new Date('2026-08-17T12:00:00-04:00');
 const PHONE = { width: 390, height: 844 };
@@ -1350,7 +1350,7 @@ test('reading place: returning to the fresh position cancels an abandoned pendin
 
 test('reading place: Today Continue focuses once; Library and Search restore scroll without focus theft', async ({ page }, testInfo) => {
   await page.setViewportSize(PHONE);
-  await seedApp(page, testInfo);
+  await seedClassic(page, testInfo);
   const ref = isResidentProject(testInfo.project.name) ? 'pg_interview.md' : 'welcome.md';
   await pinGovernance(page, ref, { status: 'reviewed', riskLevel: 'low' });
   await page.goto('/?tab=today');
@@ -1560,6 +1560,11 @@ async function seedApp(page, testInfo, extra = {}) {
   }, { role: site.role, state: extra.state || {}, storage: extra.storage || {} });
 }
 
+// The Today page from before January 2027, which one setting brings back (Settings, Today, "The week first").
+// A test about that page's parts asks for it by name. Every other test opens the page learners get; that
+// page's own checks are in todays-five.spec.js.
+const seedClassic = (page, testInfo, extra = {}) => seedApp(page, testInfo, { ...extra, storage: { cw_home_v1: 'classic', ...extra.storage } });
+
 async function pinGovernance(page, ref, status) {
   const response = await requestGetWithRetry(page.request, '/governance.json');
   const ledger = await response.json();
@@ -1603,7 +1608,7 @@ test('route: Today shows only the oldest unrouted question while View all opens 
     { id: 'oldest', text: 'Oldest unrouted question?', at: 2, ctx: null, route: null, state: 'open' },
     { id: 'newer', text: 'Newer unrouted question?', at: 3, ctx: null, route: null, state: 'open' },
   ] };
-  await seedApp(page, testInfo, { storage: { cw_capture_v1: capture } });
+  await seedClassic(page, testInfo, { storage: { cw_capture_v1: capture } });
   await page.goto('/');
   const card = page.locator('.fd-capture:visible');
   await expect(card.locator('.fd-capture__question')).toHaveText('Oldest unrouted question?');
@@ -1788,7 +1793,7 @@ async function expectDockDialogs(page, dock) {
 test('fixed mobile dock: standard audience routes, dialogs, origin-tab current state, and final-row clearance', async ({ page }, testInfo) => {
   await page.setViewportSize(DOCK_PHONE);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await seedApp(page, testInfo);
+  await seedClassic(page, testInfo);
   await page.goto('/?tab=today');
   // The empty device stores leave the current week's next item as Today's primary -- and the dock
   // must not care: its slots are the same whatever the page's primary is.
@@ -2136,7 +2141,7 @@ test('first run reaches the landing (FD_LANDING_VIEW); browse mode exposes the e
 test('Path projects each audience duration without mobile overflow', async ({ page }, testInfo) => {
   const site = audience(testInfo);
   await page.setViewportSize(PHONE);
-  await seedApp(page, testInfo);
+  await seedClassic(page, testInfo);
   await page.goto('/');
   await page.locator('[data-fd-change-week]').click();
   const setupOverflow = await page.locator('.fd-setup').evaluate((el) => el.scrollWidth <= el.clientWidth);
@@ -2268,7 +2273,7 @@ test('the current-week flag never covers another stop, even when that week is co
 // The synthetic title below keeps that check independent of font metrics.
 test('Path detail titles truncate rather than set a horizontal floor at 320px', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 320, height: 844 });
-  await seedApp(page, testInfo);
+  await seedClassic(page, testInfo);
   await page.goto('/');
   await page.locator('[data-fd-change-week]').click();
   await page.locator('[data-fd-week="1"]').click();
@@ -2296,7 +2301,7 @@ test('Path detail titles truncate rather than set a horizontal floor at 320px', 
 });
 
 test('tab focus order is stable and Path preview does not change rotation until adoption', async ({ page }, testInfo) => {
-  await seedApp(page, testInfo);
+  await seedClassic(page, testInfo);
   await page.goto('/');
 
   // Desktop app bar order (one-thread): brand · search · ＋ Ask a question · ✚ Safety · ⚙ · tabs.
@@ -2560,7 +2565,7 @@ test('Safety Kit, theme, and Progress remain usable and restore their invokers',
 // so Today rebuilds without the nudge the instant the panel closes, destroying the CTA that
 // reopened it, and restoreInvoker's equivalentControl fallback lands focus on the gear instead.
 test('Today nudges once for the exam date on the exam path, and Settings owns the field', async ({ page }, testInfo) => {
-  await seedApp(page, testInfo);
+  await seedClassic(page, testInfo);
   await page.goto('/');
   await expect(page.locator('.fd-today')).toBeVisible();
   const nudge = page.locator('.fd-today__exam');
@@ -8410,7 +8415,7 @@ async function otfExerciseVisitAndBack(page) {
 }
 
 test('One Thing First A1: everything pending — exactly one primary, and it is Resume', async ({ page }, testInfo) => {
-  await seedApp(page, testInfo, { storage: { cw_sess_v1: OTF.capsule, cw_block_v1: OTF.block, cw_srs_v1: OTF.srs, cw_capture_v1: OTF.capture } });
+  await seedClassic(page, testInfo, { storage: { cw_sess_v1: OTF.capsule, cw_block_v1: OTF.block, cw_srs_v1: OTF.srs, cw_capture_v1: OTF.capture } });
   await page.goto('/');
   await otfExpectOnePrimary(page);
   await expect(page.locator('.fd-primary .fd-resume.is-primary .fd-sectionhead')).toHaveText('Pick up where you left off');
@@ -8443,7 +8448,7 @@ test('One Thing First A1: everything pending — exactly one primary, and it is 
 
 test('One Thing First screen overrides style the primary and demote Continue outside print', async ({ page }, testInfo) => {
   await page.setViewportSize(PHONE);
-  await seedApp(page, testInfo, { storage: { cw_sess_v1: OTF.capsule, cw_block_v1: OTF.block, cw_srs_v1: OTF.srs } });
+  await seedClassic(page, testInfo, { storage: { cw_sess_v1: OTF.capsule, cw_block_v1: OTF.block, cw_srs_v1: OTF.srs } });
   await page.goto('/');
   await otfExpectOnePrimary(page);
   // One shell: the .fd-now wrapper carries the 3px teal top rule and the card shadow; the face inside
@@ -8501,7 +8506,7 @@ for (const [kind, storage] of [
     test(`One thread: ${kind} primary at ${viewport.width}px -- one Now card, one filled teal button, first after the heading, in the first screen`, async ({ page }, testInfo) => {
       await page.setViewportSize(viewport);
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await seedApp(page, testInfo, { storage });
+      await seedClassic(page, testInfo, { storage });
       await page.goto('/');
       await otfExpectOnePrimary(page);
       await expect(page.locator('.fd-now')).toHaveCount(1);
@@ -8530,7 +8535,7 @@ for (const [kind, storage] of [
 }
 
 test('One Thing First A2: remove the capsule and the live block wins', async ({ page }, testInfo) => {
-  await seedApp(page, testInfo, { storage: { cw_block_v1: OTF.block, cw_srs_v1: OTF.srs, cw_capture_v1: OTF.capture } });
+  await seedClassic(page, testInfo, { storage: { cw_block_v1: OTF.block, cw_srs_v1: OTF.srs, cw_capture_v1: OTF.capture } });
   await page.goto('/');
   await otfExpectOnePrimary(page);
   await expect(page.locator('.fd-primary .fd-block.is-live .fd-block__kicker')).toHaveText('Your 10-minute block');
@@ -8548,7 +8553,7 @@ test('One Thing First A2: remove the capsule and the live block wins', async ({ 
 });
 
 test('One Thing First A2: remove the block and the dues win', async ({ page }, testInfo) => {
-  await seedApp(page, testInfo, { storage: { cw_srs_v1: OTF.srs, cw_capture_v1: OTF.capture } });
+  await seedClassic(page, testInfo, { storage: { cw_srs_v1: OTF.srs, cw_capture_v1: OTF.capture } });
   await page.goto('/');
   await otfExpectOnePrimary(page);
   await expect(page.locator('.fd-primary .fd-due.is-primary .fd-due__kicker')).toHaveText('Clear what’s due');
@@ -8560,7 +8565,7 @@ test('One Thing First A2: remove the block and the dues win', async ({ page }, t
 });
 
 test('One Thing First A2: clear the dues and Continue leads, with the rows below it', async ({ page }, testInfo) => {
-  await seedApp(page, testInfo, { storage: { cw_capture_v1: OTF.capture } });
+  await seedClassic(page, testInfo, { storage: { cw_capture_v1: OTF.capture } });
   await page.goto('/');
   await otfExpectOnePrimary(page);
   await expect(page.locator('.fd-primary')).toHaveCount(0);
@@ -8578,7 +8583,7 @@ test('One Thing First A2: clear the dues and Continue leads, with the rows below
 });
 
 test('One Thing First A2: a completed week looks ahead and offers a fresh set', async ({ page }, testInfo) => {
-  await seedApp(page, testInfo, { storage: {} });
+  await seedClassic(page, testInfo, { storage: {} });
   await page.goto('/');
   await expect(page.locator('.fd-today')).toBeVisible();
   // Mark the week complete through the real toggles, not a seeded store: a tool's done state is
@@ -8624,6 +8629,7 @@ test('One Thing First A2: no rotation week — the setup CTA leads', async ({ pa
   await page.addInitScript((browseRole) => {
     if (sessionStorage.getItem('__fd_test_preserve_seed') === '1') return;
     localStorage.removeItem('cw_rotation_start');
+    localStorage.setItem('cw_home_v1', 'classic');
     localStorage.setItem('cw_frontdoor_v1', JSON.stringify({ screen: 'app', role: browseRole, tab: 'today', viewWeek: 1, browsing: true }));
   }, role);
   await page.goto('/');
@@ -8647,7 +8653,7 @@ test('One Thing First A2: no rotation week — the setup CTA leads', async ({ pa
 });
 
 test('One Thing First A2: cw_last names an undone week read that is not the Continue target — "You were reading" leads', async ({ page }, testInfo) => {
-  await seedApp(page, testInfo, { storage: {} });
+  await seedClassic(page, testInfo, { storage: {} });
   await page.goto('/');
   await expect(page.locator('.fd-today')).toBeVisible();
   const candidate = await page.evaluate(() => {
@@ -8685,7 +8691,7 @@ test('One Thing First A2: cw_last names an undone week read that is not the Cont
 // this test moves the clock onto the edition's own date and back.
 test('Today announces the newest Case of the Week only in the week it ships, as an Also-today row that opens the case', async ({ page }, testInfo) => {
   const twin = isResidentProject(testInfo.project.name) ? 'res' : 'ms3';
-  await seedApp(page, testInfo, { storage: { cw_capture_v1: OTF.capture } });
+  await seedClassic(page, testInfo, { storage: { cw_capture_v1: OTF.capture } });
   await page.goto('/');
   await otfExpectOnePrimary(page);
   const newest = await page.evaluate(() => (typeof FD_COTW_NEWEST === 'object' ? FD_COTW_NEWEST : null));
@@ -8748,7 +8754,7 @@ test('Nov 23 case keeps rendered learner guidance aligned and faculty notes priv
 });
 
 test('One Thing First D2: the Today shortcuts are unchanged with a primary present', async ({ page }, testInfo) => {
-  await seedApp(page, testInfo, { storage: { cw_srs_v1: OTF.srs } });
+  await seedClassic(page, testInfo, { storage: { cw_srs_v1: OTF.srs } });
   await page.goto('/');
   await otfExpectOnePrimary(page);
   // Library-first key order (D53 option B): 1 Library · 2 This week · 3 Path · 4 Care.
@@ -8768,7 +8774,7 @@ test('One Thing First D2: the Today shortcuts are unchanged with a primary prese
 test('One Thing First E: 390x844, reduced motion — the primary is above the fold, no overflow, 44px controls', async ({ page }, testInfo) => {
   await page.setViewportSize(PHONE);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await seedApp(page, testInfo, { storage: { cw_sess_v1: OTF.capsule, cw_block_v1: OTF.block, cw_srs_v1: OTF.srs, cw_capture_v1: OTF.capture } });
+  await seedClassic(page, testInfo, { storage: { cw_sess_v1: OTF.capsule, cw_block_v1: OTF.block, cw_srs_v1: OTF.srs, cw_capture_v1: OTF.capture } });
   await page.goto('/');
   await otfExpectOnePrimary(page);
   const geometry = await page.evaluate((sel) => {
@@ -8824,7 +8830,7 @@ for (const [name, storage, check] of [
   test(`One Thing First E2: 390x844 — ${name}: the whole primary clears the phone dock`, async ({ page }, testInfo) => {
     await page.setViewportSize(PHONE);
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await seedApp(page, testInfo, { storage });
+    await seedClassic(page, testInfo, { storage });
     await page.goto('/');
     await otfExpectOnePrimary(page);
     await check(page);
@@ -8870,7 +8876,7 @@ async function otfStartBlockFromToday(page) {
 
 test('One Thing First B1–B3: an interrupted block question set resumes as the block\'s step and survives reload', async ({ page }, testInfo) => {
   test.setTimeout(180_000);
-  await seedApp(page, testInfo, { storage: {} });
+  await seedClassic(page, testInfo, { storage: {} });
   await page.goto('/');
   await expect(page.locator('.fd-today')).toBeVisible();
   const { n } = await otfStartBlockFromToday(page);
@@ -8911,7 +8917,7 @@ test('One Thing First B1–B3: an interrupted block question set resumes as the 
 test('One Thing First B4: a block past its TTL is pruned; the planner returns and an orphaned capsule resumes as an ordinary set', async ({ page }, testInfo) => {
   const stale = Object.assign({}, OTF.block, { createdAt: OTF_NOW - 13 * OTF_HOUR });
   const blockCapsule = { v: 1, sessions: { qbank: Object.assign({}, OTF.capsule.sessions.qbank, { fromBlock: true, n: 6, cat: null }) } };
-  await seedApp(page, testInfo, { storage: { cw_block_v1: stale, cw_sess_v1: blockCapsule } });
+  await seedClassic(page, testInfo, { storage: { cw_block_v1: stale, cw_sess_v1: blockCapsule } });
   await page.goto('/');
   await otfExpectOnePrimary(page);
   await expect(page.locator('.fd-block:not(.is-live)')).toHaveCount(1);
@@ -8945,8 +8951,10 @@ test('One Thing First C1–C4: a guest reads one linked page, keeps no role, and
   await page.keyboard.press('Escape');
   await expect(page.locator('.fd-sheet')).toHaveCount(0);
   await page.locator('.fd-reader__back').click();
-  await otfExpectOnePrimary(page);
-  await expect(page.locator('.fd-setupcta')).toHaveCount(1);
+  // Today for somebody who has set nothing up: the day's questions, and one row that sets the week.
+  const setWeek = page.locator('.fd-homerow[data-fd-change-week]');
+  await expect(page.locator('.fd-five__go')).toHaveCount(1);
+  await expect(setWeek).toHaveCount(1);
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('cw_frontdoor_v1') || '{}'));
   expect(Object.prototype.hasOwnProperty.call(stored, 'role')).toBe(false);
   // C4 — one history entry per navigation, same primary on Back
@@ -8956,7 +8964,7 @@ test('One Thing First C1–C4: a guest reads one linked page, keeps no role, and
   expect(await page.evaluate(() => history.length)).toBe(historyBefore + 1);
   await page.goBack();
   await expect(page.locator('.fd-today')).toBeVisible();
-  await expect(page.locator('.fd-setupcta')).toHaveCount(1);
+  await expect(setWeek).toHaveCount(1);
   expect(Object.prototype.hasOwnProperty.call(
     await page.evaluate(() => JSON.parse(localStorage.getItem('cw_frontdoor_v1') || '{}')), 'role')).toBe(false);
   // C2 — the next plain visit asks
@@ -8977,7 +8985,7 @@ test('One Thing First C1–C4: a guest reads one linked page, keeps no role, and
 // from Change week cleared the role while the rotation stayed behind.
 test('a returning learner can leave rotation mode: browse clears the rotation, survives reload, and Back cancels safely', async ({ page }, testInfo) => {
   const site = audience(testInfo);
-  await seedApp(page, testInfo);
+  await seedClassic(page, testInfo);
   await page.goto('/');
   await expect(page.locator('.fd-today')).toBeVisible();
   // The week control is Today's eyebrow link since D4 (the header pill is gone).
@@ -10375,7 +10383,7 @@ test.describe('Essentials Phase 2', () => {
   });
   test('This week follows the actual rotation week, keeps reading order, and stays transient', async ({ page }, info) => {
     await page.setViewportSize(PHONE);
-    await seedApp(page, info);
+    await seedClassic(page, info);
     await page.goto('/?tab=path');
     const payload = await servedCurriculum(page);
     const expectedWeek = n => {
@@ -10691,7 +10699,7 @@ test.describe('Essentials Phase 2', () => {
     await expectHealthy(page);
   });
   test('T1: phone quick tools follow the week below the primary without overflow; wider layouts retain order', async ({ page }, info) => {
-    await seedApp(page, info, { storage: { cw_srs_v1: OTF.srs } });
+    await seedClassic(page, info, { storage: { cw_srs_v1: OTF.srs } });
     for (const width of [390, 640, 641, 1280]) {
       await page.setViewportSize({ width, height: 844 });
       await page.goto('/?tab=today');
@@ -10989,7 +10997,7 @@ test('Concepts Today released count, phone keyboard recall and trusted Path cont
   await page.emulateMedia({reducedMotion:'reduce'});
   const feed=await (await page.request.get('/tools/concepts.json')).json();
   const card=feed.cards[0];
-  await seedApp(page,info,{storage:{cw_srs_v1:{v:1,cards:{[card.id]:{due:1,reps:1,ivl:1,ease:2.5,last:1},'CONCEPT#withdrawn:1@1':{due:1}},stats:{seen:0,correct:0}}}});
+  await seedClassic(page,info,{storage:{cw_srs_v1:{v:1,cards:{[card.id]:{due:1,reps:1,ivl:1,ease:2.5,last:1},'CONCEPT#withdrawn:1@1':{due:1}},stats:{seen:0,correct:0}}}});
   await page.goto('/');
   await expect(page.locator('[data-fd-concept-status]')).toHaveCount(0);
   await expect(page.locator('.fd-due__label')).toHaveText('1 review due');
@@ -11347,7 +11355,7 @@ for (const practiced of [false, true]) {
 }
 
 test('Care Playbook returns to Care with its existing transient reset; offline labels reflow with large text', async ({ page }, info) => {
-  await seedApp(page, info);
+  await seedClassic(page, info);
   await page.goto('/');
   const availability = page.locator('[data-fd-offline-entry]');
   await expect(availability).toHaveAttribute('aria-label','Offline availability');
@@ -11494,7 +11502,7 @@ test('formative placement delayed loading cannot erase a newer reopened attempt'
 });
 
 test('Today purpose is optional, session-only, and preserves the regular planner and private stores',async({page},info)=>{
-  await seedApp(page,info,{storage:{cw_feedback_v1:{v:1,items:[]},cw_private_reflection_v1:'synthetic private note'}});
+  await seedClassic(page,info,{storage:{cw_feedback_v1:{v:1,items:[]},cw_private_reflection_v1:'synthetic private note'}});
   await page.goto('/');await otfExpectOnePrimary(page);await otfExpectPrimaryIsFirstFocusable(page);
   const chooser=page.locator('.fd-purpose'),toggle=chooser.locator('summary');
   await expect(chooser).toHaveAttribute('open','');
@@ -11574,7 +11582,7 @@ async function servePresentingFixture(page) {
 
 test('Before rounds offers the syndrome picker; a pick renders the phased card from the attested record and opens the case', async ({ page }, info) => {
   const resident = isResidentProject(info.project.name);
-  await seedApp(page, info);
+  await seedClassic(page, info);
   const fixture = await servePresentingFixture(page);
   await page.goto('/');
   await otfExpectOnePrimary(page);
@@ -11636,7 +11644,7 @@ test('Before rounds offers the syndrome picker; a pick renders the phased card f
 });
 
 test('Today purpose uses published reader/tool routes with keyboard, mobile and large text',async({page},info)=>{
-  await seedApp(page,info);await page.goto('/');
+  await seedClassic(page,info);await page.goto('/');
   const routes=[{id:'rounds',ref:'oral.html',tool:true},{id:'interview',ref:'pg_interview.md',tool:false},{id:'family',ref:'family_playbook.md',tool:false}];
   for(let i=0;i<routes.length;i++){
     const item=routes[i],width=[1280,320,640][i];await page.setViewportSize({width,height:900});
@@ -11666,7 +11674,7 @@ test('Today purpose uses published reader/tool routes with keyboard, mobile and 
 });
 
 test('Today purpose does not replace interrupted work, due reviews or an existing study block',async({page},info)=>{
-  await seedApp(page,info,{storage:{cw_sess_v1:OTF.capsule,cw_block_v1:OTF.block,cw_srs_v1:OTF.srs}});
+  await seedClassic(page,info,{storage:{cw_sess_v1:OTF.capsule,cw_block_v1:OTF.block,cw_srs_v1:OTF.srs}});
   await page.goto('/');await otfExpectOnePrimary(page);
   await expect(page.locator('.fd-primary .fd-resume__link')).toContainText('Resume question bank — 4 left');
   const primary=await page.locator(OTF_PRIMARY).textContent();
@@ -11681,7 +11689,8 @@ test('Today purpose does not replace interrupted work, due reviews or an existin
 });
 
 test('Today purpose works when local storage becomes unavailable and rejects forged purposes',async({page},info)=>{
-  await seedApp(page,info);await page.goto('/');await expect(page.locator('.fd-purpose')).toBeVisible();
+  // On the page that needs no stored setting: with storage gone, the earlier page's setting cannot be read either.
+  await seedApp(page,info);await page.goto('/');await openFold(page,'more');await expect(page.locator('.fd-purpose')).toBeVisible();
   await page.evaluate(()=>{
     const get=Storage.prototype.getItem,set=Storage.prototype.setItem;
     Storage.prototype.getItem=function(k){if(this===localStorage)throw new DOMException('Blocked','SecurityError');return get.call(this,k);};
@@ -11697,7 +11706,7 @@ test('Today purpose works when local storage becomes unavailable and rejects for
 
 
 test('Today purpose active text meets contrast in both themes and disclosure stays keyboard controlled',async({page},info)=>{
-  await seedApp(page,info);
+  await seedClassic(page,info);
   for(const theme of ['light','dark']){
     await page.addInitScript(value=>localStorage.setItem('cw_theme',value),theme);await page.goto('/');
     const chooser=page.locator('.fd-purpose'),summary=chooser.locator('summary');
@@ -11731,7 +11740,7 @@ for (const viewport of [{ width: 1280, height: 720 }, PHONE]) {
     // (the collapsed study planner among them) and before the week list; it never changes the plan.
     test(`Today purpose is initially open, after the Also rows and before the week: ${viewport.width}px ${theme}`, async ({ page }, testInfo) => {
       await page.setViewportSize(viewport);
-      await seedApp(page, testInfo, { storage: { cw_theme: theme } });
+      await seedClassic(page, testInfo, { storage: { cw_theme: theme } });
       await page.goto('/');
       const chooser = page.locator('.fd-purpose');
       const block = page.locator('.fd-block');
@@ -11779,7 +11788,7 @@ for (const viewport of [{ width: 1280, height: 720 }, PHONE]) {
 // one place -- after "Also today", before the week -- at every primary kind, including an unfinished
 // block, which it used to precede. The Now card is first after the heading.
 test('Today purpose follows an unfinished primary study block, open, and never changes the primary', async ({ page }, testInfo) => {
-  await seedApp(page, testInfo, { storage: { cw_block_v1: {
+  await seedClassic(page, testInfo, { storage: { cw_block_v1: {
     v: 1, minutes: 10, createdAt: FROZEN_NOW.getTime(),
     steps: [{ kind: 'page', ref: 'pg_interview.md', title: 'Interview & MSE', min: 5 }],
   } } });
@@ -11807,7 +11816,7 @@ for (const viewport of [{ width: 1280, height: 720 }, PHONE]) {
   for (const theme of ['light', 'dark']) {
     test(`Study planner disclosure preserves navigation: ${viewport.width}px ${theme}`, async ({ page }, info) => {
       await page.setViewportSize(viewport);
-      await seedApp(page, info, { storage: { cw_theme: theme } });
+      await seedClassic(page, info, { storage: { cw_theme: theme } });
       await page.goto('/');
       const disclosure = page.locator('.fd-study-planner');
       const toggle = disclosure.locator('summary');
@@ -11906,7 +11915,7 @@ test('shared Library navigation: the phone dock\'s Library slot survives delayed
 for (const width of [320, 390, 768, 1280]) {
   test(`one thread at ${width}px: four destinations, Safety, Search, the thread previews on Path, history holds`, async ({ page }, info) => {
     await page.setViewportSize({ width, height: 900 });
-    await seedApp(page, info);
+    await seedClassic(page, info);
     await page.goto('/');
     await expect(page.locator('.fd-today')).toBeVisible();
     const phone = width <= 640;

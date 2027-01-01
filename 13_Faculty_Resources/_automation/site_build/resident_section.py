@@ -340,6 +340,13 @@ if ix.count(_updates_ms3_inline)!=1:
     raise SystemExit(1)
 ix=ix.replace(_updates_ms3_inline,_content_updates.inline(OUT+"/content"))
 print("content updates (res): %d marked page(s)"%len(_content_updates.derive(OUT+"/content")))
+# Today's five: the same signed questions, with this site's shorter core list. Matched by exact value.
+import core_questions as _core_questions
+_core_ms3_inline=_core_questions.inline(MS3+"/question_bank.json","ms3")
+if ix.count(_core_ms3_inline)!=1:
+    print("BUILD ABORTED — the MS3 FD_CORE_QUESTIONS value is missing or duplicated in the copied index.html")
+    raise SystemExit(1)
+ix=ix.replace(_core_ms3_inline,_core_questions.inline(OUT+"/question_bank.json","res"))
 # "Check yourself" questions ship to both sites from the copied index.html and JSON file. A resident
 # edition of a page may be worded differently, so prove its heading is there too.
 import reading_questions as _reading_questions

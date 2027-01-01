@@ -16,6 +16,10 @@ export const LANDING = LANDING_VIEW === 'essentials'
   ? { surface: '.fd-library.fd-kit', search: '?tab=library', tab: 'library' }
   : { surface: ':is(.fd-today, .fd-app)', search: '', tab: 'today' };
 
+// Today's five keeps the rest of Today in two folds, 'week' and 'more'. A spec about a part of Today opens
+// the fold that holds it, as a learner does. A fold stays open through a redraw and closes on a reload.
+export const openFold = (page, name) => page.locator(`[data-today-fold="${name}"]`).click();
+
 // The Today tab at any width (desktop tab row or phone dock). A spec about a Today-only feature
 // that reaches the app through setup or Home taps this -- a no-op when the landing is Today.
 export const TODAY_TAB = '[data-fd-tab="today"]:is(.fd-tab,.fd-dock__item):visible';

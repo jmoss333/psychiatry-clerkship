@@ -63,6 +63,9 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body
 .diff-dot{width:7px;height:7px;border-radius:50%;background:var(--border)}
 .diff-dot.on{background:var(--primary)}
 .qcard-stem{padding:16px 18px 12px;font-family:var(--font-head);font-size:1.06rem;line-height:1.55;color:var(--text)}
+.app.five{padding:14px 16px 24px}
+.five .hdr,.five .qprog{margin-bottom:10px}
+.five-ask{margin:10px 0 0;font-family:var(--font-body);font-weight:700}
 .qcard-stem .subtype{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-dark);display:block;margin-bottom:6px;font-family:var(--font-body)}
 /* Confidence */
 .conf-section{padding:0 18px 12px}
@@ -147,6 +150,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body
 @media(max-width:520px){
   .conf-btns{gap:5px}.conf-btn{font-size:.72rem;padding:7px 4px}
   .qcard-stem{font-size:1rem}
+  .app.five{padding:6px 0 24px}
   .field select{font-size:16px}
 }
 .qcard-stem:focus{outline:none}
@@ -185,6 +189,10 @@ var BLOCK_REQUEST = (function(){
     var cat=sp.get('cat')||'all';
     return {n:n, cat:/^[a-z]+$/.test(cat)?cat:'all'};
   }catch(_){ return null; }
+})();
+/* ?five=1 — Today's five. See "Today's five" below. */
+var FIVE_REQUESTED = (function(){
+  try{ return new URLSearchParams(location.search).get('five')==='1'; }catch(_){ return false; }
 })();
 var CAT_LABELS = {
   mood:'Mood',psychosis:'Psychosis',anxiety:'Anxiety/Trauma',
@@ -287,6 +295,8 @@ var DAY = 86400000;
 /*__SESS_CAPSULE__*/
 /*__BLOCK_STORE__*/
 /*__SESSION_RECEIPT__*/
+/*__RX_RETRIEVAL__*/
+/*__TODAYS_FIVE__*/
 
 function srsUpdate(item, confidence, correct, twoTierResult){
   var s = srsLoad();
@@ -509,6 +519,35 @@ function showTier2(item, card){
   bindTier2(item);
 }
 
+function trapHtml(option){
+  return option && option.trap ? '<div class="fb-trap">'
+    +'<div class="tn">You fell for: '+esc(option.trap.name)+'</div>'
+    +'<div class="note">'+esc(option.trap.note)+'</div>'
+    +'</div>' : '';
+}
+function answerHtml(letter, option){
+  return '<div class="fb-block"><span class="fb-lbl">Correct answer</span>'
+    +'<strong>'+esc(letter)+'. </strong>'+esc(option.t)+'</div>';
+}
+function linkHtml(link){
+  if(!link || !link.href) return '';
+  /* route through SPA shell if running inside iframe */
+  var href = link.href, isSPA = (window.self!==window.top);
+  if(isSPA && href.indexOf('?page=')===-1 && href.indexOf('?tool=')===-1) href = '?tool='+encodeURIComponent(href);
+  return '<a class="fb-link" href="'+esc(href)+'" '+(isSPA?'data-spa-nav="1"':' target="_blank" rel="noopener"')+'>'
+    +esc(link.label||'Continue reading')+(isSPA?'':' →')+'</a>';
+}
+function bindShellLinks(){
+  root.querySelectorAll('.fb-link[data-spa-nav="1"]').forEach(function(a){
+    a.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var href=a.getAttribute('href')||'';
+      try{ window.parent.postMessage({type:'openPage',f:decodeURIComponent(href.replace(/^\?(?:page|tool)=/,''))},'*'); }
+      catch(_){ window.location.href=href; }
+    });
+  });
+}
+
 function getFeedbackHtml(item, selectedKey, tier2Key, confidence, correct, twoTierResult){
   var reviewOnly = SESSION && SESSION.reviewOnly;
   var h = '<div class="feedback" id="feedbackPanel" tabindex="-1">';
@@ -527,21 +566,14 @@ function getFeedbackHtml(item, selectedKey, tier2Key, confidence, correct, twoTi
   h += '<div class="verdict '+verdClass+'">'+verdText+'</div>';
   /* trap feedback for wrong answers */
   if(!correct){
-    var wrongOpt = item.options.filter(function(o){return o.key===selectedKey;})[0];
-    if(wrongOpt&&wrongOpt.trap){
-      h += '<div class="fb-trap">'
-         +'<div class="tn">You fell for: '+esc(wrongOpt.trap.name)+'</div>'
-         +'<div class="note">'+esc(wrongOpt.trap.note)+'</div>'
-         +'</div>';
-    }
+    h += trapHtml(item.options.filter(function(o){return o.key===selectedKey;})[0]);
     /* reveal correct option — letter must match what the learner SAW (display position),
        not the authored key */
     var correctOpt = item.options.filter(function(o){return o.c;})[0];
     if(correctOpt){
       var cIdx = (SESSION.displayOrder||[]).indexOf(correctOpt);
       var cLetter = cIdx>=0 ? String.fromCharCode(65+cIdx) : correctOpt.key;
-      h += '<div class="fb-block"><span class="fb-lbl">Correct answer</span>'
-         + '<strong>'+esc(cLetter)+'. </strong>'+esc(correctOpt.t)+'</div>';
+      h += answerHtml(cLetter, correctOpt);
     }
   }
   /* shaky reason feedback */
@@ -555,16 +587,7 @@ function getFeedbackHtml(item, selectedKey, tier2Key, confidence, correct, twoTi
   h += '<div class="fb-block"><span class="fb-lbl">Pearl</span><em>'+esc(item.pearl)+'</em></div>';
   h += '<div class="fb-block"><span class="fb-lbl">Source</span>'+esc(item.evidence)+'</div>';
   /* deep link */
-  if(!reviewOnly && item.link&&item.link.href){
-    var linkHref = item.link.href;
-    /* route through SPA shell if running inside iframe */
-    var isSPA = (window.self!==window.top);
-    if(isSPA && linkHref.indexOf('?page=')===-1 && linkHref.indexOf('?tool=')===-1){
-      linkHref = '?tool='+encodeURIComponent(linkHref);
-    }
-    h += '<a class="fb-link" href="'+esc(linkHref)+'" '+(isSPA?'data-spa-nav="1"':' target="_blank" rel="noopener"')+'>'
-       + esc(item.link.label||'Continue reading')+(isSPA?'':' →')+'</a>';
-  }
+  if(!reviewOnly) h += linkHtml(item.link);
   if(!reviewOnly){
     if(!correct) h += '<div data-qb-replay hidden></div>';
     h += '<div class="fb-actions">'
@@ -738,7 +761,7 @@ function renderSummary(){
 /* Page title for a re-read link: the bank's own link label when it points at that page, else
    a readable form of the file name (the tool has no nav registry of its own). */
 function pageTitle(file){
-  var f=String(file||'');
+  var f=String(file||'').replace(/^t_sud\.md$/,'substance_use.md');
   return f.replace(/^pg_/,'').replace(/^t_/,'').replace(/\.md$/,'').replace(/_/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();});
 }
 
@@ -1128,15 +1151,7 @@ function showFeedback(item, key, tier2Key, confidence, correct, twoTierResult){
   }
   if(SESSION && SESSION.reviewOnly) return;
   if(!correct) mountReplayLinks(root.querySelector('[data-qb-replay]'),[item.id]);
-  /* bind spa nav links */
-  root.querySelectorAll('.fb-link[data-spa-nav="1"]').forEach(function(a){
-    a.addEventListener('click',function(ev){
-      ev.preventDefault();
-      var href=a.getAttribute('href')||'';
-      try{ window.parent.postMessage({type:'openPage',f:decodeURIComponent(href.replace(/^\?(?:page|tool)=/,''))},'*'); }
-      catch(_){ window.location.href=href; }
-    });
-  });
+  bindShellLinks();
   /* next button */
   var nextBtn = document.getElementById('nextBtn');
   if(nextBtn) nextBtn.addEventListener('click', advance);
@@ -1170,6 +1185,117 @@ function showSummary(){
      routes it through the shell's openPage message, exactly as goHomeBtn used to. */
 }
 
+/* ---- Today's five --------------------------------------------------------------
+   The home page picks the day's set and keeps it in cw_five_v1 (todays_five.js). This asks what is left
+   of it: one tap answers, with no confidence step and no second tier, and each answer goes to the same
+   stores as any other. Only signed questions, and patients from the signed medication feed, are asked. */
+var FIVE = null;
+var FIVE_WHY = {patient:'Today’s patient', back:'Seen before', 'new':'New'};
+
+function startFive(feed){
+  var rec = fiveRead(lsGet(FIVE_KEY), Date.now()), asks = {};
+  BANK.items.forEach(function(it){
+    if(it.status==='attested' && !it.retired) asks[it.id] = {item:it, stem:it.stem, options:it.options, why:it.why, pearl:it.pearl, link:it.link};
+  });
+  ((feed && feed.patientCards)||[]).forEach(function(p){
+    asks[fiveIdOf(p.id)] = {card:p.id, stem:p.patient, ask:p.ask, why:p.why,
+      options:p.options.map(function(o, i){ return {key:String(i), t:o.name, c:o.answer===true}; })};
+  });
+  /* A question withdrawn since the set was made leaves it. */
+  if(rec) rec.ids = rec.ids.filter(function(q){ return asks[q.id]; });
+  document.title = 'Today’s five';
+  root.parentNode.classList.add('five');
+  document.querySelector('.hdr h1').textContent = 'Today’s five';
+  if(!rec || !rec.ids.length){
+    cwReceiptWire();
+    setRoot('<div class="setup"><p class="sub">Today’s five starts from the home page. If you just came from there, '
+      +'this browser is not letting the site save your answers.</p>'
+      +'<button type="button" class="btn btn-accent" data-cw-receipt-home>Go to the home page</button></div>');
+    return;
+  }
+  FIVE = {rec:rec, asks:asks};
+  lsSet(FIVE_KEY, rec);
+  askFive(true);
+}
+
+function askFive(first){
+  var ids = FIVE.rec.ids, at = 0;
+  while(at<ids.length && FIVE.rec.got[ids[at].id]!==undefined) at++;
+  if(at===ids.length){ endFive(); return; }
+  var ask = FIVE.asks[ids[at].id], order = shuffle(ask.options);
+  progLabel.textContent = (at+1)+' of '+ids.length;
+  qprog.hidden = false;
+  qprogFill.style.width = Math.round(at/ids.length*100)+'%';
+  setRoot('<div class="qcard"><div class="qcard-stem" tabindex="-1"><span class="subtype">'+FIVE_WHY[ids[at].why]+'</span>'
+    +esc(ask.stem)+(ask.ask?'<p class="five-ask">'+esc(ask.ask)+'</p>':'')+'</div><div class="opts" id="optsList"></div></div>');
+  appendOptionButtons(root.querySelector('#optsList'), order, 'data-key', 'Option');
+  root.querySelectorAll('#optsList .opt').forEach(function(button){
+    button.addEventListener('click', function(){
+      answerFive(ids[at].id, ask, order, button.getAttribute('data-key'), at===ids.length-1);
+    });
+  });
+  if(first) return;
+  /* The page outside this frame does the scrolling; after a long explanation it is far down. */
+  root.parentNode.scrollIntoView({block:'start'});
+  root.querySelector('.qcard-stem').focus({preventScroll:true});
+}
+
+function answerFive(id, ask, order, key, last){
+  var pick = order.findIndex(function(o){ return o.key===key; });
+  var best = order.findIndex(function(o){ return o.c===true; });
+  var right = pick===best;
+  root.querySelectorAll('#optsList .opt').forEach(function(button, i){
+    button.disabled = true;
+    button.classList.add('locked');
+    if(i===pick) button.classList.add(right?'selected-correct':'selected-wrong');
+    else if(i===best) button.classList.add('correct-reveal');
+  });
+  FIVE.rec.got[id] = right;
+  lsSet(FIVE_KEY, FIVE.rec);
+  if(ask.item){
+    qbRecord(ask.item, key, null, null, right, null);
+    srsUpdate(ask.item, 'likely', right, null);
+  } else gradeFivePatient(ask.card, right);
+  root.querySelector('.qcard').insertAdjacentHTML('beforeend', '<div class="feedback" id="feedbackPanel" tabindex="-1">'
+    +'<div class="verdict '+(right?'correct">&#10003; Correct':'wrong">&#10007; Incorrect')+'</div>'
+    +(right?'':trapHtml(order[pick])+answerHtml(String.fromCharCode(65+best), order[best]))
+    +'<div class="fb-block"><span class="fb-lbl">Why</span>'+esc(ask.why)+'</div>'
+    +(ask.pearl?'<div class="fb-block"><span class="fb-lbl">Pearl</span><em>'+esc(ask.pearl)+'</em></div>':'')
+    +linkHtml(ask.link)
+    +'<div class="fb-actions"><button type="button" class="btn btn-accent" id="nextBtn">'+(last?'Finish':'Next')+'</button></div></div>');
+  bindShellLinks();
+  document.getElementById('nextBtn').addEventListener('click', function(){ askFive(); });
+  document.getElementById('qb-live').textContent = (right?'Correct. ':'Incorrect. ')+(ask.pearl||ask.why);
+  focusAfterAnswer('feedbackPanel');
+  var panel = document.getElementById('feedbackPanel');
+  setTimeout(function(){ panel.scrollIntoView({behavior:'smooth', block:'nearest'}); }, 80);
+}
+
+/* The drill's rule (pharmacy.html): a miss makes the patient come back, and only a patient that is
+   coming back has anything to gain from a right answer. */
+function gradeFivePatient(cardId, right){
+  var s = srsLoad(), card = s.cards[cardId];
+  if(right && !card) return;
+  s.cards[cardId] = applyGrade(card||{ease:2.5,ivl:0,reps:0,lapses:0,due:Date.now(),last:0}, right?'Good':'Again', {fuzzKey:cardId});
+  srsSave(s);
+}
+
+function endFive(){
+  var t = fiveTally(FIVE.rec);
+  progLabel.textContent = '';
+  qprog.hidden = true;
+  setRoot(cwReceipt({
+    tool:'qbank', headline:t.right+' of '+t.total+' right.',
+    sub: t.right===t.total ? 'They come back another day.' : 'What you missed comes back another day.',
+    reread: FIVE.rec.ids.filter(function(q){ return !FIVE.rec.got[q.id]; }).map(function(q){
+      var ask = FIVE.asks[q.id], page = ask.item && ask.item.pages && ask.item.pages[0];
+      return {tag: ask.item ? CAT_LABELS[ask.item.category] : 'Patient', title: ask.pearl||ask.why,
+        ref: page||null, refTitle: page ? pageTitle(page) : null};
+    }), homeId:'goHomeBtn'
+  }).html);
+  root.parentNode.scrollIntoView({block:'start'});
+}
+
 /* ---- init --------------------------------------------------------------------- */
 (function init(){
   /* try relative path (built: /tools/question-bank-practice.html → /question_bank.json) */
@@ -1187,6 +1313,12 @@ function showSummary(){
           return;
         }
         showReviewItem(reviewItem);
+        return;
+      }
+      if(FIVE_REQUESTED){
+        /* Without the medication feed the day's patient leaves the set and the questions go on. */
+        fetch('../pharmacy_public.json').then(function(r){ return r.json(); }).then(rxVerifiedPublic)
+          .catch(function(){ return null; }).then(startFive);
         return;
       }
       if(RESUME_REQUESTED && tryResumeSession()) return;

@@ -33,7 +33,7 @@ var FD_HANDLED_ATTRS=[
   'data-fd-try-now','data-fd-expand-tool','data-fd-library-view',
   'data-fd-kit-section','data-fd-kit-tool','data-fd-library-details','data-fd-library-task',
   'data-fd-tool-pin','data-fd-tool-pins-clear','data-fd-reading-place-remove','data-fd-reading-places-clear','data-fd-continuity-show',
-  'data-fd-library-filter','data-fd-library-filter-clear','data-fd-search-query','data-fd-search-task','data-fd-patient',
+  'data-fd-library-filter','data-fd-library-filter-clear','data-fd-search-query','data-fd-search-task','data-fd-patient','data-fd-five','data-fd-homepage',
   'data-fd-reading-top','data-fd-care-intent','data-fd-care-clear',
   'data-fd-care-pack','data-fd-care-pack-clear',
   'data-fd-care-pack-print','data-fd-care-share','data-fd-care-share-close',
@@ -67,6 +67,8 @@ var FD_ACTION_SEMANTICS={
   'data-fd-library-filter-clear':'clear the Library filter',
   'data-fd-search-task':'open the activity named by a search result',
   'data-fd-patient':'open the pharmacy drill on one patient',
+  'data-fd-five':'play the day’s five in the practice bank',
+  'data-fd-homepage':'choose what Today opens on',
   'data-fd-search-query':'seed the search dialog with the Library filter query',
   'data-fd-care-intent':'choose a transient Care navigator task',
   'data-fd-care-clear':'clear the transient Care navigator task',
@@ -235,6 +237,9 @@ function fdResolveState(url, stored, options){
       out.openId=routedRef;
     }
   }
+  /* A bare visit does not reopen the practice bank: it would come back at its first screen. A set that was
+     broken off, and Today's five, wait on Today. */
+  if(!routedRef&&out.openId==='question-bank-practice.html') delete out.openId;
 
   if(!out.role&&src.rotationStart&&src.roles&&src.roles.length){
     var first=src.roles[0]||{};
@@ -357,6 +362,9 @@ function fdParamsWithoutRoute(search,frameRef){
   /* A patient of the day belongs only to the pharmacy iframe opened by this route. */
   if(frameRef!=='pharmacy.html'||params.get('tool')!==frameRef||
       !/^[a-z0-9-]{1,60}$/.test(params.getAll('patient').join(' ')))params.delete('patient');
+  /* Today's five belongs only to the practice bank iframe opened by this route. */
+  if(frameRef!=='question-bank-practice.html'||params.get('tool')!==frameRef||
+      params.getAll('five').join(' ')!=='1')params.delete('five');
   params.delete('page');
   params.delete('tool');
   params.delete('tab');
@@ -447,6 +455,12 @@ function fdRouteForRef(ref, search, blockNavigation, origin, reviewNavigation){
   } else if(fdValidTab(tab)&&((origin&&origin.libraryView&&(tab!=='today'||previous.get('library')==='full'))||fdValidTab(previous.get('tab')))){ params.set('tab',tab); }
   var extra=params.toString();
   return '?'+key+'='+encodeURIComponent(ref)+(extra?'&'+extra:'');
+}
+
+/* The practice bank asked to play Today's five, as opposed to the bank itself. */
+function fdFiveRoute(ref,search){
+  return ref==='question-bank-practice.html'&&
+    new URLSearchParams(String(search||'').replace(/^\?/,'')).getAll('five').join(' ')==='1';
 }
 
 function fdNumberAttr(attrs,name){
@@ -747,6 +761,8 @@ function fdDispatch(attrs, context, state){
       resourceRoute='?'+practiceRoute.toString();
     }else if(ref==='pharmacy.html'&&/^[a-z0-9-]{1,60}$/.test(String(a['data-fd-patient']||''))){
       resourceRoute+='&patient='+a['data-fd-patient'];
+    }else if(ref==='question-bank-practice.html'&&a['data-fd-five']==='1'){
+      resourceRoute+='&five=1';
     }else if(task!=='collateral'&&s.searchOpen&&s.query&&!fdIsTool(ref)){
       resourceRoute+='&guideFind='+encodeURIComponent(String(s.query).trim().slice(0,160));
     }
@@ -1111,6 +1127,11 @@ function fdDispatch(attrs, context, state){
     return {patch:{},route:null,
       effect:{type:'set-theme',mode:fdThemeMode(String(a['data-fd-theme']||''))}};
   }
+  if(fdOwn(a,'data-fd-homepage')){
+    /* Same shape as the theme: the stored key is the one home, and every render re-reads it. */
+    return {patch:{},route:null,
+      effect:{type:'set-homepage',page:a['data-fd-homepage']==='classic'?'classic':'five'}};
+  }
   if(fdOwn(a,'data-fd-analytics')){
     /* The value is the posture the segment STANDS FOR, not a flip of the current one: the Usage
        control is a pair of segments (see fdSettingsUsage), so each carries a fixed value and
@@ -1300,6 +1321,7 @@ function fdOpenResource(ref, opts){
     var mounted=fdClone(latest||{});
     mounted.ref=ref;
     mounted.osceStation=fdStationForRoute(ref,new URLSearchParams(search));
+    mounted.five=fdFiveRoute(ref,search);
     if(!mounted.fromTab) mounted.fromTab=state.fromTab||mounted.tab||'today';
     return mounted;
   }
@@ -1418,7 +1440,7 @@ var FD_ACTION_SELECTOR='[data-fd-open],[data-fd-safety],[data-fd-toggle],[data-f
   '[data-fd-feedback-edit],[data-fd-feedback-confirm],[data-fd-feedback-delete],'+
   '[data-fd-back],[data-fd-home],[data-fd-search],[data-fd-change-week],[data-fd-progress],'+
   '[data-fd-reading-size],[data-fd-reading-spacing],[data-fd-reading-reset],'+
-  '[data-fd-theme],[data-fd-settings],[data-fd-analytics],'+
+  '[data-fd-theme],[data-fd-homepage],[data-fd-settings],[data-fd-analytics],'+
   '[data-fd-clear-ask],[data-fd-clear-cancel],[data-fd-clear-confirm],'+
   '[data-fd-tree-answer],[data-fd-tree-back],[data-fd-tree-restart],[data-fd-escalate],[data-fd-escalate-close],'+
   '[data-fd-pharmacy-card],[data-fd-pharmacy-back],[data-fd-reading-pharmacy],[data-fd-close-search],[data-fd-search-expand],[data-fd-search-return],[data-fd-close-sheet],[data-fd-close-nudge],'+
@@ -1987,6 +2009,7 @@ function fdWire(root, initialState, opts){
     if(type==='toggle-progress') surfaces.completion=true;
     if(type==='toggle-tool-layout') surfaces.layout=true;
     if(type==='set-rotation'||type==='browse-without-rotation') surfaces.base=true;
+    if(type==='set-homepage'){ surfaces.base=true; surfaces.overlay=true; }
     if(type==='feedback-add'||type==='feedback-remove') surfaces.base=true;
     var preserve=!!before.openId&&before.openId===state.openId&&!changedBase;
     if(surfaces.completion&&!preserve) surfaces.base=true;
@@ -2497,6 +2520,10 @@ function fdWire(root, initialState, opts){
        fdApplyEffect; only the read-back is order-sensitive. */
     if(result.effect&&result.effect.type==='set-theme'){
       try{ localStorage.setItem('cw_theme',result.effect.mode); }catch(_){}
+    }
+    /* And for what Today opens on. */
+    if(result.effect&&result.effect.type==='set-homepage'){
+      try{ localStorage.setItem('cw_home_v1',result.effect.page); }catch(_){}
     }
     /* Same shape again for the rotation start (#425). fdLiveState re-derives the week from
        cw_rotation_start on EVERY render when the state carries none, and browse mode carries none

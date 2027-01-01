@@ -4,7 +4,7 @@ import { routeFetchWithRetry } from './net-resilience.js';
 import { audienceOf, isResidentProject } from './audience.js';
 import { webcrypto } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { LANDING, LANDING_VIEW, TODAY_TAB } from './landing.js';
+import { LANDING, LANDING_VIEW, TODAY_TAB, openFold } from './landing.js';
 
 const DESKTOP = { width: 1280, height: 800 };
 const PHONE = { width: 390, height: 844 };
@@ -2226,6 +2226,7 @@ test('same-route data hydration preserves focused header and Today controls', as
   });
   await page.goto('/');
   await expect(page.locator('.fd-today')).toBeVisible();
+  await openFold(page, 'more');
   await expect.poll(() => indexWasRequested).toBe(true);
   // The metadata is inlined and in place at the first render, so there is nothing to hydrate.
   expect(await page.evaluate(() => Object.keys(window.TOPIC_META || {}).length)).toBeGreaterThan(0);
@@ -2270,10 +2271,11 @@ test('Back from an interrupted resource load still focuses the restored route', 
   await seedCompleteSetup(page);
   await page.goto('/');
   await expect(page.locator('.fd-today')).toBeVisible();
-  const ref = await page.locator('.fd-today [data-fd-open]').first().getAttribute('data-fd-open');
+  await openFold(page, 'week');
+  const ref = await page.locator('.fd-today [data-fd-open$=".md"]:visible').first().getAttribute('data-fd-open');
   expect(ref).toBeTruthy();
 
-  await page.locator(`.fd-today [data-fd-open="${ref}"]`).first().click();
+  await page.locator(`.fd-today [data-fd-open="${ref}"]:visible`).first().click();
   await expect.poll(() => resourceWasRequested).toBe(true);
   await expect(page).toHaveURL(new RegExp(`\\?page=${ref}`));
   await expect(page.locator('.fd-reader')).toBeVisible();
@@ -2318,6 +2320,7 @@ test('Today card capture restores focus to its recreated launcher after save', a
     },
   });
   await page.goto('/');
+  await openFold(page, 'more');
 
   const cardLauncher = page.locator('.fd-capture__new[data-capture-open]');
   await expect(cardLauncher).toHaveCount(1);
@@ -2516,6 +2519,7 @@ test('theme, Week, and capture focus obey one ordinary modal lifecycle', async (
   await page.locator('.fd-sheet__close').click();
   await expect(settings).toBeFocused();
 
+  await openFold(page, 'week');
   await page.locator('[data-fd-change-week]').click();
   await expect(page.locator('.fd-setup .fd-h1')).toBeFocused();
   await page.locator('[data-fd-week="1"]').click();
@@ -2642,6 +2646,7 @@ test('a routed capture stays in View all and deletable, each control named, 44px
     },
   });
   await page.goto('/');
+  await openFold(page, 'more');
   // The compact Today card shows one unrouted question and the size of the full inbox.
   const card = page.locator('.fd-capture', { hasText: 'Questions from the unit' });
   await expect(card.locator('.fd-capture__question')).toHaveText('why lithium levels at twelve hours');
@@ -2787,10 +2792,10 @@ test('landing: choosing a role lands on the landing; Today, Back and Home behave
   await expect(page).toHaveURL(/[?&](page|tool)=/);
   await page.goBack();
   await expect(page.locator(LANDING.surface)).toBeVisible();
-  // Today is one tap away, with the week just chosen and its Now card.
+  // Today is one tap away, with the week just chosen and its one card.
   await page.locator(LANDING_TODAY_TAB).click();
   await expect(page.locator('.fd-today__sub')).toContainText('Week 1');
-  await expect(page.locator('.fd-now')).toHaveCount(1);
+  await expect(page.locator('.fd-five')).toHaveCount(1);
   expect(new URL(page.url()).search).toBe('');
   // Home returns to the landing; Back returns to Today.
   await page.locator('[data-fd-home]').click();
@@ -2849,9 +2854,10 @@ test('landing: the Today-only affordances stay one tap from the landing', async 
   await page.locator('[data-fd-home]').click();
   await expect(page.locator(LANDING.surface)).toBeVisible();
   await page.locator(LANDING_TODAY_TAB).click();
-  // The resume/"Now" card and the week control live on Today.
-  await expect(page.locator('.fd-now')).toHaveCount(1);
-  await expect(page.locator('.fd-today__sub .fd-today__changeweek[data-fd-change-week]')).toHaveText('Change week');
+  // The day's card and the week control live on Today.
+  await expect(page.locator('.fd-five')).toHaveCount(1);
+  await openFold(page, 'week');
+  await expect(page.locator('.fd-today__changeweek[data-fd-change-week]:visible')).toHaveText('Change week');
   // Setting a rotation week is also on Path ("Set as my week") and in Settings.
   await page.locator('.fd-tabs [data-fd-tab="path"]').click();
   await expect(page.locator('[data-fd-view-week]').first()).toBeVisible();

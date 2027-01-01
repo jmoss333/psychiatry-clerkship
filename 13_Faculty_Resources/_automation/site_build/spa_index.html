@@ -743,6 +743,10 @@
      (fd_today.js fdDailyPatient). Same verified-needle injection as FD_COTW_NEWEST; both sites share
      one value. Null or [] renders nothing. */
   var FD_DAILY_PATIENTS=null;
+  /* The signed questions Today's five may ask, in teaching order (core_questions.py): {n, ids}, the
+     first n being this site's core list, READ-ONLY. Same verified-needle injection as FD_COTW_NEWEST;
+     the resident build swaps in its own. Null keeps the earlier Today. */
+  var FD_CORE_QUESTIONS=null;
   /* Which readings carry a "Check yourself" question, and the heading it follows
      (reading_questions.py over the attested bank): {page: [{id, after}]}, READ-ONLY, for
      fd_reading_question.js. Same verified-needle injection as FD_COTW_NEWEST; both sites share one
@@ -3145,6 +3149,8 @@
 
   /*__FD_TODAY__*/
 
+  /*__TODAYS_FIVE__*/
+
   /*__FD_DUE__*/
 
   /*__FD_BLOCK__*/
@@ -3508,6 +3514,8 @@
      render so the plan follows the learner's actual misses. */
   var fdBlockMinutes=10;
   var fdTodayPurposeId='',fdTodayPurposeOpen=true,fdTodayPlannerOpen=false;
+  /* Which folds of the page are open ("This week", "More"). Session-only, like the two above. */
+  var fdTodayFolds={week:false,more:false};
   /* The syndrome and hospital phase chosen under "Before rounds" (F4). Session-only, like the
      purpose itself: never persisted, never in the URL. */
   var fdTodayPrepRef='',fdTodayPrepPhase='';
@@ -3616,6 +3624,8 @@
     }
     out.done=fdProgressDoneMap(raw,FD_INDEX,fdProgressWeek(out,FD_INDEX));
     out.appMode=out.appInvite===true||out.role==='app';
+    /* What Today opens on. Undefined where there is no Today's five, and then Settings has no choice to show. */
+    if(!out.appMode&&fdFiveIds().length)out.homepage=LS('cw_home_v1')==='classic'?'classic':'five';
     /* ORDER IS LOAD-BEARING. The next line replaces out.role with the DISPLAY NAME for every
        renderer downstream, so the settings panel -- which marks its active chip by comparing
        against the chip's raw data-fd-role id -- has to be handed that id first, under its own
@@ -3633,6 +3643,40 @@
     if(typeof FD_PROTOCOL_FAILURE_COPY==='string')out.protocolFailureCopy=FD_PROTOCOL_FAILURE_COPY;
     if(typeof FD_DRAFT_TREES==='boolean')out.draftTrees=FD_DRAFT_TREES;
     return out;
+  }
+
+  /* ---- Today's five ----
+     todays_five.js picks and counts, question-bank-practice.html?five=1 plays. The day's record is made
+     when the learner starts (fdOpenResourceLive), not when the page is shown. */
+  function fdFiveIds(){
+    return !facultyPreviewRequest&&FD_CORE_QUESTIONS&&FD_INDEX.byRef['question-bank-practice.html']?FD_CORE_QUESTIONS.ids:[];
+  }
+  function fdFivePatients(){ return (FD_DAILY_PATIENTS||[]).map(function(p){return p.id;}); }
+  function fdFiveCards(){ return (srsState()||{}).cards||{}; }
+  /* `again` is a second set on the same day: the day's patient has been seen. */
+  function fdFiveNext(live,again){
+    var ids=fdFiveIds(), patient=again?null:fdDailyPatient(FD_DAILY_PATIENTS,live.nowMs), met=fiveMet(safeLS(FIVE_KEY));
+    return fiveNew(ids.length?fivePlan({now:live.nowMs,patient:patient?patient.id:'',patients:fdFivePatients(),
+      bank:ids,core:ids.slice(0,FD_CORE_QUESTIONS.n),cards:fdFiveCards(),met:met,week:live.week,weeks:FD_INDEX.weeks.length}):[],live.nowMs,met);
+  }
+  function fdFiveSave(record){ if(record)try{localStorage.setItem(FIVE_KEY,JSON.stringify(record));}catch(_){} }
+  /* Nothing answered today is work for today: todays_five.js holds to that, and so does this page's due
+     count. The schedule itself makes a miss due at once, for Daily Review's second pass. */
+  function fdFiveRested(due,nowMs){
+    var cards=fdFiveCards();
+    Object.keys(cards).forEach(function(id){
+      var c=cards[id], kind=id.indexOf('RX#')===0?'rx':'qb';
+      if(fiveIdOf(id)&&c&&c.due<=nowMs&&fiveDay(c.last)===fiveDay(nowMs)&&due[kind].due)due[kind].due--;
+    });
+    return due;
+  }
+  /* What Today shows, or null where it stays as it was. */
+  function fdFiveToday(live){
+    var record=live.homepage==='five'?fiveRead(safeLS(FIVE_KEY),live.nowMs)||fdFiveNext(live):null;
+    if(!record)return null;
+    var tally=fiveTally(record), done=!tally.left;
+    return {state:done?'done':(tally.answered?'part':'ready'),tally:tally,
+      more:done&&!!fdFiveNext(live,true),missed:fiveMissed(fdFiveCards(),fdFivePatients())};
   }
 
   function fdCaptureMatch(text){
@@ -3659,7 +3703,8 @@
   function fdTodayLive(state){
     var live=fdLiveState(state), sess=null;
     try{ sess=(typeof sessLoad==='function')?sessLoad('qbank'):null; }catch(_){ sess=null; }
-    var due=dueBreakdown();
+    live.five=fdFiveToday(live);
+    var due=live.five?fdFiveRested(dueBreakdown(),live.nowMs):dueBreakdown();
     var weekN=(typeof live.week==='number'&&!isNaN(live.week))?live.week:null;
     var wItems=weekN===null?[]:fdItemsForWeek(FD_INDEX,weekN);
     var hasWeek=weekN!==null&&!!fdFindWeek(FD_INDEX,weekN);
@@ -3686,6 +3731,12 @@
       hasWeek:hasWeek,
       lastRead:lastRead
     });
+    if(live.five&&live.five.state!=='done'){
+      /* Today's five leads. Work that was broken off (never the due count) stays in sight under it. */
+      live.pickUp=primary.kind==='resume'||primary.kind==='block'||primary.kind==='read'?primary.kind:'';
+      primary={kind:'five'};
+    }
+    live.folds=fdTodayFolds;
     live.primaryKind=primary.kind;
     live.offlineHtml=facultyPreviewRequest?'':fdOfflineEntry(
       fdOfflineDisplayState(state),fdOfflineRouteLabel(state),state.offlineOpen===true);
@@ -3833,6 +3884,7 @@
       return fdSurface('reader',function(){
         var rstate=fdClone(live); rstate.ref=state.openId;
         rstate.osceStation=fdStationForRoute(rstate.ref,new URLSearchParams(location.search));
+        rstate.five=fdFiveRoute(rstate.ref,location.search);
         rstate.readingPlaceEligible=false; /* Loading is not a mounted reading. */
         return fdReader(FD_INDEX,rstate,'<p class="loading" role="status">Loading…</p>');
       });
@@ -4369,17 +4421,23 @@
     var options=opts||{}, item=(FD_INDEX.byRef||{})[ref]||(typeof fdKnownItem==='function'?fdKnownItem(FD_INDEX,ref):{title:ref,kind:/\.html$/.test(ref)?'tool':'read'});
     fdDisposeReadingPlace();
     if(!facultyPreviewRequest)fdDisposeGuide();
+    var readState=function(){
+      var state=options.getState?options.getState():(fdController?fdController.getState():options.state);
+      return facultyPreviewRequest?state:fdLiveState(state);
+    };
     /* The audited preview path delegates to show(), which must see the previous currentItem so its
        same-tool reload guard cannot suppress the initial preflight. It also must not mutate the
        learner's bookmark. Outside preview, preserve the existing immediate route context/write. */
     if(!facultyPreviewRequest){
       currentItem=fdLegacyItem(item,ref,item.kind);
-      try{localStorage.setItem('cw_last',ref);}catch(_){}
+      if(fdFiveRoute(ref,options.search===undefined?location.search:options.search)){
+        /* Today's five is the day's set, not the bank: it gets its own name, and it is no "pick up
+           where you left off". A link straight here makes the record too. */
+        currentItem.t='Today’s five';
+        var fiveLive=readState();
+        if(!fiveRead(safeLS(FIVE_KEY),fiveLive.nowMs))fdFiveSave(fdFiveNext(fiveLive));
+      }else try{localStorage.setItem('cw_last',ref);}catch(_){}
     }
-    var readState=function(){
-      var state=options.getState?options.getState():(fdController?fdController.getState():options.state);
-      return facultyPreviewRequest?state:fdLiveState(state);
-    };
     var launchSearch=facultyPreviewRequest?options.search:fdPracticeLaunchSearch(ref,options.search===undefined?location.search:options.search,readState(),FD_INDEX);
     var renderedMarkdown=null;
     return fdOpenResource(ref,{
@@ -4696,6 +4754,11 @@
     }
     el=target.closest&&target.closest('[data-today-planner-toggle]');
     if(el){event.preventDefault();if(facultyPreviewRequest)return;fdTodayPlannerOpen=!fdTodayPlannerOpen;specialRefresh();var plannerToggle=contentEl.querySelector('[data-today-planner-toggle]');if(plannerToggle)plannerToggle.focus();return;}
+    /* The browser opens and closes the fold itself; a redraw must find it as it was. */
+    el=target.closest&&target.closest('[data-today-fold]');
+    if(el){fdTodayFolds[el.getAttribute('data-today-fold')]=!el.parentNode.open;return;}
+    el=target.closest&&target.closest('[data-five-more]');
+    if(el){event.preventDefault();fdFiveSave(fdFiveNext(fdLiveState(fdController.getState()),true));fdController.dispatch({'data-fd-open':'question-bank-practice.html','data-fd-five':'1'},{search:location.search});return;}
     el=target.closest&&target.closest('[data-today-planner]');
     if(el){event.preventDefault();if(facultyPreviewRequest)return;fdTodayPlannerOpen=true;specialRefresh();var planner=contentEl.querySelector('.fd-block');var plannerFocus=planner&&(planner.querySelector('[data-block-minutes][aria-pressed="true"]')||planner.querySelector('[data-block-continue]')||planner.querySelector('button'));if(plannerFocus){plannerFocus.scrollIntoView({block:'center'});plannerFocus.focus();}return;}
     el=target.closest&&target.closest('[data-block-minutes]');

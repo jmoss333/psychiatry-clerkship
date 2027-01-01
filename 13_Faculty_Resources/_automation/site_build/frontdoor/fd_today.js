@@ -46,6 +46,10 @@
      state.caseWeek     fdWeekCaseStep(...) -- this week's step of the longitudinal case, or null
      state.dailyPatients the build-injected FD_DAILY_PATIENTS ([{id, drill, patient}]), raw;
                         fdDailyPatient picks the day's one.
+     state.five         Today's five ({state, tally, more, missed}, fdTodayFive below); with it the page
+                        opens on one card and folds the rest, without it every line below holds
+     state.folds        {week, more}: which folds of that page are open (the shell owns them)
+     state.pickUp       the kind of device-store row to keep in sight under the card, or ''
      state.newCase      the build-injected FD_COTW_NEWEST ({slug, title, date}), raw; fdNewCase
                         decides from state.nowMs whether Today announces it this week
    -- which is the same contract state.offlineHtml already used. Every field is optional, so a
@@ -439,13 +443,13 @@ function fdConsistency(activityDays, nowMs){
    existing "Share feedback" launcher. Copy and the no-PHI boundary are unchanged; nothing is
    removed, only folded. The pgfb-b class deliberately routes through the shell's existing private
    feedback launcher, while data-fb-context tells the form this came from Today rather than from
-   a specific learning page. */
-function fdPilotFeedback(){
+   a specific learning page.
+   `open`: the page with Today's five has the line last, with room for the sentence, so it is not folded. */
+function fdPilotFeedback(open){
+  var copy='<div class="fd-pilot__copy"><p>Use it alongside your official rotation materials and supervision. Tell us what helped, what was unclear, or what did not work.</p></div>';
   return '<section class="fd-pilot" aria-labelledby="fd-pilot-title">'+
     '<h2 class="fd-pilot__title" id="fd-pilot-title">This learning site is in active testing</h2>'+
-    '<details class="fd-pilot__details"><summary class="fd-pilot__more">Details</summary>'+
-      '<div class="fd-pilot__copy"><p>Use it alongside your official rotation materials and supervision. Tell us what helped, what was unclear, or what did not work.</p></div>'+
-    '</details>'+
+    (open?copy:'<details class="fd-pilot__details"><summary class="fd-pilot__more">Details</summary>'+copy+'</details>')+
     '<button type="button" class="fd-pilot__button pgfb-b" data-fb-context="Today landing page">Share feedback</button>'+
   '</section>';
 }
@@ -662,6 +666,179 @@ function fdUpdatedReadRow(u, n, total){
   '</button>';
 }
 
+/* ---- The pieces both pages are built from ------------------------------------------------------ */
+
+/* Readings corrected since the learner read them (fdUpdatedReads), as Also-today rows, newest first. */
+function fdTodayUpdatedRows(idx, st){
+  var updated=fdUpdatedReads(st.contentUpdates,idx,st.progressRaw,st.pageSeen), out=[];
+  for(var i=0;i<updated.length&&i<FD_UPDATED_READS_MAX;i++) out.push(fdAlsoRow({mark:'ring',html:fdUpdatedReadRow(updated[i],i+1,updated.length)}));
+  return out;
+}
+
+/* The exam-date nudge, below the Now card and the Also rows: One Thing First keeps its single
+   primary action, and nothing here can push that card past the phone fold. The date has exactly
+   one home, the settings panel's Pacing section (fd_sheet.js); this only nudges toward it, via
+   the SAME data-fd-settings action the gear already exposes. fdExamDatePrompt (fd_state.js)
+   decides whether to ask and names the field. */
+function fdTodayExam(idx, nowMs){
+  var examLabel=fdExamDatePrompt(idx.path&&idx.path.id,nowMs);
+  if(!examLabel) return '';
+  return '<div class="fd-today__exam">'+
+    '<p class="fd-today__examtext"><strong>'+fdEsc(examLabel)+'</strong> — set it once and Today paces your reviews toward it.</p>'+
+    '<button type="button" class="fd-today__examcta" data-fd-settings>Set exam date</button></div>';
+}
+
+/* The week's rows, with "N of M done" at the right of the heading (the theme moved under the H1). */
+function fdTodayWeekList(idx, st, wItems, done, progress){
+  var out='<div class="fd-listhead"><h2 class="fd-sectionhead">'+(idx.path&&idx.path.id==='ms3-six-week'?'Suggested this week':'This week')+'</h2>'+
+    '<span class="fd-listhead__count">'+progress.done+' of '+progress.total+' done</span></div>';
+  if(st.listeningHtml) out+=st.listeningHtml;
+  out+='<div class="fd-list">';
+  for(var i=0;i<wItems.length;i++){ out+=fdRow(wItems[i], i, done); }
+  return out+'</div>';
+}
+
+/* Phone pill row and desktop rail are both always emitted -- see the header comment. Same
+   quickTools list feeds both, per the design's "both come from the same data". The pills follow
+   the week (no order:-1 hoist any more), and the phone's Learning activity & review link sits
+   under them. */
+function fdTodayPills(quickTools){
+  var out='<div class="fd-quicktools--pills">';
+  for(var q=0;q<quickTools.length;q++){ out+=fdQuickToolBtn(quickTools[q]); }
+  return out+'</div><div class="fd-today__record">'+fdProgressAccess()+'</div>';
+}
+
+/* The rail. Safety kit first, Quick tools second: the rail order lines up with the header,
+   where the red Safety button outranks the gear/search/tab controls -- so the rail reads as an
+   extension of that button rather than a tools list with safety tacked on the end. */
+function fdTodayRail(idx, quickTools){
+  var out='<aside class="fd-rail">';
+  /* One panel, one red rule, quiet rows (2026-10-01 design pass): five separately bordered red
+     cards competed with each other, so none of them read as the one to grab. */
+  out+='<div><h2 class="fd-sectionhead">Safety kit</h2><div class="fd-railkit">';
+  for(var k=0;k<idx.kit.length;k++){ out+=fdKitCard(idx.kit[k]); }
+  out+='</div></div>';
+  out+='<div><h2 class="fd-sectionhead">Quick tools</h2>';
+  for(var q=0;q<quickTools.length;q++){ out+=fdQuickToolBtn(quickTools[q]); }
+  return out+'</div>'+fdProgressAccess()+'</aside>';
+}
+
+/* The Now card. One Thing First: state.primaryKind arrives from the shell's picker. The lead card
+   (Continue / setup) is primary unless a device-store row won; undefined keeps the pre-picker
+   render. Exactly one .fd-now renders, so the page has one filled teal button. */
+function fdTodayLeadPrimary(pk){ return pk===undefined||pk==='week'||pk==='ahead'||pk==='setup'; }
+function fdTodayNow(st, hasWeek, progress, leadHtml){
+  if(fdTodayLeadPrimary(st.primaryKind)){
+    var leadKind=hasWeek?((progress.total>0&&progress.done===progress.total)?'ahead':'week'):'setup';
+    return '<div class="fd-now fd-now--'+leadKind+'">'+leadHtml+'</div>';
+  }
+  return typeof st.nowHtml==='string'&&st.nowHtml
+    ?'<div class="fd-primary fd-now fd-now--'+fdEsc(st.primaryKind)+'">'+st.nowHtml+'</div>':'';
+}
+
+/* ---- Today's five (January 2027) -----------------------------------------------------------------
+   The page a learner gets unless this browser asked for the earlier one (Settings, "Today"), which is
+   then fdToday below with no state.five. One card with one button, and under it at most five rows.
+   Everything the earlier page shows is still here, under "This week" and "More".
+   state.five = {state: 'ready' | 'part' | 'done', tally, more, missed} comes from the shell:
+   todays_five.js picks and counts, and nothing is decided here. Until the day's set is done it is the
+   page's one primary action (state.primaryKind is 'five'). Once it is done the earlier picker takes
+   over, and its Now card follows the finished line. */
+var FD_FIVE_REF='question-bank-practice.html';
+var FD_FIVE_WORDS=['none','one','two','three','four','five'];
+function fdFiveWord(n, capital){
+  var w=FD_FIVE_WORDS[n]||String(n);
+  return capital?w.charAt(0).toUpperCase()+w.slice(1):w;
+}
+
+/* "One patient, two that came back, two new. About five minutes." */
+function fdFiveLine(t){
+  var parts=[];
+  if(t.patient) parts.push('one patient');
+  if(t.back) parts.push(fdFiveWord(t.back)+' that came back');
+  if(t.fresh) parts.push(fdFiveWord(t.fresh)+' new'+(t.back?'':(t.fresh===1?' question':' questions')));
+  var line=parts.join(', ');
+  return line.charAt(0).toUpperCase()+line.slice(1)+'. About '+fdFiveWord(t.total)+' minute'+(t.total===1?'':'s')+'.';
+}
+
+function fdFiveCard(five){
+  var t=five.tally, done=five.state==='done', part=five.state==='part';
+  var line=done?fdFiveWord(t.right,true)+' of '+fdFiveWord(t.total)+' right.'
+    :(part?fdFiveWord(t.answered,true)+' of '+fdFiveWord(t.total)+' answered.':fdFiveLine(t));
+  var note=done&&t.right===t.total?'They come back another day.':'What you miss comes back another day.';
+  return '<section class="fd-five'+(done?' is-done':'')+'" aria-labelledby="fd-five-title">'+
+    '<h1 class="fd-five__title" id="fd-five-title">Today’s five'+(done?' <span class="fd-five__done">✓ Done</span>':'')+'</h1>'+
+    '<p class="fd-five__line">'+line+'</p>'+
+    (done?(five.more?'<button type="button" class="fd-btn fd-btn--ghost fd-five__more" data-five-more>Five more</button>':'')
+      :'<button type="button" class="fd-five__go" data-fd-open="'+FD_FIVE_REF+'" data-fd-five="1" data-fd-dock-source="primary-five" data-fd-dock-label="Today’s five">'+(part?'Continue':'Start')+'</button>')+
+    '<p class="fd-five__note">'+note+'</p></section>';
+}
+
+function fdHomeRowBody(title, line, go){
+  return '<span class="fd-homerow__body"><span class="fd-homerow__title">'+fdEsc(title)+'</span>'+
+    (line?' <span class="fd-homerow__line">'+fdEsc(line)+'</span>':'')+'</span>'+
+    '<span class="fd-homerow__go" aria-hidden="true">'+go+'</span>';
+}
+function fdHomeRow(attrs, title, line, go){
+  return '<button type="button" class="fd-homerow" '+attrs+'>'+fdHomeRowBody(title,line,go)+'</button>';
+}
+/* A fold's open state is the shell's, like the study planner's: a redraw must not close it. "Show" and
+   "Hide" come from the stylesheet, which knows whether it is open. */
+function fdHomeFold(id, open, title, line, body){
+  return '<details class="fd-homefold"'+(open?' open':'')+'><summary class="fd-homerow" data-today-fold="'+id+'">'+
+    fdHomeRowBody(title,line,'')+'</summary><div class="fd-homefold__body">'+body+'</div></details>';
+}
+
+function fdTodayFive(idx, st, page){
+  var five=st.five, done=five.state==='done', hasWeek=page.hasWeek, byRef=idx.byRef||{}, folds=st.folds||{};
+  var rows=Object.prototype.toString.call(st.alsoRows)==='[object Array]'?st.alsoRows:[];
+  var near='', rest=[], dueCount=0, saved=0, i;
+  for(i=0;i<rows.length;i++){
+    if(!rows[i]||!rows[i].html) continue;
+    if(st.pickUp&&rows[i].kind===st.pickUp) near+=fdAlsoRow(rows[i]); else rest.push(fdAlsoRow(rows[i]));
+    if(rows[i].mark==='due') dueCount=rows[i].count||0;
+    if(rows[i].mark==='plus') saved=rows[i].count||0;
+  }
+  var updated=fdTodayUpdatedRows(idx,st), quickTools=fdQuickTools(idx,page.items,st.toolPins);
+
+  var out='<section class="fd-today fd-today--five"><div class="fd-today__cols"><div class="fd-today__main">';
+  out+='<p class="fd-today__sub">'+page.sub+'</p>'+fdFiveCard(five);
+  if(done) out+=fdTodayNow(st,hasWeek,page.progress,page.lead);
+  out+='<div class="fd-homerows">';
+  /* Work that was broken off stays in sight; it only stops being the first thing. */
+  if(near) out+='<div class="fd-alsolist">'+near+'</div>';
+  if(five.missed&&byRef['review.html']) out+=fdHomeRow('data-fd-open="review.html"','Bring to rounds',
+    five.missed===1?'A patient you missed':fdFiveWord(five.missed,true)+' patients you missed','Open');
+  if(byRef['sp-interview.html']) out+=fdHomeRow('data-fd-open="sp-interview.html"','Practice an interview','With feedback at the end','Open');
+
+  if(hasWeek){
+    var p=page.progress, newCase=fdNewCase(st.newCase,st.nowMs), caseRow=newCase?fdNewCaseRow(newCase,byRef[newCase.slug]):'';
+    var weekLine=(p.next?'Next: '+fdQuickToolLabel(p.next.title)+' · ':'')+p.done+' of '+p.total+' done'+(caseRow?' · new case':'');
+    var inWeek='<p class="fd-today__theme">'+fdEsc(page.week.theme||'')+' <button type="button" class="fd-today__changeweek" data-fd-change-week>Change week</button></p>'+
+      fdThread(idx,st)+fdTodayExam(idx,st.nowMs);
+    var own=(done&&fdTodayLeadPrimary(st.primaryKind)?'':fdAlsoRow({mark:'progress',share:p.pct,html:page.lead}))+
+      (caseRow?fdAlsoRow({mark:'ring',html:caseRow}):'');
+    if(own) inWeek+='<div class="fd-alsolist">'+own+'</div>';
+    inWeek+=fdTodayWeekList(idx,st,page.items,page.done,p)+fdUnitWeek(st.caseWeek);
+    out+=fdHomeFold('week',folds.week===true,'This week: '+page.week.title,weekLine,inWeek);
+  } else {
+    out+=fdHomeRow('data-fd-change-week','Set your rotation week','Then the questions follow your weeks','Set');
+  }
+
+  var waiting=[];
+  if(dueCount) waiting.push(dueCount+' review'+(dueCount===1?'':'s')+' due');
+  if(saved) waiting.push(saved+' saved question'+(saved===1?'':'s'));
+  if(updated.length) waiting.push('pages updated since you read them');
+  var more='';
+  if(!hasWeek) more+=fdTodayStarters(idx);
+  rest=rest.concat(updated);
+  if(rest.length) more+='<h2 class="fd-sectionhead fd-also">Also today</h2><div class="fd-alsolist">'+rest.join('')+'</div>';
+  more+=(st.statusHtml||'')+(st.purposeHtml||'')+(st.offlineHtml||'')+fdTodayPills(quickTools);
+  out+=fdHomeFold('more',folds.more===true,'More',waiting.length?waiting.join(', '):'Study block, tomorrow’s task, tools',more);
+  out+='</div>'+fdPilotFeedback(true)+'</div>'; /* .fd-homerows, .fd-today__main */
+  return out+fdTodayRail(idx,quickTools)+'</div></section>';
+}
+
 function fdToday(index, state){
   var st=state||{};
   var idx=index||{byRef:{}, weeks:[], columns:[], kit:[]};
@@ -689,6 +866,10 @@ function fdToday(index, state){
      date (fd_state.js says why). */
   var countdown=fdPathExamCountdown(idx.path&&idx.path.id,st.week,idx.weeks,nowMs,st.rotationStart);
   if(countdown) sub+=' '+countdown;
+  var leadPrimary=fdTodayLeadPrimary(st.primaryKind);
+  var leadHtml=hasWeek?fdContinue(idx,st, wk, progress, leadPrimary):fdSetupCta(leadPrimary);
+
+  if(st.five) return fdTodayFive(idx,st,{sub:sub,hasWeek:hasWeek,week:wk,items:wItems,done:done,progress:progress,lead:leadHtml});
 
   var out='<section class="fd-today">';
   /* 0. The active-testing line, at the very top on both sizes (D1). */
@@ -709,19 +890,9 @@ function fdToday(index, state){
 
   out+='<div class="fd-today__cols"><div class="fd-today__main">';
 
-  /* 3. The Now card. One Thing First: state.primaryKind arrives from the shell's picker. The lead
-     card (Continue / setup) is primary unless a device-store row won; undefined keeps the
-     pre-picker render. Exactly one .fd-now renders, and it is the first thing in the column, so
-     the one filled teal button is first after the heading at every width. */
-  var pk=st.primaryKind;
-  var leadPrimary=(pk===undefined||pk==='week'||pk==='ahead'||pk==='setup');
-  var leadHtml=hasWeek?fdContinue(idx,st, wk, progress, leadPrimary):fdSetupCta(leadPrimary);
-  if(leadPrimary){
-    var leadKind=hasWeek?((progress.total>0&&progress.done===progress.total)?'ahead':'week'):'setup';
-    out+='<div class="fd-now fd-now--'+leadKind+'">'+leadHtml+'</div>';
-  } else if(typeof st.nowHtml==='string'&&st.nowHtml){
-    out+='<div class="fd-primary fd-now fd-now--'+fdEsc(pk)+'">'+st.nowHtml+'</div>';
-  }
+  /* 3. The Now card, the first thing in the column, so the one filled teal button is first after
+     the heading at every width. */
+  out+=fdTodayNow(st,hasWeek,progress,leadHtml);
   /* The offline receipt follows the Now card once a week is set. On a first visit it reads "Not
      verified" (the worker does not control the page yet), which is true and useless as the second
      thing a newcomer sees -- so with no week it moves to the foot of the column, after the
@@ -758,13 +929,12 @@ function fdToday(index, state){
     var lastRow=shellRows.length?shellRows[shellRows.length-1]:null;
     if(lastRow&&lastRow.mark==='plus') rows.splice(rows.length-1,0,caseRow); else rows.push(caseRow);
   }
-  /* Readings corrected since the learner read them (fdUpdatedReads), after the case row and before
-     saved questions, which still close the list. */
-  var updated=fdUpdatedReads(st.contentUpdates,idx,st.progressRaw,st.pageSeen);
-  for(var ur=0;ur<updated.length&&ur<FD_UPDATED_READS_MAX;ur++){
-    var updRow=fdAlsoRow({mark:'ring',html:fdUpdatedReadRow(updated[ur],ur+1,updated.length)});
+  /* Readings corrected since the learner read them, after the case row and before saved questions,
+     which still close the list. */
+  var updated=fdTodayUpdatedRows(idx,st);
+  for(var ur=0;ur<updated.length;ur++){
     var tailRow=shellRows.length?shellRows[shellRows.length-1]:null;
-    if(tailRow&&tailRow.mark==='plus') rows.splice(rows.length-1,0,updRow); else rows.push(updRow);
+    if(tailRow&&tailRow.mark==='plus') rows.splice(rows.length-1,0,updated[ur]); else rows.push(updated[ur]);
   }
   out+='<h2 class="fd-sectionhead fd-also">Also today</h2>';
   if(rows.length) out+='<div class="fd-alsolist">'+rows.join('')+'</div>';
@@ -776,58 +946,19 @@ function fdToday(index, state){
   if(st.purposeHtml) out+=st.purposeHtml;
   if(!hasWeek&&st.offlineHtml)out+=st.offlineHtml;
 
-  /* The exam-date nudge, below the Now card and the Also rows: One Thing First keeps its single
-     primary action, and nothing here can push that card past the phone fold. The date has exactly
-     one home, the settings panel's Pacing section (fd_sheet.js); this only nudges toward it, via
-     the SAME data-fd-settings action the gear already exposes. fdExamDatePrompt (fd_state.js)
-     decides whether to ask and names the field. */
-  var examLabel=hasWeek?fdExamDatePrompt(idx.path&&idx.path.id,nowMs):'';
-  if(examLabel){
-    out+='<div class="fd-today__exam">'+
-      '<p class="fd-today__examtext"><strong>'+fdEsc(examLabel)+'</strong> — set it once and Today paces your reviews toward it.</p>'+
-      '<button type="button" class="fd-today__examcta" data-fd-settings>Set exam date</button></div>';
-  }
-
-  /* 6. This week, with "N of M done" at the right of the heading (the theme moved under the H1). */
   if(hasWeek){
-    out+='<div class="fd-listhead"><h2 class="fd-sectionhead">'+(idx.path&&idx.path.id==='ms3-six-week'?'Suggested this week':'This week')+'</h2>'+
-      '<span class="fd-listhead__count">'+progress.done+' of '+progress.total+' done</span></div>';
-    if(st.listeningHtml) out+=st.listeningHtml;
-    out+='<div class="fd-list">';
-    for(var i=0;i<wItems.length;i++){ out+=fdRow(wItems[i], i, done); }
-    out+='</div>';
+    out+=fdTodayExam(idx,nowMs);
+    /* 6. This week. */
+    out+=fdTodayWeekList(idx,st,wItems,done,progress);
+    /* 7. On the unit this week -- only where the case tool ships and has this week. */
+    out+=fdUnitWeek(st.caseWeek);
   }
-
-  /* 7. On the unit this week -- only where the case tool ships and has this week. */
-  if(hasWeek) out+=fdUnitWeek(st.caseWeek);
 
   var quickTools=fdQuickTools(idx, wItems, st.toolPins);
-
-  /* Phone pill row and desktop rail are both always emitted -- see the header comment. Same
-     quickTools list feeds both, per the design's "both come from the same data". The pills follow
-     the week (no order:-1 hoist any more), and the phone's Learning activity & review link sits
-     under them. */
-  out+='<div class="fd-quicktools--pills">';
-  for(var q=0;q<quickTools.length;q++){ out+=fdQuickToolBtn(quickTools[q]); }
-  out+='</div>';
-  out+='<div class="fd-today__record">'+fdProgressAccess()+'</div>';
-
+  out+=fdTodayPills(quickTools);
   out+='</div>'; /* .fd-today__main */
-
-  /* 8. The rail. Safety kit first, Quick tools second: the rail order lines up with the header,
-     where the red Safety button outranks the gear/search/tab controls -- so the rail reads as an
-     extension of that button rather than a tools list with safety tacked on the end. */
-  out+='<aside class="fd-rail">';
-  /* One panel, one red rule, quiet rows (2026-10-01 design pass): five separately bordered red
-     cards competed with each other, so none of them read as the one to grab. */
-  out+='<div><h2 class="fd-sectionhead">Safety kit</h2><div class="fd-railkit">';
-  for(var k=0;k<idx.kit.length;k++){ out+=fdKitCard(idx.kit[k]); }
-  out+='</div></div>';
-  out+='<div><h2 class="fd-sectionhead">Quick tools</h2>';
-  for(var q2=0;q2<quickTools.length;q2++){ out+=fdQuickToolBtn(quickTools[q2]); }
-  out+='</div>';
-  out+=fdProgressAccess();
-  out+='</aside>';
+  /* 8. The rail. */
+  out+=fdTodayRail(idx,quickTools);
 
   out+='</div></section>'; /* .fd-today__cols, .fd-today */
   return out;

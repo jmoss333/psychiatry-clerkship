@@ -5744,6 +5744,48 @@ test('the patient of the day opens the pharmacy drill on that patient, and the i
   }
 });
 
+test('Today’s five opens the practice bank on the day’s set, and the next page opens without it', () => {
+  const routes = new Function(wire + ';return {resource:fdResourceRequest,tab:fdRouteForTab,five:fdFiveRoute};')();
+  const bank = 'question-bank-practice.html';
+  const open = (attrs, context = {}) => F.fdDispatch(attrs, context, { ...roleContext, tab: 'today' }).route;
+  const five = open({ 'data-fd-open': bank, 'data-fd-five': '1' });
+  assert.equal(five, `?tool=${bank}&five=1`);
+  const frame = (ref, url) => new URLSearchParams(routes.resource(ref, url).frameSuffix);
+  assert.equal(frame(bank, five).get('five'), '1');
+  assert.equal(routes.five(bank, five), true);
+  assert.equal(frame('mse.html', five).has('five'), false);
+  for (const url of [`${five}&five=1`, `?tool=${bank}&five=2`, `?tool=${bank}`]) {
+    assert.equal(frame(bank, url).has('five'), false, url);
+    assert.equal(routes.five(bank, url), false, url);
+  }
+  assert.equal(routes.five('mse.html', '?tool=mse.html&five=1'), false);
+  assert.equal(new URLSearchParams(routes.tab('library', five)).has('five'), false);
+  assert.equal(open({ 'data-fd-open': bank }, { search: five }), `?tool=${bank}`, 'the bank itself, opened next, is the bank');
+  assert.equal(new URLSearchParams(open({ 'data-fd-open': 'mse.html', 'data-fd-five': '1' })).has('five'), false);
+});
+
+test('a bare visit goes back to the tab, not into the practice bank; a link to the bank still opens it', () => {
+  const stored = { ...roleContext, tab: 'today', fromTab: 'today', openId: 'question-bank-practice.html' };
+  const bare = F.fdResolveState('https://example.test/', stored);
+  assert.equal(bare.tab, 'today');
+  assert.equal(bare.openId, undefined);
+  assert.equal(F.fdResolveState('https://example.test/?tool=question-bank-practice.html&five=1', stored).openId, stored.openId);
+  assert.equal(F.fdResolveState('https://example.test/', { ...stored, openId: 'saved.md' }).openId, 'saved.md', 'a reading still reopens');
+});
+
+test('what Today opens on is saved before the page and the panel redraw', () => {
+  const ls = memStorage(), redraws = [];
+  const h = fakeHarness({ ...roleContext, sheet: 'settings' }, { F: make(ls),
+    renderTransient: (_state, detail) => redraws.push({ saved: ls.dump().cw_home_v1, page: detail.surfaces.base, panel: detail.surfaces.overlay }) });
+  for (const [value, saved] of [['classic', 'classic'], ['five', 'five'], ['anything', 'five']]) {
+    const result = F.fdDispatch({ 'data-fd-homepage': value }, {}, { ...roleContext, sheet: 'settings' });
+    assert.deepEqual(result, { patch: {}, route: null, effect: { type: 'set-homepage', page: saved } });
+    h.rootHandlers.click({ target: actionTarget({ 'data-fd-homepage': value }), preventDefault() {} });
+    assert.deepEqual(redraws.at(-1), { saved, page: true, panel: true });
+  }
+  assert.equal(redraws.length, 3);
+});
+
 test('the rounds search shortcut launches a generic rehearsal and scopes it to this opening', () => {
   const routes = new Function(wire + ';return {resource:fdResourceRequest,tab:fdRouteForTab};')();
   const state = { ...roleContext, tab: 'library', libraryView: 'full', searchOpen: true, query: '60-second update' };
