@@ -544,6 +544,68 @@ ALL_SOURCE_IDS |= STUDY_FINDINGS_2026_12_IDS
 ALL_SOURCE_IDS |= {"papageorgiou-2002-advance-directives"}
 # The two papers behind the figures in rounds question 10, whose key paper contains neither (reference audit, 2026-12-29).
 ALL_SOURCE_IDS |= {"carbon-2018-td-risk-fga-sga", "hauser-2017-kinect-3"}
+# The papers behind corrected or newly sourced figures in the Rounds Questions (number check, 2026-12-29).
+ALL_SOURCE_IDS |= {
+    "correll-schooler-2020-negative-symptoms",
+    "yildirim-2023-schizoaffective-course",
+    "hasin-2018-mdd-epidemiology",
+    "park-zarate-2019-depression-primary-care",
+    "hernandez-diaz-2025-asm-malformations",
+    "tomson-2018-eurap-malformations",
+    "qin-nordentoft-2005-suicide-hospitalization",
+    "saitz-1994-symptom-triggered-withdrawal",
+    "amato-2010-benzodiazepines-withdrawal-cochrane",
+    "tompkins-2009-cows-validation",
+    "black-2015-aspd-natural-history",
+    "cortese-2018-adhd-medications-nma",
+    "lord-2018-autism-spectrum-disorder",
+    "maenner-2023-addm-autism-prevalence",
+    "udo-2019-suicide-attempts-eating-disorders",
+}
+# The sources behind corrected or newly limited figures on Evidence-Based Inpatient Psychiatry (figure check, 2026-12-31).
+ALL_SOURCE_IDS |= {
+    "solmi-2018-catatonia-prevalence",
+    "zingela-2022-catatonia-acute-unit",
+    "celofiga-2022-deescalation-slovenia",
+    "siafis-2026-rapid-tranquilisation-ipd-nma",
+    "huf-2007-trec-rio-haloperidol-promethazine",
+    "andersen-ranberg-2022-aid-icu",
+    "goncalves-bradley-2022-discharge-planning-cochrane",
+    "tomita-herman-2012-cti-rehospitalization",
+    "brearly-2020-attend-telehealth",
+    "lewis-2025-padis-focused-update",
+    "desouza-2022-ed-tranquilization-nma",
+    "kersting-2019-coercive-measures-harm",
+    "apa-2025-delirium-guideline",
+    "acep-2024-severe-agitation-policy",
+    "ncish-annual-report-2026",
+}
+# Three topics the library did not cover: after a patient's suicide, kratom and 7-OH, xanomeline-trospium (2026-12-31).
+ALL_SOURCE_IDS |= {
+    "jupina-2024-patient-suicide-hcp",
+    "leaune-2019-patient-suicide-trainees",
+    "ruskin-2004-patient-suicide-trainees",
+    "henry-2020-postvention-trainees",
+    "rose-2002-psychological-debriefing",
+    "greenberg-2014-patient-suicide",
+    "daly-2024-postvention-scoping",
+    "heywood-2027-7oh-potency",
+    "michienzi-2022-emerging-agents",
+    "walker-2027-kratom-clinical",
+    "hendler-2026-7oh-case",
+    "fenske-2026-7oh-buprenorphine",
+    "sharma-2025-7oh-withdrawal-case",
+    "calicdan-2026-kratom-liver",
+    "fabiano-2025-xanomeline-trospium-meta",
+    "ehret-2025-xanomeline-trospium-review",
+    "vadiei-2025-xanomeline-trospium-state-hospital",
+}
+# The trials behind reworded sentences on the medication cards (label fixes, 2026-12-31).
+ALL_SOURCE_IDS |= {
+    "anthenelli-2016-eagles",
+    "anton-2006-combine",
+    "raskind-2018-prazosin-pact",
+}
 # Published corrections are described in each identity note; these sources remain
 # pending faculty review. None changes the general claim used by the primer.
 PSYCHOPHARM_PRIMER_CORRECTED_IDS = {

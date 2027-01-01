@@ -566,12 +566,59 @@ function getFeedbackHtml(item, selectedKey, tier2Key, confidence, correct, twoTi
        + esc(item.link.label||'Continue reading')+(isSPA?'':' →')+'</a>';
   }
   if(!reviewOnly){
+    if(!correct) h += '<div data-qb-replay hidden></div>';
     h += '<div class="fb-actions">'
        + '<button class="btn btn-accent" id="nextBtn">Next question &rarr;</button>'
        + '</div>';
   }
   h += '</div>';
   return h;
+}
+
+/* Replay uses only the pairs emitted alongside the inline reading questions. An unavailable
+   reading-question feed leaves the ordinary feedback and review links usable. */
+var replayData = null;
+function mountReplayLinks(host, missedIds){
+  if(!host || !missedIds.length) return;
+  if(!replayData){
+    replayData = fetch('../reading_questions.json').then(function(response){
+      return response.ok ? response.json() : null;
+    }).catch(function(){ return null; }).then(function(data){
+      if(!data || data.schemaVersion!==1 || !data.replays){ replayData=null; return null; }
+      return data;
+    });
+  }
+  replayData.then(function(data){
+    if(!data || !host.isConnected) return;
+    var released = new Set((BANK.items||[]).filter(function(item){
+      return item.status==='attested' && !item.retired;
+    }).map(function(item){ return item.id; }));
+    new Set(missedIds).forEach(function(id){
+      var replay=data.replays[id];
+      if(!replay || !released.has(id) || replay.question===id || !released.has(replay.question)
+          || !data.questions || !data.questions[replay.question]) return;
+      var url=new URL('../',location.href);
+      url.searchParams.set('page',replay.page);
+      url.searchParams.set('guideSection',replay.section);
+      url.searchParams.set('replayFrom',id);
+      var block=document.createElement('div');
+      block.className='fb-block';
+      var label=document.createElement('span');
+      label.className='fb-lbl';
+      label.textContent='Replay this concept';
+      var link=document.createElement('a');
+      link.className='fb-link';
+      link.href=url.href;
+      link.target='_blank';
+      link.rel='noopener';
+      link.textContent='Re-read “'+replay.title+'” (new tab)';
+      var instructions=document.createElement('div');
+      instructions.textContent='Then open Check yourself at the end of the section to try a different question.';
+      block.append(label,link,instructions);
+      host.appendChild(block);
+      host.hidden=false;
+    });
+  });
 }
 
 /* Un-attested items are served (2026-07-15 decision) but never served silently: the meta
@@ -662,7 +709,7 @@ function renderSummary(){
     headline: headline, sub: sub, stats: stats, reread: reread,
     actions: [{id:'practiceMoreBtn', label:'Practice more', primary:true}], homeId:'goHomeBtn'
   });
-  var h = '<div class="summary">' + receipt.html;
+  var h = '<div class="summary"><div data-qb-replay hidden></div>' + receipt.html;
   /* calibration warning */
   if(certTotal>=3 && certPct!==null && certPct<80){
     h += '<div class="cal-warn">'
@@ -1080,6 +1127,7 @@ function showFeedback(item, key, tier2Key, confidence, correct, twoTierResult){
     if(fb) setTimeout(function(){ fb.scrollIntoView({behavior:'smooth',block:'nearest'}); },80);
   }
   if(SESSION && SESSION.reviewOnly) return;
+  if(!correct) mountReplayLinks(root.querySelector('[data-qb-replay]'),[item.id]);
   /* bind spa nav links */
   root.querySelectorAll('.fb-link[data-spa-nav="1"]').forEach(function(a){
     a.addEventListener('click',function(ev){
@@ -1113,6 +1161,9 @@ function showSummary(){
   qprog.hidden=false;
   qprogFill.style.width='100%';
   setRoot(renderSummary());
+  mountReplayLinks(root.querySelector('[data-qb-replay]'), SESSION.responses.filter(function(response){
+    return !response.correct;
+  }).map(function(response){ return response.item.id; }));
   var moreBtn=document.getElementById('practiceMoreBtn');
   if(moreBtn) moreBtn.addEventListener('click',showSetup);
   /* "Back to Today" is the receipt's own button (data-cw-receipt-home); the receipt snippet

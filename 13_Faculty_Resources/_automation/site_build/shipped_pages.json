@@ -3,7 +3,7 @@
   "generated_from": {
     "cotw_registry.json": "f11ae8aa745f4e9bc7da2c470d0a5a85b0378f1793286bd42b665dd937eae42e",
     "site_extras.py": "a92f85fbf791696fdba16f394b6c92a3b434f44025a2938eb375e15d1611d75f",
-    "site_manifest.json": "62d9764ee72f253ac84e8ad5666500aebb636d78bdc4eb3b752f06607282cdfc"
+    "site_manifest.json": "af86918b0c64352518e28a0c914bdd5132e352933bc8341e887a1412c1d2c64d"
   },
   "pages": [
     {
@@ -15,6 +15,17 @@
       "slug": "adv_psychopharm.md",
       "source": "14_Tracks/Resident/adv_psychopharmacology.md",
       "title": "Advanced Psychopharmacology"
+    },
+    {
+      "kind": "page",
+      "producer": "site_manifest",
+      "sites": [
+        "ms3",
+        "res"
+      ],
+      "slug": "after_patient_suicide.md",
+      "source": "04_Acute_and_Safety/After_Patient_Suicide/after_patient_suicide_inpatient_teaching.md",
+      "title": "After a Patient Dies by Suicide"
     },
     {
       "kind": "page",
@@ -1261,6 +1272,7 @@
     },
     {
       "extraSources": [
+        "13_Faculty_Resources/_automation/site_build/reading_questions.json",
         "question_bank.json"
       ],
       "kind": "tool",
@@ -1322,9 +1334,11 @@
         "07_Evidence_and_Reading/Landmark_Trials/quizzes.json",
         "13_Faculty_Resources/_automation/site_build/concept_candidates.json",
         "13_Faculty_Resources/_automation/site_build/concept_evidence_links.json",
+        "13_Faculty_Resources/_automation/site_build/reading_questions.json",
         "13_Faculty_Resources/_automation/site_build/review_companion_pairs.json",
         "communication_cases.json",
         "family_systems_scenarios.json",
+        "question_bank.json",
         "reasoning_cases.json",
         "reasoning_cases_resident.json"
       ],

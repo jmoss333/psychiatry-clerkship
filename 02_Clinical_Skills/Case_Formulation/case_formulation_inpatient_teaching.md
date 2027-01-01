@@ -18,8 +18,8 @@ Read across each row to consider biological, psychological, and social factors. 
   <figcaption>Why this episode, why now?</figcaption>
   <ol role="list">
     <li><img src="illustrations/formulation-insurance.webp" width="400" height="248" alt=""><span>Lost insurance three weeks ago</span></li>
-    <li><img src="illustrations/formulation-pharmacy.webp" width="400" height="248" alt=""><span>Could no longer obtain lithium</span></li>
-    <li><img src="illustrations/formulation-admission.webp" width="399" height="248" alt=""><span>Admitted with mania</span></li>
+    <li><img src="illustrations/formulation-pharmacy-no-medication.webp" width="400" height="248" alt=""><span>Could no longer obtain lithium</span></li>
+    <li><img src="illustrations/formulation-admission.webp" width="400" height="248" alt=""><span>Admitted with mania</span></li>
   </ol>
 </figure>
 

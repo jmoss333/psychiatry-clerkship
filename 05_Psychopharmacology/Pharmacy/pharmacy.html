@@ -111,6 +111,21 @@ a{color:var(--accent-dark)}
 .facts li{background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:3px 11px;font-size:.84rem;color:var(--text-mid)}
 .btn{border:none;border-radius:11px;padding:11px 17px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent-dark);color:#fff}
 .btn--ghost{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+/* who can't have this? */
+.rule{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.rule h2{font-family:var(--font-head);font-size:1.15rem;margin:0 0 4px}
+.rule h2:focus,.rule__res:focus{outline:none}
+.rule p{margin:0 0 10px}
+.rule__opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.rule__opt{border:2px solid var(--border);background:var(--surface);color:var(--text);border-radius:var(--radius);padding:11px 13px;
+  font:inherit;font-weight:600;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.rule__opt:hover:enabled{border-color:var(--accent)}
+.rule__opt:focus-visible{outline:3px solid var(--accent-dark);outline-offset:2px}
+.rule__opt:disabled{cursor:default;color:var(--text-mid)}
+.rule__opt--out:disabled{border-color:var(--danger-dark);background:var(--danger-light);color:var(--text)}
+.rule__opt small{display:block;font-weight:400;color:var(--text-mid)}
+.rule__res{border-left:4px solid var(--danger-dark);padding:4px 0 4px 11px;margin:0 0 12px}
+.rule__acts{display:flex;flex-wrap:wrap;gap:8px}
 /* quiz */
 .quiz{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin:12px 0 4px}
 .quiz__q{font-family:var(--font-head);font-size:1.12rem;margin:4px 0 12px}
@@ -121,7 +136,7 @@ a{color:var(--accent-dark)}
 .empty{color:var(--text-mid);font-style:italic}
 footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--border);font-size:.82rem;color:var(--text-light)}
 @media(max-width:520px){.grades{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{padding:16px}}
-@media print{.search,.filters,.btn,.quiz,.scen,.cmpbar,.cmp,.tier{display:none}body{background:#fff;font-size:12pt}.shell{padding:0;width:100%}}
+@media print{.search,.filters,.btn,.quiz,.rule,.scen,.cmpbar,.cmp,.tier{display:none}body{background:#fff;font-size:12pt}.shell{padding:0;width:100%}}
 </style>
 </head>
 <body>
@@ -142,6 +157,7 @@ footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--border);font-
     <div class="scen__row" id="scenarios" role="group" aria-label="Scenario entry points"></div>
     <p class="scen__links" id="scenlinks"></p>
   </div>
+  <div id="ruleout"></div>
   <div id="cmpbar"></div>
   </div>
   <p class="status" id="status" role="status" aria-live="polite">Loading reviewed drug cards…</p>
@@ -173,8 +189,9 @@ footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--border);font-
    execute this block as shipped.
    The build already admits only drugs with a current faculty review (build_pharmacy_public.py);
    every function here re-applies rxReviewStamped anyway, so a drug without a review stamp can
-   never reach the screen even if the feed were hand-edited. Nothing below invents content:
-   every string a learner sees is a reviewed field, a label for one, or interface text. */
+   never reach the screen even if the feed were hand-edited. Nothing below invents
+   drug content: every drug fact a learner sees is a reviewed field. The rest is a label, interface
+   text, or an invented patient in RX_RULE_OUT. */
 var RX_GROUP_LABEL={'antipsychotic':'Antipsychotics','antidepressant':'Antidepressants',
   'mood-stabilizer':'Mood stabilizers','anxiolytic-agitation':'Anxiolytics & agitation',
   'sud':'Substance use','other':'Other'};
@@ -238,7 +255,7 @@ function rxSearchIndex(a){
     {kind:'flag',w:35,terms:rxFlagTerms(a).map(function(f){return f.t;}),grades:rxFlagTerms(a).map(function(f){return f.g;})},
     {kind:'indication',w:30,terms:rxList(a.fdaIndications).concat(uses)},
     {kind:'adverse',w:25,terms:dangers.concat(rxList(ae.common))},
-    {kind:'trap',w:20,terms:rxList(ix.keyTraps)},
+    {kind:'trap',w:20,terms:rxList(ix.keyTraps).concat(rxList(a.contraindications))},
     {kind:'monitoring',w:15,terms:rxList(mon.baseline).concat(rxList(mon.ongoing))},
     {kind:'ask',w:10,terms:rxList(a.attendingAsks)}
   ];
@@ -357,6 +374,79 @@ function rxScenarioAgents(data,scenario,group){
   });
   return out;
 }
+/* "Who can't have this?": an invented patient and four drugs, exactly one of which its own label
+   rules out. `line` is how the answer card's "Do not use" line starts; the learner is shown that
+   card's whole line, never text from here. `fact` is the word that decides the case. When a
+   patient already takes a medicine, read that medicine's label too: it must not rule out an option
+   the drill calls allowed (a test cannot see this). The patients
+   are part of this page, so the page's faculty sign-off covers them. */
+var RX_RULE_OUT=[
+  {id:'parkinson-agitation',patient:'A 71-year-old man with Parkinson\'s disease, treated with carbidopa-levodopa alone, is up all night and seeing people who are not there.',
+   options:['quetiapine','haloperidol','clozapine','trazodone'],answer:'haloperidol',line:'Parkinson\'s disease',fact:'parkinson'},
+  {id:'sleep-apnea-injection',patient:'An agitated man with severe, untreated sleep apnea is refusing pills. The team is choosing a medicine to inject.',
+   options:['haloperidol','olanzapine','lorazepam','ziprasidone'],answer:'lorazepam',line:'Acute narrow-angle glaucoma',fact:'sleep apnea'},
+  {id:'cirrhosis-mania',patient:'A 52-year-old woman with cirrhosis is admitted with mania.',
+   options:['quetiapine','olanzapine','lithium','valproate'],answer:'valproate',line:'Liver disease',fact:'liver'},
+  {id:'linezolid-depression',patient:'A woman in the middle of a linezolid course for a resistant infection has become depressed. The team wants to start a medicine today.',
+   options:['sertraline','lamotrigine','quetiapine','aripiprazole'],answer:'sertraline',line:'With an MAOI',fact:'linezolid'},
+  {id:'methadone-drinking',patient:'A man who is stable on methadone treatment asks for a medicine to help him drink less.',
+   options:['acamprosate','naltrexone','fluoxetine','mirtazapine'],answer:'naltrexone',line:'Current opioid dependence',fact:'methadone'},
+  {id:'long-qt-psychosis',patient:'A 29-year-old with congenital long QT syndrome has a first episode of psychosis.',
+   options:['aripiprazole','ziprasidone','olanzapine','risperidone'],answer:'ziprasidone',line:'Known QT prolongation',fact:'long qt syndrome'},
+  {id:'epilepsy-depression',patient:'A 34-year-old woman with epilepsy wants to start a medicine for depression.',
+   options:['escitalopram','mirtazapine','sertraline','bupropion'],answer:'bupropion',line:'Seizure disorder',fact:'seizure'},
+  {id:'bulimia-smoking',patient:'A 24-year-old who recovered from bulimia nervosa last year is depressed and wants to stop smoking.',
+   options:['bupropion','fluoxetine','varenicline','sertraline'],answer:'bupropion',line:'Current or past bulimia',fact:'bulimia'},
+  {id:'kidney-drinking',patient:'A 58-year-old man with severe kidney disease has stopped drinking and wants help staying stopped.',
+   options:['naltrexone','sertraline','acamprosate','mirtazapine'],answer:'acamprosate',line:'Severe renal impairment',fact:'renal impairment'},
+  {id:'obstruction-withdrawal',patient:'A woman in opioid withdrawal is vomiting and her belly is swollen. The team suspects a bowel obstruction.',
+   options:['buprenorphine','clonidine','trazodone','methadone'],answer:'methadone',line:'Known or suspected bowel obstruction',fact:'bowel obstruction'},
+  {id:'carbamazepine-psychosis',patient:'A man whose seizures are controlled on carbamazepine needs an antipsychotic. The carbamazepine is staying.',
+   options:['olanzapine','lurasidone','aripiprazole','haloperidol'],answer:'lurasidone',line:'With strong CYP3A4 inducers',fact:'carbamazepine'},
+  {id:'marrow-bipolar',patient:'A woman with bipolar disorder had bone marrow depression some years ago. Her team is choosing a long-term medicine.',
+   options:['lamotrigine','lithium','carbamazepine','olanzapine'],answer:'carbamazepine',line:'Past bone marrow depression',fact:'bone marrow depression'},
+  {id:'asthma-performance',patient:'A musician with asthma asks for something to steady her before performances.',
+   options:['buspirone','propranolol','sertraline','escitalopram'],answer:'propranolol',line:'Asthma',fact:'asthma'},
+  {id:'glaucoma-agitation',patient:'A man brought in with acute narrow-angle glaucoma is anxious and cannot sit still.',
+   options:['clonazepam','risperidone','haloperidol','aripiprazole'],answer:'clonazepam',line:'Acute narrow-angle glaucoma',fact:'glaucoma'},
+  {id:'early-pregnancy-anxiety',patient:'A woman who is eight weeks pregnant asks for something for her anxiety.',
+   options:['sertraline','buspirone','fluoxetine','hydroxyzine'],answer:'hydroxyzine',line:'Early pregnancy',fact:'pregnancy'},
+  {id:'heart-attack-depression',patient:'A 63-year-old man is depressed one week after a heart attack.',
+   options:['nortriptyline','sertraline','mirtazapine','escitalopram'],answer:'nortriptyline',line:'Recovery from a recent heart attack',fact:'heart attack'},
+  {id:'fluoxetine-switch',patient:'A woman stopped fluoxetine two weeks ago because it did not help her depression. Her psychiatrist is choosing what to start next.',
+   options:['bupropion','phenelzine','mirtazapine','quetiapine'],answer:'phenelzine',line:'Starting it within 5 weeks of stopping fluoxetine',fact:'of stopping fluoxetine'},
+  {id:'tizanidine-ocd',patient:'A man who takes tizanidine for back spasms has obsessive-compulsive disorder.',
+   options:['sertraline','fluoxetine','fluvoxamine','escitalopram'],answer:'fluvoxamine',line:'With thioridazine, tizanidine',fact:'tizanidine'},
+  {id:'retention-psychosis',patient:'A man with schizophrenia cannot empty his bladder and has just had a catheter placed for urinary retention.',
+   options:['risperidone','aripiprazole','xanomeline-trospium','paliperidone'],answer:'xanomeline-trospium',line:'Urinary retention',fact:'urinary retention'},
+  {id:'huntington-chorea',patient:'A woman with Huntington disease has troublesome chorea. She is also depressed, and the depression has not been treated.',
+   options:['sertraline','deutetrabenazine','olanzapine','mirtazapine'],answer:'deutetrabenazine',line:'Huntington disease',fact:'huntington'}
+];
+/* The cases that hold against the feed in hand. A case is offered only while all four cards are
+   shown (a current faculty review), the answer card carries the line, and no other card's list
+   mentions the deciding fact. Anything else leaves the case out rather than guess. */
+function rxRuleOutCases(data){
+  var shown={},out=[];
+  rxList(data&&data.agents).forEach(function(a){if(rxReviewStamped(a))shown[a.id]=a;});
+  function has(a,fact){return rxList(a.contraindications).join(' | ').toLowerCase().indexOf(fact)!==-1;}
+  RX_RULE_OUT.forEach(function(c){
+    var seen={},ok=c.options.length===4,line='',hits=0;
+    c.options.forEach(function(id){
+      var a=shown[id];
+      if(!a||seen[id]||!rxList(a.contraindications).length){ok=false;return;}
+      seen[id]=true;
+      if(id!==c.answer&&has(a,c.fact))ok=false;
+    });
+    if(!ok||!seen[c.answer])return;
+    rxList(shown[c.answer].contraindications).forEach(function(x){
+      if(x.indexOf(c.line)===0&&x.toLowerCase().indexOf(c.fact)!==-1){hits++;line=x;}
+    });
+    if(hits!==1)return;
+    out.push({id:c.id,patient:c.patient,answer:c.answer,line:line,
+      options:c.options.map(function(id){return {id:id,name:shown[id].generic};})});
+  });
+  return out;
+}
 /* The before-rounds strip: the first item of three reviewed lists, which the card author ordered
    by yield. One thing to check, one danger with its first move, one question to expect. */
 function rxBeforeRounds(a){
@@ -371,7 +461,7 @@ function rxBeforeRounds(a){
 /* One stamped drug as ordered sections of plain text, each tagged t1 (student, the default
    view) or t2 (resident depth). Nothing is rendered that is not in the drug's reviewed fields.
    Each item: {text} or {label,text} or {danger:{name,recognize,firstMove}}. */
-var RX_T1={uses:1,before:1,dangerous:1,traps:1,ms3:1,asks:1,family:1};
+var RX_T1={uses:1,donotuse:1,before:1,dangerous:1,traps:1,ms3:1,asks:1,family:1};
 function rxSections(a){
   if(!rxReviewStamped(a))return [];
   function list(v){return rxList(v);}
@@ -381,6 +471,7 @@ function rxSections(a){
       pop=a.populations||{},fl=a.flags||{},pk=a.pk||{},dz=a.dosing||{},cyp=ix.cyp||{};
   var uses=[];list(a.inpatientUses).forEach(function(u){if(u&&u.use)uses.push({text:u.use+(u.offLabel?' (off-label)':'')});});
   s.push({key:'uses',title:'What it is used for',items:items(a.fdaIndications).map(function(x){x.label='FDA';return x;}).concat(uses)});
+  s.push({key:'donotuse',title:'Do not use',items:items(a.contraindications)});
   s.push({key:'mechanism',title:'How it works',items:labelled([['',a.mechanism&&a.mechanism.t1]])});
   s.push({key:'before',title:'Before the first dose',items:items(mon.baseline)});
   s.push({key:'ongoing',title:'Once it is started',items:items(mon.ongoing)});
@@ -425,6 +516,7 @@ function rxCompareRows(agents){
     return o.length?o:['—'];}
   var rows=[
     {label:'Boxed warning',values:cols.map(function(a){return a.boxedWarning&&a.boxedWarning.present?'Yes':'No';})},
+    {label:'Do not use',values:cols.map(function(a){return arr(a.contraindications);})},
     {label:'QTc risk',values:cols.map(function(a){return str((a.flags||{}).qtcRisk);})},
     {label:'Weight',values:cols.map(function(a){return str((a.flags||{}).weightImpact);})},
     {label:'Blood monitoring',values:cols.map(function(a){return str((a.flags||{}).bloodMonitoring);})},
@@ -447,7 +539,7 @@ function rxLabelHref(a){
 /* ---- end pharmacy page model ---- */
 
 (function(){
-  var state={data:null,query:'',group:'',scenario:'',open:null,quiz:null,tier:'t1',family:false,compare:[],grid:false};
+  var state={data:null,query:'',group:'',scenario:'',open:null,quiz:null,tier:'t1',family:false,compare:[],grid:false,rule:null};
   var GRADES=['Again','Hard','Good','Easy'];
   function $(id){return document.getElementById(id);}
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
@@ -637,7 +729,9 @@ function rxLabelHref(a){
         }
         ul.appendChild(li);
       });
-      s.appendChild(ul);box.appendChild(s);
+      s.appendChild(ul);
+      if(sec.key==='donotuse')s.appendChild(el('p','practice','From the label. Also never use a drug after a hypersensitivity reaction to it or its ingredients.'));
+      box.appendChild(s);
     });
     if(state.tier==='t1')box.appendChild(el('p','practice','Student view. Turn on resident depth for mechanism, ongoing monitoring, common adverse effects, CYP, special populations, titration, and resident pearls.'));
     var links=el('p');
@@ -655,6 +749,67 @@ function rxLabelHref(a){
     }
     if(links.childNodes.length)box.appendChild(links);
     host.appendChild(box);renderQuiz();
+  }
+  /* The rule-out drill. Nothing is graded or stored: the count lasts until the page closes. */
+  function shuffled(list){
+    var o=list.slice(),i,j,t;
+    for(i=o.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=o[i];o[i]=o[j];o[j]=t;}
+    return o;
+  }
+  function startRule(){
+    state.rule={cases:shuffled(rxRuleOutCases(state.data)),pos:0,picked:'',right:0};
+    renderRule();$('rulehead').focus();
+  }
+  function closeRule(){state.rule=null;renderRule();$('rule-start').focus();}
+  function renderRule(){
+    var host=$('ruleout');host.textContent='';
+    var n=rxRuleOutCases(state.data).length;if(!n)return;
+    var box=el('section','rule');box.setAttribute('aria-labelledby','rulehead');
+    var h=el('h2',null,'Who can\u2019t have this?');h.id='rulehead';h.tabIndex=-1;box.appendChild(h);
+    var z=state.rule;
+    if(!z){
+      box.appendChild(el('p',null,'A made-up patient and four drugs. Find the one its label rules out. '+n+' patient'+(n===1?'':'s')+' so far.'));
+      var sb=button('btn','Start',startRule);sb.id='rule-start';sb.setAttribute('aria-label','Start: Who can\u2019t have this?');box.appendChild(sb);
+      host.appendChild(box);return;
+    }
+    var acts=el('div','rule__acts');
+    if(z.pos>=z.cases.length){
+      box.appendChild(el('p',null,'You found '+z.right+' of '+z.cases.length+'.'));
+      acts.appendChild(button('btn','Go again',startRule));
+      acts.appendChild(button('btn btn--ghost','Close',closeRule));
+      box.appendChild(acts);host.appendChild(box);return;
+    }
+    var c=z.cases[z.pos],picked=z.picked,name='';
+    c.options.forEach(function(o){if(o.id===c.answer)name=o.name;});
+    box.appendChild(el('p','quiz__count','Patient '+(z.pos+1)+' of '+z.cases.length));
+    var pt=el('p','quiz__q',c.patient);pt.id='rulepatient';box.appendChild(pt);
+    var ask=el('p',null,'Which one does its label rule out for this patient?');ask.id='ruleask';box.appendChild(ask);
+    var opts=el('div','rule__opts');opts.setAttribute('role','group');opts.setAttribute('aria-labelledby','ruleask');
+    c.options.forEach(function(o){
+      var out=picked&&o.id===c.answer;
+      var b=button('rule__opt'+(out?' rule__opt--out':''),o.name,function(){
+        z.picked=o.id;if(o.id===c.answer)z.right++;
+        renderRule();$('ruleres').focus();
+      });
+      if(picked){
+        b.disabled=true;
+        var notes=[];if(out)notes.push('Ruled out by its label');if(o.id===picked)notes.push('Your pick');
+        if(notes.length)b.appendChild(el('small',null,notes.join(' \u00b7 ')));
+      }
+      opts.appendChild(b);
+    });
+    box.appendChild(opts);
+    if(picked){
+      var res=el('div','rule__res');res.id='ruleres';res.tabIndex=-1;
+      res.appendChild(el('p',null,picked===c.answer?'Yes, '+name+'.':'Not that one. It is '+name+'.'));
+      var why=el('p');why.appendChild(el('span','tag','Do not use'));why.appendChild(document.createTextNode(c.line));res.appendChild(why);
+      box.appendChild(res);
+      box.appendChild(el('p','practice','The other three labels do not list this. That alone does not make them good choices.'));
+      acts.appendChild(button('btn',z.pos+1<z.cases.length?'Next patient':'Finish',function(){z.pos++;z.picked='';renderRule();$('rulehead').focus();}));
+      acts.appendChild(button('btn btn--ghost','Open the '+name+' card',function(){open(c.answer);}));
+    }
+    acts.appendChild(button('btn btn--ghost','Close',closeRule));
+    box.appendChild(acts);host.appendChild(box);
   }
   /* Quiz: due cards first, then the rest in deck order. Grading writes the shared cw_srs_v1
      store under the card's RX# id, so the same card then comes back in Daily Review. */
@@ -700,7 +855,7 @@ function rxLabelHref(a){
   }
   function fail(){
     $('status').textContent='Reviewed drug cards could not be loaded. Nothing is shown rather than something unchecked. Reload to try again.';
-    $('list').textContent='';$('detail').textContent='';$('filters').textContent='';$('scenarios').textContent='';$('scenlinks').textContent='';$('cmpbar').textContent='';$('grid').textContent='';
+    $('list').textContent='';$('detail').textContent='';$('filters').textContent='';$('scenarios').textContent='';$('scenlinks').textContent='';$('ruleout').textContent='';$('cmpbar').textContent='';$('grid').textContent='';
   }
   function init(){
     var lookup=new URLSearchParams(location.search).get('view')==='card';
@@ -723,7 +878,7 @@ function rxLabelHref(a){
           if(current){state.open=want;renderDetail();}
           return;
         }
-        renderFilters();renderScenarios();renderList();
+        renderFilters();renderScenarios();renderRule();renderList();
         if(want&&rxFilterAgents(data,'','').some(function(a){return a.id===want;}))open(want);
       }).catch(fail);
   }

@@ -386,6 +386,27 @@ function fdSearchBodyScores(si, query, alternatives){
    sentence (including its qualifiers) rather than cutting a window around the matching word.
    Old/offline indexes without passages still work. Cache sentence splitting, not user queries. */
 var FD_SEARCH_EXCERPT_MAX=240;
+/* Words a question is built from. They name no topic, so they may not choose the sentence quoted
+   under a result: "neck twisting after haldol" quoted "What happens after discharge?" on the
+   strength of "after" alone (2026-12-31). Excerpts only: ranking, the crisis triggers and the
+   page-text scorer above keep their own lists. */
+var FD_SEARCH_QUESTION_WORDS={
+  'after':1,'ask':1,'been':1,'before':1,'can':1,'cant':1,'could':1,'did':1,'do':1,'does':1,'doing':1,
+  'dont':1,'get':1,'give':1,'go':1,'going':1,'had':1,'have':1,'he':1,'her':1,'him':1,'his':1,'how':1,
+  'if':1,'into':1,'me':1,'my':1,'need':1,'no':1,'not':1,'now':1,'our':1,'out':1,'say':1,'she':1,
+  'should':1,'since':1,'so':1,'tell':1,'their':1,'them':1,'then':1,'they':1,'this':1,'until':1,'up':1,
+  'us':1,'want':1,'wants':1,'we':1,'where':1,'why':1,'will':1,'would':1
+};
+function fdSearchTopicWords(query){
+  return fdSearchBodyTokens(query).filter(function(word, i, all){
+    return !FD_SEARCH_STOPWORDS[word]&&!FD_SEARCH_QUESTION_WORDS[word]&&all.indexOf(word)===i;
+  });
+}
+/* A typed word with its other names from the one synonym list: haldol, haloperidol. */
+function fdSearchNames(word, groups){
+  var group=(groups||[]).filter(function(terms){ return terms.indexOf(word)!==-1; })[0]||[];
+  return [word].concat(group.filter(function(term){ return term!==word; }));
+}
 function fdSearchExcerptSentences(si, prep, id){
   if(!prep.sentences) prep.sentences={};
   if(prep.sentences[id]) return prep.sentences[id];
@@ -425,8 +446,24 @@ function fdSearchExcerpt(si, prep, ref, tokens){
   }
   return best;
 }
-function fdSearchWithExcerpts(rows, query, state){
-  var si=state&&state.bodyIndex, prep=fdSearchBodyPrep(si), tokens=fdSearchBodyTokens(query);
+/* The words that can find a PLACE inside an opened page (fdGuideClosest, fd_guide.js), each with
+   its other names from the one synonym list: the words that matter, less the page's own name.
+   "ask family for collateral" names the Collateral page, and a page found by its name opens at
+   its top. */
+function fdSearchPlaceWords(query, item, groups){
+  var name=' '+fdSearchNormalize((item&&(item.title+' '+(item.searchTitle||'')))||'')+' ';
+  return fdSearchTopicWords(query).map(function(word){ return fdSearchNames(word,groups); }).filter(function(names){
+    return !names.some(function(term){
+      return name.indexOf(' '+term+(term.length>=FD_SEARCH_BODY_PREFIX?'':' '))!==-1;
+    });
+  });
+}
+function fdSearchWithExcerpts(rows, query, state, groups){
+  var si=state&&state.bodyIndex, prep=fdSearchBodyPrep(si), tokens=[];
+  fdSearchTopicWords(query).forEach(function(word){
+    /* One-word names only: "haldol" may quote and highlight haloperidol. */
+    tokens=tokens.concat(fdSearchNames(word,groups).filter(function(name){ return name.indexOf(' ')===-1; }));
+  });
   if(!prep||!tokens.length) return rows;
   for(var r=0;r<rows.length;r++){
     if(rows[r].kind==='care') continue;
@@ -766,7 +803,7 @@ function fdSearchMatches(index, query, synonyms, state){
   var ranked=exactOnly.length
     ?protoResults.concat(pharmacyResults, careResults, exactAlias, hayProtocols, exactOnly, aliasItems, rest)
     :protoResults.concat(pharmacyResults, careResults, exactAlias, aliasItems, hayProtocols, rest);
-  return fdSearchWithExcerpts(ranked,rawQuery,state);
+  return fdSearchWithExcerpts(ranked,rawQuery,state,idx.synonymGroups);
 }
 
 /* Keep one matching/ranking pass for both the honest total and the visible rows. The keyboard

@@ -360,6 +360,7 @@ function fdParamsWithoutRoute(search,frameRef){
   /* Passage context belongs to the current reading, never the next activity iframe. */
   params.delete('guideFind');
   params.delete('guideSection');
+  params.delete('replayFrom');
   params.delete('handoffFocus');
   if(params.has('station')){
     if(fdOwn(FD_OSCE_CIRCUITS,params.get('station'))) params.delete('round');
@@ -2361,7 +2362,8 @@ function fdWire(root, initialState, opts){
         /* Use the excerpt actually shown on the tapped row, even if a newer index is ready.
            This hint belongs only to this opening, never the URL or saved learner state. */
         var excerpt=searchRow.querySelector&&searchRow.querySelector('.fd-result__excerpt');
-        result.effect.searchPassage={sentence:excerpt?excerpt.textContent:''};
+        result.effect.searchPassage={sentence:excerpt?excerpt.textContent:'',
+          words:fdSearchPlaceWords(before.query,(index.byRef||{})[result.effect.ref],index.synonymGroups)};
       }
       patch.searchReturn={
         query:before.query||'',expanded:before.searchExpanded===true,

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
 // The rendered pharmacy page never shows a drug whose faculty review is invalid.
 // The build ships only valid reviews (build_pharmacy_public.py); these checks prove the page
@@ -87,7 +88,81 @@ test('depth and family toggles preserve the current revealed quiz card and focus
   }
 });
 
-test('scenario and comparison controls retain keyboard focus through updates', async ({ page, baseURL }) => {
+// "Who can't have this?" is offered only for cards that ship, and how many ship is up to faculty
+// review, so these tests hand the page two cases' worth of stamped cards.
+const RECORDS = JSON.parse(readFileSync(new URL('../../pharmacy.json', import.meta.url), 'utf8')).records;
+async function withCards(page, data, ids) {
+  for (const id of ids) {
+    if (data.agents.some((a) => a.id === id)) continue;
+    const r = RECORDS.find((x) => x.id === id);
+    data.agents.push({ ...data.agents[0], id, generic: r.generic, contraindications: r.contraindications });
+  }
+  data.agents = data.agents.filter((a) => ids.includes(a.id));
+  data.cards = data.cards.filter((c) => ids.includes(c.drug));
+  await page.route('**/pharmacy_public.json', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(data) }));
+}
+
+test('rule-out drill: picks, shows the label line, keeps focus, and stores nothing', async ({ page, request, baseURL }) => {
+  const data = await feed(request, baseURL);
+  await withCards(page, data, ['quetiapine', 'olanzapine', 'lithium', 'valproate', 'sertraline', 'mirtazapine', 'escitalopram', 'nortriptyline']);
+  await page.goto(`${baseURL}/tools/pharmacy.html`, { waitUntil: 'domcontentloaded' });
+  const before = await page.evaluate(() => JSON.stringify(window.localStorage));
+  const drill = page.locator('#ruleout');
+  await expect(drill).toContainText('2 patients so far');
+  await page.locator('#rule-start').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#rulehead')).toBeFocused();
+  const answers = [[/cirrhosis/, 'divalproex sodium (valproate)', 'Liver disease or significant liver dysfunction'],
+    [/heart attack/, 'nortriptyline', 'Recovery from a recent heart attack']];
+  for (const n of [0, 1]) {
+    await expect(drill).toContainText(`Patient ${n + 1} of 2`);
+    const patient = await page.locator('#rulepatient').textContent();
+    const [, answer, line] = answers.find(([re]) => re.test(patient));
+    const options = drill.locator('.rule__opt');
+    await expect(options).toHaveCount(4);
+    // Right on the first patient, wrong on the second.
+    const names = await options.allTextContents();
+    const pick = n === 0 ? names.indexOf(answer) : names.findIndex((x) => x !== answer);
+    await options.nth(pick).focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#ruleres')).toBeFocused();
+    await expect(page.locator('#ruleres')).toContainText(n === 0 ? `Yes, ${answer}.` : `Not that one. It is ${answer}.`);
+    await expect(page.locator('#ruleres')).toContainText(line);
+    await expect(drill.locator('.rule__opt--out')).toContainText(`${answer}Ruled out by its label`);
+    await expect(drill.locator('.rule__opt:enabled')).toHaveCount(0);
+    await drill.getByRole('button', { name: n === 0 ? 'Next patient' : 'Finish' }).click();
+    await expect(page.locator('#rulehead')).toBeFocused();
+  }
+  await expect(drill).toContainText('You found 1 of 2.');
+  expect(await page.evaluate(() => JSON.stringify(window.localStorage))).toBe(before);
+  await drill.getByRole('button', { name: 'Close' }).click();
+  await expect(page.locator('#rule-start')).toBeFocused();
+});
+
+test('rule-out drill: opens the answer card, and is absent when no case has four shown cards', async ({ page, request, baseURL }) => {
+  const data = await feed(request, baseURL);
+  await withCards(page, data, ['quetiapine', 'olanzapine', 'lithium', 'valproate']);
+  await page.goto(`${baseURL}/tools/pharmacy.html`, { waitUntil: 'domcontentloaded' });
+  await page.locator('#rule-start').click();
+  await page.locator('.rule__opt').first().click();
+  await page.getByRole('button', { name: /^Open the divalproex sodium/ }).click();
+  await expect(page.locator('#dname')).toHaveText('divalproex sodium (valproate)');
+  await expect(page.locator('#dname')).toBeFocused();
+  await page.unroute('**/pharmacy_public.json');
+  await withCards(page, data, ['quetiapine', 'olanzapine', 'lithium']);
+  await page.goto(`${baseURL}/tools/pharmacy.html?again=1`, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('button.drug')).toHaveCount(3);
+  await expect(page.locator('#ruleout')).toBeEmpty();
+});
+
+test('scenario and comparison controls retain keyboard focus through updates', async ({ page, request, baseURL }) => {
+  // The comparison needs three drugs. How many ship is up to faculty review (two on 2026-12-31, when
+  // two cards went back for signature), so stand-ins top up whatever is signed today.
+  const data = await feed(request, baseURL);
+  for (const n of [1, 2]) data.agents.push({ ...data.agents[0], id: `stand-in-${n}`, generic: `Stand-in ${n}` });
+  await page.route('**/pharmacy_public.json', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(data) }));
   await page.goto(`${baseURL}/tools/pharmacy.html`, { waitUntil: 'domcontentloaded' });
   const scenario = page.locator('#scenarios button').first();
   await scenario.focus();

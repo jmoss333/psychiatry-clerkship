@@ -2331,6 +2331,7 @@
   /*__FD_BEDSIDE_CASES__*/
   /*__FD_REF_EVIDENCE__*/
   /*__FD_READING_QUESTION__*/
+  /*__READING_REPLAY__*/
   /*__FD_PAGE_CHANGED__*/
   /*__FD_CASE_ROUNDS__*/
   function fdFacultyPreviewMedia(ref){
@@ -4412,7 +4413,11 @@
           fdMountDeliriumShift(body);
           fdMountSleepNight(body);
           fdMountRefEvidence(body);
-          fdMountReadingQuestions(body,(FD_READING_QUESTIONS||{})[ref],{save:facultyPreviewRequest?null:fdReadingQuestionSave});
+          var readingRoute=new URLSearchParams(window.location.search);
+          fdMountReadingQuestions(body,(FD_READING_QUESTIONS||{})[ref],{
+            save:facultyPreviewRequest?null:fdReadingQuestionSave,
+            replayFrom:readingRoute.get('page')===ref?readingRoute.get('replayFrom'):null
+          });
           if(!facultyPreviewRequest&&item.kind==='read'){ var _seenProg=progLoad(); fdMountPageChanged(body,ref,renderedMarkdown,!!(_seenProg[ref]&&_seenProg[ref].done)); }
           if(fdPlayer){
             var spoken=fdVoiceOf(ref);
@@ -4451,7 +4456,8 @@
           fdGuideSession=fdGuideMount(body,{
             ref:ref,
             isPractice:function(target){return fdIsTool(target)&&!!((FD_INDEX.byRef||{})[target]||(FD_INDEX.known||{})[target]);},
-            onPractice:function(bookmark){fdGuideBookmark=bookmark;fdGuideReturning=false;}
+            onPractice:function(bookmark){fdGuideBookmark=bookmark;fdGuideReturning=false;},
+            otherNames:function(query){return fdSearchAlternatives(query,FD_INDEX.synonymGroups);}
           });
           /* The guide builds its alternate table view before prose gains inline buttons. */
           body.setAttribute('data-pharmacy-reading','');

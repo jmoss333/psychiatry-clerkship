@@ -4,7 +4,7 @@ import test from 'node:test';
 
 const base = new URL('../13_Faculty_Resources/_automation/site_build/frontdoor/', import.meta.url);
 const src = ['fd_data.js', 'fd_search.js'].map(file => readFileSync(new URL(file, base), 'utf8')).join('\n');
-const F = new Function('governanceBadge', `${src}\nreturn {fdSearchWithExcerpts,fdSearchResultRow,fdSearchMatches};`)(() => '');
+const F = new Function('governanceBadge', `${src}\nreturn {fdSearchWithExcerpts,fdSearchPlaceWords,fdSearchResultRow,fdSearchMatches};`)(() => '');
 const item = { ref: 'notes.md', title: 'Study notes', kind: 'page' };
 const makeIndex = passages => ({ docs: [{ f: item.ref, passages }], postings: {}, n: 1 });
 const row = { item, kind: 'item', body: true };
@@ -60,4 +60,39 @@ test('restored search keeps its exact excerpts when the live text index changes'
   assert.equal(restored.length, 1);
   assert.equal(restored[0], matches[0]);
   assert.equal(matches[0].excerpt.text, 'Akathisia can be discussed with the team.');
+});
+
+// 2026-12-31: sixteen ward questions typed into the built resident site on a phone. Fifteen opened
+// their first reading at the top of a long page with "No matching passage in this guide", because a
+// question never has all of its words in one paragraph and a brand name is rarely what a page says.
+// These tests pin what the search list decides; fd-guide.test.mjs pins what the guide does with it.
+const NAMES = [['haloperidol', 'haldol'], ['clozapine', 'clozaril'], ['qtc', 'qt prolongation']];
+const quote = (query, passages) => F.fdSearchWithExcerpts([{ ...row }], query, { bodyIndex: makeIndex(passages) }, NAMES)[0];
+
+test('question words never choose the quoted sentence', () => {
+  const filler = 'What happens after discharge, and who will make the call?';
+  const topic = 'Dystonia can pull the neck to one side within hours.';
+  assert.equal(explain('neck twisting after haldol', [filler, topic]).excerpt.text, topic);
+  assert.equal(explain('what do i do after this', [filler, topic]).excerpt, undefined, 'nothing to quote for');
+  assert.equal(explain('can i give lithium with ibuprofen', ['Can the team give one clear answer?', 'Ibuprofen can raise a lithium level.']).excerpt.text,
+    'Ibuprofen can raise a lithium level.', 'two topic words beat two question words');
+});
+
+test('a brand name quotes and highlights the sentence that uses the generic name', () => {
+  const text = 'Haloperidol can lengthen the QT interval.';
+  const result = quote('haldol', ['An unrelated opening sentence.', text]);
+  assert.equal(result.excerpt.text, text);
+  assert.match(F.fdSearchResultRow(result), /<mark>Haloperidol<\/mark> can lengthen/);
+  assert.equal(quote('haldol', ['An unrelated opening sentence.']).excerpt, undefined);
+});
+
+test('the words that find a place in a page exclude question words and the page name', () => {
+  const words = (query, title) => F.fdSearchPlaceWords(query, { title }, NAMES);
+  assert.deepEqual(words('qtc 510 can i give haldol', 'Psychopharmacology Primer'),
+    [['qtc', 'qt prolongation'], ['510'], ['haldol', 'haloperidol']]);
+  assert.deepEqual(words('ask family for collateral', 'Collateral Workflow'), [['family']]);
+  assert.deepEqual(words('First-Episode Psychosis [Sep 7] — Resident?', 'First-Episode Psychosis (Sep 7) — Resident'), []);
+  assert.deepEqual(words('missed clozaril doses', 'Clozapine Monitoring'), [['missed'], ['doses']],
+    'a page is also named by the other name');
+  assert.deepEqual(F.fdSearchPlaceWords('missed missed doses', undefined, undefined), [['missed'], ['doses']]);
 });

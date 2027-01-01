@@ -23,6 +23,23 @@
       "drug": "clozapine",
       "generic": "clozapine",
       "group": "antipsychotic",
+      "id": "RX#clozapine#contra",
+      "kind": "default",
+      "prompt": "Who should not get this drug?",
+      "reveal": [
+        {
+          "label": "Do not use",
+          "from": "contraindications",
+          "lines": [
+            "The label lists none beyond hypersensitivity."
+          ]
+        }
+      ]
+    },
+    {
+      "drug": "clozapine",
+      "generic": "clozapine",
+      "group": "antipsychotic",
       "id": "RX#clozapine#baseline",
       "kind": "default",
       "prompt": "Name the baseline workup before the first dose.",
@@ -155,156 +172,6 @@
       ]
     },
     {
-      "drug": "haloperidol",
-      "generic": "haloperidol",
-      "group": "antipsychotic",
-      "id": "RX#haloperidol#boxed",
-      "kind": "default",
-      "prompt": "What does the boxed warning cover?",
-      "reveal": [
-        {
-          "label": "Boxed warning",
-          "from": "boxedWarning.summary",
-          "lines": [
-            "Increased mortality in elderly patients with dementia-related psychosis."
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "haloperidol",
-      "generic": "haloperidol",
-      "group": "antipsychotic",
-      "id": "RX#haloperidol#baseline",
-      "kind": "default",
-      "prompt": "Name the baseline workup before the first dose.",
-      "reveal": [
-        {
-          "label": "Baseline",
-          "from": "monitoring.baseline",
-          "lines": [
-            "EKG (QTc)",
-            "Potassium and magnesium"
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "haloperidol",
-      "generic": "haloperidol",
-      "group": "antipsychotic",
-      "id": "RX#haloperidol#ongoing",
-      "kind": "default",
-      "prompt": "What gets monitored once it is running?",
-      "reveal": [
-        {
-          "label": "Ongoing monitoring",
-          "from": "monitoring.ongoing",
-          "lines": [
-            "Repeat QTc with dose changes",
-            "EPS/akathisia checks",
-            "AIMS for tardive dyskinesia"
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "haloperidol",
-      "generic": "haloperidol",
-      "group": "antipsychotic",
-      "id": "RX#haloperidol#danger",
-      "kind": "default",
-      "prompt": "Name the dangerous adverse effects, and how you would recognize each.",
-      "reveal": [
-        {
-          "label": "Dangerous adverse effects",
-          "from": "adverseEffects.dangerous",
-          "lines": [
-            "Neuroleptic malignant syndrome — Lead-pipe rigidity, hyperthermia, and elevated CK in someone on a dopamine blocker — slower and stiffer than serotonin syndrome. — Tell the senior now; stop the antipsychotic pending evaluation.",
-            "Torsades de pointes — QTc prolongation, highest with IV use or stacked QT-prolonging agents. — Baseline QTc; replete potassium and magnesium; check what else is on board.",
-            "Tardive dyskinesia — Late involuntary movements. — AIMS at baseline and on a schedule."
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "haloperidol",
-      "generic": "haloperidol",
-      "group": "antipsychotic",
-      "id": "RX#haloperidol#traps",
-      "kind": "default",
-      "prompt": "Name the interaction traps.",
-      "reveal": [
-        {
-          "label": "Interaction traps",
-          "from": "interactions.keyTraps",
-          "lines": [
-            "Other QT-prolonging agents (methadone is often already on board)",
-            "Stacking anticholinergics to treat EPS"
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "haloperidol",
-      "generic": "haloperidol",
-      "group": "antipsychotic",
-      "id": "RX#haloperidol#ask0",
-      "kind": "ask",
-      "prompt": "What is the baseline QTc, and what else is prolonging it?",
-      "reveal": [
-        {
-          "label": "Baseline",
-          "from": "monitoring.baseline",
-          "lines": [
-            "EKG (QTc)",
-            "Potassium and magnesium"
-          ]
-        },
-        {
-          "label": "Interaction traps",
-          "from": "interactions.keyTraps[0]",
-          "lines": [
-            "Other QT-prolonging agents (methadone is often already on board)"
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "haloperidol",
-      "generic": "haloperidol",
-      "group": "antipsychotic",
-      "id": "RX#haloperidol#ask1",
-      "kind": "ask",
-      "prompt": "How would you tell akathisia from worsening agitation?",
-      "reveal": [
-        {
-          "label": "Pearl (resident)",
-          "from": "pearls.t2[3]",
-          "lines": [
-            "Akathisia vs agitation: ask about an inner urge to move before labeling restlessness as anxiety or agitation. Akathisia is the great inpatient impostor — treat the cause, not with more dopamine blockade: reduce or switch the antipsychotic, then propranolol, then benztropine if parkinsonism co-exists, then a benzodiazepine adjunct."
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "haloperidol",
-      "generic": "haloperidol",
-      "group": "antipsychotic",
-      "id": "RX#haloperidol#ask2",
-      "kind": "ask",
-      "prompt": "What distinguishes NMS from serotonin syndrome at the bedside?",
-      "reveal": [
-        {
-          "label": "Pearl (resident)",
-          "from": "pearls.t2[0]",
-          "lines": [
-            "Tempo plus reflexes triages the hyperthermic patient: hyporeflexic and slow-onset points to NMS; hyperreflexic with clonus points to serotonin syndrome."
-          ]
-        }
-      ]
-    },
-    {
       "drug": "lithium",
       "generic": "lithium carbonate",
       "group": "mood-stabilizer",
@@ -317,6 +184,23 @@
           "from": "boxedWarning.summary",
           "lines": [
             "Lithium toxicity is closely related to serum lithium levels and can occur close to the therapeutic range; prompt serum level measurement must be available."
+          ]
+        }
+      ]
+    },
+    {
+      "drug": "lithium",
+      "generic": "lithium carbonate",
+      "group": "mood-stabilizer",
+      "id": "RX#lithium#contra",
+      "kind": "default",
+      "prompt": "Who should not get this drug?",
+      "reveal": [
+        {
+          "label": "Do not use",
+          "from": "contraindications",
+          "lines": [
+            "The linked label has no contraindications section."
           ]
         }
       ]
@@ -463,164 +347,6 @@
           ]
         }
       ]
-    },
-    {
-      "drug": "sertraline",
-      "generic": "sertraline",
-      "group": "antidepressant",
-      "id": "RX#sertraline#boxed",
-      "kind": "default",
-      "prompt": "What does the boxed warning cover?",
-      "reveal": [
-        {
-          "label": "Boxed warning",
-          "from": "boxedWarning.summary",
-          "lines": [
-            "Suicidal thoughts and behaviors: antidepressants increased the risk in pediatric and young adult patients in short-term studies; monitor closely for worsening and emergent suicidal thoughts."
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "sertraline",
-      "generic": "sertraline",
-      "group": "antidepressant",
-      "id": "RX#sertraline#baseline",
-      "kind": "default",
-      "prompt": "Name the baseline workup before the first dose.",
-      "reveal": [
-        {
-          "label": "Baseline",
-          "from": "monitoring.baseline",
-          "lines": [
-            "Screen for bipolarity",
-            "No routine labs required"
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "sertraline",
-      "generic": "sertraline",
-      "group": "antidepressant",
-      "id": "RX#sertraline#ongoing",
-      "kind": "default",
-      "prompt": "What gets monitored once it is running?",
-      "reveal": [
-        {
-          "label": "Ongoing monitoring",
-          "from": "monitoring.ongoing",
-          "lines": [
-            "Activation and suicidality under age 25",
-            "Sodium in older adults",
-            "Bleeding risk",
-            "Discontinuation symptoms"
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "sertraline",
-      "generic": "sertraline",
-      "group": "antidepressant",
-      "id": "RX#sertraline#danger",
-      "kind": "default",
-      "prompt": "Name the dangerous adverse effects, and how you would recognize each.",
-      "reveal": [
-        {
-          "label": "Dangerous adverse effects",
-          "from": "adverseEffects.dangerous",
-          "lines": [
-            "Serotonin syndrome — Clonus, hyperreflexia, and autonomic instability with rapid onset, usually after a serotonergic agent was started or increased. — Tell the senior now; stop serotonergic agents pending evaluation.",
-            "Switch to mania in unrecognized bipolar disorder — Emerging mania or mixed features after starting. — Screen for bipolarity before the first dose.",
-            "Hyponatremia — Confusion or falls in an older adult. — Check sodium."
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "sertraline",
-      "generic": "sertraline",
-      "group": "antidepressant",
-      "id": "RX#sertraline#traps",
-      "kind": "default",
-      "prompt": "Name the interaction traps.",
-      "reveal": [
-        {
-          "label": "Interaction traps",
-          "from": "interactions.keyTraps",
-          "lines": [
-            "MAOIs: allow ≥2 weeks after stopping sertraline before an MAOI, and ≥2 weeks after an MAOI before sertraline",
-            "Serotonergic stacking",
-            "NSAIDs or anticoagulants (bleeding)"
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "sertraline",
-      "generic": "sertraline",
-      "group": "antidepressant",
-      "id": "RX#sertraline#ask0",
-      "kind": "ask",
-      "prompt": "How did you screen for bipolar disorder before starting this?",
-      "reveal": [
-        {
-          "label": "Pearl",
-          "from": "pearls.t1[0]",
-          "lines": [
-            "Don't start an SSRI without screening for bipolarity, and expect delayed onset."
-          ]
-        },
-        {
-          "label": "Dangerous adverse effects",
-          "from": "adverseEffects.dangerous[1]",
-          "lines": [
-            "Switch to mania in unrecognized bipolar disorder — Emerging mania or mixed features after starting. — Screen for bipolarity before the first dose."
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "sertraline",
-      "generic": "sertraline",
-      "group": "antidepressant",
-      "id": "RX#sertraline#ask1",
-      "kind": "ask",
-      "prompt": "When would you expect to see a response?",
-      "reveal": [
-        {
-          "label": "Time to effect",
-          "from": "pk.timeToEffect",
-          "lines": [
-            "2–4 weeks"
-          ]
-        }
-      ]
-    },
-    {
-      "drug": "sertraline",
-      "generic": "sertraline",
-      "group": "antidepressant",
-      "id": "RX#sertraline#ask2",
-      "kind": "ask",
-      "prompt": "What would make you worry about serotonin syndrome on this regimen?",
-      "reveal": [
-        {
-          "label": "Dangerous adverse effects",
-          "from": "adverseEffects.dangerous[0]",
-          "lines": [
-            "Serotonin syndrome — Clonus, hyperreflexia, and autonomic instability with rapid onset, usually after a serotonergic agent was started or increased. — Tell the senior now; stop serotonergic agents pending evaluation."
-          ]
-        },
-        {
-          "label": "Interaction traps",
-          "from": "interactions.keyTraps[0]",
-          "lines": [
-            "MAOIs: allow ≥2 weeks after stopping sertraline before an MAOI, and ≥2 weeks after an MAOI before sertraline"
-          ]
-        }
-      ]
     }
   ],
   "withheld": [
@@ -713,6 +439,10 @@
       "reason": "J fields not reviewed (or changed since)"
     },
     {
+      "drug": "haloperidol",
+      "reason": "J fields not reviewed (or changed since)"
+    },
+    {
       "drug": "hydroxyzine",
       "reason": "J fields not reviewed (or changed since)"
     },
@@ -789,6 +519,10 @@
       "reason": "J fields not reviewed (or changed since)"
     },
     {
+      "drug": "sertraline",
+      "reason": "J fields not reviewed (or changed since)"
+    },
+    {
       "drug": "trazodone",
       "reason": "J fields not reviewed (or changed since)"
     },
@@ -806,6 +540,10 @@
     },
     {
       "drug": "venlafaxine",
+      "reason": "J fields not reviewed (or changed since)"
+    },
+    {
+      "drug": "xanomeline-trospium",
       "reason": "J fields not reviewed (or changed since)"
     },
     {

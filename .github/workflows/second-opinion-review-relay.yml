@@ -1,0 +1,32 @@
+name: Second-opinion review — relay
+
+# Why this exists. GitHub blocks `pull_request_target` on public repositories unless an Actions
+# event policy allows it (since 2026-12-02; the same block stopped approved-head-guard.yml, see
+# approved-head-guard-relay.yml). second-opinion-review.yml ran on it and failed at startup on
+# every push from its merge on 2026-12-18. This relay listens to the PR events on
+# `pull_request`, with no permissions, no secrets and no checkout, and only finishes. Its
+# completion starts second-opinion-review.yml through `workflow_run`, which always runs the copy
+# on `main`, so a PR still cannot edit the code that holds the key.
+#
+# The run-name carries the event action and label to the reviewer (workflow_run does not); the
+# reviewer parses it strictly and treats anything else as an unknown label, which spends nothing.
+# This file runs from the PR's merge ref, so a PR that edits it can change or stop its own
+# advisory review; it cannot reach the key. Such a PR edits .github/, so it is a policy PR.
+run-name: "second-opinion relay: ${{ github.event.action }}${{ github.event.label.name && format(' {0}', github.event.label.name) || '' }}"
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review, labeled]
+
+permissions: {}
+
+jobs:
+  relay:
+    # Other labels end here, so they start no review run at all.
+    if: github.event.action != 'labeled' || github.event.label.name == 'second-opinion'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Hand this PR event to the reviewer on main
+        run: echo "The second-opinion review runs from main through workflow_run."

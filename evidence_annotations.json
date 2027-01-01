@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "owner": "Joshua Moss, MD",
   "usageNotice": "Educational metadata only; faculty review remains required for clinical recommendations.",
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "policy": {
     "rule": "Every claim the library makes about a source must be licensed by a stored verbatim span from that source.",
     "maxAgeDays": 730,
@@ -2217,17 +2217,18 @@
         "retrievedAt": "2026-09-24",
         "pmid": "26234327",
         "doi": "10.1176/appi.ps.201400362",
-        "sourceSpan": "A sample of 149 adults with a psychiatric inpatient readmission within 30 days of a prior psychiatric hospitalization was referred to an acute level of service coordination (ASC) available at six provider organizations implementing BCTI. A comparison cohort of 224 adults served by ASC at the same organizations before implementation of BCTI was derived from administrative data. The proportion of individuals readmitted within 30 days of a discharge was lower for the BCTI cohort (28%) than the comparison cohort (47%) (p<.001)."
+        "sourceSpan": "A sample of 149 adults with a psychiatric inpatient readmission within 30 days of a prior psychiatric hospitalization was referred to an acute level of service coordination (ASC) available at six provider organizations implementing BCTI. A comparison cohort of 224 adults served by ASC at the same organizations before implementation of BCTI was derived from administrative data. The proportion of individuals readmitted within 30 days of a discharge was lower for the BCTI cohort (28%) than the comparison cohort (47%) (p<.001). Longer-term readmission rates also were lower in the BCTI cohort but were not significantly different from the comparison cohort (44% versus 52%)."
       },
       "claims": [
         {
           "claimId": "brief-cti-nonrandomized-30-day",
-          "claimText": "In a non-randomized comparison of 149 adults receiving brief critical time intervention with a cohort of 224 adults served before implementation, 30-day readmission was lower in the intervention cohort (28% vs 47%, p<.001).",
+          "claimText": "In a non-randomized comparison of 149 adults receiving brief critical time intervention with a cohort of 224 adults served before implementation, 30-day readmission was lower in the intervention cohort (28% vs 47%, p<.001); longer-term readmission was not significantly different (44% vs 52%).",
           "claimTerms": [
             "before implementation of BCTI was derived from administrative data",
-            "lower for the BCTI cohort (28%) than the comparison cohort (47%)"
+            "lower for the BCTI cohort (28%) than the comparison cohort (47%)",
+            "not significantly different from the comparison cohort (44% versus 52%)"
           ],
-          "direction": "positive",
+          "direction": "mixed",
           "usedBy": [
             "evidence_inpatient"
           ]
@@ -2242,7 +2243,7 @@
         "retrievedAt": "2026-12-27",
         "pmid": "29477251",
         "doi": "10.1016/S0140-6736(17)32802-7",
-        "sourceSpan": "We included placebo-controlled and head-to-head trials of 21 antidepressants used for the acute treatment of adults (≥18 years old and of both sexes) with major depressive disorder diagnosed according to standard operationalised criteria. We identified 28 552 citations and of these included 522 trials comprising 116 477 participants. In terms of efficacy, all antidepressants were more effective than placebo, with ORs ranging between 2·13 (95% credible interval [CrI] 1·89-2·41) for amitriptyline and 1·37 (1·16-1·63) for reboxetine. For acceptability, only agomelatine (OR 0·84, 95% CrI 0·72-0·97) and fluoxetine (0·88, 0·80-0·96) were associated with fewer dropouts than placebo, whereas clomipramine was worse than placebo (1·30, 1·01-1·68). In head-to-head studies, agomelatine, amitriptyline, escitalopram, mirtazapine, paroxetine, venlafaxine, and vortioxetine were more effective than other antidepressants (range of ORs 1·19-1·96), whereas fluoxetine, fluvoxamine, reboxetine, and trazodone were the least efficacious drugs (0·51-0·84). Smaller differences between active drugs were found when placebo-controlled trials were included in the analysis, whereas there was more variability in efficacy and acceptability in head-to-head trials. We hope that these results will assist in shared decision making between patients, carers, and their clinicians."
+        "sourceSpan": "We included placebo-controlled and head-to-head trials of 21 antidepressants used for the acute treatment of adults (≥18 years old and of both sexes) with major depressive disorder diagnosed according to standard operationalised criteria. We identified 28 552 citations and of these included 522 trials comprising 116 477 participants. In terms of efficacy, all antidepressants were more effective than placebo, with ORs ranging between 2·13 (95% credible interval [CrI] 1·89-2·41) for amitriptyline and 1·37 (1·16-1·63) for reboxetine. For acceptability, only agomelatine (OR 0·84, 95% CrI 0·72-0·97) and fluoxetine (0·88, 0·80-0·96) were associated with fewer dropouts than placebo, whereas clomipramine was worse than placebo (1·30, 1·01-1·68). In head-to-head studies, agomelatine, amitriptyline, escitalopram, mirtazapine, paroxetine, venlafaxine, and vortioxetine were more effective than other antidepressants (range of ORs 1·19-1·96), whereas fluoxetine, fluvoxamine, reboxetine, and trazodone were the least efficacious drugs (0·51-0·84). For acceptability, agomelatine, citalopram, escitalopram, fluoxetine, sertraline, and vortioxetine were more tolerable than other antidepressants (range of ORs 0·43-0·77), whereas amitriptyline, clomipramine, duloxetine, fluvoxamine, reboxetine, trazodone, and venlafaxine had the highest dropout rates (1·30-2·32). 46 (9%) of 522 trials were rated as high risk of bias, 380 (73%) trials as moderate, and 96 (18%) as low; and the certainty of evidence was moderate to very low. Smaller differences between active drugs were found when placebo-controlled trials were included in the analysis, whereas there was more variability in efficacy and acceptability in head-to-head trials. We hope that these results will assist in shared decision making between patients, carers, and their clinicians."
       },
       "claims": [
         {
@@ -2291,6 +2292,19 @@
           "direction": "descriptive",
           "usedBy": [
             "AR-48"
+          ]
+        },
+        {
+          "claimId": "ssri-head-to-head-differences",
+          "claimText": "In head-to-head studies, escitalopram and paroxetine were among the more effective antidepressants, and fluoxetine and fluvoxamine were among the least efficacious; the certainty of evidence was moderate to very low.",
+          "claimTerms": [
+            "escitalopram, mirtazapine, paroxetine, venlafaxine, and vortioxetine were more effective than other antidepressants",
+            "fluoxetine, fluvoxamine, reboxetine, and trazodone were the least efficacious drugs",
+            "the certainty of evidence was moderate to very low"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "rounds_questions"
           ]
         }
       ]
@@ -3690,7 +3704,7 @@
         "retrievedAt": "2026-11-27",
         "pmid": "37039129",
         "doi": "10.1177/02698811231158232",
-        "sourceSpan": "In terms of first-line treatments, there is most evidence for benzodiazepines and ECT (Pelzer et al., 2018). Pelzer et al. (2018) reported 17 studies describing benzodiazepine use in patients with catatonia. Most used lorazepam 1–4 mg per day, with some using up to 16 mg per day. An adequate trial may be considered complete when catatonia is adequately treated, titration has been stopped due to side effects or dose has reached at least 16 mg per day. In malignant catatonia, commence a trial of lorazepam at 8 mg/day (PO, IM or IV), titrating up according to response and tolerability up to a maximum of 24 mg/day."
+        "sourceSpan": "In terms of first-line treatments, there is most evidence for benzodiazepines and ECT (Pelzer et al., 2018). Pelzer et al. (2018) reported 17 studies describing benzodiazepine use in patients with catatonia. Most used lorazepam 1–4 mg per day, with some using up to 16 mg per day. An adequate trial may be considered complete when catatonia is adequately treated, titration has been stopped due to side effects or dose has reached at least 16 mg per day. In malignant catatonia, commence a trial of lorazepam at 8 mg/day (PO, IM or IV), titrating up according to response and tolerability up to a maximum of 24 mg/day. Response rates are similar: 59–100% for ECT and 66–100% in Western studies of benzodiazepines (although some Asian studies found lower response rates) (Pelzer et al., 2018). No studies were found comparing bilateral versus unilateral ECT for catatonia. Number of sessions ranged from 3 to 35 sessions with a mean of 9 sessions (Leroy et al., 2018). Where ECT is administered, bilateral ECT should be considered. Number of ECT sessions should be decided on the basis of treatment response, risks and side effects."
       },
       "claims": [
         {
@@ -3714,6 +3728,30 @@
             "Most used lorazepam 1–4 mg per day",
             "at least 16 mg per day",
             "maximum of 24 mg/day"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        },
+        {
+          "claimId": "bap-response-rates-ect-benzodiazepines",
+          "claimText": "Response rates were 59–100% for ECT and 66–100% in Western studies of benzodiazepines.",
+          "claimTerms": [
+            "59–100% for ECT and 66–100% in Western studies of benzodiazepines"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        },
+        {
+          "claimId": "bap-ect-course-and-placement",
+          "claimText": "ECT courses ranged from 3 to 35 sessions with a mean of 9, and the number should follow response, risks and side effects. Bilateral ECT should be considered; no studies were found comparing bilateral with unilateral ECT for catatonia.",
+          "claimTerms": [
+            "ranged from 3 to 35 sessions with a mean of 9 sessions",
+            "bilateral ECT should be considered",
+            "No studies were found comparing bilateral versus unilateral ECT"
           ],
           "direction": "descriptive",
           "usedBy": [
@@ -4198,7 +4236,7 @@
         "retrievedAt": "2026-11-20",
         "pmid": "11763003",
         "doi": "10.1097/00004714-200112000-00005",
-        "sourceSpan": "A mean increase in clozapine levels of 71.9% (442.4 ng/ml +/- 598.8 ng/ml) occurred upon smoking cessation"
+        "sourceSpan": "Clozapine level changes were analyzed in 11 patients at Oregon State Hospital who were on stable clozapine doses, before and after implementation of a hospital-wide nonsmoking policy. A mean increase in clozapine levels of 71.9% (442.4 ng/ml +/- 598.8 ng/ml) occurred upon smoking cessation (p < .034) from a baseline level of 550.2 ng/ml (+/- 160.18 ng/ml). Elimination of statistically extreme results generated a mean increase of 57.4 % or 284.1 ng/ml (+/- 105.2 ng/ml) for the remaining cases (p < .001) and permitted construction of a linear model which explains 80.9% of changes in clozapine levels upon smoking cessation (F = 34.9;p = .001): clozapine level as nonsmoker = 45.3 + 1.474 (clozapine level as smoker)."
       },
       "claims": [
         {
@@ -4210,6 +4248,19 @@
           "direction": "descriptive",
           "usedBy": [
             "psychopharm_primer.md"
+          ]
+        },
+        {
+          "claimId": "clozapine-rise-after-smoking-ban",
+          "claimText": "In 11 patients on stable clozapine doses, levels rose by a mean of 71.9% on smoking cessation under a hospital-wide nonsmoking policy, or 57.4 % after statistically extreme results were removed.",
+          "claimTerms": [
+            "11 patients at Oregon State Hospital who were on stable clozapine doses",
+            "A mean increase in clozapine levels of 71.9%",
+            "Elimination of statistically extreme results generated a mean increase of 57.4 %"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
           ]
         }
       ]
@@ -4744,6 +4795,7 @@
           ],
           "direction": "positive",
           "usedBy": [
+            "rounds_questions",
             "t_gad.md"
           ]
         }
@@ -5012,6 +5064,18 @@
           "direction": "descriptive",
           "usedBy": [
             "AR-49"
+          ]
+        },
+        {
+          "claimId": "cbt-imipramine-placebo-acute-response",
+          "claimText": "For acute treatment, intent-to-treat response rates on the PDSS were 48.7% for CBT, 45.8% for imipramine and 21.7% for placebo; the groups were not significantly different on the CGI.",
+          "claimTerms": [
+            "response rates for the intent-to-treat [ITT] analysis, 45.8%, 48.7%, and 21.7%",
+            "were not significantly different for the CGI"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "rounds_questions"
           ]
         }
       ]
@@ -5747,7 +5811,8 @@
           ],
           "direction": "positive",
           "usedBy": [
-            "AR-13"
+            "AR-13",
+            "pharmacy:chlorpromazine"
           ]
         }
       ]
@@ -7496,6 +7561,1289 @@
           "direction": "positive",
           "usedBy": [
             "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "correll-schooler-2020-negative-symptoms",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=32110026&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "32110026",
+        "doi": "10.2147/NDT.S225643",
+        "sourceSpan": "Negative symptoms are common in schizophrenia; up to 60% of patients may have prominent clinically relevant negative symptoms that require treatment."
+      },
+      "claims": [
+        {
+          "claimId": "negative-symptoms-prominent-up-to-60",
+          "claimText": "Up to 60% of patients with schizophrenia may have prominent, clinically relevant negative symptoms.",
+          "claimTerms": [
+            "up to 60% of patients may have prominent clinically relevant negative symptoms"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "yildirim-2023-schizoaffective-course",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=37782519&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "37782519",
+        "doi": "10.1097/NMD.0000000000001694",
+        "sourceSpan": "Sixty-two inpatients diagnosed with SAD according to DSM-5 diagnostic criteria are included in this study. Furthermore, the time that elapsed between the first psychiatric application of the patients and the diagnosis of SAD is 9.5 ± 7.3 years."
+      },
+      "claims": [
+        {
+          "claimId": "schizoaffective-time-to-diagnosis",
+          "claimText": "In one study of inpatients with schizoaffective disorder, the diagnosis came a mean of 9.5 years after first psychiatric contact.",
+          "claimTerms": [
+            "Sixty-two inpatients",
+            "the time that elapsed between the first psychiatric application of the patients and the diagnosis of SAD is 9.5 ± 7.3 years"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "hasin-2018-mdd-epidemiology",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=29450462&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "29450462",
+        "doi": "10.1001/jamapsychiatry.2017.4602",
+        "sourceSpan": "Of the 36 309 adult participants in NESARC-III, 12-month and lifetime prevalences of MDD were 10.4% and 20.6%, respectively."
+      },
+      "claims": [
+        {
+          "claimId": "mdd-lifetime-prevalence-us",
+          "claimText": "Among US adults, lifetime prevalence of major depressive disorder was 20.6%.",
+          "claimTerms": [
+            "12-month and lifetime prevalences of MDD were 10.4% and 20.6%, respectively"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "park-zarate-2019-depression-primary-care",
+      "verifiedAgainst": {
+        "spanType": "fulltext",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pmc&id=PMC6727965 (one sentence from 'The Clinical Problem'; the cache holds those sentences after the PubMed abstract under the PMID)",
+        "retrievedAt": "2026-12-30",
+        "pmid": "30726688",
+        "doi": "10.1056/NEJMcp1712493",
+        "sourceSpan": "In 2015, depressive disorders were estimated to be the third leading cause of disability worldwide."
+      },
+      "claims": [
+        {
+          "claimId": "depression-third-leading-cause-disability",
+          "claimText": "In 2015, depressive disorders were estimated to be the third leading cause of disability worldwide.",
+          "claimTerms": [
+            "depressive disorders were estimated to be the third leading cause of disability worldwide"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "hernandez-diaz-2025-asm-malformations",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=40669027&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "40669027",
+        "doi": "10.1212/WNL.0000000000213786",
+        "sourceSpan": "The risk of major malformations was 2.1% (52/2,461) for lamotrigine, 2.0% (26/1,283) for levetiracetam, 2.8% (32/1,132) for carbamazepine, 5.1% (26/510) for topiramate, 2.8% (12/423) for phenytoin, 9.2% (31/337) for valproate, 1.5% (5/327) for oxcarbazepine, 1.5% (4/270) for gabapentin, 1.3% (3/228) for zonisamide, 6.0% (12/200) for phenobarbital, 3.2% (2/62) for pregabalin, and 0% (0/88) for lacosamide."
+      },
+      "claims": [
+        {
+          "claimId": "malformations-carbamazepine-namer",
+          "claimText": "In the North American registry, major malformations followed 2.8% of first-trimester carbamazepine exposures, 9.2% of valproate exposures and 2.1% of lamotrigine exposures.",
+          "claimTerms": [
+            "2.1% (52/2,461) for lamotrigine",
+            "2.8% (32/1,132) for carbamazepine",
+            "9.2% (31/337) for valproate"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "tomson-2018-eurap-malformations",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=29680205&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "29680205",
+        "doi": "10.1016/S1474-4422(18)30107-8",
+        "sourceSpan": "Of those eligible, 7355 pregnancies were exposed to one of the eight antiepileptic drugs for which the prevalence of major congenital malformations was 142 (10·3%) of 1381 pregnancies for valproate, 19 (6·5%) of 294 for phenobarbital, eight (6·4%) of 125 for phenytoin, 107 (5·5%) of 1957 for carbamazepine, six (3·9%) of 152 for topiramate, ten (3·0%) of 333 for oxcarbazepine, 74 (2·9%) of 2514 for lamotrigine, and 17 (2·8%) of 599 for levetiracetam. The prevalence of major congenital malformations increased with the dose at time of conception for carbamazepine (p=0·0140), lamotrigine (p=0·0145), phenobarbital (p=0·0390), and valproate (p<0·0001)."
+      },
+      "claims": [
+        {
+          "claimId": "malformations-carbamazepine-eurap",
+          "claimText": "In the EURAP registry, major congenital malformations followed 5·5% of carbamazepine pregnancies, and prevalence increased with dose.",
+          "claimTerms": [
+            "107 (5·5%) of 1957 for carbamazepine",
+            "The prevalence of major congenital malformations increased with the dose at time of conception for carbamazepine"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "qin-nordentoft-2005-suicide-hospitalization",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=15809410&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "15809410",
+        "doi": "10.1001/archpsyc.62.4.427",
+        "sourceSpan": "This study demonstrates that there are 2 sharp peaks of risk for suicide around psychiatric hospitalization, one in the first week after admission and another in the first week after discharge;"
+      },
+      "claims": [
+        {
+          "claimId": "suicide-risk-peaks-admission-discharge",
+          "claimText": "Suicide risk has two sharp peaks around psychiatric hospitalization, in the first week after admission and in the first week after discharge.",
+          "claimTerms": [
+            "one in the first week after admission and another in the first week after discharge"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "saitz-1994-symptom-triggered-withdrawal",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=8046805&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "8046805",
+        "doi": "",
+        "sourceSpan": "The median duration of treatment in the symptom-triggered group was 9 hours, compared with 68 hours in the fixed-schedule group (P < .001). The symptom-triggered group received 100 mg of chlordiazepoxide, and the fixed-schedule group received 425 mg (P < .001)."
+      },
+      "claims": [
+        {
+          "claimId": "symptom-triggered-shorter-treatment",
+          "claimText": "Median treatment lasted 9 hours with symptom-triggered dosing and 68 hours with fixed-schedule dosing.",
+          "claimTerms": [
+            "The median duration of treatment in the symptom-triggered group was 9 hours, compared with 68 hours in the fixed-schedule group"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "amato-2010-benzodiazepines-withdrawal-cochrane",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=20238336&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "20238336",
+        "doi": "10.1002/14651858.CD005063.pub3",
+        "sourceSpan": "Comparing benzodiazepines versus placebo, benzodiazepines performed better for seizures, 3 studies, 324 participants, RR 0.16 (0.04 to 0.69), no statistically significant difference for the other outcomes considered."
+      },
+      "claims": [
+        {
+          "claimId": "benzodiazepines-withdrawal-seizures",
+          "claimText": "Compared with placebo, benzodiazepines reduced alcohol withdrawal seizures (RR 0.16; 3 studies, 324 participants), with no statistically significant difference for the other outcomes.",
+          "claimTerms": [
+            "benzodiazepines performed better for seizures, 3 studies, 324 participants, RR 0.16",
+            "no statistically significant difference for the other outcomes considered"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "tompkins-2009-cows-validation",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=19647958&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "19647958",
+        "doi": "10.1016/j.drugalcdep.2009.07.001",
+        "sourceSpan": "The Pearson's correlation coefficient for peak COWS and CINA scores during the naloxone challenge session was 0.85 (p<0.001)."
+      },
+      "claims": [
+        {
+          "claimId": "cows-cina-correlation",
+          "claimText": "Peak COWS and CINA scores during a naloxone challenge had a Pearson correlation of 0.85.",
+          "claimTerms": [
+            "The Pearson's correlation coefficient for peak COWS and CINA scores during the naloxone challenge session was 0.85"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "black-2015-aspd-natural-history",
+      "verifiedAgainst": {
+        "spanType": "fulltext",
+        "sourceEndpoint": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4500180/ (Abstract and introduction, one sentence each; the cache holds those sentences after the PubMed abstract under the PMID)",
+        "retrievedAt": "2026-12-30",
+        "pmid": "26175389",
+        "doi": "10.1177/070674371506000703",
+        "sourceSpan": "While chronic and lifelong for most people with ASPD, the disorder tends to improve with advancing age. Lifetime prevalence for ASPD is reported to range from 2% to 4% in men and from 0.5% to 1% in women."
+      },
+      "claims": [
+        {
+          "claimId": "aspd-prevalence-by-sex",
+          "claimText": "Lifetime prevalence of antisocial personality disorder is reported as 2% to 4% in men and 0.5% to 1% in women, and the disorder tends to improve with advancing age.",
+          "claimTerms": [
+            "2% to 4% in men and from 0.5% to 1% in women",
+            "the disorder tends to improve with advancing age"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "cortese-2018-adhd-medications-nma",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=30097390&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "30097390",
+        "doi": "10.1016/S2215-0366(18)30269-4",
+        "sourceSpan": "For ADHD core symptoms rated by clinicians in children and adolescents closest to 12 weeks, all included drugs were superior to placebo (eg, SMD -1·02, 95% CI -1·19 to -0·85 for amphetamines, -0·78, -0·93 to -0·62 for methylphenidate, -0·56, -0·66 to -0·45 for atomoxetine). In adults (clinicians' ratings), amphetamines (SMD -0·79, 95% CI -0·99 to -0·58), methylphenidate (-0·49, -0·64 to -0·35), bupropion (-0·46, -0·85 to -0·07), and atomoxetine (-0·45, -0·58 to -0·32), but not modafinil (0·16, -0·28 to 0·59), were better than placebo."
+      },
+      "claims": [
+        {
+          "claimId": "stimulant-effect-sizes-by-age",
+          "claimText": "On clinicians' ratings near 12 weeks, standardized mean differences from placebo in children and adolescents were -1·02 for amphetamines and -0·78 for methylphenidate; in adults they were -0·79 and -0·49.",
+          "claimTerms": [
+            "SMD -1·02, 95% CI -1·19 to -0·85 for amphetamines, -0·78",
+            "amphetamines (SMD -0·79",
+            "methylphenidate (-0·49"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "lord-2018-autism-spectrum-disorder",
+      "verifiedAgainst": {
+        "spanType": "fulltext",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pmc&id=PMC7398158 (one sentence; the cache holds those sentences after the PubMed abstract under the PMID)",
+        "retrievedAt": "2026-12-30",
+        "pmid": "30078460",
+        "doi": "10.1016/S0140-6736(18)31129-2",
+        "sourceSpan": "Statistics vary tremendously, with 11–65% of school-age children with ASD reported as having intellectual disabilities (IQ <70)."
+      },
+      "claims": [
+        {
+          "claimId": "asd-intellectual-disability-range",
+          "claimText": "Reported rates of intellectual disability among school-age children with autism spectrum disorder vary from 11% to 65%.",
+          "claimTerms": [
+            "Statistics vary tremendously, with 11–65% of school-age children with ASD reported as having intellectual disabilities"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "maenner-2023-addm-autism-prevalence",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=36952288&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "36952288",
+        "doi": "10.15585/mmwr.ss7202a1",
+        "sourceSpan": "Among the 4,165 (66.7%) children with ASD with information on cognitive ability, 37.9% were classified as having an intellectual disability."
+      },
+      "claims": [
+        {
+          "claimId": "asd-intellectual-disability-us-2020",
+          "claimText": "Among children with autism spectrum disorder and information on cognitive ability, 37.9% were classified as having an intellectual disability.",
+          "claimTerms": [
+            "children with ASD with information on cognitive ability, 37.9% were classified as having an intellectual disability"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "udo-2019-suicide-attempts-eating-disorders",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=31234891&retmode=xml",
+        "retrievedAt": "2026-12-30",
+        "pmid": "31234891",
+        "doi": "10.1186/s12916-019-1352-3",
+        "sourceSpan": "Prevalence estimates of suicide attempts were 24.9% (for AN), 15.7% (for AN-R), 44.1% (for AN-BP), 31.4% (for BN), and 22.9% (for BED)."
+      },
+      "claims": [
+        {
+          "claimId": "suicide-attempts-bulimia-lifetime",
+          "claimText": "Among US adults with lifetime bulimia nervosa, 31.4% had attempted suicide.",
+          "claimTerms": [
+            "Prevalence estimates of suicide attempts were",
+            "31.4% (for BN)"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "rounds_questions"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "solmi-2018-catatonia-prevalence",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=29140521&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "29140521",
+        "doi": "10.1093/schbul/sbx157",
+        "sourceSpan": "Across 74 studies (cross-sectional = 32, longitudinal = 26, retrospective = 16) providing data collected from 1935 to 2017 across all continents, mean catatonia prevalence was 9.0% (k = 80, n = 110764; 95% CI = 6.9-11.7, I2 = 98%, publication bias P < .01), decreasing to 7.8% (k = 19, n = 7612, 95% CI = 7-8.7, I2 = 38.9%) in a subgroup with low heterogeneity. Catatonia prevalence was 23.9% (k = 8, n = 1168, 95% CI = 10-46.9, I2 = 96%) in patients undergoing ECT/having elevated creatinine phosphokinase. Excluding ECT samples, the catatonia prevalence was 8.1% (k = 72, n = 109606, 95% CI = 6.1-10.5, I2 = 98%, publication bias P < .01), with sensitivity analyses demonstrating that country of study origin (P < .001), treatment setting (P = .003), main underlying condition (P < .001), and sample size (P < .001)moderated catatonia prevalence, being highest in Uganda (48.5%, k = 1) and lowest in Mexico (1.9%, 95% CI = 0.4-8.8, I2 = 67%, k = 2), highest in nonpsychiatric out- or inpatient services (15.8%, 95% CI = 8.1-28.4, I2 = 97%, k = 15)and lowest in psychiatric outpatients services (3.2%, 95% CI = 1.7-6.1, I2 = 50%, k = 3), highest in presence of medical or neurological illness with no comorbid psychiatric condition (20.6%, 95% CI = 11.5-34.2, I2 = 95%, k = 10)and lowest in mixed psychiatric samples (5.7%, 95% CI = 4.2-7.7, I2 =98%, k = 43), highest in studies with sample sizes <100 (20.7%, 95% CI = 12.8-31.6, I2 = 90%, k = 17) and lowest in studies with sample sizes >1000 (2.3%, 95% CI = 1.3-3.9, I2 = 99%, k = 16)."
+      },
+      "claims": [
+        {
+          "claimId": "catatonia-prevalence-clinical-samples",
+          "claimText": "Across 74 studies, mean catatonia prevalence was 9.0% (95% CI 6.9-11.7), and it was lowest in mixed psychiatric samples (5.7%).",
+          "claimTerms": [
+            "mean catatonia prevalence was 9.0%",
+            "lowest in mixed psychiatric samples (5.7%"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "zingela-2022-catatonia-acute-unit",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=35259194&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "35259194",
+        "doi": "10.1371/journal.pone.0264944",
+        "sourceSpan": "Up to 241 participants were screened and 44 (18.3%) had catatonia. All 44 cases were identified through the BFCSI while the DSM-5 identified only 16 (6.6%%) of the 44 cases even though the remaining 28 (63.6%) participants still required treatment for catatonic symptoms."
+      },
+      "claims": [
+        {
+          "claimId": "catatonia-one-acute-unit",
+          "claimText": "In one acute mental health unit, 44 of up to 241 screened participants (18.3%) had catatonia; the Bush-Francis screening instrument identified all of them and DSM-5 only 16 (6.6%).",
+          "claimTerms": [
+            "44 (18.3%) had catatonia",
+            "DSM-5 identified only 16"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "celofiga-2022-deescalation-slovenia",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=35463507&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "35463507",
+        "doi": "10.3389/fpsyt.2022.856153",
+        "sourceSpan": "Compared to the control group, the incidence rate of aggressive events was 73% lower in the experimental group (IRR = 0.268, 95% CI [0.221; 0.342]), while the rate of severe events was 86% lower (IRR = 0.142, 95% CI [0.107; 0.189]). During the intervention period, the incidence rate of physical restraints due to aggression in the experimental group decreased to 30% of the rate in the control group (IRR = 0.304, 95% CI [0.238; 0.386]). No reduction in the incidence of restraint used for reasons unrelated to aggression was observed."
+      },
+      "claims": [
+        {
+          "claimId": "deescalation-training-aggression-restraint",
+          "claimText": "De-escalation training lowered the rate of aggressive events by 73% (IRR 0.268) and of physical restraint due to aggression to 30% of the control rate (IRR 0.304); restraint for reasons unrelated to aggression did not fall.",
+          "claimTerms": [
+            "incidence rate of aggressive events was 73% lower",
+            "(IRR = 0.304",
+            "No reduction in the incidence of restraint used for reasons unrelated to aggression"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "siafis-2026-rapid-tranquilisation-ipd-nma",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=42259329&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "42259329",
+        "doi": "10.1016/S2215-0366(26)00097-0",
+        "sourceSpan": "In moderate agitation, odds of achieving sedation relative to haloperidol monotherapy were higher with antipsychotic-benzodiazepine combinations (odds ratio [OR] 12·93, 95% credible interval [95% CrI] 3·00-50·91; relative risk [RR] 1·58), benzodiazepines (5·52, 1·37-21·02; 1·49), and other antipsychotics (4·54, 1·35-14·45; 1·45). In severe agitation, antipsychotic-benzodiazepine combinations were more effective than haloperidol (4·86, 1·28-17·54; 1·73), whereas results were uncertain for benzodiazepines (2·09, 0·58-6·99; 1·38) and other antipsychotics (1·70, 0·62-4·59; 1·28). Confidence in these estimates was very low, mainly due to imprecision and heterogeneity."
+      },
+      "claims": [
+        {
+          "claimId": "rapid-tranquilisation-by-severity",
+          "claimText": "Relative to haloperidol, the odds of sedation in moderate agitation were higher with antipsychotic-benzodiazepine combinations (OR 12·93), benzodiazepines (5·52) and other antipsychotics (4·54); in severe agitation only the combinations were more effective (4·86), and results for the others were uncertain. Confidence was very low.",
+          "claimTerms": [
+            "In severe agitation, antipsychotic-benzodiazepine combinations were more effective than haloperidol (4·86, 1·28-17·54",
+            "results were uncertain for benzodiazepines (2·09, 0·58-6·99",
+            "other antipsychotics (1·70, 0·62-4·59",
+            "Confidence in these estimates was very low"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "huf-2007-trec-rio-haloperidol-promethazine",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=17954515&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "17954515",
+        "doi": "10.1136/bmj.39339.448819.AE",
+        "sourceSpan": "number needed to treat 6, 95% confidence interval 4 to 16; P=0.002). No differences were found after 20 minutes. However, 10 cases of acute dystonia occurred, all in the haloperidol alone group."
+      },
+      "claims": [
+        {
+          "claimId": "haloperidol-promethazine-20-minutes",
+          "claimText": "Haloperidol plus promethazine had a number needed to treat of 6 for being tranquil or asleep by 20 minutes, with no differences after 20 minutes; all 10 cases of acute dystonia were in the haloperidol-alone group.",
+          "claimTerms": [
+            "number needed to treat 6",
+            "No differences were found after 20 minutes",
+            "10 cases of acute dystonia occurred, all in the haloperidol alone group"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "andersen-ranberg-2022-aid-icu",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=36286254&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "36286254",
+        "doi": "10.1056/NEJMoa2211868",
+        "sourceSpan": "At 90 days, the mean number of days alive and out of the hospital was 35.8 (95% confidence interval [CI], 32.9 to 38.6) in the haloperidol group and 32.9 (95% CI, 29.9 to 35.8) in the placebo group, with an adjusted mean difference of 2.9 days (95% CI, -1.2 to 7.0) (P = 0.22). Mortality at 90 days was 36.3% in the haloperidol group and 43.3% in the placebo group (adjusted absolute difference, -6.9 percentage points [95% CI, -13.0 to -0.6])."
+      },
+      "claims": [
+        {
+          "claimId": "aid-icu-primary-and-mortality",
+          "claimText": "At 90 days, days alive and out of the hospital did not differ significantly between haloperidol and placebo (35.8 vs. 32.9; P=0.22), while mortality was 36.3% with haloperidol and 43.3% with placebo (adjusted absolute difference -6.9 percentage points, 95% CI -13.0 to -0.6).",
+          "claimTerms": [
+            "(P = 0.22)",
+            "Mortality at 90 days was 36.3% in the haloperidol group and 43.3% in the placebo group"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "goncalves-bradley-2022-discharge-planning-cochrane",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=35199849&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "35199849",
+        "doi": "10.1002/14651858.CD000313.pub6",
+        "sourceSpan": "Participants allocated to discharge planning and who were in hospital for a medical condition had a small reduction in the initial hospital length of stay (MD - 0.73, 95% confidence interval (CI) - 1.33 to - 0.12; 11 trials, 2113 participants; moderate-certainty evidence), and a relative reduction in readmission to hospital over an average of three months follow-up (RR 0.89, 95% CI 0.81 to 0.97; 17 trials, 5126 participants; moderate-certainty evidence)."
+      },
+      "claims": [
+        {
+          "claimId": "discharge-planning-medical-patients",
+          "claimText": "Among participants in hospital for a medical condition, discharge planning gave a small reduction in length of stay (MD -0.73) and in readmission over about three months (RR 0.89, 95% CI 0.81 to 0.97).",
+          "claimTerms": [
+            "who were in hospital for a medical condition",
+            "RR 0.89, 95% CI 0.81 to 0.97"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "tomita-herman-2012-cti-rehospitalization",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=22810163&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "22810163",
+        "doi": "10.1176/appi.ps.201100468",
+        "sourceSpan": "After discharge from inpatient psychiatric treatment, 150 previously homeless men and women were randomly assigned to receive either usual services only or CTI in addition to usual services. Study participants were assessed every six weeks for 18 months after entering the community. At the end of the follow-up period, psychiatric rehospitalization was significantly lower for the group assigned to CTI compared with the usual services group (odds ratio=.11, 95% confidence interval=.01-.96)."
+      },
+      "claims": [
+        {
+          "claimId": "cti-rehospitalization-end-of-follow-up",
+          "claimText": "In a randomized trial of 150 previously homeless adults, psychiatric rehospitalization at the end of the 18-month follow-up was lower with Critical Time Intervention than with usual services (OR .11, 95% CI .01-.96).",
+          "claimTerms": [
+            "150 previously homeless men and women were randomly assigned",
+            "odds ratio=.11, 95% confidence interval=.01-.96"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "brearly-2020-attend-telehealth",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=32031208&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "32031208",
+        "doi": "10.1093/ajhp/zxz314",
+        "sourceSpan": "Twenty patients completed on-unit training, and 16 unique patients were seen for at least 1 outpatient appointment. Inpatient readmission rates were lower for ATTEND patients than with standard care (5% versus 19%, respectively). Wait times until first postdischarge mental health appointment were reduced by a mean of 18.6 (S.D., 8.8) days."
+      },
+      "claims": [
+        {
+          "claimId": "attend-pilot-sixteen-patients",
+          "claimText": "In a pilot in which 16 patients were seen for at least one outpatient appointment, readmission was lower than with standard care (5% versus 19%) and waits fell by a mean of 18.6 days.",
+          "claimTerms": [
+            "16 unique patients were seen",
+            "5% versus 19%",
+            "18.6 (S.D., 8.8) days"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "lewis-2025-padis-focused-update",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=39982143&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "39982143",
+        "doi": "10.1097/CCM.0000000000006574",
+        "sourceSpan": "The task force was unable to issue recommendations on the administration of benzodiazepines to treat anxiety, and the use of antipsychotics to treat delirium."
+      },
+      "claims": [
+        {
+          "claimId": "padis-2025-no-antipsychotic-recommendation",
+          "claimText": "The 2025 focused update of the critical-care guideline was unable to issue a recommendation on the use of antipsychotics to treat delirium.",
+          "claimTerms": [
+            "unable to issue recommendations",
+            "the use of antipsychotics to treat delirium"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "desouza-2022-ed-tranquilization-nma",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=34823192&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "34823192",
+        "doi": "10.1016/j.ajem.2021.11.011",
+        "sourceSpan": "The NMA found that ketamine (SUCRA = 93.0%) is most likely to have superior effectiveness; droperidol-midazolam (SUCRA = 78.8%) is most likely to be safest. There are concerns with study quality and imprecision. Quality of the point estimates varied for effectiveness but mostly rated \"very low\" for safety."
+      },
+      "claims": [
+        {
+          "claimId": "ketamine-ranked-highest-effectiveness",
+          "claimText": "A network meta-analysis of severely agitated emergency-department adults ranked ketamine most likely to have superior effectiveness (SUCRA 93.0%), with concerns about study quality and imprecision.",
+          "claimTerms": [
+            "ketamine (SUCRA = 93.0%) is most likely to have superior effectiveness",
+            "There are concerns with study quality and imprecision"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "kersting-2019-coercive-measures-harm",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=31244695&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "31244695",
+        "doi": "10.3389/fpsyt.2019.00400",
+        "sourceSpan": "In total, 67 eligible studies (mainly case reports and case series) of very heterogeneous quality were included. Death was the most frequently reported harm: cardiac arrest by chest compression in 14 studies, cardiac arrest by strangulation in 9, and pulmonary embolism in 8 studies. However, there is a significant lack of data on the incidence of such adverse events related to coercive interventions."
+      },
+      "claims": [
+        {
+          "claimId": "coercive-measures-reported-deaths",
+          "claimText": "In 67 studies, mainly case reports and case series, death was the most frequently reported harm of coercive measures: cardiac arrest by chest compression in 14 studies, cardiac arrest by strangulation in 9 and pulmonary embolism in 8. Data on how often this happens are lacking.",
+          "claimTerms": [
+            "mainly case reports and case series",
+            "cardiac arrest by chest compression in 14 studies, cardiac arrest by strangulation in 9, and pulmonary embolism in 8 studies",
+            "significant lack of data on the incidence"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "apa-2025-delirium-guideline",
+      "verifiedAgainst": {
+        "spanType": "guideline-statement",
+        "sourceEndpoint": "psychiatry.org APA-Delirium-Practice-Guideline-Under-Copyrighting.pdf, Guideline Statement Summary, statements 9 and 13; statement 7 from the APA announcement listing all 15 statements, psychiatry.org/news-room/news-releases/apa-published-updated-guideline-for-delirium",
+        "retrievedAt": "2026-12-31",
+        "pmid": "40887950",
+        "doi": "10.1176/appi.ajp.25182013",
+        "sourceSpan": "APA recommends (1B) that patients with delirium or who are at risk for delirium receive multicomponent nonpharmacological interventions to manage and prevent delirium. APA recommends (1C) that antipsychotic agents not be used to prevent delirium or hasten its resolution. APA suggests (2C) that melatonin and ramelteon not be used to prevent or treat delirium."
+      },
+      "claims": [
+        {
+          "claimId": "apa-2025-multicomponent-nonpharmacological",
+          "claimText": "The APA recommends multicomponent nonpharmacological interventions to manage and prevent delirium in patients who have it or are at risk (1B).",
+          "claimTerms": [
+            "multicomponent nonpharmacological interventions to manage and prevent delirium"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        },
+        {
+          "claimId": "apa-2025-antipsychotics-melatonin",
+          "claimText": "The APA recommends that antipsychotic agents not be used to prevent delirium or hasten its resolution (1C), and suggests that melatonin and ramelteon not be used to prevent or treat delirium (2C).",
+          "claimTerms": [
+            "antipsychotic agents not be used to prevent delirium or hasten its resolution",
+            "melatonin and ramelteon not be used to prevent or treat delirium"
+          ],
+          "direction": "negative",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "acep-2024-severe-agitation-policy",
+      "verifiedAgainst": {
+        "spanType": "guideline-statement",
+        "sourceEndpoint": "acepnow.com 'ACEP's New Clinical Policy on Severe Agitation' (recommendations as published in Ann Emerg Med 2024;83:e1-e30)",
+        "retrievedAt": "2026-12-31",
+        "pmid": "38105109",
+        "doi": "10.1016/j.annemergmed.2023.09.010",
+        "sourceSpan": "For more rapid and efficacious treatment of severe agitation in the emergency department, use a combination of droperidol and midazolam or an atypical antipsychotic in combination with midazolam. In situations where safety of the patient, bystanders, or staff is a concern, consider ketamine (intravenous or intramuscular) to rapidly treat severe agitation in the ED"
+      },
+      "claims": [
+        {
+          "claimId": "acep-severe-agitation-levels",
+          "claimText": "For severe agitation in the emergency department, ACEP's Level B advice is droperidol plus midazolam or an atypical antipsychotic plus midazolam; its Level C consensus advice is to consider ketamine where safety is a concern.",
+          "claimTerms": [
+            "use a combination of droperidol and midazolam or an atypical antipsychotic in combination with midazolam",
+            "consider ketamine (intravenous or intramuscular)"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "ncish-annual-report-2026",
+      "verifiedAgainst": {
+        "spanType": "fulltext",
+        "sourceEndpoint": "https://sites.manchester.ac.uk/ncish/reports/annual-report-2026/ (contact with services)",
+        "retrievedAt": "2026-12-31",
+        "sourceSpan": "At the final service contact, the immediate risk of suicide was viewed as not present or low in the majority of patients (11,750, or 81%); this proportion has not changed over the report period."
+      },
+      "claims": [
+        {
+          "claimId": "ncish-2026-low-or-no-immediate-risk",
+          "claimText": "Among UK mental health patients who died by suicide in 2013-2023, clinicians had viewed immediate risk as not present or low at the final service contact in 81%.",
+          "claimTerms": [
+            "not present or low in the majority of patients (11,750, or 81%)"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "evidence_inpatient.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "jupina-2024-patient-suicide-hcp",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=39350634&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "39350634",
+        "doi": "10.1176/appi.ps.20230351",
+        "sourceSpan": "Sixty-six relevant articles were identified. Across studies, the mean±SD percentage of HCPs who experienced a patient suicide was 51%±<1%. HCPs wanted formal support, including referral to counseling (12%-82%), more suicide prevention or postvention training (4%-70%), debriefing or supervision (41%-75%), formal case review (18%-20%), time off (12%), and legal assistance (4%)."
+      },
+      "claims": [
+        {
+          "claimId": "patient-suicide-half-of-professionals",
+          "claimText": "Across the reviewed articles, about half (51%) of health care professionals had experienced a patient suicide.",
+          "claimTerms": [
+            "Sixty-six relevant articles",
+            "was 51%±<1%"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "after_patient_suicide.md"
+          ]
+        },
+        {
+          "claimId": "patient-suicide-support-wanted",
+          "claimText": "Health care professionals wanted debriefing or supervision (41%-75%), referral to counseling (12%-82%), formal case review (18%-20%) and time off (12%).",
+          "claimTerms": [
+            "referral to counseling (12%-82%)",
+            "debriefing or supervision (41%-75%)",
+            "formal case review (18%-20%)",
+            "time off (12%)"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "after_patient_suicide.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "leaune-2019-patient-suicide-trainees",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=31082992&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "31082992",
+        "doi": "10.1097/HRP.0000000000000208",
+        "sourceSpan": "During their training, 46.4% of psychiatric trainees encountered at least one patient suicide. The traumatic impact was significantly more intense in trainees compared to senior physicians. A negative impact on their professional practice was reported by 17% to 39% of trainees. Formal institutional support for the affected trainees was described as having major shortcomings, and informal support from peers and families was reported as the most helpful response."
+      },
+      "claims": [
+        {
+          "claimId": "trainee-patient-suicide-frequency-and-support",
+          "claimText": "During training, 46.4% of psychiatric trainees encountered at least one patient suicide. The impact was more intense in trainees than in senior physicians, and informal support from peers and families was reported as the most helpful.",
+          "claimTerms": [
+            "46.4% of psychiatric trainees encountered at least one patient suicide",
+            "significantly more intense in trainees compared to senior physicians",
+            "informal support from peers and families was reported as the most helpful response"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "after_patient_suicide.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "ruskin-2004-patient-suicide-trainees",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=15298861&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "15298861",
+        "doi": "10.1176/appi.ap.28.2.104",
+        "sourceSpan": "An important minority (one-quarter) among those who experienced patient suicide had substantially higher (morbid) scores than the overall group. They also scored higher on an acute stress disorder and a posttraumatic stress disorder symptom checklist. The impact was more severe when the patient suicide occurred during training than after graduation and was inversely correlated with clinicians' perceived social integration into their relational professional network. The majority of trainees and clinicians are able to cope normally with the trauma, but in an important minority the emotional impact approaches morbid levels."
+      },
+      "claims": [
+        {
+          "claimId": "quarter-with-high-distress",
+          "claimText": "About one-quarter of those who had experienced a patient suicide had substantially higher scores than the overall group, and the impact was inversely correlated with perceived social integration into the professional network. The majority were able to cope normally.",
+          "claimTerms": [
+            "An important minority (one-quarter)",
+            "inversely correlated with clinicians' perceived social integration",
+            "The majority of trainees and clinicians are able to cope normally"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "after_patient_suicide.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "henry-2020-postvention-trainees",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=32510980&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "32510980",
+        "doi": "10.1177/1039856220930687",
+        "sourceSpan": "The second part included a checklist for trainee, supervisor, local training facilitator and director of training according to the following time frame: first 24 hours, first 1-2 weeks and following months."
+      },
+      "claims": [
+        {
+          "claimId": "postvention-checklist-periods",
+          "claimText": "Guidelines for psychiatry trainees and supervisors include a checklist by time frame: the first 24 hours, the first 1-2 weeks and the following months.",
+          "claimTerms": [
+            "first 24 hours, first 1-2 weeks and following months"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "after_patient_suicide.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "rose-2002-psychological-debriefing",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=12076399&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "12076399",
+        "doi": "10.1002/14651858.CD000560",
+        "sourceSpan": "11 trials fulfilled the inclusion criteria. Quality was generally poor. Single session individual debriefing did not reduce psychological distress nor prevent the onset of post traumatic stress disorder (PTSD). There is no current evidence that psychological debriefing is a useful treatment for the prevention of post traumatic stress disorder after traumatic incidents. Compulsory debriefing of victims of trauma should cease."
+      },
+      "claims": [
+        {
+          "claimId": "single-session-debriefing-did-not-prevent-ptsd",
+          "claimText": "In a review of 11 trials, single-session individual debriefing did not reduce psychological distress or prevent post-traumatic stress disorder, and the reviewers concluded that compulsory debriefing should cease.",
+          "claimTerms": [
+            "did not reduce psychological distress nor prevent the onset of post traumatic stress disorder",
+            "Compulsory debriefing of victims of trauma should cease"
+          ],
+          "direction": "negative",
+          "usedBy": [
+            "after_patient_suicide.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "greenberg-2014-patient-suicide",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=25618283&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "25618283",
+        "sourceSpan": "Patient suicide usually results in psychiatrists becoming more defensive in their practice: extra careful to ask about suicidal ideation, more likely to suggest hospitalization and compulsory care, and seek colleagues' consultation. Most families of suicide patients would wish to have contact with the psychiatrist after the event. While distress and fear of litigation may influence the psychiatrist's actions, meeting with the family should be seen as part of care, and the psychiatrist should receive guidance and support in this process."
+      },
+      "claims": [
+        {
+          "claimId": "defensive-practice-and-family-contact",
+          "claimText": "Patient suicide usually leads psychiatrists to practice more defensively, including suggesting hospitalization and compulsory care more readily. Most families would wish to have contact with the psychiatrist, and meeting with the family should be seen as part of care.",
+          "claimTerms": [
+            "more likely to suggest hospitalization and compulsory care",
+            "would wish to have contact with the psychiatrist after the event",
+            "meeting with the family should be seen as part of care"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "after_patient_suicide.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "daly-2024-postvention-scoping",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=36661225&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "36661225",
+        "doi": "10.1093/milmed/usac433",
+        "sourceSpan": "Our initial search of academic databases generated 2,374 studies, of which 122 were included in our final review. The literature converges on the need for formal postvention protocols that prioritize (1) training and education and (2) emotional and instrumental support for the clinician. Based on the scoped literature, we propose a simple postvention model for military mental health clinicians and recommend a controlled trial testing of its effectiveness."
+      },
+      "claims": [
+        {
+          "claimId": "postvention-agreement-and-untested-model",
+          "claimText": "A scoping review of 122 studies found that the literature converges on formal postvention protocols, training and education, and emotional and instrumental support, and recommended a controlled trial of its proposed model.",
+          "claimTerms": [
+            "of which 122 were included",
+            "converges on the need for formal postvention protocols",
+            "recommend a controlled trial testing of its effectiveness"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "after_patient_suicide.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "heywood-2027-7oh-potency",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=42838255&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "42838255",
+        "doi": "10.1016/j.yrtph.2026.106272",
+        "sourceSpan": "Traditional kratom (Mitragyna speciosa) products consist of botanical leaf derivatives dominated by mitragynine, with minimal 7-hydroxymitragynine (7-OH) or mitragynine pseudoindoxyl content. Kratom-branded products containing concentrated 7-OH and mitragynine pseudoindoxyl have proliferated since 2024 and are pharmacologically distinct from and more potent than mitragynine at the μ-opioid receptor (MOR). Morphine milligram equivalent (MME) values for mitragynine, 7-OH, and mitragynine pseudoindoxyl were estimated. Functional in vitro and in vivo data from 13 studies informed alkaloid-specific MME estimates, which were applied to alkaloid concentrations in commercial products to derive per-serving and per-day MME totals. Relative to morphine, MOR-referenced potency was lower for mitragynine (geomean MME 0.13) and higher for 7-OH and mitragynine pseudoindoxyl (geomean MME 4.3 and 4.8, respectively)."
+      },
+      "claims": [
+        {
+          "claimId": "7oh-stronger-than-morphine-preclinical",
+          "claimText": "In estimates from laboratory and animal studies, mitragynine was less potent than morphine at the mu-opioid receptor, while 7-hydroxymitragynine and mitragynine pseudoindoxyl were more potent. Traditional leaf products contain minimal 7-hydroxymitragynine.",
+          "claimTerms": [
+            "dominated by mitragynine, with minimal 7-hydroxymitragynine",
+            "potency was lower for mitragynine",
+            "higher for 7-OH and mitragynine pseudoindoxyl"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "t_sud.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "michienzi-2022-emerging-agents",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=35461623&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "35461623",
+        "doi": "10.1016/j.emc.2022.01.001",
+        "sourceSpan": "Examples include synthetic cannabinoids, synthetic cathinones, kratom, phenibut, designer opioids, and benzodiazepines. These substances have a wide variety of effects due to the varied potency with which they bind their targeted receptors. Routine immunoassay urine drug screens do not detect these substances and it is, therefore, important for clinicians to be aware of these substances to make accurate clinical diagnoses."
+      },
+      "claims": [
+        {
+          "claimId": "routine-screens-miss-kratom",
+          "claimText": "Routine immunoassay urine drug screens do not detect emerging substances such as kratom.",
+          "claimTerms": [
+            "kratom",
+            "Routine immunoassay urine drug screens do not detect these substances"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "t_sud.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "walker-2027-kratom-clinical",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=43224654&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "43224654",
+        "doi": "10.1097/01.JAA.0000000000000451",
+        "sourceSpan": "Although users report benefits, these claims lack randomized trial support, whereas documented risks include acute toxicity with neurologic and cardiovascular manifestations, hepatotoxicity, neonatal abstinence syndrome, and dependence among a substantial proportion of regular users. Acute management involves naloxone for opioid-like toxidromes, and withdrawal and use disorder have been shown to respond to buprenorphine-based maintenance therapy in some case reports."
+      },
+      "claims": [
+        {
+          "claimId": "kratom-naloxone-and-evidence-limits",
+          "claimText": "Reported benefits of kratom lack randomized trial support. Acute management involves naloxone for opioid-like toxidromes, and buprenorphine has helped withdrawal and use disorder in some case reports.",
+          "claimTerms": [
+            "lack randomized trial support",
+            "Acute management involves naloxone for opioid-like toxidromes",
+            "in some case reports"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "t_sud.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "hendler-2026-7oh-case",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=41875249&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "41875249",
+        "doi": "10.1097/ADM.0000000000001685",
+        "sourceSpan": "Increasingly, concentrated 7-HMG is being marketed at gas stations, smoke shops, and online, exposing people to this higher potency opioid in larger quantities. Opioid withdrawal symptoms emerged within 8 hours and were stabilized with methadone 50 mg over 36 hours."
+      },
+      "claims": [
+        {
+          "claimId": "7oh-withdrawal-within-8-hours",
+          "claimText": "Concentrated 7-hydroxymitragynine is marketed at gas stations, smoke shops and online. In one hospitalized man, opioid withdrawal symptoms emerged within 8 hours.",
+          "claimTerms": [
+            "gas stations, smoke shops, and online",
+            "Opioid withdrawal symptoms emerged within 8 hours"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "t_sud.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "fenske-2026-7oh-buprenorphine",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=42225057&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "42225057",
+        "doi": "10.1097/ADM.0000000000001723",
+        "sourceSpan": "Nine patients with purified 7-OH product use (as opposed to kratom use) met the inclusion criteria. Successful initiation and stabilization occurred in 88.9%, with no precipitated withdrawal or adverse events."
+      },
+      "claims": [
+        {
+          "claimId": "7oh-buprenorphine-case-series",
+          "claimText": "In a series of nine patients using purified 7-hydroxymitragynine, buprenorphine was started successfully in 88.9%, with no precipitated withdrawal.",
+          "claimTerms": [
+            "Nine patients with purified 7-OH product use",
+            "occurred in 88.9%, with no precipitated withdrawal"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "t_sud.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "sharma-2025-7oh-withdrawal-case",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=41487756&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "41487756",
+        "doi": "10.7759/cureus.98386",
+        "sourceSpan": "The clinical course was further complicated by failed outpatient management, precipitated withdrawal after initiation of buprenorphine, and eventual discharge against medical advice (AMA)."
+      },
+      "claims": [
+        {
+          "claimId": "7oh-precipitated-withdrawal-case",
+          "claimText": "One case report describes precipitated withdrawal after buprenorphine was started for withdrawal from a concentrated kratom alkaloid.",
+          "claimTerms": [
+            "precipitated withdrawal after initiation of buprenorphine"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "t_sud.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "calicdan-2026-kratom-liver",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=41803068&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "41803068",
+        "doi": "10.1097/ADM.0000000000001663",
+        "sourceSpan": "Thirty-one studies were included, comprising 32 cases of kratom-associated liver injury. The patterns of injury were predominantly cholestatic. In most cases, liver enzymes and function improved after cessation of kratom use. In 4 cases, the patient's liver function did not improve and progressed to liver transplantation."
+      },
+      "claims": [
+        {
+          "claimId": "kratom-liver-injury-cases",
+          "claimText": "Among 32 reported cases of kratom-associated liver injury, the pattern was predominantly cholestatic, most improved after stopping, and 4 progressed to liver transplantation.",
+          "claimTerms": [
+            "32 cases of kratom-associated liver injury",
+            "predominantly cholestatic",
+            "In 4 cases"
+          ],
+          "direction": "descriptive",
+          "usedBy": [
+            "t_sud.md"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "fabiano-2025-xanomeline-trospium-meta",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=39724748&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "39724748",
+        "doi": "10.1016/j.euroneuro.2024.11.013",
+        "sourceSpan": "Xanomeline-trospium (k = 3, schizophrenia acute exacerbation, RoB=low, baseline N = 690, males=75.5 %, age=44.3 + 11.0, duration=5 weeks) outperformed placebo on PANSS total (SMD=-0.56, 95 % confidence interval/CI=-0.72/-0.40), positive (SMD=-0.59, 95 %CI=-0.75/-0.43), negative (SMD=-0.33, 95 %CI=-0.49/-0.17), and Marder Factor negative symptom score (SMD=-0.36, 95 %CI=-0.60/-0.13), Clinical Global Impression-Severity (SMD=-0.54, 95 %CI=-0.71/-0.37) (GRADE=moderate), and response (≥30 % reduction from baseline: RR=2.13, 95 %CI=1.66-2.75). Risk of ≥7 % weight gain (RR=0.46, 95 %CI=0.25-0.87, NNT=19), low-density lipoprotein-cholesterol and high-density lipoprotein-cholesterol levels were reduced, while risk was increased for vomiting, hypertension, nausea, dry mouth, dyspepsia, constipation (RR=7.60, 95 %CI=1.50-38.57 to RR=2.72, 95 %CI=1.63-4.55), any adverse event (RR=1.33, 95 %CI=1.18-1.51, NNT=6), triglyceride levels and supine heart rate (GRADE=moderate to high)."
+      },
+      "claims": [
+        {
+          "claimId": "xanomeline-trospium-short-term-efficacy",
+          "claimText": "In three 5-week trials in acute exacerbation of schizophrenia (N = 690), xanomeline-trospium outperformed placebo on PANSS total (SMD -0.56). Risk of weight gain of 7% or more was lower, and risk of vomiting, hypertension, nausea, dyspepsia and constipation was higher.",
+          "claimTerms": [
+            "outperformed placebo on PANSS total",
+            "weight gain (RR=0.46",
+            "risk was increased for vomiting, hypertension, nausea"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "pharmacy.html"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "ehret-2025-xanomeline-trospium-review",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=41613741&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "41613741",
+        "doi": "10.1176/appi.focus.20250022",
+        "sourceSpan": "Preliminary results of the adjunctive trial for adults with schizophrenia who are partial responders to other antipsychotics were not statistically significant"
+      },
+      "claims": [
+        {
+          "claimId": "xanomeline-trospium-add-on-not-significant",
+          "claimText": "Preliminary results of the adjunctive trial in adults with schizophrenia who were partial responders to other antipsychotics were not statistically significant.",
+          "claimTerms": [
+            "adjunctive trial for adults with schizophrenia who are partial responders",
+            "were not statistically significant"
+          ],
+          "direction": "negative",
+          "usedBy": [
+            "pharmacy.html"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "vadiei-2025-xanomeline-trospium-state-hospital",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=41694131&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "41694131",
+        "doi": "10.3389/fpsyt.2025.1736922",
+        "sourceSpan": "All patients (N = 20) had treatment-resistant schizophrenia and were classified as markedly or severely ill prior to XT initiation. All patients except one were prescribed ≥ 1 dopamine receptor blocking agents (DRBA)s while taking XT, with olanzapine (n=9; 45%) and clozapine (n=6; 30%) being most common. Fourteen patients (70%) discontinued XT during the study time frame due to intolerability (n=9; 45%) and/or lack of effectiveness (n=12; 60%). The average global improvement CGI score was 4 (no change)."
+      },
+      "claims": [
+        {
+          "claimId": "xanomeline-trospium-state-hospital-discontinuation",
+          "claimText": "In 20 inpatients with treatment-resistant schizophrenia, nearly all also taking a dopamine blocker, 70% discontinued xanomeline-trospium, and the average global improvement score was no change.",
+          "claimTerms": [
+            "All patients (N = 20) had treatment-resistant schizophrenia",
+            "Fourteen patients (70%) discontinued XT",
+            "(no change)"
+          ],
+          "direction": "negative",
+          "usedBy": [
+            "pharmacy.html"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "anthenelli-2016-eagles",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=27116918&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "27116918",
+        "doi": "10.1016/S0140-6736(16)30272-0",
+        "sourceSpan": "The study did not show a significant increase in neuropsychiatric adverse events attributable to varenicline or bupropion relative to nicotine patch or placebo. Varenicline was more effective than placebo, nicotine patch, and bupropion in helping smokers achieve abstinence, whereas bupropion and nicotine patch were more effective than placebo."
+      },
+      "claims": [
+        {
+          "claimId": "eagles-abstinence",
+          "claimText": "Varenicline was more effective than placebo, the nicotine patch and bupropion for abstinence; bupropion and the nicotine patch were each more effective than placebo. The trial did not show a significant increase in neuropsychiatric adverse events with varenicline or bupropion.",
+          "claimTerms": [
+            "Varenicline was more effective than placebo, nicotine patch, and bupropion",
+            "bupropion and nicotine patch were more effective than placebo",
+            "did not show a significant increase in neuropsychiatric adverse events"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "pharmacy:varenicline",
+            "pharmacy:nicotine-replacement",
+            "canon_200"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "anton-2006-combine",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=16670409&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "16670409",
+        "doi": "10.1001/jama.295.17.2003",
+        "sourceSpan": "Randomized controlled trial conducted January 2001-January 2004 among 1383 recently alcohol-abstinent volunteers (median age, 44 years) from 11 US academic sites with Diagnostic and Statistical Manual of Mental Disorders, Fourth Edition, diagnoses of primary alcohol dependence. Acamprosate showed no significant effect on drinking vs placebo, either by itself or with any combination of naltrexone, CBI, or both. Patients receiving medical management with naltrexone, CBI, or both fared better on drinking outcomes, whereas acamprosate showed no evidence of efficacy, with or without CBI."
+      },
+      "claims": [
+        {
+          "claimId": "combine-naltrexone-acamprosate",
+          "claimText": "Among 1383 recently abstinent volunteers, those receiving medical management with naltrexone fared better on drinking outcomes, whereas acamprosate showed no significant effect on drinking vs placebo.",
+          "claimTerms": [
+            "1383 recently alcohol-abstinent volunteers",
+            "medical management with naltrexone, CBI, or both fared better on drinking outcomes",
+            "Acamprosate showed no significant effect on drinking vs placebo"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "pharmacy:acamprosate"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "raskind-2018-prazosin-pact",
+      "verifiedAgainst": {
+        "spanType": "abstract",
+        "sourceEndpoint": "ncbi:eutils:efetch?db=pubmed&id=29414272&retmode=xml",
+        "retrievedAt": "2026-12-31",
+        "pmid": "29414272",
+        "doi": "10.1056/NEJMoa1507598",
+        "sourceSpan": "We recruited veterans from 13 Department of Veterans Affairs medical centers who had chronic PTSD and reported frequent nightmares. A total of 304 participants underwent randomization; 152 were assigned to prazosin, and 152 to placebo. In this trial involving military veterans who had chronic PTSD, prazosin did not alleviate distressing dreams or improve sleep quality."
+      },
+      "claims": [
+        {
+          "claimId": "pact-prazosin-null",
+          "claimText": "In 304 veterans with chronic PTSD and frequent nightmares, prazosin did not alleviate distressing dreams or improve sleep quality compared with placebo.",
+          "claimTerms": [
+            "A total of 304 participants underwent randomization",
+            "prazosin did not alleviate distressing dreams or improve sleep quality",
+            "frequent nightmares"
+          ],
+          "direction": "negative",
+          "usedBy": [
+            "pharmacy:prazosin"
           ]
         }
       ]

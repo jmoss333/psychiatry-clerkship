@@ -2,6 +2,10 @@ const API = '/api/attest';
 const KEY = 'fac_key';
 const root = document.querySelector('#medication-review');
 const state = { snapshot: null, selected: '', busy: false, notice: '', receipt: null, checks: {}, generation: 0 };
+// ?drug=<id> opens that card (the signing list links here). Read once, at startup; it carries a
+// pharmacy.json id and nothing else, and it only chooses which card shows, never what is approved.
+let requested = new URLSearchParams(location.search).get('drug') || '';
+state.selected = requested;
 let key = '';
 try { key = sessionStorage.getItem(KEY) || ''; } catch { /* in-memory access remains available */ }
 
@@ -59,7 +63,11 @@ async function load({ keepReceipt = false } = {}) {
     if (generation !== state.generation) return;
     state.snapshot = snapshot;
     if (keepReceipt && state.receipt) state.notice = `Review committed for ${state.receipt.name}. Saved status reloaded; publication follows the review and release process.`;
-    if (!snapshot.items.some(item => item.id === state.selected)) state.selected = snapshot.items[0]?.id || '';
+    if (!snapshot.items.some(item => item.id === state.selected)) {
+      state.selected = snapshot.items[0]?.id || '';
+      if (requested) state.notice = 'The medication in this link is not on the review list. Showing the first one instead.';
+    }
+    requested = '';
   } catch (error) { if (generation === state.generation) state.notice = error.message; }
   finally { if (generation === state.generation) { state.busy = false; render(); } }
 }
@@ -110,7 +118,7 @@ function render() {
   const pickerLabel = el('label', 'Medication', { for: 'medication-picker' }), picker = el('select', null, { id: 'medication-picker' });
   picker.disabled = state.busy;
   for (const item of state.snapshot.items) picker.append(el('option', `${item.record.generic} — ${item.reviewCurrent ? 'card reviewed' : 'needs review'}`, { value: item.id }));
-  picker.value = state.selected; picker.addEventListener('change', () => { state.selected = picker.value; state.checks = {}; state.notice = ''; state.receipt = null; render(); document.querySelector('#medication-heading')?.focus(); });
+  picker.value = state.selected; picker.addEventListener('change', () => { state.selected = picker.value; history.replaceState(null, '', `?drug=${encodeURIComponent(picker.value)}`); state.checks = {}; state.notice = ''; state.receipt = null; render(); document.querySelector('#medication-heading')?.focus(); });
   pickerLabel.append(picker); controls.prepend(pickerLabel);
   const item = state.snapshot.items.find(row => row.id === state.selected); if (!item) { root.append(el('p', 'No medications are available.')); return; }
   const layout = el('div', null, { class: 'review-layout' }), card = el('article', null, { class: 'panel' }), confirm = el('section', null, { class: 'panel', 'aria-label': 'Confirm medication review' });
@@ -118,7 +126,7 @@ function render() {
   card.append(el('p', `Selected label: ${item.record.dailymedSetId || 'not recorded'} · ${item.record.labelVersionDate || 'date not recorded'}`, { class: 'muted' }));
   for (const [name, value] of Object.entries(item.record)) {
     if (['generic', 'facultyReview', 'retrieval', 'provenance'].includes(name)) continue;
-    card.append(section(label(name), value, ['boxedWarning', 'dosing'].includes(name)));
+    card.append(section(label(name), value, ['boxedWarning', 'contraindications', 'dosing'].includes(name)));
   }
   card.append(section('Label receipt and verification notes', item.receipt), section('Exact committed label pin', item.pin), section('Sources and field classifications', item.record.provenance), section('Retrieval questions and reveal mappings', { attendingAsks: item.record.attendingAsks, retrieval: item.record.retrieval ?? [] }), section('Existing review record', item.record.facultyReview));
   confirm.append(el('h2', 'Confirm this medication'), el('p', 'Approval records the current judgment-field hash. Retrieval approval separately binds the questions and reveal mappings. It does not approve other cards or change clinical text.', { class: 'muted' }));

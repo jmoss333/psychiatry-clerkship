@@ -30,7 +30,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Up to 60% of patients have clinically prominent negative symptoms; they are the strongest predictor of poor functional outcomes.
 
-- **Key paper:** McCutcheon et al., JAMA Psychiatry 2020. [DOI: 10.1001/jamapsychiatry.2019.3360](https://doi.org/10.1001/jamapsychiatry.2019.3360)
+- **Key paper:** McCutcheon et al., JAMA Psychiatry 2020 [DOI: 10.1001/jamapsychiatry.2019.3360](https://doi.org/10.1001/jamapsychiatry.2019.3360); Correll & Schooler, Neuropsychiatr Dis Treat 2020 — how common negative symptoms are. [DOI: 10.2147/NDT.S225643](https://doi.org/10.2147/NDT.S225643)
 
 - **Pearl:** Always distinguish **primary** negative symptoms (intrinsic to schizophrenia) from **secondary** ones (caused by depression, medication side effects, social deprivation) — secondary causes are treatable.
 
@@ -179,9 +179,9 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Answer:** Schizoaffective disorder requires psychotic symptoms (delusions/hallucinations) for ≥2 weeks **without** a concurrent mood episode (separating it from mood disorders), AND mood episodes present for the **majority** of total illness duration (separating it from schizophrenia).
 
-- **Evidence:** DSM-5 shifted to a longitudinal lifetime assessment; diagnostic instability is common (mean ~9.5 years to diagnosis).
+- **Evidence:** DSM-5 shifted to a longitudinal lifetime assessment; diagnostic instability is common. In one study of 62 inpatients, the diagnosis came a mean of 9.5 years after first psychiatric contact.
 
-- **Key paper:** Malaspina et al., Schizophr Res 2013. [DOI: 10.1016/j.schres.2013.04.026](https://doi.org/10.1016/j.schres.2013.04.026)
+- **Key paper:** Malaspina et al., Schizophr Res 2013 [DOI: 10.1016/j.schres.2013.04.026](https://doi.org/10.1016/j.schres.2013.04.026); Yıldırım et al., J Nerv Ment Dis 2023 — time to diagnosis. [DOI: 10.1097/NMD.0000000000001694](https://doi.org/10.1097/NMD.0000000000001694)
 
 - **Pearl:** The key question is: "Has this patient ever had psychosis **without** a mood episode?" If yes (for ≥2 weeks) → schizoaffective disorder only if mood episodes have also been present for the majority of the total illness duration (active and residual phases); otherwise schizophrenia. If psychosis only occurs during mood episodes → mood disorder with psychotic features.
 
@@ -221,9 +221,9 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Answer:** ≥5 of 9 symptoms during the same 2-week period, with at least one being depressed mood or anhedonia. Mnemonic: **SIG E CAPS** — Sleep, Interest (anhedonia), Guilt, Energy, Concentration, Appetite, Psychomotor changes, Suicidality.
 
-- **Evidence:** MDD has a lifetime prevalence of ~20%; it is the leading cause of disability worldwide.
+- **Evidence:** Lifetime prevalence of MDD in US adults is about 21%. Depressive disorders were estimated to be the third leading cause of disability worldwide in 2015.
 
-- **Key paper:** Park & Zarate, NEJM 2019. [DOI: 10.1056/NEJMcp1712493](https://doi.org/10.1056/NEJMcp1712493)
+- **Key paper:** Park & Zarate, NEJM 2019 [DOI: 10.1056/NEJMcp1712493](https://doi.org/10.1056/NEJMcp1712493); Hasin et al., JAMA Psychiatry 2018 — US prevalence. [DOI: 10.1001/jamapsychiatry.2017.4602](https://doi.org/10.1001/jamapsychiatry.2017.4602)
 
 - **Pearl:** Always ask about **anhedonia** — patients may deny "feeling depressed" but endorse loss of interest/pleasure, which is equally sufficient for diagnosis.
 
@@ -241,7 +241,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Answer:** Selective inhibition of the serotonin transporter (SERT) at the presynaptic neuron, increasing serotonin availability in the synaptic cleft. Clinical effect takes 4–6 weeks.
 
-- **Evidence:** All SSRIs have similar efficacy; selection is based on side-effect profile, drug interactions, and cost.
+- **Evidence:** SSRIs are broadly similar in efficacy but not identical. In head-to-head trials, escitalopram and paroxetine were among the more effective antidepressants, and fluoxetine and fluvoxamine among the least (certainty moderate to very low). Selection is based mainly on side-effect profile, drug interactions, and cost.
 
 - **Key paper:** Cipriani et al., Lancet 2018 — network meta-analysis of 21 antidepressants. [DOI: 10.1016/S0140-6736(17)32802-7](https://doi.org/10.1016/S0140-6736(17)32802-7)
 
@@ -269,11 +269,11 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 **21. What washout period is required between SSRIs and MAOIs?**
 
-- **Answer:** At least 2 weeks after stopping most SSRIs before starting an MAOI; at least **5 weeks** after stopping fluoxetine (due to norfluoxetine's 7–15 day half-life).
+- **Answer:** At least 2 weeks after stopping most SSRIs before starting an MAOI; at least **5 weeks** after stopping fluoxetine (due to norfluoxetine's 4–16 day half-life).
 
 - **Evidence:** The SSRI→MAOI transition is the most dangerous direction; MAOI→SSRI also requires a 2-week washout.
 
-- **Key paper:** Chamberlain & Baldwin, CNS Drugs 2021. [DOI: 10.1007/s40263-021-00832-x](https://doi.org/10.1007/s40263-021-00832-x)
+- **Key paper:** Chamberlain & Baldwin, CNS Drugs 2021 [DOI: 10.1007/s40263-021-00832-x](https://doi.org/10.1007/s40263-021-00832-x); FDA fluoxetine (Prozac) label — norfluoxetine half-life. [DailyMed](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c88f33ed-6dfb-4c5e-bc01-d8e36dd97299)
 
 - **Pearl:** The "5-week fluoxetine rule" is one of the most commonly tested pharmacology facts on shelf exams.
 
@@ -319,11 +319,11 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 **26. What is the teratogenic risk of mood stabilizers?**
 
-- **Answer:** Valproate is the most teratogenic (~9–10% MCM rate; neural tube defects, dose-dependent IQ reduction of 7–10 points). Carbamazepine ~3–6%. Lamotrigine ~2–3% (comparable to general population). Lithium carries a ~1:1,000 risk of Ebstein's anomaly.
+- **Answer:** Valproate is the most teratogenic (~9–10% MCM rate; neural tube defects, dose-dependent IQ reduction of 7–10 points). Carbamazepine: 2.8% in the North American pregnancy registry and 5.5% in the international EURAP registry, where risk rose with dose. Lamotrigine ~2–3% (comparable to general population). Lithium carries a ~1:1,000 risk of Ebstein's anomaly.
 
 - **Evidence:** The VA/DoD recommends against valproate, carbamazepine, and topiramate in individuals of childbearing potential.
 
-- **Key paper:** Hernandez-Diaz et al., Neurology 2025. [DOI: 10.1212/WNL.0000000000213786](https://doi.org/10.1212/WNL.0000000000213786)
+- **Key paper:** Hernandez-Diaz et al., Neurology 2025 [DOI: 10.1212/WNL.0000000000213786](https://doi.org/10.1212/WNL.0000000000213786); Tomson et al., Lancet Neurol 2018 (EURAP). [DOI: 10.1016/S1474-4422(18)30107-8](https://doi.org/10.1016/S1474-4422(18)30107-8)
 
 - **Pearl:** **Lamotrigine is the safest mood stabilizer in pregnancy** — but requires slow titration due to Stevens-Johnson syndrome risk, and levels drop significantly during pregnancy due to increased glucuronidation.
 
@@ -359,13 +359,13 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 **30. What are the key risk factors for suicide?**
 
-- **Answer:** Psychiatric illness (mood disorders, schizophrenia, substance use), prior attempts (strongest predictor), male sex, older age, access to lethal means, recent discharge from psychiatric hospitalization, hopelessness, social isolation.
+- **Answer:** Psychiatric illness (mood disorders, schizophrenia, substance use), prior attempts, male sex, older age, access to lethal means, recent discharge from psychiatric hospitalization, hopelessness, social isolation.
 
 - **Evidence:** Mood disorders are present in one-third to one-half of suicide deaths. Suicidal prevalence is greater in bipolar disorder than MDD.
 
-- **Key paper:** Fazel & Runeson, NEJM 2020. [DOI: 10.1056/NEJMra1902944](https://doi.org/10.1056/NEJMra1902944)
+- **Key paper:** Fazel & Runeson, NEJM 2020 [DOI: 10.1056/NEJMra1902944](https://doi.org/10.1056/NEJMra1902944); Qin & Nordentoft, Arch Gen Psychiatry 2005 — risk around hospitalization. [DOI: 10.1001/archpsyc.62.4.427](https://doi.org/10.1001/archpsyc.62.4.427)
 
-- **Pearl:** The highest-risk period is the **first week after psychiatric discharge** — always ensure close follow-up and means restriction counseling.
+- **Pearl:** Risk peaks in the **first week after psychiatric discharge** and in the first week after admission — always ensure close follow-up and means restriction counseling.
 
 **31. How do you screen for suicidality?**
 
@@ -427,13 +427,13 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Key paper:** Slee et al., Lancet 2019. [DOI: 10.1016/S0140-6736(18)31793-8](https://doi.org/10.1016/S0140-6736(18)31793-8)
 
-- **Pearl:** Early SSRI improvement is usually visible by 2–4 weeks and full response often takes 6–8 weeks; treatment should continue ≥12 months — up to 50% relapse if discontinued before 1 year.
+- **Pearl:** Early SSRI improvement is usually visible by 2–4 weeks and full response often takes 6–8 weeks; treatment should continue ≥12 months. In trials across anxiety disorders, OCD, and PTSD, about 36% relapsed after stopping an antidepressant vs. 16% who continued, over up to a year of follow-up (Batelaan et al., BMJ 2017, [DOI: 10.1136/bmj.j3927](https://doi.org/10.1136/bmj.j3927)).
 
 **37. How do SSRIs compare to benzodiazepines for anxiety?**
 
 - **Answer:** Benzodiazepines have faster onset (within 1 week) and slightly larger acute effect sizes, but by week 8, response rates are equivalent. SSRIs are preferred due to no dependence risk.
 
-- **Evidence:** In short-term panic disorder trials, benzodiazepines beat placebo for response with NNT = 4 (low-quality evidence), but they carry risks of dependence, withdrawal, and fatal interactions with alcohol/opioids.
+- **Evidence:** In short-term panic disorder trials, benzodiazepines beat placebo for response with NNT = 4 (low-quality evidence; Breilmann et al., Cochrane 2019, [DOI: 10.1002/14651858.CD010677.pub2](https://doi.org/10.1002/14651858.CD010677.pub2)), but they carry risks of dependence, withdrawal, and fatal interactions with alcohol/opioids.
 
 - **Key paper:** Szuhany & Simon, JAMA 2022. [DOI: 10.1001/jama.2022.22744](https://doi.org/10.1001/jama.2022.22744)
 
@@ -443,9 +443,9 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Answer:** SSRIs (sertraline, paroxetine, fluoxetine) are first-line; CBT is equally effective and preferred when available. Start SSRIs at half the usual dose to avoid initial activation/worsening.
 
-- **Evidence:** CBT for panic disorder has response rates of 70–90% in treatment completers.
+- **Evidence:** In a 2000 randomized trial, 48.7% of patients assigned to CBT and 45.8% assigned to imipramine responded to acute treatment, vs. 21.7% on placebo (Panic Disorder Severity Scale, intent-to-treat). On a second, global scale, the differences from placebo were not significant.
 
-- **Key paper:** Penninx et al., Lancet 2021. [DOI: 10.1016/S0140-6736(21)00359-7](https://doi.org/10.1016/S0140-6736(21)00359-7)
+- **Key paper:** Penninx et al., Lancet 2021 [DOI: 10.1016/S0140-6736(21)00359-7](https://doi.org/10.1016/S0140-6736(21)00359-7); Barlow et al., JAMA 2000 — CBT, imipramine, and placebo compared. [DOI: 10.1001/jama.283.19.2529](https://doi.org/10.1001/jama.283.19.2529)
 
 - **Pearl:** Patients with panic disorder are exquisitely sensitive to somatic side effects — start low, go slow, and warn them that initial jitteriness is temporary and not dangerous.
 
@@ -529,7 +529,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Symptom-triggered dosing based on CIWA-Ar reduces total benzodiazepine dose and treatment duration (median 9 vs. 68 hours in one RCT).
 
-- **Key paper:** Schuckit, NEJM 2014. [DOI: 10.1056/NEJMra1407298](https://doi.org/10.1056/NEJMra1407298)
+- **Key paper:** Schuckit, NEJM 2014 [DOI: 10.1056/NEJMra1407298](https://doi.org/10.1056/NEJMra1407298); Saitz et al., JAMA 1994 — the symptom-triggered dosing trial. [PMID: 8046805](https://pubmed.ncbi.nlm.nih.gov/8046805/)
 
 - **Pearl:** If the patient is delirious or cannot report symptoms reliably, contact the treating team and use the unit’s monitoring pathway.
 
@@ -539,7 +539,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Withdrawal delirium (delirium tremens) has mortality up to 4% in hospitalized patients.
 
-- **Key paper:** Haber, NEJM 2025. [DOI: 10.1056/NEJMra2306511](https://doi.org/10.1056/NEJMra2306511)
+- **Key paper:** Haber, NEJM 2025 [DOI: 10.1056/NEJMra2306511](https://doi.org/10.1056/NEJMra2306511); Amato et al., Cochrane 2010 — benzodiazepines and withdrawal seizures. [DOI: 10.1002/14651858.CD005063.pub3](https://doi.org/10.1002/14651858.CD005063.pub3)
 
 - **Pearl:** Give thiamine promptly to patients at risk for Wernicke encephalopathy. If glucose is urgently needed, give it immediately. Thiamine and glucose may be given in either order or together.
 
@@ -569,7 +569,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Evidence:** Validated against CINA scale (Pearson r = 0.85). For buprenorphine initiation, guidelines put the start at roughly COWS ≥ 8–12 (ASAM's 2023 fentanyl guidance: ≥ 8 with at least one objective sign).
 
-- **Key paper:** Wesson & Ling, J Psychoactive Drugs 2003. [DOI: 10.1080/02791072.2003.10400007](https://doi.org/10.1080/02791072.2003.10400007)
+- **Key paper:** Wesson & Ling, J Psychoactive Drugs 2003 [DOI: 10.1080/02791072.2003.10400007](https://doi.org/10.1080/02791072.2003.10400007); Tompkins et al., Drug Alcohol Depend 2009 — validation against CINA. [DOI: 10.1016/j.drugalcdep.2009.07.001](https://doi.org/10.1016/j.drugalcdep.2009.07.001)
 
 - **Pearl:** COWS assesses **objective** signs (pupil size, pulse, gooseflesh, yawning) — it is more reliable than patient self-report for timing buprenorphine induction.
 
@@ -801,7 +801,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Answer:** ASPD requires age ≥18 AND evidence of conduct disorder with onset before age 15. Features include disregard for others' rights, deceitfulness, impulsivity, aggressiveness, and lack of remorse.
 
-- **Evidence:** Prevalence 2–4%; more common in males; tends to improve with advancing age.
+- **Evidence:** Lifetime prevalence is 2–4% in men and 0.5–1% in women. ASPD tends to improve with advancing age.
 
 - **Key paper:** Black, Can J Psychiatry 2015. [DOI: 10.1177/070674371506000703](https://doi.org/10.1177/070674371506000703)
 
@@ -891,11 +891,11 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 **82. What is the first-line treatment for ADHD?**
 
-- **Answer:** Stimulants (methylphenidate or amphetamine-based) are first-line for ages ≥6 and adults, with effect sizes ~1.0. For preschoolers (4–5), behavioral therapy is first-line.
+- **Answer:** Stimulants (methylphenidate or amphetamine-based) are first-line for ages ≥6 and adults. Clinician-rated effect sizes are about 1.0 for amphetamines and 0.8 for methylphenidate in children and adolescents, and 0.8 and 0.5 in adults. For preschoolers (4–5), behavioral therapy is first-line.
 
 - **Evidence:** >90% of patients show benefit from stimulants; ~40% respond to only one class (methylphenidate vs. amphetamine), so trial of both may be needed.
 
-- **Key paper:** Cortese, NEJM 2020. [DOI: 10.1056/NEJMra1917069](https://doi.org/10.1056/NEJMra1917069)
+- **Key paper:** Cortese, NEJM 2020 [DOI: 10.1056/NEJMra1917069](https://doi.org/10.1056/NEJMra1917069); Cortese et al., Lancet Psychiatry 2018 — network meta-analysis of effect sizes. [DOI: 10.1016/S2215-0366(18)30269-4](https://doi.org/10.1016/S2215-0366(18)30269-4)
 
 - **Pearl:** If a patient doesn't respond to methylphenidate, **try an amphetamine** (or vice versa) before concluding stimulants have failed — response is idiosyncratic between the two classes.
 
@@ -941,11 +941,11 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 **87. What is the difference between intellectual disability and autism spectrum disorder?**
 
-- **Answer:** Intellectual developmental disorder (intellectual disability) involves deficits in intellectual functioning (typically IQ about two SDs below the mean, ~65–75 allowing for measurement error) AND adaptive functioning, with severity set by adaptive functioning. ASD involves social communication deficits and restricted/repetitive behaviors regardless of IQ. They frequently co-occur (~30% of ASD cases).
+- **Answer:** Intellectual developmental disorder (intellectual disability) involves deficits in intellectual functioning (typically IQ about two SDs below the mean, ~65–75 allowing for measurement error) AND adaptive functioning, with severity set by adaptive functioning. ASD involves social communication deficits and restricted/repetitive behaviors regardless of IQ. They frequently co-occur.
 
-- **Evidence:** Nearly one-third of individuals with ASD have intellectual disability or minimal verbal ability.
+- **Evidence:** Estimates vary widely: 11–65% of school-age children with ASD are reported to have intellectual disability. Among US 8-year-olds with ASD who had cognitive data in 2020, it was 37.9%.
 
-- **Key paper:** Lord et al., Lancet 2018. [DOI: 10.1016/S0140-6736(18)31129-2](https://doi.org/10.1016/S0140-6736(18)31129-2)
+- **Key paper:** Lord et al., Lancet 2018 [DOI: 10.1016/S0140-6736(18)31129-2](https://doi.org/10.1016/S0140-6736(18)31129-2); Maenner et al., MMWR Surveill Summ 2023 — US surveillance. [DOI: 10.15585/mmwr.ss7202a1](https://doi.org/10.15585/mmwr.ss7202a1)
 
 - **Pearl:** Repetitive behaviors and stereotypies also occur in intellectual disability without ASD — the key differentiator is social communication that falls below what the child's general developmental level would predict.
 
@@ -997,9 +997,9 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 - **Answer:** Metabolic alkalosis and hypokalemia (from vomiting), dental enamel erosion, parotid gland enlargement, esophageal tears (Mallory-Weiss), Russell's sign (calluses on knuckles), and pseudo-Bartter syndrome.
 
-- **Evidence:** Suicide attempts occur in 31.4% of patients with bulimia nervosa.
+- **Evidence:** In a US national survey, 31.4% of adults with lifetime bulimia nervosa had attempted suicide.
 
-- **Key paper:** Attia & Walsh, JAMA 2025. [DOI: 10.1001/jama.2025.0132](https://doi.org/10.1001/jama.2025.0132)
+- **Key paper:** Attia & Walsh, JAMA 2025 [DOI: 10.1001/jama.2025.0132](https://doi.org/10.1001/jama.2025.0132); Udo et al., BMC Med 2019 — suicide attempts in eating disorders. [DOI: 10.1186/s12916-019-1352-3](https://doi.org/10.1186/s12916-019-1352-3)
 
 - **Pearl:** **Metabolic alkalosis + hypokalemia** in a young patient should raise suspicion for purging — this electrolyte pattern is the laboratory signature of self-induced vomiting.
 
@@ -1027,7 +1027,7 @@ Rapid rounds prep — nearly a hundred questions a resident or attending might a
 
 **95. Why does smoking affect clozapine and olanzapine levels?**
 
-- **Answer:** Smoking induces CYP1A2, which metabolizes clozapine and olanzapine. Smoking cessation can cause a rapid rise in drug levels (up to 50–70% increase), potentially causing toxicity.
+- **Answer:** Smoking induces CYP1A2, which metabolizes clozapine and olanzapine. Smoking cessation can cause a rapid rise in drug levels, potentially causing toxicity. In a study of 11 patients on stable clozapine doses, levels rose by a mean of about 72% after a hospital-wide smoking ban, or about 57% without the most extreme results (Meyer, J Clin Psychopharmacol 2001, [DOI: 10.1097/00004714-200112000-00005](https://doi.org/10.1097/00004714-200112000-00005)).
 
 - **Evidence:** In a 2014 meta-analysis, smokers had lower olanzapine and clozapine concentrations for the same dose than non-smokers. Dose adjustments are needed when patients start or stop smoking — this is a common inpatient scenario.
 
