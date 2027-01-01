@@ -353,6 +353,7 @@ step "unit — netlify preview gate"          python3 bin/check_preview_gate.py 
 # committed under bin/data/), so it runs for real: a retiring F-code fires BEFORE October 1.
 step "unit — source integrity"              python3 bin/check_source_integrity.py --self-test
 step "unit — review cadence"                python3 bin/check_review_cadence.py --self-test
+step "unit — tests about to expire"         python3 bin/expiring_tests.py --self-test
 # Same posture for the instrument-route sweep (INV-IR2's online half): the real run probes
 # every custodian site and is dev-only by its own docstring — flaky by nature, and Netlify
 # egress and the sandbox block those hosts. Only the SELF-TEST runs here, against a loopback
