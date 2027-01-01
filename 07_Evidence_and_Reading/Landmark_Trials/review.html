@@ -69,6 +69,8 @@ a{color:var(--accent-dark)}
 @media(max-width:600px){.bridge__steps{grid-template-columns:1fr}.bridge__steps li+li:before{content:"↓";top:-16px;left:50%}}
 .setrow{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.9rem;color:var(--text-mid)}
 .setrow input[type=range]{flex:1;accent-color:var(--primary)}
+.rounds ol{margin:10px 0 0;padding-left:1.3rem}.rounds li{margin:0 0 14px}.rounds li p{margin:0 0 5px}
+.rounds summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--accent-dark);font-weight:600}
 .linkrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}
 #reviewRestoreFile{max-width:100%}
 .chip{border:1px solid var(--border);background:var(--surface);color:var(--text-mid);border-radius:999px;padding:6px 13px;font-size:.84rem;cursor:pointer;text-decoration:none;font-family:inherit}
@@ -567,6 +569,13 @@ function reviewCorrectedCount(cards,stateCards,lane){
   });
   return n;
 }
+/* Bring to rounds: drill patients (RX#<drug>#patient-<id>) whose latest answer was a miss, newest miss
+   first, at most three. Read from this browser's own schedule; nothing is sent. Passing the card takes it off. */
+function reviewBringToRounds(cards,stateCards){
+  function state(c){return (stateCards&&stateCards[c.id])||{};}
+  return (cards||[]).filter(function(c){return !!c&&/^RX#[^#]+#patient-/.test(String(c.id))&&(state(c).lapses||0)>0&&!reviewCorrected(state(c));})
+    .sort(function(a,b){return (state(b).last||0)-(state(a).last||0)||(a.id<b.id?-1:1);}).slice(0,3);
+}
 /* ---------- end error correction ---------- */
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 
@@ -1017,6 +1026,7 @@ function App(){
   var pp=phasePolicy();
   var canStart=(m.due+m.newRemain)>0;
   var incomplete=selectedIncomplete;
+  var bring=reviewBringToRounds(cards,store.cards);
   return e("div",{className:"wrap"},head,announcement,conceptStatus!=="ready"?conceptNotice:null,articleNotice,practiceNotice,companionNotice,focusNotice?e("div",{className:"panel",role:"status"},focusNotice):null,nextDue,
     e("div",{className:"lead"},"Choose what to practice. Both lanes share one spaced-repetition schedule; answer before revealing, then rate your recall honestly."),
     e(DailyReadingReplay),
@@ -1049,6 +1059,13 @@ function App(){
       e("button",{className:"btn ghost",disabled:!canStart,onClick:function(){startQuick(10);}},"Quick 10"),
       e("button",{className:"btn primary",disabled:!canStart,onClick:function(){start(false);}}, canStart?("Review all — "+(m.due+m.newRemain)+" card"+((m.due+m.newRemain)===1?"":"s")+(lane==='all'?" · All due":"")):(incomplete?"Counts incomplete":"All caught up ✓")),
       lane==='all'?null:e("button",{className:"btn ghost",onClick:function(){start(true);}},"Study ahead")),
+    bring.length?e("section",{className:"panel rounds","aria-labelledby":"roundsTitle"},
+      e("h2",{id:"roundsTitle"},"Bring to rounds"),
+      e("p",{className:"muted"},(bring.length===1?"A made-up patient":"Made-up patients")+" from the medication drills that you missed last time. Ask about one on rounds. Only you can see this list; it stays in this browser."),
+      e("ol",null,bring.map(function(c){var right=c.o[correctIdx(c)]||{};
+        return e("li",{key:c.id},e("p",null,c.stem),e("p",null,e("strong",null,c.q)),
+          e("p",null,optOrder(c).map(function(i){return c.o[i].t;}).join(" \u00b7 ")),
+          e("details",null,e("summary",null,"Show the answer"),e("p",null,e("strong",null,right.t+". "),right.fb)));}))):null,
     e("div",{className:"panel"},
       e("h2",null,"How it works"),
       e("div",{className:"muted"},"Each question carries its own schedule. Answer, then grade: ",
