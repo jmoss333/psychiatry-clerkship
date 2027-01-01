@@ -425,7 +425,8 @@
         },
         "keyTraps": [
           "Other QT-prolonging agents",
-          "Anticholinergic stacking to treat EPS"
+          "Anticholinergic stacking to treat EPS",
+          "The decanoate injection label says it is not for children under 12."
         ]
       },
       "pearls": {
@@ -6106,7 +6107,7 @@
       "contraindications": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
         "Starting an MAOI within 14 days of stopping paroxetine",
-        "With pimozide or thioridazine"
+        "With pimozide or thioridazine. Some labels revised in 2026 add other QT-prolonging drugs that CYP2D6 clears"
       ],
       "boxedWarning": {
         "present": true,
@@ -11609,7 +11610,7 @@
           "pearls": [
             {
               "page": "14_Tracks/Resident/canon_200.md",
-              "quote": "**181.** Anthenelli et al., \"Neuropsychiatric Safety and Efficacy of Varenicline, Bupropion, and NRT (EAGLES),\" Lancet 2016 \u2014 Varenicline > bupropion > NRT > placebo; no excess NP AEs"
+              "quote": "**181.** Anthenelli et al., \"Neuropsychiatric Safety and Efficacy of Varenicline, Bupropion, and NRT (EAGLES),\" Lancet 2016 \u2014 Varenicline beat bupropion, nicotine patch and placebo; bupropion and patch each beat placebo; no significant increase in neuropsychiatric adverse events"
             }
           ],
           "familyExplainer.text": [
@@ -11836,13 +11837,13 @@
           "inpatientUses": [
             {
               "page": "14_Tracks/Resident/canon_200.md",
-              "quote": "**181.** Anthenelli et al., \"Neuropsychiatric Safety and Efficacy of Varenicline, Bupropion, and NRT (EAGLES),\" Lancet 2016 \u2014 Varenicline > bupropion > NRT > placebo; no excess NP AEs"
+              "quote": "**181.** Anthenelli et al., \"Neuropsychiatric Safety and Efficacy of Varenicline, Bupropion, and NRT (EAGLES),\" Lancet 2016 \u2014 Varenicline beat bupropion, nicotine patch and placebo; bupropion and patch each beat placebo; no significant increase in neuropsychiatric adverse events"
             }
           ],
           "adverseEffects.dangerous": [
             {
               "page": "14_Tracks/Resident/canon_200.md",
-              "quote": "**181.** Anthenelli et al., \"Neuropsychiatric Safety and Efficacy of Varenicline, Bupropion, and NRT (EAGLES),\" Lancet 2016 \u2014 Varenicline > bupropion > NRT > placebo; no excess NP AEs"
+              "quote": "**181.** Anthenelli et al., \"Neuropsychiatric Safety and Efficacy of Varenicline, Bupropion, and NRT (EAGLES),\" Lancet 2016 \u2014 Varenicline beat bupropion, nicotine patch and placebo; bupropion and patch each beat placebo; no significant increase in neuropsychiatric adverse events"
             }
           ],
           "adverseEffects.common": [
@@ -11854,7 +11855,7 @@
           "pearls": [
             {
               "page": "14_Tracks/Resident/canon_200.md",
-              "quote": "**181.** Anthenelli et al., \"Neuropsychiatric Safety and Efficacy of Varenicline, Bupropion, and NRT (EAGLES),\" Lancet 2016 \u2014 Varenicline > bupropion > NRT > placebo; no excess NP AEs"
+              "quote": "**181.** Anthenelli et al., \"Neuropsychiatric Safety and Efficacy of Varenicline, Bupropion, and NRT (EAGLES),\" Lancet 2016 \u2014 Varenicline beat bupropion, nicotine patch and placebo; bupropion and patch each beat placebo; no significant increase in neuropsychiatric adverse events"
             }
           ],
           "familyExplainer.text": [
@@ -12373,7 +12374,7 @@
         "Narcolepsy"
       ],
       "contraindications": [
-        "With an MAOI, or within 14 days of stopping one"
+        "With an MAOI, or within 14 days of stopping one. Some labels revised in 2026 add pheochromocytoma, now or in the past"
       ],
       "boxedWarning": {
         "present": true,
