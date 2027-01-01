@@ -246,12 +246,6 @@ test('a missed patient comes back in Daily Review as the same choice, and only a
   await page.getByRole('button', { name: 'Liver tests' }).click();
   await expect(page.getByText('Before the first dose: TSH').first()).toBeVisible();
 });
-  await page.getByRole('button', { name: 'All due · 1' }).click();
-  await page.getByRole('button', { name: /^Review all/ }).click();
-  await expect(page.getByText('Pinned patient starting lithium.')).toBeVisible();
-  await page.getByRole('button', { name: /Thyroid test/ }).click();
-  await expect(page.getByText('Before the first dose: TSH').first()).toBeVisible();
-});
 
 test('the two drills keep their own place while both are open', async ({ page, request, baseURL }) => {
   const data = await feed(request, baseURL);
