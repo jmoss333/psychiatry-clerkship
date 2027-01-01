@@ -29,19 +29,34 @@ for record in json.load(open("pharmacy.json", encoding="utf-8"))["records"]:
     out[record["id"]] = {"agent": public.public_record(record), "asks": asks}
 print(json.dumps(out))`], { cwd: new URL('..', import.meta.url), encoding: 'utf8', maxBuffer: 1 << 26 }));
 
-const shownToLearners = agent => learnerPage.rxSections(agent).flatMap(section => section.items).flatMap(item => item.danger ? Object.values(item.danger) : [item.text]).filter(Boolean);
-const shownToFaculty = record => [...learnerCard(record).sections.flatMap(section => section.items).flatMap(item => [item.text, ...(item.more ?? []).map(more => more.text)]),
-  ...reviewQuestions(record).map(question => question.ask)];
+// One item as its words: the label, the text, and for a dangerous effect how to recognize it and the first move.
+const words = item => item.danger ? [item.danger.name, item.danger.recognize, item.danger.firstMove].filter(Boolean).join(' | ')
+  : [item.label, item.text, ...(item.more ?? []).map(more => more.text)].filter(Boolean).join(' | ');
+const heading = title => title.toLowerCase().replace(/[^a-z]+/g, ' ').trim();
 
-test('everything the learner page shows of a card is on the sign-off page too', () => {
+test('the sign-off page shows each card in the learner page\'s sections, order and depth', () => {
   assert.ok(records.length > 40);
   for (const record of records) {
-    const agent = built[record.id].agent, faculty = new Set(shownToFaculty(record)), learners = shownToLearners(agent);
+    const agent = built[record.id].agent, card = learnerCard(record), learners = learnerPage.rxSections(agent);
     assert.ok(learners.length > 8, record.id);
-    for (const line of learners) assert.ok(faculty.has(line), `${record.id}: learners read "${line}", and the sign-off page does not show it. Add it to medication-card.mjs first.`);
-    const { boxedWarning, rems } = learnerCard(record);
-    if (agent.boxedWarning?.present) assert.ok(boxedWarning.includes(agent.boxedWarning.summary ?? ''), record.id);
-    assert.equal(rems, Boolean(agent.regulatory?.rems), record.id);
+    let last = -1;
+    for (const section of learners) {
+      if (section.key === 'asks') { assert.deepEqual(reviewQuestions(record).map(question => question.ask), section.items.map(item => item.text), record.id); continue; }
+      const at = card.sections.findIndex(mine => heading(mine.title) === heading(section.title)), mine = card.sections[at];
+      assert.ok(at > last, `${record.id}: "${section.title}" is missing from the sign-off page or out of order. Fix medication-card.mjs first.`);
+      last = at;
+      assert.equal(mine.resident === true, section.tier === 't2', `${record.id}: "${section.title}" is marked for the wrong learners`);
+      // Every line learners read, in their order. The sign-off page may show more, never less.
+      let next = 0;
+      const shown = mine.items.map(words);
+      for (const line of section.items.map(words)) {
+        const found = shown.indexOf(line, next);
+        assert.ok(found >= 0, `${record.id}: learners read "${line}" under "${section.title}", and the sign-off page does not show it there. Add it to medication-card.mjs first.`);
+        next = found + 1;
+      }
+    }
+    if (agent.boxedWarning?.present) assert.ok(card.boxedWarning.includes(agent.boxedWarning.summary ?? ''), record.id);
+    assert.equal(card.rems, Boolean(agent.regulatory?.rems), record.id);
   }
 });
 
@@ -57,11 +72,17 @@ test('a saved value is either on the card or listed as left out, never silently 
   assert.deepEqual(learnerCard(record).sections.map(section => section.title), ['What it is used for', 'Starting and titrating', 'Pearls: student']);
   assert.equal(learnerCard(record).sections[0].items[0].text, 'Shown. (off-label)');
   assert.ok(learnerCard(record).empty.includes('Do not use'));
+  // A boxed warning: shown on the card while it is marked present, listed as left out when it is not, and never lost.
+  assert.equal(notOnCard({ boxedWarning: { present: true, summary: 'Shown.' } }), undefined);
+  assert.deepEqual(notOnCard({ boxedWarning: { present: true, summary: 'Shown.', year: 2026 } }), { boxedWarning: { year: 2026 } });
+  assert.deepEqual(notOnCard({ boxedWarning: { present: false, summary: 'Kept.' } }), { boxedWarning: { present: false, summary: 'Kept.' } });
 });
 
 test('a card with missing or damaged parts still opens', () => {
   for (const record of [{}, { boxedWarning: { present: true } }, { fdaIndications: 'text', inpatientUses: [null], adverseEffects: { dangerous: [null, {}] }, attendingAsks: null },
-    { attendingAsks: ['Q'], retrieval: [{ askIndex: 0, revealFrom: ['gone.field[3].x'] }] }]) {
+    { attendingAsks: ['Q'], retrieval: [{ askIndex: 0, revealFrom: ['gone.field[3].x'] }] },
+    { monitoring: null, interactions: null, pearls: 'text', dosing: [], familyExplainer: null, boxedWarning: null, mechanism: null },
+    { attendingAsks: ['Q'], retrieval: [null, { askIndex: 0 }, { askIndex: 0, revealFrom: ['', null, 7] }] }]) {
     assert.doesNotThrow(() => { learnerCard(record); reviewQuestions(record); notOnCard(record); });
   }
   assert.equal(learnerCard({ boxedWarning: { present: true } }).boxedWarning, 'Present, with no summary recorded.');

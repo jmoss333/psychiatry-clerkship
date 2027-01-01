@@ -2,13 +2,15 @@
 // The learner page (pharmacy.html) owns that order. tests/medication-card.test.mjs runs its model on every card and
 // fails if it shows a word that is missing here, so add a section here first, then on the page.
 const list = value => Array.isArray(value) ? value : [];
+const part = value => value && typeof value === 'object' && !Array.isArray(value) ? value : {};
 const text = value => (typeof value === 'string' && value) || typeof value === 'number' ? [{ text: String(value) }] : [];
 const lines = value => list(value).flatMap(text);
 const labelled = pairs => pairs.flatMap(([label, value]) => text(Array.isArray(value) ? value.join(', ') : value).map(item => ({ label, ...item })));
 
 export function learnerCard(record) {
-  const { monitoring = {}, adverseEffects = {}, interactions = {}, populations = {}, flags = {}, pk = {}, dosing = {}, pearls = {} } = record;
-  const cyp = interactions.cyp ?? {}, resident = true;
+  const [monitoring, adverseEffects, interactions, populations, flags, pk, dosing, pearls] =
+    ['monitoring', 'adverseEffects', 'interactions', 'populations', 'flags', 'pk', 'dosing', 'pearls'].map(name => part(record[name]));
+  const cyp = part(interactions.cyp), resident = true;
   const sections = [
     { title: 'What it is used for', items: [...lines(record.fdaIndications).map(item => ({ label: 'FDA', ...item })),
       ...list(record.inpatientUses).flatMap(use => text(use?.use && `${use.use}${use.offLabel ? ' (off-label)' : ''}`))] },
@@ -40,7 +42,10 @@ export function learnerCard(record) {
 }
 
 // Each question with the lines it reveals, worded as build_rx_deck.py words them. No mapping: learners see it with no answer.
-const valueAt = (record, path) => path.match(/[^.[\]]+/g).reduce((value, name) => value?.[name], record);
+const valueAt = (record, path) => {
+  const names = typeof path === 'string' && path.match(/[^.[\]]+/g);
+  return names ? names.reduce((value, name) => value?.[name], record) : undefined;
+};
 function answer(value) {
   if (Array.isArray(value)) return value.flatMap(answer);
   if (!value || typeof value !== 'object') return value === undefined || value === null || value === '' ? [] : [String(value)];
@@ -50,11 +55,11 @@ function answer(value) {
 }
 export function reviewQuestions(record) {
   return list(record.attendingAsks).map((ask, index) => ({ ask,
-    answers: list(record.retrieval).filter(entry => entry.askIndex === index).flatMap(entry => entry.revealFrom).flatMap(path => answer(valueAt(record, path))) }));
+    answers: list(record.retrieval).filter(entry => entry?.askIndex === index).flatMap(entry => list(entry.revealFrom)).flatMap(path => answer(valueAt(record, path))) }));
 }
 
 // Saved values the learner card leaves out, in their saved shape. Whatever is not named here is listed, so a new field shows up by itself.
-const ON_CARD = ['generic', 'brands', 'class', 'boxedWarning', 'regulatory.rems', 'fdaIndications', 'inpatientUses.use', 'inpatientUses.offLabel',
+const ON_CARD = ['generic', 'brands', 'class', 'boxedWarning.present', 'boxedWarning.summary', 'regulatory.rems', 'fdaIndications', 'inpatientUses.use', 'inpatientUses.offLabel',
   'contraindications', 'mechanism.t1', 'monitoring.baseline', 'monitoring.ongoing', 'adverseEffects.dangerous.name', 'adverseEffects.dangerous.recognize',
   'adverseEffects.dangerous.firstMove', 'adverseEffects.common', 'interactions.keyTraps', 'interactions.cyp.substrateOf', 'interactions.cyp.inhibits',
   'interactions.cyp.induces', 'populations.pregnancy', 'populations.lactation', 'populations.geriatric', 'populations.renal', 'populations.hepatic',
@@ -64,6 +69,7 @@ const ON_CARD = ['generic', 'brands', 'class', 'boxedWarning', 'regulatory.rems'
 export function notOnCard(value, path = '') {
   if (ON_CARD.includes(path)) return undefined;
   if (!value || typeof value !== 'object') return value;
+  if (path === 'boxedWarning' && value.summary && value.present !== true) return value; // the card shows the text only while the warning is marked present
   const kept = Object.entries(value).map(([name, item]) => [name, notOnCard(item, Array.isArray(value) ? path : path ? `${path}.${name}` : name)])
     .filter(([, item]) => item !== undefined);
   if (!kept.length) return undefined;
