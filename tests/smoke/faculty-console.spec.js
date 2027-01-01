@@ -3822,6 +3822,36 @@ test.describe('individual medication review', () => {
     await expect(page.getByText('Every card that can be signed is signed.')).toBeVisible();
     await expect(next).toHaveCount(0);
   });
+  test('a signed card comes back when its label or its questions change after the signature', async ({ page }) => {
+    const signed = () => {
+      const start = syntheticMedicationSnapshot(), card = medicationView(start, 'Synthetic Faculty').items[0];
+      const confirmations = { card: true, sources: true, retrieval: true, labelEvidence: true };
+      const { registry } = prepareMedicationApproval(start, { action: 'pharmacy.attest', id: card.id, head: start.head, revision: card.revision, confirmations }, 'Synthetic Faculty', '2026-01-02');
+      return { ...start, registry: { ...start.registry, json: registry } };
+    };
+    const change = {
+      nothing: () => {},
+      label: s => { s.pins.json.agents['synthetic-one'].version = 2; },
+      questions: s => { s.registry.json.records[0].retrieval[0].revealFrom = ['mechanism']; },
+      'nothing, signed before label versions were saved': s => { delete s.registry.json.records[0].facultyReview.labelEvidence; },
+      'label, signed before label versions were saved': s => { const review = s.registry.json.records[0].facultyReview; delete review.labelEvidence; review.lastReviewed = '2025-12-31'; },
+    };
+    for (const [name, apply] of Object.entries(change)) {
+      await page.unrouteAll(); await page.goto('/medications.html'); await page.evaluate(() => sessionStorage.clear());
+      const snapshot = signed(); apply(snapshot); await medicationFixture(page, { snapshot, query: '?drug=synthetic-two' });
+      const what = name.split(',')[0], first = page.locator('#medication-picker option').first();
+      if (what === 'nothing') {
+        await expect(first, name).toHaveText('Synthetic medication one — card reviewed');
+        await expect(page.getByText('1 left to sign'), name).toBeVisible();
+        await expect(page.locator('#next-card'), name).toHaveCount(0);
+        continue;
+      }
+      await expect(first, name).toHaveText(`Synthetic medication one — sign again, ${what} changed`);
+      await expect(page.getByText('2 left to sign'), name).toBeVisible();
+      await page.locator('#next-card').click();
+      await expect(page.getByText(`Sign again: the ${what} changed after this card was signed`), name).toBeVisible();
+    }
+  });
   test('no other card can be opened while a signature is being saved', async ({ page }) => {
     let release; const fixture = await medicationFixture(page, { hold: new Promise(resolve => { release = resolve; }) });
     await confirmMedication(page);

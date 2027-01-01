@@ -533,7 +533,8 @@ the saved state. Nothing is approved by merely opening the page.
 
 **Next to sign** opens the next card that still needs a signature, in the order of the signing sheet
 (`SIGNING_ORDER` in `medications.mjs`; a card not named there comes last). It skips a card that
-cannot be signed yet. Like the menu, it only changes which card is open: every box starts unticked.
+cannot be signed yet. A signed card comes back when its questions change, or when its label moves to a
+version the signature does not cover (`changedSince`; the same rule as the label watch). Like the menu, it only changes which card is open: every box starts unticked.
 
 The server binds confirmation to one exact branch head, complete record and label
 receipt and pin. Missing or mismatched pins block approval. Any intervening commit requires reload and a fresh confirmation; it does

@@ -48,11 +48,20 @@ function dataNode(value) {
 function section(title, value, open = false) {
   const node = el('details'); if (open) node.open = true; node.append(el('summary', title), dataNode(value)); return node;
 }
+// What changed since a card whose text still matches its signature was signed, or ''. A signature covers one
+// label version, as in the label watch; one from before the version was saved covers labels dated up to that day.
+function changedSince({ record, reviewCurrent, retrievalCurrent, labelEvidence: now }) {
+  if (!reviewCurrent) return '';
+  const { labelEvidence: signed, lastReviewed = '' } = record.facultyReview;
+  const covered = signed ? ['setId', 'version', 'effectiveDate'].every(name => signed[name] === now[name]) : now.effectiveDate <= lastReviewed;
+  if (!covered) return 'label';
+  return record.retrieval?.length && !retrievalCurrent ? 'questions' : '';
+}
 // Cards still waiting for a signature that can take one, in signing order, and the one after the open card.
 function waiting(items, openId) {
   const rank = id => { const at = SIGNING_ORDER.indexOf(id); return at < 0 ? SIGNING_ORDER.length : at; };
   const ordered = [...items].sort((a, b) => rank(a.id) - rank(b.id)), open = ordered.findIndex(item => item.id === openId);
-  const left = ordered.filter(item => !item.reviewCurrent && !item.issues.length);
+  const left = ordered.filter(item => !item.issues.length && (!item.reviewCurrent || changedSince(item)));
   const others = left.filter(item => item.id !== openId);
   return { count: left.length, next: others.find(item => ordered.indexOf(item) > open) || others[0] || null };
 }
@@ -141,7 +150,7 @@ function render() {
   if (state.snapshot.needsSync) root.append(el('p', 'The library changed while your last signatures were on their way, so no card can be approved for the moment. This page catches up by itself at the top of the hour; reload it a few minutes after that. Everything you signed is kept.', { class: 'notice', role: 'alert' }));
   const pickerLabel = el('label', 'Medication', { for: 'medication-picker' }), picker = el('select', null, { id: 'medication-picker' });
   picker.disabled = state.busy;
-  for (const item of state.snapshot.items) picker.append(el('option', `${item.record.generic} — ${item.reviewCurrent ? 'card reviewed' : 'needs review'}`, { value: item.id }));
+  for (const item of state.snapshot.items) picker.append(el('option', `${item.record.generic} — ${changedSince(item) ? `sign again, ${changedSince(item)} changed` : item.reviewCurrent ? 'card reviewed' : 'needs review'}`, { value: item.id }));
   picker.value = state.selected; picker.addEventListener('change', () => openCard(picker.value));
   pickerLabel.append(picker); controls.prepend(pickerLabel);
   const { count, next } = waiting(state.snapshot.items, state.selected), line = el('p', null, { class: 'next' });
@@ -149,7 +158,7 @@ function render() {
   line.append(el('span', count ? `${count} left to sign` : 'Every card that can be signed is signed.', { class: 'muted' })); root.append(line);
   const item = state.snapshot.items.find(row => row.id === state.selected); if (!item) { root.append(el('p', 'No medications are available.')); return; }
   const layout = el('div', null, { class: 'review-layout' }), card = el('article', null, { class: 'panel' }), confirm = el('section', null, { class: 'panel', 'aria-label': 'Confirm medication review' });
-  card.append(el('h2', item.record.generic, { id: 'medication-heading', tabindex: '-1' }), el('p', item.reviewCurrent ? 'Card review matches its saved judgment fields' : 'Card needs review', { class: 'stamp' }));
+  card.append(el('h2', item.record.generic, { id: 'medication-heading', tabindex: '-1' }), el('p', changedSince(item) ? `Sign again: the ${changedSince(item)} changed after this card was signed` : item.reviewCurrent ? 'Card review matches its saved judgment fields' : 'Card needs review', { class: 'stamp' }));
   card.append(el('p', `Selected label: ${item.record.dailymedSetId || 'not recorded'} · ${item.record.labelVersionDate || 'date not recorded'}`, { class: 'muted' }));
   for (const [name, value] of Object.entries(item.record)) {
     if (['generic', 'facultyReview', 'retrieval', 'provenance'].includes(name)) continue;
