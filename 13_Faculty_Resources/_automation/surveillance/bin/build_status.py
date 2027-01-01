@@ -196,7 +196,7 @@ def compute(history_dir, reviewed_path, issues_path=None):
     cad[reg["resource_intake"]["job"]] = reg["resource_intake"]["cadence"]
     # evidence-watch stamps one id per channel (run_evidence_watch.py CHANNEL_*), weekly.
     for channel in ("evidence-watch:pubmed", "evidence-watch:openfda-label",
-                    "evidence-watch:openfda-enforcement"):
+                    "evidence-watch:openfda-other-labels", "evidence-watch:openfda-enforcement"):
         cad[channel] = "weekly"
     for sid, ts in sorted(last_run.items()):
         age = _days_since(ts)
