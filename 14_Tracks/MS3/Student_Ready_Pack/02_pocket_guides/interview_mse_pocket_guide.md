@@ -191,6 +191,7 @@ Example:
   <header class="ni-head">
     <p class="ni-label">Fictional bedside interview · Thought process</p>
     <h3 id="ni-title">Did they come back to the question?</h3>
+    <img class="ni-portrait" src="illustrations/nico-portrait.webp" width="480" height="480" alt="Painted portrait of Nico">
     <p class="ni-setting">Thursday afternoon on the unit. You’re interviewing Nico about his trip to the ED this morning.</p>
   </header>
   <figure class="ni-board">
