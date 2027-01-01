@@ -340,6 +340,94 @@ class LabelTests(TempDirCase):
             "a failed read never overwrites a baseline")
 
 
+def other_label(labeler, text, set_id, generic="DIAZEPAM"):
+    return {"set_id": set_id, "effective_time": "20251001", "contraindications": [text],
+            "openfda": {"generic_name": [generic], "manufacturer_name": [labeler]}}
+
+
+class OtherLabelsTests(TempDirCase):
+    """The card's own label can be shorter than the labels on the shelf (2026-12-31)."""
+
+    OLD = "Diazepam tablets are contraindicated in patients with acute narrow-angle glaucoma."
+    NEW = OLD + " They are also contraindicated in patients with myasthenia gravis."
+
+    def setUp(self):
+        super().setUp()
+        self.cfg = config()
+        self.item = drug_item("diazepam", ("diazepam",), "own-set")
+        self.item.update(label_names=["diazepam"], combinations=False)
+
+    def look(self, *labels):
+        fetch = FakeFetch([(lambda u: "label.json" in u, {"results": list(labels)})])
+        out = W.collect_other_labels([self.item], self.cfg, fetch, self.baselines,
+                                     {"diazepam": (["pharmacy.json"], 1)}, NOW)
+        self.assertIn("sort=effective_time:desc", fetch.urls[0])
+        return out
+
+    def test_first_look_is_a_silent_baseline(self):
+        findings, receipt, failures = self.look(other_label("A", self.NEW, "a"),
+                                                other_label("B", self.NEW, "b"))
+        self.assertEqual((findings, failures), ([], []))
+        self.assertEqual(receipt["items"]["diazepam"], {"status": "baseline-established", "labels": 2})
+
+    def test_a_new_contraindication_on_two_companies_labels_opens_one_p1(self):
+        self.look(other_label("A", self.OLD, "a"), other_label("B", self.OLD, "b"))
+        labels = (other_label("A", self.NEW, "a"), other_label("B", self.NEW, "b"))
+        findings, _receipt, _failures = self.look(*labels)
+        self.assertEqual([f["severity"] for f in findings], ["P1"])
+        self.assertEqual(schema_errors(findings[0]), [])
+        self.assertIn("2 of 2", findings[0]["summary"])
+        self.assertIn("myasthenia gravis", findings[0]["summary"])
+        self.assertIn("set a", findings[0]["evidence"]["diff_excerpt"])
+        self.assertEqual(self.look(*labels)[0], [], "the same words must not be reported twice")
+
+    def test_one_company_waits_and_still_counts_when_a_second_follows(self):
+        self.look(other_label("A", self.OLD, "a"), other_label("B", self.OLD, "b"))
+        one = (other_label("A", self.NEW, "a"), other_label("A", self.NEW, "a2"),
+               other_label("B", self.OLD, "b"))
+        self.assertEqual(self.look(*one)[0], [], "one company's repackaged labels are one voice")
+        self.assertEqual(len(self.look(other_label("A", self.NEW, "a"),
+                                       other_label("B", self.NEW, "b"))[0]), 1)
+
+    def test_the_pinned_label_and_combination_products_are_not_other_labels(self):
+        self.look(other_label("A", self.OLD, "a"))
+        rows = (other_label("A", self.NEW, "own-set"),
+                other_label("B", self.NEW, "b", "DIAZEPAM AND EXAMPLOL"),
+                other_label("C", self.NEW, "c", "DIAZEPAM, EXAMPLOL"))
+        self.assertEqual(self.look(*rows)[0], [])
+        self.item["combinations"] = True
+        self.assertEqual(len(self.look(*rows)[0]), 1)
+
+    def test_what_the_cards_own_label_already_says_is_not_news(self):
+        self.look(other_label("A", self.OLD, "a"))
+        W._write_json(os.path.join(self.baselines, "openfda-label", "diazepam.json"),
+                      {"sections": {"contraindications": {"text": self.NEW}}})
+        self.assertEqual(self.look(other_label("A", self.NEW, "a"),
+                                   other_label("B", self.NEW, "b"))[0], [])
+
+    def test_dosage_forms_are_noise_and_near_spellings_are_not(self):
+        words = W.contraindication_words("Tablets, oral solution, extended-release: hypotension")
+        self.assertEqual(words, {"hypotension"})
+        self.assertEqual(W.new_contraindications(
+            [("A", "a", "hypertension"), ("B", "b", "hypertension")], words, 2)[0], {"hypertension"})
+
+    def test_unreachable_api_leaves_the_baseline_alone(self):
+        self.look(other_label("A", self.OLD, "a"))
+        fetch = FakeFetch([(lambda u: True, W.Unavailable("HTTP 500"))])
+        findings, receipt, failures = W.collect_other_labels(
+            [self.item], self.cfg, fetch, self.baselines, {"diazepam": ([], 0)}, NOW)
+        self.assertEqual((findings, receipt["failed"], failures), ([], 1, ["diazepam"]))
+        self.assertEqual(len(self.look(other_label("A", self.NEW, "a"),
+                                       other_label("B", self.NEW, "b"))[0]), 1)
+
+    def test_every_taught_medication_is_asked_about(self):
+        items = [i for i in W.derive_items(self.cfg, W.load_pharmacy()) if i["kind"] == "drug"]
+        self.assertTrue(all(i["label_names"] for i in items))
+        by_id = {i["id"]: i for i in items}
+        self.assertTrue(by_id["buprenorphine"]["combinations"])
+        self.assertEqual(by_id["nicotine-replacement"]["label_names"], ["nicotine"])
+
+
 class RecallTests(TempDirCase):
     def test_class_i_is_p1_other_p2_and_seen_recalls_do_not_repeat(self):
         cfg = only(config(), recalls=True)

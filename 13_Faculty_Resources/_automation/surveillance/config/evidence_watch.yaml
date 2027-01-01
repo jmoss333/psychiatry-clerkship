@@ -107,6 +107,16 @@ openfda:
   revision_only: P2
   # A set id openFDA no longer returns: routed to a person, never silenced.
   set_id_not_found: P2
+  # The other current labels for the same drug (injections, generics). A contraindication
+  # none of them used before, once `min_labelers` different companies carry it, opens an
+  # issue. The newest `limit` labels are read. The first look is the baseline, silent: on
+  # 2026-12-31 every existing difference was read by hand and put on the card or left off
+  # with a reason. P1, not P0: it may be a product the unit never uses.
+  other_labels:
+    enabled: true
+    min_labelers: 2
+    limit: 100
+    severity: P1
   enforcement:
     enabled: true
     days: 8
@@ -117,6 +127,8 @@ pharmacy:
   enabled: true
   # Per-record overrides keyed by pharmacy.json `id`. `terms` replace the default
   # (the generic name before any parenthesis). `skip: true` removes the record.
+  # `label_names` are the names openFDA lists the drug under, when `terms` would miss it;
+  # `combinations: true` keeps labels that name two drugs, for a drug taught as a pair.
   overrides:
     lithium:
       terms: [lithium]
@@ -124,8 +136,13 @@ pharmacy:
       terms: [valproate, divalproex, valproic acid]
     buprenorphine:
       terms: [buprenorphine]
+      combinations: true
     nicotine-replacement:
       terms: [nicotine replacement]
+      label_names: [nicotine]
+    xanomeline-trospium:
+      label_names: [xanomeline]
+      combinations: true
 
 # Curated high-signal topics. `query` is a raw PubMed term (publication-type
 # filter appended unless `publication_types` is given); `terms` drive the
