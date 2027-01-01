@@ -13,6 +13,12 @@ config/evidence_watch.yaml, ask two keyless public APIs what is NEW:
     Each watched section is whitespace-normalised and hashed; a hash that differs
     from the stored baseline is a finding (`change_type: modified`). The first
     examination of a label establishes its baseline and reports nothing.
+  * openFDA drug/label, by drug name — the contraindications of the OTHER current
+    labels for the same drug (injections, generics). The label a card is pinned to
+    can be shorter than the labels on the shelf: on 2026-12-31 the brand diazepam
+    label had dropped myasthenia gravis and sleep apnea while 58 of 62 oral labels
+    still listed them. Words those sections have never used before, once enough
+    labelers carry them, are a finding (`change_type: new`). First look = baseline.
   * openFDA drug/enforcement — recalls reported inside the window whose product
     description names the medication (`change_type: new`).
 
@@ -65,6 +71,7 @@ SEEN_CAP = 5000
 
 CHANNEL_PUBMED = "evidence-watch:pubmed"
 CHANNEL_LABEL = "evidence-watch:openfda-label"
+CHANNEL_OTHER = "evidence-watch:openfda-other-labels"
 CHANNEL_RECALL = "evidence-watch:openfda-enforcement"
 
 
@@ -162,6 +169,13 @@ def validate_config(cfg):
     _sev(fda.get("revision_only"), "openfda.revision_only", allow_none=True)
     _sev(fda.get("set_id_not_found"), "openfda.set_id_not_found")
     re.compile(fda.get("rems_pattern") or "")
+    other = fda.get("other_labels") or {}
+    if other.get("enabled"):
+        _sev(other.get("severity"), "openfda.other_labels.severity")
+        if not isinstance(other.get("min_labelers"), int) or not 1 <= other["min_labelers"] <= 20:
+            raise ValueError("evidence_watch.yaml: openfda.other_labels.min_labelers must be 1..20")
+        if not isinstance(other.get("limit"), int) or not 1 <= other["limit"] <= 100:
+            raise ValueError("evidence_watch.yaml: openfda.other_labels.limit must be 1..100")
     enf = fda.get("enforcement") or {}
     if enf.get("enabled"):
         _sev(enf.get("class_i"), "openfda.enforcement.class_i")
@@ -221,6 +235,8 @@ def derive_items(cfg, pharmacy_records):
                 "publication_types": None,
                 "set_id": rec.get("dailymedSetId") or None,
                 "label_version_date": rec.get("labelVersionDate") or None,
+                "label_names": list(override.get("label_names") or terms),
+                "combinations": bool(override.get("combinations")),
                 "affects": ["pharmacy.json"],
             })
     for topic in cfg.get("topics") or []:
@@ -636,6 +652,162 @@ def collect_labels(items, cfg, fetch, baseline_dir, affects_by_item, now):
     return findings, receipt, failures
 
 
+# ---------------------------------------------------------------- openFDA other labels
+_CONTRA_WORD = re.compile(r"[a-z][a-z']{3,}")  # hyphens split: "open-angle" is open + angle
+# Words that carry no contraindication on their own: grammar, dosage forms and the standard
+# allergy sentence. No conditions, drugs, ages or organs, ever. A word missing here costs one
+# reviewable issue; a word wrongly here hides a contraindication for good. For the same reason
+# there is no fuzzy matching: "hypotension" is one letter-pair from "hypertension".
+_CONTRA_BOILERPLATE = frozenset("""
+    also because been coadministration component components concomitant concomitantly
+    contraindicate contraindicated contraindication contraindications description drug drugs
+    each either following formulation formulations from have history including ingredient
+    ingredients into known other patient patients product products reported section should
+    such than that the their these they this those treated treatment used using were when
+    which with
+    capsule capsules concentrate delayed disintegrating dosage excipient excipients extended
+    immediate inactive injectable injection oral orally release solution suspension tablet
+    tablets
+    anaphylactic anaphylaxis angioedema hypersensitive hypersensitivity reaction reactions
+""".split())
+_COMBINATION = re.compile(r",|;|/| and ", re.I)
+
+
+def contraindication_words(text):
+    words = {w.strip("'") for w in _CONTRA_WORD.findall(
+        L.normalize_text(text).lower().replace("\u2019", "'"))}
+    return {w for w in words if len(w) > 3} - _CONTRA_BOILERPLATE
+
+
+def _contraindications(label):
+    raw = label.get("contraindications")
+    return L.normalize_text(" ".join(raw) if isinstance(raw, list) else (raw or ""))
+
+
+def other_labels(item, results):
+    """[(labeler, set id, contraindications text)] for the same drug, not its pinned label.
+
+    A combination product is another drug's label too, so it is skipped unless the config
+    says the taught medication is itself a combination.
+    """
+    rows = []
+    for label in results or []:
+        fda = label.get("openfda") or {}
+        names = " | ".join(fda.get("generic_name") or [])
+        text = _contraindications(label)
+        if not text or label.get("set_id") == item["set_id"]:
+            continue
+        if _COMBINATION.search(names) and not item["combinations"]:
+            continue
+        labeler = (fda.get("manufacturer_name") or ["unknown"])[0]
+        rows.append((labeler, str(label.get("set_id") or ""), text))
+    return rows
+
+
+def new_contraindications(rows, known, min_labelers):
+    """(words, sentences) that no earlier label used and enough labelers carry now (pure).
+
+    Its blind spot: a new contraindication written only in words these sections already used
+    ("liver" moving from an allergy note to a contraindication) does not register.
+    """
+    labelers = {}
+    for labeler, _set_id, text in rows:
+        for word in contraindication_words(text) - known:
+            labelers.setdefault(word, set()).add(labeler)
+    words = {w for w, who in labelers.items() if len(who) >= min_labelers}
+    sentences = []
+    for labeler, set_id, text in rows:
+        for part in re.split(r"(?<=[.;])\s+|\s*\u2022\s*", text):
+            hit = contraindication_words(part) & words  # one sentence per new idea
+            if hit and not any(hit <= seen for seen, *_ in sentences):
+                sentences.append((hit, part.strip(), labeler, set_id))
+    return words, sorted(sentences, key=lambda s: (-len(s[0]), len(s[1])))
+
+
+def collect_other_labels(items, cfg, fetch, baseline_dir, affects_by_item, now):
+    other = cfg["openfda"].get("other_labels") or {}
+    receipt = {"examined": 0, "failed": 0, "items": {}}
+    findings, failures = [], []
+    if not other.get("enabled"):
+        return findings, receipt, failures
+    for item in items:
+        if item["kind"] != "drug" or not item.get("label_names"):
+            continue
+        bpath = os.path.join(baseline_dir, "openfda-other-labels", f"{item['id']}.json")
+        prev = _read_json(bpath, None)
+        names = " OR ".join(f'openfda.generic_name:"{n}"' for n in item["label_names"])
+        # Newest first: a changed contraindication shows up in the newest labels.
+        url = (_openfda_url("label.json", f"({names}) AND _exists_:contraindications",
+                            other["limit"]) + "&sort=effective_time:desc")
+        try:
+            results = fetch(url)["results"]
+        except NoMatches:
+            results = []
+        except (Unavailable, KeyError, TypeError) as exc:
+            receipt["failed"] += 1
+            receipt["items"][item["id"]] = {"status": "failed", "error": str(exc)[:120]}
+            failures.append(item["id"])
+            continue
+        receipt["examined"] += 1
+        rows = other_labels(item, results)
+        status = {"status": "baseline-established", "labels": len(rows)}
+        if prev is None:
+            known = set().union(*(contraindication_words(t) for _l, _s, t in rows)) if rows else set()
+        else:
+            known = set(prev.get("words") or [])
+            # What the card's own label says is the pinned-label channel's business.
+            pinned = _read_json(os.path.join(baseline_dir, "openfda-label", f"{item['id']}.json"), {})
+            own = ((pinned.get("sections") or {}).get("contraindications") or {}).get("text") or ""
+            words, sentences = new_contraindications(
+                rows, known | contraindication_words(own), other["min_labelers"])
+            status["status"] = f"new:{other['severity']}" if words else "unchanged"
+            if words:
+                findings.append(_other_labels_finding(item, other["severity"], words, sentences,
+                                                      rows, affects_by_item[item["id"]], now))
+                known |= words
+        receipt["items"][item["id"]] = status
+        _write_json(bpath, {"checked_at": now, "labels": len(rows), "words": sorted(known)})
+    return findings, receipt, failures
+
+
+def _other_labels_finding(item, severity, words, sentences, rows, affects_total, now):
+    affects, total = affects_total
+    source_id = f"openfda:{item['id']}"
+    fp = L.fingerprint(source_id, "new", "other-labels:" + L.sha16("|".join(sorted(words))))
+    carrying = sum(1 for _l, _s, text in rows if contraindication_words(text) & words)
+    first = L.sanitize_crawled_text(sentences[0][1], 160)
+    excerpt = "\n".join(f"+{L.sanitize_crawled_text(text, 300)} ({L.sanitize_crawled_text(who, 40)}, "
+                        f"set {L.sanitize_crawled_text(set_id, 40)})"
+                        for _hit, text, who, set_id in sentences[:6])
+    return {
+        "finding_id": fp,
+        "fingerprint": fp,
+        "job": JOB,
+        "source_id": source_id,
+        "source_name": f"openFDA, other labels for the same drug — {item['label']}",
+        "source_url": ("https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid="
+                       + urllib.parse.quote(sentences[0][3], safe="-")),
+        "source_type": "api",
+        "modality": "full_text",
+        "detected_at": now,
+        "change_type": "new",
+        "severity": severity,
+        "summary": (f"{item['label']}: {carrying} of {len(rows)} other current labels list "
+                    f"something under contraindications this watch had not seen before — {first}"),
+        "evidence": {"diff_excerpt": excerpt},
+        "affects": affects,
+        "recommended_action": (
+            f"Read the quoted sentences against pharmacy.json record '{item['id']}'. If a trainee "
+            "could meet that product, name it in the card's \"Do not use\" list with the labels it "
+            "comes from (label_contraindications.json, `otherLabels`). If it is wording only, or a "
+            "use the unit does not have, close with a note. The watcher changes nothing."
+            + (f" {total - len(affects)} further matching page(s) not listed."
+               if total > len(affects) else "")),
+        "status": "new",
+        "disposition": "needs-judgment",
+    }
+
+
 # ---------------------------------------------------------------- openFDA enforcement
 def collect_recalls(items, cfg, fetch, baseline_dir, affects_by_item, now, today):
     enf = cfg["openfda"].get("enforcement") or {}
@@ -754,6 +926,9 @@ def run(cfg, items, fetch, page_texts, baseline_dir=DEFAULT_BASELINE_DIR, now=No
     if cfg["openfda"].get("enabled", True):
         channels.append((CHANNEL_LABEL, "openFDA drug label API",
                          lambda: collect_labels(items, cfg, fetch, baseline_dir, affects_by_item, now)))
+        channels.append((CHANNEL_OTHER, "openFDA drug label API (other labels)",
+                         lambda: collect_other_labels(items, cfg, fetch, baseline_dir,
+                                                      affects_by_item, now)))
         channels.append((CHANNEL_RECALL, "openFDA drug enforcement API",
                          lambda: collect_recalls(items, cfg, fetch, baseline_dir,
                                                  affects_by_item, now, today)))

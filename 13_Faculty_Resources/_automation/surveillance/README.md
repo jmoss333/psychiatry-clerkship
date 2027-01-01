@@ -184,6 +184,12 @@ event from a synthetic openFDA fixture and asserts it files as **P0**.
 - **openFDA** (keyless): the pinned label's watched sections are hashed against
   `history/baselines/evidence-watch/openfda-label/<id>.json`; the first look establishes a
   baseline and reports nothing. Recalls come from `drug/enforcement`.
+- **The other labels for the same drug** (injections, generics) are read weekly too, newest
+  100 first. When two companies' contraindications sections use words that no such label had
+  used before, one P1 issue quotes the sentence. It exists because a card can match its own
+  label and still miss what the product on the shelf says (2026-12-31: brand diazepam against
+  58 of 62 oral labels). Baselines: `history/baselines/evidence-watch/openfda-other-labels/`.
+  Blind spot: a new contraindication written only in words already used there.
 - **Severity is config** (`evidence_watch.yaml`), pending owner decisions: D-F10-1
   (boxed warning / contraindication / REMS-language change = P0), D-F10-2 (PubMed P1
   allowlist; everything else P2 digest), D-F10-3 (no AI summaries — none are made).
