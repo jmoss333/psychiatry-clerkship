@@ -11497,9 +11497,19 @@ test('Build my plan goes from This week to a plan that updates with practice, an
   await expect(page.locator('#planRoot')).toBeVisible();
   await expect(page.locator('#planRoot .fd-planarea.is-start')).toHaveCount(1);
   const stored=await page.evaluate(()=>localStorage.getItem('cw_plan_v1'));
-  // Later practice answers the missed question correctly: nothing is flagged, and no retake was needed.
-  await page.evaluate(id=>{const bank=JSON.parse(localStorage.getItem('cw_qb_v1'));bank[id].correct=true;localStorage.setItem('cw_qb_v1',JSON.stringify(bank));},pool[0].id);
-  await page.goBack();await expect(card).toBeVisible();await card.click();
+  // Back then Forward is ordinary Progress, and the card opens the plan again.
+  await page.goBack();await expect(card).toBeVisible();
+  await page.goForward();await expect(page.locator('#pgRoot')).toBeVisible();
+  await page.goBack();await card.click();await expect(page.locator('#planRoot')).toBeVisible();
+  // Answer the missed question correctly in the real practice tool: nothing stays flagged, no retake.
+  await page.locator('.fd-plannext [data-practice]').click();
+  await expect(page).toHaveURL(/tool=question-bank-practice\.html/);
+  const tool=page.frameLocator('iframe[src*="question-bank-practice"]');
+  await tool.locator('#redoMissesBtn').click();
+  await tool.locator('.conf-btn.likely').click();
+  await tool.locator(`.opt[data-key="${pool[0].options.find(o=>o.c).key}"]`).click();
+  await expect.poll(()=>page.evaluate(id=>JSON.parse(localStorage.getItem('cw_qb_v1'))[id].correct,pool[0].id)).toBe(true);
+  await page.locator('[data-fd-tab="today"]:visible').click();await card.click();
   await expect(page.locator('#planRoot')).toBeVisible();
   await expect(page.locator('#planRoot .fd-planarea.is-start')).toHaveCount(0);
   expect(await page.evaluate(()=>localStorage.getItem('cw_plan_v1'))).toBe(stored);
