@@ -163,6 +163,24 @@ test('one setting brings the earlier page back, and it stays', async ({ page, ba
   await expect(page.locator('.fd-five')).toBeVisible();
 });
 
+test('the plan is one row: it opens the placement, then says what to start with, and Back returns here', async ({ page, baseURL }, info) => {
+  await today(page, baseURL, info);
+  const row = page.locator('.fd-homerow[data-fd-progress="plan"]');
+  await expect(row).toContainText('Build my plan');
+  await row.click();
+  await expect(page).toHaveURL(/\?page=__progress__$/);
+  const pool = (await (await page.request.get(`${baseURL}/pretest_pool.json`)).json()).items;
+  for (let i = 0; i < pool.length; i++) await page.locator(`.pt-opt[data-qi="${i}"][data-key="${pool[i].options.find((o) => !o.c).key}"]`).click();
+  await page.locator('[data-pt="submit"]').click();
+  await expect(page.locator('#ptRoot .fd-planarea.is-start li').first()).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('.fd-five'), 'Back is the page with the five').toBeVisible();
+  await expect(row).toContainText('Your focus this week');
+  await expect(row, 'every answer was wrong, so this week has somewhere to start').not.toContainText(/no answers yet|Nothing is flagged/);
+  await row.click();
+  await expect(page.locator('#planRoot')).toBeVisible();
+});
+
 test('the first screen offers 14 things to tap or fewer, and the rest is two taps away', async ({ page, baseURL }, info) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await today(page, baseURL, info);

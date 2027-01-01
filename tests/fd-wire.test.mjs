@@ -571,6 +571,7 @@ test('role, tab, back, home, search, change-week, progress, theme, tool layout, 
     route: '/', history: 'replace', effect: null,
   });
   assert.equal(F.fdDispatch({ 'data-fd-progress': '' }, {}, roleContext).effect.type, 'open-progress');
+  assert.deepEqual(F.fdDispatch({ 'data-fd-progress': 'plan' }, {}, roleContext).effect, { type: 'open-progress', view: 'plan' });
   assert.deepEqual(
     F.fdDispatch({ 'data-fd-theme': 'light' }, { theme: 'dark' }, roleContext).effect,
     { type: 'set-theme', mode: 'light' },

@@ -576,6 +576,20 @@
 .fd-starter__line{display:block;margin-top:var(--fd-space-1);font-size:var(--fd-font-sm);line-height:1.45;color:var(--fd-text-mid)}
 .fd-starter__go{flex:0 0 auto;font-size:var(--fd-font-sm);font-weight:600;color:var(--fd-teal-deep);white-space:nowrap}
 
+/* The plan card (fd_today.js fdPlanCard): the door to the placement and the plan. Outlined, no fill
+ * button: the Now card above keeps the only primary. */
+.fd-plancard{
+  display:flex;flex-wrap:wrap;align-items:center;gap:var(--fd-space-4) var(--fd-space-7);width:100%;min-height:44px;margin:var(--fd-space-7) 0 0;
+  padding:var(--fd-space-7) var(--fd-space-8);border:1px solid var(--fd-line);border-left:3px solid var(--fd-teal);border-radius:var(--fd-radius-md);
+  background:var(--fd-surface);text-align:left;font:inherit;color:var(--fd-text);cursor:pointer;
+}
+.fd-plancard:hover{border-color:var(--fd-line-hover);border-left-color:var(--fd-teal);background:var(--fd-callout)}
+.fd-plancard__body{flex:1 1 240px;min-width:0}
+.fd-plancard__kicker{display:block;font-size:var(--fd-font-sm);font-weight:700;color:var(--fd-teal-deep)}
+.fd-plancard__title{display:block;margin-top:var(--fd-space-1);font-size:var(--fd-font-lg);font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.fd-plancard__line{display:block;margin-top:var(--fd-space-1);font-size:var(--fd-font-sm);line-height:1.45;color:var(--fd-text-mid)}
+.fd-plancard__go{flex:0 0 auto;font-size:var(--fd-font-sm);font-weight:700;color:var(--fd-teal-deep);white-space:nowrap}
+
 /* Rotation edition: a compact chart-edge handoff, intentionally subordinate to Continue/setup. */
 .fd-edition-card{
   margin:-12px 0 18px;background:var(--fd-surface);border:1px solid var(--fd-line);

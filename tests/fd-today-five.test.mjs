@@ -105,6 +105,18 @@ test('the rows name only what this site ships, and rounds only when a patient wa
   assert.doesNotMatch(page({ five: five({ missed: 2 }) }, index([])), /Bring to rounds|Practice an interview/);
 });
 
+test('the plan has one row here, in the words of its state, and no second card', () => {
+  const row = (plan) => page({ plan }).match(/<button type="button" class="fd-homerow" data-fd-progress="plan">([\s\S]*?)<\/button>/);
+  const text = (plan) => row(plan)[1].replace(/<[^>]*>/g, '');
+  assert.equal(text({ status: 'build', weekCount: 4 }), 'Build my plan A short set of questions shows where to startOpen');
+  assert.equal(text({ status: 'ready', start: ['Mood', 'Safety'], unknown: ['Ethics'] }), 'Your focus this week Mood, SafetyOpen');
+  assert.equal(text({ status: 'ready', start: [], unknown: ['Ethics'] }), 'Your focus this week Ethics: no answers yetOpen');
+  assert.equal(text({ status: 'ready', start: [], unknown: [] }), 'Your focus this week Nothing is flaggedOpen');
+  assert.match(row({ status: 'ready', start: ['<b>'], unknown: [] })[1], /&lt;b&gt;/);
+  for (const plan of [null, undefined, {}]) assert.equal(row(plan), null);
+  assert.doesNotMatch(page({ plan: { status: 'build', weekCount: 4 } }), /fd-plancard/);
+});
+
 test('with no week set there is one row to set it, and the first-visit starters are under More', () => {
   const html = page({ week: undefined });
   assert.match(html, /<button type="button" class="fd-homerow" data-fd-change-week>[\s\S]{0,120}Set your rotation week/);
@@ -126,7 +138,7 @@ test('everything the earlier page offers is still on this one', () => {
     listeningHtml: '<div data-listening></div>', newCase: { slug: 'a.md', title: 'A case', date: '2099-01-01' },
     caseWeek: { n: 1, title: 'Case week', task: 'Do it', handoff: 'Say it', href: '?tool=x' },
     contentUpdates: [{ ref: 'b.md', updated: '2099-01-01' }], progressRaw: { 'b.md': { done: true, at: '2098-12-01' } }, pageSeen: {},
-    alsoRows: [{ kind: 'due', mark: 'due', count: 3, html: '<button data-due></button>' }],
+    alsoRows: [{ kind: 'due', mark: 'due', count: 3, html: '<button data-due></button>' }], plan: { status: 'build', weekCount: 2 },
   };
   const before = F.fdToday(index(), { week: 1, nowMs: FRIDAY, done: {}, ...state });
   const after = page({ ...state, primaryKind: 'five' });
