@@ -35,7 +35,7 @@ function world() {
   // eslint-disable-next-line no-new-func
   const { applyGrade } = new Function('Date', `var DAY = 86400000;\n${grader}\nreturn { applyGrade };`)(FakeDate);
   // eslint-disable-next-line no-new-func
-  const F = new Function('Date', `${lanes}\n${fixes}\nreturn { reviewCorrected, reviewCorrectedCount };`)(FakeDate);
+  const F = new Function('Date', `${lanes}\n${fixes}\nreturn { reviewCorrected, reviewCorrectedCount, reviewBringToRounds };`)(FakeDate);
   return { applyGrade, F, advance: (ms) => { now += ms; }, now: () => now };
 }
 const fresh = () => ({ ease: 2.5, ivl: 0, reps: 0, lapses: 0, due: 0, last: 0 });
@@ -95,6 +95,19 @@ test('only cards this page loaded count, filtered by lane', () => {
   assert.equal(w.F.reviewCorrectedCount(loaded, stateCards, 'all'), 3);
   assert.equal(w.F.reviewCorrectedCount(null, stateCards, 'all'), 0);
   assert.equal(w.F.reviewCorrectedCount(loaded, null, 'all'), 0);
+});
+
+test('Bring to rounds lists drill patients missed last time, newest first, three at most, until passed', () => {
+  const w = world(), ids = ['a', 'b', 'c', 'd'].map((x) => `RX#drug-${x}#patient-${x}`), state = {};
+  const list = (cards) => w.F.reviewBringToRounds(cards, state).map((c) => c.id);
+  const loaded = [...ids, 'RX#drug-a#boxed', 'AR-24#5', 'RX#drug-e#patient-e'].map((id) => ({ id }));
+  for (const id of [...ids, 'RX#drug-a#boxed', 'AR-24#5', 'RX#gone#patient-gone']) { state[id] = w.applyGrade(fresh(), 'Again'); w.advance(60_000); }
+  assert.deepEqual(list(loaded), [ids[3], ids[2], ids[1]], 'other cards, unseen patients and retired ones stay out');
+  state[ids[3]] = w.applyGrade(state[ids[3]], 'Good'); w.advance(60_000);
+  assert.deepEqual(list(loaded), [ids[2], ids[1], ids[0]], 'a patient passed since is off the list');
+  state[ids[3]] = w.applyGrade(state[ids[3]], 'Again');
+  assert.equal(list(loaded)[0], ids[3], 'and back on it if missed again');
+  for (const nothing of [[null, state], [loaded, null], [[null, {}], state]]) assert.deepEqual(w.F.reviewBringToRounds(...nothing), []);
 });
 
 test('no user-visible streak remains in Daily Review', () => {
