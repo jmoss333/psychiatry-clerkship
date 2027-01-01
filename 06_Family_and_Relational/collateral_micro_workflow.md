@@ -125,6 +125,7 @@ If nothing changed:
 <header>
     <p class="case-kicker">Collateral call · Bring it back to the team</p>
     <h3 id="nw-title">Which nights can we account for?</h3>
+    <img class="nw-portrait" src="illustrations/nico-portrait.webp" width="480" height="480" alt="Painted portrait of Nico">
     <p class="nw-intro">Thursday afternoon on the unit, Nico talks rapidly and keeps coming back to a work van. His dad brought him to the ED after Nico used the rent money for the deposit. Nico agrees you can ask his sister Luz and their dad what changed this week.</p>
     <p class="nw-signout"><strong>ED sign-out</strong>“No sleep for three nights. Assess for mania.”</p>
   </header>
