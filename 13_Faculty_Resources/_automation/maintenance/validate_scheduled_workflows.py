@@ -465,7 +465,7 @@ EXPECTED_STEP_INVENTORIES = {
 # Native true/false values stay typed, `on` stays a string, and action inputs
 # use runner-coerced string semantics. Pin comments are validated separately.
 EXPECTED_WORKFLOW_CONTRACT_DIGESTS = {
-    "surveillance-firecrawl.yml": "4845dc39a03fa1e80da9034f228c8a97e6e86e4ed803d7b09b35c582a3fe88dc",
+    "surveillance-firecrawl.yml": "b1f67e77a7e745d5159535f2f414601e87d4675e582c02d17eda857644c03dad",
     ESCALATION_FILE: (
         "c6db98eac6546a8002dfc81e0285ec07f7e430c17555fecb0adac5354c136996"
     ),

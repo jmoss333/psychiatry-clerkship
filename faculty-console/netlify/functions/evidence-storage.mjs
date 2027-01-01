@@ -1,6 +1,8 @@
 // Decode the collector's lossless envelope before applying faculty review rules.
 import {createHash} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
 const limit=64_000_000;
+const partLimit=1_000_000;
 const fields=new Set(['candidates','questionSnapshots','passages','diff','readings']);
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const bytes=value=>Buffer.byteLength(JSON.stringify(value),'utf8');
@@ -29,4 +31,32 @@ export function decodeEvidenceStorage(stored){
  }
  if(used.size!==parsed.size)fail();
  return state;
+}
+
+export async function loadEvidenceStorage(stored, readPart) {
+  if (stored?.storageVersion !== 2) return decodeEvidenceStorage(stored);
+  const {parts} = stored;
+  if (Object.keys(stored).sort().join(',') !== 'parts,storageVersion'
+      || !Array.isArray(parts) || !parts.length || parts.length > Math.ceil(limit / partLimit)) fail();
+  let total = 0;
+  for (const part of parts) {
+    if (!object(part) || Object.keys(part).sort().join(',') !== 'bytes,sha256'
+        || typeof part.sha256 !== 'string' || part.sha256.length !== 64 || !/^[0-9a-f]+$/.test(part.sha256)
+        || !Number.isInteger(part.bytes) || part.bytes < 1 || part.bytes > partLimit) fail();
+    total += part.bytes;
+  }
+  if (total > limit) fail();
+  const chunks = [];
+  const batchSize = 4;
+  for (let offset = 0; offset < parts.length; offset += batchSize) {
+    const batch = await Promise.all(parts.slice(offset, offset + batchSize).map(async part => {
+      const bytes = await readPart(part.sha256, part.bytes);
+      if (!(bytes instanceof Uint8Array) || bytes.byteLength !== part.bytes
+          || createHash('sha256').update(bytes).digest('hex') !== part.sha256) fail();
+      return bytes;
+    }));
+    chunks.push(...batch);
+  }
+  const decoded = gunzipSync(Buffer.concat(chunks, total), {maxOutputLength: limit});
+  return decodeEvidenceStorage(JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(decoded)));
 }

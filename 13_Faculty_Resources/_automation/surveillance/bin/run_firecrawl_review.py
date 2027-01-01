@@ -12,10 +12,10 @@ import sys
 import lib_surveillance as L
 import run_firecrawl_pilot as R
 from question_impact import scan_impacts
-from evidence_storage import encode_inbox, decode_inbox
+from evidence_storage import EXPANDED_LIMIT, LEGACY_INBOX_LIMIT, read_inbox, write_inbox
 from review_packets import merge_observation, validate_state
 
-STORAGE_LIMIT_BYTES = 8_000_000
+STORAGE_LIMIT_BYTES = LEGACY_INBOX_LIMIT
 STORAGE_WARNING_BYTES = 6_400_000  # 80%; advisory, never a faculty disposition.
 
 DEFAULT_STATE = Path(L.SURV_ROOT) / 'history/firecrawl/inbox.json'
@@ -45,16 +45,26 @@ def storage_capacity(path):
 
 
 def storage_message(capacity):
+    archive = (f" Compressed archive: {capacity['archiveBytes']:,} stored bytes in "
+               f"{capacity['partCount']} part(s) plus the manifest.") if 'archiveBytes' in capacity else ''
     return (f"Evidence storage: {capacity['usedBytes']:,} / {capacity['limitBytes']:,} bytes "
             f"({100 * capacity['usedBytes'] / capacity['limitBytes']:.1f}%); "
             f"{capacity['remainingBytes']:,} bytes remaining. "
             + ('Storage warning: at or above 80%. Arrange additional evidence storage before the limit is reached. '
                if capacity['status'] == 'warning' else '')
-            + 'All review evidence is retained. Storage status does not establish examination completeness or faculty approval.')
+            + 'All review evidence is retained. Storage status does not establish examination completeness or faculty approval.'
+            + archive)
 
 
-def report_storage(path):
-    capacity = storage_capacity(path)
+def report_storage(path, archive=None):
+    if archive is None:
+        capacity = storage_capacity(path)
+    else:
+        used = archive['logicalBytes']
+        warning = EXPANDED_LIMIT * 4 // 5
+        capacity = {'usedBytes': used, 'limitBytes': EXPANDED_LIMIT, 'warningBytes': warning,
+                    'remainingBytes': EXPANDED_LIMIT - used,
+                    'status': 'warning' if used >= warning else 'ok', **archive}
     message = storage_message(capacity)
     print(message)
     if os.environ.get('GITHUB_STEP_SUMMARY'):
@@ -83,7 +93,7 @@ def change_passages(row, prior):
 
 
 def collect(args):
-    previous = decode_inbox(json.loads(args.state.read_text())) if args.state.exists() else None
+    previous = read_inbox(args.state, allow_sharded=args.sharded_storage) if args.state.exists() else None
     if previous is not None:
         validate_state(previous)
     mode = 'fixture' if args.responses else 'live'
@@ -95,8 +105,8 @@ def collect(args):
         state['generatedAt'] = L.utcnow()
         state['failures'] = [{'sourceId': s, 'reason': 'FIRECRAWL_API_KEY is not configured'} for s in R.DEFAULT_IDS]
         validate_state(state)
-        atomic_json(args.state, encode_inbox(state), compact=True)
-        capacity = report_storage(args.state)
+        archive = write_inbox(args.state, state, sharded=args.sharded_storage)
+        capacity = report_storage(args.state, archive)
         atomic_json(args.out_dir / 'receipt.json', {'status': 'incomplete', 'requested': list(R.DEFAULT_IDS), 'examined': [], 'apiRequests': 0, 'storageCapacity': capacity})
         return 2
     cmd = [sys.executable, str(Path(__file__).with_name('run_firecrawl_pilot.py')), '--out-dir', str(args.out_dir / 'collection')]
@@ -153,8 +163,8 @@ def collect(args):
     if result.returncode not in (0, 1):
         state['failures'].append({'sourceId': 'collector', 'reason': 'Examination incomplete; inspect collection report'})
     validate_state(state)
-    atomic_json(args.state, encode_inbox(state), compact=True)
-    capacity = report_storage(args.state)
+    archive = write_inbox(args.state, state, sharded=args.sharded_storage)
+    capacity = report_storage(args.state, archive)
     atomic_json(args.out_dir / 'receipt.json', {'status': 'incomplete' if state['failures'] else 'complete',
         'requested': list(R.DEFAULT_IDS), 'examined': [r['source_id'] for r in report['results'] if r['status'] != 'unable-to-check'],
         'apiRequests': 0 if args.responses else len(R.DEFAULT_IDS), 'pendingPackets': len(state['packets']), 'storageCapacity': capacity})
@@ -173,6 +183,8 @@ def main():
     parser.add_argument('--out-dir', type=Path, required=True)
     parser.add_argument('--state', type=Path, default=DEFAULT_STATE)
     parser.add_argument('--responses', type=Path, help='Offline synthetic responses; cannot update live history')
+    parser.add_argument('--sharded-storage', action='store_true',
+                        help='Write the new inbox format after the compatible reader is verified')
     args = parser.parse_args()
     try:
         return collect(args)

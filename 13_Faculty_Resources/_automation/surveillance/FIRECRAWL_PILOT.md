@@ -178,15 +178,16 @@ separate `--state` path. Synthetic and live state cannot be combined. The facult
 endpoint refuses synthetic packets. Run `node --test tests/firecrawl-*.test.mjs`
 and the faculty evidence review suites before activation. Live activation requires
 a successful manual run and inspection of the authenticated inbox, separately from
-code merge and deployment. A state file exceeding 8 MB fails without truncation.
+code merge and deployment. Legacy single-file storage rejects writes over 8 MB.
 
 
 ### Storage capacity warning
 
-After saving the inbox, each run measures its actual stored byte size (including
-any compact-JSON fallback). At 6,400,000 bytes, 80% of the unchanged 8,000,000-byte
-limit, it emits an Actions warning and records used/remaining capacity in the run
-summary, `receipt.json` (`storageCapacity`), and faculty brief. The receipt also
+After saving the inbox, each run records capacity in the run summary,
+`receipt.json` (`storageCapacity`), and faculty brief. Legacy storage reports the
+stored size against 8,000,000 bytes. Sharded storage reports the logical inbox
+size against 64,000,000 bytes and gives the compressed stored size and part count
+separately. Each format emits an Actions warning at 80% of its limit. The receipt also
 reports capacity when a missing credential prevents examination; examination
 status remains incomplete. Capacity is operational information, not a new faculty
 packet or an approval. Nothing is pruned, dismissed, or marked reviewed.
@@ -208,21 +209,50 @@ the referenced field is absent from the stored state and restored on read.
 
 Both the Python collector and authenticated faculty reader verify checksums,
 reject missing or unused snapshots, duplicate/overwriting references, unsupported
-versions and paths, and cap reconstructed data at 64 MB. The stored inbox remains
-capped at 8 MB and is saved compactly. The capacity warning measures stored bytes.
+versions and paths, and cap reconstructed data at 64 MB. The legacy envelope
+remains capped at 8 MB on disk.
 A valid reconstruction has the same packet IDs, ordering, occurrence counts,
 supersession links, question snapshots, and all audit/extension fields. Faculty
 decisions stay in their separate ledger and are not rewritten by this migration.
 No packet is marked reviewed or removed to save space.
 
-Rollout: deploy the faculty reader from this revision before running the new
-collector against live history. The first successful collection converts storage
-automatically; legacy inboxes still read normally. Verify the reconstructed inbox
-against the previous exact report-branch commit, and compare the faculty decision
-ledger separately. A code rollback after conversion requires a reader that still
-supports the envelope; do not restore an old inbox over newer review evidence.
-For offline inspection use `evidence_storage.decode_inbox(json.loads(...))`.
-The original packet schema validates the reconstructed state, not the envelope.
+### Sharded inbox and rollout
+
+Storage version 2 keeps the same lossless payload inside a compressed archive.
+`inbox.json` becomes its manifest. The parts live in `inbox.json.parts/`, with
+each part bounded to 1,000,000 bytes and named for its SHA-256 digest. The new
+manifest replaces the old one only after all its parts are in place. The rolling
+report publisher includes the manifest and parts in one leased Git commit. The
+faculty reader verifies every part from that exact commit before reconstructing
+the inbox, and still reads plain files and shared-snapshot envelopes. The original
+packet schema validates the reconstructed state.
+
+The workflow writes legacy storage by default. After deploying and verifying the
+compatible faculty reader, an owner can set the repository Actions variable
+`FIRECRAWL_SHARDED_INBOX=true` to opt into sharded writes on a subsequent collection.
+The next write converts the existing history in place. Verify the retained packets,
+baselines, and audit fields against the prior report commit and the separate faculty
+disposition ledger. The variable also guards rollback. When it is unset and the
+inbox is already sharded, the collector stops before making a provider request.
+
+Offline rehearsal requires only a temporary copy of the exact report-branch
+`inbox.json` and any adjacent parts. The commands below convert that copy and make
+zero provider requests. The Python function `evidence_storage.read_inbox(Path(...))`
+returns the logical state for the before/after comparison.
+
+```sh
+python3 13_Faculty_Resources/_automation/surveillance/bin/evidence_storage.py \
+  --state /tmp/evidence-review/inbox.json --format sharded
+python3 13_Faculty_Resources/_automation/surveillance/bin/evidence_storage.py \
+  --state /tmp/evidence-review/inbox.json --format legacy
+```
+
+For a later authorized production rollback, first disable the sharded writer.
+Convert a copy of the **current** report, verify logical equality, and publish it
+through the normal leased report-branch flow before rolling back the reader.
+Legacy conversion refuses to replace an inbox that would exceed 8 MB. In that
+case keep the compatible reader and the current archive. Restoring an earlier
+report can lose decisions' packet targets or evidence added since that report.
 
 The authenticated faculty GET response is also losslessly compressed, inside an
 explicit `evidence-gzip-base64-v1` JSON envelope. The browser restores the complete

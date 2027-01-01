@@ -1,7 +1,7 @@
 // Used only behind attest.mjs authentication; no public function handler.
 import {reviewPriority,orderPackets} from '../../evidence-priority.mjs';
 import {createHash} from 'node:crypto';
-import {decodeEvidenceStorage} from './evidence-storage.mjs';
+import {loadEvidenceStorage} from './evidence-storage.mjs';
 import {itemRevision} from './qbank-actions.mjs';
 export const INBOX='13_Faculty_Resources/_automation/surveillance/history/firecrawl/inbox.json';
 export const DECISIONS='13_Faculty_Resources/evidence_review_decisions.json';
@@ -24,7 +24,15 @@ async function loadEvidence(repository){
  const [{json:stored},{json:decisions,sha:decisionRevision}]=await Promise.all([
   repository.read(INBOX,{ref:reportCommit,maxBytes:8_000_000}),
   repository.read(DECISIONS,{ref:head,maxBytes:2_000_000})]);
- let state;try{state=decodeEvidenceStorage(stored);}catch{fail('Evidence snapshot integrity check failed',503);}
+ let state;
+ try {
+  state = await loadEvidenceStorage(stored, async (digest, maxBytes) => {
+   const {bytes} = await repository.readRaw(`${INBOX}.parts/${digest}.part`, {ref: reportCommit, maxBytes});
+   return bytes;
+  });
+ } catch {
+  fail('Evidence snapshot integrity check failed',503);
+ }
  validState(state);
  if(decisions?.version!==1||!Array.isArray(decisions.decisions))fail('Review records unavailable',503);
  return {state,decisions,reportCommit,head,teachingCommit,decisionRevision};
