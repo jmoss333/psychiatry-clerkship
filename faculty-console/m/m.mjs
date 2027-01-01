@@ -188,6 +188,7 @@ function renderGate(message = '') {
   } }, [
     h('h1', { text: 'Faculty attestation' }),
     h('p', { text: 'Enter the shared faculty key. It stays in this tab and is cleared when the tab closes.' }),
+    h('p', {}, h('a', { href: '../teaching-planner.html', text: 'Teaching planner' })),
     h('label', { for: 'faculty-key', text: 'Faculty key' }),
     input,
     message ? h('p', { id: 'gate-message', class: 'field-error', role: 'alert', text: message }) : null,
@@ -269,6 +270,7 @@ function renderQueue() {
     bar('Faculty attestation'),
     h('div', { class: 'screen' }, [
       h('h2', { class: 'summary', text: 'Needs review' }),
+      h('p', { class: 'summary' }, h('a', { href: '../teaching-planner.html', text: 'Teaching planner' })),
       receiptNode(),
       h('p', { id: 'queue-counts', class: 'summary', role: 'status', text: queueCountsText() }),
       state.message ? h('p', { class: 'field-error summary', role: 'alert', text: state.message }) : null,
