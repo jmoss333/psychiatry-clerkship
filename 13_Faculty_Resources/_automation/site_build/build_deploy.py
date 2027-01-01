@@ -887,6 +887,18 @@ if _spa_t.count(_content_updates.NEEDLE)!=1:
     raise SystemExit(1)
 _spa_t=_spa_t.replace(_content_updates.NEEDLE,_content_updates.inline(OUT+"/content"))
 print("content updates (ms3): %d marked page(s)"%len(_content_updates.derive(OUT+"/content")))
+# Today's "One patient today" row (fd_today.js fdDailyPatient): the pharmacy page's own drill patients
+# whose drug cards are all signed in the feed written above. Words stay in the page; see the module.
+import daily_patients as _daily_patients
+if _spa_t.count(_daily_patients.NEEDLE)!=1:
+    print("BUILD ABORTED — FD_DAILY_PATIENTS needle missing or duplicated in spa_index.html")
+    raise SystemExit(1)
+try:
+    _spa_t=_spa_t.replace(_daily_patients.NEEDLE,_daily_patients.inline(OUT+"/pharmacy_public.json"))
+    print("patient of the day: %d eligible"%len(_daily_patients.build(OUT+"/pharmacy_public.json")))
+except ValueError as _dp_err:
+    print("BUILD ABORTED —",_dp_err)
+    raise SystemExit(1)
 # "Check yourself" inside a reading (fd_reading_question.js): placements from
 # reading_questions.json, words from the released bank only. Checked against the BUILT pages, so a
 # renamed heading aborts here instead of quietly losing the question.
