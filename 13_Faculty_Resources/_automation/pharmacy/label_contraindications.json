@@ -1,5 +1,1752 @@
 {
   "schemaVersion": 1,
-  "description": "The contraindications statements of the exact label each medication card is pinned to, in the label's words. check_contraindications.py holds each card's \"Do not use\" list to them. Empty until the cards carry the list.",
-  "agents": {}
+  "description": "The contraindications statements of the exact label each medication card is pinned to, in the label's words. check_contraindications.py holds each card's \"Do not use\" list to them. `otherLabels` records what other current labels of the same drug add, with where it was read; the check does not verify that part. `otherSections` records a card line that comes from another section of the same label.",
+  "agents": {
+    "acamprosate": {
+      "sections": {
+        "4": "be4df630ad6cfc7d",
+        "4.1": "b0a8a07b9ff9b111",
+        "4.2": "1191fcf6efdb00ef"
+      },
+      "lines": [
+        "Severe renal impairment (creatinine clearance 30 mL/min or below)"
+      ],
+      "statements": [
+        {
+          "quote": "Acamprosate calcium is contraindicated in patients who previously have exhibited hypersensitivity to acamprosate calcium or any of its components.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        },
+        {
+          "quote": "Acamprosate calcium is contraindicated in patients with severe renal impairment (creatinine clearance of ≤30 mL/min).",
+          "card": [
+            "severe renal impairment"
+          ]
+        }
+      ]
+    },
+    "aripiprazole": {
+      "sections": {
+        "4": "9ad3a8b074ea6397"
+      },
+      "statements": [
+        {
+          "quote": "ABILIFY is contraindicated in patients with a history of a hypersensitivity reaction to aripiprazole.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        },
+        {
+          "quote": "Reactions have ranged from pruritus/urticaria to anaphylaxis.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        }
+      ]
+    },
+    "benztropine": {
+      "sections": {
+        "CONTRAINDICATIONS SECTION": "0e82dfeedd88f955"
+      },
+      "lines": [
+        "Children under 3 years"
+      ],
+      "statements": [
+        {
+          "quote": "Hypersensitivity to benztropine mesylate tablets.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        },
+        {
+          "quote": "Because of its atropine-like side effects, this drug is contraindicated in pediatric patients under three years of age, and should be used with caution in older pediatric patients.",
+          "card": [
+            "under 3 years"
+          ]
+        }
+      ]
+    },
+    "buprenorphine": {
+      "sections": {
+        "4": "4f43c7896ee05a7c"
+      },
+      "lines": [
+        "Past hypersensitivity to buprenorphine or naloxone"
+      ],
+      "statements": [
+        {
+          "quote": "SUBOXONE sublingual film is contraindicated in patients with a history of hypersensitivity to buprenorphine or naloxone as serious adverse reactions, including anaphylactic shock, have been reported.",
+          "card": [
+            "buprenorphine or naloxone"
+          ]
+        }
+      ]
+    },
+    "bupropion": {
+      "sections": {
+        "4": "bd9cee48b9f1080e"
+      },
+      "lines": [
+        "Seizure disorder",
+        "Current or past bulimia or anorexia nervosa",
+        "Abrupt stopping of alcohol, benzodiazepines, barbiturates or antiepileptic drugs",
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping bupropion"
+      ],
+      "statements": [
+        {
+          "quote": "Wellbutrin XL is contraindicated in patients with seizure disorder.",
+          "card": [
+            "seizure disorder"
+          ]
+        },
+        {
+          "quote": "Wellbutrin XL is contraindicated in patients with a current or prior diagnosis of bulimia or anorexia nervosa as a higher incidence of seizures was observed in such patients treated with Wellbutrin XL.",
+          "card": [
+            "bulimia or anorexia"
+          ]
+        },
+        {
+          "quote": "Wellbutrin XL is contraindicated in patients undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates, and antiepileptic drugs.",
+          "card": [
+            "abrupt stopping of alcohol, benzodiazepines, barbiturates or antiepileptic"
+          ]
+        },
+        {
+          "quote": "The use of MAOIs (intended to treat psychiatric disorders) concomitantly with Wellbutrin XL or within 14 days of discontinuing treatment with Wellbutrin XL is contraindicated.",
+          "card": [
+            "With an MAOI",
+            "Starting an MAOI within 14 days of stopping bupropion"
+          ]
+        },
+        {
+          "quote": "There is an increased risk of hypertensive reactions when Wellbutrin XL is used concomitantly with MAOIs.",
+          "notOnCard": "Explains the statement above."
+        },
+        {
+          "quote": "The use of Wellbutrin XL within 14 days of discontinuing treatment with an MAOI is also contraindicated.",
+          "card": [
+            "MAOI",
+            "14 days"
+          ]
+        },
+        {
+          "quote": "Starting Wellbutrin XL in a patient treated with reversible MAOIs such as linezolid or intravenous methylene blue is contraindicated.",
+          "card": [
+            "linezolid",
+            "methylene blue"
+          ]
+        },
+        {
+          "quote": "Wellbutrin XL is contraindicated in patients with known hypersensitivity to bupropion or other ingredients of Wellbutrin XL.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        },
+        {
+          "quote": "Anaphylactoid/anaphylactic reactions and Stevens-Johnson syndrome have been reported.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        }
+      ]
+    },
+    "buspirone": {
+      "sections": {
+        "CONTRAINDICATIONS SECTION": "536c21d6882cc1a2"
+      },
+      "lines": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping buspirone"
+      ],
+      "statements": [
+        {
+          "quote": "Buspirone hydrochloride tablets are contraindicated in patients hypersensitive to buspirone hydrochloride.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        },
+        {
+          "quote": "The use of monoamine oxidase inhibitors (MAOIs) intended to treat depression with buspirone or within 14 days of stopping treatment with buspirone is contraindicated because of an increased risk of serotonin syndrome and/or elevated blood pressure.",
+          "card": [
+            "With an MAOI",
+            "Starting an MAOI within 14 days of stopping buspirone"
+          ]
+        },
+        {
+          "quote": "The use of buspirone within 14 days of stopping an MAOI intended to treat depression is also contraindicated.",
+          "card": [
+            "MAOI",
+            "14 days"
+          ]
+        },
+        {
+          "quote": "Starting buspirone in a patient who is being treated with reversible MAOIs such as linezolid or intravenous methylene blue is also contraindicated because of an increased risk of serotonin syndrome.",
+          "card": [
+            "linezolid",
+            "methylene blue"
+          ]
+        }
+      ]
+    },
+    "carbamazepine": {
+      "sections": {
+        "CONTRAINDICATIONS SECTION": "0ac567a2156144bd"
+      },
+      "lines": [
+        "Past bone marrow depression",
+        "Sensitivity to any tricyclic antidepressant",
+        "With nefazodone",
+        "With an MAOI, or within 14 days of stopping one"
+      ],
+      "statements": [
+        {
+          "quote": "Tegretol should not be used in patients with a history of previous bone marrow depression, hypersensitivity to the drug, or known sensitivity to any of the tricyclic compounds, such as amitriptyline, desipramine, imipramine, protriptyline, nortriptyline, etc.",
+          "card": [
+            "bone marrow depression",
+            "tricyclic"
+          ]
+        },
+        {
+          "quote": "Likewise, on theoretical grounds its use with monoamine oxidase (MAO) inhibitors is not recommended.",
+          "card": [
+            "MAOI"
+          ]
+        },
+        {
+          "quote": "Before administration of Tegretol, MAO inhibitors should be discontinued for a minimum of 14 days, or longer if the clinical situation permits.",
+          "card": [
+            "MAOI"
+          ]
+        },
+        {
+          "quote": "Coadministration of carbamazepine and nefazodone may result in insufficient plasma concentrations of nefazodone and its active metabolite to achieve a therapeutic effect.",
+          "notOnCard": "Explains the statement that follows."
+        },
+        {
+          "quote": "Coadministration of carbamazepine with nefazodone is contraindicated.",
+          "card": [
+            "nefazodone"
+          ]
+        }
+      ]
+    },
+    "cariprazine": {
+      "sections": {
+        "4": "4fbfef61e6a63537"
+      },
+      "statements": [
+        {
+          "quote": "VRAYLAR is contraindicated in patients with history of a hypersensitivity reaction to cariprazine.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        },
+        {
+          "quote": "Reactions have ranged from rash, pruritus, urticaria, and reactions suggestive of angioedema (e.g., swollen tongue, lip swelling, face edema, pharyngeal edema, and swelling face).",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        }
+      ]
+    },
+    "chlordiazepoxide": {
+      "sections": {
+        "CONTRAINDICATIONS SECTION": "da84a810a6d72cd3"
+      },
+      "statements": [
+        {
+          "quote": "Chlordiazepoxide HCl capsules are contraindicated in patients with known hypersensitivity to the drug.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        }
+      ]
+    },
+    "chlorpromazine": {
+      "sections": {
+        "CONTRAINDICATIONS SECTION": "cade536e7ce1eb28"
+      },
+      "lines": [
+        "Coma",
+        "With large amounts of CNS depressants, such as alcohol, barbiturates or opioids",
+        "Past hypersensitivity to any phenothiazine"
+      ],
+      "statements": [
+        {
+          "quote": "Do not use in patients with known hypersensitivity to phenothiazines.",
+          "card": [
+            "any phenothiazine"
+          ]
+        },
+        {
+          "quote": "Do not use in comatose states or in the presence of large amounts of central nervous system depressants (alcohol, barbiturates, narcotics, etc.).",
+          "card": [
+            "coma",
+            "large amounts of CNS depressants"
+          ]
+        }
+      ]
+    },
+    "citalopram": {
+      "sections": {
+        "4": "c0f3f338044297d0"
+      },
+      "lines": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping citalopram",
+        "With pimozide"
+      ],
+      "statements": [
+        {
+          "quote": "CELEXA is contraindicated in patients: taking, or within 14 days of stopping, MAOIs (including MAOIs such as linezolid or intravenous methylene blue) because of an increased risk of serotonin syndrome.",
+          "card": [
+            "MAOI",
+            "14 days",
+            "linezolid",
+            "methylene blue"
+          ]
+        },
+        {
+          "quote": "taking pimozide because of risk of QT prolongation.",
+          "card": [
+            "pimozide"
+          ]
+        },
+        {
+          "quote": "with known hypersensitivity to citalopram or any of the inactive ingredients in CELEXA.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        },
+        {
+          "quote": "Reactions have included angioedema and anaphylaxis.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        }
+      ],
+      "otherSections": [
+        {
+          "section": "Dosage and Administration: switching to or from an MAOI",
+          "quote": "at least 14 days must elapse after stopping CELEXA before starting an MAOI antidepressant",
+          "line": "Starting an MAOI within 14 days of stopping citalopram"
+        }
+      ]
+    },
+    "clomipramine": {
+      "sections": {
+        "CONTRAINDICATIONS SECTION": "ff44b741fd96ebf6"
+      },
+      "lines": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping clomipramine",
+        "Recovery from a recent heart attack",
+        "Past hypersensitivity to a tricyclic antidepressant"
+      ],
+      "statements": [
+        {
+          "quote": "Anafranil is contraindicated in patients with a history of hypersensitivity to Anafranil or other tricyclic antidepressants.",
+          "card": [
+            "tricyclic antidepressant"
+          ]
+        },
+        {
+          "quote": "Monoamine Oxidase Inhibitors (MAOIs) The use of MAOIs intended to treat psychiatric disorders with Anafranil or within 14 days of stopping treatment with Anafranil is contraindicated because of an increased risk of serotonin syndrome.",
+          "card": [
+            "With an MAOI",
+            "Starting an MAOI within 14 days of stopping clomipramine"
+          ]
+        },
+        {
+          "quote": "The use of Anafranil within 14 days of stopping an MAOI intended to treat psychiatric disorders is also contraindicated.",
+          "card": [
+            "MAOI",
+            "14 days"
+          ]
+        },
+        {
+          "quote": "Starting Anafranil in a patient who is being treated with linezolid or intravenous methylene blue is also contraindicated because of an increased risk of serotonin syndrome.",
+          "card": [
+            "linezolid",
+            "methylene blue"
+          ]
+        },
+        {
+          "quote": "Myocardial Infarction Anafranil is contraindicated during the acute recovery period after a myocardial infarction.",
+          "card": [
+            "recovery from a recent heart attack"
+          ]
+        }
+      ]
+    },
+    "clonazepam": {
+      "sections": {
+        "CONTRAINDICATIONS SECTION": "31a21c42c5600797"
+      },
+      "lines": [
+        "Significant liver disease",
+        "Acute narrow-angle glaucoma",
+        "Past sensitivity to any benzodiazepine"
+      ],
+      "statements": [
+        {
+          "quote": "Klonopin is contraindicated in patients with the following conditions: History of sensitivity to benzodiazepines Clinical or biochemical evidence of significant liver disease Acute narrow angle glaucoma (it may be used in patients with open angle glaucoma who are receiving appropriate therapy).",
+          "card": [
+            "significant liver disease",
+            "acute narrow-angle glaucoma",
+            "sensitivity to any benzodiazepine"
+          ]
+        }
+      ]
+    },
+    "clonidine": {
+      "sections": {
+        "CONTRAINDICATIONS SECTION": "f1b036ed8e6be331"
+      },
+      "statements": [
+        {
+          "quote": "Clonidine hydrochloride tablets should not be used in patients with known hypersensitivity to clonidine.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        }
+      ]
+    },
+    "clozapine": {
+      "sections": {
+        "4": "d196478644b1a45c"
+      },
+      "statements": [
+        {
+          "quote": "CLOZARIL is contraindicated in patients with a history of hypersensitivity to clozapine (e.g., photosensitivity, vasculitis, erythema multiforme, or Stevens-Johnson syndrome) or any other component of CLOZARIL.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        }
+      ]
+    },
+    "deutetrabenazine": {
+      "sections": {
+        "4": "d2dadff4e89772e1"
+      },
+      "lines": [
+        "Huntington disease with suicidality, or with untreated or undertreated depression",
+        "Hepatic impairment",
+        "With reserpine, or within 20 days of stopping it",
+        "With an MAOI, or within 14 days of stopping one",
+        "With tetrabenazine or valbenazine"
+      ],
+      "statements": [
+        {
+          "quote": "AUSTEDO XR and AUSTEDO are contraindicated in patients: With Huntington’s disease who are suicidal, or have untreated or inadequately treated depression.",
+          "card": [
+            "huntington disease with suicidality",
+            "depression"
+          ]
+        },
+        {
+          "quote": "With hepatic impairment.",
+          "card": [
+            "hepatic impairment"
+          ]
+        },
+        {
+          "quote": "Taking reserpine.",
+          "card": [
+            "reserpine"
+          ]
+        },
+        {
+          "quote": "At least 20 days should elapse after stopping reserpine before starting AUSTEDO XR or AUSTEDO.",
+          "card": [
+            "20 days"
+          ]
+        },
+        {
+          "quote": "Taking monoamine oxidase inhibitors (MAOIs).",
+          "card": [
+            "MAOI",
+            "14 days"
+          ]
+        },
+        {
+          "quote": "AUSTEDO XR and AUSTEDO should not be used in combination with an MAOI, or within 14 days of discontinuing therapy with an MAOI.",
+          "card": [
+            "MAOI",
+            "14 days"
+          ]
+        },
+        {
+          "quote": "Taking tetrabenazine or valbenazine.",
+          "card": [
+            "tetrabenazine or valbenazine"
+          ]
+        }
+      ]
+    },
+    "diazepam": {
+      "sections": {
+        "4": "34b1377ebb1cb549"
+      },
+      "lines": [
+        "Acute narrow-angle glaucoma. Most oral labels add myasthenia gravis, sleep apnea, severe respiratory or hepatic insufficiency, and infants under 6 months"
+      ],
+      "statements": [
+        {
+          "quote": "VALIUM is contraindicated in patients with: Known hypersensitivity to diazepam or any of the excipients of VALIUM Acute narrow-angle glaucoma",
+          "card": [
+            "acute narrow-angle glaucoma"
+          ]
+        }
+      ],
+      "otherLabels": {
+        "found": "58 of 62 oral labels on openFDA",
+        "checkedOn": "2026-12-31",
+        "setId": "554baee5-b171-4452-a50a-41a0946f956c",
+        "effective": "20261120",
+        "labeler": "Roche Laboratories Inc.",
+        "quotes": [
+          "because of lack of sufficient clinical experience, in pediatric patients under 6 months of age. Valium is also contraindicated in patients with myasthenia gravis, severe respiratory insufficiency, severe hepatic insufficiency, and sleep apnea syndrome."
+        ]
+      }
+    },
+    "diphenhydramine": {
+      "sections": {},
+      "statements": [],
+      "otherLabels": {
+        "found": "31 of 31 injection labels on openFDA",
+        "checkedOn": "2026-12-31",
+        "setId": "af972e71-62ab-40c6-925a-cbcb4d6720a4",
+        "effective": "20261028",
+        "labeler": "Henry Schein, Inc.",
+        "quotes": [
+          "This drug should not be used in neonates or premature infants. USE IN NURSING MOTHERS Because of the higher risk of antihistamines for infants generally, and for neonates and prematures in particular, antihistamine therapy is contraindicated in nursing mothers.",
+          "Because of the risk of local necrosis, this drug should not be used as a local anesthetic."
+        ]
+      }
+    },
+    "duloxetine": {
+      "sections": {
+        "4": "fa8a8a97d61514fd"
+      },
+      "lines": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 5 days of stopping duloxetine"
+      ],
+      "statements": [
+        {
+          "quote": "The use of MAOIs intended to treat psychiatric disorders with CYMBALTA or within 5 days of stopping treatment with CYMBALTA is contraindicated because of an increased risk of serotonin syndrome.",
+          "card": [
+            "MAOI",
+            "within 5 days"
+          ]
+        },
+        {
+          "quote": "The use of CYMBALTA within 14 days of stopping an MAOI intended to treat psychiatric disorders is contraindicated.",
+          "card": [
+            "within 14 days"
+          ]
+        },
+        {
+          "quote": "Starting CYMBALTA in a patient who is being treated with MAOIs such as linezolid or intravenous methylene blue is also contraindicated because of an increased risk of serotonin syndrome.",
+          "card": [
+            "linezolid",
+            "methylene blue"
+          ]
+        }
+      ]
+    },
+    "escitalopram": {
+      "sections": {
+        "4": "33442e843f65ae01"
+      },
+      "lines": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping escitalopram",
+        "With pimozide",
+        "Past hypersensitivity to escitalopram or citalopram"
+      ],
+      "statements": [
+        {
+          "quote": "Lexapro is contraindicated in patients: taking MAOIs with Lexapro or within 14 days of stopping treatment with Lexapro because of an increased risk of serotonin syndrome.",
+          "card": [
+            "With an MAOI",
+            "Starting an MAOI within 14 days of stopping escitalopram"
+          ]
+        },
+        {
+          "quote": "The use of Lexapro within 14 days of stopping an MAOI intended to treat psychiatric disorders is also contraindicated.",
+          "card": [
+            "MAOI",
+            "14 days"
+          ]
+        },
+        {
+          "quote": "Starting Lexapro in a patient who is being treated with MAOIs such as linezolid or intravenous methylene blue is also contraindicated because of an increased risk of serotonin syndrome.",
+          "card": [
+            "MAOI",
+            "14 days"
+          ]
+        },
+        {
+          "quote": "taking pimozide.",
+          "card": [
+            "pimozide"
+          ]
+        },
+        {
+          "quote": "with a hypersensitivity to escitalopram or citalopram or any of the inactive ingredients in Lexapro.",
+          "card": [
+            "escitalopram or citalopram"
+          ]
+        }
+      ]
+    },
+    "fluoxetine": {
+      "sections": {
+        "4": "6611fa48cb694298",
+        "4.1": "a4dbe361c8662b13",
+        "4.2": "2ae02bd09006dd2e"
+      },
+      "lines": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 5 weeks of stopping fluoxetine",
+        "With pimozide or thioridazine"
+      ],
+      "statements": [
+        {
+          "quote": "When using PROZAC and olanzapine in combination, also refer to the Contraindications section of the package insert for Symbyax.",
+          "notOnCard": "Olanzapine with fluoxetine has its own label; the olanzapine card says so."
+        },
+        {
+          "quote": "The use of MAOIs intended to treat psychiatric disorders with PROZAC or within 5 weeks of stopping treatment with PROZAC is contraindicated because of an increased risk of serotonin syndrome.",
+          "card": [
+            "MAOI",
+            "within 5 weeks"
+          ]
+        },
+        {
+          "quote": "The use of PROZAC within 14 days of stopping an MAOI intended to treat psychiatric disorders is also contraindicated.",
+          "card": [
+            "within 14 days"
+          ]
+        },
+        {
+          "quote": "Starting PROZAC in a patient who is being treated with MAOIs such as linezolid or intravenous methylene blue is also contraindicated because of an increased risk of serotonin syndrome.",
+          "card": [
+            "linezolid",
+            "methylene blue"
+          ]
+        },
+        {
+          "quote": "The use of PROZAC is contraindicated with the following: Pimozide Thioridazine Pimozide and thioridazine prolong the QT interval.",
+          "card": [
+            "pimozide or thioridazine"
+          ]
+        },
+        {
+          "quote": "PROZAC can increase the levels of pimozide and thioridazine through inhibition of CYP2D6.",
+          "notOnCard": "Explains the statement above."
+        },
+        {
+          "quote": "PROZAC can also prolong the QT interval.",
+          "notOnCard": "Explains the statement above."
+        }
+      ]
+    },
+    "fluphenazine": {
+      "sections": {
+        "CONTRAINDICATIONS SECTION": "f11f477b4bc1c582"
+      },
+      "lines": [
+        "Coma or a severely depressed level of consciousness",
+        "Suspected or established subcortical brain damage",
+        "Blood dyscrasia",
+        "Liver damage",
+        "With large doses of hypnotics",
+        "Past hypersensitivity to fluphenazine; other phenothiazines may cross-react"
+      ],
+      "statements": [
+        {
+          "quote": "Phenothiazines are contraindicated in patients with suspected or established subcortical brain damage, in patients receiving large doses of hypnotics, and in comatose or severely depressed states.",
+          "card": [
+            "subcortical brain damage",
+            "large doses of hypnotics",
+            "coma",
+            "severely depressed"
+          ]
+        },
+        {
+          "quote": "The presence of blood dyscrasia or liver damage precludes the use of fluphenazine hydrochloride.",
+          "card": [
+            "blood dyscrasia",
+            "liver damage"
+          ]
+        },
+        {
+          "quote": "Fluphenazine hydrochloride is contraindicated in patients who have shown hypersensitivity to fluphenazine; cross-sensitivity to phenothiazine derivatives may occur.",
+          "card": [
+            "hypersensitivity to fluphenazine",
+            "other phenothiazines may cross-react"
+          ]
+        }
+      ],
+      "otherLabels": {
+        "found": "10 of 11 injection labels on openFDA",
+        "checkedOn": "2026-12-31",
+        "setId": "f8ba014e-aea0-49bc-8345-4e0a384b484e",
+        "effective": "20261117",
+        "labeler": "Fresenius Kabi USA, LLC",
+        "quotes": [
+          "Fluphenazine Decanoate Injection is not intended for use in children under 12 years of age."
+        ]
+      }
+    },
+    "fluvoxamine": {
+      "sections": {
+        "4": "3338786c75c0f610",
+        "4.1": "c2e37fadd590c2bd"
+      },
+      "lines": [
+        "With thioridazine, tizanidine, pimozide, alosetron or ramelteon",
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping fluvoxamine"
+      ],
+      "statements": [
+        {
+          "quote": "Coadministration of thioridazine, tizanidine, pimozide, alosetron, or ramelteon with fluvoxamine maleate extended-release capsules is contraindicated.",
+          "card": [
+            "thioridazine, tizanidine, pimozide, alosetron or ramelteon"
+          ]
+        },
+        {
+          "quote": "The use of MAOIs intended to treat psychiatric disorders with fluvoxamine maleate extended-release capsules or within 14 days of stopping treatment with fluvoxamine maleate extended-release capsules are contraindicated because of an increased risk of serotonin syndrome.",
+          "card": [
+            "With an MAOI",
+            "Starting an MAOI within 14 days of stopping fluvoxamine"
+          ]
+        },
+        {
+          "quote": "The use of fluvoxamine maleate extended-release capsules within 14 days of stopping an MAOI intended to treat psychiatric disorders is also contraindicated.",
+          "card": [
+            "MAOI",
+            "14 days"
+          ]
+        },
+        {
+          "quote": "Starting fluvoxamine maleate extended-release capsules in a patient who is being treated with MAOIs such as linezolid or intravenous methylene blue is also contraindicated because of an increased risk of serotonin syndrome.",
+          "card": [
+            "linezolid",
+            "methylene blue"
+          ]
+        }
+      ]
+    },
+    "haloperidol": {
+      "sections": {
+        "CONTRAINDICATIONS SECTION": "6b1ac23249a6f056"
+      },
+      "lines": [
+        "Parkinson's disease. The injection labels add dementia with Lewy bodies",
+        "Coma or severe CNS depression from any cause"
+      ],
+      "statements": [
+        {
+          "quote": "Haloperidol tablets are contraindicated in severe toxic central nervous system depression or comatose states from any cause and in individuals who are hypersensitive to this drug or have Parkinson's disease.",
+          "card": [
+            "parkinson's disease",
+            "coma",
+            "CNS depression"
+          ]
+        }
+      ],
+      "otherLabels": {
+        "found": "29 of 30 injection labels on openFDA",
+        "checkedOn": "2026-12-31",
+        "setId": "e702b2f0-d464-41c3-977a-d37bb22c0ab0",
+        "effective": "20261208",
+        "labeler": "REMEDYREPACK INC.",
+        "quotes": [
+          "Dementia with Lewy bodies (see WARNINGS, Neurological Adverse Reactions in Patients with Parkinson's Disease or Dementia with Lewy Bodies )."
+        ]
+      }
+    },
+    "hydroxyzine": {
+      "sections": {
+        "CONTRAINDICATIONS SECTION": "13301e6447db37b9"
+      },
+      "lines": [
+        "Prolonged QT interval",
+        "Early pregnancy",
+        "Past hypersensitivity to hydroxyzine, cetirizine or levocetirizine"
+      ],
+      "statements": [
+        {
+          "quote": "Oral hydrOXYzine hydrochloride is contraindicated in patients with known hypersensitivity to hydrOXYzine hydrochloride products, and in patients with known hypersensitivity to cetirizine hydrochloride or levocetirizine hydrochloride.",
+          "card": [
+            "cetirizine or levocetirizine"
+          ]
+        },
+        {
+          "quote": "HydrOXYzine is contraindicated in patients with a prolonged QT interval.",
+          "card": [
+            "prolonged QT interval"
+          ]
+        },
+        {
+          "quote": "HydrOXYzine, when administered to the pregnant mouse, rat, and rabbit induced fetal abnormalities in the rat and mouse at doses substantially above the human therapeutic range.",
+          "notOnCard": "Explains the statement that follows."
+        },
+        {
+          "quote": "Clinical data in human beings are inadequate to establish safety in early pregnancy.",
+          "card": [
+            "early pregnancy"
+          ]
+        },
+        {
+          "quote": "Until such data are available, hydrOXYzine is contraindicated in early pregnancy.",
+          "card": [
+            "early pregnancy"
+          ]
+        },
+        {
+          "quote": "HydrOXYzine is contraindicated for patients who have shown a previous hypersensitivity to any component of this medication.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        }
+      ]
+    },
+    "lamotrigine": {
+      "sections": {
+        "4": "31f6e8f5c1210a39"
+      },
+      "statements": [
+        {
+          "quote": "LAMICTAL is contraindicated in patients who have demonstrated hypersensitivity (e.g., rash, angioedema, acute urticaria, extensive pruritus, mucosal ulceration) to the drug or its ingredients.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        }
+      ]
+    },
+    "lithium": {
+      "sections": {},
+      "statements": []
+    },
+    "lorazepam": {
+      "sections": {
+        "CONTRAINDICATIONS SECTION": "427c0b8677cf91ac"
+      },
+      "lines": [
+        "Acute narrow-angle glaucoma. The injection labels add sleep apnea, severe respiratory insufficiency unless ventilated, premature infants, and injection into an artery",
+        "Past hypersensitivity to any benzodiazepine"
+      ],
+      "statements": [
+        {
+          "quote": "Ativan (lorazepam) is contraindicated in patients with: hypersensitivity to benzodiazepines or to any components of the formulation",
+          "card": [
+            "hypersensitivity to any benzodiazepine"
+          ]
+        },
+        {
+          "quote": "acute narrow-angle glaucoma.",
+          "card": [
+            "acute narrow-angle glaucoma"
+          ]
+        }
+      ],
+      "otherLabels": {
+        "found": "9 of 9 injection labels on openFDA",
+        "checkedOn": "2026-12-31",
+        "setId": "5140798d-8571-41fb-84a4-e182aac3f64c",
+        "effective": "20261109",
+        "labeler": "Civica, Inc.",
+        "quotes": [
+          "or in patients with sleep apnea syndrome. It is also contraindicated in patients with severe respiratory insufficiency, except in those patients requiring relief of anxiety and/or diminished recall of events while being mechanically ventilated.",
+          "The use of Lorazepam Injection intra-arterially is contraindicated because, as with other injectable benzodiazepines, inadvertent intra-arterial injection may produce arteriospasm resulting in gangrene which may require amputation",
+          "Lorazepam Injection is contraindicated for use in premature infants because the formulation contains benzyl alcohol"
+        ]
+      }
+    },
+    "lurasidone": {
+      "sections": {
+        "4": "53c9001e4a05d688"
+      },
+      "lines": [
+        "With strong CYP3A4 inhibitors, such as ketoconazole, clarithromycin or ritonavir",
+        "With strong CYP3A4 inducers, such as rifampin, phenytoin, carbamazepine or St. John's wort"
+      ],
+      "statements": [
+        {
+          "quote": "Known hypersensitivity to lurasidone HCl or any components in the formulation.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        },
+        {
+          "quote": "Angioedema has been observed with lurasidone.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        },
+        {
+          "quote": "Strong CYP3A4 inhibitors (e.g., ketoconazole, clarithromycin, ritonavir, voriconazole, mibefradil, etc.).",
+          "card": [
+            "strong CYP3A4 inhibitors"
+          ]
+        },
+        {
+          "quote": "Strong CYP3A4 inducers (e.g., rifampin, avasimibe, St. John's wort, phenytoin, carbamazepine, etc.).",
+          "card": [
+            "strong CYP3A4 inducers"
+          ]
+        }
+      ]
+    },
+    "methadone": {
+      "sections": {
+        "4": "b082f9732caa1341"
+      },
+      "lines": [
+        "Significant respiratory depression",
+        "Acute or severe asthma without monitoring or resuscitation equipment",
+        "Known or suspected bowel obstruction, including paralytic ileus"
+      ],
+      "statements": [
+        {
+          "quote": "METHADOSE is contraindicated in patients with: Significant respiratory depression Acute or severe bronchial asthma in an unmonitored setting or in the absence of resuscitative equipment Known or suspected gastrointestinal obstruction, including paralytic ileus Hypersensitivity (e.g., anaphylaxis) to methadone or any other ingredient in METHADOSE",
+          "card": [
+            "significant respiratory depression",
+            "acute or severe asthma",
+            "bowel obstruction",
+            "paralytic ileus"
+          ]
+        }
+      ]
+    },
+    "methylphenidate": {
+      "sections": {
+        "4": "dc8c544db8e1c63d"
+      },
+      "lines": [
+        "With an MAOI, or within 14 days of stopping one. Some labels revised in 2026 add pheochromocytoma, now or in the past"
+      ],
+      "statements": [
+        {
+          "quote": "Hypersensitivity to methylphenidate or other components of Ritalin.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        },
+        {
+          "quote": "Hypersensitivity reactions, such as angioedema and anaphylactic reactions, have been reported in patients treated with methylphenidate.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        },
+        {
+          "quote": "Concomitant treatment with monoamine oxidase inhibitors (MAOIs), or within 14 days following discontinuation of treatment with an MAOI, because of the risk of hypertensive crises.",
+          "card": [
+            "MAOI",
+            "14 days"
+          ]
+        }
+      ],
+      "otherLabels": {
+        "found": "6 of 82 labels on openFDA, all revised July to November 2026",
+        "checkedOn": "2026-12-31",
+        "setId": "e45c75dc-d381-475b-b649-a871c8a36e60",
+        "effective": "20261109",
+        "labeler": "Lannett Company",
+        "quotes": [
+          "With pheochromocytoma or a history of pheochromocytoma."
+        ]
+      }
+    },
+    "mirtazapine": {
+      "sections": {
+        "4": "5be2c0385cbb9c39"
+      },
+      "lines": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping mirtazapine",
+        "Known hypersensitivity, including severe skin reactions such as DRESS or Stevens-Johnson syndrome"
+      ],
+      "statements": [
+        {
+          "quote": "REMERON/REMERONSolTab is contraindicated in patients: Taking, or within 14 days of stopping, MAOIs (including the MAOIs linezolid and intravenous methylene blue) because of an increased risk of serotonin syndrome.",
+          "card": [
+            "MAOI",
+            "14 days",
+            "linezolid",
+            "methylene blue"
+          ]
+        },
+        {
+          "quote": "With a known hypersensitivity to mirtazapine or to any of the excipients in REMERON/REMERONSolTab.",
+          "card": [
+            "known hypersensitivity"
+          ]
+        },
+        {
+          "quote": "Severe skin reactions, including drug reaction with eosinophilia and systemic symptoms (DRESS), Stevens-Johnson syndrome, bullous dermatitis, erythema multiforme and toxic epidermal necrolysis have been reported following the use of REMERON/REMERONSolTab.",
+          "card": [
+            "severe skin reactions",
+            "DRESS",
+            "Stevens-Johnson syndrome"
+          ]
+        }
+      ],
+      "otherSections": [
+        {
+          "section": "Dosage and Administration: switching to or from an MAOI",
+          "quote": "at least 14 days must elapse after stopping REMERON/REMERONSolTab before starting an MAOI antidepressant",
+          "line": "Starting an MAOI within 14 days of stopping mirtazapine"
+        }
+      ]
+    },
+    "naloxone": {
+      "sections": {},
+      "statements": []
+    },
+    "naltrexone": {
+      "sections": {
+        "CONTRAINDICATIONS SECTION": "b8e8bcda659078da"
+      },
+      "lines": [
+        "Taking opioid pain medicine",
+        "Current opioid dependence, including methadone or buprenorphine treatment",
+        "Acute opioid withdrawal",
+        "A failed naloxone challenge, or a positive urine screen for opioids"
+      ],
+      "statements": [
+        {
+          "quote": "Naltrexone hydrochloride is contraindicated in: Patients receiving opioid analgesics.",
+          "card": [
+            "opioid pain medicine"
+          ]
+        },
+        {
+          "quote": "Patients currently dependent on opioids, including those currently maintained on opiate agonists (e.g., methadone) or partial agonists (e.g., buprenorphine).",
+          "card": [
+            "current opioid dependence",
+            "methadone or buprenorphine"
+          ]
+        },
+        {
+          "quote": "Patients in acute opioid withdrawal.",
+          "card": [
+            "acute opioid withdrawal"
+          ]
+        },
+        {
+          "quote": "Any individual who has failed the naloxone challenge test or who has a positive urine screen for opioids.",
+          "card": [
+            "failed naloxone challenge",
+            "positive urine screen"
+          ]
+        },
+        {
+          "quote": "Any individual with a history of sensitivity to naltrexone hydrochloride or any other components of this product.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        },
+        {
+          "quote": "It is not known if there is any cross-sensitivity with naloxone or the phenanthrene containing opioids.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        }
+      ]
+    },
+    "nicotine-replacement": {
+      "sections": {},
+      "statements": []
+    },
+    "nortriptyline": {
+      "sections": {
+        "CONTRAINDICATIONS SECTION": "5cb168064401fc36"
+      },
+      "lines": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping nortriptyline",
+        "Recovery from a recent heart attack",
+        "Past hypersensitivity to a tricyclic antidepressant; other dibenzazepines may cross-react"
+      ],
+      "statements": [
+        {
+          "quote": "Monoamine Oxidase Inhibitors (MAOIs) The use of MAOIs intended to treat psychiatric disorders with Pamelor or within 14 days of stopping treatment with Pamelor is contraindicated because of an increased risk of serotonin syndrome.",
+          "card": [
+            "With an MAOI",
+            "Starting an MAOI within 14 days of stopping nortriptyline"
+          ]
+        },
+        {
+          "quote": "The use of Pamelor within 14 days of stopping an MAOI intended to treat psychiatric disorders is also contraindicated.",
+          "card": [
+            "MAOI",
+            "14 days"
+          ]
+        },
+        {
+          "quote": "Starting Pamelor in a patient who is being treated with MAOIs such as linezolid or intravenous methylene blue is also contraindicated because of an increased risk of serotonin syndrome.",
+          "card": [
+            "linezolid",
+            "methylene blue"
+          ]
+        },
+        {
+          "quote": "Hypersensitivity to Tricyclic Antidepressants Cross-sensitivity between Pamelor and other dibenzazepines is a possibility.",
+          "card": [
+            "tricyclic antidepressant",
+            "other dibenzazepines may cross-react"
+          ]
+        },
+        {
+          "quote": "Myocardial Infarction Pamelor is contraindicated during the acute recovery period after myocardial infarction.",
+          "card": [
+            "recovery from a recent heart attack"
+          ]
+        }
+      ]
+    },
+    "olanzapine": {
+      "sections": {
+        "4": "c3781f24c13f4eb7"
+      },
+      "lines": [
+        "None for olanzapine alone. With fluoxetine, lithium or valproate, check that drug's own list."
+      ],
+      "statements": [
+        {
+          "quote": "None with ZYPREXA monotherapy.",
+          "card": [
+            "none for olanzapine alone"
+          ]
+        },
+        {
+          "quote": "When using ZYPREXA and fluoxetine in combination, also refer to the Contraindications section of the package insert for Symbyax.",
+          "card": [
+            "with fluoxetine"
+          ]
+        },
+        {
+          "quote": "For specific information about the contraindications of lithium or valproate, refer to the Contraindications section of the package inserts for these other products.",
+          "card": [
+            "lithium or valproate"
+          ]
+        }
+      ]
+    },
+    "paliperidone": {
+      "sections": {
+        "4": "faaf57261f80edc5"
+      },
+      "lines": [
+        "Past hypersensitivity to paliperidone or risperidone"
+      ],
+      "statements": [
+        {
+          "quote": "INVEGA is contraindicated in patients with a known hypersensitivity to either paliperidone or risperidone, or to any of the excipients in the INVEGA formulation.",
+          "card": [
+            "paliperidone or risperidone"
+          ]
+        },
+        {
+          "quote": "Hypersensitivity reactions, including anaphylactic reactions and angioedema, have been reported in patients treated with risperidone and in patients treated with paliperidone.",
+          "notOnCard": "Explains the statement above."
+        },
+        {
+          "quote": "Paliperidone is a metabolite of risperidone.",
+          "notOnCard": "Explains the statement above."
+        }
+      ]
+    },
+    "paroxetine": {
+      "sections": {
+        "4": "b19c84c05ba941fc"
+      },
+      "lines": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping paroxetine",
+        "With pimozide or thioridazine. Some labels revised in 2026 add other QT-prolonging drugs that CYP2D6 clears"
+      ],
+      "statements": [
+        {
+          "quote": "Paroxetine tablets are contraindicated in patients: Taking, or within 14 days of stopping, MAOIs (including the MAOIs linezolid and intravenous methylene blue) because of an increased risk of serotonin syndrome.",
+          "card": [
+            "MAOI",
+            "14 days",
+            "linezolid",
+            "methylene blue"
+          ]
+        },
+        {
+          "quote": "Taking thioridazine because of risk of QT prolongation",
+          "card": [
+            "thioridazine"
+          ]
+        },
+        {
+          "quote": "Taking pimozide because of risk of QT prolongation.",
+          "card": [
+            "pimozide"
+          ]
+        },
+        {
+          "quote": "With known hypersensitivity (e.g., anaphylaxis, angioedema, Stevens-Johnson syndrome) to paroxetine or any of the inactive ingredients in paroxetine tablets.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        }
+      ],
+      "otherSections": [
+        {
+          "section": "Dosage and Administration: switching to or from an MAOI",
+          "quote": "at least 14 days must elapse after stopping paroxetine before starting an MAOI antidepressant",
+          "line": "Starting an MAOI within 14 days of stopping paroxetine"
+        }
+      ],
+      "otherLabels": {
+        "found": "8 of 94 labels on openFDA, all revised September to December 2026",
+        "checkedOn": "2026-12-31",
+        "setId": "8e176ff2-ed3a-4909-94e1-6b9a3581a621",
+        "effective": "20261217",
+        "labeler": "REMEDYREPACK INC.",
+        "quotes": [
+          "Who receive drugs that can prolong QTc interval and are also CYP450 2D6 substrates"
+        ]
+      }
+    },
+    "phenelzine": {
+      "sections": {
+        "CONTRAINDICATIONS SECTION": "597c4c316ffbc8df"
+      },
+      "lines": [
+        "Pheochromocytoma",
+        "Heart failure",
+        "Past or current liver disease, or abnormal liver tests",
+        "Severe renal impairment or kidney disease",
+        "With serotonergic drugs, including SSRIs, SNRIs and tryptophan",
+        "Starting it within 5 weeks of stopping fluoxetine, within 14 days of stopping another SSRI or another MAOI, or before other serotonergic drugs have cleared",
+        "Starting another antidepressant or buspirone within 14 days of stopping phenelzine",
+        "With meperidine, dextromethorphan, bupropion, buspirone or another MAOI",
+        "With sympathomimetics, including stimulants, cocaine and local anesthetics that contain a vasoconstrictor, or with levodopa, methyldopa or guanethidine",
+        "With high-tyramine food or drink, or large amounts of caffeine or chocolate",
+        "With CNS depressants, such as alcohol and certain opioids",
+        "Elective surgery under general anesthesia; stop it at least 10 days before"
+      ],
+      "statements": [
+        {
+          "quote": "NARDIL should not be used in patients who are hypersensitive to the drug or its ingredients, with pheochromocytoma, congestive heart failure, severe renal impairment or renal disease, a history of liver disease, or abnormal liver function tests.",
+          "card": [
+            "pheochromocytoma",
+            "heart failure",
+            "renal impairment",
+            "liver disease",
+            "abnormal liver tests",
+            "kidney disease"
+          ]
+        },
+        {
+          "quote": "The potentiation of sympathomimetic substances and related compounds by MAO inhibitors may result in hypertensive crises.",
+          "notOnCard": "Explains the statement that follows."
+        },
+        {
+          "quote": "Therefore, patients being treated with NARDIL should not take sympathomimetic drugs (including amphetamines, cocaine, methylphenidate, dopamine, epinephrine, and norepinephrine) or related compounds (including methyldopa, L-dopa, L-tryptophan, L-tyrosine, and phenylalanine).",
+          "card": [
+            "sympathomimetics",
+            "stimulants",
+            "cocaine",
+            "levodopa",
+            "methyldopa"
+          ]
+        },
+        {
+          "quote": "Hypertensive crises during NARDIL therapy may also be caused by the ingestion of foods with a high concentration of tyramine or dopamine.",
+          "card": [
+            "high-tyramine food",
+            "caffeine or chocolate"
+          ]
+        },
+        {
+          "quote": "Therefore, patients being treated with NARDIL should avoid high protein food that has undergone protein breakdown by aging, fermentation, pickling, smoking, or bacterial contamination.",
+          "card": [
+            "high-tyramine food",
+            "caffeine or chocolate"
+          ]
+        },
+        {
+          "quote": "Patients should also avoid cheeses (especially aged varieties), pickled herring, beer, wine, liver, yeast extract (including brewer's yeast in large quantities), dry sausage (including Genoa salami, hard salami, pepperoni, and Lebanon bologna), pods of broad beans (fava beans), and yogurt.",
+          "card": [
+            "high-tyramine food",
+            "caffeine or chocolate"
+          ]
+        },
+        {
+          "quote": "Excessive amounts of caffeine and chocolate may also cause hypertensive reactions.",
+          "card": [
+            "high-tyramine food",
+            "caffeine or chocolate"
+          ]
+        },
+        {
+          "quote": "NARDIL should not be used in combination with dextromethorphan or with CNS depressants such as alcohol and certain narcotics.",
+          "card": [
+            "dextromethorphan",
+            "CNS depressants",
+            "alcohol and certain opioids"
+          ]
+        },
+        {
+          "quote": "Excitation, seizures, delirium, hyperpyrexia, circulatory collapse, coma, and death have been reported in patients receiving MAOI therapy who have been given a single dose of meperidine.",
+          "card": [
+            "meperidine"
+          ]
+        },
+        {
+          "quote": "NARDIL should not be administered together with or in rapid succession to other MAO inhibitors because HYPERTENSIVE CRISES and convulsive seizures, fever, marked sweating, excitation, delirium, tremor, coma, and circulatory collapse may occur.",
+          "card": [
+            "another MAOI"
+          ]
+        },
+        {
+          "quote": "Concomitant use with meperidine is contraindicated.",
+          "card": [
+            "meperidine"
+          ]
+        },
+        {
+          "quote": "A List of MAO Inhibitors by Generic Name Follows: pargyline hydrochloride pargyline hydrochloride and methylclothiazide furazolidone isocarboxazid procarbazine tranylcypromine NARDIL should also not be used in combination with buspirone HCl, since several cases of elevated blood pressure have been reported in patients taking MAO inhibitors who were then given buspirone HCl.",
+          "card": [
+            "another MAOI"
+          ]
+        },
+        {
+          "quote": "At least 14 days should elapse between the discontinuation of NARDIL and the institution of another antidepressant or buspirone HCl, or the discontinuation of another MAO inhibitor and the institution of NARDIL.",
+          "card": [
+            "serotonergic drugs",
+            "another antidepressant or buspirone within 14 days of stopping phenelzine",
+            "another SSRI or another MAOI"
+          ]
+        },
+        {
+          "quote": "There have been reports of serious reactions (including hyperthermia, rigidity, myoclonic movements and death) when serotoninergic drugs (e.g., dexfenfluramine, fluoxetine, fluvoxamine, paroxetine, sertraline, citalopram, venlafaxine) have been combined with an MAO inhibitor.",
+          "card": [
+            "serotonergic drugs"
+          ]
+        },
+        {
+          "quote": "Therefore, the concomitant use of NARDIL with serotoninergic agents is contraindicated.",
+          "card": [
+            "serotonergic drugs"
+          ]
+        },
+        {
+          "quote": "At least 14 days should elapse between the discontinuation of an MAO inhibitor and the start of a serotonin re-uptake inhibitor or vice-versa, with the exception of fluoxetine.",
+          "card": [
+            "serotonergic drugs",
+            "within 14 days of stopping another SSRI",
+            "within 14 days of stopping phenelzine"
+          ]
+        },
+        {
+          "quote": "Allow at least five weeks between discontinuation of fluoxetine and initiation of NARDIL and at least 14 days between discontinuation of NARDIL and initiation of fluoxetine, or other serotoninergic agents.",
+          "card": [
+            "serotonergic drugs",
+            "within 5 weeks of stopping fluoxetine",
+            "within 14 days of stopping phenelzine"
+          ]
+        },
+        {
+          "quote": "Before initiating NARDIL after using other serotoninergic agents, a sufficient amount of time must be allowed for clearance of the serotoninergic agent and its active metabolites.",
+          "card": [
+            "serotonergic drugs",
+            "before other serotonergic drugs have cleared"
+          ]
+        },
+        {
+          "quote": "The combination of MAO inhibitors and tryptophan has been reported to cause behavioral and neurologic syndromes including disorientation, confusion, amnesia, delirium, agitation, hypomanic signs, ataxia, myoclonus, hyperreflexia, shivering, ocular oscillations, and Babinski signs.",
+          "card": [
+            "tryptophan"
+          ]
+        },
+        {
+          "quote": "The concurrent administration of an MAO inhibitor and bupropion hydrochloride (Wellbutrin®) is contraindicated.",
+          "card": [
+            "bupropion"
+          ]
+        },
+        {
+          "quote": "At least 14 days should elapse between discontinuation of an MAO inhibitor and initiation of treatment with bupropion hydrochloride.",
+          "card": [
+            "bupropion"
+          ]
+        },
+        {
+          "quote": "Patients taking NARDIL should not undergo elective surgery requiring general anesthesia.",
+          "card": [
+            "general anesthesia",
+            "at least 10 days"
+          ]
+        },
+        {
+          "quote": "Also, they should not be given cocaine or local anesthesia containing sympathomimetic vasoconstrictors.",
+          "card": [
+            "cocaine and local anesthetics that contain a vasoconstrictor"
+          ]
+        },
+        {
+          "quote": "The possible combined hypotensive effects of NARDIL and spinal anesthesia should be kept in mind.",
+          "card": [
+            "general anesthesia",
+            "at least 10 days"
+          ]
+        },
+        {
+          "quote": "NARDIL should be discontinued at least 10 days prior to elective surgery.",
+          "card": [
+            "general anesthesia",
+            "at least 10 days"
+          ]
+        },
+        {
+          "quote": "MAO inhibitors, including NARDIL, are contraindicated in patients receiving guanethidine.",
+          "card": [
+            "guanethidine"
+          ]
+        }
+      ]
+    },
+    "prazosin": {
+      "sections": {
+        "CONTRAINDICATIONS SECTION": "531eac30fe18f2a8"
+      },
+      "lines": [
+        "Past hypersensitivity to prazosin or another quinazoline"
+      ],
+      "statements": [
+        {
+          "quote": "Prazosin hydrochloride capsules are contraindicated in patients with known sensitivity to quinazolines, prazosin, or any of the inert ingredients.",
+          "card": [
+            "quinazoline"
+          ]
+        }
+      ]
+    },
+    "propranolol": {
+      "sections": {
+        "CONTRAINDICATIONS SECTION": "9edfdd38544ea7ce"
+      },
+      "lines": [
+        "Asthma",
+        "Sinus bradycardia, or heart block greater than first degree",
+        "Cardiogenic shock"
+      ],
+      "statements": [
+        {
+          "quote": "Propranolol is contraindicated in 1) cardiogenic shock; 2) sinus bradycardia and greater than first-degree block; 3) bronchial asthma; and 4) in patients with known hypersensitivity to propranolol hydrochloride.",
+          "card": [
+            "cardiogenic shock",
+            "sinus bradycardia",
+            "heart block greater than first degree",
+            "asthma"
+          ]
+        }
+      ]
+    },
+    "quetiapine": {
+      "sections": {
+        "4": "222a9d5d7239465c"
+      },
+      "statements": [
+        {
+          "quote": "Hypersensitivity to quetiapine or to any excipients in the SEROQUEL formulation.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        },
+        {
+          "quote": "Anaphylactic reactions have been reported in patients treated with SEROQUEL.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        }
+      ]
+    },
+    "risperidone": {
+      "sections": {
+        "4": "08112b02e5fed592"
+      },
+      "lines": [
+        "Past hypersensitivity to risperidone or paliperidone"
+      ],
+      "statements": [
+        {
+          "quote": "RISPERDAL is contraindicated in patients with a known hypersensitivity to either risperidone or paliperidone, or to any of the excipients in the RISPERDAL formulation.",
+          "card": [
+            "risperidone or paliperidone"
+          ]
+        },
+        {
+          "quote": "Hypersensitivity reactions, including anaphylactic reactions and angioedema, have been reported in patients treated with risperidone and in patients treated with paliperidone.",
+          "notOnCard": "Explains the statement above."
+        },
+        {
+          "quote": "Paliperidone is a metabolite of risperidone.",
+          "notOnCard": "Explains the statement above."
+        }
+      ]
+    },
+    "sertraline": {
+      "sections": {
+        "4": "fb5fbfe571a98cf0"
+      },
+      "lines": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping sertraline",
+        "With pimozide",
+        "Oral solution: with disulfiram"
+      ],
+      "statements": [
+        {
+          "quote": "ZOLOFT is contraindicated in patients: Taking, or within 14 days of stopping, MAOIs, (including the MAOIs linezolid and intravenous methylene blue) because of an increased risk of serotonin syndrome.",
+          "card": [
+            "MAOI",
+            "14 days",
+            "linezolid",
+            "methylene blue"
+          ]
+        },
+        {
+          "quote": "Taking pimozide.",
+          "card": [
+            "pimozide"
+          ]
+        },
+        {
+          "quote": "With known hypersensitivity to sertraline (e.g., anaphylaxis, angioedema).",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        },
+        {
+          "quote": "In addition to the contraindications for all ZOLOFT formulations listed above, ZOLOFT oral solution is contraindicated in patients: Taking disulfiram.",
+          "card": [
+            "disulfiram"
+          ]
+        },
+        {
+          "quote": "ZOLOFT oral solution contains alcohol, and concomitant use of ZOLOFT and disulfiram may result in a disulfiram-alcohol reaction.",
+          "card": [
+            "disulfiram"
+          ]
+        }
+      ],
+      "otherSections": [
+        {
+          "section": "Dosage and Administration: switching to or from an MAOI",
+          "quote": "at least 14 days must elapse after stopping ZOLOFT before starting an MAOI antidepressant",
+          "line": "Starting an MAOI within 14 days of stopping sertraline"
+        }
+      ]
+    },
+    "trazodone": {
+      "sections": {
+        "4": "45a5e11d123e1c14"
+      },
+      "lines": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 14 days of stopping trazodone"
+      ],
+      "statements": [
+        {
+          "quote": "Trazodone hydrochloride tablets are contraindicated in: Patients taking, or within 14 days of stopping, monoamine oxidase inhibitors (MAOIs), including MAOIs such as linezolid or intravenous methylene blue, because of an increased risk of serotonin syndrome.",
+          "card": [
+            "MAOI",
+            "14 days",
+            "linezolid",
+            "methylene blue"
+          ]
+        }
+      ],
+      "otherSections": [
+        {
+          "section": "Dosage and Administration: switching to or from an MAOI",
+          "quote": "at least 14 days must elapse after stopping trazodone hydrochloride tablets before starting an MAOI antidepressant",
+          "line": "Starting an MAOI within 14 days of stopping trazodone"
+        }
+      ]
+    },
+    "valbenazine": {
+      "sections": {
+        "4": "d35389de7f2ed4a0"
+      },
+      "statements": [
+        {
+          "quote": "INGREZZA and INGREZZA SPRINKLE are contraindicated in patients with a history of hypersensitivity to valbenazine or any components of INGREZZA or INGREZZA SPRINKLE.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        },
+        {
+          "quote": "Rash, urticaria, and reactions consistent with angioedema (e.g., swelling of the face, lips, and mouth) have been reported with use of INGREZZA.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        }
+      ]
+    },
+    "valproate": {
+      "sections": {
+        "4": "a487fe20f343bae4"
+      },
+      "lines": [
+        "Liver disease or significant liver dysfunction",
+        "Known mitochondrial disorders from POLG mutations, and children under 2 suspected of one",
+        "Known urea cycle disorders",
+        "For migraine prevention: pregnancy, or no effective contraception in anyone who could become pregnant"
+      ],
+      "statements": [
+        {
+          "quote": "Depakote is contraindicated in patients: with hepatic disease or significant hepatic dysfunction.",
+          "card": [
+            "liver disease",
+            "liver dysfunction"
+          ]
+        },
+        {
+          "quote": "known to have mitochondrial disorders caused by mutations in mitochondrial DNA polymerase γ (POLG; e.g., Alpers-Huttenlocher Syndrome) and children under two years of age who are suspected of having a POLG-related disorder.",
+          "card": [
+            "mitochondrial disorders",
+            "POLG",
+            "children under 2"
+          ]
+        },
+        {
+          "quote": "with known hypersensitivity to divalproex sodium, sodium valproate, or valproic acid.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        },
+        {
+          "quote": "Reactions have included multiorgan hypersensitivity, serious dermatologic reactions, and angioedema.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        },
+        {
+          "quote": "with known urea cycle disorders.",
+          "card": [
+            "urea cycle"
+          ]
+        },
+        {
+          "quote": "being treated for prophylaxis of migraine headaches who are pregnant or in women of childbearing potential who are not using effective contraception.",
+          "card": [
+            "for migraine prevention: pregnancy",
+            "effective contraception"
+          ]
+        }
+      ]
+    },
+    "varenicline": {
+      "sections": {
+        "4": "185e010f4031706e"
+      },
+      "lines": [
+        "Past serious hypersensitivity or skin reaction to varenicline"
+      ],
+      "statements": [
+        {
+          "quote": "CHANTIX is contraindicated in patients with a known history of serious hypersensitivity reactions or skin reactions to CHANTIX.",
+          "card": [
+            "skin reaction"
+          ]
+        }
+      ]
+    },
+    "venlafaxine": {
+      "sections": {
+        "4": "8122894c2ffeabfb"
+      },
+      "lines": [
+        "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
+        "Starting an MAOI within 7 days of stopping venlafaxine",
+        "Past hypersensitivity to venlafaxine or desvenlafaxine"
+      ],
+      "statements": [
+        {
+          "quote": "Effexor XR is contraindicated in patients: with known hypersensitivity to venlafaxine hydrochloride, desvenlafaxine succinate or to any excipients in the formulation.",
+          "card": [
+            "venlafaxine or desvenlafaxine"
+          ]
+        },
+        {
+          "quote": "taking, or within 14 days of stopping, MAOIs (including the MAOIs linezolid and intravenous methylene blue) because of the risk of serotonin syndrome.",
+          "card": [
+            "MAOI",
+            "14 days",
+            "linezolid",
+            "methylene blue"
+          ]
+        }
+      ],
+      "otherSections": [
+        {
+          "section": "Dosage and Administration: switching to or from an MAOI",
+          "quote": "at least 7 days must elapse after stopping Effexor XR before starting an MAOI antidepressant",
+          "line": "Starting an MAOI within 7 days of stopping venlafaxine"
+        }
+      ]
+    },
+    "xanomeline-trospium": {
+      "sections": {
+        "4": "24a739e35e514b7a"
+      },
+      "lines": [
+        "Urinary retention",
+        "Gastric retention",
+        "Untreated narrow-angle glaucoma",
+        "Moderate or severe hepatic impairment",
+        "Past hypersensitivity to trospium"
+      ],
+      "statements": [
+        {
+          "quote": "COBENFY is contraindicated in patients with: urinary retention.",
+          "card": [
+            "urinary retention"
+          ]
+        },
+        {
+          "quote": "moderate (Child-Pugh Class B) or severe (Child-Pugh Class C) hepatic impairment.",
+          "card": [
+            "moderate or severe hepatic impairment"
+          ]
+        },
+        {
+          "quote": "gastric retention.",
+          "card": [
+            "gastric retention"
+          ]
+        },
+        {
+          "quote": "history of hypersensitivity to COBENFY or trospium chloride.",
+          "card": [
+            "trospium"
+          ]
+        },
+        {
+          "quote": "Angioedema has been reported with COBENFY and trospium chloride.",
+          "notOnCard": "Explains the statement above."
+        },
+        {
+          "quote": "untreated narrow-angle glaucoma.",
+          "card": [
+            "untreated narrow-angle glaucoma"
+          ]
+        }
+      ]
+    },
+    "ziprasidone": {
+      "sections": {
+        "4": "be4df630ad6cfc7d",
+        "4.1": "705ea013432fc1f1",
+        "4.2": "0ebb2fb31dffb382"
+      },
+      "lines": [
+        "Known QT prolongation, including congenital long QT syndrome",
+        "Recent acute heart attack",
+        "Uncompensated heart failure",
+        "With dofetilide, sotalol, quinidine, other class Ia or III antiarrhythmics, chlorpromazine, thioridazine, pimozide, droperidol, or other drugs that prolong the QT interval. About half of current labels add an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one"
+      ],
+      "statements": [
+        {
+          "quote": "Because of ziprasidone’s dose-related prolongation of the QT interval and the known association of fatal arrhythmias with QT prolongation by some other drugs, ziprasidone is contraindicated: in patients with a known history of QT prolongation (including congenital long QT syndrome) in patients with recent acute myocardial infarction in patients with uncompensated heart failure Pharmacokinetic/pharmacodynamic studies between ziprasidone and other drugs that prolong the QT interval have not been performed.",
+          "card": [
+            "known QT prolongation",
+            "congenital long QT",
+            "recent acute heart attack",
+            "uncompensated heart failure"
+          ]
+        },
+        {
+          "quote": "An additive effect of ziprasidone and other drugs that prolong the QT interval cannot be excluded.",
+          "notOnCard": "Explains the statements around it."
+        },
+        {
+          "quote": "Therefore, ziprasidone should not be given with: dofetilide, sotalol, quinidine, other Class Ia and III anti-arrhythmics, mesoridazine, thioridazine, chlorpromazine, droperidol, pimozide, sparfloxacin, gatifloxacin, moxifloxacin, halofantrine, mefloquine, pentamidine, arsenic trioxide, levomethadyl acetate, dolasetron mesylate, probucol or tacrolimus.",
+          "card": [
+            "dofetilide, sotalol, quinidine",
+            "class Ia or III",
+            "chlorpromazine, thioridazine, pimozide, droperidol"
+          ]
+        },
+        {
+          "quote": "other drugs that have demonstrated QT prolongation as one of their pharmacodynamic effects and have this effect described in the full prescribing information as a contraindication or a boxed or bolded warning.",
+          "card": [
+            "other drugs that prolong the QT interval"
+          ]
+        },
+        {
+          "quote": "Ziprasidone is contraindicated in individuals with a known hypersensitivity to the product.",
+          "notOnCard": "Hypersensitivity to the drug itself. The page says this once for every card."
+        }
+      ],
+      "otherLabels": {
+        "found": "21 of 43 labels on openFDA",
+        "checkedOn": "2026-12-31",
+        "setId": "22329423-73e9-4617-949b-93a949e86183",
+        "effective": "20260923",
+        "labeler": "REMEDYREPACK INC.",
+        "quotes": [
+          "Concomitant use of monoamine oxidase inhibitors (MAOIs), or use within 14 days of stopping MAOIs."
+        ]
+      }
+    }
+  }
 }

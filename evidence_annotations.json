@@ -8790,7 +8790,8 @@
           "direction": "mixed",
           "usedBy": [
             "pharmacy:varenicline",
-            "pharmacy:nicotine-replacement"
+            "pharmacy:nicotine-replacement",
+            "canon_200"
           ]
         }
       ]
