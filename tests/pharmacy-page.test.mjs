@@ -28,7 +28,7 @@ function slice(src, a, b) {
 
 const model = slice(PAGE, '/* ---- pharmacy page model ----', '/* ---- end pharmacy page model ---- */');
 const P = new Function(`${RX}\n${model}\nreturn { rxVerifiedPublic, rxReviewStamped, rxRecallCards,
-  rxRevealLines, rxFilterAgents, rxGroupsPresent, rxSections, rxLabelHref };`)();
+  rxRevealLines, rxFilterAgents, rxGroupsPresent, rxSections, rxLabelHref, rxRuleOutCases, RX_RULE_OUT };`)();
 
 // The real projection, exactly as build_deploy.py writes it.
 const tmp = mkdtempSync(join(tmpdir(), 'rx-'));
@@ -100,6 +100,47 @@ test('search, group filter, sections and links', () => {
   assert.ok(P.rxSections(a).every((s) => s.items.length > 0), 'no empty section renders');
   assert.equal(P.rxLabelHref({ dosing: { labelLink: 'javascript:alert(1)' } }), null);
   assert.equal(P.rxLabelHref({ dosing: { labelLink: 'https://evil.example/' } }), null);
+});
+
+// "Who can't have this?" Every card stamped here, so the checks do not hang on what is signed today.
+const RECORDS = JSON.parse(read('pharmacy.json')).records;
+const allSigned = () => ({ agents: RECORDS.map((r) => ({ id: r.id, generic: r.generic,
+  contraindications: [...(r.contraindications || [])], review: { reviewer: 'T', lastReviewed: '2026-12-31' } })) });
+const agent = (feed, id) => feed.agents.find((a) => a.id === id);
+
+test('rule-out drill: every case holds against the cards as written', () => {
+  const offered = P.rxRuleOutCases(allSigned());
+  assert.deepEqual(offered.map((c) => c.id), P.RX_RULE_OUT.map((c) => c.id),
+    'a case missing here no longer matches its cards: its line changed, or another option now lists the deciding fact');
+  assert.equal(new Set(offered.map((c) => c.id)).size, offered.length);
+  for (const c of offered) {
+    const card = RECORDS.find((r) => r.id === c.answer);
+    assert.ok(card.contraindications.includes(c.line), `${c.id} shows its card's whole line`);
+    assert.equal(c.options.length, 4);
+    assert.doesNotMatch(c.patient, /\b\d[\d.,]*\s*(mg|mcg|g|mL|units?)\b/i, `${c.id} carries no dose`);
+  }
+});
+
+test('rule-out drill: a case that no longer holds is left out, never guessed at', () => {
+  const drops = (why, change) => {
+    const feed = allSigned(); change(feed);
+    assert.ok(!P.rxRuleOutCases(feed).some((c) => c.id === 'marrow-bipolar'), why);
+    assert.ok(P.rxRuleOutCases(feed).some((c) => c.id === 'asthma-performance'), `${why}: the others stay`);
+  };
+  drops('the answer card is not signed', (f) => { delete agent(f, 'carbamazepine').review; });
+  drops('another option is not signed', (f) => { delete agent(f, 'lithium').review; });
+  drops('an option is not in the feed', (f) => { f.agents = f.agents.filter((a) => a.id !== 'olanzapine'); });
+  drops('an option has no list', (f) => { agent(f, 'lamotrigine').contraindications = []; });
+  drops('the line left the answer card', (f) => { const a = agent(f, 'carbamazepine'); a.contraindications = a.contraindications.filter((x) => !/marrow/.test(x)); });
+  drops('a second option gained the fact', (f) => { agent(f, 'lithium').contraindications.push('Past bone marrow depression'); });
+  drops('the line is there twice', (f) => { agent(f, 'carbamazepine').contraindications.push('Past bone marrow depression, any cause'); });
+  assert.deepEqual(P.rxRuleOutCases({ agents: [] }), []);
+  assert.deepEqual(P.rxRuleOutCases(null), []);
+});
+
+test('rule-out drill: the shipped feed offers only cases whose four cards all ship', () => {
+  const shipped = new Set(FEED.agents.map((a) => a.id));
+  for (const c of P.rxRuleOutCases(FEED)) for (const o of c.options) assert.ok(shipped.has(o.id), `${c.id}: ${o.id}`);
 });
 
 test('the page renders data only through textContent', () => {
