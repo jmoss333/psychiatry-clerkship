@@ -1,6 +1,7 @@
 /** Today's five on a phone, start to finish: the built page, the real bank and the real record.
- *  Which questions are picked is tests/todays-five.test.mjs; the page's parts are
- *  tests/fd-today-five.test.mjs. Nothing here names a question or a patient: what is signed changes. */
+ *  Which questions are picked is tests/todays-five.test.mjs (short and empty lists too); the page's
+ *  parts are tests/fd-today-five.test.mjs. Nothing here names a question or a patient: what is signed
+ *  changes, and with too little signed for full sets these tests say so and skip. */
 import { test, expect } from '@playwright/test';
 import { audienceOf } from './audience.js';
 
@@ -21,6 +22,13 @@ async function today(page, baseURL, info, store = {}) {
   await page.goto(`${baseURL}/`);
   await expect(page.locator('.fd-five')).toBeVisible();
 }
+
+const signed = async (page, baseURL) => (await (await page.request.get(`${baseURL}/question_bank.json`)).json()).items
+  .filter((q) => q.status === 'attested' && !q.retired);
+test.beforeEach(async ({ page, baseURL }) => {
+  const count = (await signed(page, baseURL)).length;
+  test.skip(count < 40, `only ${count} signed questions: the sets are shorter than five`);
+});
 
 const stored = (page, key) => page.evaluate((name) => JSON.parse(localStorage.getItem(name) || 'null'), key);
 const player = (page) => page.frameLocator('iframe.toolframe');
@@ -47,9 +55,18 @@ async function answer(page, right, correctly) {
   return { id, why };
 }
 
+/* Goes on from an answer. The explanation scrolls into place a moment after the answer appears, so a click
+   sent at once can land where the button was. */
+async function next(page, shows) {
+  const button = player(page).locator('#nextBtn');
+  await expect(async () => {
+    if (await button.isVisible()) await button.click({ timeout: 1000 });
+    await expect(shows).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 15_000 });
+}
+
 test('Start is on the first screen, and five taps later the page says so', async ({ page, baseURL }, info) => {
-  const ids = (await (await page.request.get(`${baseURL}/question_bank.json`)).json()).items
-    .filter((q) => q.status === 'attested' && !q.retired).slice(-3).map((q) => q.id);
+  const ids = (await signed(page, baseURL)).slice(-3).map((q) => q.id);
   const qbank = { at: NOW.getTime(), expiresAt: NOW.getTime() + DAY, queueIds: ids, idx: 1, responses: [{ id: ids[0], correct: true, confidence: 'likely' }] };
   await today(page, baseURL, info, { cw_sess_v1: { v: 1, sessions: { qbank } } });
   const kept = await stored(page, 'cw_sess_v1');
@@ -69,27 +86,25 @@ test('Start is on the first screen, and five taps later the page says so', async
   await expect(frame.locator('.conf-btn'), 'one tap answers: no confidence step').toHaveCount(0);
   const asked = [];
   for (let i = 0; i < 5; i++) {
-    asked.push(await answer(page, right, i !== 0));
+    asked.push(await answer(page, right, i > 1)); // the first two wrong: one of them is a bank question
     await expect(frame.locator('#tier2Sect'), 'and no second question behind it').toHaveCount(0);
-    await frame.locator('#nextBtn').click();
-    if (i < 4) {
-      await expect(frame.locator('#progLabel')).toHaveText(`${i + 2} of 5`);
-      await expect(frame.locator('.qcard-stem')).toBeInViewport();
-    }
+    await next(page, i < 4 ? frame.locator('#progLabel').getByText(`${i + 2} of 5`, { exact: true }) : frame.getByText('3 of 5 right.'));
+    if (i < 4) await expect(frame.locator('.qcard-stem')).toBeInViewport();
   }
-  await expect(frame.getByText('4 of 5 right.')).toBeVisible();
   expect(new Set(asked.map((q) => q.id)).size).toBe(5);
 
   const bankAnswers = await stored(page, 'cw_qb_v1'), srs = await stored(page, 'cw_srs_v1');
   for (const { id } of asked.filter((q) => q.id.startsWith('qb_'))) {
-    expect(bankAnswers[id]).toMatchObject({ confidence: null, correct: id !== asked[0].id });
-    expect(srs.cards[`QB#${id}`].reps, `${id} is scheduled to come back`).toBe(1);
+    const correct = asked.findIndex((q) => q.id === id) > 1;
+    expect(bankAnswers[id]).toMatchObject({ confidence: null, correct });
+    // The bank's own schedule: a miss is due at once and counted as a lapse, a right answer tomorrow.
+    expect(srs.cards[`QB#${id}`], id).toMatchObject({ reps: 1, lapses: correct ? 0 : 1, due: NOW.getTime() + (correct ? DAY : 0) });
   }
   expect(await page.evaluate(() => Object.keys(localStorage).filter((key) => key.includes('calib'))), 'an answer with no stated confidence teaches nothing about it').toEqual([]);
   expect(await stored(page, 'cw_sess_v1'), 'an interrupted practice set is still there').toEqual(kept);
 
   await frame.getByRole('button', { name: 'Back to This week' }).click();
-  await expect(page.locator('.fd-five.is-done')).toContainText('Four of five right.');
+  await expect(page.locator('.fd-five.is-done')).toContainText('Three of five right.');
   await expect(page.locator('.fd-now')).toHaveCount(1);
   if (asked[0].why === 'patient') await expect(page.getByRole('button', { name: /^Bring to rounds A patient you missed/ })).toBeVisible();
 
@@ -112,6 +127,7 @@ test('leaving part way keeps the place, and the next day brings a new set', asyn
   await expect(player(page).locator('#progLabel')).toHaveText('2 of 5');
   const before = await stored(page, 'cw_five_v1');
 
+  // Left open overnight: the next visit is the page with the new set, not yesterday's question.
   await page.clock.setFixedTime(new Date(NOW.getTime() + DAY));
   await page.goto(`${baseURL}/`);
   await expect(page.locator('.fd-five')).toContainText('About five minutes.');

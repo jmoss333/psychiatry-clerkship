@@ -534,7 +534,7 @@ function linkHtml(link){
   /* route through SPA shell if running inside iframe */
   var href = link.href, isSPA = (window.self!==window.top);
   if(isSPA && href.indexOf('?page=')===-1 && href.indexOf('?tool=')===-1) href = '?tool='+encodeURIComponent(href);
-  return '<a class="fb-link" href="'+esc(href)+'" '+(isSPA?'data-spa-nav="1"':' target="_blank" rel="noopener"')+'>'
+  return '<a class="fb-link" href="'+esc(href).replace(/"/g,'&quot;')+'" '+(isSPA?'data-spa-nav="1"':' target="_blank" rel="noopener"')+'>'
     +esc(link.label||'Continue reading')+(isSPA?'':' →')+'</a>';
 }
 function bindShellLinks(){

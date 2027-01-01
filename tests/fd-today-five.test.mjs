@@ -107,11 +107,11 @@ test('the rows name only what this site ships, and rounds only when a patient wa
 
 test('the plan has one row here, in the words of its state, and no second card', () => {
   const row = (plan) => page({ plan }).match(/<button type="button" class="fd-homerow" data-fd-progress="plan">([\s\S]*?)<\/button>/);
-  const text = (plan) => row(plan)[1].replace(/<[^>]*>/g, '');
-  assert.equal(text({ status: 'build', weekCount: 4 }), 'Build my plan A short set of questions shows where to startOpen');
-  assert.equal(text({ status: 'ready', start: ['Mood', 'Safety'], unknown: ['Ethics'] }), 'Your focus this week Mood, SafetyOpen');
-  assert.equal(text({ status: 'ready', start: [], unknown: ['Ethics'] }), 'Your focus this week Ethics: no answers yetOpen');
-  assert.equal(text({ status: 'ready', start: [], unknown: [] }), 'Your focus this week Nothing is flaggedOpen');
+  const text = (plan) => row(plan)[1].replace(/<[^>]*>/g, ' ').trim().split(/\s{2,}/);
+  assert.deepEqual(text({ status: 'build', weekCount: 4 }), ['Build my plan', 'A short set of questions shows where to start', 'Open']);
+  assert.deepEqual(text({ status: 'ready', start: ['Mood', 'Safety'], unknown: ['Ethics'] }), ['Your focus this week', 'Mood, Safety', 'Open']);
+  assert.deepEqual(text({ status: 'ready', start: [], unknown: ['Ethics'] }), ['Your focus this week', 'Ethics: no answers yet', 'Open']);
+  assert.deepEqual(text({ status: 'ready', start: [], unknown: [] }), ['Your focus this week', 'Nothing is flagged', 'Open']);
   assert.match(row({ status: 'ready', start: ['<b>'], unknown: [] })[1], /&lt;b&gt;/);
   for (const plan of [null, undefined, {}]) assert.equal(row(plan), null);
   assert.doesNotMatch(page({ plan: { status: 'build', weekCount: 4 } }), /fd-plancard/);

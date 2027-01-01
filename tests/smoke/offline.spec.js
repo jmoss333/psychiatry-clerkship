@@ -200,7 +200,7 @@ test("after one visit, Today's five can be answered with no connection, and the 
   for (let i = 0; i < total; i += 1) {
     await bank.locator('#optsList .opt').first().click();
     await expect(bank.locator('.verdict')).toBeVisible();
-    await bank.locator('#nextBtn').click();
+    await bank.locator('#nextBtn').press('Enter'); // not a click: the explanation is still scrolling into place
   }
   await expect(bank.getByText(new RegExp(`^\\d of ${total} right\\.$`))).toBeVisible();
   await page.goto('/', { waitUntil: 'domcontentloaded' });

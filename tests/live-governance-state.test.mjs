@@ -270,9 +270,10 @@ const REGISTRY = Object.freeze({
       + 'the shape of every id and topic, whatever its status.',
   },
   'tests/smoke/todays-five.spec.js': {
-    kind: 'fixture',
-    why: 'Answers whatever the page picked, looking the right answer up in the served bank, and serves its own '
-      + 'copy of that bank for the question that loses its signature. Playwright, so not rehearsed here.',
+    kind: 'skips-visibly',
+    why: 'Answers whatever the page picked. Its counts need full sets: under 40 signed questions it skips with '
+      + 'the number, and tests/todays-five.test.mjs pins short and empty lists on banks it writes itself. '
+      + 'Playwright, so not rehearsed here.',
   },
   'tests/smoke/qbank-retired.spec.js': {
     kind: 'fixture',

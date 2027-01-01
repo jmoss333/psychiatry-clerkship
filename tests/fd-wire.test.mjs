@@ -24,6 +24,7 @@ const CUR = JSON.parse(readFileSync(new URL('../curriculum.json', import.meta.ur
 
 // eslint-disable-next-line no-new-func
 const buildMake = (wireSrc) => new Function('localStorage', `${phase}\n${state}\n${readingPlace}\n${toolPins}\n${data}\n${careNavigator}\n${offline}\n${today}\n${block}\n${reader}\n${shell}\n${practice}\n${path}\n${search}\n${wireSrc}\nreturn {
+  fdSave: fdSave,
   fdResolveState: fdResolveState,
   fdDispatch: fdDispatch,
   fdIsTypingTarget: fdIsTypingTarget,
@@ -5765,13 +5766,33 @@ test('Today’s five opens the practice bank on the day’s set, and the next pa
   assert.equal(new URLSearchParams(open({ 'data-fd-open': 'mse.html', 'data-fd-five': '1' })).has('five'), false);
 });
 
-test('a bare visit goes back to the tab, not into the practice bank; a link to the bank still opens it', () => {
-  const stored = { ...roleContext, tab: 'today', fromTab: 'today', openId: 'question-bank-practice.html' };
-  const bare = F.fdResolveState('https://example.test/', stored);
-  assert.equal(bare.tab, 'today');
-  assert.equal(bare.openId, undefined);
-  assert.equal(F.fdResolveState('https://example.test/?tool=question-bank-practice.html&five=1', stored).openId, stored.openId);
-  assert.equal(F.fdResolveState('https://example.test/', { ...stored, openId: 'saved.md' }).openId, 'saved.md', 'a reading still reopens');
+test('the next visit opens on Today after the day\'s five, and in the practice bank after the bank', () => {
+  const bank = 'question-bank-practice.html', ls = memStorage(), LocalF = make(ls);
+  const location = { href: 'https://example.test/', pathname: '/', search: '' }, memory = memoryHistory(location);
+  const h = fakeHarness({ ...roleContext, screen: 'app', tab: 'today', openId: null }, { F: LocalF, location, history: memory.history });
+  memory.bind(h.windowHandlers.popstate);
+  const next = () => LocalF.fdResolveState('https://example.test/', { ...roleContext, ...JSON.parse(ls.getItem('cw_frontdoor_v1')) });
+  h.controller.dispatch({ 'data-fd-open': bank, 'data-fd-five': '1' });
+  assert.equal(h.controller.getState().openId, bank, 'it is open now');
+  assert.equal(next().openId, undefined);
+  assert.equal(next().tab, 'today');
+  h.controller.dispatch({ 'data-fd-open': bank });
+  assert.equal(next().openId, bank, 'the bank itself comes back, as any page does');
+  memory.go(-1);
+  assert.equal(h.controller.getState().openId, bank);
+  assert.equal(next().openId, undefined, 'Back to the five is the five again');
+  memory.go(1);
+  assert.equal(next().openId, bank);
+  h.controller.dispatch({ 'data-fd-open': bank, 'data-fd-five': '1' });
+  h.controller.dispatch({ 'data-fd-open': 'saved.md' });
+  assert.equal(next().openId, 'saved.md');
+  // The address alone says it too: a shared link, a reload.
+  const linked = LocalF.fdResolveState(`https://example.test/?tool=${bank}&five=1`, roleContext);
+  assert.equal(linked.openId, bank);
+  LocalF.fdSave(linked);
+  assert.equal(next().openId, undefined);
+  LocalF.fdSave(LocalF.fdResolveState(`https://example.test/?tool=${bank}`, roleContext));
+  assert.equal(next().openId, bank);
 });
 
 test('what Today opens on is saved before the page and the panel redraw', () => {

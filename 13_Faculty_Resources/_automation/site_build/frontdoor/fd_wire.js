@@ -238,9 +238,7 @@ function fdResolveState(url, stored, options){
       out.openId=routedRef;
     }
   }
-  /* A bare visit does not reopen the practice bank: it would come back at its first screen. A set that was
-     broken off, and Today's five, wait on Today. */
-  if(!routedRef&&out.openId==='question-bank-practice.html') delete out.openId;
+  if(parsed&&fdFiveRoute(routedRef,parsed.search)) out.five=routedRef;
 
   if(!out.role&&src.rotationStart&&src.roles&&src.roles.length){
     var first=src.roles[0]||{};
@@ -458,7 +456,8 @@ function fdRouteForRef(ref, search, blockNavigation, origin, reviewNavigation){
   return '?'+key+'='+encodeURIComponent(ref)+(extra?'&'+extra:'');
 }
 
-/* The practice bank asked to play Today's five, as opposed to the bank itself. */
+/* The practice bank asked to play Today's five, as opposed to the bank itself. state.five names it while
+   it is open, so that fdSave leaves it out: the next visit opens on Today, where the five are. */
 function fdFiveRoute(ref,search){
   return ref==='question-bank-practice.html'&&
     new URLSearchParams(String(search||'').replace(/^\?/,'')).getAll('five').join(' ')==='1';
@@ -767,10 +766,9 @@ function fdDispatch(attrs, context, state){
     }else if(task!=='collateral'&&s.searchOpen&&s.query&&!fdIsTool(ref)){
       resourceRoute+='&guideFind='+encodeURIComponent(String(s.query).trim().slice(0,160));
     }
-    return {
-      patch:{openId:ref,fromTab:tab,searchOpen:false,sheet:null},
-      route:resourceRoute,effect:{type:'open-resource',ref:ref}
-    };
+    patch={openId:ref,fromTab:tab,searchOpen:false,sheet:null};
+    if(fdFiveRoute(ref,resourceRoute)) patch.five=ref; else if(s.five) patch.five=null;
+    return {patch:patch,route:resourceRoute,effect:{type:'open-resource',ref:ref}};
   }
 
   if(fdOwn(a,'data-fd-expand-tool')){
@@ -2972,6 +2970,8 @@ function fdWire(root, initialState, opts){
         delete merged.openId;
       }
     }
+    var fiveOpen=fdFiveRoute(merged.openId,win.location.search);
+    if(fiveOpen||merged.five) merged.five=fiveOpen?merged.openId:null;
     state=merged;
     var legacyRef=currentRoutedRef();
     var legacyResult=fdIsLegacyRouteAlias(legacyRef)?fdLegacyRouteResult(

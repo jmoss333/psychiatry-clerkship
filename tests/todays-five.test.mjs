@@ -48,6 +48,7 @@ test('only what the caller names can be picked: an unsigned question stays out o
     cards: { 'QB#qb_mood_099': card(9), 'RX#valproate#patient-not-signed': card(9, { lapses: 1 }), 'TOPIC#t_mood.md': card(9), 'RX#lithium#boxed': card(9) },
   });
   assert.deepEqual(day.map((q) => q.id), signed);
+  assert.deepEqual(plan({ bank: [], core: [] }), [], 'with nothing signed there is no set');
 });
 
 test('a missed patient and an older bank question come back too, and a set is never more than five', () => {
