@@ -620,6 +620,11 @@ for scene in ("catie-patient-a.webp", "catie-patient-b.webp"):
                    os.path.join(OUT, "illustrations", scene), _missing_req)
 _copy_required(os.path.join(LIB, "06_Family_and_Relational", "illustrations", "leah-family-meeting.webp"),
                os.path.join(OUT, "illustrations", "leah-family-meeting.webp"), _missing_req)
+for scene in ("jordan-portrait.webp", "eli-portrait.webp", "leah-portrait.webp", "marisol-portrait.webp"):
+    _copy_required(os.path.join(LIB, "08_Cases_and_Simulation", "illustrations", scene),
+                   os.path.join(OUT, "illustrations", scene), _missing_req)
+_copy_required(os.path.join(LIB, "06_Family_and_Relational", "illustrations", "nico-portrait.webp"),
+               os.path.join(OUT, "illustrations", "nico-portrait.webp"), _missing_req)
 _copy_required(os.path.join(LIB, "14_Tracks", "MS3", "Student_Ready_Pack", "04_expansion_modules", "illustrations", "grief-bedside.webp"),
                os.path.join(OUT, "illustrations", "grief-bedside.webp"), _missing_req)
 dayroom_audio = os.path.join("audio", "jules-agitation")

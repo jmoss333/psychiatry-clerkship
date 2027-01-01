@@ -4059,6 +4059,10 @@ html:has([data-pharmacy-lookup]){overflow:hidden}
   #nell-family-meeting .nell-spread{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 /* Nico's overnight dials mark individual observations. Unobserved hours stay empty. */
+#night-witness .nw-portrait{float:inline-end;width:clamp(5.5rem,20%,7.5rem);height:auto;aspect-ratio:1;margin:0 0 var(--fd-space-4) var(--fd-space-5);border-radius:var(--fd-radius-sm);object-fit:cover}
+#night-witness>header{display:flow-root}
+#night-witness>header>*+:not(.nw-portrait){margin-top:var(--fd-space-4)}
+#night-witness .nw-signout{clear:both}
 #night-witness .nw-intro{color:var(--fd-text-mid)}
 #night-witness .nw-signout,#night-witness .nw-reply,#night-witness .nw-feedback{border-inline-start:3px solid var(--fd-olive);padding:var(--fd-space-3) var(--fd-space-5)}
 #night-witness .nw-signout{background:var(--fd-olive-wash)}
@@ -4454,6 +4458,8 @@ html:has([data-pharmacy-lookup]){overflow:hidden}
 #nico-interview .ni-head h3,#nico-interview h4{margin:var(--fd-space-2) 0}
 #nico-interview .ni-label,#nico-interview .speaker{font-size:calc(var(--fd-font-sm)*var(--fd-reading-scale,1));font-weight:700}
 #nico-interview .ni-label{margin:0;color:var(--fd-olive-deep);letter-spacing:.045em;text-transform:uppercase}
+#nico-interview .ni-portrait{float:inline-end;width:clamp(5.5rem,20%,7.5rem);height:auto;aspect-ratio:1;margin:0 0 var(--fd-space-4) var(--fd-space-5);border-radius:var(--fd-radius-sm);object-fit:cover}
+#nico-interview .ni-head{display:flow-root}
 #nico-interview .ni-setting{margin:var(--fd-space-3) 0 var(--fd-space-5);color:var(--fd-text-mid)}
 #nico-interview .ni-board{--ni-nico:color-mix(in srgb,var(--fd-on-accent) 78%,var(--fd-olive));max-width:32em;padding:var(--fd-space-6);margin:0;border-radius:var(--fd-radius-sm);background:var(--fd-teal-deep);color:var(--fd-on-accent)}
 #nico-interview figcaption{margin:0;text-align:start;color:inherit;font-family:var(--fd-font-face-head);font-size:calc(var(--fd-font-lg)*var(--fd-reading-scale,1));font-weight:600;line-height:1.25}

@@ -8,6 +8,9 @@
 
   var slugs = ['jordan', 'eli', 'leah', 'marisol'];
   var accents = {jordan:'clay', eli:'teal', leah:'plum', marisol:'olive'};
+  // Painted portraits, by case. Jordan's file gives no age or look; the portrait follows the
+  // family-meeting simulation's Jordan (thirty-four, he).
+  var portraits = {jordan:'jordan-portrait.webp', eli:'eli-portrait.webp', leah:'leah-portrait.webp', marisol:'marisol-portrait.webp'};
   var allowedAccents = ['clay', 'teal', 'plum', 'olive'];
 
   function escape(value) {
@@ -71,6 +74,11 @@
   function accentFor(data, slug) {
     var suggested = data && data.suggestedAccent;
     return allowedAccents.indexOf(suggested) >= 0 ? suggested : accents[slug] || 'clay';
+  }
+
+  function portraitMarkup(data, slug) {
+    if (!Object.prototype.hasOwnProperty.call(portraits, slug)) return '';
+    return '<img class="opf-portrait" src="../illustrations/' + portraits[slug] + '" width="480" height="480" alt="Painted portrait of ' + escape(data.patient.displayName) + '">';
   }
 
   function catalogMarkup(cases, selectedSlug) {
@@ -247,7 +255,7 @@
     var timeFrame = data.timeFrame || '6 ordered chapters';
     var audience = data.audience || 'Shared MS3 and resident practice with the learner’s supervising team.';
     return '<header class="opf-hero"><div class="opf-shell opf-hero__grid"><div><p class="opf-eyebrow">Case Journeys · supervised practice</p><h1>' + escape(data.title) + '</h1><p class="opf-dek">' + escape(data.patient.description) + '</p></div>' +
-      '<aside class="opf-boundary" aria-label="Selected case frame"><span class="opf-boundary__mark" aria-hidden="true">01—06</span><p>' + escape(data.patient.frame) + '</p></aside></div></header>' +
+      '<aside class="opf-boundary" aria-label="Selected case frame">' + portraitMarkup(data, selected.slug) + '<span class="opf-boundary__mark" aria-hidden="true">01—06</span><p>' + escape(data.patient.frame) + '</p></aside></div></header>' +
       '<main><section class="opf-shell opf-library" aria-labelledby="case-library-heading"><div class="opf-library__heading"><div><p class="opf-eyebrow">Four fictional journeys · 24 chapters</p><h2 id="case-library-heading">Case Journey Library</h2></div><p>Choose a case. The case link is shareable; chapter selection stays on this page and is never saved.</p></div>' +
       catalogMarkup(cases, selected.slug) + (selected.invalid ? '<p class="opf-selection-note" role="status">That case link is unavailable. Jordan is shown instead.</p>' : '') + '</section>' +
       '<section class="opf-shell opf-case-context" aria-label="Selected case context"><div class="opf-case-context__frame"><p class="opf-context-label">Case setting</p><p>' + escape(data.setting) + '</p></div>' +
