@@ -1547,7 +1547,7 @@ async function freezeTime(page) {
 async function seedApp(page, testInfo, extra = {}) {
   const site = audience(testInfo);
   await freezeTime(page);
-  await page.addInitScript(() => Object.defineProperty(window, 'FD_DAILY_PATIENTS', { get: () => [], set() {} }));
+  await page.addInitScript(() => Object.defineProperty(window, 'FD_DAILY_PATIENTS', { configurable: true, get: () => [], set() {} }));
   await page.addInitScript(({ role, state, storage }) => {
     if (sessionStorage.getItem('__fd_test_preserve_seed') === '1') return;
     localStorage.setItem('cw_rotation_start', '2026-08-17');
