@@ -25,14 +25,16 @@ class ExpiringTests(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stderr)
 
     def test_exit_codes(self):
+        test = {("f", "t")}
+
         def clean(days, only=None):
-            return set()
+            return expiring.Run(set(), test)
 
         def dated(days, only=None):
-            return {("f", "t")} if days > 20 else set()
+            return expiring.Run(test, set()) if days > 20 else clean(days)
 
         def touchy(days, only=None):
-            return {("f", "t")}
+            return expiring.Run(test, set())
 
         def unreadable(days, only=None):
             raise expiring.CouldNotCheck("no output")

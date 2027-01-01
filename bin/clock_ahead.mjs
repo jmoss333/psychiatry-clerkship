@@ -10,7 +10,8 @@
 // as they are on the real Date. Elapsed time is untouched, so timeouts still work.
 import { createRequire } from 'node:module';
 
-const DAYS = Number(process.env.CLOCK_AHEAD_DAYS || 0);
+// Set to 0, the shifted Date is still installed, so a test it upsets shows itself on today's date.
+const DAYS = process.env.CLOCK_AHEAD_DAYS;
 
 function shift(ahead) {
   const Real = globalThis.Date;
@@ -27,7 +28,7 @@ function shift(ahead) {
 }
 
 if (DAYS) {
-  const ahead = DAYS * 86_400_000;
+  const ahead = Number(DAYS) * 86_400_000;
   const { chromium } = createRequire(`${process.cwd()}/package.json`)('@playwright/test');
   const launch = chromium.launch.bind(chromium);
   chromium.launch = async (...args) => {
