@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
+  <title>Two-session de-escalation pilot | Faculty review</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 100%/1.5 system-ui, sans-serif;
+      color: #25372f;
+      background: #f3f1e9;
+      --muted: #48594e;
+      --accent: #1e5947;
+      --border: #b7c5b9;
+      --surface: #fffefa;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 58rem; margin: 0 auto; padding: 1.25rem clamp(.875rem, 4vw, 2rem) 2.5rem; }
+    h1, h2, p, dl, ol, fieldset { margin: 0; }
+    h1 { font: 700 clamp(2rem, 6vw, 3rem)/1.05 Georgia, serif; }
+    h2 { font-size: 1.25rem; line-height: 1.2; }
+    p, ol { margin-top: .55rem; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    :focus-visible { outline: .1875rem solid #8a4f13; outline-offset: .1875rem; }
+    .draft {
+      color: #713d15;
+      font-size: .875rem;
+      font-weight: 700;
+      margin: 0 0 .55rem;
+    }
+    .summary { max-width: 60ch; }
+    .muted { color: var(--muted); }
+    .panel, .session {
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: .65rem;
+      background: var(--surface);
+    }
+    .panel { margin-top: 1rem; }
+    .selectors { display: grid; gap: .9rem; }
+    fieldset { min-width: 0; padding: 0; border: 0; }
+    legend { padding: 0; font-weight: 700; }
+    .choices { display: grid; gap: .4rem; margin-top: .35rem; }
+    .choices label {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      min-height: 2.75rem;
+      padding: .35rem .65rem;
+      border: 1px solid var(--border);
+      border-radius: .4rem;
+      cursor: pointer;
+    }
+    .choices label:has(:checked) { background: #eaf3ea; border-color: var(--accent); }
+    .choices input { margin: 0; flex: 0 0 auto; accent-color: var(--accent); }
+    .sessions { display: grid; gap: .8rem; margin-top: 1rem; }
+    .time { font-size: .875rem; }
+    .session ol { padding-left: 1.3rem; }
+    .session li + li { margin-top: .35rem; }
+    .scene-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 650; }
+    .carry { margin-top: .8rem; padding: .65rem .8rem; background: #eaf3ea; border-left: .2rem solid var(--accent); }
+    .focus { font-weight: 700; }
+    .handoff { margin-top: .65rem; }
+    .paper-prompt { display: flex; align-items: baseline; gap: .4rem; margin-top: .5rem; }
+    .paper-prompt span { flex: 1; min-width: 2rem; border-bottom: 1px solid currentColor; }
+    .marks { display: grid; gap: .45rem; margin-top: .65rem; }
+    .marks div { display: grid; gap: .15rem; padding: .45rem 0; border-top: 1px solid var(--border); }
+    .marks dt { font-weight: 650; }
+    .marks dd { margin: 0; }
+    .print {
+      margin-top: .8rem;
+      min-height: 2.75rem;
+      padding: .4rem .8rem;
+      border: 1px solid var(--accent);
+      border-radius: .4rem;
+      background: var(--accent);
+      color: white;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .audience, .focus-option { display: none; }
+    body:has(#audience-ms3:checked) .audience.ms3,
+    body:has(#audience-res:checked) .audience.res,
+    body:has(#focus-ask:checked) .focus-option.ask,
+    body:has(#focus-reflect:checked) .focus-option.reflect,
+    body:has(#focus-limit:checked) .focus-option.limit { display: inline; }
+    @media (min-width: 44rem) {
+      .selectors { grid-template-columns: 1fr 2fr; }
+      .sessions, .marks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @page { size: letter; margin: .48in; }
+    @media print {
+      :root { font: 10.5pt/1.3 system-ui, sans-serif; color: #111; background: white; }
+      main { max-width: none; padding: 0; }
+      h1 { font-size: 25pt; }
+      h2 { font-size: 14pt; }
+      p, ol { margin-top: .36rem; }
+      .summary { max-width: none; }
+      .selectors, .print { display: none; }
+      .panel, .session { break-inside: avoid; padding: .07in .12in; border-radius: 0; background: white; }
+      .sessions, .marks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .panel, .sessions { margin-top: .12in; }
+      .carry { margin-top: .08in; padding: .25rem .55rem; background: white; }
+      .marks div { padding: .25rem 0; }
+      .scene-link { min-height: 0; }
+      .draft, .muted, a { color: #111; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="draft">Faculty review draft</p>
+    <h1>Two-session de-escalation pilot</h1>
+    <p class="summary">Observe one behavior in Thea’s rehearsal, then look for the same behavior about a week later in a different fictional case. Each session takes 10 minutes with a supervisor.</p>
+    <p class="muted">Review this pilot before using it. Open each Library scene and check its review badge before the session. If it is pending review, pause that session.</p>
+  </header>
+  <section class="panel" aria-labelledby="prepare">
+    <h2 id="prepare">Prepare both sessions</h2>
+    <p>Use a supervisor as observer. The supervisor or a colleague plays the fictional patient. Agree on one focus and ask the learner to speak before showing answer choices or the worked example.</p>
+    <div class="selectors">
+      <fieldset>
+        <legend>Learner audience</legend>
+        <div class="choices">
+          <label><input type="radio" name="audience" id="audience-ms3" checked> MS3</label>
+          <label><input type="radio" name="audience" id="audience-res"> Resident</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Observation focus</legend>
+        <div class="choices">
+          <label><input type="radio" name="focus" id="focus-ask"> Asked what she wanted</label>
+          <label><input type="radio" name="focus" id="focus-reflect" checked> Said it back and checked it was right</label>
+          <label><input type="radio" name="focus" id="focus-limit"> Set one clear limit, without a threat</label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="carry">
+      <div>Audience <strong class="audience ms3">MS3</strong><strong class="audience res">Resident</strong></div>
+      <div class="focus">Watch for <span class="focus-option ask">“Asked what she wanted”</span><span class="focus-option reflect">“Said it back and checked it was right”</span><span class="focus-option limit">“Set one clear limit, without a threat”</span></div>
+    </div>
+  </section>
+  <div class="sessions">
+    <section class="session" aria-labelledby="first">
+      <h2 id="first">Session 1 · Thea</h2>
+      <p class="time muted">10 minutes</p>
+      <div class="audience ms3"><a class="scene-link" data-site="ms3" data-slug="deescalation-rehearsal.html" href="https://une-ms3-psychiatry.netlify.app/tools/deescalation-rehearsal.html" target="_blank" rel="noopener noreferrer">Open Thea’s rehearsal (new tab)</a></div>
+      <div class="audience res"><a class="scene-link" data-site="res" data-slug="deescalation-rehearsal.html" href="https://mmc-psychiatry-residents-sanford.netlify.app/tools/deescalation-rehearsal.html" target="_blank" rel="noopener noreferrer">Open Thea’s rehearsal (new tab)</a></div>
+      <ol>
+        <li><strong>Set up · 2 min.</strong> Use the scene and the moment matching the focus. The supervisor can find it in <span class="focus-option ask">“Find what she wants.”</span><span class="focus-option reflect">“Check what you heard.”</span><span class="focus-option limit">“Set a limit.”</span></li>
+        <li><strong>Watch · 5 min.</strong> The learner gives their own spoken response. Observe the chosen behavior before looking at the rehearsal choices together.</li>
+        <li><strong>Coach · 3 min.</strong> Name one thing you observed. Ask the learner to say one line they want to try next time. Agree on the next meeting about seven days later and have the learner keep this sheet.</li>
+      </ol>
+    </section>
+    <section class="session" aria-labelledby="second">
+      <h2 id="second">Session 2 · Ms. L</h2>
+      <p class="time muted">10 minutes · about a week later</p>
+      <div class="audience ms3"><a class="scene-link" data-site="ms3" data-slug="cotw_20270104_deescalation_ms3.md" href="https://une-ms3-psychiatry.netlify.app/?page=cotw_20270104_deescalation_ms3.md" target="_blank" rel="noopener noreferrer">Open the Jan 4 MS3 case (new tab)</a></div>
+      <div class="audience res"><a class="scene-link" data-site="res" data-slug="cotw_20270104_deescalation_res.md" href="https://mmc-psychiatry-residents-sanford.netlify.app/?page=cotw_20270104_deescalation_res.md" target="_blank" rel="noopener noreferrer">Open the Jan 4 resident case (new tab)</a></div>
+      <ol>
+        <li><strong>Set up · 2 min.</strong> Retrieve the paper or recall the focus together. Read only the opening scene at the nursing station. Save the case’s account of what happened for debrief.</li>
+        <li><strong>Watch · 5 min.</strong> Ask for a spoken response to Ms. L and watch for the same behavior. If the scene gives no opportunity to show it, discuss where it could fit and try a short replay.</li>
+        <li><strong>Compare · 3 min.</strong> Say what you saw or heard each time. Have the learner identify one behavior to keep practicing. Then compare with the case’s worked example.</li>
+      </ol>
+    </section>
+  </div>
+  <section class="panel" aria-labelledby="observer">
+    <h2 id="observer">Observer sheet</h2>
+    <p>On paper, mark what happened on the first try in each scene. Feedback stays between learner and supervisor. Use fictional scenes only and leave identifying details off the sheet.</p>
+    <dl class="marks">
+      <div>
+        <dt>Thea · first rehearsal</dt>
+        <dd>□ Observed &nbsp; □ Still to try &nbsp; □ No opportunity</dd>
+      </div>
+      <div>
+        <dt>Ms. L · follow-up rehearsal</dt>
+        <dd>□ Observed &nbsp; □ Still to try &nbsp; □ No opportunity</dd>
+      </div>
+    </dl>
+    <p class="paper-prompt">Line to try next <span aria-hidden="true"></span></p>
+    <p class="paper-prompt">Follow-up date and time (optional) <span aria-hidden="true"></span></p>
+    <p class="handoff muted">This is formative coaching. A mark records what the observer saw or heard in that single rehearsal.</p>
+    <button class="print" type="button" id="print-sheet">Print supervisor sheet</button>
+  </section>
+</main>
+<script>
+  document.getElementById('print-sheet').addEventListener('click', () => window.print());
+</script>
+</body>
+</html>
