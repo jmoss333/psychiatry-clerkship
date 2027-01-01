@@ -185,6 +185,18 @@ test('check-first drill: one signed card is enough, and it runs beside the other
   expect(await page.evaluate(() => JSON.stringify(window.localStorage))).toBe(before);
 });
 
+test('a patient link opens its own drill on that patient, and an unknown one changes nothing', async ({ page, request, baseURL }) => {
+  const data = await feed(request, baseURL);
+  await withCards(page, data, ['quetiapine', 'olanzapine', 'lithium', 'valproate']);
+  await page.goto(`${baseURL}/tools/pharmacy.html?patient=olanzapine-glucose`, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#firstpatient')).toContainText('about to start olanzapine');
+  await expect(page.locator('#firsthead')).toBeFocused();
+  await expect(page.locator('#rule-start')).toBeVisible();
+  await page.goto(`${baseURL}/tools/pharmacy.html?patient=no-such-patient`, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#first-start')).toBeVisible();
+  await expect(page.locator('#rule-start')).toBeVisible();
+});
+
 test('scenario and comparison controls retain keyboard focus through updates', async ({ page, request, baseURL }) => {
   // The comparison needs three drugs. How many ship is up to faculty review (two on 2026-12-31, when
   // two cards went back for signature), so stand-ins top up whatever is signed today.

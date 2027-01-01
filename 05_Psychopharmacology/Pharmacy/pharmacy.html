@@ -869,8 +869,10 @@ function rxLabelHref(a){
     for(i=o.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=o[i];o[i]=o[j];o[j]=t;}
     return o;
   }
-  function startDrill(key){
-    state.drill[key]={cases:shuffled(DRILLS[key].cases(state.data)),pos:0,picked:'',right:0};
+  function startDrill(key,firstId){
+    var cases=shuffled(DRILLS[key].cases(state.data)),i;
+    for(i=0;i<cases.length;i++)if(cases[i].id===firstId){cases.unshift(cases.splice(i,1)[0]);break;}
+    state.drill[key]={cases:cases,pos:0,picked:'',right:0};
     renderDrill(key);$(key+'head').focus();
   }
   function closeDrill(key){state.drill[key]=null;renderDrill(key);$(key+'-start').focus();}
@@ -993,6 +995,11 @@ function rxLabelHref(a){
         }
         renderFilters();renderScenarios();renderDrill('rule');renderDrill('first');renderList();
         if(want&&rxFilterAgents(data,'','').some(function(a){return a.id===want;}))open(want);
+        /* ?patient=<case id>, from the home page's patient of the day. An id no drill offers does nothing. */
+        var patient=new URLSearchParams(location.search).get('patient');
+        if(patient)Object.keys(DRILLS).forEach(function(key){
+          if(DRILLS[key].cases(data).some(function(c){return c.id===patient;}))startDrill(key,patient);
+        });
       }).catch(fail);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
