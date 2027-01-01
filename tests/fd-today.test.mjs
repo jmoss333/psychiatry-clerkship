@@ -819,8 +819,18 @@ test('patient of the day: one per local calendar day, the same all day, and the 
   const ids = PATIENTS.map((p) => p.id);
   const first = ids.indexOf(on(10));
   assert.deepEqual([10, 11, 12, 13].map((d) => on(d)), [0, 1, 2, 3].map((n) => ids[(first + n) % 3]), 'in list order, then round again');
-  const spring = (day) => F.fdDailyPatient(PATIENTS, new Date(2027, 2, day, 12).getTime()).id;
-  assert.equal(new Set([13, 14, 15].map(spring)).size, 3, 'a clock change skips and repeats nobody');
+  const zone = process.env.TZ;
+  process.env.TZ = 'America/New_York'; // clocks change on March 14, 2027
+  try {
+    const at = (day, h, m = 0) => F.fdDailyPatient(PATIENTS, new Date(2027, 2, day, h, m).getTime()).id;
+    assert.equal(new Set([13, 14, 15].map((day) => at(day, 12))).size, 3, 'a clock change skips and repeats nobody');
+    for (const day of [13, 14, 15]) {
+      assert.equal(at(day, 0, 5), at(day, 23, 55), 'one patient from just after local midnight to just before the next');
+      assert.notEqual(at(day, 23, 55), at(day + 1, 0, 5), 'the next one arrives at local midnight');
+    }
+  } finally {
+    if (zone === undefined) delete process.env.TZ; else process.env.TZ = zone;
+  }
 });
 
 test('patient of the day: nothing eligible or anything malformed renders nothing', () => {

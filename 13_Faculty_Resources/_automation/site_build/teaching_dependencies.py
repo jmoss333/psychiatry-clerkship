@@ -295,11 +295,12 @@ def discover(root, page, manifest, site, out_dir=None):
                     if pharmacy_dir not in sys.path:
                         sys.path.insert(0, pharmacy_dir)
                     import build_pharmacy_public
+                    import daily_patients
                     built = Path(out_dir) / url
                     if not built.is_file():
                         raise DependencyError("pharmacy_public.json teaching asset not built")
                     try:
-                        expected = build_pharmacy_public.feed_bytes(root)
+                        expected = daily_patients.with_patients(build_pharmacy_public.feed_bytes(root))
                     except ValueError as error:
                         raise DependencyError("pharmacy_public.json projection failed: " + str(error)) from error
                     if built.read_bytes() != expected:
