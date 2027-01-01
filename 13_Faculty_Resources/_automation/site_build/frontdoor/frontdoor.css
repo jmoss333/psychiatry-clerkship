@@ -3387,17 +3387,17 @@ html:has([data-pharmacy-lookup]){overflow:hidden}
 /* One card with one button, then plain rows: what the page opens on unless this browser asked for the
  * earlier one. The card takes the Now card's shell and its button. Once the five are done it goes quiet
  * and the Now card follows. The last two rows are native <details>; the earlier page is inside them. */
-.fd-five{margin:0;padding:var(--fd-space-9);background:var(--fd-surface);border:1px solid var(--fd-line);border-top:3px solid var(--fd-teal);border-radius:var(--fd-radius-lg);box-shadow:var(--fd-shadow-card)}
+.fd-five{margin:0;padding:var(--fd-space-10);background:var(--fd-surface);border:1px solid var(--fd-line);border-top:3px solid var(--fd-teal);border-radius:var(--fd-radius-lg);box-shadow:var(--fd-shadow-card)}
 .fd-five__title{margin:0;font-family:var(--fd-font-face-head);font-weight:700;font-size:var(--fd-font-3xl);line-height:1.15;letter-spacing:-.01em;color:var(--fd-text)}
 .fd-five__line{margin:var(--fd-space-4) 0 var(--fd-space-7);font-size:var(--fd-font-lg);line-height:1.4;color:var(--fd-text-mid)}
-.fd-five__go{width:100%;min-height:56px;font-size:var(--fd-font-lg);cursor:pointer}
+.fd-five__go{min-width:240px;min-height:56px;font-size:var(--fd-font-lg);cursor:pointer}
 .fd-five__go:hover{box-shadow:var(--fd-shadow-lift)}
-.fd-five__note{margin:var(--fd-space-5) 0 0;font-size:var(--fd-font-sm);line-height:1.4;text-align:center;color:var(--fd-text-dim)}
+.fd-five__note{margin:var(--fd-space-5) 0 0;font-size:var(--fd-font-sm);line-height:1.4;color:var(--fd-text-dim)}
 .fd-five.is-done{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--fd-space-6);padding:var(--fd-space-7);border-top:1px solid var(--fd-line);box-shadow:none}
 .fd-five.is-done .fd-five__title{font-size:var(--fd-font-xl)}
 .fd-five.is-done .fd-five__line{margin:var(--fd-space-2) 0 0;font-size:var(--fd-font-base)}
 .fd-five.is-done .fd-five__more{grid-column:2;grid-row:1 / span 2;min-height:var(--fd-target-touch)}
-.fd-five.is-done .fd-five__note{grid-column:1 / -1;margin-top:var(--fd-space-2);text-align:left}
+.fd-five.is-done .fd-five__note{grid-column:1 / -1;margin-top:var(--fd-space-2)}
 .fd-five__done{margin-left:var(--fd-space-3);font-family:var(--fd-font-face);font-size:var(--fd-font-sm);font-weight:700;letter-spacing:0;color:var(--fd-teal-deep);white-space:nowrap}
 .fd-five+.fd-now{margin-top:var(--fd-space-9)}
 .fd-homerows{margin:var(--fd-space-9) 0;border-bottom:1px solid var(--fd-line)}
@@ -3413,10 +3413,10 @@ html:has([data-pharmacy-lookup]){overflow:hidden}
 .fd-homefold[open]>summary .fd-homerow__go::after{content:"Hide"}
 .fd-homefold__body{padding:var(--fd-space-2) 0 var(--fd-space-9)}
 .fd-homefold__body>.fd-today__theme{margin:0 0 var(--fd-space-7)}
-@media (min-width:641px){
-  .fd-five{padding:var(--fd-space-10)}
-  .fd-five__go{width:auto;min-width:240px}
-  .fd-five__note{text-align:left}
+@media (max-width:640px){
+  .fd-five{padding:var(--fd-space-9)}
+  .fd-five__go{width:100%}
+  .fd-five:not(.is-done) .fd-five__note{text-align:center}
 }
 
 /* ═══ One-thread phone layout (≤640px) ═══════════════════════════════════════ */
