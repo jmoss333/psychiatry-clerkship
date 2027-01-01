@@ -679,7 +679,9 @@ test('v1 backup salvage discards prose and writes nothing until an explicit v2 s
       card: {
         title: 'DISCARDED TITLE', locationName: 'DISCARDED LOCATION', locationCode: 'OLD',
         curatorName: 'DISCARDED NAME', curatorRole: 'DISCARDED ROLE',
-        rotationStart: '2027-01-04', rotationEnd: '2027-02-12', lastVerified: '2027-01-01',
+        // Salvage keeps a last-verified date unless it is in the future. This one must stay in the
+        // future: as '2027-01-01' it stopped being so on 2027-01-01, and every pull request went red.
+        rotationStart: '2027-01-04', rotationEnd: '2027-02-12', lastVerified: '2099-01-01',
       },
       pathItems: [{ instanceId: 'legacy:1', ref, week: 1, order: 1, priority: 'recommended', rationale: 'DISCARDED RATIONALE' }],
       localOrientation: {
