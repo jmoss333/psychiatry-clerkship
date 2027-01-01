@@ -481,7 +481,7 @@ function fdSettingsData(confirming){
    webcal:// hands the address to the phone's or the Mac's calendar, which offers to subscribe. Google and
    Outlook each take the same address in a link of their own; Google's works only in a computer's browser.
    The plain address is there for every other app. `host` comes from the shell, and is empty on a build with
-   no signed patient, where there is no file either. */
+   no signed patient. */
 function fdSettingsCalendar(host){
   var feed='webcal://'+host+'/patient-of-the-day.ics', address=encodeURIComponent(feed);
   var rows=[['iPhone, iPad or Mac',feed],

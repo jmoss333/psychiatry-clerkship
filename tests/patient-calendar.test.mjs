@@ -2,7 +2,7 @@
 // calendar app reads it, and every weekday of two years is compared with the home page's own rule.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -37,7 +37,7 @@ function parse(bytes) {
     else if (line === 'END:VEVENT') { events.push(now); now = null; } else if (now) { const at = line.indexOf(':'); now[line.slice(0, at)] = line.slice(at + 1); }
   }
   const plain = (v) => v.replace(/\\n/g, '\n').replace(/\\([\\;,])/g, '$1');
-  return events.map((e) => ({ ...e, SUMMARY: plain(e.SUMMARY), DESCRIPTION: plain(e.DESCRIPTION) }));
+  return events.map((e) => ({ ...e, SUMMARY: plain(e.SUMMARY), DESCRIPTION: plain(e.DESCRIPTION || '') }));
 }
 const dayOf = (v) => Date.UTC(+v.slice(0, 4), +v.slice(4, 6) - 1, +v.slice(6, 8)) / DAY;
 
@@ -83,10 +83,10 @@ test('an entry has the patient, the question, its options and the link, and neve
       assert.equal(link.host, HOST[site]);
       assert.equal(link.searchParams.get('tool'), 'pharmacy.html');
       assert.ok(e.UID.endsWith(`@${HOST[site]}`));
-      assert.ok(e.DESCRIPTION.includes(card.ask) && e.DESCRIPTION.includes(e.URL) && /made-up patient/.test(e.DESCRIPTION));
-      for (const o of card.options) assert.ok(e.DESCRIPTION.includes(`- ${o.name}`), o.name);
-      assert.ok(!e.DESCRIPTION.includes(card.why), 'the explanation names the answer');
-      assert.match(e.SUMMARY, /^Practice patient: /, 'nobody reading over a shoulder takes it for a real one');
+      // The whole text, so that nothing added later can mark or name the answer.
+      assert.equal(e.DESCRIPTION, `${card.ask}\n${card.options.map((o) => `- ${o.name}`).join('\n')}\n\nAnswer it here: ${e.URL}\n\nA made-up patient from the inpatient psychiatry library.`);
+      assert.equal(e.SUMMARY, `Practice patient: ${card.patient}`, 'nobody reading over a shoulder takes it for a real one');
+      assert.deepEqual(Object.keys(e).filter((k) => !/^(UID|DTSTAMP|DTSTART;VALUE=DATE|DTEND;VALUE=DATE|RRULE|SUMMARY|DESCRIPTION|URL|TRANSP|X-MICROSOFT-CDO-BUSYSTATUS)$/.test(k)), []);
       assert.equal(e.TRANSP, 'TRANSPARENT', 'it never blocks the day');
       assert.equal(dayOf(e['DTEND;VALUE=DATE']) - dayOf(e['DTSTART;VALUE=DATE']), 1);
     }
@@ -102,18 +102,20 @@ test('the same patients give the same bytes, and a changed entry gets a new id',
   for (const e of parse(file())) assert.ok(!ids.has(e.UID), 'the repeat changed, so the entry is a new one');
 });
 
-test('no signed patient: no file, and one left over from the other site is removed', () => {
-  sign(() => false);
-  assert.equal(file().length, 0);
-  writeFileSync(join(tmp, 'patient-of-the-day.ics'), 'left over');
+test('no signed patient: the file stays, with one entry in the past, so a subscribed calendar drops what it had', () => {
   const install = (site) => python(`import sys; sys.path.insert(0, sys.argv[1]); import patient_calendar as c; print(c.install(sys.argv[2], "${site}"))`);
-  assert.equal(install('res'), '0');
-  assert.equal(existsSync(join(tmp, 'patient-of-the-day.ics')), false);
+  const shipped = () => readFileSync(join(tmp, 'patient-of-the-day.ics'));
   sign((r) => r.id === 'lithium');
   assert.equal(install('ms3'), '1');
   assert.equal(install('res'), '1');
-  const shipped = readFileSync(join(tmp, 'patient-of-the-day.ics'), 'utf8').replace(/\r\n /g, '');
-  assert.ok(shipped.includes(HOST.res) && !shipped.includes(HOST.ms3), 'the resident site replaces the copy it started from');
+  const text = shipped().toString().replace(/\r\n /g, '');
+  assert.ok(text.includes(HOST.res) && !text.includes(HOST.ms3), 'the resident site replaces the copy it started from');
+  sign(() => false);
+  assert.equal(install('res'), '0');
+  const [only, ...more] = parse(shipped());
+  assert.deepEqual(more, []);
+  assert.equal(only.SUMMARY, 'No practice patient right now');
+  assert.ok(!only.RRULE && dayOf(only['DTEND;VALUE=DATE']) <= dayOf('20270104'), 'it is over and does not repeat');
 });
 
 test('a calendar app may fetch the file, and the offline copy of the site leaves it out', () => {

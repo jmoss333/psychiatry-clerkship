@@ -365,13 +365,14 @@ test('on a phone, the patient of the day opens with the patient on the screen', 
 });
 
 test('a calendar entry opens the patient it names, and Settings offers the calendar only when there is one', async ({ page, request, baseURL }, testInfo) => {
-  // What is signed changes, so nothing is pinned: with no signed patient there is no file and no section.
+  // What is signed changes, so nothing is pinned: with no signed patient the file has no link, and there is no section.
   const listed = JSON.parse((await (await request.get(`${baseURL}/`)).text()).match(/var FD_DAILY_PATIENTS=(.*);\n/)[1]);
   const file = await request.get(`${baseURL}/patient-of-the-day.ics`);
-  expect(file.ok()).toBe(listed.length > 0);
-  const lines = listed.length ? (await file.text()).replace(/\r\n /g, '').split('\r\n') : [];
+  expect(file.status()).toBe(200);
+  const lines = (await file.text()).replace(/\r\n /g, '').split('\r\n');
+  const titles = lines.filter((line) => line.startsWith('SUMMARY:Practice patient: '));
   const entries = new Map(lines.filter((line) => line.startsWith('URL:')).map((line, i) => [new URL(line.slice(4)).search,
-    lines.filter((other) => other.startsWith('SUMMARY:'))[i].slice('SUMMARY:Practice patient: '.length).replace(/\\([\\;,])/g, '$1')]));
+    titles[i].slice('SUMMARY:Practice patient: '.length).replace(/\\([\\;,])/g, '$1')]));
   expect(entries.size).toBe(listed.length);
   for (const [search, patient] of [...entries].slice(0, 3)) {
     await page.goto(`${baseURL}/${search}`, { waitUntil: 'domcontentloaded' });

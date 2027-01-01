@@ -6,7 +6,8 @@ itself: no account, and nothing comes back to the site. Every weekday has one al
 patient, the question, its options and a link to the medication page, and never the answer.
 
 WHOSE WORDS: the `patientCards` of the pharmacy_public.json this build just wrote, so only patients whose
-medication cards are signed today. With none signed there is no file, and Settings shows no calendar.
+medication cards are signed today. With none signed, Settings shows no calendar, but the file stays and holds
+one entry in the past. A calendar app that got an error instead would keep the patients it already had.
 
 WHICH DAY: the home page's own rule (fd_today.js, fdDailyPatient): patients sorted by id, and the day
 number modulo how many there are. For n patients a weekday sees the same one every n/gcd(n, 7) weeks, so
@@ -94,29 +95,33 @@ def _event(row: dict, origin: str) -> list[str]:
             *lines, "END:VEVENT"]
 
 
+def _nobody(origin: str) -> list[str]:
+    """What the file holds with no signed patient. A calendar needs one entry to be valid; this one is over."""
+    day = FIRST_MONDAY - datetime.timedelta(days=1)
+    return ["BEGIN:VEVENT", "UID:nobody@" + origin.split("//", 1)[1], "DTSTAMP:20270101T000000Z",
+            "DTSTART;VALUE=DATE:" + day.strftime("%Y%m%d"), "DTEND;VALUE=DATE:" + FIRST_MONDAY.strftime("%Y%m%d"),
+            "SUMMARY:No practice patient right now", "TRANSP:TRANSPARENT", "END:VEVENT"]
+
+
 def calendar(site: str, feed_path) -> bytes:
-    """The whole file, or b"" when no patient is signed."""
+    """The whole file."""
     rows, origin = entries(feed_path), share_assets.SITES[site]["origin"]
-    if not rows:
-        return b""
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Psychiatry Clerkship Library//Patient of the day//EN",
              "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:" + _text(TITLE), "X-WR-CALDESC:" + _text(ABOUT),
              "REFRESH-INTERVAL;VALUE=DURATION:P1D", "X-PUBLISHED-TTL:P1D"]
     for row in rows:
         lines += _event(row, origin)
+    if not rows:
+        lines += _nobody(origin)
     return b"".join(_fold(line) for line in lines + ["END:VCALENDAR"])
 
 
 def install(out_dir, site: str) -> int:
     """Write the site's calendar and return how many patients it turns through.
 
-    The resident build starts as a copy of the MS3 tree, so an inherited file is replaced or removed."""
-    target, feed = Path(out_dir) / NAME, Path(out_dir) / "pharmacy_public.json"
-    data = calendar(site, feed)
-    if data:
-        target.write_bytes(data)
-    else:
-        target.unlink(missing_ok=True)
+    The resident build starts as a copy of the MS3 tree, so this also replaces the file it inherited."""
+    feed = Path(out_dir) / "pharmacy_public.json"
+    (Path(out_dir) / NAME).write_bytes(calendar(site, feed))
     return len({row["id"] for row in entries(feed)})
 
 
