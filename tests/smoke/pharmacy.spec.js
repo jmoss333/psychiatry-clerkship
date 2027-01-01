@@ -91,11 +91,13 @@ test('depth and family toggles preserve the current revealed quiz card and focus
 // "Who can't have this?" is offered only for cards that ship, and how many ship is up to faculty
 // review, so these tests hand the page two cases' worth of stamped cards.
 const RECORDS = JSON.parse(readFileSync(new URL('../../pharmacy.json', import.meta.url), 'utf8')).records;
+// A stand-in carries its own stamp, so these tests hold even when no card is signed.
+const STAMP = { reviewer: 'Faculty reviewer', lastReviewed: '2026-08-01' };
 async function withCards(page, data, ids) {
   for (const id of ids) {
     if (data.agents.some((a) => a.id === id)) continue;
     const r = RECORDS.find((x) => x.id === id);
-    data.agents.push({ ...data.agents[0], id, generic: r.generic, contraindications: r.contraindications, monitoring: r.monitoring });
+    data.agents.push({ ...r, ...data.agents[0], review: STAMP, id, generic: r.generic, contraindications: r.contraindications, monitoring: r.monitoring });
   }
   data.agents = data.agents.filter((a) => ids.includes(a.id));
   data.cards = data.cards.filter((c) => ids.includes(c.drug));
@@ -221,6 +223,10 @@ test('a patient link opens its own drill on that patient, and an unknown one cha
   await expect(page.locator('#firstpatient')).toContainText('about to start olanzapine');
   await expect(page.locator('#firsthead')).toBeFocused();
   await expect(page.locator('#rule-start')).toBeVisible();
+  await page.goto(`${baseURL}/tools/pharmacy.html?patient=cirrhosis-mania`, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#rulepatient')).toContainText('cirrhosis');
+  await expect(page.locator('#rulehead')).toBeFocused();
+  await expect(page.locator('#first-start')).toBeVisible();
   await page.goto(`${baseURL}/tools/pharmacy.html?patient=no-such-patient`, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#first-start')).toBeVisible();
   await expect(page.locator('#rule-start')).toBeVisible();
