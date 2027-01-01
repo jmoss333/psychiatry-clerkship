@@ -35,6 +35,7 @@ EXPECTED = {
     "maintenance-governance-digest.yml": "30 12 * * 1",
     "maintenance-monthly-review.yml": "0 13 1 * *",
     "maintenance-rotation-readiness.yml": "15 13 * * *",
+    "maintenance-expiring-tests.yml": "20 5 * * 0",
 }
 
 
@@ -619,6 +620,7 @@ class ScheduledWorkflowTests(unittest.TestCase):
         expected = {
             "ci.yml": {"contents": "read"},
             "maintenance-sp-health-monitor.yml": {"contents": "read"},
+            "maintenance-expiring-tests.yml": {"contents": "read"},
             "maintenance-production-canary.yml": {"contents": "read"},
             "maintenance-release-watch.yml": {
                 "actions": "read",
