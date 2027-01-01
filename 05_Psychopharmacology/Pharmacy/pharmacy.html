@@ -569,7 +569,8 @@ function rxPatientCards(data){
   ['rule','first'].forEach(function(key){
     var d=RX_DRILLS[key];
     d.cases(data).forEach(function(c){
-      out.push({id:rxPatientCardId(c),drug:c.card,title:d.title,patient:c.patient,ask:d.ask(c),why:d.tag+': '+c.line,note:d.note,
+      out.push({id:rxPatientCardId(c),drug:c.card,title:d.title,patient:c.patient,ask:d.ask(c),
+        why:d.tag+': '+c.line+(/[.!?]$/.test(c.line)?' ':'. ')+d.note,
         options:c.options.map(function(o){return {name:o.name,answer:o.id===c.answer};})});
     });
   });

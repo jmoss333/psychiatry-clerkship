@@ -6,8 +6,9 @@ import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const path = (p) => new URL(`../${p}`, import.meta.url).pathname;
+const path = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const read = (p) => readFileSync(path(p), 'utf8');
 const SCRIPT = path('13_Faculty_Resources/_automation/site_build/daily_patients.py');
 const PAGE = read('05_Psychopharmacology/Pharmacy/pharmacy.html');
@@ -64,6 +65,8 @@ test('the shipped feed gains one review card per drill patient, and nothing else
     assert.equal(c.seededOnly, true, 'a patient reaches Daily Review only after it was missed');
     assert.equal(c.kind, 'choice');
     assert.ok(c.stem && c.q && c.o.length === 4 && c.o.filter((o) => o.c).length === 1 && c.o.every((o) => o.fb), c.id);
+    const line = patientCards.find((p) => p.id === c.id).why;
+    assert.ok(c.o.every((o) => o.fb === line), 'a wrong answer shows the card\'s line too');
   }
 });
 

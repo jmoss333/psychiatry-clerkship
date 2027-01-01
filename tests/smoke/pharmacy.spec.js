@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 // The rendered pharmacy page never shows a drug whose faculty review is invalid.
 // The build ships only valid reviews (build_pharmacy_public.py); these checks prove the page
@@ -8,7 +10,8 @@ import { readFileSync } from 'node:fs';
 // something unchecked.
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.removeItem('cw_srs_v1'));
+  // Every page load starts with an empty schedule, unless the test asks to keep the one it made.
+  await page.addInitScript(() => { if (sessionStorage.getItem('keep-schedule') !== '1') window.localStorage.removeItem('cw_srs_v1'); });
 });
 
 async function feed(request, baseURL) {
@@ -91,6 +94,7 @@ test('depth and family toggles preserve the current revealed quiz card and focus
 
 // "Who can't have this?" is offered only for cards that ship, and how many ship is up to faculty
 // review, so these tests hand the page two cases' worth of stamped cards.
+const DAILY_PATIENTS = fileURLToPath(new URL('../../13_Faculty_Resources/_automation/site_build/daily_patients.py', import.meta.url));
 const RECORDS = JSON.parse(readFileSync(new URL('../../pharmacy.json', import.meta.url), 'utf8')).records;
 // What the drills leave on the device: the ids they scheduled for Daily Review.
 const scheduled = (page) => page.evaluate(() => Object.keys((JSON.parse(localStorage.getItem('cw_srs_v1') || '{}')).cards || {}));
@@ -206,17 +210,16 @@ test('check-first drill: one signed card alone gives one patient, answered to th
   await expect(drill).toContainText('You found 1 of 1.');
 });
 
-test('a missed patient comes back in Daily Review as the same choice, and only after the miss', async ({ page, request, baseURL }) => {
+test('a missed patient comes back in Daily Review as the same choice, and only after the miss', async ({ page, request, baseURL }, testInfo) => {
   const data = await feed(request, baseURL);
   const id = 'RX#lithium#patient-lithium-tsh';
   await withCards(page, data, ['lithium']);
-  // Daily Review opens the medication file only if it is the one the build published, so the pinned
-  // feed needs its own fingerprint on that page.
-  data.patientCards = [{ id, drug: 'lithium', title: 'What do you check first?', patient: 'Pinned patient starting lithium.',
-    ask: 'Which one does the card ask for?', why: 'Before the first dose: TSH', note: 'Not on this card.',
-    options: ['Liver tests', 'Thyroid test (TSH)', 'Fasting lipids', 'Neutrophil count (ANC)'].map((name) => ({ name, answer: /TSH/.test(name) })) }];
+  // The patient cards come from the build's own step. Daily Review opens the medication file only if it
+  // is the one the build published, so this feed needs its own fingerprint on that page.
+  const file = testInfo.outputPath('feed.json');
+  writeFileSync(file, JSON.stringify(data));
+  const body = execFileSync('python3', [DAILY_PATIENTS, '--feed', file, '--shipped'], { encoding: 'utf8' });
   await page.unroute('**/pharmacy_public.json');
-  const body = JSON.stringify(data);
   await page.route('**/pharmacy_public.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body }));
   await page.route('**/tools/review.html', async (route) => {
     const response = await route.fetch();
@@ -227,11 +230,22 @@ test('a missed patient comes back in Daily Review as the same choice, and only a
   await expect(page.locator('#root')).not.toBeEmpty();
   await expect(page.getByRole('button', { name: /^All due/ })).toHaveText('All due · 0');
   await page.goto(`${baseURL}/tools/pharmacy.html?patient=lithium-tsh`, { waitUntil: 'domcontentloaded' });
+  const patient = await page.locator('#firstpatient').textContent();
+  const question = await page.locator('#firstask').textContent();
+  const choices = (await page.locator('#checkfirst .rule__opt').allTextContents()).sort();
   await page.locator('#checkfirst .rule__opt', { hasText: 'Liver tests' }).click();
   expect(await scheduled(page)).toEqual([id]);
-  // Every page load here starts with an empty schedule (beforeEach), so hand this one on.
-  await page.addInitScript((store) => localStorage.setItem('cw_srs_v1', store), await page.evaluate(() => localStorage.getItem('cw_srs_v1')));
+  await page.evaluate(() => sessionStorage.setItem('keep-schedule', '1'));
   await page.goto(`${baseURL}/tools/review.html`, { waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: 'All due · 1' }).click();
+  await page.getByRole('button', { name: /^Review all/ }).click();
+  await expect(page.getByText(patient)).toBeVisible();
+  await expect(page.getByText(question)).toBeVisible();
+  for (const choice of choices) await expect(page.getByRole('button', { name: choice })).toBeVisible();
+  // Missed again: the card's line is shown, not only that the pick was wrong.
+  await page.getByRole('button', { name: 'Liver tests' }).click();
+  await expect(page.getByText('Before the first dose: TSH').first()).toBeVisible();
+});
   await page.getByRole('button', { name: 'All due · 1' }).click();
   await page.getByRole('button', { name: /^Review all/ }).click();
   await expect(page.getByText('Pinned patient starting lithium.')).toBeVisible();

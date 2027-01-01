@@ -100,13 +100,14 @@ function rxRecallCards(data){
     out.push({id:c.id,deck:'RX',deckTitle:'Pharmacy · '+names[c.drug],kind:'recall',seededOnly:true,
       q:c.prompt,reveal:lines,page:null});
   }
-  /* A drill patient comes back as the same choice, and only after it was missed (seededOnly). */
+  /* A drill patient comes back as the same choice, and only after it was missed (seededOnly). The
+     card's line is the feedback whichever way it is answered. */
   var patients=(data&&data.patientCards)||[];
   for(i=0;i<patients.length;i++){
     var p=patients[i];
     if(!p||!names[p.drug])continue;
     out.push({id:p.id,deck:'RX',deckTitle:'Pharmacy · '+p.title,kind:'choice',seededOnly:true,stem:p.patient,q:p.ask,page:null,
-      o:p.options.map(function(x){return {t:x.name,c:x.answer===true,fb:x.answer===true?p.why:p.note};})});
+      o:p.options.map(function(x){return {t:x.name,c:x.answer===true,fb:p.why};})});
   }
   return out;
 }
