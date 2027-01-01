@@ -100,7 +100,7 @@ def run_node(days, only=None):
     return parse_node(done.stdout, done.returncode)
 
 
-def parse_gates(ledger):
+def parse_gates(ledger, code):
     """Outcomes by ("gate", step), from the ledger verify.sh writes. The node steps are the node suite's job.
 
     A step that only leaves temporary files behind passed: that has nothing to do with the date.
@@ -109,6 +109,8 @@ def parse_gates(ledger):
     steps = [row for row in rows if row["type"] == "step"]
     if not steps or rows[-1]["type"] != "run" or rows[-1]["steps"] != len(steps):
         raise CouldNotCheck("the local gate stopped before its end")
+    if bool(code) != bool(rows[-1]["failed"]):
+        raise CouldNotCheck(f"the local gate ended with code {code} after {rows[-1]['failed']} named failure(s)")
     failed = {("gate", row["step"]) for row in steps if row["exit"]}
     passed = {("gate", row["step"]) for row in steps} - failed
     return Run({test for test in failed if not test[1].startswith("node --test")}, passed)
@@ -116,11 +118,11 @@ def parse_gates(ledger):
 
 def run_gates(days, only=None):
     with tempfile.TemporaryDirectory() as state:
-        run_shifted(days, ["bash", "bin/verify.sh", "--push"], state)
+        done = run_shifted(days, ["bash", "bin/verify.sh", "--push"], state)
         ledger = Path(state) / "clerkship" / "verify-ledger.jsonl"
         if not ledger.is_file():
             raise CouldNotCheck("the local gate wrote no ledger")
-        return parse_gates(ledger.read_text(encoding="utf-8"))
+        return parse_gates(ledger.read_text(encoding="utf-8"), done.returncode)
 
 
 def parse_browser(report, code):
@@ -221,8 +223,9 @@ def self_test():
     steps = [{"type": "step", "step": name, "exit": code, "leak": leak} for name, code, leak in (
         ("unit — config health", 0, True), ("unit — review cadence", 1, False), ("node --test tests/*", 1, False))]
     gate = "\n".join(json.dumps(line) for line in [*steps, {"type": "run", "steps": 3, "failed": 3}])
-    assert parse_gates(gate) == Run({("gate", "unit — review cadence")}, {("gate", "unit — config health")})
-    assert refused(parse_gates, json.dumps(steps[0])), "a gate run cut short is not a pass"
+    assert parse_gates(gate, 1) == Run({("gate", "unit — review cadence")}, {("gate", "unit — config health")})
+    assert refused(parse_gates, json.dumps(steps[0]), 0), "a gate run cut short is not a pass"
+    assert refused(parse_gates, gate, 0), "a gate run whose exit code disagrees with its ledger is not a pass"
 
     def browser(status, **more):
         spec = {"title": "t", "file": "a.spec.js", "line": 9, "tests": [{"status": status, "projectName": "nav-ms3"}]}

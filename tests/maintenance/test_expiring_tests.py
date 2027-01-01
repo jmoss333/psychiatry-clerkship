@@ -44,7 +44,7 @@ class ExpiringTests(unittest.TestCase):
         self.assertEqual(self.run_main({"a": dated, "b": unreadable}), 2)
 
         def garbled(days, only=None):
-            return expiring.parse_gates('{"type": "st')
+            return expiring.parse_gates('{"type": "st', 0)
 
         self.assertEqual(self.run_main({"a": garbled, "b": dated}), 2)
 

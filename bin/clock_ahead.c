@@ -6,7 +6,9 @@
  * Used by bin/expiring_tests.py; bin/clock_ahead.mjs does the same inside a browser run.
  *
  * It changes two things: reads of the wall clock, and file times, so that a file written a moment
- * ago still looks new. Sleeps and timeouts are untouched. libfaketime was tried first and is not
+ * ago still looks new. Sleeps and ordinary timeouts are untouched. A program that waits until a
+ * wall-clock time would wait the extra days; none here does, and the weekly job's own time limit
+ * turns such a hang into a failed run, never a clean one. libfaketime was tried first and is not
  * used: its processes share one clock that the first subshell to exit deletes, which failed about
  * thirty gate steps at random (2027-01-01), and it breaks some sleeps.
  *
@@ -99,7 +101,8 @@ int statx(int d, const char *restrict p, int fl, unsigned mask, struct statx *re
   return (int)moved_statx(NEXT(int, "statx", int, const char *, int, unsigned, struct statx *)(d, p, fl, mask, s), s);
 }
 
-/* Node reads file times this way. */
+/* Node reads file times this way. Reading six arguments whatever the call is what the C library's
+   own syscall() does on the machines this runs on. */
 long syscall(long n, ...) {
   static long (*real)(long, ...);
   long a[6];
