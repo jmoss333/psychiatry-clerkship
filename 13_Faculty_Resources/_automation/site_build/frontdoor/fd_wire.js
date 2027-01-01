@@ -1057,7 +1057,8 @@ function fdDispatch(attrs, context, state){
     tab=fdValidTab(s.tab)?s.tab:'today';
     return {
       patch:{openId:'__progress__',fromTab:tab,searchOpen:false,sheet:null},
-      route:fdRouteForRef('__progress__',c.search,false,s),effect:{type:'open-progress'}
+      route:fdRouteForRef('__progress__',c.search,false,s),
+      effect:a['data-fd-progress']==='plan'?{type:'open-progress',view:'plan'}:{type:'open-progress'}
     };
   }
   if(fdOwn(a,'data-fd-settings')){
@@ -2197,7 +2198,9 @@ function fdWire(root, initialState, opts){
         }
       });
     } else if(effect.type==='open-progress'){
-      if(o.openProgress) o.openProgress(state,{fromHistory:!!fromHistory,host:freshResourceHost()});
+      if(o.openProgress) o.openProgress(state,effect.view
+        ?{fromHistory:!!fromHistory,host:freshResourceHost(),view:effect.view}
+        :{fromHistory:!!fromHistory,host:freshResourceHost()});
       else if(typeof navClick==='function') navClick('__progress__');
     }
   }
