@@ -43,6 +43,11 @@ class ExpiringTests(unittest.TestCase):
         self.assertEqual(self.run_main({"a": clean, "b": dated}), 1)
         self.assertEqual(self.run_main({"a": dated, "b": unreadable}), 2)
 
+        def garbled(days, only=None):
+            return expiring.parse_gates('{"type": "st')
+
+        self.assertEqual(self.run_main({"a": garbled, "b": dated}), 2)
+
     def test_the_clock_shift_keeps_date_functions_off_the_enumerable_list(self):
         # Playwright copies a Date's enumerable own properties onto its frozen clock, so an enumerable
         # `now` would undo page.clock in every test that freezes time (64 false alarms, 2027-01-01).
