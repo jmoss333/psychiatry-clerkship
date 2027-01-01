@@ -241,9 +241,7 @@ test('a missed patient comes back in Daily Review as the same choice, and only a
   // Until it is passed, the dashboard lists it to bring to rounds, with the answer out of sight.
   const rounds = page.getByRole('region', { name: 'Bring to rounds' });
   await expect(rounds.locator('li')).toHaveCount(1);
-  await expect(rounds).toContainText(patient);
-  await expect(rounds).toContainText(question);
-  for (const choice of choices) await expect(rounds).toContainText(choice);
+  for (const line of [patient, question, ...choices]) await expect(rounds.getByText(line).first()).toBeVisible();
   await expect(rounds.getByText('Before the first dose: TSH')).toBeHidden();
   await rounds.getByText('Show the answer').click();
   await expect(rounds.getByText('Before the first dose: TSH')).toBeVisible();
@@ -357,12 +355,13 @@ test('on a phone, the patient of the day opens with the patient on the screen', 
   const held = new Promise((resolve) => { release = resolve; });
   await page.route('**/slow.png', async (route) => { await held; await route.fulfill({ status: 404, body: '' }); });
   await page.goto(`${baseURL}/?tool=pharmacy.html&patient=lithium-tsh`, { waitUntil: 'domcontentloaded' });
-  const patient = page.frameLocator('iframe.toolframe').locator('#firstpatient');
-  await expect(patient).toBeInViewport({ ratio: 1 });
+  const tool = page.frameLocator('iframe.toolframe');
+  const onScreen = async () => { for (const id of ['#firstpatient', '#firstask']) await expect(tool.locator(id)).toBeInViewport({ ratio: 1 }); };
+  await onScreen();
   await expect(page.locator('iframe.toolframe.is-content-sized')).toHaveCount(0);
   release();
   await expect(page.locator('iframe.toolframe.is-content-sized')).toHaveCount(1);
-  await expect(patient).toBeInViewport({ ratio: 1 });
+  await onScreen();
 });
 
 test('scenario and comparison controls retain keyboard focus through updates', async ({ page, request, baseURL }) => {
