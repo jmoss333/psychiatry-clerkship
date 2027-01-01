@@ -98,3 +98,17 @@ Before a row ships, run `python3 bin/check_attestation_hashes.py`. A page it cal
 changed since it was signed, so its recording speaks the older text. The build does not catch
 this, because it compares a recording with the signed hash and not with today's page. Keep that
 row at `generated` until the script is checked against the new page and the page is signed again.
+
+## Podcast feed
+
+Each site also publishes `/podcast/feed.xml`, for a podcast app. It is made at build time by
+`site_build/podcast_feed.py` from the same rows that decide the players, so a reading leaves the feed
+in the same release that turns its player off. No page links to it, and it asks podcast directories not
+to list it. That is unlisted, not private.
+
+- **Turning a recording on:** add its file name and the day to `site_build/podcast_feed.json`. The
+  build stops without it.
+- **Never delete a line from that file.** A recording that is no longer current stays in the feed as an
+  "Out of date" entry with no audio, because some podcast apps keep an episode that has left the feed.
+- **What this cannot do:** delete a file someone has already downloaded. For a recording with a safety
+  error, also remove its file from the bucket (the owner's decision), so that nobody can stream it.

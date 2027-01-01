@@ -723,7 +723,7 @@ const SHELL_REF_ALLOWLIST = new Set([
 
     if (Array.isArray(precache)) {
       // Mirrors common.py's own build-time exclusion contract (SW_EXCLUDE_PREFIXES /
-      // SW_EXCLUDE_EXTS in emit_service_worker()) — the FOUR prefixes the build deliberately
+      // SW_EXCLUDE_EXTS in emit_service_worker()) — the FIVE prefixes the build deliberately
       // never precaches (Range-request/streamed by the browser, or too large/inert to be
       // worth it — see that function's module docstring), not sw_template.js's runtime
       // isMedia() (which only special-cases three of the four at fetch time; anki/ decks
@@ -732,7 +732,7 @@ const SHELL_REF_ALLOWLIST = new Set([
       // two constants in sync with SW_EXCLUDE_PREFIXES / SW_EXCLUDE_EXTS in common.py — a
       // manifest entry that slipped past that exclusion means the generator regressed, not
       // that a browser can safely precache it.
-      const MEDIA_PREFIX = ['/audio/', '/audio_oe/', '/media/', '/anki/'];
+      const MEDIA_PREFIX = ['/audio/', '/audio_oe/', '/media/', '/anki/', '/podcast/'];
       const MEDIA_EXT = /\.(mp4|vtt|m4a|mp3|wav)$/i;
       let totalBytes = 0;
       for (const entry of precache) {

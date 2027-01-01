@@ -573,6 +573,8 @@ _crisis.assert_no_html_marker_file(OUT+"/index.html", "final resident Front Door
 # all three and fails the build if the MS3 card URL survives in the resident index.
 import share_assets as _share_assets
 print("share assets: %d file(s) + share block in the shell index (res)"%_share_assets.install(OUT,"res"))
+import podcast_feed as _podcast_feed
+print("podcast feed (res): "+_podcast_feed.install_or_abort(LIB,OUT,"res"))
 common.assert_page_contract(OUT, label="resident")
 
 # ---------- SURFACE GOVERNANCE: direct-tool status + public artifact (resident) ----------
