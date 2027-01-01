@@ -83,7 +83,7 @@ Say it to your supervisor in those same words. Looking back, warning signs look 
 > - **Watch your own practice.** After a patient's suicide, psychiatrists describe practicing more defensively, including suggesting hospitalization and compulsory care more readily[^greenberg-2014-patient-suicide]. Take your next few risk decisions to supervision on purpose.
 > - **Ask for what helps you.** Across studies, professionals wanted debriefing or supervision (41–75%), referral to counseling (12–82%), formal case review (18–20%) and time off (12%)[^jupina-2024-patient-suicide-hcp].
 > - **Look after your student.** Tell them in person, before they hear it in a hallway.
-> - **Know the limits of the evidence.** A scoping review of 122 studies found agreement on formal protocols, training, and emotional and practical support. It called for a controlled trial to test whether its proposed model works[^daly-2024-postvention-scoping].
+> - **Know the limits of the evidence.** A scoping review of 122 studies found agreement on formal protocols, training, and emotional and practical support. It called for a controlled trial to test whether its proposed model, written for military mental health clinicians, works[^daly-2024-postvention-scoping].
 > - **Some deaths carry outside reporting duties.** Those belong to the hospital. See [Safety Events](?page=safety_events.md).
 
 ## When to get help for yourself
