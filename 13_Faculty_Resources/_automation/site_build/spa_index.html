@@ -3453,7 +3453,7 @@
     why+=next.current?', and it is one of this week’s areas.':', and it comes up in Week '+next.week+'.';
     return '<div class="hm-sec fd-plannext"><h2>Your next step</h2><p class="fd-plannext__area">'+esc(next.label)+'</p>'+
       '<p class="fd-plannext__why">'+esc(why)+'</p>'+
-      '<button type="button" class="hm-btn" data-practice="'+esc(next.c)+'">Practice '+esc(next.label)+' →</button></div>';
+      '<button type="button" class="hm-btn" data-practice="'+fdEsc(next.c)+'">Practice '+esc(next.label)+' →</button></div>';
   }
   function fdPlanAreasHtml(rows){
     var by=fdPlanByStatus(rows), groups=[['start','Start here'],['unknown','Not enough answers yet'],['keep','Keep going']];
@@ -3476,7 +3476,7 @@
       if(by.unknown.length) line.push('No answers yet: '+esc(names(by.unknown)));
       if(!line.length) line.push('Keep going. Nothing is flagged.');
       h+='<details class="fd-planweek"'+(wk.week===week?' open':'')+'><summary><span class="fd-planweek__title">'+esc(wk.title)+(wk.week===week?' <span class="fd-planweek__now">This week</span>':'')+'</span><span class="fd-planweek__line">'+line.join('<br>')+'</span></summary>';
-      by.start.concat(by.unknown).forEach(function(r){ h+='<button type="button" class="hm-li" data-practice="'+esc(r.c)+'"><span class="t">Practice '+esc(r.label)+'</span><span class="sec">→</span></button>'; });
+      by.start.concat(by.unknown).forEach(function(r){ h+='<button type="button" class="hm-li" data-practice="'+fdEsc(r.c)+'"><span class="t">Practice '+esc(r.label)+'</span><span class="sec">→</span></button>'; });
       h+='<button type="button" class="hm-li" data-fd-view-week="'+fdEsc(wk.week)+'"><span class="t">Open Week '+fdEsc(wk.week)+'</span><span class="sec">path →</span></button></details>';
     });
     return h;
