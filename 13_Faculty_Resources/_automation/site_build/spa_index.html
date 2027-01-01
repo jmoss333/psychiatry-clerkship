@@ -4067,6 +4067,8 @@
     frame.__fdSized=true;
     var pending=false;
     function doc(){ try{ return frame.contentDocument||null; }catch(_){ return null; } }
+    /* Where the tool's own page starts, measured on the learner's screen. */
+    function top(d){ return frame.getBoundingClientRect().top+d.documentElement.getBoundingClientRect().top; }
     function apply(){
       pending=false;
       var d=doc();
@@ -4079,8 +4081,15 @@
          the frame keeps its viewport-height placeholder until the tool has a real height. */
       var h=fdToolFrameHeight(d), cur=parseInt(frame.style.height,10)||0;
       if(h<48)return;
+      if(frame.classList.contains('is-content-sized')&&Math.abs(h-cur)<=1)return;
+      /* A tool that opens on one of its own parts (?patient=, #drug) scrolls there while the frame is
+         still one screen tall. Growing the frame takes that scroll away, so the page makes up for it
+         and the learner keeps looking at the same place. */
+      var was=top(d);
       frame.classList.add('is-content-sized');
-      if(Math.abs(h-cur)>1)frame.style.height=h+'px';
+      frame.style.height=h+'px';
+      var moved=top(d)-was;
+      if(moved>1)window.scrollBy({top:moved,behavior:'instant'});
     }
     function schedule(){
       if(pending)return;

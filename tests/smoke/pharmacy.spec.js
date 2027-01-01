@@ -229,6 +229,7 @@ test('a missed patient comes back in Daily Review as the same choice, and only a
   await page.goto(`${baseURL}/tools/review.html`, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#root')).not.toBeEmpty();
   await expect(page.getByRole('button', { name: /^All due/ })).toHaveText('All due · 0');
+  await expect(page.getByRole('region', { name: 'Bring to rounds' })).toHaveCount(0);
   await page.goto(`${baseURL}/tools/pharmacy.html?patient=lithium-tsh`, { waitUntil: 'domcontentloaded' });
   const patient = await page.locator('#firstpatient').textContent();
   const question = await page.locator('#firstask').textContent();
@@ -237,6 +238,13 @@ test('a missed patient comes back in Daily Review as the same choice, and only a
   expect(await scheduled(page)).toEqual([id]);
   await page.evaluate(() => sessionStorage.setItem('keep-schedule', '1'));
   await page.goto(`${baseURL}/tools/review.html`, { waitUntil: 'domcontentloaded' });
+  // Until it is passed, the dashboard lists it to bring to rounds, with the answer out of sight.
+  const rounds = page.getByRole('region', { name: 'Bring to rounds' });
+  await expect(rounds.locator('li')).toHaveCount(1);
+  for (const line of [patient, question, ...choices]) await expect(rounds.getByText(line).first()).toBeVisible();
+  await expect(rounds.getByText('Before the first dose: TSH')).toBeHidden();
+  await rounds.getByText('Show the answer').click();
+  await expect(rounds.getByText('Before the first dose: TSH')).toBeVisible();
   await page.getByRole('button', { name: 'All due · 1' }).click();
   await page.getByRole('button', { name: /^Review all/ }).click();
   await expect(page.getByText(patient)).toBeVisible();
@@ -245,6 +253,12 @@ test('a missed patient comes back in Daily Review as the same choice, and only a
   // Missed again: the card's line is shown, not only that the pick was wrong.
   await page.getByRole('button', { name: 'Liver tests' }).click();
   await expect(page.getByText('Before the first dose: TSH').first()).toBeVisible();
+  await page.getByRole('button', { name: /^Again/ }).click();
+  await page.getByRole('button', { name: 'Thyroid test (TSH)' }).click();
+  await page.getByRole('button', { name: /^Good/ }).click();
+  await page.getByRole('button', { name: 'Back to dashboard' }).click();
+  await expect(page.getByRole('button', { name: 'All due · 0' })).toBeVisible();
+  await expect(rounds).toHaveCount(0);
 });
 
 test('the two drills keep their own place while both are open', async ({ page, request, baseURL }) => {
@@ -324,6 +338,30 @@ test('the home page shows one patient a day, and opens the drill on that patient
   await page.waitForURL((url) => url.searchParams.get('tool') === 'pharmacy.html' && url.searchParams.get('patient') === seen[1]);
   const drug = seen[1].split('-')[0];
   await expect(page.frameLocator('iframe').locator('#firstpatient')).toContainText(drug);
+});
+
+test('on a phone, the patient of the day opens with the patient on the screen', async ({ page, request, baseURL }) => {
+  // The frame starts one screen tall and grows once the tool has loaded. When the patient opened before
+  // that, growing the frame undid the scroll to the patient and left the page's introduction on screen.
+  // A slow picture holds the tool's load event back, so the patient always opens first here.
+  const data = await feed(request, baseURL);
+  await withCards(page, data, ['lithium', 'valproate']);
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.route('**/tools/pharmacy.html*', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace('</body>', '<img src="/slow.png" alt=""></body>') });
+  });
+  let release;
+  const held = new Promise((resolve) => { release = resolve; });
+  await page.route('**/slow.png', async (route) => { await held; await route.fulfill({ status: 404, body: '' }); });
+  await page.goto(`${baseURL}/?tool=pharmacy.html&patient=lithium-tsh`, { waitUntil: 'domcontentloaded' });
+  const tool = page.frameLocator('iframe.toolframe');
+  const onScreen = async () => { for (const id of ['#firstpatient', '#firstask']) await expect(tool.locator(id)).toBeInViewport({ ratio: 1 }); };
+  await onScreen();
+  await expect(page.locator('iframe.toolframe.is-content-sized')).toHaveCount(0);
+  release();
+  await expect(page.locator('iframe.toolframe.is-content-sized')).toHaveCount(1);
+  await onScreen();
 });
 
 test('scenario and comparison controls retain keyboard focus through updates', async ({ page, request, baseURL }) => {
