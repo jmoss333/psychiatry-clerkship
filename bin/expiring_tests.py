@@ -22,7 +22,7 @@ browser = the two site crawls in tests/smoke, which need both sites built and se
 maintenance-expiring-tests.yml).
 
 Exit 0 nothing expires; 1 something will; 2 a suite could not be read (never a pass).
-Needs the `faketime` command for gates and node (apt install faketime).
+Needs Linux and a C compiler for gates and node, which move the clock with bin/clock_ahead.c.
 """
 
 from __future__ import annotations
@@ -31,7 +31,6 @@ import argparse
 import glob
 import json
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -44,25 +43,22 @@ TODAY = 0
 PROBE_DAYS = (1, 7, 14, 30)
 NODE_FILES = ("tests/*.test.mjs", "faculty-console/*.test.mjs")
 BROWSER_PROJECTS = ("nav-ms3", "nav-res")
-# Files whose subject is how old a file is. They compare the shifted clock with real file timestamps,
-# so a failure ahead of time says nothing about the date. Always "can't tell".
-READS_FILE_AGES = {"tests/coordination-report.test.mjs"}
+
 
 class CouldNotCheck(RuntimeError):
     """The suite did not run to a readable result, so it proves nothing."""
 
 
 def run_shifted(days, command, state_dir):
-    """Run a command, and everything it starts, with `date`, Python, Node and bash moved ahead.
-
-    The faketime command, not LD_PRELOAD alone: it holds the shared clock open until the whole run
-    ends. Preloaded alone, the first subshell to exit deletes that clock and later steps die at random.
-    """
-    if not shutil.which("faketime"):
-        raise CouldNotCheck("the faketime command is not installed")
-    # Timeouts keep their real length, and the gate's own ledger must not record a run from the future.
-    return subprocess.run(["faketime", "--exclude-monotonic", "-f", f"+{days}d", *command], cwd=REPO,
-                          env={**os.environ, "XDG_STATE_HOME": str(state_dir)}, capture_output=True, text=True)
+    """Run a command, and everything it starts, with the clock in `date`, Python, Node and bash moved ahead."""
+    library = Path(state_dir) / "clock_ahead.so"
+    built = subprocess.run(["cc", "-shared", "-fPIC", "-O1", "-o", str(library), str(REPO / "bin" / "clock_ahead.c"), "-ldl"],
+                           capture_output=True, text=True)
+    if built.returncode:
+        raise CouldNotCheck("bin/clock_ahead.c did not compile: " + built.stderr[:200])
+    # The gate's own ledger must not record a run from the future.
+    env = {**os.environ, "CLOCK_AHEAD_DAYS": str(days), "LD_PRELOAD": str(library), "XDG_STATE_HOME": str(state_dir)}
+    return subprocess.run(command, cwd=REPO, env=env, capture_output=True, text=True)
 
 
 class Run(NamedTuple):
@@ -175,9 +171,7 @@ SUITES = {"gates": run_gates, "node": run_node, "browser": run_browser}
 
 def examine(run, days):
     """(expiring: {test: first failing probe day}, unclear: {test}) for one suite."""
-    ahead = run(days).failed
-    unclear = {test for test in ahead if test[0] in READS_FILE_AGES}
-    suspects = ahead - unclear
+    suspects, unclear = set(run(days).failed), set()
     if suspects:
         unclear |= suspects - run(TODAY, suspects).passed
         suspects -= unclear
@@ -254,9 +248,6 @@ def self_test():
     chance = {("f", "chance")}
     once = iter([Run(chance, set()), Run(set(), chance), Run(set(), chance)])
     assert examine(lambda days, only=None: next(once), 60) == ({}, set()), "a chance failure is not an expiry"
-    aged = {(sorted(READS_FILE_AGES)[0], "t")}
-    assert examine(lambda days, only=None: Run(aged, set()), 60) == ({}, aged)
-    assert all((REPO / path).is_file() for path in READS_FILE_AGES), "READS_FILE_AGES names a missing file"
     lines, found = report_lines({"node": ({("f", "dated"): 14}, {("f", "touchy")})}, 60)
     assert found == 1 and "WILL EXPIRE within 14 days: f — dated" in lines[1] and "can't tell: f — touchy" in lines[2]
     print("self-test: OK — cut-short and unexplained runs refused, expiry separated from broken, skipped and chance failures")
@@ -277,7 +268,7 @@ def main():
     for name in args.suite or SUITES:
         try:
             results[name] = examine(SUITES[name], args.days)
-        except (CouldNotCheck, ValueError, KeyError, TypeError) as exc:  # the rest: output that did not parse
+        except (CouldNotCheck, OSError, ValueError, KeyError, TypeError) as exc:  # no compiler, or output that did not parse
             blocked.append(f"{name}: COULD NOT CHECK — {type(exc).__name__}: {exc}")
     lines, found = report_lines(results, args.days)
     text = "\n".join([*lines, *blocked])
