@@ -3734,7 +3734,7 @@ test.describe('not published yet instead of Not found', () => {
 // All medication writes below terminate in a synthetic route fixture. Never use a
 // faculty credential or let an approval request reach the deployed service.
 test.describe('individual medication review', () => {
-  async function medicationFixture(page, { stale = false, needsSync = false, hostile = false, query = '', snapshot = syntheticMedicationSnapshot() } = {}) {
+  async function medicationFixture(page, { stale = false, needsSync = false, hostile = false, query = '', hold = null, snapshot = syntheticMedicationSnapshot() } = {}) {
     snapshot.needsSync = needsSync;
     if (hostile) snapshot.registry.json.records[0].generic = '<img src=x onerror=alert(1)>';
     const posts = [];
@@ -3742,7 +3742,7 @@ test.describe('individual medication review', () => {
       if (route.request().method() !== 'POST') {
         await route.fulfill({ json: medicationView(snapshot, 'Synthetic Faculty') }); return;
       }
-      const body = route.request().postDataJSON(); posts.push(body);
+      const body = route.request().postDataJSON(); posts.push(body); await hold;
       if (stale) { await route.fulfill({ status: 409, json: { error: { message: 'The repository changed. Reload and review this medication again before approving.' } } }); return; }
       const next = prepareMedicationApproval(snapshot, body, 'Synthetic Faculty', '2026-01-02');
       snapshot = { ...snapshot, head: 'f'.repeat(40), registry: { ...snapshot.registry, json: next.registry } };
@@ -3821,6 +3821,18 @@ test.describe('individual medication review', () => {
     await page.getByRole('button', { name: 'Approve this medication' }).click();
     await expect(page.getByText('Every card that can be signed is signed.')).toBeVisible();
     await expect(next).toHaveCount(0);
+  });
+  test('no other card can be opened while a signature is being saved', async ({ page }) => {
+    let release; const fixture = await medicationFixture(page, { hold: new Promise(resolve => { release = resolve; }) });
+    await confirmMedication(page);
+    await page.getByRole('button', { name: 'Approve this medication' }).click();
+    await expect.poll(() => fixture.posts.length).toBe(1);
+    await expect(page.locator('#next-card')).toBeDisabled();
+    await expect(page.locator('#medication-picker')).toBeDisabled();
+    await expect(page.locator('#medication-heading')).toHaveText('Synthetic medication one');
+    release();
+    await expect(page.locator('#next-card')).toBeEnabled();
+    await expect(page.getByRole('link', { name: 'Open commit receipt for Synthetic medication one' })).toBeVisible();
   });
   test('the next card follows the signing order, skips one that cannot be signed yet, and comes back to one passed over', async ({ page }) => {
     const snapshot = syntheticMedicationSnapshot(), [record] = snapshot.registry.json.records;
