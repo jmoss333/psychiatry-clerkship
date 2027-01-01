@@ -1,7 +1,7 @@
 // Where the end of first-run setup and the brand/Home button put the learner, read from the ONE
-// place it is decided: FD_LANDING_VIEW in fd_wire.js (owner decision 2026-10-08, "Essentials first
-// while trainees get used to the site"). Specs never restate the value: a spec about the landing
-// asserts LANDING, so flipping the constant back to 'today' flips those expectations with it.
+// place it is decided: FD_LANDING_VIEW in fd_wire.js (Essentials from 2026-10-08, Today from January
+// 2027). Specs never restate the value: a spec about the landing asserts LANDING, so flipping the
+// constant flips those expectations with it.
 // A returning learner's bare visit is NOT the landing -- it restores the stored tab as before.
 import { readFileSync } from 'node:fs';
 

@@ -5416,9 +5416,9 @@ test('"/" focuses the Library filter instead of opening Search; ⌘K still opens
 
 // ---- Landing: FD_LANDING_VIEW (owner decision 2026-10-08) ------------------------------------
 // The end of first-run setup (the role choice, plus the week step where there is one) and the
-// brand/Home button open Library -> Essentials. A returning learner's bare visit, every deep link,
-// reloads and Back/Forward keep their own rules. E is the Essentials-first build, T the Today-first
-// build a revert restores; SHIPPED_LANDING is the only reading of the shipped value.
+// brand/Home button open Library -> Essentials, or Today. A returning learner's bare visit, every deep
+// link, reloads and Back/Forward keep their own rules. E is the Essentials-first build, T the Today-first
+// one; SHIPPED_LANDING is the only reading of the shipped value.
 
 const SETUP_CTX = { search: '', index: { weeks: FOUR_INDEX.weeks }, nowMs: new Date(2026, 7, 12).getTime() };
 const returning = {
@@ -5426,10 +5426,10 @@ const returning = {
   tab: 'path', openId: 'saved.md', fromTab: 'path', scrollPos: 420,
 };
 
-test('landing: the shipped build is Essentials-first, from ONE build-time constant', () => {
-  // THE line that flips with the constant. Revert = set FD_LANDING_VIEW to 'today' in fd_wire.js
-  // and this expectation to 'today'; nothing else in this file reads the shipped value.
-  assert.equal(SHIPPED_LANDING, 'essentials');
+test('landing: the shipped build is Today-first, from ONE build-time constant', () => {
+  // THE line that flips with the constant. Revert = set FD_LANDING_VIEW to 'essentials' in fd_wire.js
+  // and this expectation with it; nothing else in this file reads the shipped value.
+  assert.equal(SHIPPED_LANDING, 'today');
   assert.equal(wire.split('var FD_LANDING_VIEW').length - 1, 1, 'declared exactly once');
   assert.equal(wire.split(/FD_LANDING_VIEW\s*=[^=]/).length - 1, 1, 'assigned exactly once');
   assert.equal(wire.split('FD_LANDING_VIEW===').length - 1, 1, 'read in one place (fdLandsOnEssentials)');

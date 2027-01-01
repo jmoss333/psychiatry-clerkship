@@ -3,17 +3,18 @@
    pure; browser effects live in fdWire and fdOpenResource behind explicit options so the same
    decisions can be tested without a DOM. */
 
-/* Where the learner is put when nothing else says where to go (owner decision, 2026-10-08:
-   Essentials first while trainees get used to the site; maybe back to Today once it is routine).
+/* Where the learner is put when nothing else says where to go. Essentials from 2026-10-08, "first while
+   trainees get used to the site; maybe back to Today once it is routine" (owner). Today from January 2027,
+   when Today's five became what it opens on.
    This ONE build-time value is the whole switch -- no runtime toggle, nothing persisted, and the
    smoke fixtures read it from here (tests/smoke/landing.js) rather than restating it:
      'essentials'  the end of first-run setup (the role choice, plus the week step where there is
                    one) and the brand/Home button open Library -> Essentials.
-     'today'       both open Today, the behaviour before 2026-10-08.
+     'today'       both open Today.
    It is declared first because FD_ACTION_SEMANTICS below reads it at load. A deep link is never
    overridden (fdSetupExit honours a routed tab), and neither is a returning learner's bare visit:
    fdResolveState restores the stored tab exactly as it always has. */
-var FD_LANDING_VIEW='essentials';
+var FD_LANDING_VIEW='today';
 
 function fdLandsOnEssentials(){ return FD_LANDING_VIEW==='essentials'; }
 
@@ -1028,9 +1029,8 @@ function fdDispatch(attrs, context, state){
     return {patch:{openId:null,tab:tab},route:fdRouteForTab(tab,c.search,s.libraryView),effect:null};
   }
   if(fdOwn(a,'data-fd-home')){
-    /* Brand = Home = the landing (FD_LANDING_VIEW). The redesign spec's "Brand = Home (Today)" is
-       superseded while the landing is Essentials (owner, 2026-10-08; deviation recorded in
-       docs/superpowers/specs/one-thread-handoff/README.md). Home IS the Library tab's own
+    /* Brand = Home = the landing (FD_LANDING_VIEW), which is Today, as the redesign spec has it. On an
+       Essentials-first build (owner, 2026-10-08 to January 2027) Home IS the Library tab's own
        transition -- Essentials, All, no filter, no preview, Care's visit-only picks dropped --
        plus closing a sheet, so the two can never disagree. Today stays one tap away on its tab. */
     if(fdLandsOnEssentials()){
@@ -1039,10 +1039,9 @@ function fdDispatch(attrs, context, state){
       if(s.libraryTask&&s.libraryTask!=='all') home.patch.libraryTask='all';
       return home;
     }
-    return {
-      patch:{tab:'today',openId:null,searchOpen:false,sheet:null},
-      route:fdRouteForTab('today',c.search),effect:null
-    };
+    patch={tab:'today',openId:null,searchOpen:false,sheet:null};
+    if(s.libraryTask&&s.libraryTask!=='all') patch.libraryTask='all';
+    return {patch:patch,route:fdRouteForTab('today',c.search),effect:null};
   }
   if(fdOwn(a,'data-fd-search-return')){
     if(!s.searchReturn) return {patch:{},route:null,effect:null};
