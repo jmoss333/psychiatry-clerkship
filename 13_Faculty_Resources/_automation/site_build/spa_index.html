@@ -263,8 +263,7 @@
      mode chips beside them were correctly bumped to 44px — a ward tool is used one-handed at
      the bedside, so these are exactly the wrong controls to leave under the touch target. */
   /* .hm-li is every tappable row on Today (dashboard actions, capture triage, resume, Progress).
-     Two-line rows already cleared 44px on their own, but .wd-card .hm-li trims padding to 7px, so
-     single-line dashboard actions shipped at ~35px. min-height (not padding) so the two-line rows
+     Two-line rows already cleared 44px on their own, but single-line rows did not. min-height (not padding) so the two-line rows
      are unchanged; .hm-li already sets align-items:center, so short rows just centre in the box. */
   @media(max-width:560px){.page-title-row{display:block}.page-title-row .markrev{margin:.25rem 0 .1rem}.mc-mode,.wd-mode,.wd-tool{min-height:44px;padding-top:10px;padding-bottom:10px}.hm-li{min-height:44px}}
   .in30{background:var(--accent-light);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:13px 16px;margin:0 0 14px}
@@ -592,12 +591,20 @@
   .wd-intro .wd-count{margin-left:2px}
   @media(max-width:620px){.wd-challenge{grid-template-columns:1fr}.wd-challenge .a{justify-self:start}}
   .wd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  .wd-card{background:var(--bg-alt);border:1px solid var(--border);border-radius:12px;padding:12px}
-  .wd-card h3{font-size:var(--fd-font-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--text-light);margin:0 0 8px}
-  .wd-card .hm-li{padding:7px 0}
-  .wd-card .hm-li .t{line-height:1.25}
-  .wd-card .hm-li .sec{flex:0 0 auto;text-align:right;max-width:42%;line-height:1.25}
   @media(max-width:760px){.wd-grid{grid-template-columns:1fr}}
+  .fd-plannext{border-top:3px solid var(--accent)}
+  .fd-plannext__area{font-family:var(--font-head);font-size:var(--fd-font-2xl);font-weight:700;color:var(--text);line-height:1.2;margin:0 0 6px}
+  .fd-plannext__why{color:var(--text-mid);margin:0 0 12px}
+  .fd-planarea__head{font-size:var(--fd-font-sm);font-weight:700;color:var(--text);margin:14px 0 4px}
+  .fd-planarea{list-style:none;margin:0;padding:0}
+  .fd-planarea li{display:flex;justify-content:space-between;gap:12px;padding:6px 0 6px 10px;border-left:3px solid var(--border);color:var(--text-mid)}
+  .fd-planarea.is-start li{border-left-color:var(--accent);color:var(--text);font-weight:600}
+  .fd-planarea__n{flex:0 0 auto;font-size:var(--fd-font-sm);font-weight:400;color:var(--text-mid)}
+  .fd-planweek{border-top:1px solid var(--border);padding:4px 0}
+  .fd-planweek>summary{cursor:pointer;padding:10px 0;min-height:44px}
+  .fd-planweek__title{font-weight:700;color:var(--text)}
+  .fd-planweek__now{display:inline-block;margin-left:6px;font-size:var(--fd-font-xs);font-weight:700;color:var(--accent-dark)}
+  .fd-planweek__line{display:block;margin-top:2px;font-size:var(--fd-font-sm);color:var(--text-mid)}
   .hm-bars .brow{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:var(--fd-font-sm)}
   .hm-bars .lab{flex:0 0 42%;color:var(--text-mid)}
   /* Both are <span>s. .track is a flex item, so the row blockifies it; .fill is nested one level
@@ -3407,7 +3414,90 @@
   function shelfIntensityHtml(shelf){ if(!shelf) return '<div class="sub" style="margin:0 0 10px">Set an exam date in <button class="hm-inl" data-fd-settings>Settings</button> to adjust intensity.</div>'; var days=shelfDaysUntil(shelf); if(days==null)return ''; if(days<0) return '<div class="sub" style="margin:0 0 10px">Exam date passed — use this plan for review.</div>'; var msg=days<=14?('Exam in '+days+' day'+(days===1?'':'s')+' — compress: hit each week’s focus areas and practice daily.'):('Exam in '+days+' days — steady pace through the weeks.'); return '<div class="sub" style="margin:0 0 10px">'+msg+'</div>'; }
   /* The intensity line reads the LIVE key, deliberately not plan.shelfDate -- see the provenance
      note on that field in fdPlanFromMastery above for why reading it was wrong. */
-  function renderPlanCards(plan){ var h=shelfIntensityHtml(LS('cw_shelf_date')||''); plan.weeks.forEach(function(wk){ h+='<div class="wd-card" style="margin:0 0 12px"><h3 style="text-transform:none;letter-spacing:0;font-size:var(--fd-font-base);color:var(--text);margin:0 0 6px">'+esc(wk.title)+'</h3>'; if(wk.focus&&wk.focus.length){ h+='<div class="sub" style="margin:0 0 8px">Focus first: <strong>'+esc(ptLabels(wk.focus))+'</strong></div>'; wk.focus.forEach(function(c){ h+='<button class="hm-li" data-practice="'+c+'" style="border-bottom:none"><span class="t">Practice '+esc(SHELF_LABEL[c]||c)+'</span><span class="sec">→</span></button>'; }); } else { h+='<div class="sub" style="margin:0 0 4px">On track — maintain.</div>'; } h+='<button class="hm-li" data-fd-view-week="'+fdEsc(wk.week)+'" style="border-bottom:none"><span class="t">Open Week '+fdEsc(wk.week)+'</span><span class="sec">path →</span></button></div>'; }); return h; }
+  /* ---- Your plan (2027-01-01): what the learner sees of the plan ----
+     The stored plan is the placement's receipt. What is DRAWN is re-derived here from the live
+     record every time, so practice after the placement moves an area out of "Start here" without a
+     retake. Nothing below writes storage: fdLoadPlan stays the only reader that may repair a plan.
+     Three states, no percentages. One answer shrinks to 38% or 63% (masteryByBlueprint), which reads
+     as a grade and is not one; the raw count says the same thing honestly.
+       start   -- the plan's own weak rule: a miss, and a shrunk score under 70
+       unknown -- no answer recorded in the area
+       keep    -- everything else */
+  function fdPlanStatus(row){ if(!row||row.score==null) return 'unknown'; return row.score<70&&row.miss>0?'start':'keep'; }
+  function fdPlanByStatus(rows,cats){
+    var out={start:[],unknown:[],keep:[]};
+    (rows||[]).forEach(function(r){ if(!cats||cats.indexOf(r.c)>=0) out[fdPlanStatus(r)].push(r); });
+    out.start.sort(function(a,b){ return a.score-b.score; });
+    return out;
+  }
+  function fdPlanCount(row){ return Math.max(0,row.n-row.miss)+' of '+row.n+' right'; }
+  /* The one next step: this week's areas first, then the weeks ahead, then the weeks behind. A miss
+     anywhere outranks an area that is merely unanswered. Null when nothing is flagged. */
+  function fdPlanNext(index,rows,week){
+    var weeks=(index&&index.weeks)||[], at=0, order, kinds=['start','unknown'], k, i, hit;
+    for(i=0;i<weeks.length;i++){ if(weeks[i].n===week) at=i; }
+    order=weeks.slice(at).concat(weeks.slice(0,at));
+    for(k=0;k<kinds.length;k++){
+      for(i=0;i<order.length;i++){
+        hit=fdPlanByStatus(rows,order[i].focusCategories||[])[kinds[k]][0];
+        if(hit) return {c:hit.c,label:hit.label,status:kinds[k],n:hit.n,miss:hit.miss,week:order[i].n,current:order[i].n===week};
+      }
+    }
+    return null;
+  }
+  function fdPlanNextHtml(next){
+    if(!next) return '<div class="hm-sec fd-plannext"><h2>Your next step</h2><p class="fd-plannext__why">No area is flagged right now. Keep going with this week’s path, and practice as you go.</p></div>';
+    var why=next.status==='start'
+      ?(next.n===1?'You missed the one question you have answered here':'You missed '+next.miss+' of '+next.n+' questions here')
+      :'You have not answered a question here yet';
+    why+=next.current?', and it is one of this week’s areas.':', and it comes up in Week '+next.week+'.';
+    return '<div class="hm-sec fd-plannext"><h2>Your next step</h2><p class="fd-plannext__area">'+esc(next.label)+'</p>'+
+      '<p class="fd-plannext__why">'+esc(why)+'</p>'+
+      '<button type="button" class="hm-btn" data-practice="'+esc(next.c)+'">Practice '+esc(next.label)+' →</button></div>';
+  }
+  function fdPlanAreasHtml(rows){
+    var by=fdPlanByStatus(rows), groups=[['start','Start here'],['unknown','Not enough answers yet'],['keep','Keep going']];
+    var h='<div class="hm-sec"><h2>Where you stand</h2>';
+    groups.forEach(function(g){
+      if(!by[g[0]].length) return;
+      h+='<h3 class="fd-planarea__head">'+g[1]+'</h3><ul class="fd-planarea is-'+g[0]+'">';
+      by[g[0]].forEach(function(r){ h+='<li><span>'+esc(r.label)+'</span><span class="fd-planarea__n">'+(g[0]==='unknown'?'no answers':fdPlanCount(r))+'</span></li>'; });
+      h+='</ul>';
+    });
+    return h+'</div>';
+  }
+  /* One fold per week, this week's open. A week lists its flagged areas in words on the closed line,
+     so the whole rotation reads at a glance. */
+  function renderPlanCards(plan,rows,week){
+    var h=shelfIntensityHtml(LS('cw_shelf_date')||'');
+    plan.weeks.forEach(function(wk){
+      var by=fdPlanByStatus(rows,wk.allCats||[]), names=function(list){ return list.map(function(r){ return r.label; }).join(', '); }, line=[];
+      if(by.start.length) line.push('Start here: <strong>'+esc(names(by.start))+'</strong>');
+      if(by.unknown.length) line.push('No answers yet: '+esc(names(by.unknown)));
+      if(!line.length) line.push('Keep going. Nothing is flagged.');
+      h+='<details class="fd-planweek"'+(wk.week===week?' open':'')+'><summary><span class="fd-planweek__title">'+esc(wk.title)+(wk.week===week?' <span class="fd-planweek__now">This week</span>':'')+'</span><span class="fd-planweek__line">'+line.join('<br>')+'</span></summary>';
+      by.start.concat(by.unknown).forEach(function(r){ h+='<button type="button" class="hm-li" data-practice="'+esc(r.c)+'"><span class="t">Practice '+esc(r.label)+'</span><span class="sec">→</span></button>'; });
+      h+='<button type="button" class="hm-li" data-fd-view-week="'+fdEsc(wk.week)+'"><span class="t">Open Week '+fdEsc(wk.week)+'</span><span class="sec">path →</span></button></details>';
+    });
+    return h;
+  }
+  function fdPlanBodyHtml(plan){
+    var rows=masteryByBlueprint(), week=null;
+    try{ week=fdController?fdController.getState().week:null; }catch(_){ week=null; }
+    return fdPlanNextHtml(fdPlanNext(FD_INDEX,rows,week))+
+      '<div class="hm-sec"><h2>Your '+fdPathWeekCount(FD_INDEX)+' weeks</h2>'+renderPlanCards(plan,rows,week)+'</div>'+fdPlanAreasHtml(rows)+
+      '<div class="hm-sec"><button class="hm-li" data-pt="pretest" style="border-bottom:none"><span class="t">Retake the formative placement</span><span class="sec">↻</span></button></div>';
+  }
+  /* Today's entry. Reads only. "ready" needs both the plan and a usable placement, which is what
+     fdLoadPlan needs to open it; anything else is an invitation to build one. */
+  function fdPlanToday(week){
+    var placement=null, stored=null;
+    try{ stored=localStorage.getItem('cw_plan_v1'); placement=JSON.parse(localStorage.getItem('cw_pretest_v1')||'null'); }catch(_){ placement=null; }
+    var weekObj=fdFindWeek(FD_INDEX,week), duration=fdPathWeekCount(FD_INDEX);
+    if(!stored||!fdPlacementUsable(placement)||!weekObj) return {status:'build',weekCount:duration};
+    var by=fdPlanByStatus(masteryByBlueprint(),weekObj.focusCategories||[]), label=function(r){ return r.label; };
+    return {status:'ready',weekCount:duration,start:by.start.map(label),unknown:by.unknown.map(label)};
+  }
   function startPretest(){ var request=++ptRequest; currentItem={f:'__placement__',t:'formative placement',k:'special'};setLearnerTitle(currentItem);if(contentEl){ contentEl.className='fd-main'; } contentEl.innerHTML='<article class="fd-reader fd-progress-reader"><button type="button" class="fd-reader__back" data-progress-action="progress">‹ Progress</button><div class="hm" id="ptRoot"><h1>Formative placement</h1><p class="sub">Loading…</p></div></article>'; var go=function(pool){ if(request!==ptRequest)return; PRETEST_POOL=pool; ptAnswers={}; renderPretestForm(); }; if(PRETEST_POOL){ go(PRETEST_POOL); return; } fetch('pretest_pool.json').then(function(r){return r.ok?r.json():{items:[]};}).then(function(d){ go((d&&d.items)||[]); }).catch(function(){ go([]); }); }
   function renderPretestForm(){ var root=document.getElementById('ptRoot'); if(!root)return; var items=PRETEST_POOL||[]; if(!items.length){ root.innerHTML='<h1>Placement unavailable</h1><p class="sub">The question pool didn’t load — browse the library or follow the path instead.</p>'; return; } var h='<h1>'+items.length+'-question formative placement</h1><p class="sub">Optional, untimed practice — pick the best answer for each vignette. This gives a starting estimate for study, not a grade or a measure of clinical readiness. Unsubmitted answers are not saved; finish before leaving this screen.</p>'; items.forEach(function(it,qi){ h+='<div class="pt-q" data-qi="'+qi+'"><div class="pt-stem">'+(qi+1)+' of '+items.length+'. '+esc(it.stem)+'</div>'; (it.options||[]).forEach(function(o){ h+='<button class="pt-opt" aria-pressed="false" data-qi="'+qi+'" data-key="'+esc(o.key).replace(/"/g,'&quot;')+'"><b>'+esc(o.key)+'.</b> '+esc(o.t)+'</button>'; }); h+='</div>'; }); h+='<div style="margin-top:6px"><button class="hm-btn" data-pt="submit">See my results</button> <span id="ptCount" class="hm-empty" role="status" aria-live="polite" aria-atomic="true"></span></div>'; root.innerHTML=h; updatePtCount(); }
   function updatePtCount(){ var el=document.getElementById('ptCount'); if(!el)return; var n=0,t=(PRETEST_POOL||[]).length,k; for(k in ptAnswers){ if(ptAnswers.hasOwnProperty(k))n++; } el.textContent=n+' of '+t+' answered'; }
@@ -3417,8 +3507,8 @@
        with a cold pretest snapshot on every retake. A pretest answer may replace nothing,
        or an older pretest record; genuine practice history always wins. The attempt itself
        is still fully recorded in cw_pretest_v1 for the plan. */ try{localStorage.setItem('cw_qb_v1',JSON.stringify(qb));}catch(_){ } try{localStorage.setItem('cw_pretest_v1',JSON.stringify({takenAt:new Date().toISOString(),answers:answers,byCat:byCat}));}catch(_){ } var plan=buildPlan(FD_INDEX); if(!plan){ renderPretestResults(null); return; } try{localStorage.setItem('cw_plan_v1',JSON.stringify(plan));}catch(_){ } renderPretestResults(plan); }
-  function renderPretestResults(plan){ var root=document.getElementById('ptRoot'); if(!root)return; if(!fdActivePathValid(FD_INDEX)){ root.innerHTML=fdPathFallback('plan'); return; } currentItem={f:'__placement_results__',t:'Your formative placement',k:'special'};setLearnerTitle(currentItem);var mb=masteryByBlueprint(),duration=fdPathWeekCount(FD_INDEX)+'-week'; var h='<h1>Your formative placement</h1><p class="sub">A starting estimate from your answers — it refines as you practice. Weak areas are flagged in your plan below.</p>'; h+='<div class="hm-sec"><h2>Mastery by blueprint</h2>'+masteryBarsHtml(mb)+'</div>'; h+='<div class="hm-sec"><h2>Your personalized '+duration+' plan</h2>'+renderPlanCards(plan)+'</div>'; h+='<div class="hm-sec"><button class="hm-li" data-pt="pretest" style="border-bottom:none"><span class="t">Retake the formative placement</span><span class="sec">↻</span></button></div>'; root.innerHTML=h; }
-  function renderStoredPlan(){ if(!fdActivePathValid(FD_INDEX)){ if(contentEl){ contentEl.className='fd-main'; contentEl.innerHTML='<article class="fd-reader fd-progress-reader">'+fdPathFallback('plan')+'</article>'; } return; } var plan=fdLoadPlan(FD_INDEX),duration=fdPathWeekCount(FD_INDEX)+'-week'; if(!plan){ startPretest(); return; } currentItem={f:'__plan__',t:'Your '+duration+' plan',k:'special'};setLearnerTitle(currentItem);if(contentEl){ contentEl.className='fd-main'; } contentEl.innerHTML='<article class="fd-reader fd-progress-reader"><button type="button" class="fd-reader__back" data-progress-action="progress">‹ Progress</button><div class="hm" id="planRoot"><h1>Your '+duration+' plan</h1><p class="sub">Personalized from your placement — the week order is fixed; your weak areas are flagged to hit first.</p><div class="hm-sec">'+renderPlanCards(plan)+'</div><div class="hm-sec"><button class="hm-li" data-pt="pretest" style="border-bottom:none"><span class="t">Retake the formative placement</span><span class="sec">↻</span></button></div></div></article>'; }
+  function renderPretestResults(plan){ var root=document.getElementById('ptRoot'); if(!root)return; if(!fdActivePathValid(FD_INDEX)){ root.innerHTML=fdPathFallback('plan'); return; } currentItem={f:'__placement_results__',t:'Your formative placement',k:'special'};setLearnerTitle(currentItem);root.innerHTML='<h1>Your formative placement</h1><p class="sub">A starting point, not a grade. A few questions cannot show mastery, so this plan changes as you practice.</p>'+fdPlanBodyHtml(plan); }
+  function renderStoredPlan(){ if(!fdActivePathValid(FD_INDEX)){ if(contentEl){ contentEl.className='fd-main'; contentEl.innerHTML='<article class="fd-reader fd-progress-reader">'+fdPathFallback('plan')+'</article>'; } return; } var plan=fdLoadPlan(FD_INDEX),duration=fdPathWeekCount(FD_INDEX)+'-week'; if(!plan){ startPretest(); return; } currentItem={f:'__plan__',t:'Your '+duration+' plan',k:'special'};setLearnerTitle(currentItem);if(contentEl){ contentEl.className='fd-main'; } contentEl.innerHTML='<article class="fd-reader fd-progress-reader"><button type="button" class="fd-reader__back" data-progress-action="progress">‹ Progress</button><div class="hm" id="planRoot"><h1>Your '+duration+' plan</h1><p class="sub">From your placement and the practice you have done since. The week order stays the same; this shows where to start in each one.</p>'+fdPlanBodyHtml(plan)+'</div></article>'; }
   /* Pre/post knowledge check (DRAFT): expands to frontdoor/fd_prepost.js only when the build
      runs with CLERKSHIP_PREPOST=on (default off); otherwise to nothing. */
   /*__FD_PREPOST__*/
@@ -3738,6 +3828,7 @@
        registry date whether Today announces it this week. Build data, not a device store, so it
        is shown in a faculty preview too. */
     live.newCase=FD_COTW_NEWEST;
+    live.plan=facultyPreviewRequest||!hasWeek?null:fdPlanToday(weekN);
     live.dailyPatients=FD_DAILY_PATIENTS;
     /* Pages the learner marked read that an author has since marked updated. Device data (the
        progress store and the reader's cw_page_seen_v1), so a faculty preview hands in nothing. */
@@ -4354,6 +4445,10 @@
     setLearnerTitle(currentItem);
     if(host){if(host===contentEl)host.className='fd-main';host.innerHTML=fdProgressMarkup(state);}
     announceRoute(currentItem);
+    /* Today's plan card travels as an ordinary Progress open, so history, Back and focus return are
+       the controller's; the plan is then the sub-view Progress already mounts itself. Back and
+       Forward land on Progress. */
+    if(opts&&opts.view==='plan'&&host===contentEl) renderStoredPlan();
     return true;
   }
 

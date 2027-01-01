@@ -2242,7 +2242,7 @@ test.describe.serial('faculty unified attestation workspace', () => {
     await fullPage.locator(TODAY_TAB).first().click();
     // Today carries the progress link twice since 2026-10-04 (the rail, and a phone copy under the
     // pills); only one is painted at any width.
-    await fullPage.locator('[data-fd-progress]:visible').click();
+    await fullPage.locator('.fd-progresscard[data-fd-progress]:visible').click();
     await expect(fullPage.locator('[data-act="studyexport"]')).toBeVisible();
     const [download] = await Promise.all([
       fullPage.waitForEvent('download', { timeout: 5_000 }),
