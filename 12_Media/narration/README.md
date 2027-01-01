@@ -75,6 +75,11 @@ replaces, because only the Listen & Test page plays it.
 6. **Its questions agree with it.** Where the Listen & Test page names the paper and the library has a
    quiz on it, read the two together, then add the pair to `site_build/paper_questions.json`: a learner
    can answer those questions straight after listening.
+7. **Learners can read it.** Both sites fold the spoken script and "Where it comes from" under the
+   paper's Play button and the week's line ("Read the words", `site_build/paper_words.py`), so write
+   the sources for a learner too: one to a line, starting with `- `, with the paper as a link. The build
+   takes out quiz numbers, shows a page like (`t_personality.md`) by its title, and stops on any other
+   mark. Initials spelled out for the voice (D B T) close up by themselves.
 
 ## Audio files
 

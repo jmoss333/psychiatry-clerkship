@@ -4970,6 +4970,15 @@ html:has(.fd-circuit__timer){scroll-padding-bottom:8rem}
 .fd-weekly__note{margin:var(--fd-space-3) 0 0;font-size:var(--fd-font-sm);line-height:1.5;color:var(--fd-text-mid)}
 .fd-weekly__note a{text-decoration:underline}
 @media not all and (max-width:640px){.fd-playbtn__br{display:none}}
+/* What a paper's narration says, to read instead of hear, folded under its Play button or the week's
+   line. A paper's paragraph leaves 20px; the fold takes 12 of them, so it reads as that paper's. The
+   week's line leaves none, and its links must not end up under the fold's 44px target. */
+.fd-words{margin:calc(var(--fd-space-6) * -1) 0 var(--fd-space-8)}
+.fd-weekly .fd-words{margin:0}
+.fd-words>summary{padding:var(--fd-space-6) 0;color:var(--fd-teal-deep);font-size:var(--fd-font-md);font-weight:600;line-height:1.45;cursor:pointer}
+.fd-words__body{padding-left:var(--fd-space-7);border-left:3px solid var(--fd-line-strong);font-size:var(--fd-font-base);line-height:1.6}
+.fd-words__body>:first-child{margin-top:0}
+.fd-words__body>:last-child{margin-bottom:0}
 /* Beside a title, where it must not push the page down (a crisis block may be the next thing on it):
    the 44px target overhangs the status line, and on a phone, where that line is full, the button
    shares the back link's row. */
@@ -5076,6 +5085,8 @@ body:has(#fdPlayerMount:not([hidden])) .sw-toast{bottom:120px}
   .fd-player__btn,.fd-playbtn{border:1px solid ButtonText}
 }
 @media print{#fdPlayerMount,.fd-playbtn,.fd-playask,.fd-weekly{display:none !important}}
+/* The words print only when they are open; a guide would otherwise unfold all of them on paper. */
+@media print{.fd-reader .fd-words:not([open]){display:none !important}}
 
 /* Noor's two conversations live in separate sections of the Brief Psychotherapy reading. */
 .noor-case{

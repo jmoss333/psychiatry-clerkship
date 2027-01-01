@@ -31,9 +31,10 @@ function fdGuideLeadLabel(node){
   return label;
 }
 /* Chrome the reader adds to every page — the governance receipt, the practice panel, the
-   feedback link, the build-injected crisis block — says nothing about how long the authored
-   teaching is. Counted, it put a 418-word week page over the floor. */
-var FD_GUIDE_CHROME='.governance-notice,.topic-tpl,.pgfb,.crisis-block-hook';
+   feedback link, a week's listening with its papers' words, the build-injected crisis block —
+   says nothing about how long the authored teaching is. Counted, it put a 418-word week page
+   over the floor. */
+var FD_GUIDE_CHROME='.governance-notice,.topic-tpl,.pgfb,.fd-weekly,.crisis-block-hook';
 function fdGuideLeads(body){
   var leads=[], words=0, heading=false;
   if(!body)return leads;
@@ -425,7 +426,8 @@ function fdGuideMount(body,options){
     each(reader.querySelectorAll('.visual-practice details[name]'),function(d){
       printGroups.push([d,d.getAttribute('name')]);d.removeAttribute('name');
     });
-    each(reader.querySelectorAll('.fd-article__body details:not([open]),.fd-bedside-case details:not([open]),.practice-panel:not([open]),.practice-panel details:not([open])'),function(d){printOpened.push(d);d.open=true;});
+    /* A recording's words (fd_player.js) print only when the learner has opened them. */
+    each(reader.querySelectorAll('.fd-article__body details:not([open]):not(.fd-words),.fd-bedside-case details:not([open]),.practice-panel:not([open]),.practice-panel details:not([open])'),function(d){printOpened.push(d);d.open=true;});
   }
   function afterPrint(){
     printOpened.forEach(function(d){d.open=false;});printOpened=[];

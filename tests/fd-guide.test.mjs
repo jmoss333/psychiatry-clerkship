@@ -82,10 +82,12 @@ test('a page qualifies only with no H2 anywhere, enough leads, and enough words'
   assert.deepEqual(G.fdGuideLeads(el('div', el('section', el('h2', 'Six-Week Compass')), ...sections(5, 120))), [],
     'an embedded component heading keeps the page out of lead mode');
   // The reader's chrome rides on every page and is not authored length: a week page with a
-  // governance receipt, a practice panel, a crisis block and a feedback link stays plain.
+  // governance receipt, a practice panel, its listening and its papers' words, a crisis block and
+  // a feedback link stays plain.
   const chrome = (n) => p(prose(n));
   const week = el('div', el('div.governance-notice', chrome(40)), el('div.topic-tpl', chrome(120)),
-    ...sections(6, 60), el('blockquote', el('div.crisis-block-hook'), chrome(80)), el('div.pgfb', chrome(10)));
+    ...sections(6, 60), el('section.fd-weekly', chrome(700)),
+    el('blockquote', el('div.crisis-block-hook'), chrome(80)), el('div.pgfb', chrome(10)));
   assert.deepEqual(G.fdGuideLeads(week), [], 'about 420 authored words stay under the floor');
   const notice = el('div', el('div.governance-notice', el('h2', 'Notice')), ...sections(5, 120));
   assert.equal(G.fdGuideLeads(notice).length, 5, 'a heading inside chrome does not disqualify the page');

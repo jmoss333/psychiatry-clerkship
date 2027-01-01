@@ -194,9 +194,44 @@ function fdPlayerThen(names){
   return names.length===1?last:names.slice(0,-1).join(', ')+', then '+last;
 }
 
+/* What the narrations in a list say, to read instead of hear, folded: the script, then the paper's
+   own sentences it rests on. words: {a narration's key: {said, from}} (paper_words.py). `named` puts
+   the papers' names on the fold, where nothing above it says whose words these are. '' when none of
+   the recordings has its words here. */
+function fdPlayerWords(list, words, nameOf, named){
+  var names=[], texts=[];
+  /* Text is a string, a link [words, address], a page of the library [file]. */
+  function source(parts){
+    var html='', pages=0, lost=0;
+    for(var i=0;i<parts.length;i++){
+      var part=parts[i], name=part.length===1&&typeof part!=='string'?nameOf(part[0]):'';
+      if(typeof part==='string') html+=fdEsc(part);
+      else if(part.length===2) html+='<a href="'+fdEsc(part[1])+'" target="_blank" rel="noopener">'+fdEsc(part[0])+'</a>';
+      else if(name===part[0]) lost++;
+      else{ html+=' (<a href="?page='+encodeURIComponent(part[0])+'">'+fdEsc(name)+'</a>)'; pages++; }
+    }
+    return lost&&!pages?'':'<li>'+html+'</li>';
+  }
+  for(var i=0;i<list.length;i++){
+    var m=FD_PLAYER_NUMBER_RE.exec(list[i].src), key=m&&m[3];
+    if(!key||!words||!Object.prototype.hasOwnProperty.call(words,key)) continue;
+    var said='', from='', w=words[key], n;
+    for(n=0;n<w.said.length;n++) said+='<p>'+fdEsc(w.said[n])+'</p>';
+    for(n=0;n<w.from.length;n++) from+=source(w.from[n]);
+    names.push(list[i].title);
+    texts.push(said+'<p><strong>Where it comes from</strong></p><ul>'+from+'</ul>');
+  }
+  if(!names.length) return '';
+  var label='Read the words: '+fdEsc(fdPlayerThen(names));
+  if(names.length>1) for(i=0;i<names.length;i++) texts[i]='<p><strong>'+fdEsc(names[i])+'</strong></p>'+texts[i];
+  return '<details class="fd-words"><summary'+(named?'>'+label:' aria-label="'+label+'">Read the words')+'</summary>'+
+    '<div class="fd-words__body">'+texts.join('')+'</div></details>';
+}
+
 /* "This week's listening" as a block: its button, and a line that names what it plays, in order, and
-   the questions to try afterwards (ask, from fdPlayerAsk, when its papers have any). */
-function fdPlayerListHtml(list, button, ask){
+   the questions to try afterwards (ask, from fdPlayerAsk, when its papers have any), then its papers'
+   words (fdPlayerWords). */
+function fdPlayerListHtml(list, button, ask, words){
   var names=[], one=list.length===1;
   for(var i=0;i<list.length;i++){
     var name=fdEsc(list[i].title);
@@ -205,7 +240,7 @@ function fdPlayerListHtml(list, button, ask){
   var order=(one?'':'In order: ')+fdPlayerThen(names);
   return '<section class="fd-weekly" aria-label="This week\'s listening">'+button+
     '<p class="fd-weekly__note">'+order+'. '+
-    (ask?'Afterwards: <a href="'+fdEsc(ask.href)+'">'+fdEsc(ask.label)+'</a>. ':'')+(one?'An AI voice; the written version is':'AI voices; the written versions are')+' the reference.</p></section>';
+    (ask?'Afterwards: <a href="'+fdEsc(ask.href)+'">'+fdEsc(ask.label)+'</a>. ':'')+(one?'An AI voice; the written version is':'AI voices; the written versions are')+' the reference.</p>'+(words||'')+'</section>';
 }
 
 /* The pages a practice session sent the learner back to that have a narration here, once each, in the
@@ -319,9 +354,9 @@ function fdPlayerStore(win){
 }
 
 /* The DOM half. opts: {document, window, mount, open(ref), nameOf(ref), voiceOf(ref), page?(), weeks?,
-   quizzes?, store?, now?()}: page() is the page that is open, weeks the lists by week number, quizzes
-   the papers' questions (fdPlayerAsk), nameOf(ref) a page's name, voiceOf(ref) its narration {src},
-   when it has one.
+   quizzes?, words?, store?, now?()}: page() is the page that is open, weeks the lists by week number,
+   quizzes the papers' questions (fdPlayerAsk), words what their narrations say (fdPlayerWords),
+   nameOf(ref) a page's name, voiceOf(ref) its narration {src}, when it has one.
    Returns {enhance(root,ctx), weekHtml(number), playWeek(number), watch(frame), giveWay(),
    forget()}, or null with nothing to mount on. */
 function fdPlayerInstall(opts){
@@ -330,14 +365,15 @@ function fdPlayerInstall(opts){
   var store=o.store===undefined?fdPlayerStore(win):o.store;
   var clock=typeof o.now==='function'?o.now:function(){ return Date.now(); };
   var saved=fdPlayerParse(readStore()), track=null, state='idle', ui=null, startAt=-1, savedAt=0, tracks={}, wanted='', holds=null, heard=0, loose=[];
-  /* weeks: each week's list, {name, page, list, idle, ask}, by its number, and beside them what a
+  /* weeks: each week's list, {name, page, list, idle, ask, words}, by its number, and beside them what a
      practice session missed, by its recordings. queue: the one the bar is playing, {week, list, at},
      or null for a recording on its own. missed: the button for that last kind on the tool that is
      open, {key, button}, or null. */
   var weeks={}, queue=null, missed=null, n, rows;
   for(n in o.weeks||{}) if(Object.prototype.hasOwnProperty.call(o.weeks,n)){
     rows=fdPlayerList(o.weeks[n],o.nameOf);
-    weeks[n]={name:"This week's listening",page:o.weeks[n].page||'',list:rows,idle:fdPlayerListIdle(rows),ask:fdPlayerAsk(rows,o.quizzes)};
+    weeks[n]={name:"This week's listening",page:o.weeks[n].page||'',list:rows,idle:fdPlayerListIdle(rows),ask:fdPlayerAsk(rows,o.quizzes),
+      words:fdPlayerWords(rows,o.words,o.nameOf,true)};
   }
 
   function readStore(){ try{ return store?store.getItem(FD_PLAYER_KEY):null; }catch(_){ return null; } }
@@ -648,7 +684,7 @@ function fdPlayerInstall(opts){
   /* A week's block, as text for a screen to draw, or '' for a week with nothing recorded. */
   function weekHtml(number){
     var key=String(number);
-    return Object.prototype.hasOwnProperty.call(weeks,key)?fdPlayerListHtml(weeks[key].list,weekButton(key),weeks[key].ask):'';
+    return Object.prototype.hasOwnProperty.call(weeks,key)?fdPlayerListHtml(weeks[key].list,weekButton(key),weeks[key].ask,weeks[key].words):'';
   }
 
   /* On the week's own page the block goes under the reading line it answers. */
@@ -724,6 +760,7 @@ function fdPlayerInstall(opts){
       }
       var ask=next.narration?null:fdPlayerAsk([next],o.quizzes);
       if(ask) button.parentNode.insertBefore(makeAsk(ask),button.nextSibling);
+      if(!next.narration) button.parentNode.insertAdjacentHTML('afterend',fdPlayerWords([next],o.words,o.nameOf));
       if(next.narration){
         var line=root.querySelector('.fd-article__head'), min=fdPlayerNum(ctx&&ctx.minutes);
         if(line) line.appendChild(makeButton(next,'Listen'+(min?' · '+min+' min':'')));
