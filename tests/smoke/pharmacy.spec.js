@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 // The rendered pharmacy page never shows a drug whose faculty review is invalid.
 // The build ships only valid reviews (build_pharmacy_public.py); these checks prove the page
@@ -7,7 +10,8 @@ import { readFileSync } from 'node:fs';
 // something unchecked.
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => window.localStorage.removeItem('cw_srs_v1'));
+  // Every page load starts with an empty schedule, unless the test asks to keep the one it made.
+  await page.addInitScript(() => { if (sessionStorage.getItem('keep-schedule') !== '1') window.localStorage.removeItem('cw_srs_v1'); });
 });
 
 async function feed(request, baseURL) {
@@ -90,7 +94,10 @@ test('depth and family toggles preserve the current revealed quiz card and focus
 
 // "Who can't have this?" is offered only for cards that ship, and how many ship is up to faculty
 // review, so these tests hand the page two cases' worth of stamped cards.
+const DAILY_PATIENTS = fileURLToPath(new URL('../../13_Faculty_Resources/_automation/site_build/daily_patients.py', import.meta.url));
 const RECORDS = JSON.parse(readFileSync(new URL('../../pharmacy.json', import.meta.url), 'utf8')).records;
+// What the drills leave on the device: the ids they scheduled for Daily Review.
+const scheduled = (page) => page.evaluate(() => Object.keys((JSON.parse(localStorage.getItem('cw_srs_v1') || '{}')).cards || {}));
 // A stand-in carries its own stamp, so these tests hold even when no card is signed.
 const STAMP = { reviewer: 'Faculty reviewer', lastReviewed: '2026-08-01' };
 async function withCards(page, data, ids) {
@@ -101,26 +108,28 @@ async function withCards(page, data, ids) {
   }
   data.agents = data.agents.filter((a) => ids.includes(a.id));
   data.cards = data.cards.filter((c) => ids.includes(c.drug));
+  data.patientCards = []; // the built ones name drugs this test may have taken out
   await page.route('**/pharmacy_public.json', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(data) }));
 }
 
-test('rule-out drill: picks, shows the label line, keeps focus, and stores nothing', async ({ page, request, baseURL }) => {
+test('rule-out drill: picks, shows the label line, keeps focus, and schedules only a miss', async ({ page, request, baseURL }) => {
   const data = await feed(request, baseURL);
   await withCards(page, data, ['quetiapine', 'olanzapine', 'lithium', 'valproate', 'sertraline', 'mirtazapine', 'escitalopram', 'nortriptyline']);
   await page.goto(`${baseURL}/tools/pharmacy.html`, { waitUntil: 'domcontentloaded' });
-  const before = await page.evaluate(() => JSON.stringify(window.localStorage));
   const drill = page.locator('#ruleout');
   await expect(drill).toContainText('2 patients so far');
   await page.locator('#rule-start').focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('#rulehead')).toBeFocused();
+  let missed = '';
   const answers = [[/cirrhosis/, 'divalproex sodium (valproate)', 'Liver disease or significant liver dysfunction'],
     [/heart attack/, 'nortriptyline', 'Recovery from a recent heart attack']];
   for (const n of [0, 1]) {
     await expect(drill).toContainText(`Patient ${n + 1} of 2`);
     const patient = await page.locator('#rulepatient').textContent();
     const [, answer, line] = answers.find(([re]) => re.test(patient));
+    if (n === 1) missed = /cirrhosis/.test(patient) ? 'RX#valproate#patient-cirrhosis-mania' : 'RX#nortriptyline#patient-heart-attack-depression';
     const options = drill.locator('.rule__opt');
     await expect(options).toHaveCount(4);
     // Right on the first patient, wrong on the second.
@@ -137,7 +146,7 @@ test('rule-out drill: picks, shows the label line, keeps focus, and stores nothi
     await expect(page.locator('#rulehead')).toBeFocused();
   }
   await expect(drill).toContainText('You found 1 of 2.');
-  expect(await page.evaluate(() => JSON.stringify(window.localStorage))).toBe(before);
+  expect(await scheduled(page)).toEqual([missed]);
   await drill.getByRole('button', { name: 'Close' }).click();
   await expect(page.locator('#rule-start')).toBeFocused();
 });
@@ -164,10 +173,10 @@ test('check-first drill: one signed card is enough, and it runs beside the other
   await page.goto(`${baseURL}/tools/pharmacy.html`, { waitUntil: 'domcontentloaded' });
   const drill = page.locator('#checkfirst');
   await expect(drill).toContainText('3 patients so far');
-  const before = await page.evaluate(() => JSON.stringify(window.localStorage));
   await page.locator('#first-start').focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('#firsthead')).toBeFocused();
+  let missed = '';
   const answers = { lithium: ['Thyroid test (TSH)', 'TSH'], olanzapine: ['Fasting glucose or A1c', 'Fasting glucose or A1c'],
     valproate: ['Platelet count', 'CBC with platelets'] };
   for (const n of [1, 2, 3]) {
@@ -175,16 +184,18 @@ test('check-first drill: one signed card is enough, and it runs beside the other
     const patient = await page.locator('#firstpatient').textContent();
     const [name, line] = answers[Object.keys(answers).find((drug) => patient.includes(drug))];
     const names = await drill.locator('.rule__opt').allTextContents();
+    if (n === 2) missed = `RX#${patient.match(/lithium|olanzapine|valproate/)[0]}#patient-${{ lithium: 'lithium-tsh', olanzapine: 'olanzapine-glucose', valproate: 'valproate-platelets' }[patient.match(/lithium|olanzapine|valproate/)[0]]}`;
     await drill.locator('.rule__opt').nth(n === 2 ? names.findIndex((x) => x !== name) : names.indexOf(name)).click();
     await expect(page.locator('#firstres')).toBeFocused();
     await expect(page.locator('#firstres')).toContainText(n === 2 ? `Not that one. It is: ${name}.` : 'Yes.');
     await expect(page.locator('#firstres')).toContainText(line);
+    await expect(drill.getByText('This patient comes back in Daily Review.')).toHaveCount(n === 2 ? 1 : 0);
     // The other drill keeps its own place.
     await expect(page.locator('#rule-start')).toBeVisible();
     await drill.getByRole('button', { name: n === 3 ? 'Finish' : 'Next patient' }).click();
   }
   await expect(drill).toContainText('You found 2 of 3.');
-  expect(await page.evaluate(() => JSON.stringify(window.localStorage))).toBe(before);
+  expect(await scheduled(page)).toEqual([missed]);
 });
 
 test('check-first drill: one signed card alone gives one patient, answered to the end', async ({ page, request, baseURL }) => {
@@ -197,6 +208,43 @@ test('check-first drill: one signed card alone gives one patient, answered to th
   await drill.getByRole('button', { name: 'Thyroid test (TSH)' }).click();
   await drill.getByRole('button', { name: 'Finish' }).click();
   await expect(drill).toContainText('You found 1 of 1.');
+});
+
+test('a missed patient comes back in Daily Review as the same choice, and only after the miss', async ({ page, request, baseURL }, testInfo) => {
+  const data = await feed(request, baseURL);
+  const id = 'RX#lithium#patient-lithium-tsh';
+  await withCards(page, data, ['lithium']);
+  // The patient cards come from the build's own step. Daily Review opens the medication file only if it
+  // is the one the build published, so this feed needs its own fingerprint on that page.
+  const file = testInfo.outputPath('feed.json');
+  writeFileSync(file, JSON.stringify(data));
+  const body = execFileSync('python3', [DAILY_PATIENTS, '--feed', file, '--shipped'], { encoding: 'utf8' });
+  await page.unroute('**/pharmacy_public.json');
+  await page.route('**/pharmacy_public.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body }));
+  await page.route('**/tools/review.html', async (route) => {
+    const response = await route.fetch();
+    const html = (await response.text()).replace(/("pharmacy":")[0-9a-f]{64}/, `$1${createHash('sha256').update(body).digest('hex')}`);
+    await route.fulfill({ response, body: html });
+  });
+  await page.goto(`${baseURL}/tools/review.html`, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#root')).not.toBeEmpty();
+  await expect(page.getByRole('button', { name: /^All due/ })).toHaveText('All due · 0');
+  await page.goto(`${baseURL}/tools/pharmacy.html?patient=lithium-tsh`, { waitUntil: 'domcontentloaded' });
+  const patient = await page.locator('#firstpatient').textContent();
+  const question = await page.locator('#firstask').textContent();
+  const choices = (await page.locator('#checkfirst .rule__opt').allTextContents()).sort();
+  await page.locator('#checkfirst .rule__opt', { hasText: 'Liver tests' }).click();
+  expect(await scheduled(page)).toEqual([id]);
+  await page.evaluate(() => sessionStorage.setItem('keep-schedule', '1'));
+  await page.goto(`${baseURL}/tools/review.html`, { waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: 'All due · 1' }).click();
+  await page.getByRole('button', { name: /^Review all/ }).click();
+  await expect(page.getByText(patient)).toBeVisible();
+  await expect(page.getByText(question)).toBeVisible();
+  for (const choice of choices) await expect(page.getByRole('button', { name: choice })).toBeVisible();
+  // Missed again: the card's line is shown, not only that the pick was wrong.
+  await page.getByRole('button', { name: 'Liver tests' }).click();
+  await expect(page.getByText('Before the first dose: TSH').first()).toBeVisible();
 });
 
 test('the two drills keep their own place while both are open', async ({ page, request, baseURL }) => {
