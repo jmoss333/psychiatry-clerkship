@@ -548,6 +548,33 @@ function rxCheckFirstCases(data){
   });
   return out;
 }
+/* The two drills' wording, and the missed patients Daily Review brings back. A patient missed here is
+ scheduled under rxPatientCardId; the build runs rxPatientCards against the feed it ships
+ (daily_patients.py), so a patient comes back only while the page itself would still show it. */
+var RX_DRILLS={
+  rule:{host:'ruleout',title:'Who can\u2019t have this?',cases:rxRuleOutCases,
+    intro:'A made-up patient and four drugs. Find the one its label rules out.',
+    ask:function(){return 'Which one does its label rule out for this patient?';},
+    mark:'Ruled out by its label',tag:'Do not use',yes:function(n){return 'Yes, '+n+'.';},no:function(n){return 'Not that one. It is '+n+'.';},
+    note:'The other three labels do not list this. That alone does not make them good choices.'},
+  first:{host:'checkfirst',title:'What do you check first?',cases:rxCheckFirstCases,
+    intro:'A made-up patient about to start a drug. Find the check its card asks for before the first dose.',
+    ask:function(c){return 'Before the first dose, which one does the '+c.cardName+' card ask for?';},
+    mark:'On the card',tag:'Before the first dose',yes:function(){return 'Yes.';},no:function(n){return 'Not that one. It is: '+n+'.';},
+    note:'The other three are not on this card. They may still belong in an admission workup.'}
+};
+function rxPatientCardId(c){return rxCardId(c.card,'patient-'+c.id);}
+function rxPatientCards(data){
+  var out=[];
+  ['rule','first'].forEach(function(key){
+    var d=RX_DRILLS[key];
+    d.cases(data).forEach(function(c){
+      out.push({id:rxPatientCardId(c),drug:c.card,title:d.title,patient:c.patient,ask:d.ask(c),why:d.tag+': '+c.line,note:d.note,
+        options:c.options.map(function(o){return {name:o.name,answer:o.id===c.answer};})});
+    });
+  });
+  return out;
+}
 /* The before-rounds strip: the first item of three reviewed lists, which the card author ordered
    by yield. One thing to check, one danger with its first move, one question to expect. */
 function rxBeforeRounds(a){
@@ -852,18 +879,7 @@ function rxLabelHref(a){
     host.appendChild(box);renderQuiz();
   }
   /* The two drills. Nothing is graded or stored: the count lasts until the page closes. */
-  var DRILLS={
-    rule:{host:'ruleout',title:'Who can\u2019t have this?',cases:rxRuleOutCases,
-      intro:'A made-up patient and four drugs. Find the one its label rules out.',
-      ask:function(){return 'Which one does its label rule out for this patient?';},
-      mark:'Ruled out by its label',tag:'Do not use',yes:function(n){return 'Yes, '+n+'.';},no:function(n){return 'Not that one. It is '+n+'.';},
-      note:'The other three labels do not list this. That alone does not make them good choices.'},
-    first:{host:'checkfirst',title:'What do you check first?',cases:rxCheckFirstCases,
-      intro:'A made-up patient about to start a drug. Find the check its card asks for before the first dose.',
-      ask:function(c){return 'Before the first dose, which one does the '+c.cardName+' card ask for?';},
-      mark:'On the card',tag:'Before the first dose',yes:function(){return 'Yes.';},no:function(n){return 'Not that one. It is: '+n+'.';},
-      note:'The other three are not on this card. They may still belong in an admission workup.'}
-  };
+  var DRILLS=RX_DRILLS;
   function shuffled(list){
     var o=list.slice(),i,j,t;
     for(i=o.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=o[i];o[i]=o[j];o[j]=t;}
@@ -903,7 +919,9 @@ function rxLabelHref(a){
     c.options.forEach(function(o){
       var out=picked&&o.id===c.answer;
       var b=button('rule__opt'+(out?' rule__opt--out':''),o.name,function(){
-        z.picked=o.id;if(o.id===c.answer)z.right++;
+        z.picked=o.id;z.back=false;
+        if(o.id===c.answer)z.right++;
+        else try{srsGradeCard(rxPatientCardId(c),'Again');z.back=!!store().cards[rxPatientCardId(c)];}catch(_){}
         renderDrill(key);$(key+'res').focus();
       });
       if(picked){
@@ -920,6 +938,7 @@ function rxLabelHref(a){
       var why=el('p');why.appendChild(el('span','tag',d.tag));why.appendChild(document.createTextNode(c.line));res.appendChild(why);
       box.appendChild(res);
       box.appendChild(el('p','practice',d.note));
+      if(z.back)box.appendChild(el('p','practice','This patient comes back in Daily Review.'));
       acts.appendChild(button('btn',z.pos+1<z.cases.length?'Next patient':'Finish',function(){z.pos++;z.picked='';renderDrill(key);$(key+'head').focus();}));
       acts.appendChild(button('btn btn--ghost','Open the '+c.cardName+' card',function(){open(c.card);}));
     }

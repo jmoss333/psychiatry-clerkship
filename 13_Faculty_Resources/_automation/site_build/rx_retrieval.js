@@ -67,6 +67,14 @@ function rxVerifiedPublic(data){
        Object.prototype.toString.call(c.reveal)!=='[object Array]'||!c.reveal.length)
       throw Error('pharmacy card incomplete or not backed by a reviewed drug');
   }
+  /* The drill patients (daily_patients.py). A feed without them is whole; a broken one is not. */
+  var patients=data.patientCards||[];
+  for(i=0;i<patients.length;i++){
+    var p=patients[i]||{},o=p.options||[],right=0;
+    for(var j=0;j<o.length;j++)if(o[j]&&o[j].answer===true)right++;
+    if(!rxIsCard(p.id)||!shown[p.drug]||p.id.split('#')[1]!==p.drug||!p.patient||!p.ask||!p.why||o.length!==4||right!==1)
+      throw Error('pharmacy patient incomplete or not backed by a reviewed drug');
+  }
   return data;
 }
 
@@ -91,6 +99,14 @@ function rxRecallCards(data){
     var lines=rxRevealLines(c); if(!lines.length)continue;
     out.push({id:c.id,deck:'RX',deckTitle:'Pharmacy · '+names[c.drug],kind:'recall',seededOnly:true,
       q:c.prompt,reveal:lines,page:null});
+  }
+  /* A drill patient comes back as the same choice, and only after it was missed (seededOnly). */
+  var patients=(data&&data.patientCards)||[];
+  for(i=0;i<patients.length;i++){
+    var p=patients[i];
+    if(!p||!names[p.drug])continue;
+    out.push({id:p.id,deck:'RX',deckTitle:'Pharmacy · '+p.title,kind:'choice',seededOnly:true,stem:p.patient,q:p.ask,page:null,
+      o:p.options.map(function(x){return {t:x.name,c:x.answer===true,fb:x.answer===true?p.why:p.note};})});
   }
   return out;
 }

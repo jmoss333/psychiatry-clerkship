@@ -43,3 +43,38 @@ test('a feed with an unsigned drug stops the build instead of showing something'
   assert.notEqual(done.status, 0);
   assert.match(done.stderr, /without a faculty review/);
 });
+
+// ---- the same patients in Daily Review, after a miss ----------------------------------------------
+const RX = new Function(`${read('13_Faculty_Resources/_automation/site_build/rx_retrieval.js')}\nreturn { rxVerifiedPublic, rxRecallCards, rxIsCard };`)();
+const shipped = (feed) => { writeFileSync(feedFile, JSON.stringify(feed)); return JSON.parse(execFileSync('python3', [SCRIPT, '--feed', feedFile, '--shipped'], { encoding: 'utf8' })); };
+
+test('the shipped feed gains one review card per drill patient, and nothing else in it changes', () => {
+  const feed = signed();
+  const { patientCards, ...rest } = shipped(feed);
+  assert.deepEqual(rest, feed);
+  assert.equal(patientCards.length, rows(feed).length);
+  for (const c of patientCards) {
+    assert.ok(RX.rxIsCard(c.id), c.id);
+    assert.equal(c.id.split('#')[1], c.drug);
+    assert.equal(c.options.filter((o) => o.answer).length, 1, c.id);
+  }
+  const review = RX.rxRecallCards(RX.rxVerifiedPublic({ ...rest, patientCards }));
+  assert.equal(review.length, patientCards.length);
+  for (const c of review) {
+    assert.equal(c.seededOnly, true, 'a patient reaches Daily Review only after it was missed');
+    assert.equal(c.kind, 'choice');
+    assert.ok(c.stem && c.q && c.o.length === 4 && c.o.filter((o) => o.c).length === 1 && c.o.every((o) => o.fb), c.id);
+  }
+});
+
+test('a patient leaves Daily Review with its card, and a broken one is refused', () => {
+  const two = shipped(signed((r) => r.id === 'lithium' || r.id === 'clozapine'));
+  assert.deepEqual(two.patientCards.map((c) => c.drug), ['clozapine', 'lithium']);
+  assert.deepEqual(shipped(signed(() => false)).patientCards, []);
+  const broken = (change) => { const copy = structuredClone(two); change(copy.patientCards[0], copy); return () => RX.rxVerifiedPublic(copy); };
+  for (const change of [(c, f) => { f.agents = f.agents.filter((a) => a.id !== c.drug); }, (c) => { c.options[1].answer = true; },
+    (c) => { c.options.pop(); }, (c) => { c.why = ''; }, (c) => { c.id = 'RX#lithium#patient-x'; }]) {
+    assert.throws(broken(change), /patient incomplete|not backed/);
+  }
+  assert.doesNotThrow(broken((c, f) => { delete f.patientCards; }), 'a feed saved before this change still opens');
+});

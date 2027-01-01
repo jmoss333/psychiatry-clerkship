@@ -263,6 +263,15 @@ with open(os.path.join(OUT,"pharmacy_public.json"),"wb") as _fh:
 _pp_problems=_pp.verify(json.load(open(os.path.join(OUT,"pharmacy_public.json"),encoding="utf-8")),_pharmacy_src)
 if _pp_problems:
     raise SystemExit("pharmacy_public.json failed verification: "+"; ".join(_pp_problems))
+# A drill patient a learner misses comes back in Daily Review. The patients are the medication page's
+# own, run against the feed just verified; the drug text in it is not touched.
+import daily_patients as _daily_patients
+try:
+    _pp_bytes=_daily_patients.with_patients(_pp.feed_bytes(LIB))
+except ValueError as _dp_err:
+    raise SystemExit("BUILD ABORTED — %s"%_dp_err)
+with open(os.path.join(OUT,"pharmacy_public.json"),"wb") as _fh:
+    _fh.write(_pp_bytes)
 # Publish only the explicit faculty-attested, active projection. Canonical drafts
 # stay in the repository and faculty console, never in a learner download.
 _qb_public=qbank_public.project_question_bank(
@@ -889,7 +898,6 @@ _spa_t=_spa_t.replace(_content_updates.NEEDLE,_content_updates.inline(OUT+"/cont
 print("content updates (ms3): %d marked page(s)"%len(_content_updates.derive(OUT+"/content")))
 # Today's "One patient today" row (fd_today.js fdDailyPatient): the pharmacy page's own drill patients
 # whose drug cards are all signed in the feed written above. Words stay in the page; see the module.
-import daily_patients as _daily_patients
 if _spa_t.count(_daily_patients.NEEDLE)!=1:
     print("BUILD ABORTED — FD_DAILY_PATIENTS needle missing or duplicated in spa_index.html")
     raise SystemExit(1)
