@@ -20,6 +20,7 @@ on:
       - "Maintenance — Production Learner Canary"
       - "Maintenance — Release Watch"
       - "Maintenance — Rotation Readiness"
+      - "Maintenance — Tests About to Expire"
       - "Maintenance — Workflow Heartbeat"
       - "Surveillance — Citation Validity"
       - "Surveillance — Evidence Watch"
