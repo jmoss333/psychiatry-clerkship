@@ -468,10 +468,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-12-16",
+    "at": "2027-01-02",
     "by": "Joshua Moss, MD",
-    "contentHash": "5200e840f9ac54b566d736d841c4036da920b10a",
-    "clinicalHash": "00204ec626622025d603f04e393975fb4bc9302f"
+    "contentHash": "6f64be8040bb266d6e44e62e09ecb75623b3d3f3",
+    "clinicalHash": "39891cfae9164f0e6b4d59c228935544a9fa1471"
   },
   "violence.html": {
     "status": "reviewed",
