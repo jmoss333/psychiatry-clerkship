@@ -200,7 +200,8 @@ function fdSetupRole(roles){
   /* A visitor has no role to pick. The link opens How We Know as a guest (fdResolveState gives a
      deep link no role and no week), so no role is stored and the next plain visit still asks. */
   out+='<div class="fd-setup__visit">'+
-    '<p>Just visiting? This is the teaching library for the inpatient psychiatry rotation.</p>'+
+    '<p>Just visiting? This is the teaching library for the inpatient psychiatry rotation. AI tools '+
+    'help draft it, and every page shows whether Joshua Moss, MD, has reviewed it.</p>'+
     '<a href="/?tool=how-we-know.html">See how its claims are checked</a>'+
     '</div>';
   out+='</div></div>';
