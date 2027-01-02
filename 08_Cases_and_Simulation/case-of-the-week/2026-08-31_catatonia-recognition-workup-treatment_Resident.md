@@ -2,6 +2,8 @@
 
 ## Catatonia: Recognition, Workup, and Treatment
 
+<!-- content-updated: 2026-12-27 -->
+
 **Learner level:** Psychiatry residents (PGY-2–4; well suited to the C-L service)
 **Format:** Facilitator-led discussion, ~20–30 minutes. Assumes DSM-5-TR fluency.
 **Note:** This is a fully synthetic, de-identified teaching case. It describes no real patient; any resemblance to a real person is coincidental.

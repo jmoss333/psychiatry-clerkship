@@ -2,6 +2,8 @@
 
 ## Catatonia: Recognition, Workup, and Treatment
 
+<!-- content-updated: 2026-12-27 -->
+
 **Learner level:** MS3, psychiatry clerkship (USMLE Step 2 CK framing)
 **Format:** Facilitator-led discussion, ~20–30 minutes. No pre-reading required.
 **Note:** This is a fully synthetic, de-identified teaching case. It describes no real patient; any resemblance to a real person is coincidental.
