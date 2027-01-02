@@ -199,7 +199,7 @@ function fdSetupRole(roles,homeScreen){
   if(homeScreen){
     out+='<div class="fd-setup__home">'+
       '<h2>First, add this to your Home Screen</h2>'+
-      '<p>Tap Share, or <span role="img" aria-label="More">•••</span> and then Share. Choose Add to Home Screen, and open it from there.</p>'+
+      '<p>Tap Share, or <span role="img" aria-label="More">⋯</span> and then Share. Choose Add to Home Screen, and open it from there.</p>'+
       '<p>Safari can erase your progress after 7 days without a visit. The Home Screen copy keeps it.</p>'+
       '</div>';
   }
