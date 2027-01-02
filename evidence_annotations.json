@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "owner": "Joshua Moss, MD",
   "usageNotice": "Educational metadata only; faculty review remains required for clinical recommendations.",
-  "updated": "2026-12-31",
+  "updated": "2027-01-02",
   "policy": {
     "rule": "Every claim the library makes about a source must be licensed by a stored verbatim span from that source.",
     "maxAgeDays": 730,
@@ -8045,7 +8045,7 @@
         "retrievedAt": "2026-12-31",
         "pmid": "17954515",
         "doi": "10.1136/bmj.39339.448819.AE",
-        "sourceSpan": "number needed to treat 6, 95% confidence interval 4 to 16; P=0.002). No differences were found after 20 minutes. However, 10 cases of acute dystonia occurred, all in the haloperidol alone group."
+        "sourceSpan": "Patients allocated haloperidol plus promethazine were more likely to be tranquil or asleep by 20 minutes than those who received intramuscular haloperidol alone (relative risk 1.30, 95% confidence interval 1.10 to 1.55; number needed to treat 6, 95% confidence interval 4 to 16; P=0.002). No differences were found after 20 minutes. However, 10 cases of acute dystonia occurred, all in the haloperidol alone group."
       },
       "claims": [
         {
@@ -8858,6 +8858,128 @@
           "direction": "negative",
           "usedBy": [
             "pharmacy:prazosin"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "vadod-2026-tobacco-cpg",
+      "verifiedAgainst": {
+        "spanType": "guideline-statement",
+        "sourceEndpoint": "https://www.healthquality.va.gov/HEALTHQUALITY/guidelines/CD/tobacco/Tobacco-Cessation-CPG_2026-Guideline_final_20260109.pdf#page=35",
+        "retrievedAt": "2027-01-02",
+        "pmid": "",
+        "doi": "",
+        "sourceSpan": "We recommend the use of FDA-approved pharmacotherapies (e.g., bupropion sustained release, nicotine replacement therapy [NRT], and varenicline) for increasing abstinence from combustible tobacco. For patients using nicotine replacement therapy (NRT), we recommend combination therapy (e.g., patch and short-acting NRT) over single NRT products for increasing abstinence from combustible tobacco. For patients receiving a single medication, we recommend varenicline over other monotherapies (e.g., bupropion sustained release; single-agent nicotine replacement therapy [NRT]) for increasing abstinence from combustible tobacco. Varenicline increased abstinence rates compared to NRT monotherapy or bupropion monotherapy with a high level of certainty. They did not find a difference in quit rates between varenicline and combination NRT. In patients using bupropion sustained release, we suggest extending use beyond 12 weeks to maintain abstinence from combustible tobacco. We suggest using varenicline or nicotine replacement therapy (NRT) for increasing abstinence from electronic nicotine delivery systems (ENDS). The quality of the evidence was very low overall. We suggest using nicotine replacement therapy (NRT) for increasing abstinence from smokeless tobacco. We recommend using varenicline for increasing abstinence from smokeless tobacco. We suggest against electronic nicotine delivery systems (ENDS) products for improving abstinence from tobacco and nicotine products. In patients not ready to quit (e.g., in the next 30 days), we suggest nicotine replacement therapy (NRT) to increase quit attempts. In patients not ready to quit (e.g., in the next 30 days), we suggest varenicline to increase quit attempts and abstinence from tobacco and nicotine products. Nicotine replacement therapy or varenicline are medications that can help you quit tobacco use and can be used even if you are not ready to set a quit date. It is safe to use these medications while smoking. In patients with stable mental health conditions, we recommend varenicline over single agent nicotine replacement therapy (NRT) or bupropion sustained release to improve continuous abstinence. Anthenelli et al. (2016) considered patients to be clinically stable for inclusion if no exacerbations of their condition in the preceding 6 months, on stable treatment for at least 3 months with no anticipated treatment changes, and not considered to be at high risk of self-injury or suicidal behavior as gauged by patient responses on the Suicide Behaviors Questionnaire—Revised or Columbia-Suicide Severity Rating Scale (C-SSRS). Although Anthenelli et al. (2016)(136) provides a clear and specific definition for stable mental health conditions, it would be reasonable for providers to provide smoking cessation pharmacotherapy as long as symptoms are under sufficient control without worsening, being disabling or life-threatening. Therefore, the Work Group was unable to make specific treatment recommendations for persons with schizophrenia, given the insufficient, low-quality evidence. In patients being treated for alcohol use disorder/substance use disorder, we suggest concurrently treating tobacco use with behavioral counseling and pharmacotherapy. These studies examined people who smoke being treated for alcohol use (7 studies) and substance use (6 studies), mostly in inpatient facilities. In addition, the benefits of cessation are substantial, and there is no evidence of decreased effectiveness of the AUD/SUD treatment."
+      },
+      "claims": [
+        {
+          "claimId": "tobacco-stable-mental-health-varenicline",
+          "claimText": "For people with a stable mental health condition, the 2026 VA/DoD guideline recommends varenicline over a single nicotine replacement product or bupropion SR.",
+          "claimTerms": [
+            "In patients with stable mental health conditions",
+            "we recommend varenicline over single agent nicotine replacement therapy"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "pharmacy:varenicline",
+            "t_sud"
+          ]
+        },
+        {
+          "claimId": "tobacco-what-stable-meant",
+          "claimText": "In the trial behind that recommendation, stable meant no exacerbation in the preceding 6 months, stable treatment for at least 3 months with no change expected, and no high risk of self-injury or suicidal behavior. The guideline calls medication reasonable while symptoms are under sufficient control without worsening, being disabling or life-threatening, and it could not make a specific recommendation for schizophrenia.",
+          "claimTerms": [
+            "no exacerbations of their condition in the preceding 6 months",
+            "as long as symptoms are under sufficient control",
+            "unable to make specific treatment recommendations for persons with schizophrenia"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "pharmacy:varenicline",
+            "t_sud"
+          ]
+        },
+        {
+          "claimId": "tobacco-not-ready-to-quit",
+          "claimText": "For people not ready to quit in the next 30 days, the guideline suggests nicotine replacement to increase quit attempts, and varenicline to increase quit attempts and abstinence. Either can be started without a quit date and while still smoking.",
+          "claimTerms": [
+            "In patients not ready to quit",
+            "we suggest varenicline to increase quit attempts and abstinence",
+            "even if you are not ready to set a quit date",
+            "safe to use these medications while smoking"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "pharmacy:varenicline",
+            "pharmacy:nicotine-replacement",
+            "t_sud"
+          ]
+        },
+        {
+          "claimId": "tobacco-vaping-and-smokeless",
+          "claimText": "The guideline recommends varenicline, and suggests nicotine replacement, for smokeless tobacco. For vaping it suggests varenicline or nicotine replacement, on evidence of very low quality.",
+          "claimTerms": [
+            "We recommend using varenicline for increasing abstinence from smokeless tobacco",
+            "increasing abstinence from electronic nicotine delivery systems",
+            "quality of the evidence was very low"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "pharmacy:varenicline",
+            "pharmacy:nicotine-replacement",
+            "t_sud"
+          ]
+        },
+        {
+          "claimId": "tobacco-no-e-cigarettes-to-quit",
+          "claimText": "The guideline suggests against e-cigarettes as a way to stop using tobacco and nicotine products.",
+          "claimTerms": [
+            "We suggest against electronic nicotine delivery systems (ENDS) products"
+          ],
+          "direction": "negative",
+          "usedBy": [
+            "pharmacy:varenicline",
+            "t_sud"
+          ]
+        },
+        {
+          "claimId": "tobacco-with-substance-use-treatment",
+          "claimText": "For people being treated for alcohol or another substance use disorder, the guideline suggests treating tobacco at the same time with counseling and medication. The studies were mostly in inpatient facilities, and there was no evidence that the alcohol or substance use treatment became less effective.",
+          "claimTerms": [
+            "we suggest concurrently treating tobacco use",
+            "mostly in inpatient facilities",
+            "no evidence of decreased effectiveness"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "t_sud"
+          ]
+        },
+        {
+          "claimId": "tobacco-bupropion-sr",
+          "claimText": "Bupropion SR is one of the FDA-approved medicines the guideline names for stopping smoking. It recommends varenicline over it, and suggests extending bupropion SR beyond 12 weeks when it is used.",
+          "claimTerms": [
+            "FDA-approved pharmacotherapies (e.g., bupropion sustained release",
+            "we recommend varenicline over other monotherapies",
+            "extending use beyond 12 weeks"
+          ],
+          "direction": "positive",
+          "usedBy": [
+            "pharmacy:bupropion"
+          ]
+        },
+        {
+          "claimId": "tobacco-combination-nrt",
+          "claimText": "The guideline recommends combining a patch with a short-acting nicotine product over a single product. The reviews behind it did not find a difference in quit rates between varenicline and combination nicotine replacement.",
+          "claimTerms": [
+            "we recommend combination therapy (e.g., patch and short-acting NRT) over single NRT products",
+            "did not find a difference in quit rates between varenicline and combination NRT"
+          ],
+          "direction": "mixed",
+          "usedBy": [
+            "pharmacy:nicotine-replacement",
+            "t_sud"
           ]
         }
       ]

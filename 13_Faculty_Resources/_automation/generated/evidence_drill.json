@@ -1018,13 +1018,13 @@
      "key": "A"
     },
     {
-     "t": "Geddes et al. · 2010 · Lancet",
-     "sourceId": "geddes-2010-balance",
+     "t": "Correll et al. · 2020 · Neuropsychiatr Dis Treat",
+     "sourceId": "correll-schooler-2020-negative-symptoms",
      "key": "B"
     },
     {
-     "t": "Keramatian et al. · 2023 · Focus (Am Psychiatr Publ)",
-     "sourceId": "keramatian-2023-canmat-bipolar",
+     "t": "Greenberg et al. · 2014 · Isr J Psychiatry Relat Sci",
+     "sourceId": "greenberg-2014-patient-suicide",
      "key": "C"
     },
     {
@@ -1057,13 +1057,13 @@
      "key": "A"
     },
     {
-     "t": "National Institute for Health and Care Excellence · 2023",
-     "sourceId": "nice-delirium-cg103",
+     "t": "March et al. · 2004 · JAMA",
+     "sourceId": "march-2004-tads",
      "key": "B"
     },
     {
-     "t": "Selten et al. · 2020 · Psychol Med",
-     "sourceId": "selten-2020-migration-psychosis",
+     "t": "Sharma et al. · 2025 · Cureus",
+     "sourceId": "sharma-2025-7oh-withdrawal-case",
      "key": "C"
     },
     {
@@ -1092,24 +1092,24 @@
    "stem": "This claim on safety_events.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Baldwin et al. · 2007 · J Consult Clin Psychol",
-     "sourceId": "baldwin-2007-therapist-patient-alliance",
+     "t": "Diefenbach et al. · 2025 · Gen Hosp Psychiatry",
+     "sourceId": "diefenbach-2025",
      "key": "A"
     },
     {
-     "t": "Larochelle et al. · 2018 · Ann Intern Med",
-     "sourceId": "larochelle-2018-moud-mortality",
+     "t": "Huf et al. · 2007 · BMJ",
+     "sourceId": "huf-2007-trec-rio-haloperidol-promethazine",
      "key": "B"
-    },
-    {
-     "t": "Leichsenring et al. · 2023 · JAMA",
-     "sourceId": "leichsenring-2023",
-     "key": "C"
     },
     {
      "t": "Marcus et al. · 2018 · Psychiatr Serv",
      "c": true,
      "sourceId": "marcus-2018-vha-psychiatric-inpatient-safety",
+     "key": "C"
+    },
+    {
+     "t": "Schwenker et al. · 2023 · Cochrane Database Syst Rev",
+     "sourceId": "schwenker-2023",
      "key": "D"
     }
    ],
@@ -1972,13 +1972,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Bastos et al. · 2025 · J Dual Diagn",
-     "sourceId": "bastos-maia-2025",
+     "t": "Bourque et al. · 2011 · Psychol Med",
+     "sourceId": "bourque-2011-migration-psychosis",
      "key": "A"
     },
     {
-     "t": "Semkovska et al. · 2010 · Biol Psychiatry",
-     "sourceId": "semkovska-2010-ect-cognition",
+     "t": "Schneider et al. · 2006 · N Engl J Med",
+     "sourceId": "schneider-2006-catie-ad",
      "key": "B"
     },
     {
@@ -2012,13 +2012,13 @@
    "stem": "This claim on t_perinatal.md is bound to one source in the evidence registry. Which one — and what does that source not support?",
    "options": [
     {
-     "t": "Barlow et al. · 2000 · JAMA",
-     "sourceId": "barlow-2000-cbt-imipramine-panic",
+     "t": "Chieze et al. · 2019 · Front Psychiatry",
+     "sourceId": "chieze-2019-seclusion-restraint-effects",
      "key": "A"
     },
     {
-     "t": "D'Onofrio et al. · 2026 · JAMA",
-     "sourceId": "donofrio-2026-ed-bup",
+     "t": "U.S. Department of Veterans Affairs / Department of Defense · 2017",
+     "sourceId": "vadod-2017-ptsd-cpg",
      "key": "B"
     },
     {

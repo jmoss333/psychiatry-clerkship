@@ -3557,7 +3557,7 @@
         "Gastric retention",
         "Untreated narrow-angle glaucoma",
         "Moderate or severe hepatic impairment",
-        "Past hypersensitivity to trospium"
+        "Past hypersensitivity to xanomeline–trospium or to trospium alone"
       ],
       "boxedWarning": {
         "present": false
@@ -3605,7 +3605,7 @@
           {
             "name": "Urinary retention",
             "recognize": "Hesitancy, weak stream, incomplete emptying or painful urination; more likely in older adults and men with an enlarged prostate.",
-            "firstMove": "Tell the team today; reduce, stop or refer to urology as they decide."
+            "firstMove": "Cannot pass urine, or only drops: tell the senior now, with or without pain. Hesitancy or a weak stream, but still emptying: tell the team today; they reduce, stop or refer to urology."
           },
           {
             "name": "Liver or biliary injury",
@@ -3655,7 +3655,7 @@
         "What will you ask about each day?"
       ],
       "familyExplainer": {
-        "text": "This medicine treats schizophrenia in a different way from older ones. Upset stomach is common at first. Take it on an empty stomach. Tell the team right away about trouble passing urine, yellow skin or eyes, or swelling of the face or lips."
+        "text": "This medicine treats schizophrenia in a different way from older ones. Upset stomach is common at first. Take it on an empty stomach. Tell the team right away about trouble passing urine, or yellow skin or eyes. Swelling of the face, lips, tongue or throat is an emergency. Get help at once."
       },
       "evidenceIds": [
         "fabiano-2025-xanomeline-trospium-meta",
@@ -4759,7 +4759,7 @@
       "interactions": {
         "cyp": {},
         "keyTraps": [
-          "Heart failure, conduction disease, ventricular arrhythmia, a channelopathy such as Brugada syndrome, or important ischemic, valvular or congenital heart disease: the label warns lamotrigine could cause serious arrhythmia. Other sodium channel blockers may add to the risk.",
+          "Heart failure, conduction disease, ventricular arrhythmia, a channelopathy such as Brugada syndrome, important ischemic, valvular or congenital heart disease, or several risk factors for coronary artery disease: the label warns lamotrigine could cause serious arrhythmia or death. Weigh the benefit against that risk first, with your attending. Other sodium channel blockers may add to the risk.",
           "Valproate raises lamotrigine levels \u2014 slower titration",
           "Estrogen-containing contraceptives lower levels",
           "Enzyme inducers (carbamazepine) lower levels"
@@ -5278,7 +5278,7 @@
       "contraindications": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
         "Starting an MAOI within 5 weeks of stopping fluoxetine",
-        "With pimozide or thioridazine"
+        "With pimozide or thioridazine. Also no thioridazine within 5 weeks of stopping fluoxetine"
       ],
       "boxedWarning": {
         "present": true,
@@ -6396,9 +6396,9 @@
       },
       "fdaIndications": [
         "Major depressive disorder",
-        "Generalized anxiety disorder",
-        "Social anxiety disorder",
-        "Panic disorder"
+        "Generalized anxiety disorder (extended-release form)",
+        "Social anxiety disorder (extended-release form)",
+        "Panic disorder (extended-release form)"
       ],
       "contraindications": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
@@ -7042,7 +7042,8 @@
           "Do not promise absence of sexual adverse effects or weight gain. Assess individual tolerability; seizure risk and blood-pressure elevation remain important."
         ],
         "t2": [
-          "Not an anxiolytic or a sleep aid; it can be activating."
+          "Not an anxiolytic or a sleep aid; it can be activating.",
+          "To stop smoking: one bupropion SR product is FDA-approved for it; this card's product is not. The 2026 VA/DoD guideline recommends varenicline over bupropion SR. If bupropion SR is used to stop smoking, the guideline suggests going past 12 weeks to stay off tobacco. That product's label lists the same contraindications (DailyMed, January 2027)."
         ]
       },
       "attendingAsks": [
@@ -7055,7 +7056,8 @@
         "handoutRef": "FH-MED01"
       },
       "evidenceIds": [
-        "cipriani-2018-antidepressant-nma"
+        "cipriani-2018-antidepressant-nma",
+        "vadod-2026-tobacco-cpg"
       ],
       "qbankIds": [],
       "safetyLevel": "high",
@@ -7158,7 +7160,8 @@
           "pearls.t2[0]",
           "populations",
           "populations.hepatic",
-          "populations.renal"
+          "populations.renal",
+          "pearls.t2[1]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -11452,6 +11455,13 @@
           "use": "Nicotine withdrawal on a smoke-free unit",
           "offLabel": false,
           "evidenceIds": []
+        },
+        {
+          "use": "Quitting vaping or smokeless tobacco, as a guideline option",
+          "offLabel": true,
+          "evidenceIds": [
+            "vadod-2026-tobacco-cpg"
+          ]
         }
       ],
       "dosing": {
@@ -11507,10 +11517,13 @@
       },
       "pearls": {
         "t1": [
-          "Combination NRT (patch plus a short-acting form) beats a single form."
+          "Combination NRT (patch plus a short-acting form) beats a single form.",
+          "Not ready to quit? Offer it anyway. The 2026 VA/DoD guideline suggests it to increase quit attempts, and says it is safe to use while still smoking."
         ],
         "t2": [
-          "EAGLES (Lancet 2016): varenicline beat bupropion, the nicotine patch and placebo; bupropion and the patch each beat placebo. Neither drug significantly raised neuropsychiatric adverse events."
+          "EAGLES (Lancet 2016): varenicline beat bupropion, the nicotine patch and placebo; bupropion and the patch each beat placebo. Neither drug significantly raised neuropsychiatric adverse events.",
+          "Varenicline beats a single nicotine product. The evidence behind the 2026 VA/DoD guideline found no difference in quit rates between varenicline and combination NRT.",
+          "Vaping and smokeless tobacco: the 2026 VA/DoD guideline suggests nicotine replacement for both. For vaping, the evidence was very low quality."
         ]
       },
       "attendingAsks": [
@@ -11522,7 +11535,8 @@
         "text": "Nicotine patches and gum ease cravings while someone cannot smoke. Using a patch plus gum or lozenges works best. The patch can irritate the skin; move it to a new spot each day."
       },
       "evidenceIds": [
-        "anthenelli-2016-eagles"
+        "anthenelli-2016-eagles",
+        "vadod-2026-tobacco-cpg"
       ],
       "qbankIds": [],
       "safetyLevel": "high",
@@ -11633,7 +11647,11 @@
           "monitoring",
           "pearls.t1[0]",
           "pearls.t2[0]",
-          "interactions.keyTraps[1]"
+          "interactions.keyTraps[1]",
+          "inpatientUses[1]",
+          "pearls.t1[1]",
+          "pearls.t2[1]",
+          "pearls.t2[2]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -11663,7 +11681,8 @@
           "id": "ask2",
           "askIndex": 2,
           "revealFrom": [
-            "pearls.t2[0]"
+            "pearls.t2[0]",
+            "pearls.t2[1]"
           ]
         }
       ]
@@ -11698,10 +11717,17 @@
           "use": "Smoking cessation, including in serious mental illness",
           "offLabel": false,
           "evidenceIds": []
+        },
+        {
+          "use": "Quitting smokeless tobacco or vaping, as a guideline option",
+          "offLabel": true,
+          "evidenceIds": [
+            "vadod-2026-tobacco-cpg"
+          ]
         }
       ],
       "dosing": {
-        "titration": "Titrate over the first week; set a quit date. Adjust in renal impairment. Confirm with pharmacy.",
+        "titration": "Titrate over the first week. Set a quit date if the person is ready; it can also be started without one. Adjust in renal impairment. Confirm with pharmacy.",
         "forms": [
           "PO"
         ],
@@ -11752,10 +11778,15 @@
       },
       "pearls": {
         "t1": [
-          "EAGLES (Lancet 2016): varenicline beat bupropion, the nicotine patch and placebo; bupropion and the patch each beat placebo. Neither drug significantly raised neuropsychiatric adverse events."
+          "EAGLES (Lancet 2016): varenicline beat bupropion, the nicotine patch and placebo; bupropion and the patch each beat placebo. Neither drug significantly raised neuropsychiatric adverse events.",
+          "Stable mental health condition: the 2026 VA/DoD guideline recommends varenicline over a single nicotine product or bupropion SR.",
+          "Not ready to quit? Offer it anyway. The guideline suggests varenicline for people not ready to quit in the next 30 days."
         ],
         "t2": [
-          "The old boxed warning for neuropsychiatric events was removed after EAGLES."
+          "The old boxed warning for neuropsychiatric events was removed after EAGLES.",
+          "In EAGLES, \"stable\" meant no flare for 6 months, steady treatment for at least 3 months with no change planned, and no high risk of self-injury or suicidal behavior. The guideline is wider: it calls medication reasonable while symptoms are controlled, not worsening, and not disabling or life-threatening. EAGLES left out people at high risk of suicide, so it can't show safety for them.",
+          "For schizophrenia the guideline made no specific recommendation, because the evidence was too weak.",
+          "Smokeless tobacco: recommended. Vaping: suggested, on very low-quality evidence. The guideline suggests against e-cigarettes as a way to quit."
         ]
       },
       "attendingAsks": [
@@ -11767,7 +11798,8 @@
         "text": "Varenicline helps people quit smoking and works better than patches alone. Nausea is common; taking it with food helps. Tell the team about any change in mood."
       },
       "evidenceIds": [
-        "anthenelli-2016-eagles"
+        "anthenelli-2016-eagles",
+        "vadod-2026-tobacco-cpg"
       ],
       "qbankIds": [],
       "safetyLevel": "high",
@@ -11879,7 +11911,13 @@
           "pearls.t2[0]",
           "pearls.t1[0]",
           "interactions.keyTraps[1]",
-          "interactions.keyTraps[2]"
+          "interactions.keyTraps[2]",
+          "inpatientUses[1]",
+          "pearls.t1[1]",
+          "pearls.t1[2]",
+          "pearls.t2[1]",
+          "pearls.t2[2]",
+          "pearls.t2[3]"
         ],
         "upstreamDiscrepancies": [
           {
@@ -11902,7 +11940,8 @@
           "id": "ask1",
           "askIndex": 1,
           "revealFrom": [
-            "adverseEffects.dangerous[0]"
+            "adverseEffects.dangerous[0]",
+            "pearls.t2[1]"
           ]
         },
         {
