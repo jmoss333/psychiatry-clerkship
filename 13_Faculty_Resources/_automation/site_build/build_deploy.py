@@ -918,6 +918,13 @@ try:
 except ValueError as _dp_err:
     print("BUILD ABORTED —",_dp_err)
     raise SystemExit(1)
+# Today's five (todays_five.js): the signed questions in teaching order, and how many of them are this
+# site's core list. Ids only; the words stay in the question bank file. The resident build swaps in its own.
+import core_questions as _core_questions
+if _spa_t.count(_core_questions.NEEDLE)!=1:
+    print("BUILD ABORTED — FD_CORE_QUESTIONS needle missing or duplicated in spa_index.html")
+    raise SystemExit(1)
+_spa_t=_spa_t.replace(_core_questions.NEEDLE,_core_questions.inline(OUT+"/question_bank.json","ms3"))
 # "Check yourself" inside a reading (fd_reading_question.js): placements from
 # reading_questions.json, words from the released bank only. Checked against the BUILT pages, so a
 # renamed heading aborts here instead of quietly losing the question.

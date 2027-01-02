@@ -5,7 +5,7 @@
  *  and the shell's FD_CURRICULUM / FD_SITE_MANIFEST projections. */
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { TODAY_TAB } from './landing.js';
+import { TODAY_TAB, openFold } from './landing.js';
 
 const offlineModelSource = readFileSync(new URL(
   '../../13_Faculty_Resources/_automation/site_build/frontdoor/fd_offline.js', import.meta.url,
@@ -116,7 +116,10 @@ async function observeMessages(page, hold = false) {
   }, hold);
 }
 
-async function install(page, info, url = '/') {
+// These tests read the offline receipt, which sits in sight on the earlier Today page (Settings, "The week
+// first") and under "More" on Today's five. They ask for the earlier page; home = '' opens the other one.
+async function install(page, info, url = '/', home = 'classic') {
+  await page.addInitScript((value) => localStorage.setItem('cw_home_v1', value), home);
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   if (url === '/') {
     const role = resident(info) ? 'pgy1' : 'student';
@@ -134,7 +137,7 @@ async function install(page, info, url = '/') {
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller), {
     message: 'built site must be controlled by its installed worker', timeout: 15_000,
   }).toBe(true);
-  await expect(entry(page)).toBeVisible();
+  if (home === 'classic') await expect(entry(page)).toBeVisible();
 }
 
 async function openReady(page, expected) {
@@ -184,6 +187,25 @@ async function expectConnectionRequired(page) {
   await expect(entry(page).locator('[data-fd-offline-card]')).toContainText(
     'Connection required: audio and video, live services including the Interview Room, external links, and actual email sending.');
 }
+
+test("after one visit, Today's five can be answered with no connection, and the record stays", async ({ page, context }, info) => {
+  await install(page, info, '/', '');
+  await expect(page.locator('.fd-five__go')).toHaveText('Start');
+  await context.setOffline(true);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.locator('.fd-five__go').click();
+  const bank = page.frameLocator('iframe.toolframe');
+  await expect(bank.locator('#progLabel')).toHaveText(/^1 of \d$/);
+  const total = Number((await bank.locator('#progLabel').textContent()).split(' ')[2]);
+  for (let i = 0; i < total; i += 1) {
+    await bank.locator('#optsList .opt').first().click();
+    await expect(bank.locator('.verdict')).toBeVisible();
+    await bank.locator('#nextBtn').press('Enter'); // not a click: the explanation is still scrolling into place
+  }
+  await expect(bank.getByText(new RegExp(`^\\d of ${total} right\\.$`))).toBeVisible();
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.fd-five.is-done')).toBeVisible();
+});
 
 test('offline readiness: Checking cannot become Ready before the active worker responds', async ({ page }, info) => {
   await observeMessages(page, true);
@@ -264,6 +286,7 @@ test('offline readiness: first uncontrolled visit does not claim the installed c
   await page.evaluate(() => navigator.serviceWorker.ready);
   expect(await page.evaluate(() => navigator.serviceWorker.controller)).toBeNull();
   await expect(status(page)).toHaveText('Not verified');
+  await openFold(page, 'more');
   await entry(page).locator('[data-fd-offline-open]').click();
   await expect(entry(page).locator('[data-fd-offline-card]')).toContainText('not controlled');
   await page.reload({ waitUntil: 'domcontentloaded' });

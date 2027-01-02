@@ -45,6 +45,8 @@ const SURFACES = [
   // injected crisis block and the Clinical Warm palette; present on both sites.
   { label: 'tool page (MSE builder)', path: '/tools/mse.html', ready: 'body' },
   { label: 'Search open', path: '/?tab=today', ready: '.fd-today', open: 'search' },
+  // January 2027: the player behind Today's card, which is its own layout inside the question bank.
+  { label: "a question from Today's five", path: '/?tool=question-bank-practice.html&five=1', ready: 'iframe.toolframe', inFrame: '#optsList .opt' },
   // Added 2026-11-25 (accessibility pass): the four page types learners use most that had no
   // automated check. Each is its own class of markup -- a case page's practice panel, the
   // question bank, a simulator, the Interview Room -- and each measured 0 serious/critical in
@@ -114,6 +116,7 @@ for (const viewport of VIEWPORTS) {
           await retryTransient(() => page.goto(surface.path, { waitUntil: 'load' }));
           await page.locator(`${surface.ready}:visible`).first()
             .waitFor({ state: 'visible', timeout: 20_000 });
+          if (surface.inFrame) await page.frameLocator(surface.ready).locator(surface.inFrame).first().waitFor({ state: 'visible', timeout: 20_000 });
           if (surface.open === 'search') await openSearch(page);
           await settle(page);
 
