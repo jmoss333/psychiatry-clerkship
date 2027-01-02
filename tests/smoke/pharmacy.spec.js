@@ -321,6 +321,7 @@ test('the home page shows one patient a day, and opens the drill on that patient
   await page.addInitScript(({ list, role }) => {
     Object.defineProperty(window, 'FD_DAILY_PATIENTS', { configurable: true, get: () => list, set() {} });
     localStorage.setItem('cw_rotation_start', '2026-08-17');
+    localStorage.setItem('cw_home_v1', 'classic'); // on Today's five the day's patient is the first question instead
     localStorage.setItem('cw_frontdoor_v1', JSON.stringify({ role, tab: 'today', viewWeek: 1 }));
   }, { list: patients, role: /res/.test(testInfo.project.name) ? 'pgy1' : 'ms3' });
   const row = page.locator('.fd-alsolist .fd-newcase--patient');

@@ -48,7 +48,7 @@ Where the concept and an existing class conflict, keep the class and change its 
   - Brand = Home (Today). **Deviation (owner, 2026-10-08):** Brand = Home = the landing, set by the
     one build-time constant `FD_LANDING_VIEW` in `frontdoor/fd_wire.js`. While it is `'essentials'`
     the brand and the end of first-run setup open Library → Essentials, and Today is reached by its
-    tab; set it back to `'today'` and this line holds as written again.
+    tab. It is `'today'` again from January 2027, and this line holds as written.
 - **Search button:**
   - Layout: `flex:1; max-width:440px; margin-left:20px; padding:9px 14px; border:1.5px solid --fd-line-strong; border-radius:999px`; background `--fd-surface`; text 13px `--fd-text-dim`.
   - Label: "Search a symptom, drug, or task…".

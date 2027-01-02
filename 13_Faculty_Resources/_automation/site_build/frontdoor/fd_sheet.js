@@ -342,6 +342,21 @@ function fdSettingsSeg(mode){
   return out+'</div>';
 }
 
+/* What Today opens on (Today's five, January 2027). `page` is 'five' or 'classic'; undefined means this
+   build or this page has no Today's five, and the section does not render. Same idiom and a11y shape as
+   the theme. */
+function fdSettingsHomepage(page){
+  var opts=[['five','Today’s five'],['classic','The week first']];
+  var out='<div class="fd-seg" role="group" aria-label="What Today opens on">';
+  for(var i=0;i<opts.length;i++){
+    var active=opts[i][0]===page;
+    out+='<button type="button" class="fd-seg__btn'+(active?' is-active':'')+'" '+
+      'data-fd-homepage="'+opts[i][0]+'" aria-pressed="'+(active?'true':'false')+'">'+
+      opts[i][1]+'</button>';
+  }
+  return out+'</div><p class="fd-set__note">“The week first” brings back the earlier page. Your answers stay either way.</p>';
+}
+
 function fdSettingsReadingComfort(state){
   var st=state||{}, pref=fdReadingComfort(st.readingComfort);
   var groups=[['Reading text size','size','data-fd-reading-size',[['standard','Standard'],['larger','Larger'],['largest','Largest']]],
@@ -561,6 +576,7 @@ function fdSheetSettingsBody(state){
   var out='<p class="fd-sheet__intro">Everything here is saved on this device only.</p>';
   var roles=fdSettingsRoles(st.roles, st.roleId);
   if(roles) out+=fdSettingsSection('You', roles);
+  if(st.homepage==='five'||st.homepage==='classic') out+=fdSettingsSection('Today', fdSettingsHomepage(st.homepage));
   out+=fdSettingsSection('Pacing', fdSettingsPacing(st.examDate));
   out+=fdSettingsSection('Appearance',
     fdSettingsSeg(st.themeMode)+

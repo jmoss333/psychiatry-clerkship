@@ -11,6 +11,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { routeFetchWithRetry } from './net-resilience.js';
 import { isResidentProject } from './audience.js';
+import { openFold } from './landing.js';
 
 const PHONE = { width: 390, height: 664 };
 const VOICES = 'https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev';
@@ -84,6 +85,7 @@ async function open(page, testInfo, path, { narrated = [], listening = [], theme
   await page.route(/\/audio(_oe)?\/[^/?]+\.m4a/, serveSound);
   await page.route(`${VOICES}/**`, serveSound);
   await page.goto(path);
+  if (listening.length && path === '/') await openFold(page, 'week'); // the week's button is in its fold
 }
 
 const bar = (page) => page.locator('#fdPlayerMount .fd-player');
@@ -488,6 +490,7 @@ test('after a reload the week goes on from the part it had reached', async ({ pa
   await inState(page, 'paused');
   await expect(weekButton(page)).toHaveText(/^Resume Paper Two 1980 at 0:3\d$/);
   await page.reload();
+  await openFold(page, 'week');
   await expect(weekButton(page)).toHaveText(/^Resume Paper Two 1980 at 0:(2|3)\d$/);
   await expect(page.locator('#fdPlayerMount')).toBeHidden();
   await weekButton(page).click();
