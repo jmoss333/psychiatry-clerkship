@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "owner": "Joshua Moss, MD",
   "usageNotice": "Educational metadata only; faculty review remains required for clinical recommendations.",
-  "updated": "2026-12-31",
+  "updated": "2027-01-02",
   "surveillance": {
     "version": 1,
     "updated": "2026-07-08",
@@ -24735,6 +24735,51 @@
             "date": "2026-12-31",
             "note": "PACT: 304 veterans with chronic PTSD and frequent nightmares, prazosin or placebo for 26 weeks. Registered for the medication cards. Annotation is AI-drafted from the PubMed abstract and awaits faculty signature.",
             "reason": "First registration, with the medication card label fixes. Registration, not faculty review."
+          }
+        ]
+      }
+    },
+    {
+      "id": "vadod-2026-tobacco-cpg",
+      "type": "guideline",
+      "citation": {
+        "title": "VA/DoD Clinical Practice Guideline for Tobacco Use Treatment (Version 3.0, January 2026)",
+        "authors": [],
+        "organization": "U.S. Department of Veterans Affairs / Department of Defense",
+        "year": 2026,
+        "journal": "",
+        "volume": "",
+        "pages": "1-148",
+        "doi": "",
+        "pmid": "",
+        "url": "https://www.healthquality.va.gov/HEALTHQUALITY/guidelines/CD/tobacco/Tobacco-Cessation-CPG_2026-Guideline_final_20260109.pdf"
+      },
+      "identity": {
+        "status": "verified",
+        "source": "Original VA/DoD guideline PDF: title, version, date, page count and recommendations; SHA-256 09e733c34b58fa7b011b9daaf5afbacbda63dad127eaa3d12ab3d46cb9ad2481",
+        "verifiedAt": "2027-01-02",
+        "note": "Full VA/DoD guideline, Version 3.0, January 2026; PDF SHA-256 09e733c34b58fa7b011b9daaf5afbacbda63dad127eaa3d12ab3d46cb9ad2481. Recommendations 2-5, 7-9, 12, 19-20, 23 and 25 and the passages behind them (pages 30, 35-37, 42, 45, 62-63, 65-66) read in the original PDF on 2027-01-02; this is source verification, not faculty approval. Evidence reviewed through December 10, 2024. The rationale on page 63 prints the numbers of Recommendations 22 and 23 the wrong way round; the table on page 37 is followed here."
+      },
+      "requiredAccess": "fulltext",
+      "governance": {
+        "evidenceLevel": "clinical practice guideline (original full text)",
+        "facultyReviewStatus": "pending",
+        "lastReviewed": "2027-01-02",
+        "reviewCadence": "annual",
+        "supersededBy": [],
+        "correctionStatus": "none-known",
+        "localPolicyDependent": false,
+        "relatedTopicTags": [
+          "smoking cessation",
+          "substance-use",
+          "pharmacology"
+        ],
+        "clerkshipRelevance": "Offer varenicline or combination nicotine replacement, also to someone not ready to quit; varenicline over a single nicotine product or bupropion SR in a stable mental health condition; treat tobacco together with alcohol or other substance use.",
+        "noteHistory": [
+          {
+            "date": "2027-01-02",
+            "note": "Full VA/DoD guideline, Version 3.0, January 2026; PDF SHA-256 09e733c34b58fa7b011b9daaf5afbacbda63dad127eaa3d12ab3d46cb9ad2481. Recommendations 2-5, 7-9, 12, 19-20, 23 and 25 and the passages behind them (pages 30, 35-37, 42, 45, 62-63, 65-66) read in the original PDF on 2027-01-02; this is source verification, not faculty approval. Evidence reviewed through December 10, 2024. The rationale on page 63 prints the numbers of Recommendations 22 and 23 the wrong way round; the table on page 37 is followed here.",
+            "reason": "Tobacco lines for the medication cards and the substance use page (alert #1558). Registration, not faculty review."
           }
         ]
       }

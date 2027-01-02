@@ -96,6 +96,14 @@
 - **Check the liver.** In 32 reported cases of liver injury, most were cholestatic and most improved after stopping, but 4 went on to a liver transplant ([Calicdan 2026](https://doi.org/10.1097/ADM.0000000000001663)).
 - **Federal law changed on December 9, 2026.** A temporary order placed 7-OH and mitragynine pseudoindoxyl above a set threshold in Schedule I until December 9, 2028. It names those compounds, not the kratom plant ([Federal Register, 91 FR 80567](https://www.federalregister.gov/documents/2026/12/09/2026-24914/schedules-of-controlled-substances-temporary-placement-of-7-hydroxymitragynine-and-mitragynine)). Someone who took 7-OH every day may have stopped suddenly or switched to another opioid, so ask what they are taking now.
 
+**Tobacco and vaping: treat them in the same admission** — Ask everyone whether they smoke, vape, or use smokeless tobacco or nicotine pouches, how much, and when they last did. For someone being treated for alcohol or another substance, the 2026 VA/DoD guideline suggests treating tobacco at the same time, with counseling and medication. Most of its studies were in inpatient programs, and there was no evidence that the alcohol or drug treatment became less effective ([VA/DoD 2026](https://www.healthquality.va.gov/HEALTHQUALITY/guidelines/CD/tobacco/index.asp), Recommendation 25).
+
+- **Not ready to quit? Offer medication anyway.** The guideline suggests varenicline or nicotine replacement for someone who isn't ready to quit in the next 30 days (Recommendations 19 and 20).
+- **Which medicine:** in a stable mental health condition, varenicline over a single nicotine product or bupropion SR (Recommendation 23). If you use nicotine replacement, combine a patch with a short-acting form (Recommendation 3).
+- **"Stable" leaves out many people on our unit.** In the trial behind that advice it meant no flare for 6 months and no high risk of self-injury or suicidal behavior. For others, the guideline calls medication reasonable while symptoms are controlled, not worsening, and not disabling or life-threatening. It made no specific recommendation for schizophrenia. Decide with your attending.
+- **Vaping and smokeless tobacco count.** The guideline recommends varenicline for smokeless tobacco. For vaping it suggests varenicline or nicotine replacement, on very low-quality evidence. Both uses are off-label. It suggests against e-cigarettes as a way to quit (Recommendations 7, 9 and 12).
+- **Check for clozapine and olanzapine.** Their levels can rise when someone stops smoking, and nicotine replacement doesn't prevent that. See the [Psychopharmacology Primer](?page=psychopharm_primer.md).
+
 **What the student does**
 - Perform and document serial **CIWA-Ar** or **COWS** scores at the bedside and flag trends to the team.
 - Lay hands on the patient: vitals, hydration status, pupils, gait, asterixis — and report concerning changes early.
@@ -124,4 +132,4 @@ External listings can change. Confirm current details with the organization, and
 
 **Pair with** — the **Withdrawal scales CIWA-Ar / COWS card** (the Withdrawal (CIWA-Ar/COWS) card), the **Benzodiazepine taper protocol** (the protocol library (benzo taper, clozapine)), and the **Differential Diagnosis scaffolds**.
 
-*Joshua Moss, MD | Psychiatrist · Educational; fictional composites only, no PHI.* · **Pending re-attestation:** Kratom and 7-OH section added 2026-12-31, drafted with AI assistance
+*Joshua Moss, MD | Psychiatrist · Educational; fictional composites only, no PHI.* · **Pending re-attestation:** Kratom and 7-OH section added 2026-12-31 and tobacco section added 2027-01-02, drafted with AI assistance
