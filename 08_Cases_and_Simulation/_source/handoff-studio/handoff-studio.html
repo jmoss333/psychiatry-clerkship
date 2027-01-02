@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- [CLERKSHIP-META v1] tool="Handoff Studio" version="0.1" built="2026-12-13" category="communication" audience="trainee,ms3,resident" settings="inpatient,self-study" time="5min" authorship="ai-assisted" summary="Compare two fictional handoffs after one detail changes." -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Handoff Studio | Communication practice</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: var(--fd-bg,#f6f3ee);
+  --card: var(--fd-surface,#fff);
+  --ink: var(--fd-text,#302f28);
+  --muted: var(--fd-text-mid,#63594c);
+  --teal: var(--fd-teal-deep,#155f57);
+  --line: var(--fd-line-strong,#d7d1c2);
+  --wash: var(--fd-teal-wash,#e5efe8);
+  --amber: #914b21;
+  --tint: #faf0e4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {--paper:#151e1d;--card:#202b29;--ink:#fff8ea;--muted:#cdc9be;--line:#576864;
+         --wash:#1f3c36;--teal:#96e2cf;--tint:#412e24;--amber:#ffc499}
+}
+* {box-sizing:border-box}
+body {margin:auto; max-width:64rem; padding:1.6rem clamp(1rem,4vw,2.8rem);
+  background:var(--paper); color:var(--ink); font:1rem/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
+header, .bar, nav {display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap:.65rem}
+header {border-bottom:1px solid var(--line); padding-bottom:1.2rem; align-items:flex-end}
+h1,h2 {font:normal clamp(2rem,5vw,2.8rem)/1.12 Georgia,serif; margin:.3rem 0}
+h2 {font-size:clamp(1.5rem,4vw,2.05rem)}
+p {margin:.45rem 0}
+.tag, #stage {font-weight:700; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--teal)}
+small, .sub {color:var(--muted); font-size:.9rem}
+button,textarea,select {font:inherit; min-height:44px; color:var(--ink); background:var(--card);
+  padding:.7rem .9rem; border-radius:.6rem; border:1px solid var(--line); max-width:100%}
+button,select {cursor:pointer}
+button {font-weight:650; font-size:.94rem}
+button.primary {background:#115e55; border-color:#115e55; color:white}
+button:hover, select:hover {border-color:var(--teal)}
+button.primary:hover {background:#0d4d46}
+:focus-visible {outline:.2rem solid var(--amber); outline-offset:.15rem}
+h2:focus {outline:none}
+select {width:100%; font-size:1rem; margin-top:.25rem}
+.picker {width:min(100%,20rem)}
+.intro {margin:1.1rem 0 1.35rem; max-width:78ch}
+.bar {margin-bottom:.7rem}
+.track {display:flex; gap:.32rem; width:8rem}
+.track span {height:.35rem; width:33%; border-radius:3rem; background:var(--line)}
+.track .on {background:var(--teal)}
+article, .card {background:var(--card); padding:clamp(1rem,3vw,1.65rem); border:1px solid var(--line); border-radius:.95rem}
+#scene {font:1.18rem/1.6 Georgia,serif; margin-top:.8rem; max-width:74ch}
+#panels {display:grid; gap:1rem; margin:1rem 0}
+.pair {grid-template-columns:1fr 1fr}
+.version {background:var(--wash); border-left:.23rem solid var(--teal);
+  border-radius:0 .55rem .55rem 0; padding:.8rem 1rem; margin-bottom:1rem}
+.second .version {background:var(--tint); border-color:var(--amber)}
+.second .version .tag {color:var(--amber)}
+label {display:block; font-weight:650}
+textarea {display:block; margin:.5rem 0; width:100%; resize:vertical; min-height:7.5rem; border-color:var(--muted)}
+.reply {white-space:pre-wrap; margin-top:.5rem}
+#debrief {border-top:2px solid var(--teal); padding:.9rem .25rem}
+#prompt {font:1.4rem/1.35 Georgia,serif; margin:.5rem 0}
+nav {margin-top:1rem}
+footer {padding-top:1.3rem; margin-top:1.5rem; border-top:1px solid var(--line)}
+[hidden] {display:none!important}
+@media(max-width:650px) {
+  .pair {grid-template-columns:1fr}
+  .picker, nav button {width:100%}
+  body {padding-top:1rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="tag">Communication practice</div><h1>Handoff Studio</h1></div>
+  <div class="picker"><label for="choose">Fictional case</label><select id="choose"></select></div>
+</header>
+<noscript>Enable JavaScript to try the paired handoffs.</noscript>
+<main>
+  <p class="intro"><strong>Faculty introduction</strong> &nbsp;Imagine I’m the person taking over your shift.
+    Tell me what matters to the patient, what’s confirmed and who will check back. Try it again after one detail changes.
+    Sometimes the next step stays the same.</p>
+  <div class="bar">
+    <div id="stage" aria-live="polite"></div>
+    <div class="track" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+  <article>
+    <h2 tabindex="-1" id="title"></h2>
+    <p id="scene"></p>
+  </article>
+  <div id="panels"></div>
+  <section id="debrief" hidden>
+    <div class="tag">Discuss with your supervisor</div>
+    <p id="prompt"></p>
+    <p>Read both handoffs aloud. Which detail changed your wording? What could the next shift mistakenly assume? Identify one point you would verify.</p>
+  </section>
+  <nav aria-label="Practice steps">
+    <button type="button" id="back" hidden>Back</button>
+    <button type="button" id="next" class="primary">Try the other version</button>
+  </nav>
+</main>
+<footer>
+  <small>Faculty review draft · Fictional practice only. Keep real people and patient details out of your responses.
+  Drafts stay on this page until you clear them or reload.</small>
+  <div class="bar"><small id="progress" role="status"></small><button id="reset" type="button">Clear practice</button></div>
+</footer>
+<script type="application/json" id="cases">
+[
+  {
+    "title": "The garden visit",
+    "scene": "The unit’s recreation therapist is helping a patient plan a short visit to the courtyard garden. “I’m hoping to show someone what I’ve grown.” Yesterday the patient asked about inviting a cousin. No invitation has gone out. The therapist stops by to check what the patient wants today.",
+    "left": "“Please invite my cousin for the garden visit only. I’ll decide about other visits later.”",
+    "right": "“Please leave my cousin off the list today. I’ll decide about other visits later.”",
+    "reflect": "How would you convey both the scope and the timing of the patient’s wishes?"
+  },
+  {
+    "title": "Reading the forms",
+    "scene": "A patient on the unit wants to read a benefits application before signing. “I left my readers at home. Could we get a larger copy?” The print room closes after lunch. A neighbor offered to look for the glasses but said they could not bring them in today.",
+    "left": "At rounds a staff member says the neighbor agreed to deliver the glasses today. The patient shakes their head and objects.",
+    "right": "At rounds a staff member says the neighbor cannot deliver the glasses today. The patient nods in agreement.",
+    "reflect": "What would the receiving student understand about the neighbor’s role from each version of your handoff?"
+  },
+  {
+    "title": "Finishing the collage",
+    "scene": "A patient has been sleeping comfortably, participating in rounds and getting along with peers. The team and patient have reviewed the next week’s arrangements together and have no outstanding concerns. “I’d like to put my collage away before dinner.” The art cart has several empty folders available.",
+    "left": "The patient finished the collage at the round table.",
+    "right": "The patient finished the collage at the square table.",
+    "reflect": "What, if anything, would you pass on about this exchange?"
+  },
+  {
+    "title": "The first hour of the day",
+    "scene": "A patient has been missing the start of morning planning on the ward. “I picked this group myself. Why does everyone think I’m skipping it?” The group starts shortly after breakfast. A nurse and the patient have reviewed when the patient slept over the last few days.",
+    "left": "The patient slept from late evening until early morning each day, about eight hours in all.",
+    "right": "The patient slept from early morning until midafternoon each day, about eight hours in all.",
+    "reflect": "Which explanation for missing the group would you explore with your supervisor, and what remains uncertain?"
+  },
+  {
+    "title": "The enrollment window",
+    "scene": "A patient had to leave a vocational enrollment session on the ward because of sudden dizziness. A senior clinician began an assessment. “I’ve waited weeks for this class.” The course advisor can move the session to tomorrow if contacted before lunch. The patient agreed to share scheduling information only.",
+    "left": "The senior clinician reports that the assessment is ongoing and participation today remains uncertain.",
+    "right": "The senior clinician reports that the assessment is complete and the patient can resume the session today.",
+    "reflect": "What would you bring to your supervisor’s attention before the enrollment window closes?"
+  },
+  {
+    "title": "A seat in the group",
+    "scene": "A patient wants to attend a community writing group after leaving the unit. “I want somewhere to go on my first afternoon back.” The group coordinator has received the application. A place is still pending, and the patient has agreed to ask about openings with the occupational therapist tomorrow.",
+    "left": "The group sent its receipt as a message in the registration portal.",
+    "right": "The group sent its receipt as an email.",
+    "reflect": "What can the next team reasonably say about the patient’s place in the group?"
+  },
+  {
+    "title": "Covering the shop",
+    "scene": "An inpatient wants to plan a gradual return to a family business. “I need to know who’s covering the early shift.” Two undated messages from a sibling appear in the patient’s notebook. One offers to cover mornings. The other withdraws the offer after an argument. The patient pauses, visibly upset.",
+    "left": "The patient remembers receiving both messages but cannot say which arrived last.",
+    "right": "The patient remembers that the message withdrawing the offer arrived last.",
+    "reflect": "How would you distinguish what you observed from what you know about the arrangement?"
+  },
+  {
+    "title": "A chance to finish",
+    "scene": "A patient wants to explain why a room change has been hard. At the last two ward meetings, staff moved to the next topic before the patient could finish. “I’d like to say it in my own words this time.” The team has offered a private conversation this afternoon.",
+    "left": "The patient asks to have the conversation in the available interview room beside the lounge.",
+    "right": "The patient asks to have the conversation in the available interview room beside the library.",
+    "reflect": "What would it sound like to carry the patient’s request into the next shift?"
+  },
+  {
+    "title": "Breakfast on the unit",
+    "scene": "A patient has been leaving breakfast early because the crowded dining room feels overwhelming. “I’d like to stay long enough to eat with the others.” Yesterday a staff member laughed when the patient asked about quieter seating. The charge nurse has offered a few minutes together before breakfast.",
+    "left": "“We talked about the laugh yesterday. I felt heard. I’d like to look at the seats together.”",
+    "right": "“We never talked about that laugh. I can’t walk back in there with them until we do.”",
+    "reflect": "How would you describe the patient’s readiness for the conversation with the nurse?"
+  },
+  {
+    "title": "The welcome dinner",
+    "scene": "A patient’s parent has announced a welcome dinner for a day the inpatient team is still discussing. “Every time they mention it, I feel pushed to leave before I’m ready.” The patient has stopped joining planning conversations and wants a private discussion with the team before any more family calls.",
+    "left": "The parent described the dinner as a potluck.",
+    "right": "The parent described the dinner as a catered meal.",
+    "reflect": "What would you want the next shift to understand about the patient’s experience of these plans?"
+  },
+  {
+    "title": "The evening routine",
+    "scene": "A patient wants to speak with the unit manager after two promised conversations fell through. “If we set another time, can I count on it?” The patient also values the evening wind-down group, which meets immediately after supper. The manager has one opening before leaving for the day.",
+    "left": "The opening ends just before supper starts.",
+    "right": "The opening overlaps the entire wind-down group.",
+    "reflect": "Which part of your handoff depends on the manager’s availability?"
+  },
+  {
+    "title": "Finding the words",
+    "scene": "During a senior clinician’s review on the ward, a patient struggles to describe an abrupt change in concentration. “I know what I want to say, but I lose the thread.” A peer specialist helped the patient organize their thoughts earlier and is available just outside the room.",
+    "left": "The patient says, “I’d like it to be just us for the rest of this conversation.”",
+    "right": "The patient says, “Could the peer specialist sit with me for the rest of this conversation?”",
+    "reflect": "What role, if any, does the patient want the peer specialist to play now?"
+  }
+]
+</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const cases = JSON.parse(el('cases').textContent);
+const drafts = cases.map(() => ['', '']);
+const steps = ['First handoff', 'Change one detail', 'Compare both handoffs'];
+const seen = new Set();
+let index = 0;
+let step = 0;
+cases.forEach(({title}, i) => el('choose').add(new Option((i + 1) + ' · ' + title, String(i))));
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.textContent = text;
+  return node;
+}
+
+function panel(side) {
+  const letter = side ? 'B' : 'A';
+  const box = element('section', side ? 'card second' : 'card', '');
+  const detail = element('div', 'version', '');
+  detail.append(element('div', 'tag', 'Version ' + letter),
+    element('p', '', cases[index][side ? 'right' : 'left']));
+  box.append(detail);
+  if (step === 2) {
+    box.append(element('strong', '', 'Your handoff ' + letter),
+      element('p', 'reply', drafts[index][side].trim() || 'Give this version aloud.'));
+  } else {
+    const id = 'handoff' + letter;
+    const label = element('label', '', 'What will you tell the next shift?');
+    label.htmlFor = id;
+    const field = document.createElement('textarea');
+    field.id = id;
+    field.autocomplete = 'off';
+    field.spellcheck = false;
+    field.maxLength = 900;
+    field.placeholder = 'Try a sentence or two, or practice aloud.';
+    field.value = drafts[index][side];
+    const slot = drafts[index];
+    field.addEventListener('input', () => { slot[side] = field.value; });
+    const hint = element('small', 'sub', 'Use the fictional details only. Name the next step, owner and timing.');
+    hint.id = 'hint';
+    field.setAttribute('aria-describedby', 'hint');
+    box.append(label, field, hint);
+  }
+  return box;
+}
+
+function render(moveFocus = true) {
+  const current = cases[index];
+  el('choose').value = String(index);
+  el('title').textContent = current.title;
+  el('scene').textContent = current.scene;
+  el('stage').textContent = (step + 1) + ' / 3  ·  ' + steps[step];
+  document.querySelectorAll('.track span').forEach((node, i) => node.classList.toggle('on', i <= step));
+  const compare = step === 2;
+  el('panels').classList.toggle('pair', compare);
+  el('panels').replaceChildren(...(compare ? [panel(0), panel(1)] : [panel(step)]));
+  el('debrief').hidden = !compare;
+  el('prompt').textContent = compare ? current.reflect : '';
+  if (compare) seen.add(index);
+  el('progress').textContent = seen.size + ' of ' + cases.length + ' pairs compared';
+  el('back').hidden = step === 0;
+  el('back').textContent = compare ? 'Edit version B' : 'Edit version A';
+  el('next').textContent = ['Try the other version', 'Compare my handoffs',
+    index + 1 === cases.length ? 'Revisit first case' : 'Next case'][step];
+  if (moveFocus) el('title').focus();
+}
+el('choose').addEventListener('change', event => {
+  index = Number(event.target.value);
+  step = 0;
+  render();
+});
+el('next').addEventListener('click', () => {
+  if (step === 2) {
+    index = (index + 1) % cases.length;
+    step = 0;
+  } else {
+    step += 1;
+  }
+  render();
+});
+el('back').addEventListener('click', () => {
+  step = Math.max(0, step - 1);
+  render();
+});
+el('reset').addEventListener('click', () => {
+  if (!window.confirm('Clear every practice response and start over?')) return;
+  drafts.forEach(pair => pair.fill(''));
+  seen.clear();
+  index = step = 0;
+  render();
+});
+render(false);
+</script>
+</body>
+</html>
