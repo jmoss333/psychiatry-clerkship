@@ -368,10 +368,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-12-29",
+    "at": "2026-12-30",
     "by": "Joshua Moss, MD",
-    "contentHash": "f24b8b405d921da5b863a3320ad88c0b12f401cc",
-    "clinicalHash": "886678fba69df32dd2e5673189381affc83139e5"
+    "contentHash": "5e0f4de2016ab688cb7a679dbd29c9782805c4f8",
+    "clinicalHash": "8208d1f9f37d43fcbe5a180d6aaeb6fff7e9c561"
   },
   "cotw_20260720_bipolar_res.md": {
     "status": "reviewed",
@@ -401,11 +401,11 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-12-11",
+    "at": "2027-01-02",
     "by": "Joshua Moss, MD",
     "note": "Re-attested 2026-09-17 (recorded on the owner's approval of #565, issue comment 2026-09-17): Dana's direct suicide question discloses at any rapport and an earlier flag never blocks it; the local draft overlay that carried that policy is retired into the reviewed pack; debrief states that asking early was right. Dana's pack facultyReview.lastReviewed advanced to 2026-09-17 in the same change. Prior: 2026-09-09 (WP-5m chain, F1-F5 / D16(2)).",
-    "contentHash": "6ea62dd20deaeb0ef0f1e0487bb94c7b401f3869",
-    "clinicalHash": "0f01ac4f0c16004096f8c3b5c8366cac25b42232"
+    "contentHash": "43bbbb7de46c874cd1c1d6f40e08d73c48d6bf3e",
+    "clinicalHash": "c5734903f3513bbcdb51ff0eb0ab772a85c1e3c2"
   },
   "welcome.md": {
     "status": "reviewed",
@@ -468,10 +468,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-12-16",
+    "at": "2027-01-02",
     "by": "Joshua Moss, MD",
-    "contentHash": "5200e840f9ac54b566d736d841c4036da920b10a",
-    "clinicalHash": "00204ec626622025d603f04e393975fb4bc9302f"
+    "contentHash": "6f64be8040bb266d6e44e62e09ecb75623b3d3f3",
+    "clinicalHash": "39891cfae9164f0e6b4d59c228935544a9fa1471"
   },
   "violence.html": {
     "status": "reviewed",
@@ -612,11 +612,11 @@
       "kind": "clinical",
       "level": "high"
     },
-    "at": "2026-12-29",
+    "at": "2027-01-02",
     "by": "Joshua Moss, MD",
     "note": "Volkow 2016 stigma clause reworded to the paper's hedge (may help to moderate some of the moral judgment); reviewed and attested by Joshua Moss, MD in session 2026-09-18 (#695). Prior attestation 2026-07-01.",
-    "contentHash": "6b59a2ddd387b9f4624696730c82eeeafa8593a2",
-    "clinicalHash": "31f74a65bd13bc0591440d181fda7c14dd6241e4"
+    "contentHash": "bac0f978c3076e1be710ba434a90bde4ed96406a",
+    "clinicalHash": "33e67e92222cb82023cfd9d248efb9d47e36414a"
   },
   "t_personality.md": {
     "status": "reviewed",
@@ -899,10 +899,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-11-30",
+    "at": "2027-01-02",
     "by": "Joshua Moss, MD",
-    "contentHash": "f27bb56d323995d95b98641bef489bc5dbcc8a7b",
-    "clinicalHash": "a175e63aa9b8c87dd79d819e2a4a47eb0696677d"
+    "contentHash": "b739948070d7f961fb454f16974d59791e3b9d98",
+    "clinicalHash": "7822769e8110ec24645fff87e3af2a8855a81f19"
   },
   "pg_formulation.md": {
     "status": "reviewed",
@@ -987,10 +987,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-12-29",
+    "at": "2027-01-02",
     "by": "Joshua Moss, MD",
-    "contentHash": "3ce41e95a32f664a6faeab4d32fb7cdbb37e951a",
-    "clinicalHash": "600ee77d7297f47a082bbfdb46254c4f33d6c9cb"
+    "contentHash": "cb215366137797a865f20a5fd89e36899754ef48",
+    "clinicalHash": "d92bf689ac334dcff837151c0e90f5f99ee6bffd"
   },
   "protocol_library.md": {
     "status": "reviewed",
@@ -1152,10 +1152,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-12-29",
+    "at": "2027-01-02",
     "by": "Joshua Moss, MD",
-    "contentHash": "7a3eb0bab1966997cbd476fbf3b1df6c2534ffd8",
-    "clinicalHash": "5c1d5490debd51f4b9548b7401d8891a53eec91c"
+    "contentHash": "a76c59317620303b294c59e225b943accfcc15d7",
+    "clinicalHash": "eca82c26e9c0cc11767c5b40bc2c5a38fc393161"
   },
   "omm_resources.md": {
     "status": "reviewed",
@@ -1196,10 +1196,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-12-29",
+    "at": "2027-01-02",
     "by": "Joshua Moss, MD",
-    "contentHash": "9164fbc5025fadd2b5cae5eda543eb547b5dab46",
-    "clinicalHash": "1bb35589397e80569ec7d91547635e03e3ae3e1b"
+    "contentHash": "ad48a81034a43b06fec1a1acfce8522e3292445c",
+    "clinicalHash": "4bdbcaf664a1c19f8363061ef36411266e4db432"
   },
   "systems_medlegal.md": {
     "status": "reviewed",
@@ -1229,10 +1229,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-12-29",
+    "at": "2027-01-02",
     "by": "Joshua Moss, MD",
-    "contentHash": "c7858219ae4171ee4a153128501339e88663f8cc",
-    "clinicalHash": "5d2efcb8c6a5a29e058fb651a0d63cd442b8b612"
+    "contentHash": "4df3b46993129d88911249ecad8e2226d714fc4f",
+    "clinicalHash": "946be54a2322cb08b191cee50461358efaa2d9ab"
   },
   "interview-circle.html": {
     "status": "reviewed",
@@ -1399,11 +1399,11 @@
       "kind": "local-policy",
       "level": "high"
     },
-    "at": "2026-12-11",
+    "at": "2027-01-02",
     "by": "Joshua Moss, MD",
     "note": "Resident prototype ships with draft-pending-attestation pack and unresolved LOCAL_POLICY tokens.",
-    "contentHash": "c15c3a6c39aa3fdb75721b33bbfa797dedf0d047",
-    "clinicalHash": "c71be48cc389f5ed60ec0361ee5980aed44bf8fc"
+    "contentHash": "42b4cefb6645abda0cad9c0cfe79dec5e189ebb8",
+    "clinicalHash": "8d78dc41ddbbf7634250c113b35ab4ff956c2b3e"
   },
   "rp-brief-psych.html": {
     "status": "reviewed",
@@ -1423,10 +1423,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-11-30",
+    "at": "2027-01-02",
     "by": "Joshua Moss, MD",
-    "contentHash": "4622123b0316c767b8c5a4f34e09b14b4b3be7e7",
-    "clinicalHash": "0a5d7e3ca14a087630fa443673e02ad440dd1f71"
+    "contentHash": "021cea41fd019165a2901658f63773417fa04db4",
+    "clinicalHash": "fb472b1bab145b2cda7a6569cb1d5d3e891abf29"
   },
   "psychotherapy.md": {
     "status": "reviewed",
@@ -1445,10 +1445,10 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-12-29",
+    "at": "2027-01-02",
     "by": "Joshua Moss, MD",
-    "contentHash": "0b75d7f600df61171e0cd6cc0f501d561b9353e8",
-    "clinicalHash": "c8601e5a3bf408206ea5185ed12469fca986c564"
+    "contentHash": "c98015d50ec07e29830433df61aaaee12fbc679e",
+    "clinicalHash": "da816b6da28a76a7e117a7be620417d418c4b2b6"
   },
   "medical_workup.md": {
     "status": "reviewed",
@@ -1592,10 +1592,10 @@
       "kind": "formulary",
       "level": "high"
     },
-    "at": "2026-12-16",
+    "at": "2027-01-02",
     "by": "Joshua Moss, MD",
-    "contentHash": "470966a759144dfb2034a79320feb99b580e5464",
-    "clinicalHash": "e36e48218aa431578ce814358b6c3b8a1fcc1f1c"
+    "contentHash": "bd03dffe82bc5520939bf67600f827a2da216980",
+    "clinicalHash": "0160ca069b2cd7f8560efb4c3c371af2f4bf7c7e"
   },
   "prepare-for-tomorrow.html": {
     "status": "reviewed",
@@ -1851,13 +1851,14 @@
     "clinicalHash": "f07c3c351674d6816ab5d2d257385d59747b8663"
   },
   "after_patient_suicide.md": {
-    "status": "pending",
+    "status": "reviewed",
     "risk": {
       "kind": "clinical",
       "level": "moderate"
     },
-    "reason": "New page on what to do after a patient dies by suicide; pending faculty review.",
-    "at": "2026-12-31",
-    "by": "Pending faculty review"
+    "at": "2027-01-02",
+    "by": "Joshua Moss, MD",
+    "contentHash": "7e18577f8d10890264640f83d2906c0ac306ae71",
+    "clinicalHash": "4eef5c3439ce10f2bcb6bb751637f1c9e33ccb70"
   }
 }
