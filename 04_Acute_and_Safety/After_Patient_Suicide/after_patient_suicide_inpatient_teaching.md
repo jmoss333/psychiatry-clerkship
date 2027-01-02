@@ -45,11 +45,11 @@ People on the unit may have known him. Your team decides who tells them and what
 
 ## The family
 
-Most families want contact with the psychiatrist after a suicide, and one review calls that meeting part of care[^greenberg-2014-patient-suicide]. Your attending leads it, with advice from the hospital. If a relative reaches you first:
+Most families want contact with the psychiatrist after a suicide, and one review calls that meeting part of care[^greenberg-2014-patient-suicide]. Your attending leads it, with advice from the hospital. If a caller reaches you first, you can't tell who is calling or what they have been told. Be warm, confirm nothing about him, and connect them:
 
-*"I'm so sorry. Dr. Lee wants to talk with you herself. May I get her now?"*
+*"Thank you for calling. I can connect you with Dr. Lee, the attending. May I put you through now?"*
 
-Then find her. Don't guess at reasons, and don't promise answers.
+If the caller tells you they know he has died, say you are sorry. Then find Dr. Lee. She checks who is calling and shares what hospital policy allows. Don't guess at reasons, and don't promise answers.
 
 ## Practice: what do you say to a classmate?
 

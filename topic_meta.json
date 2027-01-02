@@ -6830,23 +6830,23 @@
     ],
     "cant": "Don't handle it alone, don't contact the family yourself, and don't stop asking other patients about suicide.",
     "quiz": {
-      "q": "The day after a patient died by suicide, his sister calls the unit and reaches the student. What should the student do?",
+      "q": "The day after a patient died by suicide, a caller says she is his sister, and the student picks up. What should the student do?",
       "o": [
         {
           "t": "Explain what the team thinks went wrong"
         },
         {
-          "t": "Say sorry for her loss and get the attending to speak with her now",
+          "t": "Offer warmly to connect her with the attending now, and confirm nothing about him",
           "c": true
         },
         {
           "t": "Say that privacy rules prevent anyone from speaking with her"
         },
         {
-          "t": "Take a message and raise it at next week's team meeting"
+          "t": "Tell her how sorry the team is that he died, then get the attending"
         }
       ],
-      "why": "Most families want contact with the psychiatrist, and the attending leads that conversation. The student offers condolences, connects the caller promptly, and does not guess at reasons."
+      "why": "Most families want contact with the psychiatrist, and the attending leads that conversation. You can't tell who is calling or what she has been told, and a condolence can be how she learns of the death. So be warm, confirm nothing, and connect her now. If she says she knows he has died, say you are sorry."
     },
     "cta": {
       "label": "Review Suicide Risk & Safety Planning",
@@ -6865,7 +6865,7 @@
     "clinicalWorkflow": {
       "ask": "How are you, and who are you talking to today? Who else on the unit knew him?",
       "safety": "Ask the other patients about suicidal thoughts as directly as before, and tell the nurse about anyone who has changed.",
-      "say": "I'm so sorry. Dr. Lee wants to talk with you herself. May I get her now?",
+      "say": "Thank you for calling. I can connect you with Dr. Lee, the attending. May I put you through now?",
       "rounds": "Name who has been told, which patients are most affected, and who is checking on each person on the team.",
       "exam": "After a patient's suicide, clinicians tend to practice more defensively; supervision helps with the next risk decisions.",
       "actions": [

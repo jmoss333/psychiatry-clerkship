@@ -3605,7 +3605,7 @@
           {
             "name": "Urinary retention",
             "recognize": "Hesitancy, weak stream, incomplete emptying or painful urination; more likely in older adults and men with an enlarged prostate.",
-            "firstMove": "Tell the team today; reduce, stop or refer to urology as they decide."
+            "firstMove": "Cannot pass urine at all: tell the senior now. Hesitancy or a weak stream: tell the team today; they reduce, stop or refer to urology."
           },
           {
             "name": "Liver or biliary injury",
@@ -3655,7 +3655,7 @@
         "What will you ask about each day?"
       ],
       "familyExplainer": {
-        "text": "This medicine treats schizophrenia in a different way from older ones. Upset stomach is common at first. Take it on an empty stomach. Tell the team right away about trouble passing urine, yellow skin or eyes, or swelling of the face or lips."
+        "text": "This medicine treats schizophrenia in a different way from older ones. Upset stomach is common at first. Take it on an empty stomach. Tell the team right away about trouble passing urine, or yellow skin or eyes. Swelling of the face, lips, tongue or throat is an emergency. Get help at once."
       },
       "evidenceIds": [
         "fabiano-2025-xanomeline-trospium-meta",
