@@ -4499,7 +4499,7 @@
       "The VHA MHEOCC environmental safety checklist produced a 67% reduction in the inpatient suicide rate — ligature point removal is the single strongest structural inpatient suicide prevention intervention.",
       "An outpatient visit attended within 7 days of discharge was associated with lower suicide risk over the next six months in a Medicaid youth cohort (adjusted RR 0.44), so book a dated appointment before discharge; family–staff involvement during admission was associated with higher odds of making that visit (adjusted OR 2.79)."
     ],
-    "cant": "Antipsychotics for non-withdrawal delirium — the MIND-USA and AID-ICU trials showed no significant benefit; reserve them for severe hyperactive delirium refractory to non-pharmacological bundles.",
+    "cant": "Antipsychotics for non-withdrawal delirium — neither ICU trial (MIND-USA, AID-ICU) found a significant improvement in its main outcome; reserve them for severe hyperactive delirium refractory to non-pharmacological bundles.",
     "quiz": {
       "q": "A 72-year-old develops hyperactive delirium 2 days after hip surgery. The surgical team asks whether starting haloperidol is appropriate. What does the strongest evidence support?",
       "o": [
@@ -4510,7 +4510,7 @@
           "t": "A low-dose atypical antipsychotic is preferred over haloperidol for delirium because it is better tolerated"
         },
         {
-          "t": "Non-pharmacological multicomponent bundles are first-line; antipsychotics showed no significant benefit in MIND-USA and AID-ICU and should be reserved for severe refractory hyperactive symptoms",
+          "t": "Non-pharmacological multicomponent bundles are first-line; neither ICU trial of antipsychotics (MIND-USA, AID-ICU) found a significant improvement in its main outcome, so reserve them for severe refractory hyperactive symptoms",
           "c": true
         },
         {
