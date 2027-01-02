@@ -1399,11 +1399,11 @@
       "kind": "local-policy",
       "level": "high"
     },
-    "at": "2026-12-11",
+    "at": "2027-01-02",
     "by": "Joshua Moss, MD",
     "note": "Resident prototype ships with draft-pending-attestation pack and unresolved LOCAL_POLICY tokens.",
-    "contentHash": "c15c3a6c39aa3fdb75721b33bbfa797dedf0d047",
-    "clinicalHash": "c71be48cc389f5ed60ec0361ee5980aed44bf8fc"
+    "contentHash": "42b4cefb6645abda0cad9c0cfe79dec5e189ebb8",
+    "clinicalHash": "8d78dc41ddbbf7634250c113b35ab4ff956c2b3e"
   },
   "rp-brief-psych.html": {
     "status": "reviewed",
