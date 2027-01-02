@@ -3661,6 +3661,9 @@
        than mirrored onto controller state so the stored key stays the single home; the panel's
        change handler writes it and the next render reads it back. */
     out.examDate=LS('cw_shelf_date')||'';
+    /* This site's address, for the Settings links that add the patient of the day to a calendar. With no
+       signed patient there is nothing to add, so no address and no section. */
+    out.calendarHost=typeof FD_DAILY_PATIENTS!=='undefined'&&FD_DAILY_PATIENTS&&FD_DAILY_PATIENTS.length?location.host:'';
     /* The Reader's "Next in this thread" (one-thread redesign, Phase 3) reads the two build-inlined
        registries the Library already uses -- by reference, never copied into any store. */
     out.thread={caseArc:typeof FD_CASE_ARC!=='undefined'?FD_CASE_ARC:null,

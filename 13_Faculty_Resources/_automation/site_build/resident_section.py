@@ -580,6 +580,9 @@ _crisis.assert_no_html_marker_file(OUT+"/index.html", "final resident Front Door
 # all three and fails the build if the MS3 card URL survives in the resident index.
 import share_assets as _share_assets
 print("share assets: %d file(s) + share block in the shell index (res)"%_share_assets.install(OUT,"res"))
+# The patient calendar's links carry the site's own address, so the inherited file is replaced too.
+import patient_calendar as _patient_calendar
+print("patient calendar (res): %d patient(s)"%_patient_calendar.install(OUT,"res"))
 common.assert_page_contract(OUT, label="resident")
 
 # ---------- SURFACE GOVERNANCE: direct-tool status + public artifact (resident) ----------

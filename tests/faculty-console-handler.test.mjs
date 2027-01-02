@@ -1163,6 +1163,9 @@ test('learner deployment allows framing only by the exact faculty console origin
   Cache-Control: public, max-age=604800
 /sw.js
   Cache-Control: public, max-age=0, must-revalidate
+/patient-of-the-day.ics
+  Content-Type: text/calendar; charset=utf-8
+  Cache-Control: public, max-age=3600
 `;
   assert.equal(learnerHeaders, expectedLearnerHeaders);
 
