@@ -28,7 +28,8 @@ function slice(src, a, b) {
 
 const model = slice(PAGE, '/* ---- pharmacy page model ----', '/* ---- end pharmacy page model ---- */');
 const P = new Function(`${RX}\n${model}\nreturn { rxVerifiedPublic, rxReviewStamped, rxRecallCards,
-  rxRevealLines, rxFilterAgents, rxGroupsPresent, rxSections, rxLabelHref, rxRuleOutCases, RX_RULE_OUT };`)();
+  rxRevealLines, rxFilterAgents, rxGroupsPresent, rxSections, rxLabelHref, rxRuleOutCases, RX_RULE_OUT,
+  rxCheckFirstCases, RX_CHECK_FIRST, RX_CHECKS, rxPatientCards };`)();
 
 // The real projection, exactly as build_deploy.py writes it.
 const tmp = mkdtempSync(join(tmpdir(), 'rx-'));
@@ -102,10 +103,12 @@ test('search, group filter, sections and links', () => {
   assert.equal(P.rxLabelHref({ dosing: { labelLink: 'https://evil.example/' } }), null);
 });
 
-// "Who can't have this?" Every card stamped here, so the checks do not hang on what is signed today.
+// The two drills. Every card stamped here, so the checks do not hang on what is signed today.
 const RECORDS = JSON.parse(read('pharmacy.json')).records;
 const allSigned = () => ({ agents: RECORDS.map((r) => ({ id: r.id, generic: r.generic,
-  contraindications: [...(r.contraindications || [])], review: { reviewer: 'T', lastReviewed: '2026-12-31' } })) });
+  contraindications: [...(r.contraindications || [])],
+  monitoring: JSON.parse(JSON.stringify(r.monitoring || {})),
+  interactions: JSON.parse(JSON.stringify(r.interactions || {})), review: { reviewer: 'T', lastReviewed: '2026-12-31' } })) });
 const agent = (feed, id) => feed.agents.find((a) => a.id === id);
 
 test('rule-out drill: every case holds against the cards as written', () => {
@@ -141,6 +144,55 @@ test('rule-out drill: a case that no longer holds is left out, never guessed at'
 test('rule-out drill: the shipped feed offers only cases whose four cards all ship', () => {
   const shipped = new Set(FEED.agents.map((a) => a.id));
   for (const c of P.rxRuleOutCases(FEED)) for (const o of c.options) assert.ok(shipped.has(o.id), `${c.id}: ${o.id}`);
+});
+
+test('check-first drill: every case holds against the cards as written', () => {
+  const offered = P.rxCheckFirstCases(allSigned());
+  assert.deepEqual(offered.map((c) => c.id), P.RX_CHECK_FIRST.map((c) => c.id),
+    'a case missing here no longer matches its card: its line changed, or the card now mentions another option');
+  assert.equal(new Set(offered.map((c) => c.id)).size, offered.length);
+  for (const c of offered) {
+    const card = RECORDS.find((r) => r.id === c.card);
+    assert.ok(card.monitoring.baseline.includes(c.line), `${c.id} shows its card's whole line`);
+    assert.equal(new Set(c.options.map((o) => o.name)).size, 4);
+    assert.doesNotMatch(c.patient, /\b\d[\d.,]*\s*(mg|mcg|g|mL|units?)\b/i, `${c.id} carries no dose`);
+  }
+});
+
+test('check-first drill: a case that no longer holds is left out, never guessed at', () => {
+  const drops = (why, change) => {
+    const feed = allSigned(); change(agent(feed, 'acamprosate'), feed);
+    const ids = P.rxCheckFirstCases(feed).map((c) => c.id);
+    assert.ok(!ids.includes('acamprosate-kidney'), why);
+    assert.ok(ids.includes('lithium-tsh'), `${why}: the others stay`);
+  };
+  drops('the card is not signed', (a) => { delete a.review; });
+  drops('the card left the feed', (a, f) => { f.agents = f.agents.filter((x) => x !== a); });
+  drops('the line left the card', (a) => { a.monitoring.baseline = ['Mood and suicidality']; });
+  drops('the line is there twice', (a) => { a.monitoring.baseline.push('Creatinine clearance again'); });
+  drops('the card now asks for a wrong option before the first dose', (a) => { a.monitoring.baseline.push('LFTs'); });
+  drops('the card now asks for a wrong option later on', (a) => { a.monitoring.ongoing.push('Repeat QTc with dose changes'); });
+  assert.deepEqual(P.rxCheckFirstCases(null), []);
+});
+
+// The fluoxetine label says to avoid it with other QT-prolonging drugs and names methadone.
+test('rule-out drill: fluoxetine is never offered as allowed for a patient on methadone', () => {
+  const cases = P.RX_RULE_OUT.filter((c) => /methadone/i.test(c.patient));
+  assert.ok(cases.length);
+  for (const c of cases) assert.ok(!c.options.includes('fluoxetine') || c.answer === 'fluoxetine', c.id);
+});
+
+test('check-first drill: the nicotine patch patient shows why, in the card\'s own words', () => {
+  const find = (feed) => P.rxCheckFirstCases(feed).find((c) => c.id === 'patch-levels');
+  const traps = RECORDS.find((r) => r.id === 'nicotine-replacement').interactions.keyTraps;
+  const { reason } = find(allSigned());
+  assert.ok(traps.includes(reason), 'the whole line from the card');
+  assert.match(reason, /^Stopping smoking \(not NRT\) raises clozapine and olanzapine levels/);
+  const review = P.rxPatientCards(allSigned()).find((c) => c.id.endsWith('patient-patch-levels'));
+  assert.ok(review.why.includes(`${reason}. `), 'Daily Review says it too');
+  const without = allSigned();
+  agent(without, 'nicotine-replacement').interactions.keyTraps = [];
+  assert.equal(find(without), undefined, 'left out when the card no longer explains it');
 });
 
 test('the page renders data only through textContent', () => {

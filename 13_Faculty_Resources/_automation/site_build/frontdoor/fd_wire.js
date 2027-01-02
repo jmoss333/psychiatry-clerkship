@@ -3,17 +3,18 @@
    pure; browser effects live in fdWire and fdOpenResource behind explicit options so the same
    decisions can be tested without a DOM. */
 
-/* Where the learner is put when nothing else says where to go (owner decision, 2026-10-08:
-   Essentials first while trainees get used to the site; maybe back to Today once it is routine).
+/* Where the learner is put when nothing else says where to go. Essentials from 2026-10-08, "first while
+   trainees get used to the site; maybe back to Today once it is routine" (owner). Today from January 2027,
+   when Today's five became what it opens on.
    This ONE build-time value is the whole switch -- no runtime toggle, nothing persisted, and the
    smoke fixtures read it from here (tests/smoke/landing.js) rather than restating it:
      'essentials'  the end of first-run setup (the role choice, plus the week step where there is
                    one) and the brand/Home button open Library -> Essentials.
-     'today'       both open Today, the behaviour before 2026-10-08.
+     'today'       both open Today.
    It is declared first because FD_ACTION_SEMANTICS below reads it at load. A deep link is never
    overridden (fdSetupExit honours a routed tab), and neither is a returning learner's bare visit:
    fdResolveState restores the stored tab exactly as it always has. */
-var FD_LANDING_VIEW='essentials';
+var FD_LANDING_VIEW='today';
 
 function fdLandsOnEssentials(){ return FD_LANDING_VIEW==='essentials'; }
 
@@ -33,7 +34,7 @@ var FD_HANDLED_ATTRS=[
   'data-fd-try-now','data-fd-expand-tool','data-fd-library-view',
   'data-fd-kit-section','data-fd-kit-tool','data-fd-library-details','data-fd-library-task',
   'data-fd-tool-pin','data-fd-tool-pins-clear','data-fd-reading-place-remove','data-fd-reading-places-clear','data-fd-continuity-show',
-  'data-fd-library-filter','data-fd-library-filter-clear','data-fd-search-query','data-fd-search-task',
+  'data-fd-library-filter','data-fd-library-filter-clear','data-fd-search-query','data-fd-search-task','data-fd-patient','data-fd-five','data-fd-homepage',
   'data-fd-reading-top','data-fd-care-intent','data-fd-care-clear',
   'data-fd-care-pack','data-fd-care-pack-clear',
   'data-fd-care-pack-print','data-fd-care-share','data-fd-care-share-close',
@@ -66,6 +67,9 @@ var FD_ACTION_SEMANTICS={
   'data-fd-library-filter':'filter Library titles and hints',
   'data-fd-library-filter-clear':'clear the Library filter',
   'data-fd-search-task':'open the activity named by a search result',
+  'data-fd-patient':'open the pharmacy drill on one patient',
+  'data-fd-five':'play the day’s five in the practice bank',
+  'data-fd-homepage':'choose what Today opens on',
   'data-fd-search-query':'seed the search dialog with the Library filter query',
   'data-fd-care-intent':'choose a transient Care navigator task',
   'data-fd-care-clear':'clear the transient Care navigator task',
@@ -234,6 +238,7 @@ function fdResolveState(url, stored, options){
       out.openId=routedRef;
     }
   }
+  if(parsed&&fdFiveRoute(routedRef,parsed.search)) out.five=routedRef;
 
   if(!out.role&&src.rotationStart&&src.roles&&src.roles.length){
     var first=src.roles[0]||{};
@@ -353,6 +358,12 @@ function fdParamsWithoutRoute(search,frameRef){
   /* A rehearsal entry belongs only to the oral trainer iframe opened by this route. */
   if(frameRef!=='oral.html'||params.get('tool')!==frameRef||
       params.getAll('rehearsal').length!==1||params.get('rehearsal')!=='rounds')params.delete('rehearsal');
+  /* A patient of the day belongs only to the pharmacy iframe opened by this route. */
+  if(frameRef!=='pharmacy.html'||params.get('tool')!==frameRef||
+      !/^[a-z0-9-]{1,60}$/.test(params.getAll('patient').join(' ')))params.delete('patient');
+  /* Today's five belongs only to the practice bank iframe opened by this route. */
+  if(frameRef!=='question-bank-practice.html'||params.get('tool')!==frameRef||
+      params.getAll('five').join(' ')!=='1')params.delete('five');
   params.delete('page');
   params.delete('tool');
   params.delete('tab');
@@ -443,6 +454,13 @@ function fdRouteForRef(ref, search, blockNavigation, origin, reviewNavigation){
   } else if(fdValidTab(tab)&&((origin&&origin.libraryView&&(tab!=='today'||previous.get('library')==='full'))||fdValidTab(previous.get('tab')))){ params.set('tab',tab); }
   var extra=params.toString();
   return '?'+key+'='+encodeURIComponent(ref)+(extra?'&'+extra:'');
+}
+
+/* The practice bank asked to play Today's five, as opposed to the bank itself. state.five names it while
+   it is open, so that fdSave leaves it out: the next visit opens on Today, where the five are. */
+function fdFiveRoute(ref,search){
+  return ref==='question-bank-practice.html'&&
+    new URLSearchParams(String(search||'').replace(/^\?/,'')).getAll('five').join(' ')==='1';
 }
 
 function fdNumberAttr(attrs,name){
@@ -741,13 +759,16 @@ function fdDispatch(attrs, context, state){
       var practiceRoute=new URLSearchParams(resourceRoute);
       practiceRoute.set('case','collateral_questions_001');
       resourceRoute='?'+practiceRoute.toString();
+    }else if(ref==='pharmacy.html'&&/^[a-z0-9-]{1,60}$/.test(String(a['data-fd-patient']||''))){
+      resourceRoute+='&patient='+a['data-fd-patient'];
+    }else if(ref==='question-bank-practice.html'&&a['data-fd-five']==='1'){
+      resourceRoute+='&five=1';
     }else if(task!=='collateral'&&s.searchOpen&&s.query&&!fdIsTool(ref)){
       resourceRoute+='&guideFind='+encodeURIComponent(String(s.query).trim().slice(0,160));
     }
-    return {
-      patch:{openId:ref,fromTab:tab,searchOpen:false,sheet:null},
-      route:resourceRoute,effect:{type:'open-resource',ref:ref}
-    };
+    patch={openId:ref,fromTab:tab,searchOpen:false,sheet:null};
+    if(fdFiveRoute(ref,resourceRoute)) patch.five=ref; else if(s.five) patch.five=null;
+    return {patch:patch,route:resourceRoute,effect:{type:'open-resource',ref:ref}};
   }
 
   if(fdOwn(a,'data-fd-expand-tool')){
@@ -1006,9 +1027,8 @@ function fdDispatch(attrs, context, state){
     return {patch:{openId:null,tab:tab},route:fdRouteForTab(tab,c.search,s.libraryView),effect:null};
   }
   if(fdOwn(a,'data-fd-home')){
-    /* Brand = Home = the landing (FD_LANDING_VIEW). The redesign spec's "Brand = Home (Today)" is
-       superseded while the landing is Essentials (owner, 2026-10-08; deviation recorded in
-       docs/superpowers/specs/one-thread-handoff/README.md). Home IS the Library tab's own
+    /* Brand = Home = the landing (FD_LANDING_VIEW), which is Today, as the redesign spec has it. On an
+       Essentials-first build (owner, 2026-10-08 to January 2027) Home IS the Library tab's own
        transition -- Essentials, All, no filter, no preview, Care's visit-only picks dropped --
        plus closing a sheet, so the two can never disagree. Today stays one tap away on its tab. */
     if(fdLandsOnEssentials()){
@@ -1017,10 +1037,9 @@ function fdDispatch(attrs, context, state){
       if(s.libraryTask&&s.libraryTask!=='all') home.patch.libraryTask='all';
       return home;
     }
-    return {
-      patch:{tab:'today',openId:null,searchOpen:false,sheet:null},
-      route:fdRouteForTab('today',c.search),effect:null
-    };
+    patch={tab:'today',openId:null,searchOpen:false,sheet:null};
+    if(s.libraryTask&&s.libraryTask!=='all') patch.libraryTask='all';
+    return {patch:patch,route:fdRouteForTab('today',c.search),effect:null};
   }
   if(fdOwn(a,'data-fd-search-return')){
     if(!s.searchReturn) return {patch:{},route:null,effect:null};
@@ -1051,7 +1070,8 @@ function fdDispatch(attrs, context, state){
     tab=fdValidTab(s.tab)?s.tab:'today';
     return {
       patch:{openId:'__progress__',fromTab:tab,searchOpen:false,sheet:null},
-      route:fdRouteForRef('__progress__',c.search,false,s),effect:{type:'open-progress'}
+      route:fdRouteForRef('__progress__',c.search,false,s),
+      effect:a['data-fd-progress']==='plan'?{type:'open-progress',view:'plan'}:{type:'open-progress'}
     };
   }
   if(fdOwn(a,'data-fd-settings')){
@@ -1104,6 +1124,11 @@ function fdDispatch(attrs, context, state){
        segmented control now: there is no "other one" to flip to. */
     return {patch:{},route:null,
       effect:{type:'set-theme',mode:fdThemeMode(String(a['data-fd-theme']||''))}};
+  }
+  if(fdOwn(a,'data-fd-homepage')){
+    /* Same shape as the theme: the stored key is the one home, and every render re-reads it. */
+    return {patch:{},route:null,
+      effect:{type:'set-homepage',page:a['data-fd-homepage']==='classic'?'classic':'five'}};
   }
   if(fdOwn(a,'data-fd-analytics')){
     /* The value is the posture the segment STANDS FOR, not a flip of the current one: the Usage
@@ -1294,6 +1319,7 @@ function fdOpenResource(ref, opts){
     var mounted=fdClone(latest||{});
     mounted.ref=ref;
     mounted.osceStation=fdStationForRoute(ref,new URLSearchParams(search));
+    mounted.five=fdFiveRoute(ref,search);
     if(!mounted.fromTab) mounted.fromTab=state.fromTab||mounted.tab||'today';
     return mounted;
   }
@@ -1412,7 +1438,7 @@ var FD_ACTION_SELECTOR='[data-fd-open],[data-fd-safety],[data-fd-toggle],[data-f
   '[data-fd-feedback-edit],[data-fd-feedback-confirm],[data-fd-feedback-delete],'+
   '[data-fd-back],[data-fd-home],[data-fd-search],[data-fd-change-week],[data-fd-progress],'+
   '[data-fd-reading-size],[data-fd-reading-spacing],[data-fd-reading-reset],'+
-  '[data-fd-theme],[data-fd-settings],[data-fd-analytics],'+
+  '[data-fd-theme],[data-fd-homepage],[data-fd-settings],[data-fd-analytics],'+
   '[data-fd-clear-ask],[data-fd-clear-cancel],[data-fd-clear-confirm],'+
   '[data-fd-tree-answer],[data-fd-tree-back],[data-fd-tree-restart],[data-fd-escalate],[data-fd-escalate-close],'+
   '[data-fd-pharmacy-card],[data-fd-pharmacy-back],[data-fd-reading-pharmacy],[data-fd-close-search],[data-fd-search-expand],[data-fd-search-return],[data-fd-close-sheet],[data-fd-close-nudge],'+
@@ -1981,6 +2007,7 @@ function fdWire(root, initialState, opts){
     if(type==='toggle-progress') surfaces.completion=true;
     if(type==='toggle-tool-layout') surfaces.layout=true;
     if(type==='set-rotation'||type==='browse-without-rotation') surfaces.base=true;
+    if(type==='set-homepage'){ surfaces.base=true; surfaces.overlay=true; }
     if(type==='feedback-add'||type==='feedback-remove') surfaces.base=true;
     var preserve=!!before.openId&&before.openId===state.openId&&!changedBase;
     if(surfaces.completion&&!preserve) surfaces.base=true;
@@ -2191,7 +2218,9 @@ function fdWire(root, initialState, opts){
         }
       });
     } else if(effect.type==='open-progress'){
-      if(o.openProgress) o.openProgress(state,{fromHistory:!!fromHistory,host:freshResourceHost()});
+      if(o.openProgress) o.openProgress(state,effect.view
+        ?{fromHistory:!!fromHistory,host:freshResourceHost(),view:effect.view}
+        :{fromHistory:!!fromHistory,host:freshResourceHost()});
       else if(typeof navClick==='function') navClick('__progress__');
     }
   }
@@ -2491,6 +2520,10 @@ function fdWire(root, initialState, opts){
        fdApplyEffect; only the read-back is order-sensitive. */
     if(result.effect&&result.effect.type==='set-theme'){
       try{ localStorage.setItem('cw_theme',result.effect.mode); }catch(_){}
+    }
+    /* And for what Today opens on. */
+    if(result.effect&&result.effect.type==='set-homepage'){
+      try{ localStorage.setItem('cw_home_v1',result.effect.page); }catch(_){}
     }
     /* Same shape again for the rotation start (#425). fdLiveState re-derives the week from
        cw_rotation_start on EVERY render when the state carries none, and browse mode carries none
@@ -2937,6 +2970,8 @@ function fdWire(root, initialState, opts){
         delete merged.openId;
       }
     }
+    var fiveOpen=fdFiveRoute(merged.openId,win.location.search);
+    if(fiveOpen||merged.five) merged.five=fiveOpen?merged.openId:null;
     state=merged;
     var legacyRef=currentRoutedRef();
     var legacyResult=fdIsLegacyRouteAlias(legacyRef)?fdLegacyRouteResult(

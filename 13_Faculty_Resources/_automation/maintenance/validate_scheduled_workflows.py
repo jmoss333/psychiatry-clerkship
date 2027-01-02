@@ -31,6 +31,7 @@ EXPECTED_CRONS = {
     "maintenance-governance-digest.yml": "30 12 * * 1",
     "maintenance-monthly-review.yml": "0 13 1 * *",
     "maintenance-rotation-readiness.yml": "15 13 * * *",
+    "maintenance-expiring-tests.yml": "20 5 * * 0",
 }
 PINNED_ACTIONS = {
     "actions/checkout": "3d3c42e5aac5ba805825da76410c181273ba90b1",
@@ -107,6 +108,7 @@ EXPECTED_PERMISSIONS = {
         "contents": "read",
         "issues": "write",
     },
+    "maintenance-expiring-tests.yml": {"contents": "read"},
     ESCALATION_FILE: {
         "actions": "read",
         "contents": "read",
@@ -169,6 +171,7 @@ EXPECTED_JOB_IDS = {
     "maintenance-governance-digest.yml": {"governance"},
     "maintenance-monthly-review.yml": {"monthly"},
     "maintenance-rotation-readiness.yml": {"rotation"},
+    "maintenance-expiring-tests.yml": {"expiring-tests"},
     "surveillance-citations.yml": {"citation-check"},
     "surveillance-evidence-watch.yml": {"evidence-watch"},
     "surveillance-guideline.yml": {"guideline-delta"},
@@ -351,6 +354,18 @@ EXPECTED_STEP_INVENTORIES = {
             ("name", "Translate rotation routing result"),
         ),
     },
+    "maintenance-expiring-tests.yml": {
+        "expiring-tests": (
+            ("uses", "actions/checkout"),
+            ("uses", "actions/setup-python"),
+            ("uses", "actions/setup-node"),
+            ("name", "Install — test dependencies"),
+            ("name", "Build both sites"),
+            ("name", "Start local review servers"),
+            ("name", "Run every suite 60 days ahead"),
+            ("uses", "actions/upload-artifact"),
+        ),
+    },
     "maintenance-queue-runner.yml": {
         "queue-runner": (
             ("uses", "actions/checkout"),
@@ -467,7 +482,7 @@ EXPECTED_STEP_INVENTORIES = {
 EXPECTED_WORKFLOW_CONTRACT_DIGESTS = {
     "surveillance-firecrawl.yml": "4845dc39a03fa1e80da9034f228c8a97e6e86e4ed803d7b09b35c582a3fe88dc",
     ESCALATION_FILE: (
-        "c6db98eac6546a8002dfc81e0285ec07f7e430c17555fecb0adac5354c136996"
+        "8c5d8d5059ab8d0d0336379e7db41cd3980128b2d937667c00609186eb86deca"
     ),
     "ci.yml": "c4c094d61d30411d49c0d333f4784ec2b6601a40d4c99fc640b004f40dc143e8",
     "maintenance-governance-digest.yml": (
@@ -490,6 +505,9 @@ EXPECTED_WORKFLOW_CONTRACT_DIGESTS = {
     ),
     "maintenance-rotation-readiness.yml": (
         "c46228b9f5477c9430a7014b6a2cccc77d8846b875c2e563d45f8183340838a1"
+    ),
+    "maintenance-expiring-tests.yml": (
+        "702808d6f60dc5371adb7d7439297bc6e9ca543bf6514c64ae9ca3eaa2851d63"
     ),
     "maintenance-sp-health-monitor.yml": (
         "17dfbaf3e47f76d16daa54e7cb7f4dc6e0e50c26a4552807bd1099274145a2b1"

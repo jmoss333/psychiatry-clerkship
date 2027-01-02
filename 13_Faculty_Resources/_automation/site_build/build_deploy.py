@@ -263,6 +263,21 @@ with open(os.path.join(OUT,"pharmacy_public.json"),"wb") as _fh:
 _pp_problems=_pp.verify(json.load(open(os.path.join(OUT,"pharmacy_public.json"),encoding="utf-8")),_pharmacy_src)
 if _pp_problems:
     raise SystemExit("pharmacy_public.json failed verification: "+"; ".join(_pp_problems))
+# A drill patient a learner misses comes back in Daily Review. The patients are the medication page's
+# own, run against the feed just verified; the drug text in it is not touched.
+import daily_patients as _daily_patients
+try:
+    _pp_bytes=_daily_patients.with_patients(_pp.feed_bytes(LIB))
+except ValueError as _dp_err:
+    raise SystemExit("BUILD ABORTED — %s"%_dp_err)
+with open(os.path.join(OUT,"pharmacy_public.json"),"wb") as _fh:
+    _fh.write(_pp_bytes)
+# The same patients as a calendar people subscribe to (patient_calendar.py).
+import patient_calendar as _patient_calendar
+try:
+    print("patient calendar (ms3): %d patient(s)"%_patient_calendar.install(OUT,"ms3"))
+except ValueError as _pc_err:
+    raise SystemExit("BUILD ABORTED — %s"%_pc_err)
 # Publish only the explicit faculty-attested, active projection. Canonical drafts
 # stay in the repository and faculty console, never in a learner download.
 _qb_public=qbank_public.project_question_bank(
@@ -620,6 +635,11 @@ for scene in ("catie-patient-a.webp", "catie-patient-b.webp"):
                    os.path.join(OUT, "illustrations", scene), _missing_req)
 _copy_required(os.path.join(LIB, "06_Family_and_Relational", "illustrations", "leah-family-meeting.webp"),
                os.path.join(OUT, "illustrations", "leah-family-meeting.webp"), _missing_req)
+for scene in ("jordan-portrait.webp", "eli-portrait.webp", "leah-portrait.webp", "marisol-portrait.webp"):
+    _copy_required(os.path.join(LIB, "08_Cases_and_Simulation", "illustrations", scene),
+                   os.path.join(OUT, "illustrations", scene), _missing_req)
+_copy_required(os.path.join(LIB, "06_Family_and_Relational", "illustrations", "nico-portrait.webp"),
+               os.path.join(OUT, "illustrations", "nico-portrait.webp"), _missing_req)
 _copy_required(os.path.join(LIB, "14_Tracks", "MS3", "Student_Ready_Pack", "04_expansion_modules", "illustrations", "grief-bedside.webp"),
                os.path.join(OUT, "illustrations", "grief-bedside.webp"), _missing_req)
 dayroom_audio = os.path.join("audio", "jules-agitation")
@@ -887,6 +907,24 @@ if _spa_t.count(_content_updates.NEEDLE)!=1:
     raise SystemExit(1)
 _spa_t=_spa_t.replace(_content_updates.NEEDLE,_content_updates.inline(OUT+"/content"))
 print("content updates (ms3): %d marked page(s)"%len(_content_updates.derive(OUT+"/content")))
+# Today's "One patient today" row (fd_today.js fdDailyPatient): the pharmacy page's own drill patients
+# whose drug cards are all signed in the feed written above. Words stay in the page; see the module.
+if _spa_t.count(_daily_patients.NEEDLE)!=1:
+    print("BUILD ABORTED — FD_DAILY_PATIENTS needle missing or duplicated in spa_index.html")
+    raise SystemExit(1)
+try:
+    _spa_t=_spa_t.replace(_daily_patients.NEEDLE,_daily_patients.inline(OUT+"/pharmacy_public.json"))
+    print("patient of the day: %d eligible"%len(_daily_patients.build(OUT+"/pharmacy_public.json")))
+except ValueError as _dp_err:
+    print("BUILD ABORTED —",_dp_err)
+    raise SystemExit(1)
+# Today's five (todays_five.js): the signed questions in teaching order, and how many of them are this
+# site's core list. Ids only; the words stay in the question bank file. The resident build swaps in its own.
+import core_questions as _core_questions
+if _spa_t.count(_core_questions.NEEDLE)!=1:
+    print("BUILD ABORTED — FD_CORE_QUESTIONS needle missing or duplicated in spa_index.html")
+    raise SystemExit(1)
+_spa_t=_spa_t.replace(_core_questions.NEEDLE,_core_questions.inline(OUT+"/question_bank.json","ms3"))
 # "Check yourself" inside a reading (fd_reading_question.js): placements from
 # reading_questions.json, words from the released bank only. Checked against the BUILT pages, so a
 # renamed heading aborts here instead of quietly losing the question.
@@ -1009,13 +1047,15 @@ print("icon sprite injected: shell index, %d glyph(s)"%_icon_sprite.inject_sprit
 
 
 open(OUT+"/favicon.svg","w",encoding="utf-8").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1f6f5f"/><text x="32" y="45" font-family="Georgia,serif" font-size="40" fill="#fff" text-anchor="middle">\u03c8</text></svg>')
-open(OUT+"/robots.txt","w",encoding="utf-8").write("User-agent: *\nDisallow: /\n")
+# Nothing here is for search engines. The calendar is the one exception: Google Calendar asks robots.txt
+# before it fetches a calendar someone subscribed to.
+open(OUT+"/robots.txt","w",encoding="utf-8").write("User-agent: *\nAllow: /%s\nDisallow: /\n"%_patient_calendar.NAME)
 # Link-preview card, home-screen icon and web manifest (share_assets.py). After the favicon so
 # the whole "what does this site look like from outside" surface is written in one place.
 import share_assets as _share_assets
 print("share assets: %d file(s) + share block in the shell index (ms3)"%_share_assets.install(OUT,"ms3"))
 open(OUT+"/404.html","w",encoding="utf-8").write('<!doctype html><meta charset="utf-8"><title>Not found</title><meta name="robots" content="noindex,nofollow"><style>body{font-family:system-ui,sans-serif;background:#f4f8f7;color:#14211e;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:#17574a}</style><div><h1>Page not found</h1><p><a href="/">Return to the clerkship hub</a></p></div>')
-open(OUT+"/_headers","w",encoding="utf-8").write("/*\n  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: geolocation=(), camera=(), microphone=(self)\n  Content-Security-Policy: default-src 'self'; img-src 'self' data:; media-src 'self' blob: https://sp-interview-proxy.netlify.app https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://sp-interview-proxy.netlify.app https://clerkship-metrics.netlify.app https://clerkship-faculty-attest.netlify.app; frame-src 'self'; frame-ancestors 'self' https://clerkship-faculty-attest.netlify.app\n/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n/content/*\n  Cache-Control: public, max-age=0, must-revalidate\n/audio/*\n  Cache-Control: public, max-age=604800\n/audio_oe/*\n  Cache-Control: public, max-age=604800\n/media/*\n  Cache-Control: public, max-age=604800\n/tools/quizzes.json\n  Cache-Control: public, max-age=86400\n/search-index.json\n  Cache-Control: public, max-age=86400\n/evidence_registry.json\n  Cache-Control: public, max-age=0, must-revalidate\n/tool_registry.json\n  Cache-Control: public, max-age=0, must-revalidate\n/tool-governance.json\n  Cache-Control: public, max-age=0, must-revalidate\n/communication_cases.json\n  Cache-Control: public, max-age=0, must-revalidate\n/reasoning_cases.json\n  Cache-Control: public, max-age=0, must-revalidate\n/family_systems_scenarios.json\n  Cache-Control: public, max-age=0, must-revalidate\n/governance.json\n  Cache-Control: public, max-age=0, must-revalidate\n/favicon.svg\n  Cache-Control: public, max-age=604800\n/sw.js\n  Cache-Control: public, max-age=0, must-revalidate\n")
+open(OUT+"/_headers","w",encoding="utf-8").write("/*\n  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: geolocation=(), camera=(), microphone=(self)\n  Content-Security-Policy: default-src 'self'; img-src 'self' data:; media-src 'self' blob: https://sp-interview-proxy.netlify.app https://pub-1cad9007104e44248678f70ef83b44d0.r2.dev; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://sp-interview-proxy.netlify.app https://clerkship-metrics.netlify.app https://clerkship-faculty-attest.netlify.app; frame-src 'self'; frame-ancestors 'self' https://clerkship-faculty-attest.netlify.app\n/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n/content/*\n  Cache-Control: public, max-age=0, must-revalidate\n/audio/*\n  Cache-Control: public, max-age=604800\n/audio_oe/*\n  Cache-Control: public, max-age=604800\n/media/*\n  Cache-Control: public, max-age=604800\n/tools/quizzes.json\n  Cache-Control: public, max-age=86400\n/search-index.json\n  Cache-Control: public, max-age=86400\n/evidence_registry.json\n  Cache-Control: public, max-age=0, must-revalidate\n/tool_registry.json\n  Cache-Control: public, max-age=0, must-revalidate\n/tool-governance.json\n  Cache-Control: public, max-age=0, must-revalidate\n/communication_cases.json\n  Cache-Control: public, max-age=0, must-revalidate\n/reasoning_cases.json\n  Cache-Control: public, max-age=0, must-revalidate\n/family_systems_scenarios.json\n  Cache-Control: public, max-age=0, must-revalidate\n/governance.json\n  Cache-Control: public, max-age=0, must-revalidate\n/favicon.svg\n  Cache-Control: public, max-age=604800\n/sw.js\n  Cache-Control: public, max-age=0, must-revalidate\n/patient-of-the-day.ics\n  Content-Type: text/calendar; charset=utf-8\n  Cache-Control: public, max-age=3600\n")
 
 # Deploy-preview only (#430): Netlify injects /.netlify/scripts/cdp into preview HTML, whose
 # drawer frames https://app.netlify.com/ and trips the frame-src above. The literal written

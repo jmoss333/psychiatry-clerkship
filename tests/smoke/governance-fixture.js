@@ -14,6 +14,8 @@
  *   - FD_TOPIC_META (inlined) and
  *     topic_meta.json (tools only)   facultyReview, behind the "✓ faculty-attested" lines
  *   - search-index.json (fetched)    the same triplet on legacy search rows
+ *   - FD_DAILY_PATIENTS (inlined)    Today's "One patient today" row, offered only while its drug
+ *                                    cards are signed; pinned to none, and tested in pharmacy.spec.js
  * tool-governance.json is not listed: no Front Door surface reads it (tools do, and no visual
  * baseline opens a tool). Anything else carrying review state would be a new channel; the
  * visual spec's own assertion that the pinned receipt renders is what would notice it first.
@@ -68,7 +70,7 @@ function pinManifest(manifest) {
 
 // The build inlines these registries as `var NAME=<json>;` inside the shell's script
 // (frontdoor_catalog.inject_frontdoor_payload). They are rewritten in the served HTML.
-const INLINED = { FD_SITE_MANIFEST: pinManifest, FD_TOPIC_META: pinTopicMeta };
+const INLINED = { FD_SITE_MANIFEST: pinManifest, FD_TOPIC_META: pinTopicMeta, FD_DAILY_PATIENTS: () => [] };
 
 // End of the JSON value starting at `start`: a string-aware bracket scan, because the inlined
 // JSON is followed by more script and JSON.parse needs the exact slice.

@@ -342,6 +342,21 @@ function fdSettingsSeg(mode){
   return out+'</div>';
 }
 
+/* What Today opens on (Today's five, January 2027). `page` is 'five' or 'classic'; undefined means this
+   build or this page has no Today's five, and the section does not render. Same idiom and a11y shape as
+   the theme. */
+function fdSettingsHomepage(page){
+  var opts=[['five','Today’s five'],['classic','The week first']];
+  var out='<div class="fd-seg" role="group" aria-label="What Today opens on">';
+  for(var i=0;i<opts.length;i++){
+    var active=opts[i][0]===page;
+    out+='<button type="button" class="fd-seg__btn'+(active?' is-active':'')+'" '+
+      'data-fd-homepage="'+opts[i][0]+'" aria-pressed="'+(active?'true':'false')+'">'+
+      opts[i][1]+'</button>';
+  }
+  return out+'</div><p class="fd-set__note">“The week first” brings back the earlier page. Your answers stay either way.</p>';
+}
+
 function fdSettingsReadingComfort(state){
   var st=state||{}, pref=fdReadingComfort(st.readingComfort);
   var groups=[['Reading text size','size','data-fd-reading-size',[['standard','Standard'],['larger','Larger'],['largest','Largest']]],
@@ -475,6 +490,29 @@ function fdSettingsData(confirming){
     '</div>';
 }
 
+/* Calendar -- the patient of the day in the learner's own calendar app (patient_calendar.py writes the file).
+
+   Links, not a setting: nothing is stored here, and this page never learns whether the learner added it.
+   webcal:// hands the address to the phone's or the Mac's calendar, which offers to subscribe. Google and
+   Outlook each take the same address in a link of their own; Google's works only in a computer's browser.
+   The plain address is there for every other app. `host` comes from the shell, and is empty on a build with
+   no signed patient. */
+function fdSettingsCalendar(host){
+  var feed='webcal://'+host+'/patient-of-the-day.ics', address=encodeURIComponent(feed);
+  var rows=[['iPhone, iPad or Mac',feed],
+    ['Google Calendar (on a computer)','https://calendar.google.com/calendar/r?cid='+address],
+    ['Outlook (work or school)','https://outlook.office.com/calendar/0/addfromweb?url='+address+'&name='+
+      encodeURIComponent('Practice patient of the day')]];
+  var out='<p class="fd-set__note">One made-up patient each weekday, with the question and a link. It sits at '+
+    'the top of the day and makes no sound. There is no sign-up.</p>';
+  for(var i=0;i<rows.length;i++){
+    out+='<a class="fd-set__link" href="'+fdEsc(rows[i][1])+'"'+(i?' target="_blank" rel="noopener noreferrer"':'')+'>'+
+      rows[i][0]+(i?' <span aria-hidden="true">↗</span><span class="vh-live"> (opens in a new tab)</span>':'')+'</a>';
+  }
+  return out+'<p class="fd-set__note">Another app? Subscribe to '+
+    '<span class="fd-set__address">https://'+fdEsc(host)+'/patient-of-the-day.ics</span>. To stop, remove the calendar there.</p>';
+}
+
 /* Usage -- the only section in this panel that is usually ABSENT, and the reason it renders from
    state rather than from a global. The usage emitter ships only when CLERKSHIP_ANALYTICS named
    the site at build time, and that flag defaults to off, so on every build shipped today the page
@@ -538,6 +576,7 @@ function fdSheetSettingsBody(state){
   var out='<p class="fd-sheet__intro">Everything here is saved on this device only.</p>';
   var roles=fdSettingsRoles(st.roles, st.roleId);
   if(roles) out+=fdSettingsSection('You', roles);
+  if(st.homepage==='five'||st.homepage==='classic') out+=fdSettingsSection('Today', fdSettingsHomepage(st.homepage));
   out+=fdSettingsSection('Pacing', fdSettingsPacing(st.examDate));
   out+=fdSettingsSection('Appearance',
     fdSettingsSeg(st.themeMode)+
@@ -549,6 +588,7 @@ function fdSheetSettingsBody(state){
   /* And Usage after it, on the builds that have one. A section present on some builds and absent
      on most must not open a gap in the middle of the fixed order, and this one is reversible, so
      placing it after the erase costs the rule above nothing. */
+  if(st.calendarHost) out+=fdSettingsSection('The day’s patient in your calendar', fdSettingsCalendar(st.calendarHost));
   if(st.analytics) out+=fdSettingsSection('Usage', fdSettingsUsage(st.analytics));
   return out;
 }

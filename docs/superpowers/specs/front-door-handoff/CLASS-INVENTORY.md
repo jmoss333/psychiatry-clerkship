@@ -5,7 +5,7 @@ The complete contract between `frontdoor.css` and the markup that tasks 3–9 em
 **Normative (2026-10-03):** this inventory and `frontdoor.css` are the source of truth for visual values; the hi-fi prototype is history (see the handoff README).
 
 **Source of truth:** `13_Faculty_Resources/_automation/site_build/frontdoor/frontdoor.css`
-(924 distinct `fd-*` selector names, 41 `is-*` state classes). Every class below has a rule in that file unless
+(947 distinct `fd-*` selector names, 41 `is-*` state classes). Every class below has a rule in that file unless
 marked *(no rule)*.
 
 **One-thread redesign, Phase 3 (2026-10-05)** — focused reading: one status line, the reviewed
@@ -212,6 +212,7 @@ focus to the exact dock button that opened it.
       .fd-setup__brand-name        (step 1 only)
       .fd-setup__done    <span>    (step 2 only — "MS3 ✓" confirmation pill)
     .fd-h1 / .fd-sub
+    .fd-setup__home  <div>         (step 1 only, on an iPhone or iPad in Safari — one <h2>, two <p>)
     .fd-role   <button> ×N         (step 1)
       .fd-role__name / .fd-role__desc / .fd-role__hint
     .fd-tip.fd-tip--setup <p>      (step 1 only — closing "Tap once…" line)
@@ -228,6 +229,7 @@ focus to the exact dock button that opened it.
 | `.fd-weektile.is-sel` | Terracotta border on the chosen week. |
 | `.fd-weekgrid__browse` | "Not on rotation — just browse". Dashed full-width button, **inside** `.fd-weekgrid`'s parent, after the grid. |
 | `.fd-tip--setup` | Modifier: `margin:22px 0 0; font-size:12.5px` — step 1's closing tip sits further off and a touch larger than the shared `.fd-tip` (11.5px, authored for the Reader's keyboard hint). **Apply alongside `.fd-tip`** (`class="fd-tip fd-tip--setup"`), not instead of it — colour/token stay on the base class. |
+| `.fd-setup__home` | Step 1's Home Screen step, above the roles: teal wash, radius lg. Drawn only when `fdWantsHomeScreen` says the page is in Safari on an iPhone or iPad and not already a Home Screen copy. |
 | `.fd-setup__visit` | Step 1's way in for a visitor with no role: hairline above, a `<p>` and one 44px-tall text link that opens How We Know as a guest. Stores no role. |
 
 ⚠ `.fd-setup__brand .fd-logo` — the logo inside a setup brand block grows 30px → 38px. Keyed on the
@@ -315,6 +317,30 @@ concept-count status line when nothing is due), `caseWeek`):
       .fd-progresscard <button data-fd-progress>       "Learning activity & review →"
 ```
 
+**Today's five (January 2027).** With `state.five` present the same function composes a shorter page, and
+everything above is inside its two folds. A browser set to "The week first" (Settings, `cw_home_v1`), the
+faculty preview and a build with no question list get the page above, unchanged.
+
+```
+.fd-today
+  .fd-today__cols
+    .fd-today__main
+      .fd-today__sub     <p>                          eyebrow "Week 2 of 6 · Friday" (no "Change week" here)
+      .fd-five(.is-done) <section aria-labelledby>    the card: .fd-five__title <h1>, .fd-five__line <p>,
+                                                      .fd-five__go <button data-fd-open data-fd-five>, .fd-five__note <p>
+                                                      done: .fd-five__done <span>, .fd-five__more <button data-five-more>
+      .fd-now            (only when the five are done) the Now card, as above
+      .fd-homerows
+        .fd-alsolist     (only for work broken off)   one .fd-also__row: the set, block or reading to pick up
+        .fd-homerow      <button> ×≤3                 "Bring to rounds", "Build my plan" or "Your focus this week"
+                                                      (data-fd-progress="plan", fdPlanRow), "Practice an interview"
+        .fd-homefold     <details>                    "This week: …" — theme, thread, Continue, new case, list, unit
+          summary.fd-homerow[data-today-fold="week"] + .fd-homefold__body
+        .fd-homefold     <details>                    "More" — the other Also-today rows, chooser, offline, tools
+      .fd-pilot                                       the active-testing note, last; its sentence shows with no "Details" to open
+    .fd-rail                                          unchanged
+```
+
 Removed from Today (2026-10-04): `.fd-consistency` (D2 — it now opens Learning activity & review,
 `fdProgressMarkup`), `.fd-pick` (the daily pick; the Library reaches every library-only read), the
 `.fd-quicktools--pills` `order:-1` hoist, the `<!--fd-lead-end-->` splice marker, and the
@@ -323,6 +349,9 @@ Removed from Today (2026-10-04): `.fd-consistency` (D2 — it now opens Learning
 | Class | Notes |
 |---|---|
 | `.fd-now` | THE shell of the Now card, one per Today: `padding:22px 24px 24px`, radius 12, `--fd-surface`, hairline, `border-top:3px solid --fd-teal`, `--fd-shadow-card`. `.fd-now--{kind}` names `fdTodayPrimary`'s winner. The face inside gives up its own border/background/shadow/padding under this ancestor and maps onto four parts: kicker (13/700 teal-deep: `.fd-continue__kicker`, `.fd-setupcta__kicker`, `.fd-due__kicker`, `.fd-lastread__kicker`, the `.fd-resume` `.fd-sectionhead`, `.fd-block__kicker`), title (26px serif: `.fd-continue__title`, `.fd-setupcta__title`, `.fd-due__label`, `.fd-lastread__title`, the resume link's first span), ONE filled teal button (`.fd-continue__cta`, `.fd-setupcta__cta`, `.fd-due__action`, `.fd-lastread__action`, the resume link's last span, `.fd-block .fd-btn--primary`) and a 13px dim meta line. When the whole face is already the control (`.fd-continue`, `.fd-setupcta`, `.fd-due`, `.fd-lastread`, `.fd-resume__link`) the button is a `<span>`: a button inside a button is invalid markup. 21px title and a full-width button ≤640px. |
+| `.fd-five`, `.fd-five__title`, `.fd-five__line`, `.fd-five__go`, `.fd-five__note`, `.fd-five__done`, `.fd-five__more` | Today's five (`fdFiveCard`, `fd_today.js`; the set comes from `todays_five.js`). The Now card's shell (hairline, 3px teal top, radius 12, `--fd-shadow-card`) around an `<h1>` (30px), one line at 17px, one filled button (full width and 56px high on a phone, 240px or more from 641px) and a 13px note. `.is-done` drops the teal top and the shadow, sets the title at 21px and puts a ghost "Five more" at the right. `.fd-five__go` shares `.fd-now__cta`'s rule. |
+| `.fd-homerows`, `.fd-homerow`, `.fd-homerow__body`, `.fd-homerow__title`, `.fd-homerow__line`, `.fd-homerow__go` | The plain rows under the card (`fdHomeRow`): hairline above, 44px or more, title 15/600 over a 13px dim line, "Open" / "Set" at the right in teal-deep 14/700 (`aria-hidden`: the row is the control). On a fold's `<summary>` the word is "Show" or "Hide", from the stylesheet. |
+| `.fd-homefold`, `.fd-homefold__body` | A native `<details>` whose summary is a `.fd-homerow` (`fdHomeFold`). `data-today-fold="week|more"` lets the shell remember which are open for the visit, so a redraw leaves them as they were. |
 | `.fd-primary` | Still marks the one device-store face that won; since 2026-10-04 it always travels with `.fd-now` (`class="fd-primary fd-now fd-now--due"`), and carries no chrome of its own. Absent when the lead card (`.fd-continue` / `.fd-setupcta`) is the primary. |
 | `.fd-thread`, `.fd-thread__list`, `.fd-thread__step`, `.fd-thread__node`, `.fd-thread__mark`, `.fd-thread__label` | The projected-week thread (`fdThread`): one equal grid column per actual projected week; a 28px mark per week joined by a 2px connector at `top:13px` from centre to centre (teal after a done week, `--fd-line-strong` otherwise). Done = teal fill + ✓, computed from real week-scoped completion (`fdProgressForWeek`), never from the week being past; current = 2px teal ring, 4px `--fd-teal-wash` halo, teal-deep number, `aria-current="step"`; future = control-line ring, dim number. Each node previews that week on Path through `data-fd-tab="path" data-fd-view-week="N"` (the completed Continue card's existing pair) and never sets the week. Labels 12/1.3, capped at the column width or 24ch (14ch on phones); only the current label shows ≤640px. Renders only on a valid projected path. |
 | `.fd-today__place`, `.fd-today__sub`, `.fd-today__changeweek`, `.fd-today__h1`, `.fd-today__theme` | The place block. Eyebrow 13/600 mid with the "Change week" text link (teal-deep 700, reopens week setup via the retired pill's `data-fd-change-week` action, so Back and focus restore are unchanged); H1 Source Serif 4 700 at `--fd-font-4xl` (34) / 1.15 / −.01em, `--fd-font-3xl` ≤640px; theme line 15px mid. |
@@ -330,6 +359,7 @@ Removed from Today (2026-10-04): `.fd-consistency` (D2 — it now opens Learning
 | `.fd-also`, `.fd-alsolist`, `.fd-also__row` | "Also today": `.fd-also` is the `<h2>` modifier (margin-top 32); `.fd-alsolist` holds the rows; each `.fd-also__row` is a flat row (`padding:13px 2px`, hairline above) whose `::before` draws the 22px status mark from `data-fd-mark` — `due` (2px olive ring with `data-fd-count`), `progress` (2px teal ring, conic fill from the row's inline `--mark-share`), `ring` (not started), `plus` ("＋" for saved questions). Inside, the faces (`.fd-due`, `.fd-resume`, `.fd-lastread`, `.fd-capture`, `.fd-block`/`.fd-study-planner`, `.fd-continue.is-secondary`) lose their card chrome: title 15/600, meta 13 dim (`order:9`), trailing link 14/700 teal-deep with a 44px target. Row order is the shell's (block · due · resume · read), then the week's own Continue (partly filled mark), then saved questions last. |
 | `.fd-listhead__count` | "N of M done" at the right of the week heading (replaces `.fd-listhead__theme`; the theme moved under the H1). |
 | `.fd-unit`, `.fd-unit__line`, `.fd-unit__body`, `.fd-unit__kicker`, `.fd-unit__title`, `.fd-unit__task`, `.fd-unit__handoff`, `.fd-unit__open` | "On the unit this week" (`fdUnitWeek` over `fdWeekCaseStep`): a `28px | 1fr` grid with a vertical teal thread line, kicker "On the unit this week · Case Journeys, week N", the case week's title (serif 21), the source tool's compact governance badge, `learnerTask` (15/1.6 mid), the "Carry it to rounds:" callout (3px teal left rule on `--fd-callout`) and a ghost `<a>` "Open case week N" to `?tool=one-patient-six-weeks.html&week=N` — a real link, since a ref-only action drops the query. Every string is verbatim from `longitudinal_case.json`, which `build_deploy.py` inlines read-only as `FD_CASE_ARC` (verified needle, same mechanism as `RETIRED_QB_IDS`) so the section exists at first render and Today's DOM never churns after boot; renders only where the tool ships and the week exists. |
+| `.fd-plancard`, `.fd-plancard__body`, `.fd-plancard__kicker`, `.fd-plancard__title`, `.fd-plancard__line`, `.fd-plancard__go` | The door to the formative placement and the plan (`fdPlanCard`, 2027-01-01): one `<button data-fd-progress="plan">` after the Now card and the offline receipt, only with a week set and never in a faculty preview. Hairline card with a 3px teal left rule and a text link, no filled button, so the Now card stays the only primary. `build` invites; `ready` names this week's flagged areas from the live record. The plan page's own `.fd-plannext`, `.fd-planarea` and `.fd-planweek` rules live in `spa_index.html` beside `.hm-*`. |
 | `.fd-today__record` | Wrapper for the phone's copy of the `.fd-progresscard` link, under the pills; hidden ≥1000px where the rail carries it. |
 | `.fd-continue__cta`, `.fd-setupcta__cta` | The Now card's filled button on the two lead faces, as `aria-hidden` spans (the card is the control; the kicker and title are its name). "Continue →" / "Preview week →" / "Review week →" / "Set rotation week". A demoted Continue (`.is-secondary`) has none and arrows its title instead. |
 | `.fd-continue__kicker.is-complete` | Switches teal → terracotta when the week is finished. |
@@ -1389,6 +1419,7 @@ projection and the existing attested flag is true. The preview itself adds no at
 | `.fd-set__date` | The Pacing section's `<input type="date">`. Borrows `.fd-choices__btn`'s border, radius and surface so the panel reads as one control family, and takes the full sheet width because a native date input's intrinsic width is barely wider than its own text. Declare `font:inherit` **before** the size step or the shorthand resets it. It is the only control in the panel outside the delegated click path — `fd_wire.js` commits it on a change event and deliberately renders nothing, because rebuilding the overlay destroys the input mid-entry. |
 | `.fd-choices__btn` | Same rules as `.fd-seg__btn`: an ordinary toggle button, never `role="radio"`, with `.is-active` and `aria-pressed` on the same one. **Not `.fd-chip`** — that is the static type badge on result rows, with no border, no pointer, no touch target and no `.is-active` rule, so a chip set built on it paints every option identically. |
 | `.fd-set__link` | The Your-data route to the export the Progress page already ships (`data-act="studyexport"`). Painted as a link, not a control, and labelled with a trailing arrow: it navigates, it does not export, and a button promising a download that delivers a page change is the same over-claim the attested-pill rules forbid. |
+| `a.fd-set__link`, `.fd-set__address` | The day’s patient in a calendar (`fdSettingsCalendar`; the file is `patient-of-the-day.ics`, from `patient_calendar.py`). The same row as a real link: `webcal:` for the phone’s own calendar, then Google and Outlook in a new tab. `.fd-set__address` is the plain address for any other app: one tap selects all of it, and it wraps anywhere. |
 | `.fd-set__danger` | The destructive control, **outlined in both states** — calm ("Clear everything on this device") and armed ("Erase everything"). Never filled: a red slab under the fingertip that just armed the confirm invites the reflex second tap the two-tap pattern exists to prevent. Its armed partner is `.fd-btn.fd-btn--ghost`, so the pair still reads red-versus-neutral. |
 | `.fd-set__note--warn` | Modifier: the armed erase warning. **Apply alongside `.fd-set__note`**, not instead of it — it overrides the base note's `--fd-text-mid` ink to `--fd-text`, which is the gated pair against `--fd-danger-wash`. Carries `role="alert"`, and is rendered ONLY when armed: the panel is rebuilt on every render, so the button the learner pressed is gone and the generic focus restore has no equivalent to return to — the live region is the only thing that announces the arming. |
 | `.fd-set__row` | The armed pair's two-button row. Wraps at phone width; both children stretch. The only place in the panel where two controls share a line. |

@@ -28,7 +28,7 @@ const make = (governanceBadge) => new Function('governanceBadge', `
            fdQuickTools: fdQuickTools, fdThread: fdThread, fdWeekCaseStep: fdWeekCaseStep,
            fdUnitWeek: fdUnitWeek, fdAlsoRow: fdAlsoRow, fdPilotFeedback: fdPilotFeedback,
            fdTodayPurpose: fdTodayPurpose, fdConsistency: fdConsistency, fdSetupCta: fdSetupCta,
-           FD_QUICKTOOLS_PREFERRED: FD_QUICKTOOLS_PREFERRED, fdNewCase: fdNewCase,
+           FD_QUICKTOOLS_PREFERRED: FD_QUICKTOOLS_PREFERRED, fdNewCase: fdNewCase, fdDailyPatient: fdDailyPatient,
            fdNewCaseRow: fdNewCaseRow, FD_NEWCASE_WINDOW_DAYS: FD_NEWCASE_WINDOW_DAYS,
            fdUpdatedReads: fdUpdatedReads, fdUpdatedReadRow: fdUpdatedReadRow,
            FD_UPDATED_READS_MAX: FD_UPDATED_READS_MAX };
@@ -807,6 +807,53 @@ test('the chooser, the offline receipt and the case step land where the spec put
   ];
   assert.deepEqual([...order].sort((a, b) => a - b), order, 'pilot · place · thread · Now · offline · Also · rows · chooser · week · unit · pills · record · rail');
   assert.equal((html.match(/data-test-offline/g) || []).length, 1);
+});
+
+// ---- "One patient today" -------------------------------------------------------------------------
+const PATIENTS = ['a', 'b', 'c'].map((id) => ({ id: `case-${id}`, drill: 'What do you check first?', patient: `Patient <${id}>` }));
+const withPharmacy = { ...IDX, byRef: { ...IDX.byRef, 'pharmacy.html': { ref: 'pharmacy.html', kind: 'tool', title: 'Pharmacy' } } };
+
+test('patient of the day: one per local calendar day, the same all day, and the list is walked in order', () => {
+  const on = (day, h = 9) => F.fdDailyPatient(PATIENTS, new Date(2026, 7, day, h, 30).getTime()).id;
+  assert.equal(on(10, 0), on(10, 23), 'the same patient from just after midnight to just before');
+  const ids = PATIENTS.map((p) => p.id);
+  const first = ids.indexOf(on(10));
+  assert.deepEqual([10, 11, 12, 13].map((d) => on(d)), [0, 1, 2, 3].map((n) => ids[(first + n) % 3]), 'in list order, then round again');
+  const zone = process.env.TZ;
+  process.env.TZ = 'America/New_York'; // clocks change on March 14, 2027
+  try {
+    const at = (day, h, m = 0) => F.fdDailyPatient(PATIENTS, new Date(2027, 2, day, h, m).getTime()).id;
+    assert.equal(new Set([13, 14, 15].map((day) => at(day, 12))).size, 3, 'a clock change skips and repeats nobody');
+    for (const day of [13, 14, 15]) {
+      assert.equal(at(day, 0, 5), at(day, 23, 55), 'one patient from just after local midnight to just before the next');
+      assert.notEqual(at(day, 23, 55), at(day + 1, 0, 5), 'the next one arrives at local midnight');
+    }
+  } finally {
+    if (zone === undefined) delete process.env.TZ; else process.env.TZ = zone;
+  }
+});
+
+test('patient of the day: nothing eligible or anything malformed renders nothing', () => {
+  const now = BASE_STATE.nowMs;
+  for (const bad of [null, undefined, [], {}, 'x', [null], [{ id: 'A B', drill: 'd', patient: 'p' }], [{ id: 'ok', patient: 'p' }], [{ id: 'ok', drill: 'd' }]]) {
+    assert.equal(F.fdDailyPatient(bad, now), null, JSON.stringify(bad));
+  }
+  assert.equal(F.fdDailyPatient(PATIENTS, NaN), null);
+  assert.doesNotMatch(F.fdToday(withPharmacy, s({ dailyPatients: [] })), /One patient today/);
+  assert.doesNotMatch(F.fdToday({ ...IDX, byRef: {} }, s({ dailyPatients: PATIENTS })), /One patient today/,
+    'a site that does not ship the pharmacy page offers no patient');
+});
+
+test('patient of the day: one escaped button, after the learner\'s own rows and before saved questions', () => {
+  const html = F.fdToday(withPharmacy, s({ dailyPatients: PATIENTS, alsoRows: [
+    { mark: 'due', html: '<i data-own></i>' }, { mark: 'plus', html: '<i data-saved></i>' }] }));
+  const row = html.match(/<button[^>]*data-fd-patient="(case-[abc])"[^>]*>.*?<\/button>/);
+  assert.ok(row, 'the row renders');
+  assert.match(row[0], /data-fd-open="pharmacy\.html"/);
+  assert.match(row[0], /Patient &lt;[abc]&gt;/);
+  const order = ['data-own', 'data-fd-patient', 'data-saved'].map((x) => html.indexOf(x));
+  assert.ok(order[0] > -1 && order[0] < order[1] && order[1] < order[2], String(order));
+  assert.equal((html.match(/data-fd-patient/g) || []).length, 1);
 });
 
 // ---- "New this week": the Case-of-the-Week announcement row ---------------------------------------

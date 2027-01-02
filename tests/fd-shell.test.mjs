@@ -12,7 +12,7 @@ const read = (p) => readFileSync(new URL(`${BUILD}/${p}`, import.meta.url), 'utf
 const make = new Function(`
   ${read('frontdoor/fd_data.js')}
   ${read('frontdoor/fd_shell.js')}
-  return { fdHeader: fdHeader, fdTabs: fdTabs, fdSetupRole: fdSetupRole,
+  return { fdHeader: fdHeader, fdTabs: fdTabs, fdSetupRole: fdSetupRole, fdWantsHomeScreen: fdWantsHomeScreen,
            fdSetupWeek: fdSetupWeek, fdKeyAction: fdKeyAction,
            fdThemeMode: fdThemeMode, fdThemeAttr: fdThemeAttr,
            fdAppMode: fdAppMode, fdDockModel: fdDockModel, fdDock: fdDock };
@@ -266,6 +266,39 @@ test('role and week choices are addressable by the delegated click handler', () 
   const weeks = F.fdSetupWeek({ path: { id: 'fixture', weekCount: 1 }, weeks: [{ n: 1, title: 'Foundations', theme: 't', focusCategories: [] }] }, 'Student');
   assert.match(weeks, /data-fd-week="1"/);
   assert.match(weeks, /data-fd-week="0"/, 'the browse option must be addressable too');
+});
+
+// What each browser sends, shortened to the parts that tell them apart.
+const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)';
+const SAFARI = `${IOS} Version/26.1 Mobile/15E148 Safari/604.1`;
+const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Safari/605.1.15';
+
+test('only Safari on an iPhone or iPad is sent to the Home Screen first', () => {
+  const wants = (nav, standalone = false) => F.fdWantsHomeScreen({ maxTouchPoints: 5, ...nav }, standalone);
+  assert.equal(wants({ userAgent: SAFARI }), true);
+  assert.equal(wants({ userAgent: MAC }), true, 'an iPad sends the Mac text, and has a touch screen');
+  for (const [why, nav, standalone] of [
+    ['a Mac', { userAgent: MAC, maxTouchPoints: 0 }],
+    ['the Home Screen copy', { userAgent: SAFARI, standalone: true }],
+    ['the Home Screen copy, by its display mode', { userAgent: SAFARI }, true],
+    ['Chrome there', { userAgent: `${IOS} CriOS/142.0 Mobile/15E148 Safari/604.1` }],
+    ['Firefox there', { userAgent: `${IOS} FxiOS/145.0 Mobile/15E148 Safari/605.1.15` }],
+    ['Edge there', { userAgent: `${IOS} Version/26.0 EdgiOS/142.0 Mobile/15E148 Safari/604.1` }],
+    ['a page inside another app', { userAgent: `${IOS} Mobile/15E148` }],
+    ['Android', { userAgent: 'Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0 Mobile Safari/537.36' }],
+    ['no browser details', {}],
+  ]) assert.equal(wants(nav, standalone), false, why);
+  assert.equal(F.fdWantsHomeScreen(undefined, false), false);
+});
+
+test('the Home Screen step comes before the choice, says why, and stays out of the way elsewhere', () => {
+  const roles = [{ id: 'ms3', name: 'Student', desc: 'd', hint: 'h' }], html = F.fdSetupRole(roles, true);
+  const tip = html.match(/<div class="fd-setup__home">.*?<\/div>/s)[0];
+  assert.ok(html.indexOf(tip) < html.indexOf('data-fd-role'), 'the step is above the roles');
+  assert.match(tip, /Add to Home Screen, and open it from there/);
+  assert.match(tip, /If you don’t use the library for 7 days, Safari can erase your progress/);
+  assert.doesNotMatch(tip, /<button|<a /, 'nothing to tap here: Share is in the browser');
+  assert.doesNotMatch(F.fdSetupRole(roles), /fd-setup__home/);
 });
 
 test('the role step offers a visitor a way in that is not a role choice', () => {

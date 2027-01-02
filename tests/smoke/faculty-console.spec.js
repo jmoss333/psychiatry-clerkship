@@ -2242,7 +2242,7 @@ test.describe.serial('faculty unified attestation workspace', () => {
     await fullPage.locator(TODAY_TAB).first().click();
     // Today carries the progress link twice since 2026-10-04 (the rail, and a phone copy under the
     // pills); only one is painted at any width.
-    await fullPage.locator('[data-fd-progress]:visible').click();
+    await fullPage.locator('.fd-progresscard[data-fd-progress]:visible').click();
     await expect(fullPage.locator('[data-act="studyexport"]')).toBeVisible();
     const [download] = await Promise.all([
       fullPage.waitForEvent('download', { timeout: 5_000 }),
@@ -3734,15 +3734,15 @@ test.describe('not published yet instead of Not found', () => {
 // All medication writes below terminate in a synthetic route fixture. Never use a
 // faculty credential or let an approval request reach the deployed service.
 test.describe('individual medication review', () => {
-  async function medicationFixture(page, { stale = false, needsSync = false, hostile = false, query = '' } = {}) {
-    let snapshot = syntheticMedicationSnapshot(); snapshot.needsSync = needsSync;
+  async function medicationFixture(page, { stale = false, needsSync = false, hostile = false, query = '', hold = null, snapshot = syntheticMedicationSnapshot() } = {}) {
+    snapshot.needsSync = needsSync;
     if (hostile) snapshot.registry.json.records[0].generic = '<img src=x onerror=alert(1)>';
     const posts = [];
     await page.route('**/api/attest**', async route => {
       if (route.request().method() !== 'POST') {
         await route.fulfill({ json: medicationView(snapshot, 'Synthetic Faculty') }); return;
       }
-      const body = route.request().postDataJSON(); posts.push(body);
+      const body = route.request().postDataJSON(); posts.push(body); await hold;
       if (stale) { await route.fulfill({ status: 409, json: { error: { message: 'The repository changed. Reload and review this medication again before approving.' } } }); return; }
       const next = prepareMedicationApproval(snapshot, body, 'Synthetic Faculty', '2026-01-02');
       snapshot = { ...snapshot, head: 'f'.repeat(40), registry: { ...snapshot.registry, json: next.registry } };
@@ -3800,6 +3800,106 @@ test.describe('individual medication review', () => {
     await page.reload();
     await expect(page.locator('#medication-picker')).toHaveValue(first);
     expect(fixture.posts).toHaveLength(0);
+  });
+  test('the card reads in the order learners see it, with each question beside its answer', async ({ page }) => {
+    const snapshot = syntheticMedicationSnapshot();
+    Object.assign(snapshot.registry.json.records[0], {
+      brands: ['Synthetic brand'], contraindications: ['Synthetic reason not to use it'], fdaIndications: ['Synthetic indication'],
+      boxedWarning: { present: true, summary: 'Synthetic boxed warning.' }, regulatory: { rems: true }, novelField: 'Synthetic value learners never see',
+      adverseEffects: { dangerous: [{ name: 'Synthetic danger', recognize: 'Synthetic sign.', firstMove: 'Synthetic first move.' }] },
+    });
+    await medicationFixture(page, { snapshot });
+    const card = page.locator('.as-read');
+    await expect(card.locator('h3')).toHaveText(['What it is used for', 'Do not use', 'How it works Resident depth', 'Dangerous adverse effects, and your first move',
+      'Starting and titrating Resident depth', 'Review questions, and the answer each one reveals']);
+    await expect(card.locator('.boxed')).toHaveText(['Boxed warning. Synthetic boxed warning.', 'REMS program applies.']);
+    await expect(card.getByText('Synthetic danger')).toBeVisible();
+    await expect(card.getByText('Synthetic first move.')).toBeVisible();
+    await expect(card.locator('ol > li')).toHaveText('Which synthetic field is revealed?Synthetic saved judgment.');
+    await expect(card.getByText(/^Nothing recorded, so learners see nothing for: .*Interaction traps/)).toBeVisible();
+    await expect(page.getByText('Synthetic value learners never see')).toBeHidden();
+    await page.getByText('Saved, but not on the learner card', { exact: true }).click();
+    await expect(page.getByText('Synthetic value learners never see')).toBeVisible();
+    await page.locator('#medication-picker').selectOption('synthetic-two');
+    await expect(card.getByText('No boxed warning on this card.')).toBeVisible();
+  });
+  test('after a signature, one tap opens the next card, with nothing ticked and nothing sent', async ({ page }) => {
+    const fixture = await medicationFixture(page), next = page.locator('#next-card');
+    await expect(next).toHaveText('Next to sign: Synthetic medication two');
+    await expect(page.getByText('2 left to sign')).toBeVisible();
+    await confirmMedication(page);
+    await page.getByRole('button', { name: 'Approve this medication' }).click();
+    await expect(page.getByText('1 left to sign')).toBeVisible();
+    await expect(next).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#medication-heading')).toHaveText('Synthetic medication two');
+    await expect(page.locator('#medication-heading')).toBeFocused();
+    await expect(page).toHaveURL(/\?drug=synthetic-two$/);
+    await expect(page.getByRole('link', { name: /Open commit receipt/ })).toHaveCount(0);
+    for (const box of await page.locator('[data-confirm]').all()) await expect(box).not.toBeChecked();
+    await expect(page.getByRole('button', { name: 'Approve this medication' })).toBeDisabled();
+    expect(fixture.posts.map(post => post.id)).toEqual(['synthetic-one']);
+    await confirmMedication(page);
+    await page.getByRole('button', { name: 'Approve this medication' }).click();
+    await expect(page.getByText('Every card that can be signed is signed.')).toBeVisible();
+    await expect(next).toHaveCount(0);
+  });
+  test('a signed card comes back when its label or its questions change after the signature', async ({ page }) => {
+    const signed = () => {
+      const start = syntheticMedicationSnapshot(), card = medicationView(start, 'Synthetic Faculty').items[0];
+      const confirmations = { card: true, sources: true, retrieval: true, labelEvidence: true };
+      const { registry } = prepareMedicationApproval(start, { action: 'pharmacy.attest', id: card.id, head: start.head, revision: card.revision, confirmations }, 'Synthetic Faculty', '2026-01-02');
+      return { ...start, registry: { ...start.registry, json: registry } };
+    };
+    const change = {
+      nothing: () => {},
+      label: s => { s.pins.json.agents['synthetic-one'].version = 2; },
+      questions: s => { s.registry.json.records[0].retrieval[0].revealFrom = ['mechanism']; },
+      'nothing, signed before label versions were saved': s => { delete s.registry.json.records[0].facultyReview.labelEvidence; },
+      'label, signed before label versions were saved': s => { const review = s.registry.json.records[0].facultyReview; delete review.labelEvidence; review.lastReviewed = '2025-12-31'; },
+    };
+    for (const [name, apply] of Object.entries(change)) {
+      await page.unrouteAll(); await page.goto('/medications.html'); await page.evaluate(() => sessionStorage.clear());
+      const snapshot = signed(); apply(snapshot); await medicationFixture(page, { snapshot, query: '?drug=synthetic-two' });
+      const what = name.split(',')[0], first = page.locator('#medication-picker option').first();
+      if (what === 'nothing') {
+        await expect(first, name).toHaveText('Synthetic medication one — card reviewed');
+        await expect(page.getByText('1 left to sign'), name).toBeVisible();
+        await expect(page.locator('#next-card'), name).toHaveCount(0);
+        continue;
+      }
+      await expect(first, name).toHaveText(`Synthetic medication one — sign again, ${what} changed`);
+      await expect(page.getByText('2 left to sign'), name).toBeVisible();
+      await page.locator('#next-card').click();
+      await expect(page.getByText(`Sign again: the ${what} changed after this card was signed`), name).toBeVisible();
+    }
+  });
+  test('no other card can be opened while a signature is being saved', async ({ page }) => {
+    let release; const fixture = await medicationFixture(page, { hold: new Promise(resolve => { release = resolve; }) });
+    await confirmMedication(page);
+    await page.getByRole('button', { name: 'Approve this medication' }).click();
+    await expect.poll(() => fixture.posts.length).toBe(1);
+    await expect(page.locator('#next-card')).toBeDisabled();
+    await expect(page.locator('#medication-picker')).toBeDisabled();
+    await expect(page.locator('#medication-heading')).toHaveText('Synthetic medication one');
+    release();
+    await expect(page.locator('#next-card')).toBeEnabled();
+    await expect(page.getByRole('link', { name: 'Open commit receipt for Synthetic medication one' })).toBeVisible();
+  });
+  test('the next card follows the signing order, skips one that cannot be signed yet, and comes back to one passed over', async ({ page }) => {
+    const snapshot = syntheticMedicationSnapshot(), [record] = snapshot.registry.json.records;
+    const [pin] = Object.values(snapshot.pins.json.agents), [receipt] = Object.values(snapshot.receipt.json.agents);
+    const ids = ['not-in-the-order', 'lorazepam', 'valproate', 'sertraline', 'haloperidol'];
+    snapshot.registry.json.records = ids.map(id => ({ ...structuredClone(record), id, generic: id }));
+    snapshot.receipt.json.agents = Object.fromEntries(ids.map(id => [id, structuredClone(receipt)]));
+    snapshot.pins.json.agents = Object.fromEntries(ids.filter(id => id !== 'lorazepam').map(id => [id, structuredClone(pin)]));
+    await medicationFixture(page, { snapshot, query: '?drug=haloperidol' });
+    await expect(page.getByText('4 left to sign')).toBeVisible();
+    for (const id of ['sertraline', 'valproate', 'not-in-the-order', 'haloperidol']) {
+      await expect(page.locator('#next-card')).toHaveText(`Next to sign: ${id}`);
+      await page.locator('#next-card').click();
+      await expect(page.locator('#medication-heading')).toHaveText(id);
+    }
   });
   test('a link to a medication that is not on the list says so and never shows its text as markup', async ({ page }) => {
     await medicationFixture(page, { query: '?drug=%3Cimg%20src%3Dx%3E' });

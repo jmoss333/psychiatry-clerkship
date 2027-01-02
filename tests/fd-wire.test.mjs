@@ -24,6 +24,7 @@ const CUR = JSON.parse(readFileSync(new URL('../curriculum.json', import.meta.ur
 
 // eslint-disable-next-line no-new-func
 const buildMake = (wireSrc) => new Function('localStorage', `${phase}\n${state}\n${readingPlace}\n${toolPins}\n${data}\n${careNavigator}\n${offline}\n${today}\n${block}\n${reader}\n${shell}\n${practice}\n${path}\n${search}\n${wireSrc}\nreturn {
+  fdSave: fdSave,
   fdResolveState: fdResolveState,
   fdDispatch: fdDispatch,
   fdIsTypingTarget: fdIsTypingTarget,
@@ -571,6 +572,7 @@ test('role, tab, back, home, search, change-week, progress, theme, tool layout, 
     route: '/', history: 'replace', effect: null,
   });
   assert.equal(F.fdDispatch({ 'data-fd-progress': '' }, {}, roleContext).effect.type, 'open-progress');
+  assert.deepEqual(F.fdDispatch({ 'data-fd-progress': 'plan' }, {}, roleContext).effect, { type: 'open-progress', view: 'plan' });
   assert.deepEqual(
     F.fdDispatch({ 'data-fd-theme': 'light' }, { theme: 'dark' }, roleContext).effect,
     { type: 'set-theme', mode: 'light' },
@@ -5416,9 +5418,9 @@ test('"/" focuses the Library filter instead of opening Search; ⌘K still opens
 
 // ---- Landing: FD_LANDING_VIEW (owner decision 2026-10-08) ------------------------------------
 // The end of first-run setup (the role choice, plus the week step where there is one) and the
-// brand/Home button open Library -> Essentials. A returning learner's bare visit, every deep link,
-// reloads and Back/Forward keep their own rules. E is the Essentials-first build, T the Today-first
-// build a revert restores; SHIPPED_LANDING is the only reading of the shipped value.
+// brand/Home button open Library -> Essentials, or Today. A returning learner's bare visit, every deep
+// link, reloads and Back/Forward keep their own rules. E is the Essentials-first build, T the Today-first
+// one; SHIPPED_LANDING is the only reading of the shipped value.
 
 const SETUP_CTX = { search: '', index: { weeks: FOUR_INDEX.weeks }, nowMs: new Date(2026, 7, 12).getTime() };
 const returning = {
@@ -5426,10 +5428,10 @@ const returning = {
   tab: 'path', openId: 'saved.md', fromTab: 'path', scrollPos: 420,
 };
 
-test('landing: the shipped build is Essentials-first, from ONE build-time constant', () => {
-  // THE line that flips with the constant. Revert = set FD_LANDING_VIEW to 'today' in fd_wire.js
-  // and this expectation to 'today'; nothing else in this file reads the shipped value.
-  assert.equal(SHIPPED_LANDING, 'essentials');
+test('landing: the shipped build is Today-first, from ONE build-time constant', () => {
+  // THE line that flips with the constant. Revert = set FD_LANDING_VIEW to 'essentials' in fd_wire.js
+  // and this expectation with it; nothing else in this file reads the shipped value.
+  assert.equal(SHIPPED_LANDING, 'today');
   assert.equal(wire.split('var FD_LANDING_VIEW').length - 1, 1, 'declared exactly once');
   assert.equal(wire.split(/FD_LANDING_VIEW\s*=[^=]/).length - 1, 1, 'assigned exactly once');
   assert.equal(wire.split('FD_LANDING_VIEW===').length - 1, 1, 'read in one place (fdLandsOnEssentials)');
@@ -5724,6 +5726,86 @@ test('collateral task choices open the workflow or the scoped communication case
   assert.ok(!workflow.has('guideFind') && !workflow.has('case'));
   const normal = F.fdDispatch({ 'data-fd-open': 'communication-practice.html' }, {}, search);
   assert.equal(new URLSearchParams(normal.route).has('case'), false);
+});
+
+test('the patient of the day opens the pharmacy drill on that patient, and the id goes nowhere else', () => {
+  const routes = new Function(wire + ';return {resource:fdResourceRequest,tab:fdRouteForTab};')();
+  const open = (attrs, context = {}) => F.fdDispatch(attrs, context, { ...roleContext, tab: 'today' }).route;
+  const patient = open({ 'data-fd-open': 'pharmacy.html', 'data-fd-patient': 'lithium-tsh' });
+  assert.deepEqual(new URLSearchParams(patient).getAll('patient'), ['lithium-tsh']);
+  const frame = (ref, url) => new URLSearchParams(routes.resource(ref, url).frameSuffix);
+  assert.equal(frame('pharmacy.html', patient).get('patient'), 'lithium-tsh');
+  assert.equal(frame('mse.html', patient).has('patient'), false);
+  for (const url of [patient + '&patient=other', '?tool=pharmacy.html&patient=%3Cb%3E', '?tool=pharmacy.html&patient=']) {
+    assert.equal(frame('pharmacy.html', url).has('patient'), false, url);
+  }
+  assert.equal(new URLSearchParams(routes.tab('library', patient)).has('patient'), false);
+  assert.equal(new URLSearchParams(open({ 'data-fd-open': 'pharmacy.html' }, { search: patient })).has('patient'), false);
+  for (const attrs of [{ 'data-fd-open': 'mse.html', 'data-fd-patient': 'lithium-tsh' }, { 'data-fd-open': 'pharmacy.html', 'data-fd-patient': 'a&b=c' }]) {
+    assert.equal(new URLSearchParams(open(attrs)).has('patient'), false, JSON.stringify(attrs));
+  }
+});
+
+test('Today’s five opens the practice bank on the day’s set, and the next page opens without it', () => {
+  const routes = new Function(wire + ';return {resource:fdResourceRequest,tab:fdRouteForTab,five:fdFiveRoute};')();
+  const bank = 'question-bank-practice.html';
+  const open = (attrs, context = {}) => F.fdDispatch(attrs, context, { ...roleContext, tab: 'today' }).route;
+  const five = open({ 'data-fd-open': bank, 'data-fd-five': '1' });
+  assert.equal(five, `?tool=${bank}&five=1`);
+  const frame = (ref, url) => new URLSearchParams(routes.resource(ref, url).frameSuffix);
+  assert.equal(frame(bank, five).get('five'), '1');
+  assert.equal(routes.five(bank, five), true);
+  assert.equal(frame('mse.html', five).has('five'), false);
+  for (const url of [`${five}&five=1`, `?tool=${bank}&five=2`, `?tool=${bank}`]) {
+    assert.equal(frame(bank, url).has('five'), false, url);
+    assert.equal(routes.five(bank, url), false, url);
+  }
+  assert.equal(routes.five('mse.html', '?tool=mse.html&five=1'), false);
+  assert.equal(new URLSearchParams(routes.tab('library', five)).has('five'), false);
+  assert.equal(open({ 'data-fd-open': bank }, { search: five }), `?tool=${bank}`, 'the bank itself, opened next, is the bank');
+  assert.equal(new URLSearchParams(open({ 'data-fd-open': 'mse.html', 'data-fd-five': '1' })).has('five'), false);
+});
+
+test('the next visit opens on Today after the day\'s five, and in the practice bank after the bank', () => {
+  const bank = 'question-bank-practice.html', ls = memStorage(), LocalF = make(ls);
+  const location = { href: 'https://example.test/', pathname: '/', search: '' }, memory = memoryHistory(location);
+  const h = fakeHarness({ ...roleContext, screen: 'app', tab: 'today', openId: null }, { F: LocalF, location, history: memory.history });
+  memory.bind(h.windowHandlers.popstate);
+  const next = () => LocalF.fdResolveState('https://example.test/', { ...roleContext, ...JSON.parse(ls.getItem('cw_frontdoor_v1')) });
+  h.controller.dispatch({ 'data-fd-open': bank, 'data-fd-five': '1' });
+  assert.equal(h.controller.getState().openId, bank, 'it is open now');
+  assert.equal(next().openId, undefined);
+  assert.equal(next().tab, 'today');
+  h.controller.dispatch({ 'data-fd-open': bank });
+  assert.equal(next().openId, bank, 'the bank itself comes back, as any page does');
+  memory.go(-1);
+  assert.equal(h.controller.getState().openId, bank);
+  assert.equal(next().openId, undefined, 'Back to the five is the five again');
+  memory.go(1);
+  assert.equal(next().openId, bank);
+  h.controller.dispatch({ 'data-fd-open': bank, 'data-fd-five': '1' });
+  h.controller.dispatch({ 'data-fd-open': 'saved.md' });
+  assert.equal(next().openId, 'saved.md');
+  // The address alone says it too: a shared link, a reload.
+  const linked = LocalF.fdResolveState(`https://example.test/?tool=${bank}&five=1`, roleContext);
+  assert.equal(linked.openId, bank);
+  LocalF.fdSave(linked);
+  assert.equal(next().openId, undefined);
+  LocalF.fdSave(LocalF.fdResolveState(`https://example.test/?tool=${bank}`, roleContext));
+  assert.equal(next().openId, bank);
+});
+
+test('what Today opens on is saved before the page and the panel redraw', () => {
+  const ls = memStorage(), redraws = [];
+  const h = fakeHarness({ ...roleContext, sheet: 'settings' }, { F: make(ls),
+    renderTransient: (_state, detail) => redraws.push({ saved: ls.dump().cw_home_v1, page: detail.surfaces.base, panel: detail.surfaces.overlay }) });
+  for (const [value, saved] of [['classic', 'classic'], ['five', 'five'], ['anything', 'five']]) {
+    const result = F.fdDispatch({ 'data-fd-homepage': value }, {}, { ...roleContext, sheet: 'settings' });
+    assert.deepEqual(result, { patch: {}, route: null, effect: { type: 'set-homepage', page: saved } });
+    h.rootHandlers.click({ target: actionTarget({ 'data-fd-homepage': value }), preventDefault() {} });
+    assert.deepEqual(redraws.at(-1), { saved, page: true, panel: true });
+  }
+  assert.equal(redraws.length, 3);
 });
 
 test('the rounds search shortcut launches a generic rehearsal and scopes it to this opening', () => {

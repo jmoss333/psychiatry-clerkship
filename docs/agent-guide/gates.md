@@ -129,6 +129,12 @@ cd tests/smoke && npm ci && npx playwright test
   governance suites. Write the fixture; never assert a live count. The inverse also holds — a
   test that passes only while a backlog exists retires itself silently when the backlog clears.
 
+### A test's "future" date must stay in the future — [report: bin/expiring_tests.py]
+- Write a date that must be in the future as `2099-01-01`, or freeze the clock. On 2027-01-01 a
+  browser test whose future date was `2027-01-01` expired, and every pull request went red until it
+  was fixed. Each Sunday `maintenance-expiring-tests.yml` runs the suites 60 days ahead and names
+  any test that will fail. It reports through the escalation issue and blocks nothing.
+
 ### An optional flag every test passes and production never passes is an untested production path — [judgment]
 - **An optional flag every test passes and production never passes is an untested production
   path.** `sync_findings.py --out-dir` was documented "used by tests", had no default, and #711
