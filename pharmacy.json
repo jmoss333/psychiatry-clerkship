@@ -3557,7 +3557,7 @@
         "Gastric retention",
         "Untreated narrow-angle glaucoma",
         "Moderate or severe hepatic impairment",
-        "Past hypersensitivity to trospium"
+        "Past hypersensitivity to xanomeline–trospium or to trospium alone"
       ],
       "boxedWarning": {
         "present": false
@@ -3605,7 +3605,7 @@
           {
             "name": "Urinary retention",
             "recognize": "Hesitancy, weak stream, incomplete emptying or painful urination; more likely in older adults and men with an enlarged prostate.",
-            "firstMove": "Tell the team today; reduce, stop or refer to urology as they decide."
+            "firstMove": "Cannot pass urine, or only drops: tell the senior now, with or without pain. Hesitancy or a weak stream, but still emptying: tell the team today; they reduce, stop or refer to urology."
           },
           {
             "name": "Liver or biliary injury",
@@ -3655,7 +3655,7 @@
         "What will you ask about each day?"
       ],
       "familyExplainer": {
-        "text": "This medicine treats schizophrenia in a different way from older ones. Upset stomach is common at first. Take it on an empty stomach. Tell the team right away about trouble passing urine, yellow skin or eyes, or swelling of the face or lips."
+        "text": "This medicine treats schizophrenia in a different way from older ones. Upset stomach is common at first. Take it on an empty stomach. Tell the team right away about trouble passing urine, or yellow skin or eyes. Swelling of the face, lips, tongue or throat is an emergency. Get help at once."
       },
       "evidenceIds": [
         "fabiano-2025-xanomeline-trospium-meta",
@@ -4759,7 +4759,7 @@
       "interactions": {
         "cyp": {},
         "keyTraps": [
-          "Heart failure, conduction disease, ventricular arrhythmia, a channelopathy such as Brugada syndrome, or important ischemic, valvular or congenital heart disease: the label warns lamotrigine could cause serious arrhythmia. Other sodium channel blockers may add to the risk.",
+          "Heart failure, conduction disease, ventricular arrhythmia, a channelopathy such as Brugada syndrome, important ischemic, valvular or congenital heart disease, or several risk factors for coronary artery disease: the label warns lamotrigine could cause serious arrhythmia or death. Weigh the benefit against that risk first, with your attending. Other sodium channel blockers may add to the risk.",
           "Valproate raises lamotrigine levels \u2014 slower titration",
           "Estrogen-containing contraceptives lower levels",
           "Enzyme inducers (carbamazepine) lower levels"
@@ -5278,7 +5278,7 @@
       "contraindications": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
         "Starting an MAOI within 5 weeks of stopping fluoxetine",
-        "With pimozide or thioridazine"
+        "With pimozide or thioridazine. Also no thioridazine within 5 weeks of stopping fluoxetine"
       ],
       "boxedWarning": {
         "present": true,
@@ -6396,9 +6396,9 @@
       },
       "fdaIndications": [
         "Major depressive disorder",
-        "Generalized anxiety disorder",
-        "Social anxiety disorder",
-        "Panic disorder"
+        "Generalized anxiety disorder (extended-release form)",
+        "Social anxiety disorder (extended-release form)",
+        "Panic disorder (extended-release form)"
       ],
       "contraindications": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
