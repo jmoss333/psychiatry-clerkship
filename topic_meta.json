@@ -4495,11 +4495,11 @@
     "read": 8,
     "tldr": "The strongest inpatient evidence: environmental safety checklists cut inpatient suicide 67%; brief CBT (up to 4 sessions) reduces post-discharge attempts 60% (NNT 7); family psychoeducation cuts 12-month relapse (OR 0.18); antipsychotics have not been shown to shorten delirium.",
     "points": [
-      "MIND-USA (n=566) and AID-ICU (n=1,000) both found no benefit for antipsychotics vs. placebo on their primary outcomes — the APA's 2025 delirium guideline recommends that antipsychotics not be used to prevent delirium or hasten its resolution.",
+      "MIND-USA (n=566) and AID-ICU (n=1,000) both found no significant benefit for antipsychotics vs. placebo on their primary outcomes — the APA's 2025 delirium guideline recommends that antipsychotics not be used to prevent delirium or hasten its resolution.",
       "The VHA MHEOCC environmental safety checklist produced a 67% reduction in the inpatient suicide rate — ligature point removal is the single strongest structural inpatient suicide prevention intervention.",
       "An outpatient visit attended within 7 days of discharge was associated with lower suicide risk over the next six months in a Medicaid youth cohort (adjusted RR 0.44), so book a dated appointment before discharge; family–staff involvement during admission was associated with higher odds of making that visit (adjusted OR 2.79)."
     ],
-    "cant": "Antipsychotics for non-withdrawal delirium — the MIND-USA and AID-ICU trials showed no benefit; reserve them for severe hyperactive delirium refractory to non-pharmacological bundles.",
+    "cant": "Antipsychotics for non-withdrawal delirium — neither ICU trial (MIND-USA, AID-ICU) found a significant improvement in its main outcome; reserve them for severe hyperactive delirium refractory to non-pharmacological bundles.",
     "quiz": {
       "q": "A 72-year-old develops hyperactive delirium 2 days after hip surgery. The surgical team asks whether starting haloperidol is appropriate. What does the strongest evidence support?",
       "o": [
@@ -4510,14 +4510,14 @@
           "t": "A low-dose atypical antipsychotic is preferred over haloperidol for delirium because it is better tolerated"
         },
         {
-          "t": "Non-pharmacological multicomponent bundles are first-line; antipsychotics showed no benefit in MIND-USA and AID-ICU and should be reserved for severe refractory hyperactive symptoms",
+          "t": "Non-pharmacological multicomponent bundles are first-line; neither ICU trial of antipsychotics (MIND-USA, AID-ICU) found a significant improvement in its main outcome, so reserve them for severe refractory hyperactive symptoms",
           "c": true
         },
         {
           "t": "Benzodiazepines are the evidence-based first choice for non-withdrawal delirium"
         }
       ],
-      "why": "MIND-USA showed no benefit for antipsychotics vs. placebo on days alive without delirium or coma, and AID-ICU showed none on days alive and out of the hospital at 90 days; the APA's 2025 delirium guideline recommends that antipsychotics not be used to prevent delirium or hasten its resolution. Multicomponent non-pharmacological bundles (HELP-based) reduced incident delirium by 53%. Benzodiazepines are reserved for alcohol/benzo withdrawal delirium — they worsen non-withdrawal delirium."
+      "why": "In MIND-USA, antipsychotics did not significantly improve days alive without delirium or coma vs. placebo. In AID-ICU, haloperidol did not significantly improve days alive and out of the hospital at 90 days; the APA's 2025 delirium guideline recommends that antipsychotics not be used to prevent delirium or hasten its resolution. Multicomponent non-pharmacological bundles (HELP-based) reduced incident delirium by 53%. Benzodiazepines are reserved for alcohol/benzo withdrawal delirium — they worsen non-withdrawal delirium."
     },
     "cta": {
       "label": "Open the Acute Consult module",
@@ -6830,23 +6830,23 @@
     ],
     "cant": "Don't handle it alone, don't contact the family yourself, and don't stop asking other patients about suicide.",
     "quiz": {
-      "q": "The day after a patient died by suicide, his sister calls the unit and reaches the student. What should the student do?",
+      "q": "The day after a patient died by suicide, a caller says she is his sister, and the student picks up. What should the student do?",
       "o": [
         {
           "t": "Explain what the team thinks went wrong"
         },
         {
-          "t": "Say sorry for her loss and get the attending to speak with her now",
+          "t": "Offer warmly to connect her with the attending now, and confirm nothing about him",
           "c": true
         },
         {
           "t": "Say that privacy rules prevent anyone from speaking with her"
         },
         {
-          "t": "Take a message and raise it at next week's team meeting"
+          "t": "Tell her how sorry the team is that he died, then get the attending"
         }
       ],
-      "why": "Most families want contact with the psychiatrist, and the attending leads that conversation. The student offers condolences, connects the caller promptly, and does not guess at reasons."
+      "why": "Most families want contact with the psychiatrist, and the attending leads that conversation. You can't tell who is calling or what she has been told, and a condolence can be how she learns of the death. So be warm, confirm nothing, and connect her now. If she tells you he has died, be kind without confirming it: \"This sounds so hard. I'll get Dr. Lee for you right now.\""
     },
     "cta": {
       "label": "Review Suicide Risk & Safety Planning",
@@ -6865,7 +6865,7 @@
     "clinicalWorkflow": {
       "ask": "How are you, and who are you talking to today? Who else on the unit knew him?",
       "safety": "Ask the other patients about suicidal thoughts as directly as before, and tell the nurse about anyone who has changed.",
-      "say": "I'm so sorry. Dr. Lee wants to talk with you herself. May I get her now?",
+      "say": "Thank you for calling. I can connect you with Dr. Lee, the attending. May I put you through now?",
       "rounds": "Name who has been told, which patients are most affected, and who is checking on each person on the team.",
       "exam": "After a patient's suicide, clinicians tend to practice more defensively; supervision helps with the next risk decisions.",
       "actions": [
