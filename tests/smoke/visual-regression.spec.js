@@ -73,6 +73,9 @@ async function seedResident(page, tab = 'today') {
   await page.clock.setFixedTime(FROZEN_NOW);
   await page.addInitScript(({ initialTab }) => {
     localStorage.setItem('cw_rotation_start', '2026-08-17');
+    // The Today pictures are of the earlier page, which Settings brings back ("The week first"). Today's
+    // five gets its own pictures from the "Collect visual baselines" workflow once its look is settled.
+    localStorage.setItem('cw_home_v1', 'classic');
     localStorage.setItem('cw_frontdoor_v1', JSON.stringify({
       role: 'pgy1', tab: initialTab, viewWeek: 1,
     }));
@@ -208,6 +211,7 @@ for (const site of ['ms3', 'res']) {
           await page.clock.setFixedTime(FROZEN_NOW);
           await page.addInitScript(role => {
             localStorage.setItem('cw_rotation_start', '2026-08-17');
+            localStorage.setItem('cw_home_v1', 'classic'); // the same page as the resident Today picture above
             localStorage.setItem('cw_frontdoor_v1', JSON.stringify({ role, tab: 'today', viewWeek: 1 }));
             localStorage.setItem('cw_theme', 'light');
           }, site === 'ms3' ? 'student' : 'pgy1');

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { LANDING, TODAY_TAB } from './landing.js';
+import { LANDING, TODAY_TAB, openFold } from './landing.js';
 
 // Ward question capture: the phone dock and desktop global launcher give every learner route
 // one visible way to open the same device-local dialog. Today also owns the triage card.
@@ -121,6 +121,8 @@ test('a saved question survives reload and reaches the home triage card', async 
   await expect(page.locator('.cap-list li')).toHaveCount(1);
   await page.locator('#capCancel').click();
   await page.reload();
+  await expect(page.locator('[data-today-fold="more"]')).toContainText('1 saved question');
+  await openFold(page, 'more');
   const card = page.locator('.fd-capture', { hasText: 'Questions from the unit' });
   await expect(card).toBeVisible();
   await expect(card).toContainText('why clozapine and not another antipsychotic');
@@ -156,6 +158,7 @@ test('route: saving persists the question before any optional route', async ({ p
   expect(stored).toMatchObject({ text: 'How should I distinguish delirium from psychosis?', route: null, state: 'open' });
   await page.locator('#capCancel').click();
   await page.reload();
+  await openFold(page, 'more');
   const card = page.locator('.fd-capture:visible');
   await expect(card.locator('.fd-capture__question')).toHaveText('How should I distinguish delirium from psychosis?');
   await card.locator('.fd-capture__new').click();
@@ -205,8 +208,10 @@ test('route: selecting an active destination clears it and restores the Today re
   await expect(inbox(page).locator('.cap-list__status')).toHaveText('Unrouted');
   expect((await savedItems(page))[0].route).toBeNull();
   await inbox(page).locator('#capCancel').click();
+  await openFold(page, 'more');
   await expect(page.locator('.fd-capture:visible .fd-capture__question')).toHaveText('A question to take on rounds?');
   await page.reload();
+  await openFold(page, 'more');
   await expect(page.locator('.fd-capture:visible .fd-capture__question')).toHaveText('A question to take on rounds?');
   await captureLauncher(page).click();
   await expect(inbox(page).locator('.cap-list__status')).toHaveText('Unrouted');
@@ -320,10 +325,12 @@ test('route: reload retains the oldest unrouted question on Today and View all r
     ],
   })));
   await page.goto('/');
+  await openFold(page, 'more');
   const card = page.locator('.fd-capture:visible');
   await expect(card.locator('.fd-capture__question')).toHaveText('Oldest open question?');
   await expect(card.locator('.fd-capture__new')).toHaveText('View all 3');
   await page.reload();
+  await openFold(page, 'more');
   await expect(card.locator('.fd-capture__question')).toHaveText('Oldest open question?');
   await card.locator('.fd-capture__new').click();
   await expect(inbox(page).locator('.cap-list li')).toHaveCount(3);

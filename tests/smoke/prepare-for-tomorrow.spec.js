@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { pinVisualGovernance } from './governance-fixture.js';
+import { openFold } from './landing.js';
 
 const REF='prepare-for-tomorrow.html';
 const TASKS={interview:'Interview a new patient',rounds:'Present on rounds',note:'Write a progress note'};
@@ -80,7 +81,7 @@ for(const size of [{width:390,height:844},{width:1280,height:800}]){
 
 test('one Today invitation and one selected Essentials launch, plus full catalog',async({page},info)=>{
   test.skip(resident(info),'Resident absence is verified separately.');
-  await seed(page);await reviewed(page);await page.goto('/?tab=today');
+  await seed(page);await reviewed(page);await page.goto('/?tab=today');await openFold(page,'more');
   await expect(page.locator('.fd-prepare')).toHaveCount(1);
   await expect(page.locator('.fd-prepare [data-fd-open]')).toHaveCount(1);
   await page.locator('.fd-prepare [data-fd-open]').click();
@@ -124,6 +125,7 @@ test('optional reading, Back and reload keep selection and unfinished study work
   test.skip(resident(info),'MS3-only guide.');
   const now=Date.now();await page.clock.setFixedTime(new Date(now));await seed(page,stores(now));await reviewed(page);
   await page.goto('/?tab=today');
+  await openFold(page,'more');
   await expect(page.locator('.fd-block.is-live')).toBeVisible();
   const before=await preserved(page);
   await page.locator('.fd-prepare [data-fd-open]').click();
