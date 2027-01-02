@@ -401,11 +401,11 @@
       "kind": "clinical",
       "level": "moderate"
     },
-    "at": "2026-12-11",
+    "at": "2027-01-02",
     "by": "Joshua Moss, MD",
     "note": "Re-attested 2026-09-17 (recorded on the owner's approval of #565, issue comment 2026-09-17): Dana's direct suicide question discloses at any rapport and an earlier flag never blocks it; the local draft overlay that carried that policy is retired into the reviewed pack; debrief states that asking early was right. Dana's pack facultyReview.lastReviewed advanced to 2026-09-17 in the same change. Prior: 2026-09-09 (WP-5m chain, F1-F5 / D16(2)).",
-    "contentHash": "6ea62dd20deaeb0ef0f1e0487bb94c7b401f3869",
-    "clinicalHash": "0f01ac4f0c16004096f8c3b5c8366cac25b42232"
+    "contentHash": "43bbbb7de46c874cd1c1d6f40e08d73c48d6bf3e",
+    "clinicalHash": "c5734903f3513bbcdb51ff0eb0ab772a85c1e3c2"
   },
   "welcome.md": {
     "status": "reviewed",
