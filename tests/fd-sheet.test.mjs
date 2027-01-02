@@ -207,6 +207,8 @@ function liveShellBoundary(index, topicMeta, templateHtml) {
     // subject is protocol failure copy, and no assertion here depends on its contents.
     var FD_ROLES=[{id:'student',name:'Core rotation'}];
     var facultyPreviewRequest=null, location={search:''};
+    // No question list: Settings then has no "Today" choice, as on a page built without Today's five.
+    var FD_CORE_QUESTIONS=null;
     // The browser globals fdLiveState reads, stubbed the same way location is. An empty window
     // is the shipped case rather than a degenerate one: analytics.js is injected only where
     // CLERKSHIP_ANALYTICS named the site, so on today's builds there is no cwAnalytics and the

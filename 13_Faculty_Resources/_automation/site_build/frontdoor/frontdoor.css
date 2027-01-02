@@ -253,6 +253,8 @@
 .fd-pilot__more{min-height:var(--fd-target-min);display:inline-flex;align-items:center;list-style:none;cursor:pointer;color:var(--fd-teal-deep);font-weight:700}
 .fd-pilot__more::-webkit-details-marker{display:none}
 .fd-pilot__copy{flex:1 0 100%;order:9;padding:var(--fd-space-2) 0 var(--fd-space-3)}
+.fd-pilot>.fd-pilot__copy{order:0;padding:0}
+.fd-today__main>.fd-pilot{padding-block:var(--fd-space-6)}
 .fd-pilot__copy p{margin:0;color:var(--fd-text-mid);font-size:var(--fd-font-sm);line-height:1.45}
 .fd-pilot__button{margin-left:auto;min-height:var(--fd-target-min);padding:0;border:0;background:transparent;color:var(--fd-teal-deep);font:inherit;font-size:var(--fd-font-sm);font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 .fd-pilot__button:hover{color:var(--fd-text)}
@@ -440,7 +442,7 @@
   background:var(--fd-surface);border:1px solid var(--fd-line);border-top:3px solid var(--fd-teal);
   border-radius:var(--fd-radius-lg);box-shadow:var(--fd-shadow-card);
 }
-.fd-now__cta,.fd-continue__cta,.fd-setupcta__cta,.fd-now .fd-due__action,.fd-now .fd-lastread__action,.fd-now .fd-resume__link>span:last-child,.fd-now .fd-btn--primary{
+.fd-now__cta,.fd-five__go,.fd-continue__cta,.fd-setupcta__cta,.fd-now .fd-due__action,.fd-now .fd-lastread__action,.fd-now .fd-resume__link>span:last-child,.fd-now .fd-btn--primary{
   display:inline-flex;align-items:center;justify-content:center;min-height:var(--fd-target-touch);margin:0;padding:12px 22px;
   border:1px solid var(--fd-teal);border-radius:var(--fd-radius-sm);background:var(--fd-teal);color:var(--fd-on-accent);
   font-family:inherit;font-size:var(--fd-font-base);font-weight:600;line-height:1.2;white-space:nowrap;box-shadow:none;
@@ -3384,6 +3386,42 @@ a.fd-set__link:hover{text-decoration:underline;text-underline-offset:3px}
 .fd-unit__handoff strong{color:var(--fd-text)}
 .fd-unit__open{display:inline-flex;min-height:var(--fd-target-touch);color:var(--fd-teal-deep);text-decoration:none}
 .fd-unit__open:hover{text-decoration:none}
+
+/* ═══ Today's five (January 2027) ════════════════════════════════════════════ */
+/* One card with one button, then plain rows: what the page opens on unless this browser asked for the
+ * earlier one. The card takes the Now card's shell and its button. Once the five are done it goes quiet
+ * and the Now card follows. The last two rows are native <details>; the earlier page is inside them. */
+.fd-five{margin:0;padding:var(--fd-space-10);background:var(--fd-surface);border:1px solid var(--fd-line);border-top:3px solid var(--fd-teal);border-radius:var(--fd-radius-lg);box-shadow:var(--fd-shadow-card)}
+.fd-five__title{margin:0;font-family:var(--fd-font-face-head);font-weight:700;font-size:var(--fd-font-3xl);line-height:1.15;letter-spacing:-.01em;color:var(--fd-text)}
+.fd-five__line{margin:var(--fd-space-4) 0 var(--fd-space-7);font-size:var(--fd-font-lg);line-height:1.4;color:var(--fd-text-mid)}
+.fd-five__go{min-width:240px;min-height:56px;font-size:var(--fd-font-lg);cursor:pointer}
+.fd-five__go:hover{box-shadow:var(--fd-shadow-lift)}
+.fd-five__note{margin:var(--fd-space-5) 0 0;font-size:var(--fd-font-sm);line-height:1.4;color:var(--fd-text-dim)}
+.fd-five.is-done{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--fd-space-6);padding:var(--fd-space-7);border-top:1px solid var(--fd-line);box-shadow:none}
+.fd-five.is-done .fd-five__title{font-size:var(--fd-font-xl)}
+.fd-five.is-done .fd-five__line{margin:var(--fd-space-2) 0 0;font-size:var(--fd-font-base)}
+.fd-five.is-done .fd-five__more{grid-column:2;grid-row:1 / span 2;min-height:var(--fd-target-touch)}
+.fd-five.is-done .fd-five__note{grid-column:1 / -1;margin-top:var(--fd-space-2)}
+.fd-five__done{margin-left:var(--fd-space-3);font-family:var(--fd-font-face);font-size:var(--fd-font-sm);font-weight:700;letter-spacing:0;color:var(--fd-teal-deep);white-space:nowrap}
+.fd-five+.fd-now{margin-top:var(--fd-space-9)}
+.fd-homerows{margin:var(--fd-space-9) 0;border-bottom:1px solid var(--fd-line)}
+.fd-homerows>.fd-alsolist{margin:0}
+.fd-homerow{display:flex;align-items:center;gap:var(--fd-space-6);width:100%;min-height:var(--fd-target-touch);margin:0;padding:var(--fd-space-6) var(--fd-space-1);border:0;border-top:1px solid var(--fd-line);background:transparent;color:var(--fd-text);font:inherit;text-align:left;list-style:none;cursor:pointer}
+.fd-homerow::-webkit-details-marker{display:none}
+.fd-homerow:hover{background:var(--fd-callout)}
+.fd-homerow__body{flex:1 1 auto;min-width:0}
+.fd-homerow__title{display:block;font-size:var(--fd-font-base);font-weight:600;line-height:1.4}
+.fd-homerow__line{display:block;font-size:var(--fd-font-sm);line-height:1.4;color:var(--fd-text-dim)}
+.fd-homerow__go{flex:0 0 auto;font-size:var(--fd-font-md);font-weight:700;color:var(--fd-teal-deep)}
+.fd-homefold>summary .fd-homerow__go::after{content:"Show"}
+.fd-homefold[open]>summary .fd-homerow__go::after{content:"Hide"}
+.fd-homefold__body{padding:var(--fd-space-2) 0 var(--fd-space-9)}
+.fd-homefold__body>.fd-today__theme{margin:0 0 var(--fd-space-7)}
+@media (max-width:640px){
+  .fd-five{padding:var(--fd-space-9)}
+  .fd-five__go{width:100%}
+  .fd-five:not(.is-done) .fd-five__note{text-align:center}
+}
 
 /* ═══ One-thread phone layout (≤640px) ═══════════════════════════════════════ */
 @media (max-width:640px){

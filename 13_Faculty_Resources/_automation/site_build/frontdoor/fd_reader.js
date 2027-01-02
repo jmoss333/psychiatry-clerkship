@@ -531,6 +531,16 @@ function fdNotFound(ref){
     '</div></div></article>';
 }
 
+/* The practice bank playing Today's five (?five=1): the way back, the review notice and the questions.
+   The bank's own summary, "mark done" and next-in-the-week belong to the bank, not to these five. */
+function fdReaderFive(item, bodyHtml, backLabel){
+  return '<article class="fd-reader fd-reader--tool"><div class="fd-reader__toolbar">'+
+    '<button type="button" class="fd-reader__back" data-fd-back>‹ '+fdEsc(backLabel)+'</button></div>'+
+    '<div class="fd-reader__cols"><div class="fd-article" data-ref="'+fdEsc(item.ref)+'">'+
+    '<h1 class="fd-article__h1">Today’s five</h1>'+
+    '<div class="fd-article__body" id="fd-tool-region">'+bodyHtml+'</div></div></div></article>';
+}
+
 function fdReader(index, state, bodyHtml){
   var idx=index||{byRef:{}, weeks:[]};
   var st=state||{};
@@ -561,6 +571,7 @@ function fdReader(index, state, bodyHtml){
   var nextAfter=inWeek?fdReaderNextUnread(weekItems, item.ref, doneMap):null;
   var isDone=!!doneMap[item.ref];
   var backLabel=fdReaderBackLabel(st.fromTab,st.roleId,st.appMode);
+  if(st.five===true) return fdReaderFive(item, bodyHtml, backLabel);
   var doneLabel=fdReaderDoneLabel(isDone, nextAfter, backLabel);
   var blockHandoff=typeof fdBlockPageHandoff==='function'
     ?fdBlockPageHandoff(st.block, item.ref, doneMap):null;

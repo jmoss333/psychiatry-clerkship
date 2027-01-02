@@ -41,6 +41,7 @@ function fdSave(o){
   var out={}, src=o||{};
   for(var i=0;i<FD_KEYS.length;i++){
     var k=FD_KEYS[i];
+    if(k==='openId'&&src.five&&src.five===src.openId) continue; /* Today's five: fdFiveRoute, fd_wire.js */
     if(src[k]!==undefined) out[k]=k==='readingPlaces'?fdReadingPlaces(src[k]):
       (k==='readingComfort'?fdReadingComfort(src[k]):src[k]);
   }

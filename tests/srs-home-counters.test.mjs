@@ -158,6 +158,19 @@ test('dueBreakdown counts only servable QB# cards: only released IDs, regardless
   assert.equal(srs.dueBreakdown().qb.due, 1, 'anything but the exact opt-in value fails closed');
 });
 
+test('what was answered today can be left out of the count, and a withdrawn question never lowers it', () => {
+  const now = Date.now(), ls = memStorage();
+  const cards = { 'QB#qb_att': { due: now - 86400000 * 2, last: now - 86400000 * 5 }, 'QB#qb_gone': { due: now - 1000, last: now - 1000 } };
+  ls.setItem('cw_srs_v1', JSON.stringify({ v: 1, cards }));
+  const today = (_id, card) => now - card.last < 3600000;
+  const withdrawn = makeSrs(ls, QUIZ_META, docStub, ['qb_att']);
+  assert.equal(withdrawn.dueBreakdown(undefined, today).qb.due, 1, 'the withdrawn one was not in the count, so it takes nothing off');
+  const both = makeSrs(ls, QUIZ_META, docStub, ['qb_att', 'qb_gone']);
+  assert.equal(both.dueBreakdown().qb.due, 2);
+  assert.equal(both.dueBreakdown(undefined, today).qb.due, 1);
+  assert.equal(both.dueBreakdown(undefined, null).qb.due, 2);
+});
+
 // The landmark decks are where most Daily Review cards come from, and until 2026-09-24 not one
 // of them reached the daily bucket: srsBucket matched a `deck#` prefix that nothing writes, while
 // review.html builds `<deck id>#<question index>` from quizzes.json. They landed in `other`,
