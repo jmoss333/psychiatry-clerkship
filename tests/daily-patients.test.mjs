@@ -17,7 +17,7 @@ after(() => rmSync(tmp, { recursive: true, force: true }));
 const feedFile = join(tmp, 'feed.json');
 const rows = (feed) => { writeFileSync(feedFile, JSON.stringify(feed)); return JSON.parse(execFileSync('python3', [SCRIPT, '--feed', feedFile], { encoding: 'utf8' })); };
 const signed = (keep = () => true) => ({ schemaVersion: 1, cards: [], agents: JSON.parse(read('pharmacy.json')).records.filter(keep)
-  .map((r) => ({ id: r.id, generic: r.generic, contraindications: r.contraindications, monitoring: r.monitoring,
+  .map((r) => ({ id: r.id, generic: r.generic, contraindications: r.contraindications, monitoring: r.monitoring, interactions: r.interactions,
     review: { reviewer: 'T', lastReviewed: '2026-12-31' } })) });
 
 test('every signed card: every drill patient is offered once, with the words the page carries', () => {
