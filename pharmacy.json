@@ -11522,7 +11522,8 @@
         ],
         "t2": [
           "EAGLES (Lancet 2016): varenicline beat bupropion, the nicotine patch and placebo; bupropion and the patch each beat placebo. Neither drug significantly raised neuropsychiatric adverse events.",
-          "Varenicline beats a single nicotine product. The evidence behind the 2026 VA/DoD guideline found no difference in quit rates between varenicline and combination NRT."
+          "Varenicline beats a single nicotine product. The evidence behind the 2026 VA/DoD guideline found no difference in quit rates between varenicline and combination NRT.",
+          "Vaping and smokeless tobacco: the 2026 VA/DoD guideline suggests nicotine replacement for both. For vaping, the evidence was very low quality."
         ]
       },
       "attendingAsks": [
@@ -11649,7 +11650,8 @@
           "interactions.keyTraps[1]",
           "inpatientUses[1]",
           "pearls.t1[1]",
-          "pearls.t2[1]"
+          "pearls.t2[1]",
+          "pearls.t2[2]"
         ],
         "upstreamDiscrepancies": [
           {
