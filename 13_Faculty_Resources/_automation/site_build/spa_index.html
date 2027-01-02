@@ -3964,7 +3964,8 @@
       if(state.openId==='__progress__') return fdProgressMarkup(state);
       return fdPathFallback(state.screen==='setup-week'?'setup':'frontdoor');
     }
-    if(state.screen==='setup-role') return fdSurface('reader',function(){ return fdSetupRole(FD_ROLES); });
+    if(state.screen==='setup-role') return fdSurface('reader',function(){
+      return fdSetupRole(FD_ROLES,fdWantsHomeScreen(navigator,!!window.matchMedia&&matchMedia('(display-mode: standalone)').matches)); });
     if(state.screen==='setup-week') return fdSurface('reader',function(){ return fdSetupWeek(FD_INDEX,fdRoleName(state.role)); });
     if(state.openId==='__progress__') return fdProgressMarkup(state);
     if(state.openId){
