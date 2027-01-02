@@ -212,10 +212,10 @@ focus to the exact dock button that opened it.
       .fd-setup__brand-name        (step 1 only)
       .fd-setup__done    <span>    (step 2 only — "MS3 ✓" confirmation pill)
     .fd-h1 / .fd-sub
+    .fd-setup__home  <div>         (step 1 only, on an iPhone or iPad in Safari — one <h2>, two <p>)
     .fd-role   <button> ×N         (step 1)
       .fd-role__name / .fd-role__desc / .fd-role__hint
     .fd-tip.fd-tip--setup <p>      (step 1 only — closing "Tap once…" line)
-    .fd-setup__home  <div>         (step 1 only, on an iPhone or iPad in Safari — one <h2>, two <p>)
     .fd-setup__visit <div>         (step 1 only — visitor line: one <p>, one <a> to How We Know)
     .fd-weekgrid                   (step 2)
       .fd-weektile <button> ×6

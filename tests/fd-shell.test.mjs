@@ -293,7 +293,8 @@ test('only Safari on an iPhone or iPad is sent to the Home Screen first', () => 
 
 test('the Home Screen step comes before the choice, says why, and stays out of the way elsewhere', () => {
   const roles = [{ id: 'ms3', name: 'Student', desc: 'd', hint: 'h' }], html = F.fdSetupRole(roles, true);
-  const tip = html.slice(html.indexOf('fd-setup__home'), html.indexOf('<button'));
+  const tip = html.match(/<div class="fd-setup__home">.*?<\/div>/s)[0];
+  assert.ok(html.indexOf(tip) < html.indexOf('data-fd-role'), 'the step is above the roles');
   assert.match(tip, /Add to Home Screen, and open it from there/);
   assert.match(tip, /Safari can erase your progress after 7 days without a visit/);
   assert.doesNotMatch(tip, /<button|<a /, 'nothing to tap here: Share is in the browser');
