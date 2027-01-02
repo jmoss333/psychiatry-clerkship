@@ -585,7 +585,7 @@
       "lines": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
         "Starting an MAOI within 5 weeks of stopping fluoxetine",
-        "With pimozide or thioridazine"
+        "With pimozide or thioridazine. Also no thioridazine within 5 weeks of stopping fluoxetine"
       ],
       "statements": [
         {
@@ -625,6 +625,13 @@
         {
           "quote": "PROZAC can also prolong the QT interval.",
           "notOnCard": "Explains the statement above."
+        }
+      ],
+      "otherSections": [
+        {
+          "section": "Drug Interactions: thioridazine",
+          "quote": "Thioridazine should not be administered with PROZAC or within a minimum of 5 weeks after PROZAC has been discontinued, because of the risk of QT Prolongation",
+          "line": "With pimozide or thioridazine. Also no thioridazine within 5 weeks of stopping fluoxetine"
         }
       ]
     },

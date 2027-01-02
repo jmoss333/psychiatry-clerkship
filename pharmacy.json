@@ -4759,7 +4759,7 @@
       "interactions": {
         "cyp": {},
         "keyTraps": [
-          "Heart failure, conduction disease, ventricular arrhythmia, a channelopathy such as Brugada syndrome, or important ischemic, valvular or congenital heart disease: the label warns lamotrigine could cause serious arrhythmia. Other sodium channel blockers may add to the risk.",
+          "Heart failure, conduction disease, ventricular arrhythmia, a channelopathy such as Brugada syndrome, important ischemic, valvular or congenital heart disease, or several risk factors for coronary artery disease: the label warns lamotrigine could cause serious arrhythmia or death. Weigh the benefit against that risk first, with your attending. Other sodium channel blockers may add to the risk.",
           "Valproate raises lamotrigine levels \u2014 slower titration",
           "Estrogen-containing contraceptives lower levels",
           "Enzyme inducers (carbamazepine) lower levels"
@@ -5278,7 +5278,7 @@
       "contraindications": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
         "Starting an MAOI within 5 weeks of stopping fluoxetine",
-        "With pimozide or thioridazine"
+        "With pimozide or thioridazine. Also no thioridazine within 5 weeks of stopping fluoxetine"
       ],
       "boxedWarning": {
         "present": true,
