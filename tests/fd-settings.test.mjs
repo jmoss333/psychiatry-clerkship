@@ -88,6 +88,15 @@ test('system is the active mode when nothing was ever chosen', () => {
   assert.match(h, /data-fd-theme="system"[^>]*aria-pressed="true"/);
 });
 
+test('what Today opens on is offered only where there is a choice, and marks it', () => {
+  assert.doesNotMatch(S.fdSheetSettingsBody(withState({})), /data-fd-homepage/, 'this site or page has no Today’s five');
+  const h = S.fdSheetSettingsBody(withState({ homepage: 'five' }));
+  assert.match(h, /role="group" aria-label="What Today opens on"/);
+  assert.match(h, /data-fd-homepage="five" aria-pressed="true">Today’s five</);
+  assert.match(h, /data-fd-homepage="classic" aria-pressed="false">The week first</);
+  assert.match(S.fdSheetSettingsBody(withState({ homepage: 'classic' })), /data-fd-homepage="classic" aria-pressed="true"/);
+});
+
 test('the sheet renders settings as a dialog with a close control', () => {
   const h = S.fdSheet({}, {}, withState({ sheet: 'settings' }));
   assert.match(h, /role="dialog"/);

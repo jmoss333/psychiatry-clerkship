@@ -517,6 +517,16 @@ test('tool Readers emit one stable expansion toggle while reading Readers emit n
     'a related Try-now tool must not turn the reading page itself into a tool');
 });
 
+test('Today’s five is the way back, the review notice and the questions, and nothing of the bank around them', () => {
+  const body = '<div class="governance-notice pending-compact">Pending faculty review</div><iframe class="toolframe"></iframe>';
+  const html = F.fdReader(IDX, s({ ref: 'tool.html', week: 1, five: true }), body);
+  assert.match(html, /^<article class="fd-reader fd-reader--tool"><div class="fd-reader__toolbar"><button type="button" class="fd-reader__back" data-fd-back>/);
+  assert.match(html, /<div class="fd-article" data-ref="tool\.html"><h1 class="fd-article__h1">Today’s five<\/h1>/);
+  assert.ok(html.includes(`id="fd-tool-region">${body}</div>`), 'the notice and the frame, as they came');
+  assert.doesNotMatch(html, /data-fd-toggle|data-fd-expand-tool|fd-article__lead|fd-railnav|fd-actionbar/);
+  assert.notEqual(F.fdReader(IDX, s({ ref: 'tool.html', week: 1, five: false }), body), html);
+});
+
 test('direct unindexed html routes still render as tools with the expansion control', () => {
   const empty = { byRef: {}, weeks: [] };
   for (const ref of ['orientation-video.html', 'feedback.html', 'rp-agitation.html']) {

@@ -264,6 +264,17 @@ const REGISTRY = Object.freeze({
       + '"Beyond this page" preview test, which no review state changes; every governance branch it exercises is a '
       + 'synthetic ledger or bank it serves itself. Playwright, so not rehearsed here.',
   },
+  'tests/core-questions.test.mjs': {
+    kind: 'invariant',
+    why: 'Which questions make the list is tested on banks it writes itself. The real bank is read only for '
+      + 'the shape of every id and topic, whatever its status.',
+  },
+  'tests/smoke/todays-five.spec.js': {
+    kind: 'skips-visibly',
+    why: 'Answers whatever the page picked. Its counts need full sets: under 40 signed questions it skips with '
+      + 'the number, and tests/todays-five.test.mjs pins short and empty lists on banks it writes itself. '
+      + 'Playwright, so not rehearsed here.',
+  },
   'tests/smoke/qbank-retired.spec.js': {
     kind: 'fixture',
     why: 'Derives a test bank guaranteed to hold attested, draft and retired items from the shipped one and '
