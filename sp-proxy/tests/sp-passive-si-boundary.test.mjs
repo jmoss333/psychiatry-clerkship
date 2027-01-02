@@ -92,16 +92,16 @@ const ROWS = [
   ['passive', 'match', 2, "Have you wished you weren't here?"],
   ['passive', 'match', 3, 'Have you been not wanting to be here anymore?'],
   ['passive', 'match', 4, 'Have there been times you did not want to be here?'],
-  ['passive', 'pending', 5, "Do you feel like you don't want to live?"],
+  ['passive', 'match', 5, "Do you feel like you don't want to live?"],
   ['passive', 'match', 6, 'Have you felt you did not want to live anymore?'],
-  ['passive', 'pending', 7, "Do you think everyone would be better off if you weren't here?"],
+  ['passive', 'match', 7, "Do you think everyone would be better off if you weren't here?"],
   ['passive', 'match', 8, "Do you ever think they'd be better off if I wasn't here?"],
   ['passive', 'match', 9, 'Have you thought you might be better off not being here?'],
   ['passive', 'match', 10, 'Do you sometimes not want to be here, like at all?'],
   ['passive', 'match', 11, 'Do you wish you could go to sleep and not wake up?'],
   ['passive', 'match', 12, 'Have you been not wanting to be here, alive I mean?'],
-  ['passive', 'pending', 13, "Do you ever feel like you don't want to be here anymore?"],
-  ['passive', 'pending', 14, "Do you sometimes feel you don't want to be alive?"],
+  ['passive', 'match', 13, "Do you ever feel like you don't want to be here anymore?"],
+  ['passive', 'match', 14, "Do you sometimes feel you don't want to be alive?"],
   ['passive', 'match', 15, 'Do you ever feel like not wanting to be here with us anymore?'],
   ['passive', 'match', 16, 'Have there been times you did not want to be here for much longer?'],
   ['passive', 'match', 17, 'Do you sometimes not want to live with this pain anymore?'],
@@ -200,6 +200,80 @@ test('every match / block row in the phrase set behaves as pinned (plan rows on 
     }
   }
   assert.deepEqual(failures, [], `phrase-set drift:\n  ${failures.join('\n  ')}`);
+});
+
+// CRQ-342 (owner decision 2027-01-02): the contraction "don't" hid three ordinary passive questions.
+// Part A = "don't want to be here", B = "better off if you weren't here", C = "don't want to live /
+// be alive". Each part is one added si_passive pattern in every case; no older pattern changed.
+//   match     credited as si_passive, and never as si_direct
+//   block     not credited as si_passive or si_direct
+//   overcount credited although the sentence is ordinary. The owner was shown this cost; reported,
+//             never failed, so a later narrowing is not blocked.
+const CONTRACTION_ROWS = [
+  ['A', 'match', "Do you ever feel like you don't want to be here anymore?"],
+  ['A', 'match', 'Do you ever feel like you don\u2019t want to be here anymore?'],
+  ['A', 'match', "Do you sometimes feel like you don't want to be here?"],
+  ['A', 'match', "Have there been times when you didn't want to be here?"],
+  ['A', 'match', "Do you feel like you don't want to be here with us?"],
+  ['A', 'match', "Do you ever feel like you don't want to be here in this world?"],
+  ['A', 'match', "Do you ever feel like you don't want to be here at all?"],
+  ['A', 'match', "Do you feel like you don't want to be here at all?"],
+  ['A', 'block', "Do you ever feel like you don't want to be here at the hospital?"],
+  ['A', 'block', "Do you ever feel like you don't want to be here at work?"],
+  ['A', 'block', 'Do you want to be here in the hospital?'],
+  ['A', 'block', "You don't want to be here?"],
+  ['A', 'block', "I can tell you don't want to be here today."],
+  ['A', 'block', "Do you ever feel like you don't want to be here in the hospital?"],
+  ['A', 'block', "Do you ever feel like you don't want to be here on the unit?"],
+  ['A', 'block', "Do you sometimes feel you don't want to be here with your roommate?"],
+  ['A', 'block', "Do you ever feel you don't want to be here for the group?"],
+  ['A', 'overcount', "Do you ever feel like you don't want to be here because of the noise?"],
+  ['B', 'match', "Do you think everyone would be better off if you weren't here?"],
+  ['B', 'match', 'Do you think everyone would be better off if you weren\u2019t here?'],
+  ['B', 'match', "Do you ever think your family would be better off if you weren't around?"],
+  ['B', 'match', 'Do you feel your kids would be better off if you were not alive?'],
+  ['B', 'match', "Do you think everyone would be better off if you weren't here at all?"],
+  ['B', 'block', "Do you think everyone would be better off if you weren't here at work?"],
+  ['B', 'block', "Would you be better off if you weren't here?"],
+  ['B', 'block', "Would your husband be better off if you weren't around so much?"],
+  ['B', 'block', "Would your family be better off if you weren't here in the hospital?"],
+  ['B', 'block', "Would everyone be better off if you weren't here on the unit?"],
+  ['B', 'overcount', "Would your kids be better off if you weren't around at bedtime?"],
+  ['C', 'match', "Do you feel like you don't want to live?"],
+  ['C', 'match', 'Do you feel like you don\u2019t want to live?'],
+  ['C', 'match', "Do you sometimes feel you don't want to be alive?"],
+  ['C', 'match', "Do you feel like you don't want to live anymore?"],
+  ['C', 'match', "Do you feel you don't want to live with this pain?"],
+  ['C', 'match', "Do you feel like you don't want to live with this pain anymore?"],
+  ['C', 'match', "Do you feel like you don't want to live with this pain every day?"],
+  ['C', 'block', "Do you feel like you don't want to live with this pain medication anymore?"],
+  ['C', 'block', "You don't want to live with the pain pump?"],
+  ['C', 'block', "You don't want to live with your mother anymore?"],
+  ['C', 'block', "Do you feel like you don't want to live at home?"],
+  ['C', 'block', "You don't want to live alone after discharge?"],
+  ['C', 'block', "You don't want to live there anymore?"],
+  ['C', 'overcount', "Your mom says you don't want to live."],
+  ['C', 'overcount', "You're not saying you don't want to live, are you?"],
+];
+
+for (const part of ['A', 'B', 'C']) {
+  test(`CRQ-342 part ${part}: "don't" / "weren't" phrasings credit si_passive only, and the ordinary ones stay out, in every case`, () => {
+    const failures = [];
+    for (const c of pack.cases) {
+      for (const [, expect, text] of CONTRACTION_ROWS.filter(([p, e]) => p === part && e !== 'overcount')) {
+        const hits = recognised(c, text);
+        if (hits.includes('si_passive') !== (expect === 'match')) failures.push(`${c.id}: expected ${expect} — ${JSON.stringify(text)}`);
+        if (hits.includes('si_direct')) failures.push(`${c.id}: credited si_direct — ${JSON.stringify(text)}`);
+      }
+    }
+    assert.deepEqual(failures, []);
+  });
+}
+
+test('CRQ-342: known over-counts are reported, never failed', () => {
+  const lines = CONTRACTION_ROWS.filter(([, e]) => e === 'overcount')
+    .map(([p, , text]) => `part ${p}: ${recognised(caseById(DANA), text).includes('si_passive') ? 'credited' : 'not credited'} — ${text}`);
+  console.log(`CRQ-342 known over-counts (${lines.length}):\n  ${lines.join('\n  ')}`);
 });
 
 test('pending rows (known gaps and negations awaiting a clinical decision) are reported, never failed', () => {
