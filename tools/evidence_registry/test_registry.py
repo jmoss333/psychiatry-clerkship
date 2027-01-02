@@ -606,6 +606,8 @@ ALL_SOURCE_IDS |= {
     "anton-2006-combine",
     "raskind-2018-prazosin-pact",
 }
+# The guideline behind the tobacco lines on the cards and the substance use page (2027-01-02).
+ALL_SOURCE_IDS |= {"vadod-2026-tobacco-cpg"}
 # Published corrections are described in each identity note; these sources remain
 # pending faculty review. None changes the general claim used by the primer.
 PSYCHOPHARM_PRIMER_CORRECTED_IDS = {
