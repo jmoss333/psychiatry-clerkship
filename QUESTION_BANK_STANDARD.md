@@ -42,7 +42,8 @@ filler option would dilute that, not add rigor. All strings are plain text (the 
 on render): no markdown, no HTML, no `**bold**`. Em dashes, arrows (→), and straight quotes are
 house style. Options may be shuffled at render time — `key` is the option's identity, so the
 correct answer's *authored* position still must rotate across the bank (no positional tell in
-the JSON, no tell on screen).
+the JSON, no tell on screen). For the same reason an explanation never names an option by its letter:
+on screen that letter can stand before another option. Say the option in a few words.
 
 ## 2. NBME-style item writing — the rules
 
