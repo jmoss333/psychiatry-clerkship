@@ -100,7 +100,7 @@
 
 - **Not ready to quit? Offer medication anyway.** The guideline suggests varenicline or nicotine replacement for someone who isn't ready to quit in the next 30 days (Recommendations 19 and 20).
 - **Which medicine:** in a stable mental health condition, varenicline over a single nicotine product or bupropion SR (Recommendation 23). If you use nicotine replacement, combine a patch with a short-acting form (Recommendation 3).
-- **"Stable" leaves out many people on our unit.** In the trial behind that advice it meant no flare for 6 months and no high risk of self-injury or suicidal behavior. For others, the guideline calls medication reasonable while symptoms are controlled, not worsening, and not disabling or life-threatening. It made no specific recommendation for schizophrenia. Decide with your attending.
+- **"Stable" leaves out many people on our unit.** In the trial behind that advice it meant no flare for 6 months, steady treatment with no change planned, and no high risk of self-injury or suicidal behavior. For others, the guideline calls medication reasonable while symptoms are controlled, not worsening, and not disabling or life-threatening. It made no specific recommendation for schizophrenia. Decide with your attending.
 - **Vaping and smokeless tobacco count.** The guideline recommends varenicline for smokeless tobacco. For vaping it suggests varenicline or nicotine replacement, on very low-quality evidence. Both uses are off-label. It suggests against e-cigarettes as a way to quit (Recommendations 7, 9 and 12).
 - **Check for clozapine and olanzapine.** Their levels can rise when someone stops smoking, and nicotine replacement doesn't prevent that. See the [Psychopharmacology Primer](?page=psychopharm_primer.md).
 
