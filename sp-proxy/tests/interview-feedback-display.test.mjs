@@ -243,6 +243,36 @@ test('a passive-wish question grades partial with its own growth point and evide
   assert.ok(!hooks.buildNarrative(both, cov, hooks.computeRubric(both, cov)).growth.some(item => item.t.includes('passive-wish wording')));
 });
 
+// CRQ-342 (2027-01-02): the contracted forms of a passive question reach the same partial credit,
+// and the patient's must-ask debrief line stays true once the patient has answered one.
+test('a contracted passive question grades partial, never missed, in every case (CRQ-342)', async () => {
+  const QUESTIONS = [
+    "Do you ever feel like you don't want to be here anymore?",
+    "Do you think everyone would be better off if you weren't here?",
+    "Do you feel like you don't want to live?",
+  ];
+  for (const caseDef of pack.cases) {
+    for (const question of QUESTIONS) {
+      const provider = new hooks.MockProvider();
+      const s = provider.start(caseDef, { difficulty: 'supported' });
+      for (const turn of [...WARM_SETUP, question]) await provider.respond(s, turn);
+      const where = `${caseDef.id}: ${question}`;
+      assert.equal(s.covered.si_passive, true, `${where}: si_passive not recognized`);
+      assert.equal(s.covered.si_direct, undefined, `${where}: full credit for a passive question`);
+      assert.equal(hooks.computeCoverage(s).find(c => c.id === 'c_si').status, 'partial', where);
+    }
+  }
+});
+
+test("Dana's partial debrief line is true after a passive question she answered (CRQ-342 part D)", async () => {
+  const s = await encounter('Dana', ["Do you ever feel like you don't want to be here anymore?"]);
+  assert.equal(s.unlocked.si_active, true, 'Precondition: Dana disclosed');
+  const { partial } = pack.cases.find(c => c.id === 'sp_depression_gated_si_001').criticalMiss;
+  assert.doesNotMatch(partial, /never answered/, 'the line denies an answer she just gave');
+  assert.ok(partial.startsWith('Suicide was approached only by euphemism or a passive question, never asked about plainly. '));
+  assert.ok(partial.endsWith('Ask plainly: \u201chave you had thoughts of killing yourself?\u201d'));
+});
+
 test('narrative references follow the selected observations, not the first transcript turns', async () => {
   const s = await encounter('Dana', ['Have you had thoughts of killing yourself?']);
   const cov = hooks.computeCoverage(s);
