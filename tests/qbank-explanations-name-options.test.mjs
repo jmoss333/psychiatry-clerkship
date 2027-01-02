@@ -15,13 +15,13 @@ const BY_LETTER = [
 ];
 const lettered = (text) => BY_LETTER.map((re) => re.exec(String(text || ''))?.[0]).find(Boolean);
 
-/* Every text a learner reads around one question, both tiers, each under its own name. */
+/* Every text the practice page shows for one question, both tiers, each under its own name. */
 function textsOf(q) {
-  const out = [['why', q.why], ['pearl', q.pearl]];
+  const out = [['stem', q.stem], ['why', q.why], ['pearl', q.pearl], ['source', q.evidence]];
   for (const [tier, part] of [['', q], ['second question ', q.tier2]]) {
     if (!part) continue;
     if (tier) out.push([`${tier}text`, part.q], [`${tier}why`, part.why]);
-    for (const o of part.options) out.push([`${tier}option ${o.key}`, o.t], [`${tier}trap ${o.key}`, o.trap?.note]);
+    for (const o of part.options) out.push([`${tier}option ${o.key}`, o.t], [`${tier}trap name ${o.key}`, o.trap?.name], [`${tier}trap ${o.key}`, o.trap?.note]);
   }
   return out;
 }
@@ -37,10 +37,10 @@ test('the patterns catch the ways a letter was used, and leave ordinary capitals
     assert.equal(lettered(text), undefined, text);
 });
 
-test('both tiers are read, and the second never hides the first', () => {
-  const q = { why: 'w', pearl: 'p', options: [{ key: 'A', t: 'first', trap: { note: 'see option B' } }],
+test('every shown field is read in both tiers, and the second never hides the first', () => {
+  const q = { stem: 's', why: 'w', pearl: 'p', evidence: 'guideline; option D is off label', options: [{ key: 'A', t: 'first', trap: { name: 'the B option', note: 'see option B' } }],
     tier2: { q: 'q', why: 'option C again', options: [{ key: 'A', t: 'second' }] } };
-  assert.deepEqual(textsOf(q).filter(([, text]) => lettered(text)).map(([where]) => where), ['trap A', 'second question why']);
+  assert.deepEqual(textsOf(q).filter(([, text]) => lettered(text)).map(([where]) => where), ['source', 'trap name A', 'trap A', 'second question why']);
 });
 
 test('no explanation in the bank names an option by its letter', () => {
