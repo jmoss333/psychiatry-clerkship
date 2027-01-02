@@ -49,7 +49,11 @@ Most families want contact with the psychiatrist after a suicide, and one review
 
 *"Thank you for calling. I can connect you with Dr. Lee, the attending. May I put you through now?"*
 
-If the caller tells you they know he has died, say you are sorry. Then find Dr. Lee. She checks who is calling and shares what hospital policy allows. Don't guess at reasons, and don't promise answers.
+If the caller tells you he has died, be kind without confirming it:
+
+*"This sounds so hard. I'll get Dr. Lee for you right now."*
+
+Then find her. She checks who is calling and shares what hospital policy allows. Don't guess at reasons, and don't promise answers.
 
 ## Practice: what do you say to a classmate?
 

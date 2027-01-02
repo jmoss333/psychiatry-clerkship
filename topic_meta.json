@@ -4517,7 +4517,7 @@
           "t": "Benzodiazepines are the evidence-based first choice for non-withdrawal delirium"
         }
       ],
-      "why": "MIND-USA showed no significant benefit for antipsychotics vs. placebo on days alive without delirium or coma, and AID-ICU showed none on days alive and out of the hospital at 90 days; the APA's 2025 delirium guideline recommends that antipsychotics not be used to prevent delirium or hasten its resolution. Multicomponent non-pharmacological bundles (HELP-based) reduced incident delirium by 53%. Benzodiazepines are reserved for alcohol/benzo withdrawal delirium — they worsen non-withdrawal delirium."
+      "why": "In MIND-USA, antipsychotics did not significantly improve days alive without delirium or coma vs. placebo. In AID-ICU, haloperidol did not significantly improve days alive and out of the hospital at 90 days; the APA's 2025 delirium guideline recommends that antipsychotics not be used to prevent delirium or hasten its resolution. Multicomponent non-pharmacological bundles (HELP-based) reduced incident delirium by 53%. Benzodiazepines are reserved for alcohol/benzo withdrawal delirium — they worsen non-withdrawal delirium."
     },
     "cta": {
       "label": "Open the Acute Consult module",
@@ -6846,7 +6846,7 @@
           "t": "Tell her how sorry the team is that he died, then get the attending"
         }
       ],
-      "why": "Most families want contact with the psychiatrist, and the attending leads that conversation. You can't tell who is calling or what she has been told, and a condolence can be how she learns of the death. So be warm, confirm nothing, and connect her now. If she says she knows he has died, say you are sorry."
+      "why": "Most families want contact with the psychiatrist, and the attending leads that conversation. You can't tell who is calling or what she has been told, and a condolence can be how she learns of the death. So be warm, confirm nothing, and connect her now. If she tells you he has died, be kind without confirming it: \"This sounds so hard. I'll get Dr. Lee for you right now.\""
     },
     "cta": {
       "label": "Review Suicide Risk & Safety Planning",

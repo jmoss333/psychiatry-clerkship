@@ -3605,7 +3605,7 @@
           {
             "name": "Urinary retention",
             "recognize": "Hesitancy, weak stream, incomplete emptying or painful urination; more likely in older adults and men with an enlarged prostate.",
-            "firstMove": "Cannot pass urine at all: tell the senior now. Hesitancy or a weak stream: tell the team today; they reduce, stop or refer to urology."
+            "firstMove": "Cannot pass urine, or only drops with a painful, full lower belly: tell the senior now. Hesitancy or a weak stream without that: tell the team today; they reduce, stop or refer to urology."
           },
           {
             "name": "Liver or biliary injury",
@@ -6396,9 +6396,9 @@
       },
       "fdaIndications": [
         "Major depressive disorder",
-        "Generalized anxiety disorder",
-        "Social anxiety disorder",
-        "Panic disorder"
+        "Generalized anxiety disorder (extended-release form)",
+        "Social anxiety disorder (extended-release form)",
+        "Panic disorder (extended-release form)"
       ],
       "contraindications": [
         "With an MAOI (including linezolid and IV methylene blue), or within 14 days of stopping one",
