@@ -6,7 +6,7 @@ import test from 'node:test';
 
 const WORD = "(?:[Oo]ptions?|[Cc]hoices?|[Aa]nswers?|[Kk]eys?|[Dd]istractors?|[Ll]etters?)";
 const BY_LETTER = [
-  new RegExp(`\\b${WORD} ["'“‘(]?[A-E]\\b(?![-'’]\\w)`), // option C, choice "C", key D, letter D
+  new RegExp(`\\b${WORD} ["'“‘(]?[A-E](?:['’]s)?\\b(?![-'’]\\w)`), // option C, option C's, choice "C", key D, letter D
   new RegExp(`\\b${WORD} (?:is|was|are|were) ["'“‘(]?[A-E]["'”’)]?(?=[.,;:]|$| (?:and|or|because|since)\\b)`), // the answer is A
   new RegExp(`\\b[A-E] ${WORD}\\b`), // the A option
   /\([A-E]\)/, // lead-pipe rigidity (A)
@@ -29,7 +29,7 @@ function textsOf(q) {
 test('the patterns catch the ways a letter was used, and leave ordinary capitals alone', () => {
   for (const text of ['the error in option A is', 'Option D captures both', 'key D names that error', 'lead-pipe rigidity (A), raised CK',
     'Note that D (thiamine) is also', 'the correct answer is A', 'The answer is B because', 'the A option', 'letter D is the key', 'C is correct.',
-    'Too early. C is incorrect', 'choice "C" is incorrect'])
+    'Too early. C is incorrect', 'choice "C" is incorrect', 'the option C\'s explanation', 'option D’s trap'])
     assert.ok(lettered(text), text);
   for (const text of ['hepatitis B serology', 'Cluster B traits', 'vitamin D (low in', 'Patient B (lead-pipe rigidity)', 'DSM clusters: A (paranoid)',
     'group A streptococcus', 'Option to transfer', 'an A-a gradient', 'The answer is a benzodiazepine', 'The key: A low threshold', 'A patient is right to ask',
