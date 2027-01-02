@@ -2253,6 +2253,10 @@ html:has([data-pharmacy-lookup]){overflow:hidden}
  * --fd-danger-dark on --fd-danger-wash is not a gated pair. */
 .fd-set__link{display:flex;align-items:center;width:100%;padding:var(--fd-space-4) 0;border:0;background:none;color:var(--fd-teal-deep);font:inherit;font-size:var(--fd-font-sm);font-weight:600;text-align:left;cursor:pointer}
 .fd-set__link:hover{color:color-mix(in srgb,var(--fd-teal-deep) 78%,var(--fd-text))}
+a.fd-set__link{gap:var(--fd-space-3);text-decoration:none}
+a.fd-set__link:hover{text-decoration:underline;text-underline-offset:3px}
+/* The calendar's address is for selecting and pasting: one tap takes all of it, and it may wrap anywhere. */
+.fd-set__address{color:var(--fd-text);overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .fd-set__danger{display:block;width:100%;margin:var(--fd-space-4) 0 0;padding:var(--fd-space-5) var(--fd-space-4);border:1.5px solid var(--fd-danger);border-radius:var(--fd-radius-sm);background:none;color:var(--fd-danger);font:inherit;font-size:var(--fd-font-sm);font-weight:600;cursor:pointer}
 .fd-set__danger:hover{background:var(--fd-danger-wash)}
 .fd-set__note--warn{padding:12px 15px;border:1px solid var(--fd-danger);border-radius:var(--fd-radius-md);background:var(--fd-danger-wash);color:var(--fd-text);font-size:var(--fd-font-sm);line-height:1.55}
