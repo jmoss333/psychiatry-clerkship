@@ -1285,7 +1285,7 @@ async function coreRenderSignature(page) {
       app.querySelector('[data-fd-concept-status]')?.remove();
       // The plan card reads the placement, which these cases seed after the first render; the stores
       // themselves are compared byte for byte below. tests/your-plan.test.mjs owns its states.
-      app.querySelector('.fd-plancard')?.remove();
+      app.querySelector('.fd-plancard,.fd-homerow[data-fd-progress="plan"]')?.remove();
       return app.outerHTML;
     })(),
   }));
