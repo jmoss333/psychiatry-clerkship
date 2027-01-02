@@ -393,7 +393,7 @@ var RX_RULE_OUT=[
   {id:'linezolid-depression',patient:'A woman in the middle of a linezolid course for a resistant infection has become depressed. The team wants to start a medicine today.',
    options:['sertraline','lamotrigine','quetiapine','aripiprazole'],answer:'sertraline',line:'With an MAOI',fact:'linezolid'},
   {id:'methadone-drinking',patient:'A man who is stable on methadone treatment asks for a medicine to help him drink less.',
-   options:['acamprosate','naltrexone','fluoxetine','mirtazapine'],answer:'naltrexone',line:'Current opioid dependence',fact:'methadone'},
+   options:['acamprosate','naltrexone','varenicline','mirtazapine'],answer:'naltrexone',line:'Current opioid dependence',fact:'methadone'},
   {id:'long-qt-psychosis',patient:'A 29-year-old with congenital long QT syndrome has a first episode of psychosis.',
    options:['aripiprazole','ziprasidone','olanzapine','risperidone'],answer:'ziprasidone',line:'Known QT prolongation',fact:'long qt syndrome'},
   {id:'epilepsy-depression',patient:'A 34-year-old woman with epilepsy wants to start a medicine for depression.',
@@ -452,7 +452,8 @@ function rxRuleOutCases(data){
 }
 /* "What do you check first?": an invented patient about to start one drug, and four checks. Exactly
    one is on that drug's "Before the first dose" list. `line` is how the card's line starts; the
-   learner is shown the whole line from the card. The words in RX_CHECKS recognize a check in a
+   learner is shown the whole line from the card. `reason`, where a case has one, is how the card's
+   "Interaction traps" line that explains the check starts, and is shown whole too. The words in RX_CHECKS recognize a check in a
    card's text, so a check the card asks for can never be offered as a wrong answer. */
 var RX_CHECKS={
   tsh:{name:'Thyroid test (TSH)',words:['tsh','thyroid']},
@@ -512,7 +513,7 @@ var RX_CHECK_FIRST=[
   {id:'phenelzine-medicines',patient:'A woman whose depression has not responded to several medicines is about to start phenelzine.',
    drug:'phenelzine',answer:'allmeds',line:'Full medication reconciliation',options:['ekg','lipids','allmeds','tsh']},
   {id:'patch-levels',patient:'A man who smokes a pack a day is admitted and is about to start a nicotine patch.',
-   drug:'nicotine-replacement',answer:'smokelevels',line:'Clozapine or olanzapine',options:['smokelevels','kidney','liver','tsh']},
+   drug:'nicotine-replacement',answer:'smokelevels',line:'Clozapine or olanzapine',reason:'Stopping smoking',options:['smokelevels','kidney','liver','tsh']},
   {id:'lorazepam-alcohol',patient:'A woman with panic attacks and long-standing back pain is about to start lorazepam.',
    drug:'lorazepam',answer:'opioids',line:'Opioid and alcohol use',options:['ekg','opioids','tsh','lipids']},
   {id:'methylphenidate-heart',patient:'A 30-year-old with ADHD is about to start methylphenidate.',
@@ -529,7 +530,8 @@ function rxMentions(lines,check){
   return check.words.some(function(w){return new RegExp('(^|[^a-z])'+w).test(text);});
 }
 /* The cases that hold against the feed in hand: the drug's card is shown, exactly one baseline line
-   carries the answer, and its baseline and ongoing lists mention none of the other three. */
+   carries the answer, and its baseline and ongoing lists mention none of the other three. A case
+   with a `reason` also needs exactly one trap line that starts that way. */
 function rxCheckFirstCases(data){
   var shown={},out=[];
   rxList(data&&data.agents).forEach(function(a){if(rxReviewStamped(a))shown[a.id]=a;});
@@ -543,7 +545,9 @@ function rxCheckFirstCases(data){
     if(!ok||!seen[c.answer])return;
     hits=base.filter(function(x){return x.indexOf(c.line)===0&&rxMentions([x],RX_CHECKS[c.answer]);});
     if(hits.length!==1)return;
-    out.push({id:c.id,patient:c.patient,answer:c.answer,line:hits[0],card:a.id,cardName:a.generic,
+    var why=c.reason?rxList((a.interactions||{}).keyTraps).filter(function(x){return x.indexOf(c.reason)===0;}):[''];
+    if(why.length!==1)return;
+    out.push({id:c.id,patient:c.patient,answer:c.answer,line:hits[0],reason:why[0],card:a.id,cardName:a.generic,
       options:c.options.map(function(k){return {id:k,name:RX_CHECKS[k].name};})});
   });
   return out;
@@ -556,13 +560,14 @@ var RX_DRILLS={
     intro:'A made-up patient and four drugs. Find the one its label rules out.',
     ask:function(){return 'Which one does its label rule out for this patient?';},
     mark:'Ruled out by its label',tag:'Do not use',yes:function(n){return 'Yes, '+n+'.';},no:function(n){return 'Not that one. It is '+n+'.';},
-    note:'The other three labels do not list this. That alone does not make them good choices.'},
+    note:'The other three labels do not rule this out, but they may still urge caution. Not being ruled out does not make a drug a good choice.'},
   first:{host:'checkfirst',title:'What do you check first?',cases:rxCheckFirstCases,
     intro:'A made-up patient about to start a drug. Find the check its card asks for before the first dose.',
     ask:function(c){return 'Before the first dose, which one does the '+c.cardName+' card ask for?';},
     mark:'On the card',tag:'Before the first dose',yes:function(){return 'Yes.';},no:function(n){return 'Not that one. It is: '+n+'.';},
     note:'The other three are not on this card. They may still belong in an admission workup.'}
 };
+function rxSentence(x){return /[.!?]$/.test(x)?x:x+'.';}
 function rxPatientCardId(c){return rxCardId(c.card,'patient-'+c.id);}
 function rxPatientCards(data){
   var out=[];
@@ -570,7 +575,7 @@ function rxPatientCards(data){
     var d=RX_DRILLS[key];
     d.cases(data).forEach(function(c){
       out.push({id:rxPatientCardId(c),drug:c.card,title:d.title,patient:c.patient,ask:d.ask(c),
-        why:d.tag+': '+c.line+(/[.!?]$/.test(c.line)?' ':'. ')+d.note,
+        why:d.tag+': '+rxSentence(c.line)+' '+(c.reason?rxSentence(c.reason)+' ':'')+d.note,
         options:c.options.map(function(o){return {name:o.name,answer:o.id===c.answer};})});
     });
   });
@@ -937,6 +942,7 @@ function rxLabelHref(a){
       var res=el('div','rule__res');res.id=key+'res';res.tabIndex=-1;
       res.appendChild(el('p',null,picked===c.answer?d.yes(name):d.no(name)));
       var why=el('p');why.appendChild(el('span','tag',d.tag));why.appendChild(document.createTextNode(c.line));res.appendChild(why);
+      if(c.reason)res.appendChild(el('p',null,rxSentence(c.reason)));
       box.appendChild(res);
       box.appendChild(el('p','practice',d.note));
       if(z.back)box.appendChild(el('p','practice','This patient comes back in Daily Review.'));
