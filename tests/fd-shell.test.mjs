@@ -296,7 +296,7 @@ test('the Home Screen step comes before the choice, says why, and stays out of t
   const tip = html.match(/<div class="fd-setup__home">.*?<\/div>/s)[0];
   assert.ok(html.indexOf(tip) < html.indexOf('data-fd-role'), 'the step is above the roles');
   assert.match(tip, /Add to Home Screen, and open it from there/);
-  assert.match(tip, /Safari can erase your progress after 7 days without a visit/);
+  assert.match(tip, /If you don’t use the library for 7 days, Safari can erase your progress/);
   assert.doesNotMatch(tip, /<button|<a /, 'nothing to tap here: Share is in the browser');
   assert.doesNotMatch(F.fdSetupRole(roles), /fd-setup__home/);
 });

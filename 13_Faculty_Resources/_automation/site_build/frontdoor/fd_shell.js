@@ -170,7 +170,7 @@ function fdHeader(state){
 }
 
 /* An iPhone or iPad in Safari itself: not another browser there, and not the Home Screen copy. Safari deletes
-   what a site saved after 7 days of use without a visit. A Home Screen copy is exempt and has saved data of its
+   what a site saved after 7 days of Safari use without using the site. A Home Screen copy is exempt and has saved data of its
    own (webkit.org/tracking-prevention), so it has to come before the first answer. */
 function fdWantsHomeScreen(nav,standalone){
   var ua=String(nav&&nav.userAgent||'');
@@ -200,7 +200,7 @@ function fdSetupRole(roles,homeScreen){
     out+='<div class="fd-setup__home">'+
       '<h2>First, add this to your Home Screen</h2>'+
       '<p>Tap Share, or <span role="img" aria-label="More">⋯</span> and then Share. Choose Add to Home Screen, and open it from there.</p>'+
-      '<p>Safari can erase your progress after 7 days without a visit. The Home Screen copy keeps it.</p>'+
+      '<p>If you don’t use the library for 7 days, Safari can erase your progress. The Home Screen copy keeps it.</p>'+
       '</div>';
   }
   for(var i=0;i<list.length;i++){

@@ -2138,6 +2138,30 @@ test('first run reaches the landing (FD_LANDING_VIEW); browse mode exposes the e
   await expectHealthy(page);
 });
 
+test('Safari on an iPhone is asked to add the library to its Home Screen first, and nobody else is', async ({ browser, baseURL }, testInfo) => {
+  const userAgent = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1';
+  for (const [who, options, standalone, shown] of [
+    ['Safari on an iPhone', { userAgent }, false, 1],
+    ['the Home Screen copy', { userAgent }, true, 0],
+    ['another browser', {}, false, 0],
+  ]) {
+    const context = await browser.newContext({ baseURL, viewport: PHONE, serviceWorkers: 'block', ...options });
+    const page = await context.newPage();
+    if (standalone) await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: "Who's this for?" }), who).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'First, add this to your Home Screen' }), who).toHaveCount(shown);
+    if (shown) {
+      const [step, role] = await page.evaluate(() => ['.fd-setup__home', '.fd-role'].map((s) => document.querySelector(s).getBoundingClientRect().top));
+      expect(step, 'the step is above the roles').toBeLessThan(role);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await page.locator(`[data-fd-role="${audience(testInfo).role}"]`).click();
+      await expect(page.getByRole('heading', { name: 'Where in the rotation?' })).toBeVisible();
+    }
+    await context.close();
+  }
+});
+
 test('Path projects each audience duration without mobile overflow', async ({ page }, testInfo) => {
   const site = audience(testInfo);
   await page.setViewportSize(PHONE);
