@@ -169,6 +169,16 @@ function fdHeader(state){
   return out;
 }
 
+/* An iPhone or iPad in Safari itself: not another browser there, and not the Home Screen copy. Safari deletes
+   what a site saved after 7 days of use without a visit. A Home Screen copy is exempt and has saved data of its
+   own (webkit.org/tracking-prevention), so it has to come before the first answer. */
+function fdWantsHomeScreen(nav,standalone){
+  var ua=String(nav&&nav.userAgent||'');
+  return (/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&nav.maxTouchPoints>1))&&
+    /Version\/\d.*Safari\//.test(ua)&&!/EdgiOS|DuckDuckGo|OPT\/|GSA\//.test(ua)&&
+    nav.standalone!==true&&!standalone;
+}
+
 /* Step 1 -- role. .fd-role siblings space themselves via `.fd-role + .fd-role` (frontdoor.css),
    so they are emitted as direct children with no per-role wrapper (CLASS-INVENTORY's ⚠ on
    adjacent-sibling spacing). The name+desc pair needs a grouping element so it stacks inside
@@ -177,7 +187,7 @@ function fdHeader(state){
    inline style the prototype itself uses. The closing tip line reuses .fd-tip's colour/token but
    needs its own margin/font-size (prototype line 55 vs. the Reader hint .fd-tip alone is authored
    for at line 166), hence the `.fd-tip--setup` modifier rather than a bare `.fd-tip`. */
-function fdSetupRole(roles){
+function fdSetupRole(roles,homeScreen){
   var list=roles||[];
   var out='<div class="fd-setup"><div class="fd-setup__inner">';
   out+='<div class="fd-setup__brand">'+
@@ -186,6 +196,13 @@ function fdSetupRole(roles){
     '</div>';
   out+='<h1 class="fd-h1">Who\'s this for?</h1>';
   out+='<p class="fd-sub">No account. Everything saves on this device.</p>';
+  if(homeScreen){
+    out+='<div class="fd-setup__home">'+
+      '<h2>First, add this to your Home Screen</h2>'+
+      '<p>Tap Share, or <span role="img" aria-label="More">•••</span> and then Share. Choose Add to Home Screen, and open it from there.</p>'+
+      '<p>Safari can erase your progress after 7 days without a visit. The Home Screen copy keeps it.</p>'+
+      '</div>';
+  }
   for(var i=0;i<list.length;i++){
     var r=list[i]||{};
     out+='<button type="button" class="fd-role" data-fd-role="'+fdEsc(r.id)+'">'+
